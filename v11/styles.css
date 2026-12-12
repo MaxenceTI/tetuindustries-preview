@@ -1325,3 +1325,46 @@ main::after{content:none;display:none}
   .mbp-app{min-height:0}
   .mbp-stage{zoom:.84}
 }
+
+/* 7. Phase 2 (12/12) : hero qui fait défiler les boutiques, engagements écrits, navigation allégée, curseur sobre */
+/* Hero : les six boutiques se succèdent dans le navigateur (js/main.js, module « défilé ») */
+.hb-view{position:relative;background:var(--paper-2)}
+.hb-view img.hb-next{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease-io)}
+.hb-view img.hb-next.is-in{clip-path:inset(0 0 0 0)}
+.hb-url span,.hb-cote span{display:inline-block;transition:opacity .35s,transform .45s var(--ease-out)}
+.hb-url span.is-out,.hb-cote span.is-out{opacity:0;transform:translateY(6px)}
+.hb-dots{display:flex;gap:5px;justify-content:center;margin-top:12px}
+.hb-dots i{width:10px;height:3px;border-radius:3px;background:var(--line);transition:background .4s,width .5s var(--ease-out)}
+.hb-dots i.is-on{width:24px;background:var(--verm)}
+.hb-cap{flex-direction:column;align-items:center;bottom:-52px}
+/* Engagements écrits (à la place des emplacements d'avis vides) */
+.gar{height:100%;padding:clamp(22px,2.6vw,36px);border:1px solid var(--edge);border-radius:var(--r-l);background:var(--paper-2);display:flex;flex-direction:column;justify-content:center}
+.gar-list{display:grid;gap:0;margin-top:var(--sp-2)}
+.gar-list li{position:relative;padding:.85rem 0 .85rem 2rem;border-top:1px solid var(--line);font-size:var(--fs-2);line-height:1.5;color:var(--ink-2)}
+.gar-list li::before{content:"";position:absolute;left:.15rem;top:1.25rem;width:.95rem;height:.5rem;border-left:2px solid var(--verm);border-bottom:2px solid var(--verm);transform:rotate(-45deg)}
+.gar-list b{color:var(--ink);font-weight:600}
+.ph-stack{align-content:stretch}
+/* Navigation : l'espace client est un accès, pas une rubrique */
+@media (min-width:1181px){
+  .nav-client{margin-left:.6rem;padding-left:.6rem;border-left:1px solid var(--line)}
+  .nav-client a{color:var(--ink-2)}
+  .nav ul{align-items:center}
+}
+/* Curseur : plus de gros rond à libellé, un simple anneau qui s'ouvre */
+.has-cursor .cursor.is-label .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:color-mix(in srgb,var(--verm) 16%,transparent);border-color:var(--verm)}
+.has-cursor .cursor.is-label .c-label{display:none}
+/* Légende du défilé du hero, hors du cadre incliné (le cadre coupe ce qui dépasse) */
+.hero-browser figcaption.is-moved{display:none}
+.hb-meta{position:absolute;right:6px;bottom:-46px;display:flex;align-items:center;gap:14px;margin:0;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.hb-meta .hb-dots{margin-top:0}
+.hb-meta span.is-out{opacity:0;transform:translateY(6px)}
+.hb-meta>span:first-child{display:inline-block;transition:opacity .35s,transform .45s var(--ease-out)}
+@media (max-width:899px){.hb-meta{position:static;justify-content:space-between;margin-top:14px;white-space:normal}}
+/* Boutiques d'exemple : la page entière défile dans l'écran quand il est visible (js/main.js, module « défilement ») */
+.dev-screen,.demo-scene .ds-desk{position:relative}
+.long{position:absolute;inset:0;margin:1.4%;border-radius:6px;background-repeat:no-repeat;background-size:100% auto;background-position:50% 0;opacity:0;transition:opacity .6s;animation:longscroll 22s cubic-bezier(.45,0,.55,1) infinite alternate paused;pointer-events:none}
+.demo-scene .ds-desk .long{margin:0;border-radius:0}
+.long.is-live{opacity:1;animation-play-state:running}
+@keyframes longscroll{0%,6%{background-position:50% 0}94%,100%{background-position:50% 100%}}
+@media (max-width:899px){.long{margin:0;border-radius:12px}}
+@media (prefers-reduced-motion:reduce){.long{display:none}}

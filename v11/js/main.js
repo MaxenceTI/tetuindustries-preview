@@ -702,7 +702,6 @@ if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){a
       if (els[i].getBoundingClientRect().top <= probe) t = els[i].getAttribute('data-tone');
       else break;
     }
-    if (ft && ft.getBoundingClientRect().top < vh - 40) t = 'dark';
     if (t === cur) return;
     cur = t;
     if (t === 'dark') h.setAttribute('data-theme', 'dark'); else h.removeAttribute('data-theme');
@@ -716,133 +715,86 @@ if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){a
   w.addEventListener('load', ask);
 })();
 
-/* Ton de page (v11b, 12/12) : chaque section porte data-tone="dark|light". Le ton actif est celui de la dernière
-   section dont le haut a passé 55 % de la hauteur d'écran ; il est posé sur <html data-theme>, et les jetons de
-   couleur (typés par @property) passent de l'un à l'autre en fondu. Le pied de page est toujours sombre :
-   dès qu'il entre à l'écran, la page le rejoint. Sans JS, la page garde le ton écrit dans le HTML. */
+/* Défilé du hero (v11b, 12/12) : les six boutiques passent l'une après l'autre dans le navigateur du premier écran.
+   La première image (Perché) est celle du HTML : rien ne change avant 2,6 s, donc pas d'effet sur le premier rendu.
+   Arrêté si l'utilisateur demande moins de mouvement, si le hero sort de l'écran ou si l'onglet est masqué. */
 (function () {
-  var d = document, h = d.documentElement, w = window;
-  var els = Array.prototype.slice.call(d.querySelectorAll('[data-tone]'));
-  var ft = d.querySelector('.ft');
-  var meta = d.querySelector('meta[name="theme-color"]');
-  if (!els.length && !ft) return;
-  var base = h.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  var cur = null, queued = false;
-  function calc() {
-    queued = false;
-    var vh = w.innerHeight || h.clientHeight, probe = vh * 0.55, t = base;
-    for (var i = 0; i < els.length; i++) {
-      if (els[i].getBoundingClientRect().top <= probe) t = els[i].getAttribute('data-tone');
-      else break;
-    }
-    if (ft && ft.getBoundingClientRect().top < vh - 40) t = 'dark';
-    if (t === cur) return;
-    cur = t;
-    if (t === 'dark') h.setAttribute('data-theme', 'dark'); else h.removeAttribute('data-theme');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0A0A0B' : '#FFFFFF');
+  var d = document, w = window;
+  var fig = d.querySelector('[data-hero-cycle]');
+  if (!fig || (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var view = fig.querySelector('.hb-view'), url = fig.querySelector('.hb-url'), cap = fig.querySelector('.hb-cote');
+  if (!view || !url || !cap) return;
+  var hi = w.innerWidth >= 900 && (w.devicePixelRatio || 1) > 1.4 ? '1440' : '720';
+  function pf(n) { return 'assets/portfolio/' + n + '-accueil-desktop-' + hi + '.webp'; }
+  var first = view.querySelector('img');
+  var items = [
+    { src: first.currentSrc || first.src, url: 'perché.fr', cap: 'Perché · en ligne', alt: first.alt },
+    { src: pf('cran'), url: 'cran/', cap: 'CRAN/ · exemple', alt: 'Accueil de CRAN/, exemple de boutique de streetwear.' },
+    { src: pf('gazouille'), url: 'gazouille', cap: 'Gazouille · exemple', alt: 'Accueil de Gazouille, exemple de boutique de boissons pétillantes.' },
+    { src: pf('ysaure'), url: 'ysaure', cap: 'Ysaure · exemple', alt: 'Accueil d\'Ysaure, exemple de boutique de joaillerie.' },
+    { src: pf('ouvree'), url: 'ouvrée', cap: 'Ouvrée · exemple', alt: 'Accueil d\'Ouvrée, exemple de boutique de céramique et de lin.' },
+    { src: pf('ondee'), url: 'ondée', cap: 'Ondée · exemple', alt: 'Accueil d\'Ondée, exemple de boutique de soins.' }
+  ];
+  function wrap(el) { var s = d.createElement('span'); s.textContent = el.textContent; el.textContent = ''; el.appendChild(s); return s; }
+  var urlS = wrap(url), capS = wrap(cap);
+  var dots = d.createElement('span'); dots.className = 'hb-dots'; dots.setAttribute('aria-hidden', 'true');
+  items.forEach(function (_, k) { var i = d.createElement('i'); if (!k) i.className = 'is-on'; dots.appendChild(i); });
+  var meta = d.createElement('p'); meta.className = 'hb-meta'; meta.setAttribute('aria-hidden', 'true');
+  meta.appendChild(capS); meta.appendChild(dots); fig.parentNode.insertBefore(meta, fig.nextSibling);
+  if (cap.closest('figcaption')) cap.closest('figcaption').classList.add('is-moved');
+  var i = 0, timer = 0, visible = true, busy = false;
+  function swapText(el, txt) { el.classList.add('is-out'); setTimeout(function () { el.textContent = txt; el.classList.remove('is-out'); }, 360); }
+  function show(n) {
+    if (busy) return; busy = true;
+    var it = items[n], img = new Image();
+    img.decoding = 'async'; img.alt = it.alt; img.width = 800; img.height = 500; img.className = 'hb-next';
+    img.onload = function () {
+      view.appendChild(img);
+      w.requestAnimationFrame(function () { w.requestAnimationFrame(function () { img.classList.add('is-in'); }); });
+      swapText(urlS, it.url); swapText(capS, it.cap);
+      [].forEach.call(dots.children, function (c, k) { c.classList.toggle('is-on', k === n); });
+      setTimeout(function () {
+        var old = view.querySelectorAll('img');
+        for (var k = 0; k < old.length - 1; k++) view.removeChild(old[k]);
+        img.classList.remove('hb-next', 'is-in'); i = n; busy = false;
+      }, 1100);
+    };
+    img.onerror = function () { busy = false; };
+    img.src = it.src;
   }
-  function ask() { if (!queued) { queued = true; (w.requestAnimationFrame || setTimeout)(calc); } }
-  calc();
-  (w.requestAnimationFrame || setTimeout)(function () { h.classList.add('tone-ready'); });
-  w.addEventListener('scroll', ask, { passive: true });
-  w.addEventListener('resize', ask);
-  w.addEventListener('load', ask);
+  function tick() { if (visible && !d.hidden) show((i + 1) % items.length); }
+  function start() { if (!timer) timer = setInterval(tick, 3400); }
+  if ('IntersectionObserver' in w) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.25 }).observe(fig);
+  setTimeout(start, 2600);
 })();
 
-/* Ton de page (v11b, 12/12) : chaque section porte data-tone="dark|light". Le ton actif est celui de la dernière
-   section dont le haut a passé 55 % de la hauteur d'écran ; il est posé sur <html data-theme>, et les jetons de
-   couleur (typés par @property) passent de l'un à l'autre en fondu. Le pied de page est toujours sombre :
-   dès qu'il entre à l'écran, la page le rejoint. Sans JS, la page garde le ton écrit dans le HTML. */
+/* Défilement des boutiques d'exemple (v11b, 12/12) : quand l'écran d'une boutique est visible aux trois quarts,
+   la capture pleine page (assets/portfolio/<nom>-long-900.webp, chargée à ce moment-là) défile lentement dedans.
+   En pause dès que l'écran sort du champ. Rien si l'utilisateur demande moins de mouvement. */
 (function () {
-  var d = document, h = d.documentElement, w = window;
-  var els = Array.prototype.slice.call(d.querySelectorAll('[data-tone]'));
-  var ft = d.querySelector('.ft');
-  var meta = d.querySelector('meta[name="theme-color"]');
-  if (!els.length && !ft) return;
-  var base = h.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  var cur = null, queued = false;
-  function calc() {
-    queued = false;
-    var vh = w.innerHeight || h.clientHeight, probe = vh * 0.55, t = base;
-    for (var i = 0; i < els.length; i++) {
-      if (els[i].getBoundingClientRect().top <= probe) t = els[i].getAttribute('data-tone');
-      else break;
-    }
-    if (ft && ft.getBoundingClientRect().top < vh - 40) t = 'dark';
-    if (t === cur) return;
-    cur = t;
-    if (t === 'dark') h.setAttribute('data-theme', 'dark'); else h.removeAttribute('data-theme');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0A0A0B' : '#FFFFFF');
-  }
-  function ask() { if (!queued) { queued = true; (w.requestAnimationFrame || setTimeout)(calc); } }
-  calc();
-  (w.requestAnimationFrame || setTimeout)(function () { h.classList.add('tone-ready'); });
-  w.addEventListener('scroll', ask, { passive: true });
-  w.addEventListener('resize', ask);
-  w.addEventListener('load', ask);
-})();
-
-/* Ton de page (v11b, 12/12) : chaque section porte data-tone="dark|light". Le ton actif est celui de la dernière
-   section dont le haut a passé 55 % de la hauteur d'écran ; il est posé sur <html data-theme>, et les jetons de
-   couleur (typés par @property) passent de l'un à l'autre en fondu. Le pied de page est toujours sombre :
-   dès qu'il entre à l'écran, la page le rejoint. Sans JS, la page garde le ton écrit dans le HTML. */
-(function () {
-  var d = document, h = d.documentElement, w = window;
-  var els = Array.prototype.slice.call(d.querySelectorAll('[data-tone]'));
-  var ft = d.querySelector('.ft');
-  var meta = d.querySelector('meta[name="theme-color"]');
-  if (!els.length && !ft) return;
-  var base = h.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  var cur = null, queued = false;
-  function calc() {
-    queued = false;
-    var vh = w.innerHeight || h.clientHeight, probe = vh * 0.55, t = base;
-    for (var i = 0; i < els.length; i++) {
-      if (els[i].getBoundingClientRect().top <= probe) t = els[i].getAttribute('data-tone');
-      else break;
-    }
-    if (ft && ft.getBoundingClientRect().top < vh - 40) t = 'dark';
-    if (t === cur) return;
-    cur = t;
-    if (t === 'dark') h.setAttribute('data-theme', 'dark'); else h.removeAttribute('data-theme');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0A0A0B' : '#FFFFFF');
-  }
-  function ask() { if (!queued) { queued = true; (w.requestAnimationFrame || setTimeout)(calc); } }
-  calc();
-  (w.requestAnimationFrame || setTimeout)(function () { h.classList.add('tone-ready'); });
-  w.addEventListener('scroll', ask, { passive: true });
-  w.addEventListener('resize', ask);
-  w.addEventListener('load', ask);
-})();
-
-/* Ton de page (v11b, 12/12) : chaque section porte data-tone="dark|light". Le ton actif est celui de la dernière
-   section dont le haut a passé 55 % de la hauteur d'écran ; il est posé sur <html data-theme>, et les jetons de
-   couleur (typés par @property) passent de l'un à l'autre en fondu. Le pied de page est toujours sombre :
-   dès qu'il entre à l'écran, la page le rejoint. Sans JS, la page garde le ton écrit dans le HTML. */
-(function () {
-  var d = document, h = d.documentElement, w = window;
-  var els = Array.prototype.slice.call(d.querySelectorAll('[data-tone]'));
-  var ft = d.querySelector('.ft');
-  var meta = d.querySelector('meta[name="theme-color"]');
-  if (!els.length && !ft) return;
-  var base = h.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  var cur = null, queued = false;
-  function calc() {
-    queued = false;
-    var vh = w.innerHeight || h.clientHeight, probe = vh * 0.55, t = base;
-    for (var i = 0; i < els.length; i++) {
-      if (els[i].getBoundingClientRect().top <= probe) t = els[i].getAttribute('data-tone');
-      else break;
-    }
-    if (t === cur) return;
-    cur = t;
-    if (t === 'dark') h.setAttribute('data-theme', 'dark'); else h.removeAttribute('data-theme');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0A0A0B' : '#FFFFFF');
-  }
-  function ask() { if (!queued) { queued = true; (w.requestAnimationFrame || setTimeout)(calc); } }
-  calc();
-  (w.requestAnimationFrame || setTimeout)(function () { h.classList.add('tone-ready'); });
-  w.addEventListener('scroll', ask, { passive: true });
-  w.addEventListener('resize', ask);
-  w.addEventListener('load', ask);
+  var d = document, w = window;
+  if (!('IntersectionObserver' in w) || (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var screens = [];
+  [].forEach.call(d.querySelectorAll('.dev-screen img, .demo-scene .ds-desk img'), function (img) {
+    var m = /portfolio\/(cran|gazouille|ysaure|ouvree|ondee)-accueil-desktop/.exec(img.getAttribute('src') || '');
+    if (!m) return;
+    var host = img.closest('.dev-screen, .ds-desk');
+    if (host && !host.__long) { host.__long = m[1]; screens.push(host); }
+  });
+  if (!screens.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var host = e.target, on = e.intersectionRatio >= 0.75;
+      if (on && !host.__el) {
+        var el = d.createElement('span'); el.className = 'long'; el.setAttribute('aria-hidden', 'true');
+        var pre = new Image();
+        pre.onload = function () { el.style.backgroundImage = 'url("' + pre.src + '")'; host.appendChild(el); host.__ready = true; if (host.__on) w.requestAnimationFrame(function () { el.classList.add('is-live'); }); };
+        pre.src = 'assets/portfolio/' + host.__long + '-long-900.webp';
+        host.__el = el;
+      }
+      host.__on = on;
+      if (host.__ready) host.__el.classList.toggle('is-live', on);
+    });
+  }, { threshold: [0, 0.75, 1] });
+  screens.forEach(function (s) { io.observe(s); });
 })();
