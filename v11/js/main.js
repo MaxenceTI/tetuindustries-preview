@@ -280,8 +280,8 @@
      Header compact + menu mobile
      --------------------------------------------------------- */
   var hd = d.querySelector('[data-hd]');
-  var burger = d.querySelector('.burger');
-  var nav = d.getElementById('nav');
+  var burger = d.querySelector('.menu-btn') || d.querySelector('.burger');
+  var nav = d.getElementById('menu') || d.getElementById('nav');
   var menuOpen = false;
   var lastY = 0;
 
@@ -303,6 +303,7 @@
     var label = burger.querySelector('.sr-only');
     if (label) label.textContent = open ? 'Fermer le menu' : 'Ouvrir le menu';
     nav.classList.toggle('is-open', open);
+    h.classList.toggle('menu-open', open);
     d.body.style.overflow = open ? 'hidden' : '';
     if (TI.lenis) { if (open) TI.lenis.stop(); else TI.lenis.start(); }
     if (open) {
@@ -332,7 +333,7 @@
     }
   });
   var mqMenu = w.matchMedia('(min-width: 1181px)');
-  var onDesk = function () { if (mqMenu.matches) closeMenu(false); };
+  var onDesk = function () { if (mqMenu.matches && !d.getElementById('menu')) closeMenu(false); };
   if (mqMenu.addEventListener) mqMenu.addEventListener('change', onDesk);
 
   /* ---------------------------------------------------------
@@ -676,7 +677,7 @@
 })();
 
 /* Barre CTA mobile (passe 2, 27/11) : apparaît après le premier écran, se cache sur la section finale */
-(function(){var b=document.querySelector('[data-mbar]');if(!b)return;var fin=document.querySelector('.final, #rdv');var past=false,atEnd=false;
+(function(){var b=document.querySelector('[data-mbar]');if(!b)return;var fin=document.querySelector('.final, #rdv, .foot');var past=false,atEnd=false;
 function upd(){b.classList.toggle('is-on',past&&!atEnd)}
 window.addEventListener('scroll',function(){var p=window.scrollY>window.innerHeight*0.8;if(p!==past){past=p;upd()}},{passive:true});
 if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){atEnd=e[0].isIntersecting;upd()},{threshold:0.2}).observe(fin)}})();
@@ -690,7 +691,7 @@ if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){a
 (function () {
   var d = document, h = d.documentElement, w = window;
   var els = Array.prototype.slice.call(d.querySelectorAll('[data-tone]'));
-  var ft = d.querySelector('.ft');
+  var ft = d.querySelector('.foot, .ft');
   var meta = d.querySelector('meta[name="theme-color"]');
   if (!els.length && !ft) return;
   var base = h.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -801,7 +802,7 @@ if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){a
 
 /* Barre d'appel mobile : masquée dès que le pied de page entre à l'écran (v11b) */
 (function () {
-  var ft = document.querySelector('.ft');
+  var ft = document.querySelector('.foot, .ft');
   if (!ft || !('IntersectionObserver' in window) || !document.querySelector('[data-mbar]')) return;
   new IntersectionObserver(function (e) { document.documentElement.classList.toggle('at-foot', e[0].isIntersecting); }, { threshold: 0.05 }).observe(ft);
 })();

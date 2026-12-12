@@ -36,13 +36,13 @@
   TI.scenes.push(function (mm) {
     var hero = $('[data-hero]');
     var build = $('[data-build]');
-    if (!hero || !build) return;
+    if (!build) return;
     var browser = $('[data-browser]', build);
-    var grid = $('.hero-grid', hero);
+    var grid = hero ? $('.hero-grid', hero) : null;
 
     mm.add(MQ, function (ctx) {
       var desk = ctx.conditions.desk;
-      gsap.to(grid, {
+      if (grid) gsap.to(grid, {
         yPercent: desk ? -14 : -6, opacity: desk ? 0.15 : 1, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
       });
@@ -50,9 +50,9 @@
         { rotationX: desk ? 28 : 12, y: desk ? 70 : 24, scale: desk ? 0.86 : 0.95 },
         { rotationX: 0, y: 0, scale: 1, ease: 'none',
           scrollTrigger: { trigger: build, start: 'top bottom', end: 'top top', scrub: true } });
-      var hb = $('[data-hero-browser]', hero);
+      var hb = hero ? $('[data-hero-browser]', hero) : null;
       if (hb) gsap.fromTo(hb, { rotationY: desk ? -14 : 0, rotationX: desk ? 6 : 8 }, { rotationY: 0, rotationX: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-      var hint = $('.hero-scroll', hero);
+      var hint = hero ? $('.hero-scroll', hero) : null;
       if (hint) gsap.fromTo(hint, { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '15% top', scrub: true } });
     });
   });

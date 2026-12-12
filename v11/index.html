@@ -160,7 +160,85 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hero{min-height:0;padding-bottom:clamp(64px,10vh,120px)}
 .btn-verm{background:var(--verm);color:var(--on-verm);border-color:var(--verm)}
 .btn-verm .btn-ico{background:var(--on-verm);color:var(--verm)}
-.hero-soft{margin-top:1.1rem;font-size:var(--fs-2);color:var(--ink-2)}</style>
+.hero-soft{margin-top:1.1rem;font-size:var(--fs-2);color:var(--ink-2)}
+/* v12 critique : en-tête, menu fermé, premier écran */
+.read-prog{position:fixed;left:0;top:0;z-index:95;width:100%;height:2px;background:var(--verm);transform:scaleX(var(--read,0));transform-origin:left;pointer-events:none}
+.hd2 .hd-in{gap:clamp(.5rem,1.4vw,1.2rem);padding:10px 8px}
+.hd2.is-compact .hd-in{padding:6px 6px 6px 16px}
+.hd2 .brand{margin-right:0}
+.hd2 nav{margin:0 auto 0 clamp(.4rem,2vw,2rem)}
+.hd-links{display:flex;gap:.1rem;margin:0;padding:0;list-style:none}
+.hd-links a{position:relative;display:block;padding:.55rem .8rem;font-weight:500;font-size:var(--fs-2);text-decoration:none;white-space:nowrap;color:var(--ink)}
+.hd-links a::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.32rem;height:1.5px;background:var(--verm);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
+.hd-links a:hover::after,.hd-links a.is-here::after,.hd-links a[aria-current="page"]::after{transform:scaleX(1)}
+.hd-client{font-size:var(--fs-2);font-weight:500;color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:.55rem .3rem}
+.hd-client:hover{color:var(--ink)}
+.hd2 .hd-cta{display:inline-flex}
+.menu-btn{position:relative;z-index:3;display:inline-flex;align-items:center;gap:.65rem;height:44px;padding:0 1rem 0 1.1rem;border-radius:999px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:600 var(--fs-2)/1 var(--f-body);cursor:pointer}
+.menu-btn-ico{position:relative;display:block;width:18px;height:10px}
+.menu-btn-ico i{position:absolute;left:0;right:0;height:1.5px;border-radius:2px;background:currentColor;transition:transform .45s var(--ease-out),top .45s var(--ease-out)}
+.menu-btn-ico i:first-child{top:1px}
+.menu-btn-ico i:last-child{top:8px}
+.menu-btn[aria-expanded="true"] .menu-btn-ico i{top:4.5px}
+.menu-btn[aria-expanded="true"] .menu-btn-ico i:first-child{transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .menu-btn-ico i:last-child{transform:rotate(-45deg)}
+.menu-btn .t-close,.menu-btn[aria-expanded="true"] .t-open{display:none}
+.menu-btn[aria-expanded="true"] .t-close{display:inline}
+.menu{position:fixed;inset:0;z-index:79;visibility:hidden;clip-path:inset(0 0 100% 0);background:var(--paper)}
+@media (max-width:1120px){.hd2 nav,.hd-client{display:none}.hd2 .brand{margin-right:auto}}
+@media (max-width:620px){.hd2 .hd-cta{display:none}.hd2 .hd-in{padding-inline:0}}
+
+.hero2{--peek:clamp(170px,29svh,290px);position:relative;z-index:2;background:var(--paper)}
+.hero2-pin{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.hero2-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.1svh,22px);padding:calc(var(--hd-h) + 20px) var(--gut) 26px;text-align:center}
+.hero2 .hero2-copy>*{margin:0}
+.hero2 .h1{max-width:17em;font-size:clamp(2rem,.7rem + 2.5vw + 1.7svh,4.4rem);line-height:1.04;text-wrap:balance}
+.hero2 .h1 em{white-space:nowrap}
+.hero2 .lead{max-width:35em;font-size:var(--fs-4);color:var(--ink-2);text-wrap:balance}
+.hero2 .btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.hero2-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.4rem;padding:0;list-style:none;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.hero2-facts li{display:flex;align-items:center;gap:.55rem}
+.hero2-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--verm)}
+.hero2-facts b{font-weight:400;color:var(--ink)}
+.hero2-soft{font-size:var(--fs-2);color:var(--ink-3)}
+.hero2-soft a{color:var(--ink);text-underline-offset:.2em}
+.hero2-stage{position:relative;width:100%;pointer-events:none}
+.hs{position:absolute;margin:0;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 40px 70px -40px rgba(0,0,0,.45);will-change:transform}
+.hs-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.hs-bar i{width:9px;height:9px;border-radius:50%;border:1px solid var(--ink)}
+.hs-bar i:first-child{background:var(--verm-light);border-color:var(--verm-light)}
+.hs-url{flex:1;text-align:center;font-family:var(--f-mono);font-size:11px;color:var(--ink-3);padding-right:39px}
+.hs-view{position:relative;display:block;aspect-ratio:1440/900;overflow:hidden;background:var(--paper-2)}
+.hs-view img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.hs-next{clip-path:inset(100% 0 0 0)}
+.hs-cursor,.hs-tag{opacity:0}
+@keyframes hs-in{from{opacity:0;translate:0 110px}}
+.hs{animation:hs-in 1.2s var(--ease-out) backwards}
+.hs-l{animation-delay:.12s}.hs-c{animation-delay:.02s}.hs-r{animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){.hs{animation:none}}
+@media (min-width:900px){
+  .hero2-pin{height:100svh;min-height:560px}
+  .hero2-copy{flex:none;height:calc(100% - var(--peek));padding-bottom:22px}
+  .hero2-stage{position:absolute;inset:0}
+  .hs-c{--w:min(92vw,calc((100svh - var(--hd-h) - 96px) * 1.6));z-index:3;left:50%;top:calc(var(--hd-h) + 14px);width:var(--w);margin-left:calc(var(--w) / -2);transform-origin:50% 0;transform:translateY(calc(100svh - var(--peek) - var(--hd-h) - 14px)) scale(.44)}
+  .hs-l,.hs-r{top:calc(100% - var(--peek) + 30px);width:clamp(260px,30vw,430px)}
+  .hs-l{left:max(-30px,calc(50% - 690px));transform:rotate(-5deg)}
+  .hs-r{right:max(-30px,calc(50% - 690px));transform:rotate(5deg)}
+}
+@media (max-width:899px){
+  .hero2-copy{padding-top:calc(var(--hd-h) + 34px)}
+  .hero2-stage{height:calc(86vw * .625 + 80px);margin-top:6px}
+  .hs-c{z-index:3;left:7vw;top:0;width:86vw}
+  .hs-l,.hs-r{top:54px;width:64vw}
+  .hs-l{left:-44vw;transform:rotate(-6deg)}
+  .hs-r{right:-44vw;transform:rotate(6deg)}
+  .hero2 .btn-row{width:100%;max-width:26rem}
+  .hero2 .btn-row .btn{flex:1 1 100%}
+}
+@media (min-width:900px) and (max-height:800px){.hero2 .hero2-copy{gap:12px}.hero2 .h1{font-size:clamp(2rem,.5rem + 2.3vw + 1.5svh,3.7rem)}}
+@media (min-width:900px) and (max-height:740px){.hero2{--peek:clamp(120px,22svh,170px)}.hero2 .hero2-copy{gap:10px;padding-top:calc(var(--hd-h) + 12px)}.hero2 .h1{font-size:clamp(1.9rem,.4rem + 2.1vw + 1.4svh,3.1rem)}.hero2 .lead{font-size:var(--fs-3)}.hero2 .hero-chip{display:none}}
+/* fin v12 critique */
+</style>
 <link rel="preload" href="styles.css" as="style">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
 <script src="js/css-defer.js" defer></script>
@@ -233,6 +311,7 @@ html.lenis,html.lenis body{height:auto}
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
+<script src="js/v12.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/scroll.js" defer></script>
 </head>
@@ -240,54 +319,71 @@ html.lenis,html.lenis body{height:auto}
 <a class="skip" href="#main">Aller au contenu</a>
 <div class="pt" aria-hidden="true"><i></i><i></i><i></i><span class="pt-logo"><img src="assets/logo/logo-ti-noir.svg" width="44" height="47" alt=""></span></div>
 
-<header class="hd" data-hd>
+<i class="read-prog" aria-hidden="true"></i>
+<header class="hd hd2" data-hd>
   <div class="hd-in">
     <a class="brand" href="index.html" aria-label="Tetu Industries, accueil"><img src="assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""><span>Tetu Industries</span></a>
-    <nav class="nav" id="nav" aria-label="Principal">
-      <ul>
+    <nav aria-label="Principal">
+      <ul class="hd-links">
         <li><a href="index.html#offre">Offre</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="index.html#methode">Méthode</a></li>
         <li><a href="accompagnement.html">Accompagnement</a></li>
         <li><a href="a-propos.html">À propos</a></li>
-        <li class="nav-client"><a href="espace-client/login.html">Espace client</a></li>
-        <li class="nav-cta-m"><a href="rendez-vous.html">Réserver un appel</a></li>
       </ul>
     </nav>
+    <a class="hd-client" href="espace-client/login.html">Espace client</a>
     <a class="btn btn-verm btn-sm hd-cta" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span class="sr-only">Ouvrir le menu</span><i></i><i></i></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="t-open" aria-hidden="true">Menu</span><span class="t-close" aria-hidden="true">Fermer</span><span class="menu-btn-ico" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Ouvrir le menu</span></button>
   </div>
 </header>
-
+<div class="menu" id="menu">
+  <div class="menu-in">
+    <nav aria-label="Menu complet">
+      <ul class="menu-links">
+        <li><a href="offre.html"><span class="menu-n" aria-hidden="true">01</span><span class="menu-t">Offre et prix</span><span class="menu-s">Audit 390&nbsp;€, Signature 2&nbsp;900&nbsp;€, Signature+ 3&nbsp;500&nbsp;€</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="portfolio.html"><span class="menu-n" aria-hidden="true">02</span><span class="menu-t">Portfolio</span><span class="menu-s">Une boutique en ligne et des concepts par métier</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="index.html#methode"><span class="menu-n" aria-hidden="true">03</span><span class="menu-t">Méthode</span><span class="menu-s">Six étapes, de l'appel au transfert</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="accompagnement.html"><span class="menu-n" aria-hidden="true">04</span><span class="menu-t">Accompagnement</span><span class="menu-s">190&nbsp;€ par mois, après la mise en ligne</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="a-propos.html"><span class="menu-n" aria-hidden="true">05</span><span class="menu-t">À propos</span><span class="menu-s">Qui dessine, code et vous répond</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="ma-boutique.html"><span class="menu-n" aria-hidden="true">06</span><span class="menu-t">Espace client</span><span class="menu-s">Suivre son projet, étape par étape</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      </ul>
+    </nav>
+    <div class="menu-side">
+      <p class="menu-h">À parcourir</p>
+      <ul class="menu-shops">
+        <li><a href="portfolio.html#perche"><span class="im"><img data-src="assets/perche/accueil-desktop-800.webp" width="800" height="500" alt=""></span><span><small>Réalisation</small>Perché</span></a></li>
+        <li><a href="portfolio.html#cran"><span class="im"><img data-src="assets/portfolio/cran-accueil-desktop-720.webp" width="720" height="450" alt=""></span><span><small>Concept</small>CRAN/</span></a></li>
+        <li><a href="portfolio.html#ondee"><span class="im"><img data-src="assets/portfolio/ondee-accueil-desktop-720.webp" width="720" height="450" alt=""></span><span><small>Concept</small>Ondée</span></a></li>
+      </ul>
+      <div class="menu-contact">
+        <p>Une question avant de réserver&nbsp;? <a class="mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
+        <a class="btn btn-verm" href="rendez-vous.html"><span class="btn-txt"><span>Réserver un appel</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</div><!-- /menu -->
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero" data-tone="light" aria-labelledby="hero-title" data-hero>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="chip hero-chip" data-hero-in><span class="dot" aria-hidden="true"></span>Studio Shopify indépendant · Paris</p>
+<section class="hero2" data-tone="light" aria-labelledby="hero-title" data-hero2>
+  <div class="hero2-pin">
+    <div class="hero2-copy">
+      <p class="chip hero-chip"><span class="dot" aria-hidden="true"></span>Studio Shopify indépendant · Paris</p>
       <h1 class="h1" id="hero-title">Votre boutique Shopify sur mesure, <em>en trois semaines.</em></h1>
-      <p class="lead" data-hero-in>Dessinée et codée par une seule personne, à prix fixe. Vous parlez à celui qui fait le travail, du premier appel à la mise en ligne.</p>
-      <ul class="hero-facts" data-hero-in aria-label="L'essentiel">
-        <li><b>2&nbsp;900&nbsp;€</b> Signature</li>
-        <li><b>1&nbsp;interlocuteur</b> du premier appel au transfert</li>
-        <li><b>Prix fixe</b> écrit avant de commencer</li>
-      </ul>
-      <div class="btn-row" data-hero-in>
-        <a class="btn btn-verm btn-lg" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn btn-line btn-lg" href="#construction" data-magnetic><span class="btn-txt"><span>Voir une boutique se monter</span></span></a>
+      <p class="lead">Dessinée et codée par une seule personne, à prix fixe. Vous parlez à celui qui fait le travail, du premier appel à la mise en ligne.</p>
+      <div class="btn-row">
+        <a class="btn btn-verm btn-lg" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn-line btn-lg" href="#portfolio" data-magnetic><span class="btn-txt"><span>Voir les boutiques</span></span></a>
       </div>
-      <p class="hero-soft" data-hero-in>Pas encore décidé&nbsp;? <a href="#offre">Commencez par un audit à 390&nbsp;€</a>, déduit si vous signez une refonte dans les 30&nbsp;jours.</p>
+      <ul class="hero2-facts" aria-label="L'essentiel"><li><b>Signature 2&nbsp;900&nbsp;€</b></li><li>Prix fixe écrit au devis</li><li>1 interlocuteur</li></ul>
     </div>
-    <div class="hero-visual">
-      <figure class="hero-browser" data-hero-browser data-hero-cycle>
-        <div class="hb-chrome" aria-hidden="true"><span class="br-dots"><i></i><i></i><i></i></span><span class="hb-url">perché.fr</span></div>
-        <div class="hb-view"><img src="assets/perche/accueil-desktop-800.webp" width="800" height="500" alt="Accueil de perché.fr, boutique en ligne : deux entrées, Côté chat et Côté chien." loading="eager" decoding="async"></div>
-        <figcaption class="hb-cap"><span class="hb-cote" aria-hidden="true">Perché · en ligne</span></figcaption>
-      </figure>
+    <div class="hero2-stage" aria-hidden="true">
+      <figure class="hs hs-l" data-hs-l><div class="hs-bar"><i></i><i></i><i></i><span class="hs-url">cran</span></div><div class="hs-view"><img src="assets/portfolio/cran-accueil-desktop-720.webp" width="720" height="450" alt="" decoding="async"></div></figure>
+      <figure class="hs hs-c" data-hs-c><div class="hs-bar"><i></i><i></i><i></i><span class="hs-url" data-hs-url>perché.fr</span></div><div class="hs-view"><img src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:900px) 60vw, 86vw" width="1440" height="900" alt="" decoding="async" fetchpriority="high"><img class="hs-next" data-hs-next src="assets/perche/collection-desktop.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"><span class="hs-cursor" data-hs-cursor><svg viewBox="0 0 26 26"><path d="M4 3l6.2 18 2.7-7.4L20.5 11z" fill="#0A0A0B" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div><span class="hs-tag" data-hs-tag><i></i><span><b>Perché</b>, une boutique en ligne que je gère au quotidien</span></span></figure>
+      <figure class="hs hs-r" data-hs-r><div class="hs-bar"><i></i><i></i><i></i><span class="hs-url">gazouille</span></div><div class="hs-view"><img src="assets/portfolio/gazouille-accueil-desktop-720.webp" width="720" height="450" alt="" decoding="async"></div></figure>
     </div>
   </div>
-  <p class="hero-scroll" aria-hidden="true"><span>Faites défiler&nbsp;: la boutique se monte</span><i></i></p>
 </section>
 
 <!-- ============ REPÈRES DE CONFIANCE ============ -->
@@ -304,111 +400,81 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- ============ SCÈNE 4 : PORTFOLIO ============ -->
-<section class="work" data-tone="light" id="portfolio" aria-labelledby="work-title" data-work>
-  <div class="work-pin">
-    <div class="wrap work-head">
+<section class="pf" data-tone="light" id="portfolio" aria-labelledby="work-title" data-pf>
+  <div class="wrap">
+    <div class="pf-head">
       <div>
         <p class="kicker">Portfolio</p>
         <h2 class="h2" id="work-title" data-split>Une boutique en ligne. <em>Cinq concepts.</em></h2>
       </div>
-      <div class="work-side">
-        <p>Perché est en ligne, je la gère avec un associé. Les cinq autres sont des concepts&nbsp;: cinq métiers, cinq directions, à parcourir comme un visiteur.</p>
-        <p class="work-count" aria-hidden="true"><b data-work-n>01</b> / 06</p>
-        <div class="work-nav"><button class="work-btn" type="button" data-work-prev aria-controls="work-vp"><span aria-hidden="true">←</span><span class="sr-only">Projet précédent</span></button><button class="work-btn" type="button" data-work-next aria-controls="work-vp"><span aria-hidden="true">→</span><span class="sr-only">Projet suivant</span></button></div>
-      </div>
+      <p>Perché est en ligne, je la gère avec un associé. Les autres sont des concepts&nbsp;: un métier et une façon de vendre à chaque fois, à parcourir comme un visiteur.</p>
     </div>
-    <div class="work-viewport" id="work-vp" data-work-vp tabindex="0" role="region" aria-label="Projets, défilement horizontal. Flèches gauche et droite pour changer de projet." aria-describedby="work-help">
-      <p class="sr-only" id="work-help">Utilisez les flèches gauche et droite, ou les boutons précédent et suivant.</p>
-      <ul class="work-track" data-work-track>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><img src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Accueil de perché.fr sur ordinateur : deux entrées, Côté chat et Côté chien." loading="lazy" decoding="async"></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><img src="assets/perche/accueil-mobile.webp" srcset="assets/perche/accueil-mobile-360.webp 360w, assets/perche/accueil-mobile.webp 780w" sizes="(min-width:900px) 9vw, 22vw" width="780" height="1688" alt="Accueil de perché.fr sur mobile." loading="lazy" decoding="async"></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">01</span>
-            <p class="dock-tag is-real">Réalisation · en ligne</p>
-            <h3>Perché</h3>
-            <p>Mobilier et accessoires pour chats et chiens, géré avec un associé. Deux univers dès l'accueil, un mobile qui reste lisible.</p>
-            <a class="link-arrow" href="portfolio.html#perche" data-cursor="Lire">Lire le cas Perché</a>
-          </div>
-        </li>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/cran-accueil-desktop-720.avif 720w, assets/portfolio/cran-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/cran-accueil-desktop-720.webp 720w, assets/portfolio/cran-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/cran-accueil-desktop-1440.webp" srcset="assets/portfolio/cran-accueil-desktop-720.webp 720w, assets/portfolio/cran-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique CRAN/ : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/cran-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/cran-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/cran-accueil-mobile-390.webp" srcset="assets/portfolio/cran-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique CRAN/ : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">02</span>
-            <p class="dock-tag">Concept</p>
-            <h3>CRAN/</h3>
-            <p>Streetwear lourd vendu en drops numérotés&nbsp;: compte à rebours avant le drop, archive, manifeste.</p>
-            <a class="link-arrow" href="portfolio.html#cran" data-cursor="Voir">Le détail de CRAN/</a>
-            <a class="btn btn-ink btn-sm site-link" href="boutiques/cran/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> CRAN/ (nouvel onglet)</span></span></span></a>
-          </div>
-        </li>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/gazouille-accueil-desktop-720.avif 720w, assets/portfolio/gazouille-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/gazouille-accueil-desktop-720.webp 720w, assets/portfolio/gazouille-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/gazouille-accueil-desktop-1440.webp" srcset="assets/portfolio/gazouille-accueil-desktop-720.webp 720w, assets/portfolio/gazouille-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Gazouille : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/gazouille-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/gazouille-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/gazouille-accueil-mobile-390.webp" srcset="assets/portfolio/gazouille-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Gazouille : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">03</span>
-            <p class="dock-tag">Concept</p>
-            <h3>Gazouille</h3>
-            <p>Boissons pétillantes peu sucrées&nbsp;: box à composer canette par canette, packs avec prix à l'unité, passage à l'abonnement.</p>
-            <a class="link-arrow" href="portfolio.html#gazouille" data-cursor="Voir">Le détail de Gazouille</a>
-            <a class="btn btn-ink btn-sm site-link" href="boutiques/gazouille/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Gazouille (nouvel onglet)</span></span></span></a>
-          </div>
-        </li>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/ysaure-accueil-desktop-720.avif 720w, assets/portfolio/ysaure-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/ysaure-accueil-desktop-720.webp 720w, assets/portfolio/ysaure-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/ysaure-accueil-desktop-1440.webp" srcset="assets/portfolio/ysaure-accueil-desktop-720.webp 720w, assets/portfolio/ysaure-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Ysaure : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/ysaure-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/ysaure-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/ysaure-accueil-mobile-390.webp" srcset="assets/portfolio/ysaure-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Ysaure : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">04</span>
-            <p class="dock-tag">Concept</p>
-            <h3>Ysaure</h3>
-            <p>Joaillerie fine, ton éditorial&nbsp;: métaux et tailles en boutons, gravure avec aperçu, guide des tailles.</p>
-            <a class="link-arrow" href="portfolio.html#ysaure" data-cursor="Voir">Le détail d'Ysaure</a>
-            <a class="btn btn-ink btn-sm site-link" href="boutiques/ysaure/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Ysaure (nouvel onglet)</span></span></span></a>
-          </div>
-        </li>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/ouvree-accueil-desktop-720.avif 720w, assets/portfolio/ouvree-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/ouvree-accueil-desktop-720.webp 720w, assets/portfolio/ouvree-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/ouvree-accueil-desktop-1440.webp" srcset="assets/portfolio/ouvree-accueil-desktop-720.webp 720w, assets/portfolio/ouvree-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Ouvrée : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/ouvree-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/ouvree-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/ouvree-accueil-mobile-390.webp" srcset="assets/portfolio/ouvree-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Ouvrée : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">05</span>
-            <p class="dock-tag">Concept</p>
-            <h3>Ouvrée</h3>
-            <p>Céramique et lin, ton magazine&nbsp;: méga-menu par pièce de la maison, cotes dessinées sur la fiche, service à assortir, vraie page panier.</p>
-            <a class="link-arrow" href="portfolio.html#ouvree" data-cursor="Voir">Le détail d'Ouvrée</a>
-            <a class="btn btn-ink btn-sm site-link" href="boutiques/ouvree/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Ouvrée (nouvel onglet)</span></span></span></a>
-          </div>
-        </li>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/ondee-accueil-desktop-720.avif 720w, assets/portfolio/ondee-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/ondee-accueil-desktop-720.webp 720w, assets/portfolio/ondee-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/ondee-accueil-desktop-1440.webp" srcset="assets/portfolio/ondee-accueil-desktop-720.webp 720w, assets/portfolio/ondee-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Ondée : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/ondee-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/ondee-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/ondee-accueil-mobile-390.webp" srcset="assets/portfolio/ondee-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Ondée : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">06</span>
-            <p class="dock-tag">Concept</p>
-            <h3>Ondée</h3>
-            <p>Soins corps et visage&nbsp;: quiz pour trouver son rituel, achat unique ou abonnement, coffrets.</p>
-            <a class="link-arrow" href="portfolio.html#ondee" data-cursor="Voir">Le détail d'Ondée</a>
-            <a class="btn btn-ink btn-sm site-link" href="boutiques/ondee/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Ondée (nouvel onglet)</span></span></span></a>
-          </div>
-        </li>
-      </ul>
+    <div class="pf-filters" role="group" aria-label="Filtrer par type de boutique" data-pf-filters>
+      <button class="pf-f" type="button" aria-pressed="true" data-pf-f="*">Toutes <sup>6</sup></button>
+      <button class="pf-f" type="button" aria-pressed="false" data-pf-f="catalogue">Grand catalogue <sup>2</sup></button>
+      <button class="pf-f" type="button" aria-pressed="false" data-pf-f="edition">Édition limitée <sup>1</sup></button>
+      <button class="pf-f" type="button" aria-pressed="false" data-pf-f="abonnement">Abonnement <sup>2</sup></button>
+      <button class="pf-f" type="button" aria-pressed="false" data-pf-f="personnalisation">Personnalisation <sup>1</sup></button>
     </div>
+    <ul class="pf-grid" data-pf-grid>
+      <li class="pf-card is-xl" data-pf-card data-types="realisation catalogue" style="view-transition-name:pf-perche">
+        <a class="pf-shot" href="portfolio.html#perche" data-cursor="Lire" aria-label="Perché : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>perché.fr</em></span><span class="pf-view"><img class="cover" src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:1000px) 56vw, 92vw" width="1440" height="900" alt="Accueil de perché.fr : deux entrées, Côté chat et Côté chien." loading="lazy" decoding="async"><img class="alt" src="assets/perche/collection-desktop.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="pf-go" aria-hidden="true">Le détail →</span></a>
+        <div class="pf-meta">
+          <p class="pf-tag is-real"><b>Réalisation · en ligne</b><span>Animalerie</span></p>
+          <h3><a href="portfolio.html#perche">Perché</a></h3>
+          <a class="pf-open" href="portfolio.html#perche">Lire le cas</a>
+          <p class="pf-desc">Mobilier et accessoires pour chats et chiens, une boutique que je gère au quotidien avec un associé. Deux univers dès l'accueil, un mobile qui reste lisible.</p>
+        </div>
+      </li>
+      <li class="pf-card" data-pf-card data-types="edition" style="view-transition-name:pf-cran">
+        <a class="pf-shot" href="portfolio.html#cran" data-cursor="Voir" aria-label="CRAN/ : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>cran</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/cran-long-900.webp" width="900" height="3375" alt="Boutique CRAN/ : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-go" aria-hidden="true">Le détail →</span></a>
+        <div class="pf-meta">
+          <p class="pf-tag"><b>Concept · Mode</b><span>Drops numérotés</span></p>
+          <h3><a href="portfolio.html#cran">CRAN/</a></h3>
+          <a class="pf-open" href="boutiques/cran/index.html" target="_blank" rel="noopener">Visiter<span class="sr-only"> la boutique CRAN/ (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+          <p class="pf-desc">Streetwear lourd vendu en drops numérotés&nbsp;: compte à rebours avant le drop, archive, manifeste.</p>
+        </div>
+      </li>
+      <li class="pf-card" data-pf-card data-types="abonnement" style="view-transition-name:pf-gazouille">
+        <a class="pf-shot" href="portfolio.html#gazouille" data-cursor="Voir" aria-label="Gazouille : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>gazouille</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/gazouille-long-900.webp" width="900" height="3375" alt="Boutique Gazouille : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-go" aria-hidden="true">Le détail →</span></a>
+        <div class="pf-meta">
+          <p class="pf-tag"><b>Concept · Boissons</b><span>Box à composer</span></p>
+          <h3><a href="portfolio.html#gazouille">Gazouille</a></h3>
+          <a class="pf-open" href="boutiques/gazouille/index.html" target="_blank" rel="noopener">Visiter<span class="sr-only"> la boutique Gazouille (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+          <p class="pf-desc">Boissons pétillantes peu sucrées&nbsp;: box à composer canette par canette, prix à l'unité, passage à l'abonnement.</p>
+        </div>
+      </li>
+      <li class="pf-card" data-pf-card data-types="personnalisation" style="view-transition-name:pf-ysaure">
+        <a class="pf-shot" href="portfolio.html#ysaure" data-cursor="Voir" aria-label="Ysaure : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ysaure</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/ysaure-long-900.webp" width="900" height="3375" alt="Boutique Ysaure : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-go" aria-hidden="true">Le détail →</span></a>
+        <div class="pf-meta">
+          <p class="pf-tag"><b>Concept · Joaillerie</b><span>Gravure avec aperçu</span></p>
+          <h3><a href="portfolio.html#ysaure">Ysaure</a></h3>
+          <a class="pf-open" href="boutiques/ysaure/index.html" target="_blank" rel="noopener">Visiter<span class="sr-only"> la boutique Ysaure (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+          <p class="pf-desc">Joaillerie fine, ton éditorial&nbsp;: métaux et tailles en boutons, gravure avec aperçu, guide des tailles.</p>
+        </div>
+      </li>
+      <li class="pf-card is-l" data-pf-card data-types="catalogue" style="view-transition-name:pf-ouvree">
+        <a class="pf-shot" href="portfolio.html#ouvree" data-cursor="Voir" aria-label="Ouvrée : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ouvree</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/ouvree-long-900.webp" width="900" height="3375" alt="Boutique Ouvrée : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-go" aria-hidden="true">Le détail →</span></a>
+        <div class="pf-meta">
+          <p class="pf-tag"><b>Concept · Maison</b><span>Méga-menu par pièce</span></p>
+          <h3><a href="portfolio.html#ouvree">Ouvrée</a></h3>
+          <a class="pf-open" href="boutiques/ouvree/index.html" target="_blank" rel="noopener">Visiter<span class="sr-only"> la boutique Ouvrée (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+          <p class="pf-desc">Céramique et lin, ton magazine&nbsp;: méga-menu par pièce de la maison, cotes dessinées sur la fiche, service à assortir.</p>
+        </div>
+      </li>
+      <li class="pf-card is-l" data-pf-card data-types="abonnement" style="view-transition-name:pf-ondee">
+        <a class="pf-shot" href="portfolio.html#ondee" data-cursor="Voir" aria-label="Ondée : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ondee</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/ondee-long-900.webp" width="900" height="3375" alt="Boutique Ondée : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-go" aria-hidden="true">Le détail →</span></a>
+        <div class="pf-meta">
+          <p class="pf-tag"><b>Concept · Cosmétique</b><span>Quiz de rituel</span></p>
+          <h3><a href="portfolio.html#ondee">Ondée</a></h3>
+          <a class="pf-open" href="boutiques/ondee/index.html" target="_blank" rel="noopener">Visiter<span class="sr-only"> la boutique Ondée (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+          <p class="pf-desc">Soins corps et visage&nbsp;: quiz pour trouver son rituel, achat unique ou abonnement, coffrets.</p>
+        </div>
+      </li>
+    </ul>
+    <div class="pf-foot"><p><b>Votre métier n'y est pas&nbsp;?</b> C'est normal&nbsp;: chaque boutique est dessinée pour ce que vous vendez. Montrez-moi vos produits, je vous dis comment je m'y prendrais.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Parler de ma boutique</span></span></a></div>
   </div>
 </section>
-
-<div class="scene-cta"><div class="wrap scene-cta-in"><p><b>La prochaine réalisation pourrait être la vôtre.</b> 30&nbsp;minutes pour en parler, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Parler d'une boutique comme celles-ci</span></span></a></div></div>
 
 <!-- ============ SCÈNE 1 : CONSTRUCTION ============ -->
 <section class="build" data-tone="light" id="construction" aria-labelledby="build-title" data-build>
@@ -592,26 +658,74 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- ============ SCÈNE 3 : MÉTHODE ============ -->
-<section class="method" data-tone="light" id="methode" aria-labelledby="method-title" data-method>
-  <div class="method-pin">
-    <div class="wrap method-head">
-      <div>
-        <p class="kicker">Méthode</p>
-        <h2 class="h2" id="method-title" data-split>Six étapes, de l'appel au transfert.</h2>
+<section class="meth" data-tone="light" id="methode" aria-labelledby="method-title" data-meth>
+  <div class="wrap meth-grid">
+    <div class="meth-side">
+      <p class="kicker">Méthode</p>
+      <h2 class="h2" id="method-title" data-split>Six étapes, de l'appel au transfert.</h2>
+      <p class="meth-meta">Signature&nbsp;: 3&nbsp;semaines. Signature+&nbsp;: 4&nbsp;semaines. Délais comptés à partir du devis signé et des contenus reçus.</p>
+      <div class="meth-count" aria-hidden="true">
+        <span class="meth-num"><b data-meth-n><span>0<i>1</i></span><span>0<i>2</i></span><span>0<i>3</i></span><span>0<i>4</i></span><span>0<i>5</i></span><span>0<i>6</i></span></b></span>
+        <span class="meth-now"><span class="meth-of">Étape en cours, sur 06</span><span class="meth-name" data-meth-name>Échange</span></span>
+        <span class="meth-bar"><i data-meth-bar></i></span>
       </div>
-      <p class="method-meta">Signature&nbsp;: 3&nbsp;semaines. Signature+&nbsp;: 4&nbsp;semaines. Délais comptés à partir du devis signé et des contenus reçus.</p>
     </div>
-    <div class="method-viewport" data-method-vp tabindex="0" role="region" aria-label="Les six étapes de la méthode">
-      <div class="method-rail" aria-hidden="true"><i data-method-rail></i><b data-method-dot></b></div>
-      <ol class="method-track" data-method-track>
-        <li class="step s1"><span class="step-n" aria-hidden="true">01</span><h3>Échange</h3><p>Un appel de 30&nbsp;minutes, gratuit et sans engagement. Vous me montrez vos produits, je vous dis comment je m'y prendrais.</p><p class="step-out"><span>Vous repartez avec</span>une première idée du périmètre.</p></li>
-        <li class="step s2"><span class="step-n" aria-hidden="true">02</span><h3>Cadrage et devis</h3><p>J'écris ce qui sera fait, page par page. Le prix est fixe et annoncé au devis.</p><p class="step-out"><span>Vous recevez</span>un devis à prix fixe, périmètre écrit.</p></li>
-        <li class="step s3"><span class="step-n" aria-hidden="true">03</span><h3>Design</h3><p>Je dessine l'accueil et une fiche produit. Deux allers-retours de retouches sont inclus, et rien n'est codé avant votre accord.</p><p class="step-out"><span>Vous recevez</span>les maquettes, à valider par e-mail depuis votre espace client.</p></li>
-        <li class="step s4"><span class="step-n" aria-hidden="true">04</span><h3>Intégration Shopify</h3><p>Je code le thème sur mesure, jusqu'à 8&nbsp;modèles de page en Signature. Votre boutique actuelle reste en ligne pendant ce temps.</p><p class="step-out"><span>Vous recevez</span>un lien de prévisualisation.</p></li>
-        <li class="step s5"><span class="step-n" aria-hidden="true">05</span><h3>Tests ensemble</h3><p>Nous testons ensemble le parcours d'achat, sur ordinateur et sur mobile.</p><p class="step-out"><span>Vous recevez</span>une liste de contrôle, corrections tracées.</p></li>
-        <li class="step s6"><span class="step-n" aria-hidden="true">06</span><h3>Mise en ligne et transfert</h3><p>Je publie. La boutique est remise à votre nom&nbsp;; mon invitation collaborateur Shopify est retirée ensuite.</p><p class="step-out"><span>Vous gardez</span>une boutique à votre nom, 1&nbsp;h de formation en visio et 30&nbsp;jours de support après la mise en ligne.</p></li>
-      </ol>
-    </div>
+    <ol class="meth-list">
+      <li class="mstep" data-mstep data-name="Échange">
+        <div class="mstep-ico" aria-hidden="true"><svg viewBox="0 0 38 38"><path pathLength="1" d="M6 9a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H17l-7 6v-6H9a3 3 0 0 1-3-3z"/><path pathLength="1" d="M13 13h12"/><path pathLength="1" d="M13 18h8"/></svg></div>
+        <div>
+          <p class="mstep-k">Étape 01</p>
+          <h3>Échange</h3>
+          <p>Un appel de 30&nbsp;minutes, gratuit et sans engagement. Vous me montrez vos produits, je vous dis comment je m'y prendrais.</p>
+          <dl class="mstep-dl"><div><dt>Vous repartez avec</dt><dd>Une première idée du périmètre.</dd></div><div><dt>Votre part</dt><dd>30&nbsp;minutes de votre temps.</dd></div></dl>
+        </div>
+      </li>
+      <li class="mstep" data-mstep data-name="Cadrage et devis">
+        <div class="mstep-ico" aria-hidden="true"><svg viewBox="0 0 38 38"><path pathLength="1" d="M10 4h13l6 6v22a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path pathLength="1" d="M23 4v6h6"/><path pathLength="1" d="M13 17h11"/><path pathLength="1" d="M13 22h7"/><path pathLength="1" d="M13 28l2.5 2.5L20 26"/></svg></div>
+        <div>
+          <p class="mstep-k">Étape 02</p>
+          <h3>Cadrage et devis</h3>
+          <p>J'écris ce qui sera fait, page par page. Le prix est fixe et annoncé au devis.</p>
+          <dl class="mstep-dl"><div><dt>Vous recevez</dt><dd>Un devis à prix fixe, périmètre écrit.</dd></div><div><dt>Votre part</dt><dd>Relire le devis, puis le signer.</dd></div></dl>
+        </div>
+      </li>
+      <li class="mstep" data-mstep data-name="Design">
+        <div class="mstep-ico" aria-hidden="true"><svg viewBox="0 0 38 38"><path pathLength="1" d="M5 7h28v24H5z"/><path pathLength="1" d="M5 13h28"/><path pathLength="1" d="M10 18h10v9H10z"/><path pathLength="1" d="M24 18h5"/><path pathLength="1" d="M24 22.5h5"/><path pathLength="1" d="M24 27h3"/></svg></div>
+        <div>
+          <p class="mstep-k">Étape 03</p>
+          <h3>Design</h3>
+          <p>Je dessine l'accueil et une fiche produit. Deux allers-retours de retouches sont inclus, et rien n'est codé avant votre accord.</p>
+          <dl class="mstep-dl"><div><dt>Vous recevez</dt><dd>Les maquettes, dans votre espace client.</dd></div><div><dt>Votre part</dt><dd>Me dire ce qui vous plaît, et ce qui ne vous plaît pas.</dd></div></dl>
+        </div>
+      </li>
+      <li class="mstep" data-mstep data-name="Intégration Shopify">
+        <div class="mstep-ico" aria-hidden="true"><svg viewBox="0 0 38 38"><path pathLength="1" d="M5 7h28v24H5z"/><path pathLength="1" d="M5 13h28"/><path pathLength="1" d="M15 18l-4 4 4 4"/><path pathLength="1" d="M23 18l4 4-4 4"/><path pathLength="1" d="M20.5 17l-3 10"/></svg></div>
+        <div>
+          <p class="mstep-k">Étape 04</p>
+          <h3>Intégration Shopify</h3>
+          <p>Je code le thème sur mesure, jusqu'à 8&nbsp;modèles de page en Signature. Votre boutique actuelle reste en ligne pendant ce temps.</p>
+          <dl class="mstep-dl"><div><dt>Vous recevez</dt><dd>Un lien de prévisualisation.</dd></div><div><dt>Votre part</dt><dd>Rien, vous continuez à vendre.</dd></div></dl>
+        </div>
+      </li>
+      <li class="mstep" data-mstep data-name="Tests ensemble">
+        <div class="mstep-ico" aria-hidden="true"><svg viewBox="0 0 38 38"><path pathLength="1" d="M7 9l2.5 2.5L14 7"/><path pathLength="1" d="M19 9.5h12"/><path pathLength="1" d="M7 18.5l2.5 2.5L14 16.5"/><path pathLength="1" d="M19 19h12"/><path pathLength="1" d="M7 28l2.5 2.5L14 26"/><path pathLength="1" d="M19 28.5h8"/></svg></div>
+        <div>
+          <p class="mstep-k">Étape 05</p>
+          <h3>Tests ensemble</h3>
+          <p>Nous testons ensemble le parcours d'achat, sur ordinateur et sur mobile.</p>
+          <dl class="mstep-dl"><div><dt>Vous recevez</dt><dd>Une liste de contrôle, corrections tracées.</dd></div><div><dt>Votre part</dt><dd>Tester le parcours d'achat avec moi.</dd></div></dl>
+        </div>
+      </li>
+      <li class="mstep" data-mstep data-name="Mise en ligne et transfert">
+        <div class="mstep-ico" aria-hidden="true"><svg viewBox="0 0 38 38"><path pathLength="1" d="M13 16a7 7 0 1 1 0 6"/><path pathLength="1" d="M19.5 19H34"/><path pathLength="1" d="M29 19v5"/><path pathLength="1" d="M34 19v4"/><path pathLength="1" d="M11.5 19h.01"/></svg></div>
+        <div>
+          <p class="mstep-k">Étape 06</p>
+          <h3>Mise en ligne et transfert</h3>
+          <p>Je publie. La boutique est remise à votre nom&nbsp;; mon invitation collaborateur Shopify est retirée ensuite.</p>
+          <dl class="mstep-dl"><div><dt>Vous gardez</dt><dd>Une boutique à votre nom et 30&nbsp;jours de support.</dd></div><div><dt>Votre part</dt><dd>1&nbsp;h de formation en visio.</dd></div></dl>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -750,44 +864,40 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<!-- ============ CTA ============ -->
-<section class="final" data-tone="light" id="rdv" aria-labelledby="final-title">
-  <div class="final-band" aria-hidden="true"><div class="final-marq" data-marquee><span>Réserver un appel</span><span>✺</span><span>30 minutes</span><span>✺</span><span>Gratuit, sans engagement</span><span>✺</span><span>Réserver un appel</span><span>✺</span><span>30 minutes</span><span>✺</span><span>Gratuit, sans engagement</span><span>✺</span></div></div>
-  <div class="wrap final-grid">
-    <div>
-      <p class="kicker">Prendre rendez-vous</p>
-      <h2 class="h2 final-h" id="final-title" data-split>30 minutes pour savoir si on travaille <em>ensemble.</em></h2>
-    </div>
-    <div class="final-side">
-      <ul class="final-info" aria-label="Le rendez-vous en bref">
-        <li><span>Quand</span>Du lundi au samedi&nbsp;: 9&nbsp;h&nbsp;–&nbsp;13&nbsp;h en semaine, 10&nbsp;h&nbsp;–&nbsp;12&nbsp;h le samedi</li>
-        <li><span>Durée</span>30&nbsp;minutes</li>
-        <li><span>Prix</span>Gratuit, sans engagement</li>
-        <li><span>Avec qui</span>Avec moi, la personne qui fera le travail</li>
-      </ul>
-      <a class="btn-round" href="rendez-vous.html" data-magnetic data-cursor="Appel"><span>Réserver<br>un appel</span></a>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<footer class="ft">
-  <div class="wrap ft-grid">
-    <div class="ft-id">
-      <p class="ft-brand"><img src="assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt="" loading="lazy" decoding="async">Tetu Industries</p>
-      <p class="ft-legal">TETU Industries · Maxence Tetu, entrepreneur individuel (EI), micro-entreprise.<br>SIRET 993&nbsp;357&nbsp;805&nbsp;00015<br>61 rue de Lyon, 75012 Paris</p>
-      <p class="ft-contact">E-mail&nbsp;: <a class="ft-mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a><br><a class="ft-rdv" href="rendez-vous.html">Prendre rendez-vous</a></p>
+<footer class="foot">
+  <div class="wrap foot-cta" id="rdv">
+    <h2>Une boutique à lancer&nbsp;? <em>Parlons-en 30&nbsp;minutes.</em></h2>
+    <div class="foot-cta-side">
+      <a class="btn btn-verm btn-lg" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <p>Gratuit, sans engagement. Avec moi, la personne qui fera le travail.</p>
     </div>
-    <nav class="ft-col" aria-label="Le site, pied de page">
-      <p class="ft-h">Le site</p>
-      <ul><li><a href="index.html#offre">Offre et prix</a></li><li><a href="offre.html">Les offres en détail</a></li><li><a href="accompagnement.html">Accompagnement</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="ma-boutique.html">Espace client</a></li><li><a href="rendez-vous.html">Réserver un appel</a></li></ul>
+  </div>
+  <div class="wrap foot-grid">
+    <div class="foot-id">
+      <p class="foot-brand"><img src="assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt="" loading="lazy" decoding="async">Tetu Industries</p>
+      <p>TETU Industries · Maxence Tetu, entrepreneur individuel (EI), micro-entreprise.<br>SIRET 993&nbsp;357&nbsp;805&nbsp;00015<br>61 rue de Lyon, 75012 Paris</p>
+      <p><a class="mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
+    </div>
+    <nav class="foot-col" aria-label="Le studio, pied de page">
+      <p class="foot-h">Le studio</p>
+      <ul><li><a href="index.html#offre">Offre et prix</a></li><li><a href="offre.html">Les offres en détail</a></li><li><a href="index.html#methode">Méthode</a></li><li><a href="accompagnement.html">Accompagnement</a></li><li><a href="a-propos.html">À propos</a></li></ul>
     </nav>
-    <nav class="ft-col" aria-label="Informations légales">
-      <p class="ft-h">Informations légales</p>
+    <nav class="foot-col" aria-label="Voir, pied de page">
+      <p class="foot-h">Voir</p>
+      <ul><li><a href="portfolio.html">Portfolio</a></li><li><a href="portfolio.html#perche">Le cas Perché</a></li><li><a href="ma-boutique.html">Espace client</a></li><li><a href="rendez-vous.html">Réserver un appel</a></li></ul>
+    </nav>
+    <nav class="foot-col" aria-label="Informations légales, pied de page">
+      <p class="foot-h">Informations légales</p>
       <ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">CGV prestations</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
-      <p class="ft-small">TVA non applicable, art. 293 B du CGI.</p>
+      <p class="foot-small">TVA non applicable, art. 293 B du CGI.</p>
     </nav>
+  </div>
+  <div class="foot-word" aria-hidden="true" data-foot-word><svg viewBox="0 0 1000 88" role="presentation" focusable="false"><text x="0" y="81" font-size="105.5" textLength="1000" lengthAdjust="spacingAndGlyphs">Tetu Industries</text></svg></div>
+  <div class="wrap foot-end">
+    <p>© 2026 Tetu Industries. Site dessiné et codé à Paris.</p>
+    <a class="foot-top" href="#main">Haut de page <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 <div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span class="c-label"></span></i></div>
