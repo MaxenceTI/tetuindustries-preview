@@ -1,13 +1,258 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-fixe="avant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; script-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0;url=login.html">
-<title>Espace client (aperçu) — Tetu Industries</title>
+<title>Avancement · Espace client · Tetu Industries</title>
 <link rel="icon" href="../assets/logos/favicon.png">
+<link rel="preload" href="../assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="tete.js"></script>
 </head>
-<body><p><a href="login.html">Voir l'espace client</a></p></body>
+<body data-page="avancement">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="app">
+
+<header class="barre">
+  <a class="marque" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="24" height="26" alt="Tetu Industries, accueil de l'espace client"></a>
+  <p class="barre-t"><b>Ondée</b><span class="avant" data-etape-court>Étape&nbsp;3&nbsp;sur&nbsp;6 · Design</span><span class="apres">En ligne depuis le 17&nbsp;déc.</span></p>
+  <a class="pastille" href="#menu" data-menu>Démonstration</a>
+</header>
+
+<aside class="cote" id="menu" aria-label="Menu de l'espace client">
+  <div class="cote-tete">
+    <a class="marque" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="26" height="28" alt="Tetu Industries"><span>Espace client</span></a>
+    <button class="fermer js-seul" type="button" data-menu-fermer aria-label="Fermer le menu"><span class="ic ic-close ic-s" aria-hidden="true"></span></button>
+  </div>
+  <div class="projet">
+    <span class="projet-m" aria-hidden="true">o</span>
+    <p class="projet-n">Ondée</p>
+    <p class="projet-meta"><span class="avant">Signature · <span data-etape-court-s>étape&nbsp;3&nbsp;sur&nbsp;6</span></span><span class="apres">Signature · en ligne</span></p>
+  </div>
+  <nav aria-label="Rubriques">
+    <ul class="nav">
+      <li class="avant"><a href="index.html" aria-current="page"><span class="ic ic-flag" aria-hidden="true"></span><span>Avancement</span></a></li>
+      <li class="apres"><a href="boutique.html"><span class="ic ic-shop" aria-hidden="true"></span><span>Ma boutique</span></a></li>
+      <li class="avant"><a href="retouches.html"><span class="ic ic-image" aria-hidden="true"></span><span>Maquettes</span><span class="badge" data-badge="maquettes"><span data-n>1</span><span class="sr"> à valider</span></span></a></li>
+      <li class="apres"><a href="retouches.html"><span class="ic ic-pencil" aria-hidden="true"></span><span>Retouches</span></a></li>
+      <li class="avant"><a href="contenus.html"><span class="ic ic-folder" aria-hidden="true"></span><span>Contenus</span><span class="badge" data-badge="contenus"><span data-n>2</span><span class="sr"> à envoyer</span></span></a></li>
+      <li class="apres"><a href="recommander.html"><span class="ic ic-gift" aria-hidden="true"></span><span>Parrainage et avis</span></a></li>
+      <li><a href="factures.html"><span class="ic ic-file" aria-hidden="true"></span><span>Documents</span></a></li>
+      <li><a href="messages.html"><span class="ic ic-message" aria-hidden="true"></span><span>Messages</span><span class="badge avant" data-badge="messages"><span data-n>1</span><span class="sr"> non lu</span></span></a></li>
+      <li><a href="appel.html"><span class="ic ic-calendar" aria-hidden="true"></span><span>Rendez-vous</span></a></li>
+    </ul>
+  </nav>
+  <div class="cote-bas">
+    <div class="demo">
+      <p class="demo-t"><span class="pastille">Démonstration</span></p>
+      <p>Ondée est un projet fictif. Rien n'est envoyé ni enregistré.</p>
+      <a class="bascule" href="boutique.html" data-bascule><span class="bascule-piste" aria-hidden="true"><span class="bascule-pouce"></span></span><span>Voir l'espace après la mise en ligne</span></a>
+      <a class="btn btn-verm btn-s" href="../rendez-vous.html">Réserver un appel</a>
+    </div>
+    <ul class="sortie">
+      <li><a href="../index.html"><span class="ic ic-back" aria-hidden="true"></span>Retour au site</a></li>
+      <li><a href="login.html"><span class="ic ic-logout" aria-hidden="true"></span>Se déconnecter</a></li>
+      <li class="js-seul"><button type="button" data-reset><span class="ic ic-refresh" aria-hidden="true"></span>Recommencer</button></li>
+    </ul>
+  </div>
+</aside>
+
+<main class="main" id="contenu" tabindex="-1">
+<div class="in">
+<header class="tete">
+  <p class="sur">Avancement</p>
+  <h1>Bonjour Camille. <em>Voici où en est votre boutique.</em></h1>
+  <p class="tete-meta">Mis à jour par Maxence le lundi 7&nbsp;décembre 2026 à 9&nbsp;h&nbsp;20.</p>
+</header>
+
+<section class="etat" aria-labelledby="t-etat">
+  <div class="etat-haut">
+    <div class="etat-etape">
+      <p class="lib"><span class="pt-vif" aria-hidden="true"></span><span data-etape-lib>Étape&nbsp;3&nbsp;sur&nbsp;6</span></p>
+      <h2 id="t-etat" data-etape-nom>Design</h2>
+      <p class="etat-txt" data-resume>L'accueil est validé et déjà intégré. Il reste la maquette de la fiche produit&nbsp;: je la code dès que j'ai votre accord.</p>
+      <p class="tour" data-tour>Prochaine action de votre côté</p>
+    </div>
+    <div class="etat-date">
+      <p class="lib">Mise en ligne prévue</p>
+      <p class="jours">dans <b>10</b> jours</p>
+      <p class="etat-jour">Jeudi 17&nbsp;décembre 2026</p>
+      <p class="chip fait">Dans les temps</p>
+    </div>
+  </div>
+  <ol class="frise" aria-label="Les six étapes du projet">
+    <li class="fait" data-frise="1"><a href="#etape-1"><span class="pt" aria-hidden="true"></span><span class="nom">Échange</span><span class="quand"><span class="sr">Fait le </span>10&nbsp;nov.</span></a></li>
+    <li class="fait" data-frise="2"><a href="#etape-2"><span class="pt" aria-hidden="true"></span><span class="nom">Cadrage et devis</span><span class="quand"><span class="sr">Fait le </span>17&nbsp;nov.</span></a></li>
+    <li class="cours" data-frise="3" aria-current="step"><a href="#etape-3"><span class="pt" aria-hidden="true"></span><span class="nom">Design</span><span class="quand">En cours</span></a></li>
+    <li class="debut" data-frise="4"><a href="#etape-4"><span class="pt" aria-hidden="true"></span><span class="nom">Intégration Shopify</span><span class="quand">Commencée</span></a></li>
+    <li class="venir" data-frise="5"><a href="#etape-5"><span class="pt" aria-hidden="true"></span><span class="nom">Tests ensemble</span><span class="quand">14 au 16&nbsp;déc.</span></a></li>
+    <li class="venir" data-frise="6"><a href="#etape-6"><span class="pt" aria-hidden="true"></span><span class="nom">Mise en ligne</span><span class="quand">17&nbsp;déc.</span></a></li>
+  </ol>
+</section>
+
+<div class="deux">
+  <div class="pile">
+    <section class="carte" aria-labelledby="t-faire">
+      <div class="carte-tete">
+        <h2 id="t-faire">À faire de votre côté</h2>
+        <p class="compte" data-compte>3&nbsp;actions</p>
+      </div>
+      <ul class="taches">
+        <li class="tache">
+          <input class="coche" type="checkbox" id="ta-maquette" data-tache="maquette">
+          <div class="tache-c">
+            <label for="ta-maquette">Valider la maquette de la fiche produit</label>
+            <p>Un doute sur un détail&nbsp;? Posez votre remarque directement sur l'image.</p>
+            <a class="lien" href="retouches.html">Ouvrir la maquette<span class="ic ic-arrow" aria-hidden="true"></span></a>
+          </div>
+          <p class="echeance">Avant le mer.&nbsp;9&nbsp;déc. <span class="chip action">Dans 2&nbsp;jours</span></p>
+        </li>
+        <li class="tache">
+          <input class="coche" type="checkbox" id="ta-photos" data-tache="photos">
+          <div class="tache-c">
+            <label for="ta-photos">Envoyer les photos des trois coffrets</label>
+            <p>Une vue d'ensemble et deux détails par coffret, pour la page Coffrets.</p>
+            <a class="lien" href="contenus.html#c-coffrets">Déposer les photos<span class="ic ic-arrow" aria-hidden="true"></span></a>
+          </div>
+          <p class="echeance">Avant le jeu.&nbsp;10&nbsp;déc. <span class="chip venir">Dans 3&nbsp;jours</span></p>
+        </li>
+        <li class="tache">
+          <input class="coche" type="checkbox" id="ta-lien" data-tache="lien">
+          <div class="tache-c">
+            <label for="ta-lien">Regarder l'accueil sur votre téléphone</label>
+            <p>Avec le lien de prévisualisation. Notez ce qui vous gêne, nous en parlons jeudi.</p>
+            <a class="lien" href="../boutiques/ondee/index.html" target="_blank" rel="noopener">Ouvrir le lien de prévisualisation<span class="ic ic-ext" aria-hidden="true"></span><span class="sr"> (nouvel onglet)</span></a>
+          </div>
+          <p class="echeance">Avant le jeu.&nbsp;10&nbsp;déc. <span class="chip venir">Dans 3&nbsp;jours</span></p>
+        </li>
+      </ul>
+      <p class="taches-fin" data-taches-fin hidden><span class="ic ic-check" aria-hidden="true"></span>Tout est fait de votre côté. Merci, je prends la suite.</p>
+      <details class="deja">
+        <summary>Déjà fait de votre côté (3)</summary>
+        <ul>
+          <li><span>Valider les maquettes de l'accueil, ordinateur et mobile</span><time datetime="2026-12-03">jeu.&nbsp;3&nbsp;déc.</time></li>
+          <li><span>M'inviter comme collaborateur sur Shopify</span><time datetime="2026-11-27">ven.&nbsp;27&nbsp;nov.</time></li>
+          <li><span>Envoyer le logo, les textes et les photos des six soins</span><time datetime="2026-11-26">jeu.&nbsp;26&nbsp;nov.</time></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="carte" aria-labelledby="t-journal">
+      <div class="carte-tete">
+        <h2 id="t-journal">Ce que je fais en ce moment</h2>
+        <p class="auteur"><span class="avatar" aria-hidden="true">M</span>Maxence</p>
+      </div>
+      <ol class="fil">
+        <li><time datetime="2026-12-07T09:20">Aujourd'hui, 9&nbsp;h&nbsp;20</time><p>Je monte la page Les soins, sur la base de l'accueil que vous avez validé. La fiche produit attend votre accord&nbsp;: je ne code jamais une page avant.</p></li>
+        <li><time datetime="2026-12-04T17:45">Ven.&nbsp;4&nbsp;déc., 17&nbsp;h&nbsp;45</time><p>L'accueil est intégré et visible sur le lien de prévisualisation. J'ai déposé la maquette de la fiche produit, avec le choix du format et l'achat tous les deux mois.</p></li>
+        <li><time datetime="2026-12-03T10:05">Jeu.&nbsp;3&nbsp;déc., 10&nbsp;h&nbsp;05</time><p>Merci pour la validation de l'accueil. Je n'attends pas lundi&nbsp;: je commence à l'intégrer aujourd'hui, ce qui nous donne deux jours d'avance.</p></li>
+        <li><time datetime="2026-12-02T12:30">Mer.&nbsp;2&nbsp;déc., 12&nbsp;h&nbsp;30</time><p>Accueil, version&nbsp;2&nbsp;: le coffret est visible dès l'arrivée et le bouton reprend le vert de vos étiquettes.</p></li>
+      </ol>
+      <p class="carte-pied"><a class="lien" href="messages.html">Me répondre dans Messages<span class="ic ic-arrow" aria-hidden="true"></span></a></p>
+    </section>
+  </div>
+
+  <div class="pile">
+    <section class="carte" aria-labelledby="t-rdv">
+      <h2 id="t-rdv">Prochain rendez-vous</h2>
+      <div class="rdv" data-rdv>
+        <p class="cal" aria-hidden="true"><span data-rdv-j>jeu.</span><b data-rdv-n>10</b><i data-rdv-m>déc.</i></p>
+        <div>
+          <p class="rdv-t" data-rdv-t>Point d'étape</p>
+          <p data-rdv-h>Jeudi 10&nbsp;décembre à 9&nbsp;h&nbsp;30, 30&nbsp;min en visio</p>
+          <p data-rdv-s>Au programme&nbsp;: la fiche produit et le calendrier des tests.</p>
+        </div>
+      </div>
+      <p class="carte-pied"><a class="lien" href="appel.html">Réserver un autre appel<span class="ic ic-arrow" aria-hidden="true"></span></a></p>
+    </section>
+
+    <section class="carte" aria-labelledby="t-apercu">
+      <h2 id="t-apercu">Lien de prévisualisation</h2>
+      <p class="carte-sous">Votre boutique en construction, visible uniquement avec ce lien.</p>
+      <a class="apercu" href="../boutiques/ondee/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <span class="apercu-b"><i></i><i></i><i></i><span>Prévisualisation · Ondée</span></span>
+        <img src="../assets/portfolio/ondee-accueil-desktop-720.webp" width="720" height="450" alt="">
+      </a>
+      <ul class="apercu-etat">
+        <li class="ok">Accueil<span class="sr">, intégré</span></li>
+        <li class="encours">Les soins<span class="sr">, en cours</span></li>
+        <li data-apercu-fiche>Fiche produit, après votre accord</li>
+      </ul>
+      <a class="btn btn-ink btn-bloc" href="../boutiques/ondee/index.html" target="_blank" rel="noopener">Ouvrir la prévisualisation<span class="ic ic-ext ic-s" aria-hidden="true"></span><span class="sr"> (nouvel onglet)</span></a>
+    </section>
+
+    <section class="carte" aria-labelledby="t-paie">
+      <div class="carte-tete"><h2 id="t-paie">Paiement</h2><p class="compte">50&nbsp;% réglés</p></div>
+      <p class="barre-p" aria-hidden="true"><i class="w-50"></i></p>
+      <ul class="apercu-etat paie">
+        <li class="ok"><span>Acompte de 1&nbsp;450,00&nbsp;€</span><span>réglé le 18&nbsp;nov.</span></li>
+        <li><span>Solde de 1&nbsp;450,00&nbsp;€</span><span>à la mise en ligne</span></li>
+      </ul>
+      <p class="carte-pied"><a class="lien" href="factures.html">Voir les documents<span class="ic ic-arrow" aria-hidden="true"></span></a></p>
+    </section>
+  </div>
+</div>
+
+<h2 class="titre-s" id="t-dates">Ce qui se passe ensuite</h2>
+<ol class="agenda" aria-labelledby="t-dates">
+  <li><time datetime="2026-12-09">mer.&nbsp;9&nbsp;déc.</time><b>Votre accord sur la fiche produit</b><span class="qui vous">Vous</span></li>
+  <li><time datetime="2026-12-10">jeu.&nbsp;10&nbsp;déc.</time><b>Point d'étape à 9&nbsp;h&nbsp;30</b><span class="qui">Ensemble</span></li>
+  <li><time datetime="2026-12-11">ven.&nbsp;11&nbsp;déc.</time><b>Toutes les pages sont intégrées</b><span class="qui">Maxence</span></li>
+  <li><time datetime="2026-12-14">lun.&nbsp;14&nbsp;déc.</time><b>Début des tests ensemble</b><span class="qui">Ensemble</span></li>
+  <li><time datetime="2026-12-17">jeu.&nbsp;17&nbsp;déc.</time><b>Mise en ligne et formation d'une heure</b><span class="qui">Ensemble</span></li>
+</ol>
+
+<h2 class="titre-s" id="t-etapes">Les six étapes, en détail</h2>
+<div class="etapes">
+  <details class="etape" id="etape-1">
+    <summary><span class="n">01</span><h3>Échange</h3><span class="chip fait">Fait</span><span class="ic ic-chev chev" aria-hidden="true"></span></summary>
+    <div class="etape-d"><p class="quoi">Un appel de 30 minutes, gratuit et sans engagement.</p><p>Mardi 10&nbsp;novembre&nbsp;: nous avons parlé de vos soins, de la consigne des flacons et d'une ouverture avant Noël.</p></div>
+  </details>
+  <details class="etape" id="etape-2">
+    <summary><span class="n">02</span><h3>Cadrage et devis</h3><span class="chip fait">Fait</span><span class="ic ic-chev chev" aria-hidden="true"></span></summary>
+    <div class="etape-d"><p class="quoi">J'écris ce qui sera fait, page par page. Le prix est fixe et annoncé au devis.</p><p>Devis envoyé le 13&nbsp;novembre, signé le 17. Acompte de 50&nbsp;% reçu le 18. Logo, textes et photos reçus le jeudi 26&nbsp;novembre&nbsp;: les trois semaines démarrent ce jour-là.</p></div>
+  </details>
+  <details class="etape" id="etape-3" open>
+    <summary><span class="n">03</span><h3>Design</h3><span class="chip action" data-chip="3">En cours</span><span class="ic ic-chev chev" aria-hidden="true"></span></summary>
+    <div class="etape-d"><p class="quoi">Je dessine l'accueil et une fiche produit. Aucune page n'est codée avant votre accord sur sa maquette.</p><p data-ici="3">Accueil déposé le 30&nbsp;novembre, retouché une fois, validé le jeudi 3&nbsp;décembre. Fiche produit déposée le vendredi 4&nbsp;: elle attend votre accord, avant le mercredi 9.</p></div>
+  </details>
+  <details class="etape" id="etape-4">
+    <summary><span class="n">04</span><h3>Intégration Shopify</h3><span class="chip venir" data-chip="4">Commencée</span><span class="ic ic-chev chev" aria-hidden="true"></span></summary>
+    <div class="etape-d"><p class="quoi">Je code le thème sur mesure, jusqu'à 8 modèles de page en Signature.</p><p data-ici="4">Commencée avec deux jours d'avance, dès la validation de l'accueil. L'accueil est visible sur le lien de prévisualisation, la page Les soins est en cours. Fin prévue le vendredi 11&nbsp;décembre.</p></div>
+  </details>
+  <details class="etape" id="etape-5">
+    <summary><span class="n">05</span><h3>Tests ensemble</h3><span class="chip venir">À venir</span><span class="ic ic-chev chev" aria-hidden="true"></span></summary>
+    <div class="etape-d"><p class="quoi">Nous testons ensemble le parcours d'achat, sur ordinateur et sur mobile.</p><p>Du lundi 14 au mercredi 16&nbsp;décembre. Vous recevez une liste de points à vérifier&nbsp;; chaque correction y est notée.</p></div>
+  </details>
+  <details class="etape" id="etape-6">
+    <summary><span class="n">06</span><h3>Mise en ligne et transfert</h3><span class="chip venir">À venir</span><span class="ic ic-chev chev" aria-hidden="true"></span></summary>
+    <div class="etape-d"><p class="quoi">Je publie. La boutique est remise à votre nom.</p><p>Prévue le jeudi 17&nbsp;décembre. Le même jour&nbsp;: formation d'une heure en visio et facture de solde. Ensuite, 30&nbsp;jours de support.</p></div>
+  </details>
+</div>
+<p class="note" data-note-delai>Formule Signature&nbsp;: trois semaines, comptées à partir du devis signé et des contenus reçus, soit du jeudi 26&nbsp;novembre au jeudi 17&nbsp;décembre.</p>
+</div>
+</main>
+
+<nav class="onglets" aria-label="Navigation principale">
+  <ul>
+    <li class="avant"><a href="index.html" aria-current="page"><span class="ico"><span class="ic ic-flag" aria-hidden="true"></span></span>Avancement</a></li>
+    <li class="apres"><a href="boutique.html"><span class="ico"><span class="ic ic-shop" aria-hidden="true"></span></span>Boutique</a></li>
+    <li class="avant"><a href="retouches.html"><span class="ico"><span class="ic ic-image" aria-hidden="true"></span><span class="badge" data-badge="maquettes"><span data-n>1</span><span class="sr"> à valider</span></span></span>Maquettes</a></li>
+    <li class="apres"><a href="retouches.html"><span class="ico"><span class="ic ic-pencil" aria-hidden="true"></span></span>Retouches</a></li>
+    <li class="avant"><a href="contenus.html"><span class="ico"><span class="ic ic-folder" aria-hidden="true"></span><span class="badge" data-badge="contenus"><span data-n>2</span><span class="sr"> à envoyer</span></span></span>Contenus</a></li>
+    <li class="apres"><a href="recommander.html"><span class="ico"><span class="ic ic-gift" aria-hidden="true"></span></span>Parrainage</a></li>
+    <li><a href="messages.html"><span class="ico"><span class="ic ic-message" aria-hidden="true"></span><span class="badge avant" data-badge="messages"><span data-n>1</span><span class="sr"> non lu</span></span></span>Messages</a></li>
+    <li><a href="#menu" data-menu><span class="ico"><span class="ic ic-dots" aria-hidden="true"></span></span>Plus</a></li>
+  </ul>
+</nav>
+<div class="voile" data-menu-fermer></div>
+</div>
+<div class="toasts" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body>
 </html>

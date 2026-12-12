@@ -190,6 +190,29 @@
       paint();
     })();
 
+    /* ---------- Espace client : l'écran affiché suit le paragraphe lu ---------- */
+    (function () {
+      var sec = $('[data-esp]'); if (!sec) return;
+      var items = $$('[data-esp-item]', sec), imgs = $$('.esp-stage .esp-view img', sec);
+      if (!items.length || !imgs.length) return;
+      sec.classList.add('is-live');
+      var cur = -1, near = !hasIO;
+      function set(i) {
+        if (i === cur) return; cur = i;
+        items.forEach(function (it, k) { it.classList.toggle('is-on', k === i); });
+        imgs.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
+      }
+      var calc = raf(function () {
+        if (!near) return;
+        var mid = w.innerHeight * 0.46, best = 0, bd = 1e9;
+        items.forEach(function (it, k) { var r = it.getBoundingClientRect(), dist = Math.abs((r.top + r.bottom) / 2 - mid); if (dist < bd) { bd = dist; best = k; } });
+        set(best);
+      });
+      set(0);
+      w.addEventListener('scroll', calc, { passive: true });
+      if (hasIO) new IntersectionObserver(function (e) { near = e[0].isIntersecting; if (near) calc(); }, { rootMargin: '20% 0px' }).observe(sec);
+    })();
+
     /* ---------- Pied de page : le nom monte en entier quand il arrive ---------- */
     var word = $('[data-foot-word]');
     if (word && hasIO && !reduce) {

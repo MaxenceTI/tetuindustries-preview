@@ -2,67 +2,260 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Retouches — Espace client (aperçu) — Tetu Industries</title>
+<title>Maquettes et retouches · Espace client · Tetu Industries</title>
 <link rel="icon" href="../assets/logos/favicon.png">
 <link rel="preload" href="../assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="tete.js"></script>
 </head>
-<body>
+<body data-page="maquettes">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<p class="demo-bar">Aperçu de l'espace&nbsp;: espace d'exemple, rien n'est envoyé.</p>
-<header class="hd"><div class="page hd-in"><img src="../assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""><p class="hd-t"><b>Espace client</b><span>Maison Exemple <span class="fict">espace d'exemple</span></span></p>
-  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></header>
-<nav class="onglets" aria-label="Espace client"><div class="page">
-  <ul><li><a href="suivi.html">Avancement</a></li><li><a href="retouches.html" aria-current="page">Retouches</a></li><li><a href="factures.html"><span class="lg">Devis et factures</span><span class="ct">Factures</span></a></li><li><a href="appel.html"><span class="lg">Réserver un appel</span><span class="ct">Appel</span></a></li></ul>
-</div></nav>
-<main class="page" id="contenu">
-  <p class="sur">Retouches · <span class="fict">espace d'exemple</span></p>
-  <h1>Une demande <em>par problème.</em></h1>
-  <p class="chapo">Dites-moi sur quelle page, ce qui ne va pas et ce que vous voudriez à la place. Chaque demande reçoit un statut, visible ici.</p>
+<div class="app">
 
-  <h2 id="t-new">Nouvelle demande</h2>
-  <form class="form" action="#" aria-labelledby="t-new">
-    <div><label for="r-page">Page concernée</label>
-      <select id="r-page"><option>Accueil</option><option>Collection</option><option selected>Fiche produit</option><option>Panier</option><option>À propos</option><option>Contact</option><option>Autre, je précise ci-dessous</option></select></div>
-    <div><label for="r-desc">Ce qui ne va pas</label>
-      <textarea id="r-desc" autocomplete="off" aria-describedby="r-desc-h" placeholder="Ex.&nbsp;: sur téléphone, le prix passe sous la photo et on ne le voit pas sans faire défiler."></textarea>
-      <p class="hint" id="r-desc-h">Une phrase suffit. Si vous avez une idée de ce que vous voudriez à la place, ajoutez-la.</p></div>
-    <div><p class="champ">Capture d'écran</p>
-      <input class="fichier" id="r-capture" type="file" accept="image/png,image/jpeg" aria-describedby="r-capture-h">
-      <label class="btn" for="r-capture">Ajouter une capture d'écran</label>
-      <p class="hint" id="r-capture-h">PNG ou JPG, facultatif. Dans cet aperçu, le fichier reste sur votre appareil.</p></div>
-    <fieldset><legend>Urgence</legend>
-      <div class="choix">
-        <label><input type="radio" id="u-1" name="urgence-demo" value="bloquant"> Bloquant&nbsp;: on ne peut plus commander</label>
-        <label><input type="radio" id="u-2" name="urgence-demo" value="genant" checked> Gênant, mais la boutique fonctionne</label>
-        <label><input type="radio" id="u-3" name="urgence-demo" value="plus-tard"> Quand vous aurez le temps</label>
-      </div></fieldset>
-    <p class="actions"><button class="btn btn-ink" type="button">Envoyer la demande</button> <a class="btn" href="mailto:contact@tetuindustries.com?subject=Demande%20de%20retouche&amp;body=Bonjour%20Maxence%2C%0D%0A%0D%0ABoutique%20%3A%20%0D%0APage%20concern%C3%A9e%20%3A%20%0D%0ACe%20qui%20ne%20va%20pas%2C%20et%20ce%20que%20vous%20voudriez%20%C3%A0%20la%20place%20%3A%20%0D%0A%0D%0A(Joignez%20vos%20captures%20d'%C3%A9cran%20%C3%A0%20ce%20message.)%0D%0A%0D%0AMerci.">Demander par e-mail</a></p>
-    <p class="hint">Aperçu&nbsp;: «&nbsp;Envoyer la demande&nbsp;» n'envoie rien, aucune donnée ne quitte la page. «&nbsp;Demander par e-mail&nbsp;» ouvre votre messagerie avec un message prérempli.</p>
-  </form>
+<header class="barre">
+  <a class="marque" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="24" height="26" alt="Tetu Industries, accueil de l'espace client"></a>
+  <p class="barre-t"><b>Ondée</b><span class="avant" data-etape-court>Étape&nbsp;3&nbsp;sur&nbsp;6 · Design</span><span class="apres">En ligne depuis le 17&nbsp;déc.</span></p>
+  <a class="pastille" href="#menu" data-menu>Démonstration</a>
+</header>
 
-  <h2>Ce qui se passe ensuite</h2>
-  <ol class="ensuite">
-    <li>Je lis votre demande et je vous réponds par e-mail.</li>
-    <li>Si elle est comprise dans votre devis, ou dans le forfait évolution après la mise en ligne, je la fais. Sinon, je vous le dis avant de commencer, avec un prix.</li>
-    <li>Quand c'est fait, vous vérifiez sur la boutique. La demande passe en «&nbsp;Faite&nbsp;», avec deux lignes sur ce qui a changé.</li>
-  </ol>
+<aside class="cote" id="menu" aria-label="Menu de l'espace client">
+  <div class="cote-tete">
+    <a class="marque" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="26" height="28" alt="Tetu Industries"><span>Espace client</span></a>
+    <button class="fermer js-seul" type="button" data-menu-fermer aria-label="Fermer le menu"><span class="ic ic-close ic-s" aria-hidden="true"></span></button>
+  </div>
+  <div class="projet">
+    <span class="projet-m" aria-hidden="true">o</span>
+    <p class="projet-n">Ondée</p>
+    <p class="projet-meta"><span class="avant">Signature · <span data-etape-court-s>étape&nbsp;3&nbsp;sur&nbsp;6</span></span><span class="apres">Signature · en ligne</span></p>
+  </div>
+  <nav aria-label="Rubriques">
+    <ul class="nav">
+      <li class="avant"><a href="index.html"><span class="ic ic-flag" aria-hidden="true"></span><span>Avancement</span></a></li>
+      <li class="apres"><a href="boutique.html"><span class="ic ic-shop" aria-hidden="true"></span><span>Ma boutique</span></a></li>
+      <li class="avant"><a href="retouches.html" aria-current="page"><span class="ic ic-image" aria-hidden="true"></span><span>Maquettes</span><span class="badge" data-badge="maquettes"><span data-n>1</span><span class="sr"> à valider</span></span></a></li>
+      <li class="apres"><a href="retouches.html" aria-current="page"><span class="ic ic-pencil" aria-hidden="true"></span><span>Retouches</span></a></li>
+      <li class="avant"><a href="contenus.html"><span class="ic ic-folder" aria-hidden="true"></span><span>Contenus</span><span class="badge" data-badge="contenus"><span data-n>2</span><span class="sr"> à envoyer</span></span></a></li>
+      <li class="apres"><a href="recommander.html"><span class="ic ic-gift" aria-hidden="true"></span><span>Parrainage et avis</span></a></li>
+      <li><a href="factures.html"><span class="ic ic-file" aria-hidden="true"></span><span>Documents</span></a></li>
+      <li><a href="messages.html"><span class="ic ic-message" aria-hidden="true"></span><span>Messages</span><span class="badge avant" data-badge="messages"><span data-n>1</span><span class="sr"> non lu</span></span></a></li>
+      <li><a href="appel.html"><span class="ic ic-calendar" aria-hidden="true"></span><span>Rendez-vous</span></a></li>
+    </ul>
+  </nav>
+  <div class="cote-bas">
+    <div class="demo">
+      <p class="demo-t"><span class="pastille">Démonstration</span></p>
+      <p>Ondée est un projet fictif. Rien n'est envoyé ni enregistré.</p>
+      <a class="bascule" href="boutique.html" data-bascule><span class="bascule-piste" aria-hidden="true"><span class="bascule-pouce"></span></span><span>Voir l'espace après la mise en ligne</span></a>
+      <a class="btn btn-verm btn-s" href="../rendez-vous.html">Réserver un appel</a>
+    </div>
+    <ul class="sortie">
+      <li><a href="../index.html"><span class="ic ic-back" aria-hidden="true"></span>Retour au site</a></li>
+      <li><a href="login.html"><span class="ic ic-logout" aria-hidden="true"></span>Se déconnecter</a></li>
+      <li class="js-seul"><button type="button" data-reset><span class="ic ic-refresh" aria-hidden="true"></span>Recommencer</button></li>
+    </ul>
+  </div>
+</aside>
 
-  <h2>Vos demandes</h2>
-  <ul class="liste">
-    <li class="ligne"><span class="etat cours">En cours</span><h3>Fiche produit&nbsp;: le prix passe sous la photo sur téléphone</h3><p class="meta">Envoyée le 3&nbsp;décembre · gênant · correction prévue d'ici vendredi, sur le lien de prévisualisation</p></li>
-    <li class="ligne"><span class="etat fait">Faite</span><h3>Accueil&nbsp;: retirer le bandeau promotionnel</h3><p class="meta">Envoyée le 25&nbsp;novembre · faite le 26, accueil version 2 · comprise dans le devis</p></li>
-    <li class="ligne"><span class="etat fait">Faite</span><h3>Accueil&nbsp;: photo de la collection d'hiver en grand</h3><p class="meta">Envoyée le 25&nbsp;novembre · faite le 26, accueil version 2 · comprise dans le devis</p></li>
-  </ul>
-  <p class="hint">Demandes, dates et statuts d'exemple.</p>
+<main class="main" id="contenu" tabindex="-1">
+<div class="in">
+
+<!-- ================= Pendant le projet : maquettes à valider ================= -->
+<div class="avant">
+<header class="tete">
+  <p class="sur">Maquettes et retouches</p>
+  <h1>Vos maquettes, <em>à relire et à valider.</em></h1>
+  <p class="chapo">Cliquez sur une maquette pour poser une remarque à l'endroit précis. Quand tout vous convient, validez&nbsp;: je code la page.</p>
+</header>
+
+<section class="carte ar" aria-labelledby="t-ar">
+  <div>
+    <p class="lib" id="t-ar">Allers-retours inclus</p>
+    <p class="ar-n"><b class="num" data-ar-n>1</b><span>utilisé<br>sur 2 inclus</span></p>
+    <p class="jauge" aria-hidden="true"><i class="pris"></i><i data-ar-2></i></p>
+  </div>
+  <p class="note" data-ar-note>Un aller-retour, c'est un envoi de remarques de votre part et une nouvelle version de la mienne. Deux sont inclus dans la formule Signature. Au-delà, je vous préviens avant de continuer.</p>
+</section>
+
+<div class="maq-onglets js-seul" role="tablist" aria-label="Maquettes">
+  <button class="maq-onglet" type="button" role="tab" id="o-produit" aria-controls="maq-produit" aria-selected="true"><b>Fiche produit</b><small>Ordinateur · version&nbsp;1</small><span class="chip action" data-maq-chip="produit">À valider</span></button>
+  <button class="maq-onglet" type="button" role="tab" id="o-accueil" aria-controls="maq-accueil" aria-selected="false" tabindex="-1"><b>Accueil</b><small>Ordinateur · version&nbsp;2</small><span class="chip fait">Validée</span></button>
+  <button class="maq-onglet" type="button" role="tab" id="o-mobile" aria-controls="maq-mobile" aria-selected="false" tabindex="-1"><b>Accueil</b><small>Mobile · version&nbsp;2</small><span class="chip fait">Validée</span></button>
+</div>
+
+<article class="maq" id="maq-produit" data-maq="produit" aria-labelledby="h-produit">
+  <header class="maq-tete">
+    <div><h2 id="h-produit">Fiche produit, ordinateur</h2><p class="meta">Version&nbsp;1 · déposée le ven.&nbsp;4&nbsp;déc.</p></div>
+    <span class="chip action" data-maq-chip="produit">À valider</span>
+  </header>
+  <div class="maq-corps">
+    <div>
+      <div class="toile-fond">
+        <div class="toile rogne" data-toile>
+          <img src="../assets/portfolio/ondee-produit-desktop-1440.webp" width="1440" height="900" alt="Maquette de la fiche produit du Sérum Rosée : photos à gauche, prix, formats et achat à droite." draggable="false">
+          <button class="epingle resolue ep-p1" type="button" data-pin="s-p1"><span class="sr">Remarque </span>1</button>
+        </div>
+      </div>
+      <p class="toile-aide js-seul" data-aide><span class="ic ic-pin" aria-hidden="true"></span><span>Cliquez sur la maquette pour poser une remarque à l'endroit précis.</span></p>
+    </div>
+    <div class="rq-zone">
+      <h3>Remarques <span class="num" data-rq-n>1</span></h3>
+      <ol class="rq" data-rq>
+        <li class="resolue" data-pin="s-p1"><span class="n" aria-hidden="true">1</span><div><p class="t">Pourra-t-on ajouter un format 100&nbsp;ml plus tard&nbsp;?</p><p class="meta">Vous · ven.&nbsp;4&nbsp;déc.</p><p class="rep"><b>Maxence</b>Oui. Le choix du format est prévu pour en accueillir un troisième, sans rien redessiner.</p></div></li>
+      </ol>
+      <form class="compose js-seul" data-compose hidden novalidate>
+        <label for="rq-texte"><span class="n" data-compose-n aria-hidden="true">2</span><span data-compose-l>Votre remarque</span></label>
+        <textarea class="champ" id="rq-texte" rows="3" placeholder="Par exemple : le prix est trop petit ici."></textarea>
+        <p class="compose-b"><button class="btn btn-s" type="button" data-compose-annuler>Annuler</button><button class="btn btn-ink btn-s" type="submit">Ajouter la remarque</button></p>
+      </form>
+      <p class="js-seul" data-libre-zone><button class="discret" type="button" data-libre>Ajouter une remarque sans la placer sur l'image</button></p>
+      <div class="maq-actions js-seul" data-actions>
+        <button class="btn btn-ink" type="button" data-valider><span class="ic ic-check ic-s" aria-hidden="true"></span>Je valide cette maquette</button>
+        <button class="btn" type="button" data-envoyer disabled>Envoyer mes remarques</button>
+        <p class="note" data-actions-note>Valider lance le code de la page. Envoyer vos remarques utilise le deuxième aller-retour.</p>
+      </div>
+      <p class="note sans-js">La validation et les remarques sur l'image demandent JavaScript. Vous pouvez aussi m'écrire à <a href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a>.</p>
+    </div>
+  </div>
+</article>
+
+<article class="maq" id="maq-accueil" data-maq="accueil" data-fige aria-labelledby="h-accueil">
+  <header class="maq-tete">
+    <div><h2 id="h-accueil">Accueil, ordinateur</h2><p class="meta">Version&nbsp;2 · validée le jeu.&nbsp;3&nbsp;déc.</p></div>
+    <span class="chip fait">Validée</span>
+  </header>
+  <div class="maq-corps">
+    <div class="toile-fond">
+      <div class="toile" data-toile>
+        <img src="../assets/portfolio/ondee-accueil-desktop-1440.webp" width="1440" height="900" alt="Maquette de l'accueil : titre « Le soin, comme une pluie d'été », photo des flacons et coffret mis en avant." loading="lazy" draggable="false">
+        <button class="epingle resolue ep-a1" type="button" data-pin="s-a1"><span class="sr">Remarque </span>1</button>
+        <button class="epingle resolue ep-a2" type="button" data-pin="s-a2"><span class="sr">Remarque </span>2</button>
+      </div>
+    </div>
+    <div class="rq-zone">
+      <h3>Remarques de la version&nbsp;1 <span class="num">2</span></h3>
+      <ol class="rq" data-rq>
+        <li class="resolue" data-pin="s-a1"><span class="n" aria-hidden="true">1</span><div><p class="t">Peut-on voir le coffret sans faire défiler la page&nbsp;?</p><p class="meta">Vous · mar.&nbsp;1er&nbsp;déc.</p><p class="rep"><b>Maxence</b>Fait en version&nbsp;2&nbsp;: le coffret est posé sur la photo, visible dès l'arrivée.</p></div></li>
+        <li class="resolue" data-pin="s-a2"><span class="n" aria-hidden="true">2</span><div><p class="t">Le bouton en vert plus foncé, comme sur nos étiquettes.</p><p class="meta">Vous · mar.&nbsp;1er&nbsp;déc.</p><p class="rep"><b>Maxence</b>Fait en version&nbsp;2&nbsp;: c'est le même vert que vos étiquettes.</p></div></li>
+      </ol>
+      <p class="maq-etat"><span class="ic ic-check" aria-hidden="true"></span><span><b>Validée par vous le jeudi 3&nbsp;décembre.</b>Intégrée depuis le vendredi 4, visible sur le lien de prévisualisation.</span></p>
+    </div>
+  </div>
+</article>
+
+<article class="maq" id="maq-mobile" data-maq="mobile" data-fige aria-labelledby="h-mobile">
+  <header class="maq-tete">
+    <div><h2 id="h-mobile">Accueil, mobile</h2><p class="meta">Version&nbsp;2 · validée le jeu.&nbsp;3&nbsp;déc.</p></div>
+    <span class="chip fait">Validée</span>
+  </header>
+  <div class="maq-corps">
+    <div class="toile-fond">
+      <div class="toile tel" data-toile>
+        <img src="../assets/portfolio/ondee-accueil-mobile-390.webp" width="390" height="844" alt="Maquette de l'accueil sur téléphone : même titre, bouton « Trouver mon rituel » et trois chiffres clés." loading="lazy" draggable="false">
+        <button class="epingle resolue ep-m1" type="button" data-pin="s-m1"><span class="sr">Remarque </span>1</button>
+      </div>
+    </div>
+    <div class="rq-zone">
+      <h3>Remarques de la version&nbsp;1 <span class="num">1</span></h3>
+      <ol class="rq" data-rq>
+        <li class="resolue" data-pin="s-m1"><span class="n" aria-hidden="true">1</span><div><p class="t">Sur téléphone, le bandeau du haut tient sur deux lignes. Un seul message suffirait.</p><p class="meta">Vous · mar.&nbsp;1er&nbsp;déc.</p><p class="rep"><b>Maxence</b>Fait en version&nbsp;2&nbsp;: il ne reste que l'échantillon offert.</p></div></li>
+      </ol>
+      <p class="maq-etat"><span class="ic ic-check" aria-hidden="true"></span><span><b>Validée par vous le jeudi 3&nbsp;décembre.</b>Intégrée depuis le vendredi 4, visible sur le lien de prévisualisation.</span></p>
+    </div>
+  </div>
+</article>
+
+<h2 class="titre-s">Historique</h2>
+<ol class="histo carte" data-histo>
+  <li><time datetime="2026-12-04">ven.&nbsp;4&nbsp;déc.</time><span>Fiche produit, version&nbsp;1 déposée. Vous posez une question, j'y réponds le jour même.</span></li>
+  <li><time datetime="2026-12-03">jeu.&nbsp;3&nbsp;déc.</time><span>Vous validez l'accueil, ordinateur et mobile. Je commence à l'intégrer.</span></li>
+  <li><time datetime="2026-12-02">mer.&nbsp;2&nbsp;déc.</time><span>Accueil, version&nbsp;2 déposée.</span></li>
+  <li><time datetime="2026-12-01">mar.&nbsp;1er&nbsp;déc.</time><span>Vos 3&nbsp;remarques sur l'accueil. Premier aller-retour sur 2.</span></li>
+  <li><time datetime="2026-11-30">lun.&nbsp;30&nbsp;nov.</time><span>Accueil, version&nbsp;1 déposée, ordinateur et mobile.</span></li>
+</ol>
+</div>
+
+<!-- ================= Après la mise en ligne : demandes de retouche ================= -->
+<div class="apres">
+<header class="tete">
+  <p class="sur">Retouches</p>
+  <h1>Une demande <em>par sujet.</em></h1>
+  <p class="chapo">Dites-moi quelle page est concernée et ce que vous voudriez. Chaque demande reçoit un état, visible ici, et un compte rendu quand elle est faite.</p>
+</header>
+
+<div class="restes">
+  <section class="carte reste" aria-labelledby="t-support">
+    <p class="lib" id="t-support">Support inclus</p>
+    <b>19&nbsp;jours restants</b>
+    <p>Jusqu'au samedi 16&nbsp;janvier 2027. Je corrige ce qui ne fonctionne pas comme prévu, sans décompte.</p>
+    <p class="barre-p" aria-hidden="true"><i class="w-37"></i></p>
+  </section>
+  <section class="carte reste" aria-labelledby="t-heures">
+    <p class="lib" id="t-heures">Accompagnement</p>
+    <b>1&nbsp;h&nbsp;15 restantes</b>
+    <p>Sur vos 3&nbsp;h du mois en cours, du 17&nbsp;décembre au 16&nbsp;janvier. Pour les modifications et les conseils.</p>
+    <p class="barre-p" aria-hidden="true"><i class="w-58"></i></p>
+  </section>
+</div>
+
+<h2 class="titre-s" id="t-new">Nouvelle demande</h2>
+<form class="carte formulaire" data-demande aria-labelledby="t-new" novalidate>
+  <div>
+    <label for="d-page">Page concernée</label>
+    <select class="champ" id="d-page">
+      <option>Accueil</option><option>Les soins</option><option selected>Fiche produit</option><option>Coffrets</option><option>Panier</option><option>La marque</option><option>Autre page</option>
+    </select>
+  </div>
+  <div>
+    <label for="d-texte">Ce que vous voudriez</label>
+    <textarea class="champ" id="d-texte" rows="3" aria-describedby="d-aide" placeholder="Par exemple : afficher le délai de livraison sous le bouton d'achat."></textarea>
+    <p class="aide" id="d-aide">Une phrase suffit. Je vous réponds sous 48&nbsp;h ouvrées, avec le temps que cela prend.</p>
+    <p class="erreur" id="d-erreur" hidden>Décrivez votre demande en quelques mots.</p>
+  </div>
+  <fieldset>
+    <legend class="label">C'est plutôt</legend>
+    <div class="choix choix-2">
+      <label class="option"><input type="radio" name="d-type" value="Support" checked><span>Un problème&nbsp;: quelque chose ne fonctionne pas</span></label>
+      <label class="option"><input type="radio" name="d-type" value="Accompagnement"><span>Une modification&nbsp;: je voudrais changer quelque chose</span></label>
+    </div>
+  </fieldset>
+  <p class="js-seul"><button class="btn btn-ink" type="submit">Envoyer la demande</button></p>
+  <p class="note sans-js">L'envoi demande JavaScript. Vous pouvez aussi m'écrire à <a href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a>.</p>
+</form>
+
+<h2 class="titre-s">Vos demandes</h2>
+<ul class="demandes" data-demandes>
+  <li class="demande"><h3>Ajouter le format 100&nbsp;ml au Sérum Rosée</h3><p>Reçue le lun.&nbsp;28&nbsp;déc. · Accompagnement, environ 30&nbsp;min</p><span class="chip action">En cours</span></li>
+  <li class="demande"><h3>Mettre les coffrets en avant sur l'accueil</h3><p>Faite le mer.&nbsp;23&nbsp;déc. · Accompagnement, 45&nbsp;min</p><span class="chip fait">Faite</span></li>
+  <li class="demande"><h3>Créer le code de bienvenue de la lettre d'information</h3><p>Faite le mar.&nbsp;22&nbsp;déc. · Accompagnement, 30&nbsp;min</p><span class="chip fait">Faite</span></li>
+  <li class="demande"><h3>Bandeau «&nbsp;Dernier jour pour une livraison avant Noël&nbsp;»</h3><p>Faite le lun.&nbsp;21&nbsp;déc. · Accompagnement, 30&nbsp;min</p><span class="chip fait">Faite</span></li>
+  <li class="demande"><h3>Le prix barré ne s'affiche pas sur téléphone</h3><p>Faite le sam.&nbsp;19&nbsp;déc. · Support, sans décompte</p><span class="chip fait">Faite</span></li>
+</ul>
+</div>
+
+</div>
 </main>
-<footer class="ft"><div class="page"><img src="../assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt=""><p>Tetu Industries · aperçu de l'espace client. TVA non applicable, art. 293 B du CGI.</p><p class="ft-mail">E-mail&nbsp;: <a href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
-  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></footer>
+
+<nav class="onglets" aria-label="Navigation principale">
+  <ul>
+    <li class="avant"><a href="index.html"><span class="ico"><span class="ic ic-flag" aria-hidden="true"></span></span>Avancement</a></li>
+    <li class="apres"><a href="boutique.html"><span class="ico"><span class="ic ic-shop" aria-hidden="true"></span></span>Boutique</a></li>
+    <li class="avant"><a href="retouches.html" aria-current="page"><span class="ico"><span class="ic ic-image" aria-hidden="true"></span><span class="badge" data-badge="maquettes"><span data-n>1</span><span class="sr"> à valider</span></span></span>Maquettes</a></li>
+    <li class="apres"><a href="retouches.html" aria-current="page"><span class="ico"><span class="ic ic-pencil" aria-hidden="true"></span></span>Retouches</a></li>
+    <li class="avant"><a href="contenus.html"><span class="ico"><span class="ic ic-folder" aria-hidden="true"></span><span class="badge" data-badge="contenus"><span data-n>2</span><span class="sr"> à envoyer</span></span></span>Contenus</a></li>
+    <li class="apres"><a href="recommander.html"><span class="ico"><span class="ic ic-gift" aria-hidden="true"></span></span>Parrainage</a></li>
+    <li><a href="messages.html"><span class="ico"><span class="ic ic-message" aria-hidden="true"></span><span class="badge avant" data-badge="messages"><span data-n>1</span><span class="sr"> non lu</span></span></span>Messages</a></li>
+    <li><a href="#menu" data-menu><span class="ico"><span class="ic ic-dots" aria-hidden="true"></span></span>Plus</a></li>
+  </ul>
+</nav>
+<div class="voile" data-menu-fermer></div>
+</div>
+<div class="toasts" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
 </body>
 </html>

@@ -2,56 +2,166 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Réserver un appel — Espace client (aperçu) — Tetu Industries</title>
+<title>Réserver un appel · Espace client · Tetu Industries</title>
 <link rel="icon" href="../assets/logos/favicon.png">
 <link rel="preload" href="../assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="tete.js"></script>
 </head>
-<body>
+<body data-page="appel">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<p class="demo-bar">Aperçu de l'espace&nbsp;: espace d'exemple, rien n'est envoyé.</p>
-<header class="hd"><div class="page hd-in"><img src="../assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""><p class="hd-t"><b>Espace client</b><span>Maison Exemple <span class="fict">exemple fictif</span></span></p>
-  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></header>
-<nav class="onglets" aria-label="Espace client"><div class="page">
-  <ul><li><a href="suivi.html">Avancement</a></li><li><a href="retouches.html">Retouches</a></li><li><a href="factures.html"><span class="lg">Devis et factures</span><span class="ct">Factures</span></a></li><li><a href="appel.html" aria-current="page"><span class="lg">Réserver un appel</span><span class="ct">Appel</span></a></li></ul>
-</div></nav>
-<main class="page" id="contenu">
-  <p class="sur">Réserver un appel</p>
-  <h1>Un appel de&nbsp;30&nbsp;minutes, <em>quand vous en avez besoin.</em></h1>
-  <p class="chapo">Pour valider une étape, faire le point sur les tests ou parler de la suite. Écrivez-moi, je vous propose un créneau sous 24&nbsp;h ouvrées.</p>
+<div class="app">
 
-  <div class="rdv">
-    <p><b>Durée&nbsp;:</b> 30&nbsp;minutes. <b>Créneaux&nbsp;:</b> du lundi au samedi&nbsp;: 9&nbsp;h&nbsp;–&nbsp;13&nbsp;h en semaine, 10&nbsp;h&nbsp;–&nbsp;12&nbsp;h le samedi.</p>
-    <a class="btn btn-ink" href="mailto:contact@tetuindustries.com?subject=Rendez-vous%2030%20minutes" data-cal-placeholder="a-remplacer-par-url-cal-com">Demander un créneau<span class="sr-only"> par e-mail à contact@tetuindustries.com</span></a>
-    <p class="hint">Le bouton ouvre votre messagerie, objet déjà rempli. Rien n'est envoyé depuis cette page.</p>
-  </div>
+<header class="barre">
+  <a class="marque" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="24" height="26" alt="Tetu Industries, accueil de l'espace client"></a>
+  <p class="barre-t"><b>Ondée</b><span class="avant" data-etape-court>Étape&nbsp;3&nbsp;sur&nbsp;6 · Design</span><span class="apres">En ligne depuis le 17&nbsp;déc.</span></p>
+  <a class="pastille" href="#menu" data-menu>Démonstration</a>
+</header>
 
-  <h2>Avant l'appel</h2>
-  <div class="prepa">
-    <section aria-labelledby="t-vous">
-      <h3 id="t-vous">De votre côté</h3>
-      <ul>
-        <li>Ce que vous voulez décider pendant l'appel, en une phrase.</li>
-        <li>Le lien de prévisualisation ouvert, ou la page dont on parle.</li>
-        <li>Vos questions, notées à l'avance.</li>
-      </ul>
-    </section>
-    <section aria-labelledby="t-moi">
-      <h3 id="t-moi">De mon côté</h3>
-      <ul>
-        <li>Je relis l'avancement et vos demandes de retouche en cours.</li>
-        <li>Après l'appel, je vous envoie un court compte rendu par e-mail.</li>
-      </ul>
-    </section>
+<aside class="cote" id="menu" aria-label="Menu de l'espace client">
+  <div class="cote-tete">
+    <a class="marque" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="26" height="28" alt="Tetu Industries"><span>Espace client</span></a>
+    <button class="fermer js-seul" type="button" data-menu-fermer aria-label="Fermer le menu"><span class="ic ic-close ic-s" aria-hidden="true"></span></button>
   </div>
+  <div class="projet">
+    <span class="projet-m" aria-hidden="true">o</span>
+    <p class="projet-n">Ondée</p>
+    <p class="projet-meta"><span class="avant">Signature · <span data-etape-court-s>étape&nbsp;3&nbsp;sur&nbsp;6</span></span><span class="apres">Signature · en ligne</span></p>
+  </div>
+  <nav aria-label="Rubriques">
+    <ul class="nav">
+      <li class="avant"><a href="index.html"><span class="ic ic-flag" aria-hidden="true"></span><span>Avancement</span></a></li>
+      <li class="apres"><a href="boutique.html"><span class="ic ic-shop" aria-hidden="true"></span><span>Ma boutique</span></a></li>
+      <li class="avant"><a href="retouches.html"><span class="ic ic-image" aria-hidden="true"></span><span>Maquettes</span><span class="badge" data-badge="maquettes"><span data-n>1</span><span class="sr"> à valider</span></span></a></li>
+      <li class="apres"><a href="retouches.html"><span class="ic ic-pencil" aria-hidden="true"></span><span>Retouches</span></a></li>
+      <li class="avant"><a href="contenus.html"><span class="ic ic-folder" aria-hidden="true"></span><span>Contenus</span><span class="badge" data-badge="contenus"><span data-n>2</span><span class="sr"> à envoyer</span></span></a></li>
+      <li class="apres"><a href="recommander.html"><span class="ic ic-gift" aria-hidden="true"></span><span>Parrainage et avis</span></a></li>
+      <li><a href="factures.html"><span class="ic ic-file" aria-hidden="true"></span><span>Documents</span></a></li>
+      <li><a href="messages.html"><span class="ic ic-message" aria-hidden="true"></span><span>Messages</span><span class="badge avant" data-badge="messages"><span data-n>1</span><span class="sr"> non lu</span></span></a></li>
+      <li><a href="appel.html" aria-current="page"><span class="ic ic-calendar" aria-hidden="true"></span><span>Rendez-vous</span></a></li>
+    </ul>
+  </nav>
+  <div class="cote-bas">
+    <div class="demo">
+      <p class="demo-t"><span class="pastille">Démonstration</span></p>
+      <p>Ondée est un projet fictif. Rien n'est envoyé ni enregistré.</p>
+      <a class="bascule" href="boutique.html" data-bascule><span class="bascule-piste" aria-hidden="true"><span class="bascule-pouce"></span></span><span>Voir l'espace après la mise en ligne</span></a>
+      <a class="btn btn-verm btn-s" href="../rendez-vous.html">Réserver un appel</a>
+    </div>
+    <ul class="sortie">
+      <li><a href="../index.html"><span class="ic ic-back" aria-hidden="true"></span>Retour au site</a></li>
+      <li><a href="login.html"><span class="ic ic-logout" aria-hidden="true"></span>Se déconnecter</a></li>
+      <li class="js-seul"><button type="button" data-reset><span class="ic ic-refresh" aria-hidden="true"></span>Recommencer</button></li>
+    </ul>
+  </div>
+</aside>
+
+<main class="main" id="contenu" tabindex="-1">
+<div class="in">
+<header class="tete">
+  <p class="sur">Rendez-vous</p>
+  <h1>Réserver un appel, <em>quand vous en avez besoin.</em></h1>
+  <p class="chapo">30 minutes en visio, pour valider une étape, préparer les tests ou parler de la suite. Choisissez un créneau, il est confirmé tout de suite.</p>
+</header>
+
+<section class="carte rdv-prevu avant" aria-labelledby="t-prevu">
+  <p class="cal" aria-hidden="true"><span>jeu.</span><b>10</b><i>déc.</i></p>
+  <div>
+    <h2 id="t-prevu">Point d'étape, déjà prévu</h2>
+    <p class="carte-sous">Jeudi 10&nbsp;décembre à 9&nbsp;h&nbsp;30, 30&nbsp;min en visio. Au programme&nbsp;: la fiche produit et le calendrier des tests.</p>
+  </div>
+  <span class="chip fait">Confirmé</span>
+</section>
+
+<div class="js-seul" data-appel>
+  <section class="creneaux" aria-labelledby="t-semaine" data-creneaux>
+    <div class="cr-tete">
+      <h2 id="t-semaine" data-semaine aria-live="polite">Semaine du 7 au 12&nbsp;décembre</h2>
+      <p class="cr-nav">
+        <button type="button" data-prec aria-label="Semaine précédente"><span class="ic ic-left ic-s" aria-hidden="true"></span></button>
+        <button type="button" data-suiv aria-label="Semaine suivante"><span class="ic ic-right ic-s" aria-hidden="true"></span></button>
+      </p>
+    </div>
+    <div class="cr-jours" role="tablist" aria-label="Jour" data-jours></div>
+    <div class="cr-grille" data-grille></div>
+    <div class="cr-pied">
+      <p class="cr-choix" data-choix aria-live="polite">Choisissez un créneau<small>Du lundi au samedi&nbsp;: de 9&nbsp;h à 13&nbsp;h en semaine, de 10&nbsp;h à 12&nbsp;h le samedi. Les créneaux barrés sont déjà pris.</small></p>
+      <form class="cr-form" data-confirmer novalidate>
+        <label class="sr" for="a-sujet">Sujet de l'appel</label>
+        <select class="champ" id="a-sujet">
+          <option class="avant">Parler de la maquette</option>
+          <option class="avant">Préparer les tests</option>
+          <option class="avant">Préparer la mise en ligne</option>
+          <option class="apres">Faire le point sur la boutique</option>
+          <option class="apres">Parler d'une modification</option>
+          <option>Autre sujet</option>
+        </select>
+        <button class="btn btn-ink" type="submit" disabled data-confirmer-b>Confirmer ce créneau</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="carte confirme" data-confirme hidden tabindex="-1" aria-labelledby="t-confirme">
+    <span class="confirme-ic" aria-hidden="true"><span class="ic ic-check" aria-hidden="true"></span></span>
+    <div>
+      <h2 id="t-confirme">C'est noté.</h2>
+      <p class="carte-sous" data-confirme-t></p>
+      <div class="encart">
+        <p><b>Démonstration&nbsp;:</b> ce créneau n'est pas réellement réservé. Pour parler de votre projet avec moi, réservez un vrai appel de 30 minutes, gratuit et sans engagement.</p>
+        <a class="btn btn-verm btn-s" href="../rendez-vous.html">Réserver un appel</a>
+      </div>
+      <p><button class="discret" type="button" data-changer>Choisir un autre créneau</button></p>
+    </div>
+  </section>
+</div>
+
+<section class="carte sans-js">
+  <h2>Créneaux d'appel</h2>
+  <p class="carte-sous">Du lundi au samedi&nbsp;: de 9&nbsp;h à 13&nbsp;h en semaine, de 10&nbsp;h à 12&nbsp;h le samedi. Le choix d'un créneau demande JavaScript&nbsp;; vous pouvez aussi <a href="../rendez-vous.html">réserver un appel depuis le site</a>.</p>
+</section>
+
+<div class="prepa">
+  <section class="carte" aria-labelledby="t-vous">
+    <h2 id="t-vous">Avant l'appel, de votre côté</h2>
+    <ul>
+      <li>Ce que vous voulez décider pendant l'appel, en une phrase.</li>
+      <li>Le lien de prévisualisation ouvert, ou la page dont nous parlons.</li>
+      <li>Vos questions, notées à l'avance.</li>
+    </ul>
+  </section>
+  <section class="carte" aria-labelledby="t-moi">
+    <h2 id="t-moi">Et du mien</h2>
+    <ul>
+      <li>Je relis l'avancement et vos remarques en cours.</li>
+      <li>Je vous envoie le lien de visio par e-mail, la veille.</li>
+      <li>Après l'appel, un court compte rendu arrive dans Messages.</li>
+    </ul>
+  </section>
+</div>
+</div>
 </main>
-<footer class="ft"><div class="page"><img src="../assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt=""><p>Tetu Industries · aperçu de l'espace client. TVA non applicable, art. 293 B du CGI.</p><p class="ft-mail">E-mail&nbsp;: <a href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
-  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></footer>
+
+<nav class="onglets" aria-label="Navigation principale">
+  <ul>
+    <li class="avant"><a href="index.html"><span class="ico"><span class="ic ic-flag" aria-hidden="true"></span></span>Avancement</a></li>
+    <li class="apres"><a href="boutique.html"><span class="ico"><span class="ic ic-shop" aria-hidden="true"></span></span>Boutique</a></li>
+    <li class="avant"><a href="retouches.html"><span class="ico"><span class="ic ic-image" aria-hidden="true"></span><span class="badge" data-badge="maquettes"><span data-n>1</span><span class="sr"> à valider</span></span></span>Maquettes</a></li>
+    <li class="apres"><a href="retouches.html"><span class="ico"><span class="ic ic-pencil" aria-hidden="true"></span></span>Retouches</a></li>
+    <li class="avant"><a href="contenus.html"><span class="ico"><span class="ic ic-folder" aria-hidden="true"></span><span class="badge" data-badge="contenus"><span data-n>2</span><span class="sr"> à envoyer</span></span></span>Contenus</a></li>
+    <li class="apres"><a href="recommander.html"><span class="ico"><span class="ic ic-gift" aria-hidden="true"></span></span>Parrainage</a></li>
+    <li><a href="messages.html"><span class="ico"><span class="ic ic-message" aria-hidden="true"></span><span class="badge avant" data-badge="messages"><span data-n>1</span><span class="sr"> non lu</span></span></span>Messages</a></li>
+    <li><a href="#menu" data-menu><span class="ico"><span class="ic ic-dots" aria-hidden="true"></span></span>Plus</a></li>
+  </ul>
+</nav>
+<div class="voile" data-menu-fermer></div>
+</div>
+<div class="toasts" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
 </body>
 </html>

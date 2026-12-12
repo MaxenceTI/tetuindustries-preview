@@ -2,82 +2,210 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Devis et factures — Espace client (aperçu) — Tetu Industries</title>
+<title>Documents · Espace client · Tetu Industries</title>
 <link rel="icon" href="../assets/logos/favicon.png">
 <link rel="preload" href="../assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="tete.js"></script>
 </head>
-<body>
+<body data-page="documents">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<p class="demo-bar">Aperçu de l'espace&nbsp;: espace d'exemple, rien n'est envoyé.</p>
-<header class="hd"><div class="page hd-in"><img src="../assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""><p class="hd-t"><b>Espace client</b><span>Maison Exemple <span class="fict">espace d'exemple</span></span></p>
-  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></header>
-<nav class="onglets" aria-label="Espace client"><div class="page">
-  <ul><li><a href="suivi.html">Avancement</a></li><li><a href="retouches.html">Retouches</a></li><li><a href="factures.html" aria-current="page"><span class="lg">Devis et factures</span><span class="ct">Factures</span></a></li><li><a href="appel.html"><span class="lg">Réserver un appel</span><span class="ct">Appel</span></a></li></ul>
-</div></nav>
-<main class="page" id="contenu">
-  <p class="sur">Devis et factures · <span class="fict">espace d'exemple</span></p>
-  <h1>Vos documents, <em>émis sur Shine.</em></h1>
-  <p class="chapo">Je fais mes devis et mes factures sur Shine. Ici, vous en avez la liste&nbsp;; chaque document s'ouvre sur Shine.</p>
-  <p class="hint">Paiement en deux fois&nbsp;: 50&nbsp;% à la commande, 50&nbsp;% à la livraison.</p>
+<div class="app">
 
-  <h2>Documents du&nbsp;projet</h2>
-  <ul class="docs">
-    <li class="doc">
-      <h3>Devis, création de la boutique</h3>
-      <dl>
-        <div><dt>Numéro</dt><dd class="num">D-2026-014</dd></div>
-        <div><dt>Date</dt><dd class="num">13/11/2026</dd></div>
-        <div><dt>Montant</dt><dd class="somme">2&nbsp;900,00&nbsp;€</dd></div>
-        <div class="large"><dt>Statut</dt><dd><span class="etat fait">Acompte de 50&nbsp;% payé</span></dd></div>
-      </dl>
-      <a class="btn" href="shine-exemple.html">Ouvrir sur Shine (exemple)<span class="sr-only">&nbsp;: devis D-2026-014</span></a>
-    </li>
-    <li class="doc">
-      <h3>Facture d'acompte, 50&nbsp;%</h3>
-      <dl>
-        <div><dt>Numéro</dt><dd class="num">F-2026-031</dd></div>
-        <div><dt>Date</dt><dd class="num">17/11/2026</dd></div>
-        <div><dt>Montant</dt><dd class="somme">1&nbsp;450,00&nbsp;€</dd></div>
-        <div class="large"><dt>Statut</dt><dd><span class="etat fait">Soldée</span></dd></div>
-      </dl>
-      <a class="btn" href="shine-exemple.html">Ouvrir sur Shine (exemple)<span class="sr-only">&nbsp;: facture F-2026-031</span></a>
-    </li>
-    <li class="doc">
-      <h3>Facture de solde, 50&nbsp;%</h3>
-      <dl>
-        <div><dt>Numéro</dt><dd class="num">F-2026-038</dd></div>
-        <div><dt>Date</dt><dd class="num">02/12/2026</dd></div>
-        <div><dt>Montant</dt><dd class="somme">1&nbsp;450,00&nbsp;€</dd></div>
-        <div class="large"><dt>Statut</dt><dd><span class="etat venir">Envoyée</span></dd></div>
-      </dl>
-      <p class="hint">À régler à la mise en ligne, prévue le 10&nbsp;décembre.</p>
-      <a class="btn" href="shine-exemple.html">Ouvrir sur Shine (exemple)<span class="sr-only">&nbsp;: facture F-2026-038</span></a>
-    </li>
-  </ul>
-  <p class="note">TVA non applicable, art. 293 B du CGI. Numéros, dates et montants d'exemple. Les documents eux-mêmes ne sont pas dans l'espace&nbsp;: ils restent sur Shine.</p>
+<header class="barre">
+  <a class="marque" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="24" height="26" alt="Tetu Industries, accueil de l'espace client"></a>
+  <p class="barre-t"><b>Ondée</b><span class="avant" data-etape-court>Étape&nbsp;3&nbsp;sur&nbsp;6 · Design</span><span class="apres">En ligne depuis le 17&nbsp;déc.</span></p>
+  <a class="pastille" href="#menu" data-menu>Démonstration</a>
+</header>
 
-  <h2 id="lire">Lire un statut</h2>
-  <dl class="statuts">
-    <div><dt><span class="etat venir">Envoyée</span></dt><dd>Je vous ai envoyé le document depuis Shine. Il n'est pas encore réglé.</dd></div>
-    <div><dt><span class="etat fait">Acompte de 50&nbsp;% payé</span></dt><dd>Sur un devis&nbsp;: vous l'avez accepté et l'acompte est réglé. C'est le point de départ du travail.</dd></div>
-    <div><dt><span class="etat fait">Soldée</span></dt><dd>La facture est entièrement réglée. Il ne reste rien à payer sur ce document.</dd></div>
-  </dl>
+<aside class="cote" id="menu" aria-label="Menu de l'espace client">
+  <div class="cote-tete">
+    <a class="marque" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="26" height="28" alt="Tetu Industries"><span>Espace client</span></a>
+    <button class="fermer js-seul" type="button" data-menu-fermer aria-label="Fermer le menu"><span class="ic ic-close ic-s" aria-hidden="true"></span></button>
+  </div>
+  <div class="projet">
+    <span class="projet-m" aria-hidden="true">o</span>
+    <p class="projet-n">Ondée</p>
+    <p class="projet-meta"><span class="avant">Signature · <span data-etape-court-s>étape&nbsp;3&nbsp;sur&nbsp;6</span></span><span class="apres">Signature · en ligne</span></p>
+  </div>
+  <nav aria-label="Rubriques">
+    <ul class="nav">
+      <li class="avant"><a href="index.html"><span class="ic ic-flag" aria-hidden="true"></span><span>Avancement</span></a></li>
+      <li class="apres"><a href="boutique.html"><span class="ic ic-shop" aria-hidden="true"></span><span>Ma boutique</span></a></li>
+      <li class="avant"><a href="retouches.html"><span class="ic ic-image" aria-hidden="true"></span><span>Maquettes</span><span class="badge" data-badge="maquettes"><span data-n>1</span><span class="sr"> à valider</span></span></a></li>
+      <li class="apres"><a href="retouches.html"><span class="ic ic-pencil" aria-hidden="true"></span><span>Retouches</span></a></li>
+      <li class="avant"><a href="contenus.html"><span class="ic ic-folder" aria-hidden="true"></span><span>Contenus</span><span class="badge" data-badge="contenus"><span data-n>2</span><span class="sr"> à envoyer</span></span></a></li>
+      <li class="apres"><a href="recommander.html"><span class="ic ic-gift" aria-hidden="true"></span><span>Parrainage et avis</span></a></li>
+      <li><a href="factures.html" aria-current="page"><span class="ic ic-file" aria-hidden="true"></span><span>Documents</span></a></li>
+      <li><a href="messages.html"><span class="ic ic-message" aria-hidden="true"></span><span>Messages</span><span class="badge avant" data-badge="messages"><span data-n>1</span><span class="sr"> non lu</span></span></a></li>
+      <li><a href="appel.html"><span class="ic ic-calendar" aria-hidden="true"></span><span>Rendez-vous</span></a></li>
+    </ul>
+  </nav>
+  <div class="cote-bas">
+    <div class="demo">
+      <p class="demo-t"><span class="pastille">Démonstration</span></p>
+      <p>Ondée est un projet fictif. Rien n'est envoyé ni enregistré.</p>
+      <a class="bascule" href="boutique.html" data-bascule><span class="bascule-piste" aria-hidden="true"><span class="bascule-pouce"></span></span><span>Voir l'espace après la mise en ligne</span></a>
+      <a class="btn btn-verm btn-s" href="../rendez-vous.html">Réserver un appel</a>
+    </div>
+    <ul class="sortie">
+      <li><a href="../index.html"><span class="ic ic-back" aria-hidden="true"></span>Retour au site</a></li>
+      <li><a href="login.html"><span class="ic ic-logout" aria-hidden="true"></span>Se déconnecter</a></li>
+      <li class="js-seul"><button type="button" data-reset><span class="ic ic-refresh" aria-hidden="true"></span>Recommencer</button></li>
+    </ul>
+  </div>
+</aside>
 
-  <h2 id="ou">Ce que vous voyez, et où sont vos documents</h2>
-  <ul class="liste">
-    <li><b>Dans l'espace&nbsp;:</b> la liste de vos devis et factures (numéro, date, montant, statut), que je tiens à jour à la main. L'espace n'encaisse rien et ne contient pas les documents eux-mêmes.</li>
-    <li><b>Le lien «&nbsp;Ouvrir sur Shine&nbsp;»&nbsp;:</b> il ouvre le document tel que je l'ai émis sur Shine, l'outil de mon compte professionnel avec lequel je fais devis et factures. C'est ce document qui fait foi.</li>
-    <li><b>Vos données&nbsp;:</b> vos coordonnées de facturation et vos documents sont chez Shine. Les détails figurent dans la <a href="../confidentialite.html#espace-client">politique de confidentialité</a>.</li>
-  </ul>
+<main class="main" id="contenu" tabindex="-1">
+<div class="in">
+<header class="tete">
+  <p class="sur">Documents</p>
+  <h1>Devis, factures, <em>conditions.</em></h1>
+  <p class="chapo">Le prix est fixe et le paiement se fait en deux fois&nbsp;: 50&nbsp;% à la commande, 50&nbsp;% à la mise en ligne.</p>
+</header>
+
+<section class="sommes" aria-label="Où en est le paiement">
+  <div class="somme">
+    <p class="lib">Total du projet</p>
+    <b>2&nbsp;900,00&nbsp;€</b>
+    <p>Formule Signature, prix fixe</p>
+  </div>
+  <div class="somme">
+    <p class="lib">Déjà réglé</p>
+    <b><span class="avant">1&nbsp;450,00&nbsp;€</span><span class="apres">2&nbsp;900,00&nbsp;€</span></b>
+    <p><span class="avant">Acompte, reçu le 18&nbsp;novembre</span><span class="apres">Acompte et solde</span></p>
+  </div>
+  <div class="somme du">
+    <p class="lib">Reste à régler</p>
+    <b><span class="avant">1&nbsp;450,00&nbsp;€</span><span class="apres">0,00&nbsp;€</span></b>
+    <p><span class="avant">À la mise en ligne, le 17&nbsp;décembre</span><span class="apres">Projet soldé le 18&nbsp;décembre</span></p>
+  </div>
+  <p class="sommes-p" aria-hidden="true"><i class="w-50 avant"></i><i class="w-100 apres"></i></p>
+</section>
+
+<h2 class="titre-s">Vos documents</h2>
+<div class="docs">
+  <details class="doc">
+    <summary class="doc-l">
+      <span class="doc-ic" aria-hidden="true"><span class="ic ic-file" aria-hidden="true"></span></span>
+      <span class="doc-t"><b>Devis <span class="nb">D-2026-014</span></b><span>Création de la boutique Ondée, formule Signature</span></span>
+      <span class="doc-date">13/11/2026</span>
+      <span class="doc-somme">2&nbsp;900,00&nbsp;€</span>
+      <span class="doc-etat"><span class="chip fait">Signé le 17/11/2026</span></span>
+      <span class="ic ic-chev chev" aria-hidden="true"></span>
+    </summary>
+    <div class="doc-d">
+      <table class="lignes">
+        <caption class="sr">Détail du devis <span class="nb">D-2026-014</span></caption>
+        <tbody>
+          <tr><th scope="row">Boutique Shopify sur mesure, formule Signature<small>Jusqu'à 8 modèles de page, 2 allers-retours sur la maquette, formation d'une heure, 30&nbsp;jours de support</small></th><td>2&nbsp;900,00&nbsp;€</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>2&nbsp;900,00&nbsp;€</td></tr></tfoot>
+      </table>
+      <p class="note">Délai&nbsp;: trois semaines à compter du devis signé et de la réception des contenus. TVA non applicable, art. 293 B du CGI.</p>
+      <p class="doc-b js-seul"><button class="btn btn-s" type="button" data-toast="Démonstration : dans votre espace, le PDF du devis se télécharge ici."><span class="ic ic-download ic-s" aria-hidden="true"></span>Télécharger le PDF</button></p>
+    </div>
+  </details>
+  <details class="doc">
+    <summary class="doc-l">
+      <span class="doc-ic" aria-hidden="true"><span class="ic ic-file" aria-hidden="true"></span></span>
+      <span class="doc-t"><b>Facture d'acompte <span class="nb">F-2026-031</span></b><span>50&nbsp;% à la commande</span></span>
+      <span class="doc-date">17/11/2026</span>
+      <span class="doc-somme">1&nbsp;450,00&nbsp;€</span>
+      <span class="doc-etat"><span class="chip fait">Payée le 18/11/2026</span></span>
+      <span class="ic ic-chev chev" aria-hidden="true"></span>
+    </summary>
+    <div class="doc-d">
+      <table class="lignes">
+        <caption class="sr">Détail de la facture <span class="nb">F-2026-031</span></caption>
+        <tbody>
+          <tr><th scope="row">Acompte de 50&nbsp;% sur le devis <span class="nb">D-2026-014</span><small>Boutique Shopify sur mesure, formule Signature</small></th><td>1&nbsp;450,00&nbsp;€</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total réglé par virement le 18/11/2026</th><td>1&nbsp;450,00&nbsp;€</td></tr></tfoot>
+      </table>
+      <p class="note">TVA non applicable, art. 293 B du CGI.</p>
+      <p class="doc-b js-seul"><button class="btn btn-s" type="button" data-toast="Démonstration : dans votre espace, le PDF de la facture se télécharge ici."><span class="ic ic-download ic-s" aria-hidden="true"></span>Télécharger le PDF</button></p>
+    </div>
+  </details>
+  <details class="doc" open>
+    <summary class="doc-l">
+      <span class="doc-ic" aria-hidden="true"><span class="ic ic-file" aria-hidden="true"></span></span>
+      <span class="doc-t"><b>Facture de solde<span class="apres"> <span class="nb">F-2026-038</span></span></b><span>50&nbsp;% à la mise en ligne</span></span>
+      <span class="doc-date">17/12/2026</span>
+      <span class="doc-somme">1&nbsp;450,00&nbsp;€</span>
+      <span class="doc-etat"><span class="chip action avant">À régler le 17/12/2026</span><span class="chip fait apres">Payée le 18/12/2026</span></span>
+      <span class="ic ic-chev chev" aria-hidden="true"></span>
+    </summary>
+    <div class="doc-d">
+      <table class="lignes">
+        <caption class="sr">Détail de la facture de solde</caption>
+        <tbody>
+          <tr><th scope="row">Solde de 50&nbsp;% sur le devis <span class="nb">D-2026-014</span><small>Dû à la mise en ligne et à la remise de la boutique à votre nom</small></th><td>1&nbsp;450,00&nbsp;€</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row"><span class="avant">Total à régler par virement</span><span class="apres">Total réglé par virement le 18/12/2026</span></th><td>1&nbsp;450,00&nbsp;€</td></tr></tfoot>
+      </table>
+      <p class="note avant">Je vous envoie cette facture le jour de la mise en ligne, avec les coordonnées bancaires. Rien à régler avant. TVA non applicable, art. 293 B du CGI.</p>
+      <p class="note apres">TVA non applicable, art. 293 B du CGI.</p>
+      <p class="doc-b js-seul apres"><button class="btn btn-s" type="button" data-toast="Démonstration : dans votre espace, le PDF de la facture se télécharge ici."><span class="ic ic-download ic-s" aria-hidden="true"></span>Télécharger le PDF</button></p>
+    </div>
+  </details>
+  <details class="doc apres">
+    <summary class="doc-l">
+      <span class="doc-ic" aria-hidden="true"><span class="ic ic-file" aria-hidden="true"></span></span>
+      <span class="doc-t"><b>Facture <span class="nb">F-2026-039</span></b><span>Accompagnement, premier mois</span></span>
+      <span class="doc-date">17/12/2026</span>
+      <span class="doc-somme">190,00&nbsp;€</span>
+      <span class="doc-etat"><span class="chip fait">Payée le 18/12/2026</span></span>
+      <span class="ic ic-chev chev" aria-hidden="true"></span>
+    </summary>
+    <div class="doc-d">
+      <table class="lignes">
+        <caption class="sr">Détail de la facture <span class="nb">F-2026-039</span></caption>
+        <tbody>
+          <tr><th scope="row">Accompagnement, du 17&nbsp;décembre 2026 au 16&nbsp;janvier 2027<small>3&nbsp;h par mois pour des modifications, des conseils ou un appel</small></th><td>190,00&nbsp;€</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total réglé par virement le 18/12/2026</th><td>190,00&nbsp;€</td></tr></tfoot>
+      </table>
+      <p class="note">Engagement de 3&nbsp;mois, paiement mensuel. TVA non applicable, art. 293 B du CGI.</p>
+      <p class="doc-b js-seul"><button class="btn btn-s" type="button" data-toast="Démonstration : dans votre espace, le PDF de la facture se télécharge ici."><span class="ic ic-download ic-s" aria-hidden="true"></span>Télécharger le PDF</button></p>
+    </div>
+  </details>
+  <div class="doc">
+    <a class="doc-l" href="../cgv.html">
+      <span class="doc-ic" aria-hidden="true"><span class="ic ic-scale" aria-hidden="true"></span></span>
+      <span class="doc-t"><b>Conditions générales de vente</b><span>Prix, délais, paiement, propriété de la boutique</span></span>
+      <span class="doc-date">17/11/2026</span>
+      <span class="doc-somme" aria-hidden="true"></span>
+      <span class="doc-etat"><span class="chip fait">Acceptées avec le devis</span></span>
+      <span class="ic ic-arrow chev" aria-hidden="true"></span>
+    </a>
+  </div>
+</div>
+<p class="note pied-note">Tous les montants sont nets. TVA non applicable, art. 293 B du CGI. Devis et factures sont émis par Tetu Industries avec Shine, mon compte professionnel&nbsp;: vous les retrouvez ici, en PDF.</p>
+</div>
 </main>
-<footer class="ft"><div class="page"><img src="../assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt=""><p>Tetu Industries · aperçu de l'espace client. TVA non applicable, art. 293 B du CGI.</p><p class="ft-mail">E-mail&nbsp;: <a href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
-  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></footer>
+
+<nav class="onglets" aria-label="Navigation principale">
+  <ul>
+    <li class="avant"><a href="index.html"><span class="ico"><span class="ic ic-flag" aria-hidden="true"></span></span>Avancement</a></li>
+    <li class="apres"><a href="boutique.html"><span class="ico"><span class="ic ic-shop" aria-hidden="true"></span></span>Boutique</a></li>
+    <li class="avant"><a href="retouches.html"><span class="ico"><span class="ic ic-image" aria-hidden="true"></span><span class="badge" data-badge="maquettes"><span data-n>1</span><span class="sr"> à valider</span></span></span>Maquettes</a></li>
+    <li class="apres"><a href="retouches.html"><span class="ico"><span class="ic ic-pencil" aria-hidden="true"></span></span>Retouches</a></li>
+    <li class="avant"><a href="contenus.html"><span class="ico"><span class="ic ic-folder" aria-hidden="true"></span><span class="badge" data-badge="contenus"><span data-n>2</span><span class="sr"> à envoyer</span></span></span>Contenus</a></li>
+    <li class="apres"><a href="recommander.html"><span class="ico"><span class="ic ic-gift" aria-hidden="true"></span></span>Parrainage</a></li>
+    <li><a href="messages.html"><span class="ico"><span class="ic ic-message" aria-hidden="true"></span><span class="badge avant" data-badge="messages"><span data-n>1</span><span class="sr"> non lu</span></span></span>Messages</a></li>
+    <li><a href="#menu" data-menu><span class="ico"><span class="ic ic-dots" aria-hidden="true"></span></span>Plus</a></li>
+  </ul>
+</nav>
+<div class="voile" data-menu-fermer></div>
+</div>
+<div class="toasts" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
 </body>
 </html>

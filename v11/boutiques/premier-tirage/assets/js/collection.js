@@ -53,7 +53,7 @@
       }
     });
     vide.hidden = n > 0;
-    compte.textContent = n + (n > 1 ? ' modèles' : ' modèle') + (filtre.occasion ? ' · ' + nomOccasion(filtre.occasion).toLowerCase() : '') + (filtre.type ? ' · ' + PT.TYPES[filtre.type].nom.toLowerCase() : '');
+    compte.textContent = (n ? n + (n > 1 ? ' modèles' : ' modèle') : 'Aucun modèle') + (filtre.occasion ? ' · ' + nomOccasion(filtre.occasion).toLowerCase() : '') + (filtre.type ? ' · ' + PT.TYPES[filtre.type].nom.toLowerCase() : '');
     ['occasion', 'type'].forEach(function (cle) {
       $$('[data-filtre="' + cle + '"] .puce').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-valeur') === filtre[cle])); });
     });
