@@ -100,6 +100,63 @@
       }
     });
 
+    /* ---------- Visionneuse : une boutique concept s'ouvre dans la page, en largeur ordinateur ou mobile ---------- */
+    (function () {
+      var vw = null, frame, title, openLink, btns, last = null;
+      function build() {
+        vw = d.createElement('div'); vw.className = 'vw'; vw.setAttribute('role', 'dialog'); vw.setAttribute('aria-modal', 'true'); vw.setAttribute('aria-label', 'Boutique concept');
+        vw.innerHTML = '<div class="vw-bar"><p class="vw-t"><b></b><span>Concept</span></p>' +
+          '<div class="vw-sw" role="group" aria-label="Largeur d’écran"><button type="button" aria-pressed="true" data-vw="desk">Ordinateur</button><button type="button" aria-pressed="false" data-vw="mob">Mobile</button></div>' +
+          '<a class="vw-open" target="_blank" rel="noopener">Ouvrir dans un onglet <span aria-hidden="true">↗</span></a>' +
+          '<button class="vw-x" type="button">Fermer <span aria-hidden="true">✕</span></button></div>' +
+          '<div class="vw-stage"><div class="vw-frame"><iframe title="Boutique concept"></iframe></div></div>';
+        d.body.appendChild(vw);
+        frame = $('iframe', vw); title = $('.vw-t b', vw); openLink = $('.vw-open', vw); btns = $$('[data-vw]', vw);
+        $('.vw-x', vw).addEventListener('click', close);
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            vw.classList.toggle('is-mob', b.getAttribute('data-vw') === 'mob');
+            btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          });
+        });
+        vw.addEventListener('click', function (e) { if (e.target === vw || e.target.classList.contains('vw-stage')) close(); });
+        d.addEventListener('keydown', function (e) {
+          if (!vw.classList.contains('is-open')) return;
+          if (e.key === 'Escape') { close(); return; }
+          if (e.key === 'Tab') {
+            var f = $$('button, a[href]', vw).filter(function (x) { return x.offsetParent !== null; }).concat([frame]);
+            var i = f.indexOf(d.activeElement);
+            if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+            else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+          }
+        });
+      }
+      function open(a) {
+        if (!vw) build();
+        last = a;
+        var host = a.closest('.pf-card, .demo, .dock'), hd = host ? host.querySelector('h3, h2') : null;
+        var name = hd ? hd.textContent.trim() : 'Boutique';
+        title.textContent = name; frame.title = 'Boutique concept ' + name;
+        frame.src = a.getAttribute('href'); openLink.href = a.getAttribute('href');
+        vw.classList.remove('is-mob');
+        btns.forEach(function (x, i) { x.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'); });
+        h.style.overflow = 'hidden'; if (TI.lenis) TI.lenis.stop();
+        w.requestAnimationFrame(function () { vw.classList.add('is-open'); $('.vw-x', vw).focus(); });
+      }
+      function close() {
+        vw.classList.remove('is-open'); h.style.overflow = ''; if (TI.lenis) TI.lenis.start();
+        w.setTimeout(function () { if (!vw.classList.contains('is-open')) frame.src = 'about:blank'; }, 500);
+        if (last) last.focus();
+      }
+      d.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href^="boutiques/"]') : null;
+        if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (w.innerWidth < 760) return; /* sur téléphone, la boutique s'ouvre normalement */
+        e.preventDefault(); e.stopPropagation();
+        open(a);
+      }, true);
+    })();
+
     /* ---------- Pied de page : le nom monte en entier quand il arrive ---------- */
     var word = $('[data-foot-word]');
     if (word && hasIO && !reduce) {

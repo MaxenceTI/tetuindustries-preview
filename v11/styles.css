@@ -1677,6 +1677,27 @@ body:has(.mbar) .foot-end{padding-bottom:calc(clamp(20px,3svh,30px) + 0px)}
 .avis-how b{display:block;margin-bottom:.15rem;font-size:var(--fs-3);color:var(--ink)}
 @media (max-width:760px){.avis-how{grid-template-columns:1fr}}
 
+/* ---------- Visionneuse : une boutique concept ouverte dans la page ---------- */
+.vw{position:fixed;inset:0;z-index:120;display:grid;grid-template-rows:auto minmax(0,1fr);background:rgba(10,10,11,.94);color:#fff;opacity:0;visibility:hidden;transition:opacity .45s var(--ease-out),visibility 0s .45s}
+.vw.is-open{opacity:1;visibility:visible;transition:opacity .45s var(--ease-out)}
+.vw-bar{display:flex;align-items:center;gap:clamp(10px,2vw,24px);padding:12px clamp(14px,3vw,32px);min-height:64px}
+.vw-t{display:flex;align-items:baseline;gap:.7rem;margin:0 auto 0 0;min-width:0;font-family:var(--f-display);font-weight:600;font-size:var(--fs-3);letter-spacing:-.02em;white-space:nowrap}
+.vw-t span{font-family:var(--f-mono);font-weight:400;font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase;color:#B4B4BC}
+.vw-sw{display:flex;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
+.vw-sw button{min-height:36px;padding:0 .95rem;border:0;border-radius:999px;background:transparent;color:#fff;font:500 var(--fs-2)/1 var(--f-body);cursor:pointer;transition:background .3s,color .3s}
+.vw-sw button[aria-pressed="true"]{background:#fff;color:#0A0A0B}
+.vw-open{color:#fff;font-size:var(--fs-2);font-weight:500;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:1px}
+.vw-open:hover{border-color:#E8432B}
+.vw-x{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:600 var(--fs-2)/1 var(--f-body);cursor:pointer}
+.vw-x:hover{background:#fff;color:#0A0A0B}
+.vw :focus-visible{outline:2px solid #E8432B;outline-offset:2px}
+.vw-stage{display:grid;place-items:start center;min-height:0;padding:0 clamp(10px,2vw,28px) clamp(10px,2vw,24px)}
+.vw-frame{width:min(1440px,100%);height:100%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);transform:translateY(24px) scale(.985);transition:width .7s var(--ease-io),border-radius .7s var(--ease-io),transform .7s var(--ease-out)}
+.vw.is-open .vw-frame{transform:none}
+.vw.is-mob .vw-frame{width:390px;max-width:100%;height:min(844px,100%);border-radius:30px;border:8px solid #1c1c1f}
+.vw-frame iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+@media (max-width:760px){.vw-sw,.vw-open{display:none}}
+
 /* ---------- Divers ---------- */
 .final-cta{display:grid;gap:.8rem;justify-items:start}
 .final-cta p{margin:0;color:var(--ink-3);font-size:var(--fs-2)}
