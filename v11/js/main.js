@@ -798,3 +798,10 @@ if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){a
   }, { threshold: [0, 0.75, 1] });
   screens.forEach(function (s) { io.observe(s); });
 })();
+
+/* Barre d'appel mobile : masquée dès que le pied de page entre à l'écran (v11b) */
+(function () {
+  var ft = document.querySelector('.ft');
+  if (!ft || !('IntersectionObserver' in window) || !document.querySelector('[data-mbar]')) return;
+  new IntersectionObserver(function (e) { document.documentElement.classList.toggle('at-foot', e[0].isIntersecting); }, { threshold: 0.05 }).observe(ft);
+})();

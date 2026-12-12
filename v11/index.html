@@ -153,7 +153,10 @@ html.tone-ready{transition:--paper .7s ease,--paper-2 .7s ease,--paper-3 .7s eas
 img[src*="logo-ti-noir"]{transition:filter .7s ease}
 html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 /* Surfaces inversées (fond --ink) : le vermillon et ses textes prennent les valeurs de l'autre ton */
-.hero-facts li:first-child,.malt-mini,.mbar,.o-sig,.quote,.s4,.ac-ph.ac-3,.never-card:nth-child(1),.mbp-side,.kn,.cta-mt{--verm:var(--verm-light);--on-verm:var(--ink)}</style>
+.hero-facts li:first-child,.malt-mini,.mbar,.o-sig,.quote,.s4,.ac-ph.ac-3,.never-card:nth-child(1),.mbp-side,.kn,.cta-mt{--verm:var(--verm-light);--on-verm:var(--ink)}
+.hero .h1{font-size:clamp(1.8rem,.9rem + 2.9vw,3.5rem);max-width:none}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+#hero-title em{margin-top:.1em}</style>
 <link rel="preload" href="styles.css" as="style">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
 <script src="js/css-defer.js" defer></script>
@@ -275,7 +278,7 @@ html.lenis,html.lenis body{height:auto}
       <figure class="hero-browser" data-hero-browser data-hero-cycle>
         <div class="hb-chrome" aria-hidden="true"><span class="br-dots"><i></i><i></i><i></i></span><span class="hb-url">perché.fr</span></div>
         <div class="hb-view"><img src="assets/perche/accueil-desktop-800.webp" width="800" height="500" alt="Accueil de perché.fr, boutique en ligne : deux entrées, Côté chat et Côté chien." loading="eager" decoding="async"></div>
-        <figcaption class="hb-cap"><span class="hb-cote" aria-hidden="true">Perché · réalisation en ligne</span></figcaption>
+        <figcaption class="hb-cap"><span class="hb-cote" aria-hidden="true">Perché · en ligne</span></figcaption>
       </figure>
       <a class="malt-mini" href="#avis" data-cursor="Lire">
         <span class="malt-score">Avis client vérifié sur Malt</span>
@@ -364,7 +367,7 @@ html.lenis,html.lenis body{height:auto}
 <!-- ============ FAITS ============ -->
 <section class="facts" data-tone="light" aria-label="Repères vérifiables">
   <div class="wrap facts-grid">
-    <div class="fact"><p class="fact-n"><span data-count="2900" data-format="space">2&nbsp;900</span><small>&nbsp;€</small></p><p class="fact-l">prix Signature, pour une nouvelle boutique</p></div>
+    <div class="fact"><p class="fact-n"><span>2&nbsp;900</span><small>&nbsp;€</small></p><p class="fact-l">prix Signature, pour une nouvelle boutique</p></div>
     <div class="fact"><p class="fact-n"><span data-count="3">3</span><small>&nbsp;semaines</small></p><p class="fact-l">4 en Signature+, pour une refonte ou une migration</p></div>
     <div class="fact"><p class="fact-n"><span data-count="8">8</span><small>&nbsp;gabarits</small></p><p class="fact-l">de page au maximum en Signature</p></div>
     <div class="fact"><p class="fact-n"><span>1</span><small>&nbsp;personne</small></p><p class="fact-l">qui dessine, code et vous répond</p></div>

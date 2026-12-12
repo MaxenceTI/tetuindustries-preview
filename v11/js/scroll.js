@@ -43,7 +43,7 @@
     mm.add(MQ, function (ctx) {
       var desk = ctx.conditions.desk;
       gsap.to(grid, {
-        yPercent: desk ? -14 : -6, opacity: 0.15, ease: 'none',
+        yPercent: desk ? -14 : -6, opacity: desk ? 0.15 : 1, ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
       });
       gsap.fromTo(browser,
@@ -152,7 +152,7 @@
         { opacity: 1, duration: 0.3, ease: 'none' }, 6.9);
       tl.to(pointer, { x: function () { return view.clientWidth * 0.2; }, y: function () { return view.clientHeight * 0.72; }, duration: 0.8, ease: 'power2.inOut' }, 7);
       tl.to(pointer, { scale: 0.78, duration: 0.12, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 7.85);
-      tl.fromTo(cart, { xPercent: 105 }, { xPercent: 0, duration: 0.9, ease: 'expo.out' }, 8.05);
+      tl.fromTo(cart, { xPercent: 105, x: 0 }, { xPercent: 0, x: 0, duration: 0.9, ease: 'expo.out' }, 8.05);
       tl.to(pointer, { x: function () { return view.clientWidth * 0.8; }, y: function () { return view.clientHeight * 0.66; }, duration: 0.8, ease: 'power2.inOut' }, 8.4);
       tl.to(pointer, { opacity: 0, duration: 0.3 }, 9.3);
       tl.to({}, { duration: 0.5 }, 9.6);
@@ -242,7 +242,7 @@
           var vw = vp.clientWidth;
           var p = dist() ? -x / dist() : 0;
           if (dot) { dot.style.opacity = 1; dot.style.left = (p * 100).toFixed(2) + '%'; }
-          stepEls.forEach(function (s, i) { s.classList.toggle('is-on', lefts[i] + x < vw * 0.62); });
+          stepEls.forEach(function (s, i) { s.classList.toggle('is-on', lefts[i] + x < vw * 0.62 || (i === stepEls.length - 1 && p > 0.97)); });
         }
       });
 

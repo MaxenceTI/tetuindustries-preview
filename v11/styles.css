@@ -1220,7 +1220,7 @@ main::after{content:none;display:none}
 .quote::before{opacity:.55}
 
 /* 3. Chiffres en contour : le remplissage (couleur du fond) recouvre la moitié intérieure du trait */
-.step-n,.dock-n{color:var(--paper-2);-webkit-text-stroke:2.4px var(--ink);paint-order:stroke fill}
+.step-n,.dock-n{color:var(--paper-2);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
 .dock-n{color:var(--paper)}
 .s4 .step-n{color:var(--ink);-webkit-text-stroke-color:var(--verm)}
 .step.is-on .step-n{color:var(--ink);-webkit-text-stroke-color:var(--ink)}
@@ -1368,3 +1368,59 @@ main::after{content:none;display:none}
 @keyframes longscroll{0%,6%{background-position:50% 0}94%,100%{background-position:50% 100%}}
 @media (max-width:899px){.long{margin:0;border-radius:12px}}
 @media (prefers-reduced-motion:reduce){.long{display:none}}
+/* Chiffres en contour : pas d'interlettrage négatif, sinon le trait d'un chiffre repasse sur son voisin */
+.step-n,.dock-n{letter-spacing:.01em}
+
+/* 8. Finitions après contrôle visuel (12/12) */
+/* Offre : deux offres projet côte à côte, les deux compléments dessous ; plus de carte Signature étirée et vide */
+@media (min-width:900px){
+  .offers{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-template-areas:"sig plus" "evo audit"}
+}
+.o-sig{grid-row:auto}
+.o-evo,.o-audit{display:flex;flex-direction:column;align-items:stretch}
+.o-evo .o-txt,.o-audit .o-txt{max-width:none}
+.o-card .btn{align-self:flex-start;margin-top:auto}
+.o-sig .o-price{font-size:var(--fs-5)}
+.o-list{margin-bottom:1.2rem}
+/* En-tête caché : son ombre ne reste plus en haut de l'écran */
+.hd.is-hidden{transform:translateY(-190%)}
+/* Bandeaux d'appel */
+.scene-cta p{max-width:60em;text-wrap:pretty}
+.scene-cta .btn-row{margin-top:0}
+/* Titres : l'italique garde l'interligne du gras ; hero sur trois lignes nettes */
+.h2 em{line-height:.9}
+.hero .h1{font-size:clamp(1.8rem,.9rem + 2.9vw,3.5rem);max-width:none}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+#hero-title em{margin-top:.1em}
+.page-hero .h1 em{padding-left:.06em}
+.e404 .h1+p{margin-top:1.2rem}
+/* Citation : le guillemet décoratif ne touche plus le texte */
+.quote blockquote{padding-right:clamp(48px,16%,170px)}
+.quote::before{opacity:.9;transform:scale(3.2)}
+/* Comparatif : pas de césure automatique */
+.cmp th,.cmp td{hyphens:manual;-webkit-hyphens:manual}
+/* FAQ, listes, puces */
+.faq-list summary{text-wrap:balance}
+.final-info li::before{align-self:start;margin-top:.62em}
+.ac-ph ul li::before,.cmp-list li::before{height:2px}
+.ac-price{display:flex;flex-wrap:wrap;align-items:center;gap:.1em .4em;min-height:3.4rem}
+/* Rendez-vous : pastilles de même largeur, en-tête du calendrier qui ne casse pas */
+.rdv-item .ic{width:3.4rem;min-width:3.4rem;padding-inline:0;font-size:var(--fs-2)}
+.week-h{flex-wrap:wrap;gap:.2rem .8rem}
+.week-h span{white-space:nowrap}
+/* Vue éclatée : cartes identiques, plus d'état gris ambigu */
+.ly-row,.ly-row.is-on{background:var(--paper-2);box-shadow:none}
+.ly-thumb{background:var(--paper)}
+/* Méthode : pieds de carte à la même hauteur, première carte alignée sur la marge en mobile */
+.step-out{min-height:clamp(4.4rem,10.5vh,6.2rem)}
+.method-viewport,.work-viewport{scroll-padding-inline:var(--gut)}
+/* Espace client (page) : la pastille « Aperçu » ne recouvre plus le titre */
+.mbp-h{padding-right:5.4rem}
+@media (min-width:900px){.mbp-tab{white-space:nowrap}}
+/* Portfolio : pas de carte « résultats à venir » */
+.note.is-na{display:none}
+/* Barre d'appel mobile : cachée menu ouvert et sur le pied de page */
+html:has(.nav.is-open) .mbar,html.at-foot .mbar{transform:translateY(160%)}
+/* Pied de page */
+.ft{padding-bottom:40px}
+@media (max-width:899px){.ft-h{white-space:nowrap;letter-spacing:.04em}.hb-meta{white-space:nowrap}}

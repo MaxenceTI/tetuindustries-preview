@@ -52,7 +52,10 @@ html.tone-ready{transition:--paper .7s ease,--paper-2 .7s ease,--paper-3 .7s eas
 img[src*="logo-ti-noir"]{transition:filter .7s ease}
 html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 /* Surfaces inversées (fond --ink) : le vermillon et ses textes prennent les valeurs de l'autre ton */
-.hero-facts li:first-child,.malt-mini,.mbar,.o-sig,.quote,.s4,.ac-ph.ac-3,.never-card:nth-child(1),.mbp-side,.kn,.cta-mt{--verm:var(--verm-light);--on-verm:var(--ink)}</style>
+.hero-facts li:first-child,.malt-mini,.mbar,.o-sig,.quote,.s4,.ac-ph.ac-3,.never-card:nth-child(1),.mbp-side,.kn,.cta-mt{--verm:var(--verm-light);--on-verm:var(--ink)}
+.hero .h1{font-size:clamp(1.8rem,.9rem + 2.9vw,3.5rem);max-width:none}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+#hero-title em{margin-top:.1em}</style>
 <link rel="stylesheet" href="styles.css">
 <style id="motion-css">/* =========================================================
    v7a — motion : transitions de page, curseur, split, reduced-motion

@@ -50,7 +50,7 @@ p{text-wrap:pretty}
 /* ---------- Boutons, formulaires ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.3rem;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--f-b);font-size:var(--fs-3);font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
 .btn-ink{background:var(--ink);color:var(--paper)}
-.btn-verm{background:var(--verm);color:var(--on-verm)}
+.btn-verm{background:var(--verm);color:var(--on-verm);border-color:var(--verm)}
 .btn:hover{text-decoration:underline}
 .form{display:grid;gap:var(--sp-3);padding:var(--sp-3) var(--sp-3);border:1px solid var(--edge);border-radius:14px;background:#fff}
 .form h2{margin:0}
