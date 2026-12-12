@@ -1709,6 +1709,7 @@ body:has(.mbar) .foot-end{padding-bottom:calc(clamp(20px,3svh,30px) + 0px)}
 @media (max-width:760px){.mani-foot{grid-template-columns:1fr}}
 
 /* ---------- Divers ---------- */
+@media (max-width:899px){.cote[data-cote="4"]{display:none}}
 .final-cta{display:grid;gap:.8rem;justify-items:start}
 .final-cta p{margin:0;color:var(--ink-3);font-size:var(--fs-2)}
 /* === /v12 === */
