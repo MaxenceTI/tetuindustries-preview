@@ -729,11 +729,11 @@ if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){a
   var first = view.querySelector('img');
   var items = [
     { src: first.currentSrc || first.src, url: 'perché.fr', cap: 'Perché · en ligne', alt: first.alt },
-    { src: pf('cran'), url: 'cran/', cap: 'CRAN/ · exemple', alt: 'Accueil de CRAN/, exemple de boutique de streetwear.' },
-    { src: pf('gazouille'), url: 'gazouille', cap: 'Gazouille · exemple', alt: 'Accueil de Gazouille, exemple de boutique de boissons pétillantes.' },
-    { src: pf('ysaure'), url: 'ysaure', cap: 'Ysaure · exemple', alt: 'Accueil d\'Ysaure, exemple de boutique de joaillerie.' },
-    { src: pf('ouvree'), url: 'ouvrée', cap: 'Ouvrée · exemple', alt: 'Accueil d\'Ouvrée, exemple de boutique de céramique et de lin.' },
-    { src: pf('ondee'), url: 'ondée', cap: 'Ondée · exemple', alt: 'Accueil d\'Ondée, exemple de boutique de soins.' }
+    { src: pf('cran'), url: 'cran/', cap: 'CRAN/ · concept', alt: 'Accueil de CRAN/, exemple de boutique de streetwear.' },
+    { src: pf('gazouille'), url: 'gazouille', cap: 'Gazouille · concept', alt: 'Accueil de Gazouille, exemple de boutique de boissons pétillantes.' },
+    { src: pf('ysaure'), url: 'ysaure', cap: 'Ysaure · concept', alt: 'Accueil d\'Ysaure, exemple de boutique de joaillerie.' },
+    { src: pf('ouvree'), url: 'ouvrée', cap: 'Ouvrée · concept', alt: 'Accueil d\'Ouvrée, exemple de boutique de céramique et de lin.' },
+    { src: pf('ondee'), url: 'ondée', cap: 'Ondée · concept', alt: 'Accueil d\'Ondée, exemple de boutique de soins.' }
   ];
   function wrap(el) { var s = d.createElement('span'); s.textContent = el.textContent; el.textContent = ''; el.appendChild(s); return s; }
   var urlS = wrap(url), capS = wrap(cap);

@@ -55,7 +55,11 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hero-facts li:first-child,.malt-mini,.mbar,.o-sig,.quote,.s4,.ac-ph.ac-3,.never-card:nth-child(1),.mbp-side,.kn,.cta-mt{--verm:var(--verm-light);--on-verm:var(--ink)}
 .hero .h1{font-size:clamp(1.8rem,.9rem + 2.9vw,3.5rem);max-width:none}
 @media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
-#hero-title em{margin-top:.1em}</style>
+#hero-title em{margin-top:.1em}
+.hero{min-height:0;padding-bottom:clamp(64px,10vh,120px)}
+.btn-verm{background:var(--verm);color:var(--on-verm);border-color:var(--verm)}
+.btn-verm .btn-ico{background:var(--on-verm);color:var(--verm)}
+.hero-soft{margin-top:1.1rem;font-size:var(--fs-2);color:var(--ink-2)}</style>
 <link rel="stylesheet" href="styles.css">
 <style id="motion-css">/* =========================================================
    v7a — motion : transitions de page, curseur, split, reduced-motion
@@ -148,7 +152,7 @@ html.lenis,html.lenis body{height:auto}
         <li class="nav-cta-m"><a href="rendez-vous.html" aria-current="page">Réserver un appel</a></li>
       </ul>
     </nav>
-    <a class="btn btn-ink btn-sm hd-cta" href="rendez-vous.html" aria-current="page" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a>
+    <a class="btn btn-verm btn-sm hd-cta" href="rendez-vous.html" aria-current="page" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span class="sr-only">Ouvrir le menu</span><i></i><i></i></button>
   </div>
 </header>

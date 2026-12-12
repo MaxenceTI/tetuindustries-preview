@@ -1424,3 +1424,36 @@ html:has(.nav.is-open) .mbar,html.at-foot .mbar{transform:translateY(160%)}
 /* Pied de page */
 .ft{padding-bottom:40px}
 @media (max-width:899px){.ft-h{white-space:nowrap;letter-spacing:.04em}.hb-meta{white-space:nowrap}}
+
+/* 9. Carte blanche (12/12) : prix et preuve remontés, bouton principal vermillon, nouvelles sections */
+/* Le hero ne passe plus sous la scène de construction (déplacée après le portfolio) */
+.hero{min-height:0;padding-bottom:clamp(64px,10vh,120px)}
+.build{margin-top:0!important}
+.hero-soft{margin-top:1.1rem;font-size:var(--fs-2);color:var(--ink-2)}
+.hero-soft a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+.hero-soft a:hover{color:var(--verm-ink)}
+/* Bouton principal : le vermillon est réservé à l'action */
+.btn-verm .btn-ico{background:var(--on-verm);color:var(--verm)}
+.btn-verm:hover .btn-ico{background:var(--verm);color:var(--on-verm);transform:rotate(-45deg) scale(1.08)}
+/* Repères de confiance, sous le hero */
+.proofline{position:relative;z-index:2;border-block:1px solid var(--line)}
+.proofline-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.proofline-in>*{display:block;padding:1.15rem clamp(14px,2vw,28px);font-size:var(--fs-2);color:var(--ink-2);text-decoration:none;line-height:1.4}
+.proofline-in>*+*{border-left:1px solid var(--line)}
+.proofline-in>*:first-child{padding-left:0}
+.proofline-in b{color:var(--ink);font-weight:600}
+.proofline-in a{transition:color .3s}
+.proofline-in a::after{content:" →";color:var(--verm-ink)}
+.proofline-in a:hover b{color:var(--verm-ink)}
+.facts{padding:var(--sp-4) 0 var(--sp-5)}
+.facts-grid{border-top:0}
+@media (max-width:899px){
+  .proofline-in{grid-template-columns:1fr}
+  .proofline-in>*{padding:.85rem 0}
+  .proofline-in>*+*{border-left:0;border-top:1px solid var(--line)}
+}
+/* Pour qui */
+.fit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.gar-no{background:var(--paper)}
+.gar-no .gar-list li::before{width:.8rem;height:0;border-left:0;border-bottom:2px solid var(--ink-3);transform:none;top:1.55rem}
+@media (max-width:899px){.fit-grid{grid-template-columns:1fr}}

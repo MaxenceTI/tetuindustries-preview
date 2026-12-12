@@ -156,7 +156,11 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hero-facts li:first-child,.malt-mini,.mbar,.o-sig,.quote,.s4,.ac-ph.ac-3,.never-card:nth-child(1),.mbp-side,.kn,.cta-mt{--verm:var(--verm-light);--on-verm:var(--ink)}
 .hero .h1{font-size:clamp(1.8rem,.9rem + 2.9vw,3.5rem);max-width:none}
 @media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
-#hero-title em{margin-top:.1em}</style>
+#hero-title em{margin-top:.1em}
+.hero{min-height:0;padding-bottom:clamp(64px,10vh,120px)}
+.btn-verm{background:var(--verm);color:var(--on-verm);border-color:var(--verm)}
+.btn-verm .btn-ico{background:var(--on-verm);color:var(--verm)}
+.hero-soft{margin-top:1.1rem;font-size:var(--fs-2);color:var(--ink-2)}</style>
 <link rel="preload" href="styles.css" as="style">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
 <script src="js/css-defer.js" defer></script>
@@ -250,7 +254,7 @@ html.lenis,html.lenis body{height:auto}
         <li class="nav-cta-m"><a href="rendez-vous.html">Réserver un appel</a></li>
       </ul>
     </nav>
-    <a class="btn btn-ink btn-sm hd-cta" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a>
+    <a class="btn btn-verm btn-sm hd-cta" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span class="sr-only">Ouvrir le menu</span><i></i><i></i></button>
   </div>
 </header>
@@ -270,9 +274,10 @@ html.lenis,html.lenis body{height:auto}
         <li><b>Prix fixe</b> écrit avant de commencer</li>
       </ul>
       <div class="btn-row" data-hero-in>
-        <a class="btn btn-ink btn-lg" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn-verm btn-lg" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <a class="btn btn-line btn-lg" href="#construction" data-magnetic><span class="btn-txt"><span>Voir une boutique se monter</span></span></a>
       </div>
+      <p class="hero-soft" data-hero-in>Pas encore décidé&nbsp;? <a href="#offre">Commencez par un audit à 390&nbsp;€</a>, déduit si vous signez une refonte dans les 30&nbsp;jours.</p>
     </div>
     <div class="hero-visual">
       <figure class="hero-browser" data-hero-browser data-hero-cycle>
@@ -280,22 +285,137 @@ html.lenis,html.lenis body{height:auto}
         <div class="hb-view"><img src="assets/perche/accueil-desktop-800.webp" width="800" height="500" alt="Accueil de perché.fr, boutique en ligne : deux entrées, Côté chat et Côté chien." loading="eager" decoding="async"></div>
         <figcaption class="hb-cap"><span class="hb-cote" aria-hidden="true">Perché · en ligne</span></figcaption>
       </figure>
-      <a class="malt-mini" href="#avis" data-cursor="Lire">
-        <span class="malt-score">Avis client vérifié sur Malt</span>
-        <span class="malt-q">«&nbsp;MAXENCE su dépassé mes attentes. MERCI&nbsp;»</span>
-        <span class="malt-by">Doriane, bijoux fantaisie</span>
-      </a>
     </div>
   </div>
   <p class="hero-scroll" aria-hidden="true"><span>Faites défiler&nbsp;: la boutique se monte</span><i></i></p>
 </section>
+
+<!-- ============ REPÈRES DE CONFIANCE ============ -->
+<div class="proofline"><div class="wrap proofline-in"><a href="#avis"><b>Avis client vérifié</b> sur Malt</a><a href="#portfolio"><b>Perché</b>, une boutique que je gère au quotidien</a><p><b>Paiement en deux fois</b>, boutique à votre nom</p></div></div>
+
+<!-- ============ FAITS ============ -->
+<section class="facts" data-tone="light" aria-label="Repères vérifiables">
+  <div class="wrap facts-grid">
+    <div class="fact"><p class="fact-n"><span>2&nbsp;900</span><small>&nbsp;€</small></p><p class="fact-l">prix Signature, pour une nouvelle boutique</p></div>
+    <div class="fact"><p class="fact-n"><span data-count="3">3</span><small>&nbsp;semaines</small></p><p class="fact-l">4 en Signature+, pour une refonte ou une migration</p></div>
+    <div class="fact"><p class="fact-n"><span data-count="8">8</span><small>&nbsp;modèles de page</small></p><p class="fact-l">de page au maximum en Signature</p></div>
+    <div class="fact"><p class="fact-n"><span>1</span><small>&nbsp;personne</small></p><p class="fact-l">qui dessine, code et vous répond</p></div>
+  </div>
+</section>
+
+<!-- ============ SCÈNE 4 : PORTFOLIO ============ -->
+<section class="work" data-tone="light" id="portfolio" aria-labelledby="work-title" data-work>
+  <div class="work-pin">
+    <div class="wrap work-head">
+      <div>
+        <p class="kicker">Portfolio</p>
+        <h2 class="h2" id="work-title" data-split>Une boutique en ligne. <em>Cinq concepts.</em></h2>
+      </div>
+      <div class="work-side">
+        <p>Perché est en ligne, je la gère avec un associé. Les cinq autres sont des concepts&nbsp;: cinq métiers, cinq directions, à parcourir comme un visiteur.</p>
+        <p class="work-count" aria-hidden="true"><b data-work-n>01</b> / 06</p>
+        <div class="work-nav"><button class="work-btn" type="button" data-work-prev aria-controls="work-vp"><span aria-hidden="true">←</span><span class="sr-only">Projet précédent</span></button><button class="work-btn" type="button" data-work-next aria-controls="work-vp"><span aria-hidden="true">→</span><span class="sr-only">Projet suivant</span></button></div>
+      </div>
+    </div>
+    <div class="work-viewport" id="work-vp" data-work-vp tabindex="0" role="region" aria-label="Projets, défilement horizontal. Flèches gauche et droite pour changer de projet." aria-describedby="work-help">
+      <p class="sr-only" id="work-help">Utilisez les flèches gauche et droite, ou les boutons précédent et suivant.</p>
+      <ul class="work-track" data-work-track>
+        <li class="dock">
+          <div class="dock-stage">
+            <div class="dev-desk"><div class="dev-screen"><img src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Accueil de perché.fr sur ordinateur : deux entrées, Côté chat et Côté chien." loading="lazy" decoding="async"></div><div class="dev-base"></div></div>
+            <div class="dev-phone"><div class="dev-phone-screen"><img src="assets/perche/accueil-mobile.webp" srcset="assets/perche/accueil-mobile-360.webp 360w, assets/perche/accueil-mobile.webp 780w" sizes="(min-width:900px) 9vw, 22vw" width="780" height="1688" alt="Accueil de perché.fr sur mobile." loading="lazy" decoding="async"></div></div>
+          </div>
+          <div class="dock-meta">
+            <span class="dock-n" aria-hidden="true">01</span>
+            <p class="dock-tag is-real">Réalisation · en ligne</p>
+            <h3>Perché</h3>
+            <p>Mobilier et accessoires pour chats et chiens, géré avec un associé. Deux univers dès l'accueil, un mobile qui reste lisible.</p>
+            <a class="link-arrow" href="portfolio.html#perche" data-cursor="Lire">Lire le cas Perché</a>
+          </div>
+        </li>
+        <li class="dock">
+          <div class="dock-stage">
+            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/cran-accueil-desktop-720.avif 720w, assets/portfolio/cran-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/cran-accueil-desktop-720.webp 720w, assets/portfolio/cran-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/cran-accueil-desktop-1440.webp" srcset="assets/portfolio/cran-accueil-desktop-720.webp 720w, assets/portfolio/cran-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique CRAN/ : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
+            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/cran-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/cran-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/cran-accueil-mobile-390.webp" srcset="assets/portfolio/cran-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique CRAN/ : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
+          </div>
+          <div class="dock-meta">
+            <span class="dock-n" aria-hidden="true">02</span>
+            <p class="dock-tag">Concept</p>
+            <h3>CRAN/</h3>
+            <p>Streetwear lourd vendu en drops numérotés&nbsp;: compte à rebours avant le drop, archive, manifeste.</p>
+            <a class="link-arrow" href="portfolio.html#cran" data-cursor="Voir">Le détail de CRAN/</a>
+            <a class="btn btn-ink btn-sm site-link" href="boutiques/cran/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> CRAN/ (nouvel onglet)</span></span></span></a>
+          </div>
+        </li>
+        <li class="dock">
+          <div class="dock-stage">
+            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/gazouille-accueil-desktop-720.avif 720w, assets/portfolio/gazouille-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/gazouille-accueil-desktop-720.webp 720w, assets/portfolio/gazouille-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/gazouille-accueil-desktop-1440.webp" srcset="assets/portfolio/gazouille-accueil-desktop-720.webp 720w, assets/portfolio/gazouille-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Gazouille : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
+            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/gazouille-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/gazouille-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/gazouille-accueil-mobile-390.webp" srcset="assets/portfolio/gazouille-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Gazouille : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
+          </div>
+          <div class="dock-meta">
+            <span class="dock-n" aria-hidden="true">03</span>
+            <p class="dock-tag">Concept</p>
+            <h3>Gazouille</h3>
+            <p>Boissons pétillantes peu sucrées&nbsp;: box à composer canette par canette, packs avec prix à l'unité, passage à l'abonnement.</p>
+            <a class="link-arrow" href="portfolio.html#gazouille" data-cursor="Voir">Le détail de Gazouille</a>
+            <a class="btn btn-ink btn-sm site-link" href="boutiques/gazouille/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Gazouille (nouvel onglet)</span></span></span></a>
+          </div>
+        </li>
+        <li class="dock">
+          <div class="dock-stage">
+            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/ysaure-accueil-desktop-720.avif 720w, assets/portfolio/ysaure-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/ysaure-accueil-desktop-720.webp 720w, assets/portfolio/ysaure-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/ysaure-accueil-desktop-1440.webp" srcset="assets/portfolio/ysaure-accueil-desktop-720.webp 720w, assets/portfolio/ysaure-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Ysaure : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
+            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/ysaure-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/ysaure-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/ysaure-accueil-mobile-390.webp" srcset="assets/portfolio/ysaure-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Ysaure : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
+          </div>
+          <div class="dock-meta">
+            <span class="dock-n" aria-hidden="true">04</span>
+            <p class="dock-tag">Concept</p>
+            <h3>Ysaure</h3>
+            <p>Joaillerie fine, ton éditorial&nbsp;: métaux et tailles en boutons, gravure avec aperçu, guide des tailles.</p>
+            <a class="link-arrow" href="portfolio.html#ysaure" data-cursor="Voir">Le détail d'Ysaure</a>
+            <a class="btn btn-ink btn-sm site-link" href="boutiques/ysaure/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Ysaure (nouvel onglet)</span></span></span></a>
+          </div>
+        </li>
+        <li class="dock">
+          <div class="dock-stage">
+            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/ouvree-accueil-desktop-720.avif 720w, assets/portfolio/ouvree-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/ouvree-accueil-desktop-720.webp 720w, assets/portfolio/ouvree-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/ouvree-accueil-desktop-1440.webp" srcset="assets/portfolio/ouvree-accueil-desktop-720.webp 720w, assets/portfolio/ouvree-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Ouvrée : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
+            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/ouvree-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/ouvree-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/ouvree-accueil-mobile-390.webp" srcset="assets/portfolio/ouvree-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Ouvrée : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
+          </div>
+          <div class="dock-meta">
+            <span class="dock-n" aria-hidden="true">05</span>
+            <p class="dock-tag">Concept</p>
+            <h3>Ouvrée</h3>
+            <p>Céramique et lin, ton magazine&nbsp;: méga-menu par pièce de la maison, cotes dessinées sur la fiche, service à assortir, vraie page panier.</p>
+            <a class="link-arrow" href="portfolio.html#ouvree" data-cursor="Voir">Le détail d'Ouvrée</a>
+            <a class="btn btn-ink btn-sm site-link" href="boutiques/ouvree/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Ouvrée (nouvel onglet)</span></span></span></a>
+          </div>
+        </li>
+        <li class="dock">
+          <div class="dock-stage">
+            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/ondee-accueil-desktop-720.avif 720w, assets/portfolio/ondee-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/ondee-accueil-desktop-720.webp 720w, assets/portfolio/ondee-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/ondee-accueil-desktop-1440.webp" srcset="assets/portfolio/ondee-accueil-desktop-720.webp 720w, assets/portfolio/ondee-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Ondée : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
+            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/ondee-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/ondee-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/ondee-accueil-mobile-390.webp" srcset="assets/portfolio/ondee-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Ondée : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
+          </div>
+          <div class="dock-meta">
+            <span class="dock-n" aria-hidden="true">06</span>
+            <p class="dock-tag">Concept</p>
+            <h3>Ondée</h3>
+            <p>Soins corps et visage&nbsp;: quiz pour trouver son rituel, achat unique ou abonnement, coffrets.</p>
+            <a class="link-arrow" href="portfolio.html#ondee" data-cursor="Voir">Le détail d'Ondée</a>
+            <a class="btn btn-ink btn-sm site-link" href="boutiques/ondee/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Ondée (nouvel onglet)</span></span></span></a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="scene-cta"><div class="wrap scene-cta-in"><p><b>La prochaine réalisation pourrait être la vôtre.</b> 30&nbsp;minutes pour en parler, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Parler d'une boutique comme celles-ci</span></span></a></div></div>
 
 <!-- ============ SCÈNE 1 : CONSTRUCTION ============ -->
 <section class="build" data-tone="light" id="construction" aria-labelledby="build-title" data-build>
   <div class="build-pin">
     <div class="wrap build-grid">
       <div class="build-copy">
-        <p class="kicker"><span class="kn">01</span>Construction</p>
+        <p class="kicker">Construction</p>
         <h2 class="h2" id="build-title" data-split>Une boutique se monte pièce par pièce.</h2>
         <p class="build-sub">Exemple&nbsp;: Perché, une vraie boutique en ligne que je gère avec un associé, remontée dans l'ordre où je la construis.</p>
         <ol class="build-steps" data-steps>
@@ -364,212 +484,6 @@ html.lenis,html.lenis body{height:auto}
 
 <div class="scene-cta"><div class="wrap scene-cta-in"><p><b>Vous voulez voir ça sur votre boutique&nbsp;?</b> 30&nbsp;minutes, gratuit, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
 
-<!-- ============ FAITS ============ -->
-<section class="facts" data-tone="light" aria-label="Repères vérifiables">
-  <div class="wrap facts-grid">
-    <div class="fact"><p class="fact-n"><span>2&nbsp;900</span><small>&nbsp;€</small></p><p class="fact-l">prix Signature, pour une nouvelle boutique</p></div>
-    <div class="fact"><p class="fact-n"><span data-count="3">3</span><small>&nbsp;semaines</small></p><p class="fact-l">4 en Signature+, pour une refonte ou une migration</p></div>
-    <div class="fact"><p class="fact-n"><span data-count="8">8</span><small>&nbsp;gabarits</small></p><p class="fact-l">de page au maximum en Signature</p></div>
-    <div class="fact"><p class="fact-n"><span>1</span><small>&nbsp;personne</small></p><p class="fact-l">qui dessine, code et vous répond</p></div>
-  </div>
-</section>
-
-<!-- ============ SCÈNE 4 : PORTFOLIO ============ -->
-<section class="work" data-tone="light" id="portfolio" aria-labelledby="work-title" data-work>
-  <div class="work-pin">
-    <div class="wrap work-head">
-      <div>
-        <p class="kicker"><span class="kn">02</span>Portfolio</p>
-        <h2 class="h2" id="work-title" data-split>Un site en ligne. Cinq exemples de boutiques.</h2>
-      </div>
-      <div class="work-side">
-        <p>Perché est en ligne, je la gère avec un associé. Les cinq autres sont des exemples de boutiques&nbsp;: cinq métiers, cinq directions, à parcourir comme un visiteur.</p>
-        <p class="work-count" aria-hidden="true"><b data-work-n>01</b> / 06</p>
-        <div class="work-nav"><button class="work-btn" type="button" data-work-prev aria-controls="work-vp"><span aria-hidden="true">←</span><span class="sr-only">Projet précédent</span></button><button class="work-btn" type="button" data-work-next aria-controls="work-vp"><span aria-hidden="true">→</span><span class="sr-only">Projet suivant</span></button></div>
-      </div>
-    </div>
-    <div class="work-viewport" id="work-vp" data-work-vp tabindex="0" role="region" aria-label="Projets, défilement horizontal. Flèches gauche et droite pour changer de projet." aria-describedby="work-help">
-      <p class="sr-only" id="work-help">Utilisez les flèches gauche et droite, ou les boutons précédent et suivant.</p>
-      <ul class="work-track" data-work-track>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><img src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Accueil de perché.fr sur ordinateur : deux entrées, Côté chat et Côté chien." loading="lazy" decoding="async"></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><img src="assets/perche/accueil-mobile.webp" srcset="assets/perche/accueil-mobile-360.webp 360w, assets/perche/accueil-mobile.webp 780w" sizes="(min-width:900px) 9vw, 22vw" width="780" height="1688" alt="Accueil de perché.fr sur mobile." loading="lazy" decoding="async"></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">01</span>
-            <p class="dock-tag is-real">Réalisation · en ligne</p>
-            <h3>Perché</h3>
-            <p>Mobilier et accessoires pour chats et chiens, géré avec un associé. Deux univers dès l'accueil, un mobile qui reste lisible.</p>
-            <a class="link-arrow" href="portfolio.html#perche" data-cursor="Lire">Lire le cas Perché</a>
-          </div>
-        </li>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/cran-accueil-desktop-720.avif 720w, assets/portfolio/cran-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/cran-accueil-desktop-720.webp 720w, assets/portfolio/cran-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/cran-accueil-desktop-1440.webp" srcset="assets/portfolio/cran-accueil-desktop-720.webp 720w, assets/portfolio/cran-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique CRAN/ : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/cran-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/cran-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/cran-accueil-mobile-390.webp" srcset="assets/portfolio/cran-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique CRAN/ : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">02</span>
-            <p class="dock-tag">Exemple de boutique</p>
-            <h3>CRAN/</h3>
-            <p>Streetwear lourd vendu en drops numérotés&nbsp;: compte à rebours avant le drop, archive, manifeste.</p>
-            <a class="link-arrow" href="portfolio.html#cran" data-cursor="Voir">Le détail de CRAN/</a>
-            <a class="btn btn-ink btn-sm site-link" href="boutiques/cran/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> CRAN/ (nouvel onglet)</span></span></span></a>
-          </div>
-        </li>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/gazouille-accueil-desktop-720.avif 720w, assets/portfolio/gazouille-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/gazouille-accueil-desktop-720.webp 720w, assets/portfolio/gazouille-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/gazouille-accueil-desktop-1440.webp" srcset="assets/portfolio/gazouille-accueil-desktop-720.webp 720w, assets/portfolio/gazouille-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Gazouille : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/gazouille-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/gazouille-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/gazouille-accueil-mobile-390.webp" srcset="assets/portfolio/gazouille-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Gazouille : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">03</span>
-            <p class="dock-tag">Exemple de boutique</p>
-            <h3>Gazouille</h3>
-            <p>Boissons pétillantes peu sucrées&nbsp;: box à composer canette par canette, packs avec prix à l'unité, passage à l'abonnement.</p>
-            <a class="link-arrow" href="portfolio.html#gazouille" data-cursor="Voir">Le détail de Gazouille</a>
-            <a class="btn btn-ink btn-sm site-link" href="boutiques/gazouille/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Gazouille (nouvel onglet)</span></span></span></a>
-          </div>
-        </li>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/ysaure-accueil-desktop-720.avif 720w, assets/portfolio/ysaure-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/ysaure-accueil-desktop-720.webp 720w, assets/portfolio/ysaure-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/ysaure-accueil-desktop-1440.webp" srcset="assets/portfolio/ysaure-accueil-desktop-720.webp 720w, assets/portfolio/ysaure-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Ysaure : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/ysaure-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/ysaure-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/ysaure-accueil-mobile-390.webp" srcset="assets/portfolio/ysaure-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Ysaure : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">04</span>
-            <p class="dock-tag">Exemple de boutique</p>
-            <h3>Ysaure</h3>
-            <p>Joaillerie fine, ton éditorial&nbsp;: métaux et tailles en boutons, gravure avec aperçu, guide des tailles.</p>
-            <a class="link-arrow" href="portfolio.html#ysaure" data-cursor="Voir">Le détail d'Ysaure</a>
-            <a class="btn btn-ink btn-sm site-link" href="boutiques/ysaure/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Ysaure (nouvel onglet)</span></span></span></a>
-          </div>
-        </li>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/ouvree-accueil-desktop-720.avif 720w, assets/portfolio/ouvree-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/ouvree-accueil-desktop-720.webp 720w, assets/portfolio/ouvree-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/ouvree-accueil-desktop-1440.webp" srcset="assets/portfolio/ouvree-accueil-desktop-720.webp 720w, assets/portfolio/ouvree-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Ouvrée : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/ouvree-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/ouvree-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/ouvree-accueil-mobile-390.webp" srcset="assets/portfolio/ouvree-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Ouvrée : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">05</span>
-            <p class="dock-tag">Exemple de boutique</p>
-            <h3>Ouvrée</h3>
-            <p>Céramique et lin, ton magazine&nbsp;: méga-menu par pièce de la maison, cotes dessinées sur la fiche, service à assortir, vraie page panier.</p>
-            <a class="link-arrow" href="portfolio.html#ouvree" data-cursor="Voir">Le détail d'Ouvrée</a>
-            <a class="btn btn-ink btn-sm site-link" href="boutiques/ouvree/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Ouvrée (nouvel onglet)</span></span></span></a>
-          </div>
-        </li>
-        <li class="dock">
-          <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><picture><source type="image/avif" srcset="assets/portfolio/ondee-accueil-desktop-720.avif 720w, assets/portfolio/ondee-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 56vw, 80vw"><source type="image/webp" srcset="assets/portfolio/ondee-accueil-desktop-720.webp 720w, assets/portfolio/ondee-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw"><img src="assets/portfolio/ondee-accueil-desktop-1440.webp" srcset="assets/portfolio/ondee-accueil-desktop-720.webp 720w, assets/portfolio/ondee-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Boutique Ondée : accueil sur ordinateur." loading="lazy" decoding="async"></picture></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><picture><source type="image/avif" srcset="assets/portfolio/ondee-accueil-mobile-390.avif 390w" sizes="(min-width:900px) 9vw, 22vw"><source type="image/webp" srcset="assets/portfolio/ondee-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw"><img src="assets/portfolio/ondee-accueil-mobile-390.webp" srcset="assets/portfolio/ondee-accueil-mobile-390.webp 390w" sizes="(min-width:900px) 9vw, 22vw" width="390" height="844" alt="Boutique Ondée : accueil sur mobile." loading="lazy" decoding="async"></picture></div></div>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-n" aria-hidden="true">06</span>
-            <p class="dock-tag">Exemple de boutique</p>
-            <h3>Ondée</h3>
-            <p>Soins corps et visage&nbsp;: quiz pour trouver son rituel, achat unique ou abonnement, coffrets.</p>
-            <a class="link-arrow" href="portfolio.html#ondee" data-cursor="Voir">Le détail d'Ondée</a>
-            <a class="btn btn-ink btn-sm site-link" href="boutiques/ondee/index.html" target="_blank" rel="noopener"><span class="btn-txt"><span>Voir la boutique<span class="sr-only"> Ondée (nouvel onglet)</span></span></span></a>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<div class="scene-cta"><div class="wrap scene-cta-in"><p><b>La prochaine réalisation pourrait être la vôtre.</b> 30&nbsp;minutes pour en parler, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
-
-<!-- ============ SCÈNE 2 : VUE ÉCLATÉE ============ -->
-<section class="layers" data-tone="light" id="couches" aria-labelledby="layers-title" data-layers>
-  <div class="wrap layers-grid">
-    <div class="layers-copy">
-      <p class="kicker"><span class="kn">03</span>Vue éclatée</p>
-      <h2 class="h2" id="layers-title" data-split>Quatre couches. <em>Une seule personne</em> les tient toutes.</h2>
-      <p class="layers-intro">Pour chaque couche, ce que je fais et ce que vous faites. Pas d'équipe, pas d'intermédiaire&nbsp;: vous parlez à la personne qui fait.</p>
-      <p class="layers-cap">Vignettes&nbsp;: exemples de boutiques Ysaure, Ondée, Gazouille et CRAN/.</p>
-    </div>
-    <div class="layers-body">
-      <span class="ly-rail" aria-hidden="true"><i data-layer-rail></i></span>
-      <ol class="layers-list" data-layer-list>
-        <li class="ly-row" data-layer="0">
-          <div class="ly-head">
-            <h3 class="ly-t"><i>01</i>Design</h3>
-            <p class="ly-p">Typographie, couleurs, mise en page. Je dessine l'accueil et une fiche produit avant d'écrire une ligne de code.</p>
-          </div>
-          <div class="ly-who">
-            <dl class="who me"><dt>Moi</dt><dd>Je propose une direction et je dessine les maquettes. Rien n'est codé avant votre accord.</dd></dl>
-            <dl class="who you"><dt>Vous</dt><dd>Vous regardez les maquettes, vous demandez les changements, puis vous validez par e-mail.</dd></dl>
-          </div>
-          <figure class="ly-thumb" aria-hidden="true"><picture><source type="image/avif" srcset="assets/portfolio/ysaure-accueil-desktop-720.avif 720w" sizes="(min-width:900px) 200px, 112px"><source type="image/webp" srcset="assets/portfolio/ysaure-accueil-desktop-720.webp 720w" sizes="(min-width:900px) 200px, 112px"><img src="assets/portfolio/ysaure-accueil-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></picture></figure>
-        </li>
-        <li class="ly-row" data-layer="1">
-          <div class="ly-head">
-            <h3 class="ly-t"><i>02</i>Produit</h3>
-            <p class="ly-p">Des fiches qui répondent avant qu'on pose la question&nbsp;: photos, variantes, prix, livraison.</p>
-          </div>
-          <div class="ly-who">
-            <dl class="who me"><dt>Moi</dt><dd>Je construis le gabarit de fiche produit et j'organise les variantes pour qu'elles se lisent d'un coup d'œil.</dd></dl>
-            <dl class="who you"><dt>Vous</dt><dd>Vous m'envoyez photos et textes, et vous me dites ce que vos clients demandent le plus souvent.</dd></dl>
-          </div>
-          <figure class="ly-thumb" aria-hidden="true"><picture><source type="image/avif" srcset="assets/portfolio/ondee-accueil-desktop-720.avif 720w" sizes="(min-width:900px) 200px, 112px"><source type="image/webp" srcset="assets/portfolio/ondee-accueil-desktop-720.webp 720w" sizes="(min-width:900px) 200px, 112px"><img src="assets/portfolio/ondee-accueil-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></picture></figure>
-        </li>
-        <li class="ly-row" data-layer="2">
-          <div class="ly-head">
-            <h3 class="ly-t"><i>03</i>Campagne</h3>
-            <p class="ly-p">Des sections pour un lancement ou une collection, que vous réorganisez ensuite dans l'éditeur de thème Shopify.</p>
-          </div>
-          <div class="ly-who">
-            <dl class="who me"><dt>Moi</dt><dd>Je code des sections réutilisables&nbsp;; le guide de prise en main écrit vous montre comment les déplacer.</dd></dl>
-            <dl class="who you"><dt>Vous</dt><dd>Vous composez vos pages de lancement vous-même, au rythme de vos collections.</dd></dl>
-          </div>
-          <figure class="ly-thumb" aria-hidden="true"><picture><source type="image/avif" srcset="assets/portfolio/gazouille-accueil-desktop-720.avif 720w" sizes="(min-width:900px) 200px, 112px"><source type="image/webp" srcset="assets/portfolio/gazouille-accueil-desktop-720.webp 720w" sizes="(min-width:900px) 200px, 112px"><img src="assets/portfolio/gazouille-accueil-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></picture></figure>
-        </li>
-        <li class="ly-row" data-layer="3">
-          <div class="ly-head">
-            <h3 class="ly-t"><i>04</i>Conversion</h3>
-            <p class="ly-p">Le chemin jusqu'au paiement&nbsp;: panier, boutons, réassurance. On le teste ensemble pendant la recette.</p>
-          </div>
-          <div class="ly-who">
-            <dl class="who me"><dt>Moi</dt><dd>Je prépare la recette, je note chaque correction et je la fais.</dd></dl>
-            <dl class="who you"><dt>Vous</dt><dd>Vous testez le parcours d'achat avec moi, sur ordinateur et sur téléphone, et vous dites ce qui vous gêne.</dd></dl>
-          </div>
-          <figure class="ly-thumb" aria-hidden="true"><picture><source type="image/avif" srcset="assets/portfolio/cran-accueil-desktop-720.avif 720w" sizes="(min-width:900px) 200px, 112px"><source type="image/webp" srcset="assets/portfolio/cran-accueil-desktop-720.webp 720w" sizes="(min-width:900px) 200px, 112px"><img src="assets/portfolio/cran-accueil-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></picture></figure>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<div class="scene-cta scene-cta-me"><div class="wrap scene-cta-in"><p><span class="cta-mt" aria-hidden="true">MT</span><b>Quatre couches, une seule personne.</b> Parlons de la vôtre.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
-
-<!-- ============ SCÈNE 3 : MÉTHODE ============ -->
-<section class="method" data-tone="light" id="methode" aria-labelledby="method-title" data-method>
-  <div class="method-pin">
-    <div class="wrap method-head">
-      <div>
-        <p class="kicker"><span class="kn">04</span>Méthode</p>
-        <h2 class="h2" id="method-title" data-split>Six étapes, de l'appel au transfert.</h2>
-      </div>
-      <p class="method-meta">Signature&nbsp;: 3&nbsp;semaines. Signature+&nbsp;: 4&nbsp;semaines. Délais comptés à partir du devis signé et des contenus reçus.</p>
-    </div>
-    <div class="method-viewport" data-method-vp tabindex="0" role="region" aria-label="Les six étapes de la méthode">
-      <div class="method-rail" aria-hidden="true"><i data-method-rail></i><b data-method-dot></b></div>
-      <ol class="method-track" data-method-track>
-        <li class="step s1"><span class="step-n" aria-hidden="true">01</span><h3>Échange</h3><p>Un appel de 30&nbsp;minutes, gratuit et sans engagement. Vous me montrez vos produits, je vous dis comment je m'y prendrais.</p><p class="step-out"><span>Vous repartez avec</span>une première idée du périmètre.</p></li>
-        <li class="step s2"><span class="step-n" aria-hidden="true">02</span><h3>Cadrage et devis</h3><p>J'écris ce qui sera fait, page par page. Le prix est fixe et annoncé au devis.</p><p class="step-out"><span>Vous recevez</span>un devis à prix fixe, périmètre écrit.</p></li>
-        <li class="step s3"><span class="step-n" aria-hidden="true">03</span><h3>Design</h3><p>Je dessine l'accueil et une fiche produit. Deux allers-retours de retouches sont inclus, et rien n'est codé avant votre accord.</p><p class="step-out"><span>Vous recevez</span>les maquettes, à valider par e-mail depuis votre espace client.</p></li>
-        <li class="step s4"><span class="step-n" aria-hidden="true">04</span><h3>Intégration Shopify</h3><p>Je code le thème sur mesure, jusqu'à 8&nbsp;gabarits en Signature. Votre boutique actuelle reste en ligne pendant ce temps.</p><p class="step-out"><span>Vous recevez</span>un lien de prévisualisation.</p></li>
-        <li class="step s5"><span class="step-n" aria-hidden="true">05</span><h3>Recette</h3><p>Nous testons ensemble le parcours d'achat, sur ordinateur et sur mobile.</p><p class="step-out"><span>Vous recevez</span>une liste de contrôle, corrections tracées.</p></li>
-        <li class="step s6"><span class="step-n" aria-hidden="true">06</span><h3>Mise en ligne et transfert</h3><p>Je publie. La boutique est remise à votre nom&nbsp;; mon invitation collaborateur Shopify est retirée ensuite.</p><p class="step-out"><span>Vous gardez</span>une boutique à votre nom, 1&nbsp;h de formation en visio et 30&nbsp;jours de support après la mise en ligne.</p></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<div class="scene-cta"><div class="wrap scene-cta-in"><p><b>Six étapes, un devis à prix fixe.</b> Le premier pas&nbsp;: un appel.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
-
 <!-- ============ OFFRE ============ -->
 <section class="offer" data-tone="light" id="offre" aria-labelledby="offer-title">
   <div class="wrap">
@@ -585,7 +499,7 @@ html.lenis,html.lenis body{height:auto}
         <p class="o-price">2&nbsp;900&nbsp;€</p>
         <p class="o-delay"><b>3&nbsp;semaines</b> · nouvelle boutique</p>
         <ul class="o-list">
-          <li>Jusqu'à 8 gabarits de page, thème sur mesure</li>
+          <li>Jusqu'à 8 modèles de page, thème sur mesure</li>
           <li>2&nbsp;allers-retours de retouches sur la maquette avant intégration</li>
           <li>Boutique remise à votre nom</li>
           <li>Formation 1&nbsp;h en visio + guide de prise en main</li>
@@ -626,7 +540,7 @@ html.lenis,html.lenis body{height:auto}
           <li>Pour savoir s'il faut refaire la boutique</li>
           <li>Déduit si vous signez une refonte sous 30&nbsp;jours</li>
         </ul>
-        <a class="btn btn-line" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a>
+        <a class="btn btn-line" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Demander un audit</span></span></a>
       </article>
     </div>
 
@@ -646,6 +560,62 @@ html.lenis,html.lenis body{height:auto}
     <p class="fine tva" data-reveal>TVA non applicable, art. 293 B du CGI. Non inclus&nbsp;: abonnement Shopify, thème et applications payantes.</p>
   </div>
 </section>
+
+<!-- ============ AVIS ============ -->
+<section class="proof" data-tone="light" id="avis" aria-labelledby="proof-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Avis</p>
+      <h2 class="h2" id="proof-title" data-split>Un avis vérifié, <em>quatre engagements écrits.</em></h2>
+    </div>
+    <div class="proof-grid">
+      <figure class="quote">
+        <p class="quote-meta">Avis client vérifié · Malt</p>
+        <blockquote><p data-words>«&nbsp;MAXENCE su dépassé mes attentes. MERCI&nbsp;»</p></blockquote>
+        <figcaption>Doriane, 22&nbsp;juillet&nbsp;2026, bijoux fantaisie</figcaption>
+        <a class="link-arrow" href="https://www.malt.fr/profile/maxencetetu" target="_blank" rel="noopener noreferrer">Lire l'avis sur Malt<span class="sr-only"> (nouvel onglet)</span></a>
+      </figure>
+      <div class="ph-stack">
+        <div class="gar" data-reveal>
+          <p class="ph-k">Écrit au devis, avant de commencer</p>
+          <ul class="gar-list">
+            <li><b>Prix fixe.</b> Le montant du devis est celui de la facture.</li>
+            <li><b>Boutique à votre nom.</b> Elle vous appartient dès la mise en ligne.</li>
+            <li><b>30 jours de corrections.</b> Inclus après la mise en ligne.</li>
+            <li><b>Paiement en deux fois.</b> 50&nbsp;% à la commande, 50&nbsp;% à la livraison.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="btn-row" data-reveal><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></p>
+  </div>
+</section>
+
+<!-- ============ SCÈNE 3 : MÉTHODE ============ -->
+<section class="method" data-tone="light" id="methode" aria-labelledby="method-title" data-method>
+  <div class="method-pin">
+    <div class="wrap method-head">
+      <div>
+        <p class="kicker">Méthode</p>
+        <h2 class="h2" id="method-title" data-split>Six étapes, de l'appel au transfert.</h2>
+      </div>
+      <p class="method-meta">Signature&nbsp;: 3&nbsp;semaines. Signature+&nbsp;: 4&nbsp;semaines. Délais comptés à partir du devis signé et des contenus reçus.</p>
+    </div>
+    <div class="method-viewport" data-method-vp tabindex="0" role="region" aria-label="Les six étapes de la méthode">
+      <div class="method-rail" aria-hidden="true"><i data-method-rail></i><b data-method-dot></b></div>
+      <ol class="method-track" data-method-track>
+        <li class="step s1"><span class="step-n" aria-hidden="true">01</span><h3>Échange</h3><p>Un appel de 30&nbsp;minutes, gratuit et sans engagement. Vous me montrez vos produits, je vous dis comment je m'y prendrais.</p><p class="step-out"><span>Vous repartez avec</span>une première idée du périmètre.</p></li>
+        <li class="step s2"><span class="step-n" aria-hidden="true">02</span><h3>Cadrage et devis</h3><p>J'écris ce qui sera fait, page par page. Le prix est fixe et annoncé au devis.</p><p class="step-out"><span>Vous recevez</span>un devis à prix fixe, périmètre écrit.</p></li>
+        <li class="step s3"><span class="step-n" aria-hidden="true">03</span><h3>Design</h3><p>Je dessine l'accueil et une fiche produit. Deux allers-retours de retouches sont inclus, et rien n'est codé avant votre accord.</p><p class="step-out"><span>Vous recevez</span>les maquettes, à valider par e-mail depuis votre espace client.</p></li>
+        <li class="step s4"><span class="step-n" aria-hidden="true">04</span><h3>Intégration Shopify</h3><p>Je code le thème sur mesure, jusqu'à 8&nbsp;modèles de page en Signature. Votre boutique actuelle reste en ligne pendant ce temps.</p><p class="step-out"><span>Vous recevez</span>un lien de prévisualisation.</p></li>
+        <li class="step s5"><span class="step-n" aria-hidden="true">05</span><h3>Tests ensemble</h3><p>Nous testons ensemble le parcours d'achat, sur ordinateur et sur mobile.</p><p class="step-out"><span>Vous recevez</span>une liste de contrôle, corrections tracées.</p></li>
+        <li class="step s6"><span class="step-n" aria-hidden="true">06</span><h3>Mise en ligne et transfert</h3><p>Je publie. La boutique est remise à votre nom&nbsp;; mon invitation collaborateur Shopify est retirée ensuite.</p><p class="step-out"><span>Vous gardez</span>une boutique à votre nom, 1&nbsp;h de formation en visio et 30&nbsp;jours de support après la mise en ligne.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="scene-cta"><div class="wrap scene-cta-in"><p><b>Six étapes, un devis à prix fixe.</b> Le premier pas&nbsp;: un appel.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
 
 <!-- ============ ACCOMPAGNEMENT ============ -->
 <section class="accomp" data-tone="light" id="accompagnement" aria-labelledby="accomp-title">
@@ -699,7 +669,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap space-grid">
     <div class="space-copy">
       <p class="kicker">Espace client</p>
-      <h2 class="h2" id="space-title" data-split>Vous suivez le chantier. <em>Vous ne donnez aucun mot de passe.</em></h2>
+      <h2 class="h2" id="space-title" data-split>Vous suivez chaque étape. <em>Vos accès restent les vôtres.</em></h2>
       <p class="sec-lead" data-reveal>Dès la signature, vous avez un <b>espace client</b> privé. Vous y suivez l'avancement, vous demandez une retouche, vous retrouvez devis et factures, et vous réservez un appel.</p>
       <ul class="ticks" data-reveal>
         <li>Votre boutique actuelle reste en ligne pendant une refonte.</li>
@@ -713,7 +683,7 @@ html.lenis,html.lenis body{height:auto}
         <div class="mb-top"><span class="mb-logo"><img src="assets/logo/logo-ti-noir.svg" width="22" height="24" alt="" loading="lazy" decoding="async"></span><b>Espace client</b><span class="mb-pill">Lecture seule</span></div>
         <p class="mb-proj">Votre boutique · Signature</p>
         <ol class="mb-steps">
-          <li class="done">Échange</li><li class="done">Devis</li><li class="cur">Design</li><li>Intégration</li><li>Recette</li><li>Mise en ligne</li>
+          <li class="done">Échange</li><li class="done">Devis</li><li class="cur">Design</li><li>Intégration</li><li>Tests</li><li>Mise en ligne</li>
         </ol>
         <div class="mb-bar"><i data-mb-bar></i></div>
         <div class="mb-row"><span class="mb-ico">✎</span><span><b>Maquette d'accueil</b><small>En attente de votre validation par e-mail</small></span><span class="mb-btn">Valider</span></div>
@@ -724,33 +694,17 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<!-- ============ AVIS ============ -->
-<section class="proof" data-tone="light" id="avis" aria-labelledby="proof-title">
+<!-- ============ POUR QUI ============ -->
+<section class="sec fit" id="pour-qui" data-tone="light" aria-labelledby="fit-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">Avis</p>
-      <h2 class="h2" id="proof-title" data-split>Un avis vérifié, <em>quatre engagements écrits.</em></h2>
+      <p class="kicker">Pour qui</p>
+      <h2 class="h2" id="fit-title" data-split>Pour qui c'est fait, <em>et pour qui ça ne l'est pas.</em></h2>
     </div>
-    <div class="proof-grid">
-      <figure class="quote">
-        <p class="quote-meta">Avis client vérifié · Malt</p>
-        <blockquote><p data-words>«&nbsp;MAXENCE su dépassé mes attentes. MERCI&nbsp;»</p></blockquote>
-        <figcaption>Doriane, 22&nbsp;juillet&nbsp;2026, bijoux fantaisie</figcaption>
-        <a class="link-arrow" href="https://www.malt.fr/profile/maxencetetu" target="_blank" rel="noopener noreferrer">Lire l'avis sur Malt<span class="sr-only"> (nouvel onglet)</span></a>
-      </figure>
-      <div class="ph-stack">
-        <div class="gar" data-reveal>
-          <p class="ph-k">Écrit au devis, avant de commencer</p>
-          <ul class="gar-list">
-            <li><b>Prix fixe.</b> Le montant du devis est celui de la facture.</li>
-            <li><b>Boutique à votre nom.</b> Elle vous appartient dès la mise en ligne.</li>
-            <li><b>30 jours de corrections.</b> Inclus après la mise en ligne.</li>
-            <li><b>Paiement en deux fois.</b> 50&nbsp;% à la commande, 50&nbsp;% à la livraison.</li>
-          </ul>
-        </div>
-      </div>
+    <div class="fit-grid">
+      <div class="gar" data-reveal><p class="ph-k">C'est pour vous si</p><ul class="gar-list"><li>Vous avez une marque et des produits prêts à vendre.</li><li>Vous voulez une boutique à votre image, pas un thème que tout le monde a déjà.</li><li>Vous préférez un prix fixe et une seule personne à qui parler.</li><li>Vous voulez pouvoir gérer la boutique vous-même ensuite.</li></ul></div>
+      <div class="gar gar-no" data-reveal><p class="ph-k">Ce n'est pas pour vous si</p><ul class="gar-list"><li>Vous cherchez le prix le plus bas, ou une boutique en 48&nbsp;heures.</li><li>Vous n'avez pas encore de produit à vendre.</li><li>Il vous faut une application ou un logiciel sur mesure, au-delà de Shopify.</li></ul></div>
     </div>
-    <p class="btn-row" data-reveal><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></p>
   </div>
 </section>
 
@@ -783,10 +737,11 @@ html.lenis,html.lenis body{height:auto}
       <details><summary>À qui appartient la boutique&nbsp;?</summary><div class="faq-a"><p>À vous. Elle est remise à votre nom à la fin du projet. Si vous avez déjà une boutique, j'y travaille avec une invitation collaborateur Shopify, retirée ensuite. L'abonnement Shopify reste à votre charge.</p></div></details>
       <details><summary>Faut-il vous donner mes mots de passe&nbsp;?</summary><div class="faq-a"><p>Non, jamais. L'invitation collaborateur suffit pour travailler, et l'espace client ne contient aucun identifiant.</p></div></details>
       <details><summary>Combien de temps faut-il&nbsp;?</summary><div class="faq-a"><p>Trois semaines en Signature, quatre en Signature+, à partir du devis signé et des contenus reçus. Le planning est écrit dans votre espace client.</p></div></details>
-      <details><summary>Que se passe-t-il pendant une refonte&nbsp;?</summary><div class="faq-a"><p>Votre boutique actuelle reste en ligne. Je construis la nouvelle à côté, sans que vos clients la voient. Elle prend le relais le jour de la mise en ligne, après la recette faite ensemble.</p></div></details>
+      <details><summary>Que se passe-t-il pendant une refonte&nbsp;?</summary><div class="faq-a"><p>Votre boutique actuelle reste en ligne. Je construis la nouvelle à côté, sans que vos clients la voient. Elle prend le relais le jour de la mise en ligne, après les tests faits ensemble.</p></div></details>
       <details><summary>Comment se passe le paiement&nbsp;?</summary><div class="faq-a"><p>En deux fois&nbsp;: 50&nbsp;% à la commande, 50&nbsp;% à la livraison, c'est-à-dire à la mise en ligne.</p></div></details>
       <details><summary>Combien d'allers-retours de design&nbsp;?</summary><div class="faq-a"><p>Deux allers-retours de retouches sur la maquette, inclus en Signature et en Signature+, avant l'intégration.</p></div></details>
       <details><summary>Qui fait le travail&nbsp;?</summary><div class="faq-a"><p>Moi, Maxence, seul. Vous parlez à la personne qui dessine et code votre boutique, du premier appel au transfert.</p></div></details>
+      <details><summary>Et si vous arrêtez votre activité&nbsp;?</summary><div class="faq-a"><p>La boutique est à votre nom, sur votre compte Shopify, et le thème reste chez vous. Avec le guide de prise en main, vous la gérez seul, et n'importe quel développeur Shopify peut reprendre le code.</p></div></details>
       <details><summary>Et après la mise en ligne&nbsp;?</summary><div class="faq-a"><p>Pendant 30&nbsp;jours, je corrige ce qui est lié à la livraison. Vous avez aussi 1&nbsp;h de formation en visio et un guide de prise en main. Ensuite, vous gérez seul, ou vous prenez le forfait évolution&nbsp;: 190&nbsp;€ par mois, 3&nbsp;h, engagement 3&nbsp;mois, réponse sous 48&nbsp;h ouvrées. Le détail est sur la page <a href="accompagnement.html">Accompagnement</a>.</p></div></details>
       <details><summary>Je ne sais pas s'il faut refaire ma boutique.</summary><div class="faq-a"><p>Commencez par un audit à 390&nbsp;€&nbsp;: un rapport écrit et 30&nbsp;minutes de restitution. Les 390&nbsp;€ sont déduits si vous signez une refonte dans les 30&nbsp;jours.</p></div></details>
       <details><summary>Je n'ai ni photos ni textes.</summary><div class="faq-a"><p>Ce n'est pas bloquant. Rédaction des fiches produits, retouche photos et visuels mis en scène existent en options, par lots de 10, à partir de 140&nbsp;€. On en parle au cadrage pour savoir ce qu'il faut prévoir.</p></div></details>
@@ -808,7 +763,7 @@ html.lenis,html.lenis body{height:auto}
         <li><span>Quand</span>Du lundi au samedi&nbsp;: 9&nbsp;h&nbsp;–&nbsp;13&nbsp;h en semaine, 10&nbsp;h&nbsp;–&nbsp;12&nbsp;h le samedi</li>
         <li><span>Durée</span>30&nbsp;minutes</li>
         <li><span>Prix</span>Gratuit, sans engagement</li>
-        <li><span>Avec qui</span>Avec moi, pas avec un commercial</li>
+        <li><span>Avec qui</span>Avec moi, la personne qui fera le travail</li>
       </ul>
       <a class="btn-round" href="rendez-vous.html" data-magnetic data-cursor="Appel"><span>Réserver<br>un appel</span></a>
     </div>
