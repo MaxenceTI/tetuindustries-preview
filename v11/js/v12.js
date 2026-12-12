@@ -245,6 +245,15 @@
     var next = $('[data-hs-next]', sec), cursor = $('[data-hs-cursor]', sec), tag = $('[data-hs-tag]', sec);
     if (!pin || !copy || !c) return;
 
+    /* Téléphone et tablette : pas d'épinglage, les boutiques des côtés s'écartent pendant qu'on quitte le premier écran */
+    mm.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', function () {
+      var st = { trigger: sec, start: 'top top', end: 'bottom top', scrub: true };
+      if (l) gsap.fromTo(l, { xPercent: 0, rotation: -6 }, { xPercent: -42, rotation: -13, ease: 'none', scrollTrigger: st });
+      if (r) gsap.fromTo(r, { xPercent: 0, rotation: 6 }, { xPercent: 42, rotation: 13, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(c, { y: 0 }, { y: -28, ease: 'none', scrollTrigger: st });
+      return function () { gsap.set([l, r, c], { clearProps: 'all' }); };
+    });
+
     mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
       sec.classList.add('is-live');
       function y0() { return copy.offsetHeight - c.offsetTop; }
