@@ -93,6 +93,15 @@
           w.setTimeout(function () { if (w.ScrollTrigger) w.ScrollTrigger.refresh(); }, 700);
         });
       });
+      /* « Voir les autres concepts » : la grille se déplie */
+      var all = $('[data-pf-all]', sec);
+      if (all && grid) all.addEventListener('click', function () {
+        var run = function () { grid.classList.add('is-all'); all.parentNode.hidden = true; };
+        if (d.startViewTransition && !reduce) d.startViewTransition(run); else run();
+        var first = $('[data-pf-extra] a', grid);
+        if (first) first.focus({ preventScroll: true });
+        w.setTimeout(function () { if (w.ScrollTrigger) w.ScrollTrigger.refresh(); }, 700);
+      });
       /* Écrans tactiles : la page défile dans la carte quand elle est bien visible */
       if (hasIO && !reduce && w.matchMedia('(hover: none)').matches) {
         var auto = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-auto', e.isIntersecting); }); }, { threshold: 0.85 });

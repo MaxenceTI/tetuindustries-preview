@@ -431,7 +431,7 @@ html.lenis,html.lenis body{height:auto}
       <button class="pf-f" type="button" aria-pressed="false" data-pf-f="surmesure">Sur mesure <sup>1</sup></button>
       <button class="pf-f" type="button" aria-pressed="false" data-pf-f="pro">Vente aux pros <sup>1</sup></button>
     </div>
-    <ul class="pf-grid" data-pf-grid>
+    <ul class="pf-grid" id="pf-grid" data-pf-grid>
       <li class="pf-card is-xl" data-pf-card data-types="realisation catalogue" style="view-transition-name:pf-perche">
         <a class="pf-shot" href="portfolio.html#perche" data-cursor="Lire" aria-label="Perché : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>perché.fr</em></span><span class="pf-view"><img class="cover" src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:1000px) 56vw, 92vw" width="1440" height="900" alt="Accueil de perché.fr : deux entrées, Côté chat et Côté chien." loading="lazy" decoding="async"><img class="alt" src="assets/perche/collection-desktop.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
@@ -439,6 +439,15 @@ html.lenis,html.lenis body{height:auto}
           <h3><a href="portfolio.html#perche">Perché</a></h3>
           <a class="pf-open" href="portfolio.html#perche">Lire le cas</a>
           <p class="pf-desc">Mobilier et accessoires pour chats et chiens, une boutique que je gère au quotidien avec un associé. Deux univers dès l'accueil, un mobile qui reste lisible.</p>
+        </div>
+      </li>
+      <li class="pf-card" data-pf-card data-types="surmesure" style="view-transition-name:pf-travee">
+        <a class="pf-shot" href="portfolio.html#travee" data-cursor="Voir" aria-label="Travée : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>travee</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/travee-long-900.webp" width="900" height="3375" alt="Boutique Travée : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <div class="pf-meta">
+          <p class="pf-tag"><b>Concept · Menuiserie</b><span>Configurateur coté</span></p>
+          <h3><a href="portfolio.html#travee">Travée</a></h3>
+          <a class="pf-open" href="boutiques/travee/index.html" target="_blank" rel="noopener">Visiter<span class="sr-only"> la boutique Travée (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+          <p class="pf-desc"><b>Ce que ça prouve&nbsp;:</b> vendre du sur-mesure sans devis : le client dessine, le prix suit.</p>
         </div>
       </li>
       <li class="pf-card" data-pf-card data-types="edition" style="view-transition-name:pf-cran">
@@ -459,6 +468,24 @@ html.lenis,html.lenis body{height:auto}
           <p class="pf-desc"><b>Ce que ça prouve&nbsp;:</b> la vente par lots, puis par abonnement, sans perdre le client.</p>
         </div>
       </li>
+      <li class="pf-card" data-pf-card data-types="personnalisation" style="view-transition-name:pf-premier-tirage">
+        <a class="pf-shot" href="portfolio.html#premier-tirage" data-cursor="Voir" aria-label="Premier Tirage : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>premier-tirage</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/premier-tirage-long-900.webp" width="900" height="3375" alt="Boutique Premier Tirage : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <div class="pf-meta">
+          <p class="pf-tag"><b>Concept · Atelier d'impression</b><span>Aperçu en direct</span></p>
+          <h3><a href="portfolio.html#premier-tirage">Premier Tirage</a></h3>
+          <a class="pf-open" href="boutiques/premier-tirage/index.html" target="_blank" rel="noopener">Visiter<span class="sr-only"> la boutique Premier Tirage (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+          <p class="pf-desc"><b>Ce que ça prouve&nbsp;:</b> vendre un produit personnalisé sans aller-retour par e-mail.</p>
+        </div>
+      </li>
+      <li class="pf-card" data-pf-card data-types="pro" style="view-transition-name:pf-calage">
+        <a class="pf-shot" href="portfolio.html#calage" data-cursor="Voir" aria-label="Calage : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>calage</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/calage-long-900.webp" width="900" height="3375" alt="Boutique Calage : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <div class="pf-meta">
+          <p class="pf-tag"><b>Concept · Fournisseur pro</b><span>Prix par quantité</span></p>
+          <h3><a href="portfolio.html#calage">Calage</a></h3>
+          <a class="pf-open" href="boutiques/calage/index.html" target="_blank" rel="noopener">Visiter<span class="sr-only"> la boutique Calage (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+          <p class="pf-desc"><b>Ce que ça prouve&nbsp;:</b> vendre aux professionnels : des prix par palier lisibles, une commande en deux minutes.</p>
+        </div>
+      </li>
       <li class="pf-card" data-pf-card data-types="personnalisation" style="view-transition-name:pf-ysaure">
         <a class="pf-shot" href="portfolio.html#ysaure" data-cursor="Voir" aria-label="Ysaure : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ysaure</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/ysaure-long-900.webp" width="900" height="3375" alt="Boutique Ysaure : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
@@ -468,7 +495,7 @@ html.lenis,html.lenis body{height:auto}
           <p class="pf-desc"><b>Ce que ça prouve&nbsp;:</b> le haut de gamme : peu de produits, beaucoup de soin.</p>
         </div>
       </li>
-      <li class="pf-card" data-pf-card data-types="catalogue" style="view-transition-name:pf-ouvree">
+      <li class="pf-card is-l" data-pf-card data-pf-extra data-types="catalogue" style="view-transition-name:pf-ouvree">
         <a class="pf-shot" href="portfolio.html#ouvree" data-cursor="Voir" aria-label="Ouvrée : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ouvree</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/ouvree-long-900.webp" width="900" height="3375" alt="Boutique Ouvrée : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Maison</b><span>Méga-menu par pièce</span></p>
@@ -477,7 +504,7 @@ html.lenis,html.lenis body{height:auto}
           <p class="pf-desc"><b>Ce que ça prouve&nbsp;:</b> un grand catalogue qui reste lisible.</p>
         </div>
       </li>
-      <li class="pf-card" data-pf-card data-types="abonnement" style="view-transition-name:pf-ondee">
+      <li class="pf-card is-l" data-pf-card data-pf-extra data-types="abonnement" style="view-transition-name:pf-ondee">
         <a class="pf-shot" href="portfolio.html#ondee" data-cursor="Voir" aria-label="Ondée : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ondee</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/ondee-long-900.webp" width="900" height="3375" alt="Boutique Ondée : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Cosmétique</b><span>Quiz de rituel</span></p>
@@ -486,34 +513,8 @@ html.lenis,html.lenis body{height:auto}
           <p class="pf-desc"><b>Ce que ça prouve&nbsp;:</b> guider un client qui ne sait pas quoi choisir.</p>
         </div>
       </li>
-      <li class="pf-card" data-pf-card data-types="surmesure" style="view-transition-name:pf-travee">
-        <a class="pf-shot" href="portfolio.html#travee" data-cursor="Voir" aria-label="Travée : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>travee</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/travee-long-900.webp" width="900" height="3375" alt="Boutique Travée : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
-        <div class="pf-meta">
-          <p class="pf-tag"><b>Concept · Menuiserie</b><span>Configurateur coté</span></p>
-          <h3><a href="portfolio.html#travee">Travée</a></h3>
-          <a class="pf-open" href="boutiques/travee/index.html" target="_blank" rel="noopener">Visiter<span class="sr-only"> la boutique Travée (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
-          <p class="pf-desc"><b>Ce que ça prouve&nbsp;:</b> vendre du sur-mesure sans devis : le client dessine, le prix suit.</p>
-        </div>
-      </li>
-      <li class="pf-card is-l" data-pf-card data-types="pro" style="view-transition-name:pf-calage">
-        <a class="pf-shot" href="portfolio.html#calage" data-cursor="Voir" aria-label="Calage : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>calage</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/calage-long-900.webp" width="900" height="3375" alt="Boutique Calage : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
-        <div class="pf-meta">
-          <p class="pf-tag"><b>Concept · Fournisseur pro</b><span>Prix par quantité</span></p>
-          <h3><a href="portfolio.html#calage">Calage</a></h3>
-          <a class="pf-open" href="boutiques/calage/index.html" target="_blank" rel="noopener">Visiter<span class="sr-only"> la boutique Calage (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
-          <p class="pf-desc"><b>Ce que ça prouve&nbsp;:</b> vendre aux professionnels : des prix par palier lisibles, une commande en deux minutes.</p>
-        </div>
-      </li>
-      <li class="pf-card is-l" data-pf-card data-types="personnalisation" style="view-transition-name:pf-premier-tirage">
-        <a class="pf-shot" href="portfolio.html#premier-tirage" data-cursor="Voir" aria-label="Premier Tirage : le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>premier-tirage</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/premier-tirage-long-900.webp" width="900" height="3375" alt="Boutique Premier Tirage : la page d'accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
-        <div class="pf-meta">
-          <p class="pf-tag"><b>Concept · Atelier d'impression</b><span>Aperçu en direct</span></p>
-          <h3><a href="portfolio.html#premier-tirage">Premier Tirage</a></h3>
-          <a class="pf-open" href="boutiques/premier-tirage/index.html" target="_blank" rel="noopener">Visiter<span class="sr-only"> la boutique Premier Tirage (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
-          <p class="pf-desc"><b>Ce que ça prouve&nbsp;:</b> vendre un produit personnalisé sans aller-retour par e-mail.</p>
-        </div>
-      </li>
     </ul>
+    <p class="pf-all" data-pf-all-wrap><button class="btn btn-line btn-lg" type="button" data-pf-all aria-controls="pf-grid"><span class="btn-txt"><span>Voir les deux autres concepts</span></span></button></p>
     <div class="pf-foot"><p><b>Votre métier n'y est pas&nbsp;?</b> C'est normal&nbsp;: chaque boutique est dessinée pour ce que vous vendez. Montrez-moi vos produits, je vous dis comment je m'y prendrais.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Parler de ma boutique</span></span></a></div>
   </div>
 </section>
