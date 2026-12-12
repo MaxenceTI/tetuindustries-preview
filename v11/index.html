@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zLOgMsaO5Q+cZtW61+MhhPVH/8tApPcwLb0rdXpQywk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tetu Industries — Votre boutique Shopify dessinée et codée par une seule personne</title>
-<meta name="description" content="Maxence Tetu, 22 ans, Paris : votre boutique Shopify sur mesure. Signature 3 500 €, en 3 semaines, prix fixe écrit avant de commencer. Un seul interlocuteur, du premier appel au transfert.">
+<meta name="description" content="Maxence Tetu, 22 ans, Paris : votre boutique Shopify sur mesure. Signature 2 900 €, en 3 semaines, prix fixe écrit avant de commencer. Un seul interlocuteur, du premier appel au transfert.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F5EDDF">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="assets/logos/favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,7 +22,7 @@
 @font-face{font-family:"Newsreader Fb";font-style:italic;src:local("Times New Roman Italic"),local("Liberation Serif Italic"),local("Tinos Italic"),local("Times New Roman"),local("Liberation Serif");size-adjust:96.1%;ascent-override:76.5%;descent-override:27.6%;line-gap-override:0%}
 @font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader-Italic-Variable-latin.woff2") format("woff2");font-weight:400 500;font-style:italic;font-display:optional}
 @font-face{font-family:"Plex Mono";src:url("assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");font-weight:400;font-display:optional}
-:root{--paper:#F5EDDF;--paper-2:#EEE3CF;--paper-3:#E3D3B5;--ink:#1B1410;--ink-2:#4B3B30;--ink-3:#66534A;--verm-light:#FF6B3E;--verm:#E5481F;--verm-ink:#B12E0D;--line:rgba(27,20,16,.16);--f-display:"Unbounded","Unbounded Fb","DM Sans","DM Sans Fb",ui-sans-serif,sans-serif;--f-body:"DM Sans","DM Sans Fb",ui-sans-serif,sans-serif;--f-serif:"Newsreader","Newsreader Fb",Georgia,serif;--f-mono:"Plex Mono",ui-monospace,monospace;--gut:clamp(20px,4vw,56px);--maxw:1320px;--r-m:18px;--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.7,0,.2,1);--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
+:root{--paper:#FFFFFF;--paper-2:#F4F4F5;--paper-3:#E6E6E9;--ink:#0A0A0B;--ink-2:#3B3B40;--ink-3:#606068;--verm-light:#E8432B;--verm:#C53A22;--verm-ink:#C53A22;--line:rgba(10,10,11,.14);--edge:rgba(10,10,11,.16);--on-verm:#FFFFFF;--f-display:"Unbounded","Unbounded Fb","DM Sans","DM Sans Fb",ui-sans-serif,sans-serif;--f-body:"DM Sans","DM Sans Fb",ui-sans-serif,sans-serif;--f-serif:"Newsreader","Newsreader Fb",Georgia,serif;--f-mono:"Plex Mono",ui-monospace,monospace;--gut:clamp(20px,4vw,56px);--maxw:1320px;--r-m:18px;--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.7,0,.2,1);--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
 @supports (overflow:clip){html{overflow-x:clip}}
@@ -46,12 +46,12 @@ em{font-style:italic}
 .h1 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:0;color:var(--verm-ink);font-size:1em;line-height:.9}
 .lead{font-size:var(--fs-4);line-height:1.55;color:var(--ink-2);max-width:36em;text-wrap:pretty}
 .chip{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .9rem .45rem .7rem;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);font-size:var(--fs-2);font-weight:500}
-.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--verm);box-shadow:0 0 0 0 rgba(229,64,26,.5);animation:pulse 2.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,64,26,.45)}70%{box-shadow:0 0 0 10px rgba(229,64,26,0)}100%{box-shadow:0 0 0 0 rgba(229,64,26,0)}}
-.btn{--x:50%;--y:50%;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:48px;padding:.85rem 1.45rem;border-radius:999px;border:1.5px solid var(--ink);font-family:var(--f-body);font-weight:600;font-size:var(--fs-3);line-height:1.2;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate}
+.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--verm);box-shadow:0 0 0 0 color-mix(in srgb,var(--verm) 50%,transparent);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--verm) 45%,transparent)}70%{box-shadow:0 0 0 10px color-mix(in srgb,var(--verm) 0%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--verm) 0%,transparent)}}
+.btn{--x:50%;--y:50%;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:48px;padding:.85rem 1.45rem;border-radius:999px;border:1px solid var(--edge);font-family:var(--f-body);font-weight:600;font-size:var(--fs-3);line-height:1.2;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate}
 .btn-txt{display:block;overflow:hidden;height:1.2em;line-height:1.2}
 .btn-txt>span{display:block;text-shadow:0 1.2em 0 currentColor}
-.btn-ico{display:grid;place-items:center;width:1.9rem;height:1.9rem;margin-right:-.6rem;border-radius:50%;background:var(--verm);color:var(--ink)}
+.btn-ico{display:grid;place-items:center;width:1.9rem;height:1.9rem;margin-right:-.6rem;border-radius:50%;background:var(--verm);color:var(--on-verm)}
 .btn-ink{background:var(--ink);color:var(--paper)}
 .btn-line{background:transparent;color:var(--ink)}
 .btn-sm{min-height:44px;padding:.6rem 1.1rem;font-size:var(--fs-2)}
@@ -59,28 +59,18 @@ em{font-style:italic}
 .btn-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:var(--sp-4)}
 .hd{position:fixed;inset:0 0 auto 0;z-index:80;padding:14px var(--gut) 0}
 .hd-in{display:flex;align-items:center;gap:1.4rem;max-width:var(--maxw);margin:0 auto;padding:10px 0;border-radius:999px;border:1px solid transparent}
-.hd.is-compact .hd-in{background:rgba(245,237,223,.97);border-color:var(--line);box-shadow:0 12px 40px -24px rgba(27,20,16,.45);padding:6px 6px 6px 14px}
+.hd.is-compact .hd-in{background:color-mix(in srgb,var(--paper) 97%,transparent);border-color:var(--line);box-shadow:0 12px 40px -24px rgba(0,0,0,.45);padding:6px 6px 6px 14px}
 .brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:600;font-size:var(--fs-2);letter-spacing:-.02em;text-decoration:none;margin-right:auto}
 .brand img{width:34px;height:auto}
 .nav ul{display:flex;gap:.25rem}
 .nav a{position:relative;display:block;padding:.55rem .85rem;border-radius:999px;font-weight:500;font-size:var(--fs-2);text-decoration:none}
 .nav-cta-m{display:none}
-.burger{display:none;position:relative;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--verm);cursor:pointer}
+.burger{display:none;position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:transparent;cursor:pointer}
 .burger i{position:absolute;left:14px;right:14px;height:2px;background:var(--ink);border-radius:2px}
 .burger i:first-of-type{top:19px}
 .burger i:last-of-type{top:27px}
 .nav a,.hd-cta,.brand{white-space:nowrap}
 .hero{position:relative;min-height:100svh;padding:calc(var(--hd-h) + clamp(28px,6vh,72px)) 0 clamp(120px,24vh,260px);overflow:hidden;isolation:isolate;background:var(--paper)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(27,20,16,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(27,20,16,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000 60%,transparent);-webkit-mask-image:linear-gradient(#000 60%,transparent)}
-.hero-marks{position:absolute;inset:calc(var(--hd-h) + 8px) max(var(--gut),(100% - var(--maxw))/2) 24px;pointer-events:none;color:var(--ink);z-index:0}
-.hero-marks .cm{position:absolute;width:18px;height:18px;border:0 solid var(--ink)}
-.hero-marks .tl{left:0;top:0;border-left-width:1.5px;border-top-width:1.5px}
-.hero-marks .tr{right:0;top:0;border-right-width:1.5px;border-top-width:1.5px}
-.hero-marks .bl{left:0;bottom:0;border-left-width:1.5px;border-bottom-width:1.5px}
-.hero-marks .br{right:0;bottom:0;border-right-width:1.5px;border-bottom-width:1.5px}
-.hero-marks .mire{position:absolute;right:28px;top:22px;opacity:.55}
-.hero-marks .rule-v{position:absolute;left:-14px;top:40px;bottom:40px;width:8px;background:repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 12px);opacity:.35}
-.hero-marks .reg{position:absolute;left:24px;bottom:-4px;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 #hero-title em{display:block} /* 0712 : ligne déjà seule à toutes les largeurs, évite un recalage au chargement des polices */
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start;position:relative;z-index:1}
 .hero-copy{min-width:0}
@@ -93,18 +83,18 @@ em{font-style:italic}
 .hero-facts li:first-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .hero-facts li:first-child b{color:var(--verm-light)}
 .hero-visual{position:relative;perspective:1600px;min-width:0}
-.hero-browser{margin:0;border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;background:#FBF7EF;box-shadow:0 2px 0 var(--ink),0 50px 80px -50px rgba(27,20,16,.75);transform:rotateY(-14deg) rotateX(6deg) rotateZ(1deg);transform-origin:60% 50%}
-.hb-chrome{display:flex;align-items:center;gap:12px;height:38px;padding:0 14px;background:var(--paper-2);border-bottom:1.5px solid var(--ink)}
+.hero-browser{margin:0;border:1px solid var(--edge);border-radius:16px;overflow:hidden;background:var(--paper);box-shadow:0 50px 80px -50px rgba(0,0,0,.75);transform:rotateY(-14deg) rotateX(6deg) rotateZ(1deg);transform-origin:60% 50%}
+.hb-chrome{display:flex;align-items:center;gap:12px;height:38px;padding:0 14px;background:var(--paper-2);border-bottom:1px solid var(--edge)}
 .br-dots{display:flex;gap:6px}
 .br-dots i{width:11px;height:11px;border-radius:50%;border:1.2px solid var(--ink)}
 .br-dots i:nth-child(1){background:var(--verm)}
-.hb-url{flex:1;max-width:260px;margin:0 auto;height:26px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#fff;border:1px solid var(--line);font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-2)}
+.hb-url{flex:1;max-width:260px;margin:0 auto;height:26px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-2)}
 .hb-view{aspect-ratio:1440/900;overflow:hidden}
 .hb-view img{width:100%;height:100%;object-fit:cover;object-position:top}
 .hb-cap{position:absolute;left:0;right:0;bottom:-34px;display:flex;justify-content:center}
 .hb-cote{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .hb-cote i{width:60px;height:9px;border:solid var(--ink);border-width:0 1px;background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat}
-.malt-mini{display:grid;gap:.25rem;width:100%;padding:1.1rem 1.2rem;border-radius:var(--r-m);background:var(--ink);color:var(--paper);text-decoration:none;transform:rotate(2.5deg);box-shadow:0 24px 50px -24px rgba(27,20,16,.7)}
+.malt-mini{display:grid;gap:.25rem;width:100%;padding:1.1rem 1.2rem;border-radius:var(--r-m);background:var(--ink);color:var(--paper);text-decoration:none;transform:rotate(2.5deg);box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
 .malt-stars{color:var(--verm-light);letter-spacing:.15em;font-size:var(--fs-2)}
 .malt-score{font-size:var(--fs-2)}
 .malt-score b{font-family:var(--f-display);color:var(--verm-light)}
@@ -118,7 +108,7 @@ em{font-style:italic}
 .hd{padding:10px 12px 0}
 .hd-cta{display:none}
 .burger{display:block;z-index:3}
-.nav{position:fixed;inset:0;z-index:2;display:flex;align-items:center;padding:100px var(--gut) 40px;background:var(--verm);visibility:hidden;clip-path:circle(0% at calc(100% - 44px) 34px)}
+.nav{position:fixed;inset:0;z-index:2;display:flex;align-items:center;padding:100px var(--gut) 40px;background:var(--paper);visibility:hidden;clip-path:circle(0% at calc(100% - 44px) 34px)}
 .nav.is-open{visibility:visible;clip-path:circle(150% at calc(100% - 44px) 34px)}
 .nav ul{flex-direction:column;gap:.2rem;width:100%}
 .nav a{font-family:var(--f-display);font-weight:600;font-size:var(--fs-5);letter-spacing:-.03em;padding:.3rem 0;border-radius:0}
@@ -131,11 +121,10 @@ em{font-style:italic}
 .br-dots i{width:9px;height:9px}
 .hero-browser{transform:rotateX(8deg) rotateZ(-1deg)}
 .hero-visual .malt-mini{left:auto;right:-6px;bottom:-40px;width:min(260px,72%)}
-.hero-marks .mire,.hero-marks .reg,.hero-marks .rule-v{display:none}
 }
 @media (max-width:520px){.hero-facts li{flex:1 1 40%}.btn-row .btn{width:100%}.malt-mini{max-width:none}}
 @media (min-width:900px) and (max-width:1360px){.nav ul{gap:0}.nav a{padding:.45rem .5rem;font-size:var(--fs-1)}.hd-cta{padding-inline:.9rem}}
-@media (min-width:900px) and (max-width:1180px){.burger{display:block;z-index:3}.nav{position:fixed;inset:0;z-index:2;display:flex;align-items:center;padding:100px var(--gut) 40px;background:var(--verm);visibility:hidden;clip-path:circle(0% at calc(100% - 44px) 34px)}.nav.is-open{visibility:visible;clip-path:circle(150% at calc(100% - 44px) 34px)}.nav ul{flex-direction:column;gap:.2rem;width:100%}.nav a{font-family:var(--f-display);font-weight:600;font-size:var(--fs-5);letter-spacing:-.03em;padding:.3rem 0;border-radius:0}.hd-cta{margin-left:auto;margin-right:12px}}
+@media (min-width:900px) and (max-width:1180px){.burger{display:block;z-index:3}.nav{position:fixed;inset:0;z-index:2;display:flex;align-items:center;padding:100px var(--gut) 40px;background:var(--paper);visibility:hidden;clip-path:circle(0% at calc(100% - 44px) 34px)}.nav.is-open{visibility:visible;clip-path:circle(150% at calc(100% - 44px) 34px)}.nav ul{flex-direction:column;gap:.2rem;width:100%}.nav a{font-family:var(--f-display);font-weight:600;font-size:var(--fs-5);letter-spacing:-.03em;padding:.3rem 0;border-radius:0}.hd-cta{margin-left:auto;margin-right:12px}}
 @media (max-width:1180px){.nav{overflow-y:auto;align-items:flex-start}.nav ul{margin-block:auto}.nav a{line-height:1.25}}
 @media (min-width:900px){.hero-visual{margin-right:12px} /* 0712 CLS : le visuel ne descend plus si le titre reflowe au chargement des polices */}
 @media (prefers-reduced-motion:reduce){.hero-browser{transform:none}}
@@ -143,7 +132,28 @@ em{font-style:italic}
 .js .build.is-near .lyr-h{background-image:url("assets/perche/accueil-desktop.webp")}
 .js .build.is-near .lyr-c,.js .build.is-near .bc-thumb{background-image:url("assets/perche/collection-desktop.webp")}
 @media (prefers-reduced-motion:no-preference){.js .build{height:calc(100svh + 170vh)}}
-@media (prefers-reduced-motion:no-preference) and (max-width:899px){.js .build{height:calc(100svh + 115vh)}}</style>
+@media (prefers-reduced-motion:no-preference) and (max-width:899px){.js .build{height:calc(100svh + 115vh)}}
+/* v11b : thème noir / blanc / vermillon. Les jetons de couleur sont typés (@property) pour que le passage
+   d'un ton à l'autre soit un fondu de toute la page, piloté par html[data-theme] (js/main.js, module « ton »). */
+@property --paper{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
+@property --paper-2{syntax:"<color>";inherits:true;initial-value:#F4F4F5}
+@property --paper-3{syntax:"<color>";inherits:true;initial-value:#E6E6E9}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#0A0A0B}
+@property --ink-2{syntax:"<color>";inherits:true;initial-value:#3B3B40}
+@property --ink-3{syntax:"<color>";inherits:true;initial-value:#606068}
+@property --verm{syntax:"<color>";inherits:true;initial-value:#C53A22}
+@property --verm-light{syntax:"<color>";inherits:true;initial-value:#E8432B}
+@property --verm-ink{syntax:"<color>";inherits:true;initial-value:#C53A22}
+@property --on-verm{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
+@property --line{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.14)}
+@property --edge{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.16)}
+html[data-theme="dark"],.ft{--paper:#0A0A0B;--paper-2:#151517;--paper-3:#232327;--ink:#FFFFFF;--ink-2:#C8C8CE;--ink-3:#9C9CA6;--verm:#E8432B;--verm-light:#C53A22;--verm-ink:#E8432B;--on-verm:#0A0A0B;--line:rgba(255,255,255,.14);--edge:rgba(255,255,255,.18)}
+html.tone-ready{transition:--paper .7s ease,--paper-2 .7s ease,--paper-3 .7s ease,--ink .7s ease,--ink-2 .7s ease,--ink-3 .7s ease,--verm .7s ease,--verm-light .7s ease,--verm-ink .7s ease,--on-verm .7s ease,--line .7s ease,--edge .7s ease}
+@media (prefers-reduced-motion:reduce){html.tone-ready{transition:none}}
+img[src*="logo-ti-noir"]{transition:filter .7s ease}
+html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
+/* Surfaces inversées (fond --ink) : le vermillon et ses textes prennent les valeurs de l'autre ton */
+.hero-facts li:first-child,.malt-mini,.mbar,.o-sig,.quote,.s4,.ac-ph.ac-3,.never-card:nth-child(1),.mbp-side,.kn,.cta-mt{--verm:var(--verm-light);--on-verm:var(--ink)}</style>
 <link rel="preload" href="styles.css" as="style">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
 <script src="js/css-defer.js" defer></script>
@@ -164,7 +174,7 @@ em{font-style:italic}
 .pt i{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(101%)}
 .pt i:nth-child(1){background:var(--ink)}
 .pt i:nth-child(2){background:var(--verm)}
-.pt i:nth-child(3){background:var(--paper);background-image:var(--fibers)}
+.pt i:nth-child(3){background:var(--paper)}
 .pt-logo{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-20deg)}
 .pt-logo img{width:44px;height:auto}
 .is-leaving .pt{visibility:visible;pointer-events:all}
@@ -187,10 +197,10 @@ em{font-style:italic}
 .has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
 .c-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);transition:opacity .25s}
 .c-ring{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid var(--verm);display:grid;place-items:center;transition:width .35s var(--ease-out),height .35s var(--ease-out),margin .35s var(--ease-out),background .3s,border-color .3s,opacity .3s}
-.c-label{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
-.cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(229,72,31,.18);border-color:var(--ink)}
+.c-label{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
+.cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:color-mix(in srgb,var(--verm) 18%,transparent);border-color:var(--verm)}
 .cursor.is-link .c-dot{opacity:0}
-.cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--verm);border-color:var(--ink)}
+.cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--ink);border-color:var(--ink)}
 .cursor.is-label .c-label{opacity:1;transform:none}
 .cursor.is-label .c-dot{opacity:0}
 .cursor.is-down .c-ring{width:28px;height:28px;margin:-14px 0 0 -14px}
@@ -247,20 +257,14 @@ html.lenis,html.lenis body{height:auto}
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero" aria-labelledby="hero-title" data-hero>
-  <div class="hero-marks" aria-hidden="true">
-    <i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i>
-    <svg class="mire" viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="15" fill="none" stroke="currentColor"/><circle cx="32" cy="32" r="5" fill="none" stroke="currentColor"/><path d="M32 2v60M2 32h60" fill="none" stroke="currentColor"/></svg>
-    <span class="rule-v"></span>
-    <span class="reg">Atelier Tetu · Paris · planche 01</span>
-  </div>
+<section class="hero" data-tone="dark" aria-labelledby="hero-title" data-hero>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="chip hero-chip" data-hero-in><span class="dot" aria-hidden="true"></span>Boutiques Shopify sur mesure · Paris</p>
       <h1 class="h1" id="hero-title">Votre boutique Shopify, dessinée et codée par <em>une seule personne.</em></h1>
       <p class="lead" data-hero-in>Je m'appelle Maxence, j'ai 22&nbsp;ans. Je dessine et je code votre boutique moi-même, du premier appel au transfert. Pas d'équipe commerciale, pas d'intermédiaire.</p>
       <ul class="hero-facts" data-hero-in aria-label="L'essentiel">
-        <li><b>3&nbsp;500&nbsp;€</b> Signature</li>
+        <li><b>2&nbsp;900&nbsp;€</b> Signature</li>
         <li><b>3&nbsp;semaines</b> de l'accord à la mise en ligne</li>
         <li><b>Prix fixe</b> écrit avant de commencer</li>
       </ul>
@@ -273,7 +277,7 @@ html.lenis,html.lenis body{height:auto}
       <figure class="hero-browser" data-hero-browser>
         <div class="hb-chrome" aria-hidden="true"><span class="br-dots"><i></i><i></i><i></i></span><span class="hb-url">perché.fr</span></div>
         <div class="hb-view"><img src="assets/perche/accueil-desktop-800.webp" width="800" height="500" alt="Accueil de perché.fr, boutique en ligne : deux entrées, Côté chat et Côté chien." loading="eager" decoding="async"></div>
-        <figcaption class="hb-cap"><span class="hb-cote" aria-hidden="true"><i></i>Perché · réalisation en ligne<i></i></span></figcaption>
+        <figcaption class="hb-cap"><span class="hb-cote" aria-hidden="true">Perché · réalisation en ligne</span></figcaption>
       </figure>
       <a class="malt-mini" href="#avis" data-cursor="Lire">
         <span class="malt-score">Avis client vérifié sur Malt</span>
@@ -286,7 +290,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- ============ SCÈNE 1 : CONSTRUCTION ============ -->
-<section class="build" id="construction" aria-labelledby="build-title" data-build>
+<section class="build" data-tone="dark" id="construction" aria-labelledby="build-title" data-build>
   <div class="build-pin">
     <div class="wrap build-grid">
       <div class="build-copy">
@@ -347,7 +351,7 @@ html.lenis,html.lenis body{height:auto}
             <span class="cote r" data-cote="2" aria-hidden="true" style="left:56%;top:32%;--w:9cqw"><i></i><b>Photos</b></span>
             <span class="cote" data-cote="3" aria-hidden="true" style="left:48%;top:56%;--w:9cqw"><i></i><b>Fiche produit</b></span>
             <span class="cote r" data-cote="4" aria-hidden="true" style="left:64%;top:22%;--w:8cqw"><i></i><b>Panier</b></span>
-            <span class="br-pointer" data-pointer aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 3l14 8-6 1.6L10 19z" fill="#1B1410" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+            <span class="br-pointer" data-pointer aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 3l14 8-6 1.6L10 19z" fill="#0A0A0B" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
             <span class="br-tag" data-tag aria-hidden="true">perché.fr</span>
           </div>
         </figure>
@@ -360,9 +364,9 @@ html.lenis,html.lenis body{height:auto}
 <div class="scene-cta"><div class="wrap scene-cta-in"><p><b>Vous voulez voir ça sur votre boutique&nbsp;?</b> 30&nbsp;minutes, gratuit, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
 
 <!-- ============ FAITS ============ -->
-<section class="facts" aria-label="Repères vérifiables">
+<section class="facts" data-tone="light" aria-label="Repères vérifiables">
   <div class="wrap facts-grid">
-    <div class="fact"><p class="fact-n"><span data-count="3500" data-format="space">3&nbsp;500</span><small>&nbsp;€</small></p><p class="fact-l">prix Signature, pour une nouvelle boutique</p></div>
+    <div class="fact"><p class="fact-n"><span data-count="2900" data-format="space">2&nbsp;900</span><small>&nbsp;€</small></p><p class="fact-l">prix Signature, pour une nouvelle boutique</p></div>
     <div class="fact"><p class="fact-n"><span data-count="3">3</span><small>&nbsp;semaines</small></p><p class="fact-l">4 en Signature+, pour une refonte ou une migration</p></div>
     <div class="fact"><p class="fact-n"><span data-count="8">8</span><small>&nbsp;gabarits</small></p><p class="fact-l">de page au maximum en Signature</p></div>
     <div class="fact"><p class="fact-n"><span>1</span><small>&nbsp;personne</small></p><p class="fact-l">qui dessine, code et vous répond</p></div>
@@ -370,7 +374,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- ============ SCÈNE 4 : PORTFOLIO ============ -->
-<section class="work" id="portfolio" aria-labelledby="work-title" data-work>
+<section class="work" data-tone="dark" id="portfolio" aria-labelledby="work-title" data-work>
   <div class="work-pin">
     <div class="wrap work-head">
       <div>
@@ -477,7 +481,7 @@ html.lenis,html.lenis body{height:auto}
 <div class="scene-cta"><div class="wrap scene-cta-in"><p><b>La prochaine réalisation pourrait être la vôtre.</b> 30&nbsp;minutes pour en parler, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
 
 <!-- ============ SCÈNE 2 : VUE ÉCLATÉE ============ -->
-<section class="layers" id="couches" aria-labelledby="layers-title" data-layers>
+<section class="layers" data-tone="light" id="couches" aria-labelledby="layers-title" data-layers>
   <div class="wrap layers-grid">
     <div class="layers-copy">
       <p class="kicker"><span class="kn">03</span>Vue éclatée</p>
@@ -540,7 +544,7 @@ html.lenis,html.lenis body{height:auto}
 <div class="scene-cta scene-cta-me"><div class="wrap scene-cta-in"><p><span class="cta-mt" aria-hidden="true">MT</span><b>Quatre couches, une seule personne.</b> Parlons de la vôtre.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
 
 <!-- ============ SCÈNE 3 : MÉTHODE ============ -->
-<section class="method" id="methode" aria-labelledby="method-title" data-method>
+<section class="method" data-tone="dark" id="methode" aria-labelledby="method-title" data-method>
   <div class="method-pin">
     <div class="wrap method-head">
       <div>
@@ -566,7 +570,7 @@ html.lenis,html.lenis body{height:auto}
 <div class="scene-cta"><div class="wrap scene-cta-in"><p><b>Six étapes, un devis à prix fixe.</b> Le premier pas&nbsp;: un appel.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
 
 <!-- ============ OFFRE ============ -->
-<section class="offer" id="offre" aria-labelledby="offer-title">
+<section class="offer" data-tone="light" id="offre" aria-labelledby="offer-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Offre</p>
@@ -577,7 +581,7 @@ html.lenis,html.lenis body{height:auto}
       <article class="o-card o-sig" data-reveal>
         <p class="o-tag">Nouvelle boutique</p>
         <p class="o-name">Signature</p>
-        <p class="o-price"><span data-count="3500" data-format="space">3&nbsp;500</span>&nbsp;€</p>
+        <p class="o-price">2&nbsp;900&nbsp;€</p>
         <p class="o-delay"><b>3&nbsp;semaines</b> · nouvelle boutique</p>
         <ul class="o-list">
           <li>Jusqu'à 8 gabarits de page, thème sur mesure</li>
@@ -592,7 +596,7 @@ html.lenis,html.lenis body{height:auto}
       <article class="o-card o-plus" data-reveal>
         <p class="o-tag">Refonte ou migration</p>
         <p class="o-name">Signature+</p>
-        <p class="o-price">4&nbsp;500&nbsp;€</p>
+        <p class="o-price">3&nbsp;500&nbsp;€</p>
         <p class="o-delay"><b>4&nbsp;semaines</b> · boutique existante</p>
         <ul class="o-list">
           <li>Tout ce que contient Signature</li>
@@ -604,7 +608,7 @@ html.lenis,html.lenis body{height:auto}
       <article class="o-card o-evo" data-reveal>
         <p class="o-tag">Après la mise en ligne</p>
         <p class="o-name">Forfait évolution</p>
-        <p class="o-price">250&nbsp;€ <small>/ mois</small></p>
+        <p class="o-price">190&nbsp;€ <small>/ mois</small></p>
         <p class="o-delay"><b>3&nbsp;h par mois</b> · engagement 3&nbsp;mois</p>
         <ul class="o-list">
           <li>Modifications, conseils ou appel</li>
@@ -625,20 +629,6 @@ html.lenis,html.lenis body{height:auto}
       </article>
     </div>
 
-    <div class="launch" data-reveal>
-      <div class="launch-head">
-        <p class="launch-k">Tarif lancement</p>
-        <h3 class="launch-t">5&nbsp;places au tarif lancement, en échange d'un cas client publié.</h3>
-        <p class="launch-count"><span>Places restantes&nbsp;:</span> <b>5&nbsp;/&nbsp;5</b></p>
-      </div>
-      <ul class="launch-list" aria-label="Prix au tarif lancement">
-        <li><span>Signature</span><b>2&nbsp;900&nbsp;€</b></li>
-        <li><span>Signature+</span><b>3&nbsp;500&nbsp;€</b></li>
-        <li><span>Forfait évolution</span><b>190&nbsp;€<small>&nbsp;/&nbsp;mois</small></b></li>
-        <li><span>Audit de boutique</span><b>390&nbsp;€</b></li>
-      </ul>
-    </div>
-
     <div class="opts" data-reveal>
       <h3 class="opts-t">Options disponibles</h3>
       <ul class="opts-list">
@@ -657,7 +647,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- ============ ACCOMPAGNEMENT ============ -->
-<section class="accomp" id="accompagnement" aria-labelledby="accomp-title">
+<section class="accomp" data-tone="light" id="accompagnement" aria-labelledby="accomp-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Accompagnement</p>
@@ -693,7 +683,7 @@ html.lenis,html.lenis body{height:auto}
           <li>Un compte rendu écrit après chaque demande, avec le décompte des heures.</li>
           <li>Réponse sous 48&nbsp;h ouvrées.</li>
         </ul>
-        <p class="ac-price"><b>250&nbsp;€ / mois</b> · engagement 3&nbsp;mois</p>
+        <p class="ac-price"><b>190&nbsp;€ / mois</b> · engagement 3&nbsp;mois</p>
       </li>
     </ol>
     <div class="ac-foot" data-reveal>
@@ -704,7 +694,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- ============ MA BOUTIQUE ============ -->
-<section class="space" id="ma-boutique" aria-labelledby="space-title">
+<section class="space" data-tone="dark" id="ma-boutique" aria-labelledby="space-title">
   <div class="wrap space-grid">
     <div class="space-copy">
       <p class="kicker">Ma boutique</p>
@@ -734,7 +724,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- ============ AVIS ============ -->
-<section class="proof" id="avis" aria-labelledby="proof-title">
+<section class="proof" data-tone="light" id="avis" aria-labelledby="proof-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Avis</p>
@@ -757,7 +747,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- ============ À PROPOS ============ -->
-<section class="sec about" id="a-propos" aria-labelledby="about-title">
+<section class="sec about" data-tone="light" id="a-propos" aria-labelledby="about-title">
   <div class="wrap about-grid">
     <div>
       <p class="kicker"><span class="kn">MT</span>À propos</p>
@@ -774,7 +764,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="faq" id="faq" aria-labelledby="faq-title">
+<section class="faq" data-tone="light" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
     <div class="faq-head">
       <p class="kicker">Questions</p>
@@ -789,7 +779,7 @@ html.lenis,html.lenis body{height:auto}
       <details><summary>Comment se passe le paiement&nbsp;?</summary><div class="faq-a"><p>En deux fois&nbsp;: 50&nbsp;% à la commande, 50&nbsp;% à la livraison, c'est-à-dire à la mise en ligne.</p></div></details>
       <details><summary>Combien d'allers-retours de design&nbsp;?</summary><div class="faq-a"><p>Deux allers-retours de retouches sur la maquette, inclus en Signature et en Signature+, avant l'intégration.</p></div></details>
       <details><summary>Qui fait le travail&nbsp;?</summary><div class="faq-a"><p>Moi, Maxence, seul. Vous parlez à la personne qui dessine et code votre boutique, du premier appel au transfert.</p></div></details>
-      <details><summary>Et après la mise en ligne&nbsp;?</summary><div class="faq-a"><p>Pendant 30&nbsp;jours, je corrige ce qui est lié à la livraison. Vous avez aussi 1&nbsp;h de formation en visio et un guide de prise en main. Ensuite, vous gérez seul, ou vous prenez le forfait évolution&nbsp;: 250&nbsp;€ par mois, 3&nbsp;h, engagement 3&nbsp;mois, réponse sous 48&nbsp;h ouvrées. Le détail est sur la page <a href="accompagnement.html">Accompagnement</a>.</p></div></details>
+      <details><summary>Et après la mise en ligne&nbsp;?</summary><div class="faq-a"><p>Pendant 30&nbsp;jours, je corrige ce qui est lié à la livraison. Vous avez aussi 1&nbsp;h de formation en visio et un guide de prise en main. Ensuite, vous gérez seul, ou vous prenez le forfait évolution&nbsp;: 190&nbsp;€ par mois, 3&nbsp;h, engagement 3&nbsp;mois, réponse sous 48&nbsp;h ouvrées. Le détail est sur la page <a href="accompagnement.html">Accompagnement</a>.</p></div></details>
       <details><summary>Je ne sais pas s'il faut refaire ma boutique.</summary><div class="faq-a"><p>Commencez par un audit à 390&nbsp;€&nbsp;: un rapport écrit et 30&nbsp;minutes de restitution. Les 390&nbsp;€ sont déduits si vous signez une refonte dans les 30&nbsp;jours.</p></div></details>
       <details><summary>Je n'ai ni photos ni textes.</summary><div class="faq-a"><p>Ce n'est pas bloquant. Rédaction des fiches produits, retouche photos et visuels mis en scène existent en options, par lots de 10, à partir de 140&nbsp;€. On en parle au cadrage pour savoir ce qu'il faut prévoir.</p></div></details>
       <details><summary>Vos prix incluent-ils la TVA&nbsp;?</summary><div class="faq-a"><p>TVA non applicable, art. 293 B du CGI. Le prix affiché est le prix que vous payez, sans TVA ajoutée.</p></div></details>
@@ -798,7 +788,7 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <!-- ============ CTA ============ -->
-<section class="final" id="rdv" aria-labelledby="final-title">
+<section class="final" data-tone="dark" id="rdv" aria-labelledby="final-title">
   <div class="final-band" aria-hidden="true"><div class="final-marq" data-marquee><span>Réserver un appel</span><span>✺</span><span>30 minutes</span><span>✺</span><span>Gratuit, sans engagement</span><span>✺</span><span>Réserver un appel</span><span>✺</span><span>30 minutes</span><span>✺</span><span>Gratuit, sans engagement</span><span>✺</span></div></div>
   <div class="wrap final-grid">
     <div>
@@ -836,9 +826,8 @@ html.lenis,html.lenis body{height:auto}
       <p class="ft-small">TVA non applicable, art. 293 B du CGI.</p>
     </nav>
   </div>
-  <p class="ft-word" aria-hidden="true">Tetu Industries</p>
 </footer>
 <div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span class="c-label"></span></i></div>
-<div class="mbar" data-mbar><p><b>Signature 3&nbsp;500&nbsp;€</b>Appel gratuit de 30&nbsp;min</p><a href="rendez-vous.html">Réserver un appel</a></div>
+<div class="mbar" data-mbar><p><b>Signature 2&nbsp;900&nbsp;€</b>Appel gratuit de 30&nbsp;min</p><a href="rendez-vous.html">Réserver un appel</a></div>
 </body>
 </html>

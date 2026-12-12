@@ -8,12 +8,12 @@
 <title>Portfolio : Perché, en ligne, et cinq exemples de boutiques — Tetu Industries</title>
 <meta name="description" content="Perché, boutique Shopify en ligne, lue décision par décision. Puis CRAN/, Gazouille, Ysaure, Ouvrée et Ondée : cinq exemples de boutiques à parcourir.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F5EDDF">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/logos/favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
-<style id="critical-css">:root{--paper:#F5EDDF;--ink:#1B1410;--ink-2:#4B3B30;--verm-ink:#B12E0D;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
+<style id="critical-css">:root{--paper:#FFFFFF;--ink:#0A0A0B;--ink-2:#3B3B40;--verm-ink:#C53A22;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:var(--fs-3);line-height:1.6}
 h1,h2,p{margin:0}h1,h2{font-weight:inherit}
@@ -31,7 +31,28 @@ h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 .page-hero{position:relative;padding:calc(var(--hd-h) + clamp(40px,9vh,110px)) 0 clamp(40px,7vh,80px);overflow:hidden}
 .page-hero .h1{font-size:var(--fs-6);max-width:20em}
 .page-hero .lead{margin-top:1.4rem}
-@media (max-width:899px){:root{--hd-h:68px}.hd{padding:10px 12px 0}.hd-in{padding-inline:8px}.hero{padding-bottom:clamp(90px,14vh,140px)}.hero-grid{grid-template-columns:1fr;gap:56px}}</style>
+@media (max-width:899px){:root{--hd-h:68px}.hd{padding:10px 12px 0}.hd-in{padding-inline:8px}.hero{padding-bottom:clamp(90px,14vh,140px)}.hero-grid{grid-template-columns:1fr;gap:56px}}
+/* v11b : thème noir / blanc / vermillon. Les jetons de couleur sont typés (@property) pour que le passage
+   d'un ton à l'autre soit un fondu de toute la page, piloté par html[data-theme] (js/main.js, module « ton »). */
+@property --paper{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
+@property --paper-2{syntax:"<color>";inherits:true;initial-value:#F4F4F5}
+@property --paper-3{syntax:"<color>";inherits:true;initial-value:#E6E6E9}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#0A0A0B}
+@property --ink-2{syntax:"<color>";inherits:true;initial-value:#3B3B40}
+@property --ink-3{syntax:"<color>";inherits:true;initial-value:#606068}
+@property --verm{syntax:"<color>";inherits:true;initial-value:#C53A22}
+@property --verm-light{syntax:"<color>";inherits:true;initial-value:#E8432B}
+@property --verm-ink{syntax:"<color>";inherits:true;initial-value:#C53A22}
+@property --on-verm{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
+@property --line{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.14)}
+@property --edge{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.16)}
+html[data-theme="dark"],.ft{--paper:#0A0A0B;--paper-2:#151517;--paper-3:#232327;--ink:#FFFFFF;--ink-2:#C8C8CE;--ink-3:#9C9CA6;--verm:#E8432B;--verm-light:#C53A22;--verm-ink:#E8432B;--on-verm:#0A0A0B;--line:rgba(255,255,255,.14);--edge:rgba(255,255,255,.18)}
+html.tone-ready{transition:--paper .7s ease,--paper-2 .7s ease,--paper-3 .7s ease,--ink .7s ease,--ink-2 .7s ease,--ink-3 .7s ease,--verm .7s ease,--verm-light .7s ease,--verm-ink .7s ease,--on-verm .7s ease,--line .7s ease,--edge .7s ease}
+@media (prefers-reduced-motion:reduce){html.tone-ready{transition:none}}
+img[src*="logo-ti-noir"]{transition:filter .7s ease}
+html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
+/* Surfaces inversées (fond --ink) : le vermillon et ses textes prennent les valeurs de l'autre ton */
+.hero-facts li:first-child,.malt-mini,.mbar,.o-sig,.quote,.s4,.ac-ph.ac-3,.never-card:nth-child(1),.mbp-side,.kn,.cta-mt{--verm:var(--verm-light);--on-verm:var(--ink)}</style>
 <link rel="stylesheet" href="styles.css">
 <style id="motion-css">/* =========================================================
    v7a — motion : transitions de page, curseur, split, reduced-motion
@@ -50,7 +71,7 @@ h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 .pt i{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(101%)}
 .pt i:nth-child(1){background:var(--ink)}
 .pt i:nth-child(2){background:var(--verm)}
-.pt i:nth-child(3){background:var(--paper);background-image:var(--fibers)}
+.pt i:nth-child(3){background:var(--paper)}
 .pt-logo{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-20deg)}
 .pt-logo img{width:44px;height:auto}
 .is-leaving .pt{visibility:visible;pointer-events:all}
@@ -73,10 +94,10 @@ h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 .has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
 .c-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);transition:opacity .25s}
 .c-ring{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid var(--verm);display:grid;place-items:center;transition:width .35s var(--ease-out),height .35s var(--ease-out),margin .35s var(--ease-out),background .3s,border-color .3s,opacity .3s}
-.c-label{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
-.cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(229,72,31,.18);border-color:var(--ink)}
+.c-label{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
+.cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:color-mix(in srgb,var(--verm) 18%,transparent);border-color:var(--verm)}
 .cursor.is-link .c-dot{opacity:0}
-.cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--verm);border-color:var(--ink)}
+.cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--ink);border-color:var(--ink)}
 .cursor.is-label .c-label{opacity:1;transform:none}
 .cursor.is-label .c-dot{opacity:0}
 .cursor.is-down .c-ring{width:28px;height:28px;margin:-14px 0 0 -14px}
@@ -132,7 +153,7 @@ html.lenis,html.lenis body{height:auto}
 
 <main id="main">
 
-<section class="page-hero" aria-labelledby="pf-title">
+<section class="page-hero" data-tone="light" aria-labelledby="pf-title">
   <div class="wrap pf-hero">
     <div class="pf-hero-copy">
       <p class="crumb" data-hero-in><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Portfolio</span></p>
@@ -153,7 +174,7 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<section class="sec" id="perche" aria-labelledby="perche-title">
+<section class="sec" data-tone="light" id="perche" aria-labelledby="perche-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker"><span class="kn">01</span>Réalisation · en ligne</p>
@@ -192,7 +213,7 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<section class="demo" id="cran" data-demo aria-labelledby="cran-title">
+<section class="demo" data-tone="dark" id="cran" data-demo aria-labelledby="cran-title">
   <div class="demo-band" aria-hidden="true"></div>
   <div class="wrap">
     <div class="demo-grid">
@@ -215,7 +236,7 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<section class="demo" id="gazouille" data-demo aria-labelledby="gazouille-title">
+<section class="demo" data-tone="light" id="gazouille" data-demo aria-labelledby="gazouille-title">
   <div class="demo-band" aria-hidden="true"></div>
   <div class="wrap">
     <div class="demo-grid">
@@ -238,7 +259,7 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<section class="demo" id="ysaure" data-demo aria-labelledby="ysaure-title">
+<section class="demo" data-tone="dark" id="ysaure" data-demo aria-labelledby="ysaure-title">
   <div class="demo-band" aria-hidden="true"></div>
   <div class="wrap">
     <div class="demo-grid">
@@ -261,7 +282,7 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<section class="demo" id="ouvree" data-demo aria-labelledby="ouvree-title">
+<section class="demo" data-tone="light" id="ouvree" data-demo aria-labelledby="ouvree-title">
   <div class="demo-band" aria-hidden="true"></div>
   <div class="wrap">
     <div class="demo-grid">
@@ -284,7 +305,7 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<section class="demo" id="ondee" data-demo aria-labelledby="ondee-title">
+<section class="demo" data-tone="dark" id="ondee" data-demo aria-labelledby="ondee-title">
   <div class="demo-band" aria-hidden="true"></div>
   <div class="wrap">
     <div class="demo-grid">
@@ -307,7 +328,7 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<section class="proof" aria-labelledby="pf-proof-title">
+<section class="proof" data-tone="light" aria-labelledby="pf-proof-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Avis</p>
@@ -328,7 +349,7 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<section class="final" aria-labelledby="pf-final-title">
+<section class="final" data-tone="dark" aria-labelledby="pf-final-title">
   <div class="final-band" aria-hidden="true"><div class="final-marq"><span>Votre boutique en prochain cas</span><span>✺</span><span>Réserver un appel</span><span>✺</span><span>Votre boutique en prochain cas</span><span>✺</span><span>Réserver un appel</span><span>✺</span></div></div>
   <div class="wrap final-grid">
     <h2 class="h2 final-h" id="pf-final-title" data-split>Votre boutique en <em>prochain cas&nbsp;?</em></h2>
@@ -358,9 +379,8 @@ html.lenis,html.lenis body{height:auto}
       <p class="ft-small">TVA non applicable, art. 293 B du CGI.</p>
     </nav>
   </div>
-  <p class="ft-word" aria-hidden="true">Tetu Industries</p>
 </footer>
 <div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span class="c-label"></span></i></div>
-<div class="mbar" data-mbar><p><b>Signature 3&nbsp;500&nbsp;€</b>Appel gratuit de 30&nbsp;min</p><a href="rendez-vous.html">Réserver un appel</a></div>
+<div class="mbar" data-mbar><p><b>Signature 2&nbsp;900&nbsp;€</b>Appel gratuit de 30&nbsp;min</p><a href="rendez-vous.html">Réserver un appel</a></div>
 </body>
 </html>

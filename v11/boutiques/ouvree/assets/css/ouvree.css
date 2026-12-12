@@ -517,3 +517,6 @@ main .nl-consent{color:#6B5A4E}
 .logo{letter-spacing:0!important}
 .display em,h2.display>em{color:#8E3F22}
 .room-card::after{background:linear-gradient(to top,rgba(43,37,34,.78),transparent 62%)!important}
+
+/* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
+.concept-banner { display: none !important; }

@@ -8,12 +8,12 @@
 <title>Conditions générales de vente — Tetu Industries</title>
 <meta name="description" content="Conditions générales de vente de Tetu Industries : prix, délais, paiement, allers-retours, propriété de la boutique, parrainage.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F5EDDF">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/logos/favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
-<style id="critical-css">:root{--paper:#F5EDDF;--ink:#1B1410;--ink-2:#4B3B30;--verm-ink:#B12E0D;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
+<style id="critical-css">:root{--paper:#FFFFFF;--ink:#0A0A0B;--ink-2:#3B3B40;--verm-ink:#C53A22;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:var(--fs-3);line-height:1.6}
 h1,h2,p{margin:0}h1,h2{font-weight:inherit}
@@ -31,7 +31,28 @@ h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 .page-hero{position:relative;padding:calc(var(--hd-h) + clamp(40px,9vh,110px)) 0 clamp(40px,7vh,80px);overflow:hidden}
 .page-hero .h1{font-size:var(--fs-6);max-width:20em}
 .page-hero .lead{margin-top:1.4rem}
-@media (max-width:899px){:root{--hd-h:68px}.hd{padding:10px 12px 0}.hd-in{padding-inline:8px}.hero{padding-bottom:clamp(90px,14vh,140px)}.hero-grid{grid-template-columns:1fr;gap:56px}}</style>
+@media (max-width:899px){:root{--hd-h:68px}.hd{padding:10px 12px 0}.hd-in{padding-inline:8px}.hero{padding-bottom:clamp(90px,14vh,140px)}.hero-grid{grid-template-columns:1fr;gap:56px}}
+/* v11b : thème noir / blanc / vermillon. Les jetons de couleur sont typés (@property) pour que le passage
+   d'un ton à l'autre soit un fondu de toute la page, piloté par html[data-theme] (js/main.js, module « ton »). */
+@property --paper{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
+@property --paper-2{syntax:"<color>";inherits:true;initial-value:#F4F4F5}
+@property --paper-3{syntax:"<color>";inherits:true;initial-value:#E6E6E9}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#0A0A0B}
+@property --ink-2{syntax:"<color>";inherits:true;initial-value:#3B3B40}
+@property --ink-3{syntax:"<color>";inherits:true;initial-value:#606068}
+@property --verm{syntax:"<color>";inherits:true;initial-value:#C53A22}
+@property --verm-light{syntax:"<color>";inherits:true;initial-value:#E8432B}
+@property --verm-ink{syntax:"<color>";inherits:true;initial-value:#C53A22}
+@property --on-verm{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
+@property --line{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.14)}
+@property --edge{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.16)}
+html[data-theme="dark"],.ft{--paper:#0A0A0B;--paper-2:#151517;--paper-3:#232327;--ink:#FFFFFF;--ink-2:#C8C8CE;--ink-3:#9C9CA6;--verm:#E8432B;--verm-light:#C53A22;--verm-ink:#E8432B;--on-verm:#0A0A0B;--line:rgba(255,255,255,.14);--edge:rgba(255,255,255,.18)}
+html.tone-ready{transition:--paper .7s ease,--paper-2 .7s ease,--paper-3 .7s ease,--ink .7s ease,--ink-2 .7s ease,--ink-3 .7s ease,--verm .7s ease,--verm-light .7s ease,--verm-ink .7s ease,--on-verm .7s ease,--line .7s ease,--edge .7s ease}
+@media (prefers-reduced-motion:reduce){html.tone-ready{transition:none}}
+img[src*="logo-ti-noir"]{transition:filter .7s ease}
+html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
+/* Surfaces inversées (fond --ink) : le vermillon et ses textes prennent les valeurs de l'autre ton */
+.hero-facts li:first-child,.malt-mini,.mbar,.o-sig,.quote,.s4,.ac-ph.ac-3,.never-card:nth-child(1),.mbp-side,.kn,.cta-mt{--verm:var(--verm-light);--on-verm:var(--ink)}</style>
 <link rel="stylesheet" href="styles.css">
 <style id="motion-css">/* =========================================================
    v7a — motion : transitions de page, curseur, split, reduced-motion
@@ -50,7 +71,7 @@ h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 .pt i{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(101%)}
 .pt i:nth-child(1){background:var(--ink)}
 .pt i:nth-child(2){background:var(--verm)}
-.pt i:nth-child(3){background:var(--paper);background-image:var(--fibers)}
+.pt i:nth-child(3){background:var(--paper)}
 .pt-logo{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-20deg)}
 .pt-logo img{width:44px;height:auto}
 .is-leaving .pt{visibility:visible;pointer-events:all}
@@ -73,10 +94,10 @@ h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 .has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
 .c-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);transition:opacity .25s}
 .c-ring{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid var(--verm);display:grid;place-items:center;transition:width .35s var(--ease-out),height .35s var(--ease-out),margin .35s var(--ease-out),background .3s,border-color .3s,opacity .3s}
-.c-label{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
-.cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(229,72,31,.18);border-color:var(--ink)}
+.c-label{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
+.cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:color-mix(in srgb,var(--verm) 18%,transparent);border-color:var(--verm)}
 .cursor.is-link .c-dot{opacity:0}
-.cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--verm);border-color:var(--ink)}
+.cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--ink);border-color:var(--ink)}
 .cursor.is-label .c-label{opacity:1;transform:none}
 .cursor.is-label .c-dot{opacity:0}
 .cursor.is-down .c-ring{width:28px;height:28px;margin:-14px 0 0 -14px}
@@ -131,7 +152,7 @@ html.lenis,html.lenis body{height:auto}
 </header>
 
 <main id="main">
-<section class="page-hero" aria-labelledby="cgv-title">
+<section class="page-hero" data-tone="light" aria-labelledby="cgv-title">
   <div class="wrap">
     <p class="crumb" data-hero-in><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>CGV</span></p>
     <h1 class="h1" id="cgv-title">Conditions générales de vente <em>de prestations</em></h1>
@@ -157,8 +178,7 @@ html.lenis,html.lenis body{height:auto}
       <p>Ces conditions encadrent la création de boutiques Shopify par Maxence Tetu (Tetu Industries)&nbsp;: formules Signature et Signature+, forfait évolution et audit de boutique.</p>
       <p>Prestataire&nbsp;: TETU Industries, Maxence Tetu, entrepreneur individuel (EI), SIRET 993&nbsp;357&nbsp;805&nbsp;00015, 61 rue de Lyon, 75012 Paris, <a href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a>.</p>
       <h2 id="prix">2. Prix</h2>
-      <p>Signature&nbsp;: 3&nbsp;500&nbsp;€, nouvelle boutique, jusqu'à 8&nbsp;gabarits de page. Signature+&nbsp;: 4&nbsp;500&nbsp;€, refonte ou migration d'une boutique existante. Forfait évolution&nbsp;: 250&nbsp;€ par mois (3&nbsp;h par mois, engagement de 3&nbsp;mois, paiement mensuel). Audit de boutique&nbsp;: 390&nbsp;€ (rapport écrit et restitution de 30&nbsp;min, payé à la commande)&nbsp;; ce montant est déduit si une refonte est signée dans les 30&nbsp;jours suivant l'audit.</p>
-      <p>Tarif lancement, limité à 5&nbsp;places au total, en échange d'un cas client publié&nbsp;: Signature 2&nbsp;900&nbsp;€, Signature+ 3&nbsp;500&nbsp;€, forfait évolution 190&nbsp;€ par mois, audit 390&nbsp;€.</p>
+      <p>Signature&nbsp;: 2&nbsp;900&nbsp;€, nouvelle boutique, jusqu'à 8&nbsp;gabarits de page. Signature+&nbsp;: 3&nbsp;500&nbsp;€, refonte ou migration d'une boutique existante. Forfait évolution&nbsp;: 190&nbsp;€ par mois (3&nbsp;h par mois, engagement de 3&nbsp;mois, paiement mensuel). Audit de boutique&nbsp;: 390&nbsp;€ (rapport écrit et restitution de 30&nbsp;min, payé à la commande)&nbsp;; ce montant est déduit si une refonte est signée dans les 30&nbsp;jours suivant l'audit.</p>
       <p>Options&nbsp;: intégration produits 150&nbsp;€ le lot de 20&nbsp;; rédaction de fiches produits 150&nbsp;€ le lot de 10&nbsp;; retouche photos produits 140&nbsp;€ le lot de 10&nbsp;; visuels produits mis en scène 150&nbsp;€ le lot de 10&nbsp;; logo et déclinaisons 250&nbsp;€ (forfait)&nbsp;; page ou section sur mesure 300&nbsp;€ la page.</p>
       <p>Les prix sont nets, en euros&nbsp;; TVA non applicable, art. 293 B du CGI.</p>
       <h2 id="delais">3. Délais</h2>
@@ -199,9 +219,8 @@ html.lenis,html.lenis body{height:auto}
       <p class="ft-small">TVA non applicable, art. 293 B du CGI.</p>
     </nav>
   </div>
-  <p class="ft-word" aria-hidden="true">Tetu Industries</p>
 </footer>
 <div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span class="c-label"></span></i></div>
-<div class="mbar" data-mbar><p><b>Signature 3&nbsp;500&nbsp;€</b>Appel gratuit de 30&nbsp;min</p><a href="rendez-vous.html">Réserver un appel</a></div>
+<div class="mbar" data-mbar><p><b>Signature 2&nbsp;900&nbsp;€</b>Appel gratuit de 30&nbsp;min</p><a href="rendez-vous.html">Réserver un appel</a></div>
 </body>
 </html>

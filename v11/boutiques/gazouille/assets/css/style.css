@@ -1283,3 +1283,6 @@ ul.coll-hero__stats>li{font-size:13px!important}
 .xcard__title,
 /* ---------- typographie ---------- */
 .display{letter-spacing:.01em!important}
+
+/* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
+.concept-banner { display: none !important; }

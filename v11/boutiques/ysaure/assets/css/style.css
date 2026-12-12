@@ -1426,3 +1426,6 @@ ul.buy__badges>li{font-size:13px!important}
 .tile__big,
 .tile__num,
 .totals .grand span:last-child{letter-spacing:0!important}
+
+/* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
+.concept-banner { display: none !important; }

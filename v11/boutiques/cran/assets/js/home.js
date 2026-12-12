@@ -51,7 +51,7 @@
     var dd = $('#drop-date');
     if (dd) {
       var f = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'Europe/Paris' });
-      dd.textContent = f.format(target).toUpperCase().replace(/\./g, '.') + ' · 19:00 PARIS — DÉMO';
+      dd.textContent = f.format(target).toUpperCase().replace(/\./g, '.') + ' · 19:00 PARIS';
     }
   }
 

@@ -15,7 +15,7 @@
 .pt i{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(101%)}
 .pt i:nth-child(1){background:var(--ink)}
 .pt i:nth-child(2){background:var(--verm)}
-.pt i:nth-child(3){background:var(--paper);background-image:var(--fibers)}
+.pt i:nth-child(3){background:var(--paper)}
 .pt-logo{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-20deg)}
 .pt-logo img{width:44px;height:auto}
 .is-leaving .pt{visibility:visible;pointer-events:all}
@@ -38,10 +38,10 @@
 .has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
 .c-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);transition:opacity .25s}
 .c-ring{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid var(--verm);display:grid;place-items:center;transition:width .35s var(--ease-out),height .35s var(--ease-out),margin .35s var(--ease-out),background .3s,border-color .3s,opacity .3s}
-.c-label{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
-.cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(229,72,31,.18);border-color:var(--ink)}
+.c-label{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
+.cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:color-mix(in srgb,var(--verm) 18%,transparent);border-color:var(--verm)}
 .cursor.is-link .c-dot{opacity:0}
-.cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--verm);border-color:var(--ink)}
+.cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--ink);border-color:var(--ink)}
 .cursor.is-label .c-label{opacity:1;transform:none}
 .cursor.is-label .c-dot{opacity:0}
 .cursor.is-down .c-ring{width:28px;height:28px;margin:-14px 0 0 -14px}

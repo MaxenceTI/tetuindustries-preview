@@ -1639,3 +1639,6 @@ span>s{font-size:13px!important}
 .ritual__title,
 /* ---------- Typo ---------- */
 .display{letter-spacing:0!important}
+
+/* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
+.concept-banner { display: none !important; }
