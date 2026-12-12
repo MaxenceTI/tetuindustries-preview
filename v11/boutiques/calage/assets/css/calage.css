@@ -45,7 +45,7 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--entete-h) + 20px); }
-html.est-fige { overflow: hidden; }
+html.est-fige { overflow: hidden; padding-right: var(--sb, 0px); }
 body { margin: 0; background: var(--papier); color: var(--encre); font: 400 16px/1.55 var(--texte); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
@@ -144,6 +144,7 @@ main:focus { outline: none; }
 .menu-mobile__note { margin-top: 16px; font: 400 12px/1.5 var(--mono); color: var(--gris); }
 
 @media (max-width: 1080px) {
+  .bandeau .bandeau__d { display: none; }
   .entete .nav, .entete__droite > .rech { display: none; }
   .entete__menu { display: grid; }
   .entete__in { gap: 12px; }
@@ -321,7 +322,7 @@ main:focus { outline: none; }
 
 /* ---------- Familles ---------- */
 .familles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--trait) solid var(--encre); border-left: var(--trait) solid var(--encre); }
-.famille { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--blanc); border-right: var(--trait) solid var(--encre); border-bottom: var(--trait) solid var(--encre); text-decoration: none; transition: background .2s; }
+.famille { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-width: 0; background: var(--blanc); border-right: var(--trait) solid var(--encre); border-bottom: var(--trait) solid var(--encre); text-decoration: none; transition: background .2s; }
 .famille__v { padding: 6px 12% 0; }
 .famille__v .dessin { transition: transform .45s var(--ease); }
 .famille:hover .famille__v .dessin { transform: translateY(-6px); }
@@ -436,7 +437,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 /* ---------- Cartes produit ---------- */
 .cartes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .cartes--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.carte { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--blanc); border: 1px solid var(--filet); border-radius: var(--r); text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .25s var(--ease); min-width: 0; }
+.carte { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; background: var(--blanc); border: 1px solid var(--filet); border-radius: var(--r); text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .25s var(--ease); min-width: 0; }
 .carte:hover { border-color: var(--encre); box-shadow: 4px 4px 0 var(--encre); transform: translate(-2px, -2px); }
 .carte__v { position: relative; border-bottom: 1px solid var(--filet); padding: 4px 8% 0; }
 .carte__f { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 4px 7px; background: var(--blanc); border: 1px solid var(--encre); font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
@@ -802,7 +803,13 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
   .cr__reprise { grid-template-columns: auto minmax(0, 1fr); }
   .cr__reprise .btn { grid-column: 1 / -1; }
 }
-@media (min-width: 901px) { .tab .c-d small b { display: none; } }
+@media (min-width: 1181px) { .tab .c-d small b { display: none; } }
+.c-lot { display: none; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .tab .c-r, .tab .c-c { display: none; }
+  .tab .c-d small b { font-weight: 500; color: var(--encre); }
+  .c-lot { display: inline; }
+}
 @media (max-width: 620px) {
   .cr__outils { grid-template-columns: 1fr; }
   .cr__opt { justify-content: space-between; }
@@ -815,7 +822,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 }
 
 /* ---------- Mentions ---------- */
-.prose { max-width: 760px; padding-block: clamp(32px, 4vw, 56px) var(--sec); display: grid; gap: 28px; }
+.prose { max-width: 760px; margin-inline: 0; padding-block: clamp(32px, 4vw, 56px) var(--sec); display: grid; gap: 28px; }
 .prose section { display: grid; gap: 10px; }
 .prose h2 { font: 800 26px/1 var(--titre); font-stretch: 75%; text-transform: uppercase; }
 .prose p { color: var(--encre-2); }

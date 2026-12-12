@@ -185,6 +185,7 @@
     if (ouvert && ouvert !== el) fermer(true);
     retour = depuis || document.activeElement; ouvert = el;
     voile.hidden = false; el.hidden = false;
+    if (!document.documentElement.classList.contains('est-fige')) document.documentElement.style.setProperty('--sb', (window.innerWidth - document.documentElement.clientWidth) + 'px');
     document.documentElement.classList.add('est-fige');
     void el.offsetWidth;
     voile.classList.add('est-ouvert'); el.classList.add('est-ouvert');
@@ -313,7 +314,7 @@
   function carte(m) {
     var f = D.vedette(m), n = m.formats.length, fam = C.famille(m.famille), meta, der = m.paliers[m.paliers.length - 1];
     function long(x) { return Math.max.apply(null, x.dims); }
-    if (m.formats[0].dims) meta = n + ' formats, de ' + long(m.formats[0]) + ' à ' + long(m.formats[n - 1]) + ' mm de long';
+    if (m.formats[0].dims) meta = n + ' formats, ' + long(m.formats[0]) + ' à ' + long(m.formats[n - 1]) + ' mm';
     else if (n > 1) meta = n + ' formats : ' + m.formats.map(function (x) { return x.label.split(',')[0]; }).slice(0, 2).join(', ') + (n > 2 ? '…' : '');
     else meta = m.formats[0].label;
     return '<a class="carte" href="produit.html?p=' + m.id + '">' +

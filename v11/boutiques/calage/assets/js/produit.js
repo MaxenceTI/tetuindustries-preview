@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<p class="achat__ref"><b data-ref></b><span>' + fam.nom + '</span><span class="stock">En stock, départ sous 24 h ouvrées</span></p>' +
     '<h1 class="t2">' + m.nom + '</h1>' +
     '<p class="achat__acc">' + m.accroche + '</p></div>' +
-    '<div class="bloc"><p class="bloc__l"><span class="legende" id="l-format">Format' + (m.boite ? ' intérieur' : '') + '</span><small>' + (m.formats[0].dims ? (m.formats[0].dims.length === 3 ? 'L × l × h, en mm' : 'l × L, en mm') : m.formats.length + ' au choix') + '</small></p>' +
+    '<div class="bloc"><p class="bloc__l"><span class="legende" id="l-format">Format' + (m.boite ? ' intérieur' : '') + '</span><small>' + (m.formats[0].dims ? (m.formats[0].dims.length === 3 ? 'L × l × h, en mm' : 'l × L, en mm') : (m.formats.length > 1 ? m.formats.length + ' au choix' : 'format unique')) + '</small></p>' +
     '<div class="formats' + (larges ? ' formats--large' : '') + '" role="radiogroup" aria-labelledby="l-format">' +
     m.formats.map(function (x) {
       return '<label class="format"><input type="radio" name="format" value="' + x.ref + '"' + (x === f ? ' checked' : '') + '><b>' + (x.dims ? x.dims.join(' × ') : x.label) + '</b><small>' + x.ref + (x.note ? ' · ' + x.note : '') + '</small><i>dès ' + C.euro(x.prix[x.prix.length - 1]) + '</i></label>';

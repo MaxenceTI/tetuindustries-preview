@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
       h += '<tr data-ref="' + f.ref + '" data-fam="' + fa.id + '" data-txt="' + B.esc(norme(f.ref + ' ' + f.ref.replace('-', '') + ' ' + m.nom + ' ' + m.court + ' ' + f.label + ' ' + (f.note || '') + ' ' + fa.nom)) + '">' +
         '<td class="c-v">' + D.produit(m, f, { w: 104, h: 84, px: 6, py: 6 }) + '</td>' +
         '<th scope="row" class="c-r">' + f.ref + '</th>' +
-        '<td class="c-d"><a href="' + C.lien(f) + '">' + B.esc(m.court) + '</a><small><b>' + f.ref + '</b> ' + B.esc(f.label) + (f.note && f.dims ? ' · ' + f.note : '') + '</small></td>' +
+        '<td class="c-d"><a href="' + C.lien(f) + '">' + B.esc(m.court) + '</a><small><b>' + f.ref + '</b> ' + B.esc(f.label) + (f.note && f.dims ? ' · ' + f.note : '') + '<span class="c-lot"> · par ' + f.lot + '</span></small></td>' +
         '<td class="c-c">' + (f.lot > 1 ? f.lot + ' ' + m.unite[1] : '1 ' + m.unite[0]) + '</td>' +
         '<td class="c-p">' + mini(f, q) + '</td>' +
         '<td class="c-q">' + B.qteHtml(f, q, { nom: nom }) + '</td>' +
