@@ -814,3 +814,35 @@ if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){a
   w.addEventListener('resize', ask);
   w.addEventListener('load', ask);
 })();
+
+/* Ton de page (v11b, 12/12) : chaque section porte data-tone="dark|light". Le ton actif est celui de la dernière
+   section dont le haut a passé 55 % de la hauteur d'écran ; il est posé sur <html data-theme>, et les jetons de
+   couleur (typés par @property) passent de l'un à l'autre en fondu. Le pied de page est toujours sombre :
+   dès qu'il entre à l'écran, la page le rejoint. Sans JS, la page garde le ton écrit dans le HTML. */
+(function () {
+  var d = document, h = d.documentElement, w = window;
+  var els = Array.prototype.slice.call(d.querySelectorAll('[data-tone]'));
+  var ft = d.querySelector('.ft');
+  var meta = d.querySelector('meta[name="theme-color"]');
+  if (!els.length && !ft) return;
+  var base = h.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  var cur = null, queued = false;
+  function calc() {
+    queued = false;
+    var vh = w.innerHeight || h.clientHeight, probe = vh * 0.55, t = base;
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].getBoundingClientRect().top <= probe) t = els[i].getAttribute('data-tone');
+      else break;
+    }
+    if (t === cur) return;
+    cur = t;
+    if (t === 'dark') h.setAttribute('data-theme', 'dark'); else h.removeAttribute('data-theme');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0A0A0B' : '#FFFFFF');
+  }
+  function ask() { if (!queued) { queued = true; (w.requestAnimationFrame || setTimeout)(calc); } }
+  calc();
+  (w.requestAnimationFrame || setTimeout)(function () { h.classList.add('tone-ready'); });
+  w.addEventListener('scroll', ask, { passive: true });
+  w.addEventListener('resize', ask);
+  w.addEventListener('load', ask);
+})();
