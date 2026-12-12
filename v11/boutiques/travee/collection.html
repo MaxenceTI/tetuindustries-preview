@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modèles de départ | Travée</title>
+<meta name="description" content="Huit bibliothèques et étagères prêtes à modifier&nbsp;: murales, basses ou en colonne, en bouleau, chêne, noyer ou laque. Chaque plan s’ouvre dans le configurateur.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F1F2ED">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/travee.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-collection">
+<a class="evite" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="Travée, accueil"><span>Travée</span></a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html" aria-current="page">Modèles</a></li>
+        <li><a href="produit.html">Configurateur</a></li>
+        <li><a href="index.html#fabrication">Fabrication</a></li>
+        <li><a href="index.html#matieres">Matières</a></li>
+        <li><a href="index.html#cotes">Prendre ses cotes</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="panier-btn" data-ouvrir-panier aria-haspopup="dialog" aria-controls="panier" aria-label="Panier, vide">Panier<span class="panier-btn__n" data-panier-nombre aria-hidden="true">0</span></button>
+      <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="page-tete quadrille" aria-labelledby="t-page">
+  <div class="boite page-tete__in page-tete__in--2">
+    <div class="page-tete__txt">
+      <p class="rep"><span>PL. 02</span>Modèles de départ</p>
+      <h1 id="t-page">Huit plans à reprendre à votre compte.</h1>
+      <p>Aucun de ces meubles n’attend en stock. Ce sont des points de départ&nbsp;: choisissez celui qui ressemble à votre mur, puis changez les cotes, la matière, le nombre de travées.</p>
+    </div>
+    <div class="legende">
+      <p class="legende__titre">Lire un plan</p>
+      <dl>
+        <div><dt id="leg-silhouette"></dt><dd>La silhouette mesure 1,75&nbsp;m. Tous les modèles sont tracés à la même échelle.</dd></div>
+        <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="leg-plein" x="7" y="8" width="34" height="32"/><path class="leg-tirets" d="M41 8L7 24L41 40"/><circle class="leg-trait" cx="36" cy="13" r="2"/></svg></dt><dd>Une porte basse. La pointe des tirets donne le côté des charnières.</dd></div>
+        <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><path class="leg-trait" d="M6 24h36M8 16v16M40 16v16"/><path class="leg-gras" d="M4 28l8-8M36 28l8-8"/></svg></dt><dd>Les cotes sont hors tout, en centimètres&nbsp;: largeur sous le sol, hauteur à droite.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<div class="filtres" id="filtres">
+  <div class="boite filtres__in">
+    <div class="filtres__groupe" role="group" aria-labelledby="f-format">
+      <span class="filtres__nom" id="f-format">Format</span>
+      <button type="button" class="puce" data-filtre="format" data-valeur="" aria-pressed="true">Tous</button>
+      <button type="button" class="puce" data-filtre="format" data-valeur="mural" aria-pressed="false">Mural</button>
+      <button type="button" class="puce" data-filtre="format" data-valeur="bas" aria-pressed="false">Bas</button>
+      <button type="button" class="puce" data-filtre="format" data-valeur="colonne" aria-pressed="false">Colonne</button>
+    </div>
+    <div class="filtres__groupe" role="group" aria-labelledby="f-matiere" id="filtre-matieres">
+      <span class="filtres__nom" id="f-matiere">Matière</span>
+      <button type="button" class="puce" data-filtre="matiere" data-valeur="" aria-pressed="true">Toutes</button>
+    </div>
+    <div class="filtres__groupe" role="group" aria-label="Options">
+      <button type="button" class="puce" data-bascule="portes" aria-pressed="false">Avec portes basses</button>
+    </div>
+  </div>
+</div>
+
+<section class="bloc bloc--liste" aria-label="Liste des modèles">
+  <div class="boite">
+    <div class="liste-tete">
+      <p class="liste-tete__compte" id="compte" role="status" aria-live="polite">8 modèles</p>
+      <label class="tri">Trier
+        <select id="tri">
+          <option value="">Ordre du catalogue</option>
+          <option value="prix">Prix croissant</option>
+          <option value="prix-desc">Prix décroissant</option>
+          <option value="largeur">Du plus étroit au plus large</option>
+        </select>
+      </label>
+    </div>
+    <div class="grille-modeles grille-modeles--3" id="modeles-liste"></div>
+    <template id="carte-blanche">
+      <article class="modele modele--blanche">
+        <a class="modele__lien" href="produit.html">
+          <div class="modele__plan"><svg viewBox="0 0 420 300" aria-hidden="true"><path class="bl-trait" d="M110 62h200v170H110zM176.6 62v170M243.3 62v170M110 147h200"/><path class="bl-sol" d="M70 232h280"/><path class="bl-cote" d="M110 256h200M110 250v12M310 250v12"/><text class="pl-txt pl-txt--maj" x="210" y="260" text-anchor="middle">?</text></svg></div>
+          <div class="cartouche">
+            <div class="cartouche__tete"><span class="cartouche__ref">M.&nbsp;00</span><h3 class="cartouche__nom">Feuille blanche</h3></div>
+            <p class="cartouche__txt">Rien ne ressemble à votre mur&nbsp;? Ouvrez le configurateur sur une bibliothèque de 2,40&nbsp;m et réglez tout, du sol au plafond.</p>
+            <p class="cartouche__appel">Ouvrir le configurateur<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p>
+          </div>
+        </a>
+      </article>
+    </template>
+    <div class="sans-resultat" id="sans-resultat" hidden>
+      <p>Aucun modèle ne réunit ces critères.</p>
+      <button type="button" class="btn btn--trait" id="tout-revoir">Revoir les huit modèles</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="boite">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo logo--grand" href="index.html" aria-label="Travée, accueil"><span>Travée</span></a>
+        <p>Étagères et bibliothèques sur mesure, dessinées à vos cotes et fabriquées en atelier à Champagnole, dans le Jura.</p>
+        <p class="pied__adresse">Atelier Travée, 14 rue des Scieries, 39300 Champagnole.<br>Visite sur rendez-vous, du lundi au vendredi.</p>
+      </div>
+      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Modèles</h3><ul>
+        <li><a href="produit.html?modele=grand-mur">Grand Mur</a></li>
+        <li><a href="produit.html?modele=alcove">Alcôve</a></li>
+        <li><a href="produit.html?modele=enfilade">Enfilade</a></li>
+        <li><a href="produit.html?modele=colonne">Colonne</a></li>
+        <li><a href="collection.html">Tous les modèles</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">L’atelier</h3><ul>
+        <li><a href="index.html#fabrication">Fabrication</a></li>
+        <li><a href="index.html#matieres">Matières</a></li>
+        <li><a href="index.html#cotes">Prendre ses cotes</a></li>
+        <li><a href="index.html#questions">Questions</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Commander</h3><ul>
+        <li><a href="produit.html">Configurateur</a></li>
+        <li><a href="collection.html?format=bas">Meubles bas</a></li>
+        <li><a href="collection.html?format=mural">Bibliothèques murales</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+    </div>
+    <div class="pied__bas">
+      <p>© <span data-annee>2026</span> Travée. Prix TTC, livraison comprise en France métropolitaine.</p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/dessin.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/collection.js"></script>
+</body>
+</html>

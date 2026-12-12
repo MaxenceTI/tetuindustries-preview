@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’atelier : composez votre affiche en direct | Premier Tirage</title>
+<meta name="description" content="Saisissez vos mots, choisissez la mise en page, la palette, le caractère, le format et le cadre : l’affiche se redessine en direct, jusqu’au bon à tirer.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E8E8E3">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/premier-tirage.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page-atelier">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="bandeau">
+  <p><span>Tirage sous deux jours ouvrés</span><span class="bandeau__sep" aria-hidden="true"></span><span>Livraison offerte dès 60 €</span></p>
+  <span class="mire-couleurs" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</div>
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="Premier Tirage, accueil"><svg class="logo__repere" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 1v22M1 12h22"/></svg><span class="logo__mot">Premier <em>Tirage</em></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html">Les modèles</a></li>
+        <li><a href="produit.html" aria-current="page">L’atelier</a></li>
+        <li><a href="index.html#papier">Papier et cadres</a></li>
+        <li><a href="index.html#cadeaux">Idées cadeaux</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="panier-btn" data-ouvrir-panier aria-haspopup="dialog" aria-label="Panier, 0 article"><span>Panier</span><span class="panier-btn__n" data-panier-n aria-hidden="true">0</span></button>
+      <button type="button" class="burger" data-ouvrir-menu aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="atelier" data-atelier>
+  <section class="scene" aria-label="Aperçu de votre affiche">
+    <div class="scene__barre">
+      <div class="segments" role="group" aria-label="Choisir la vue">
+        <button type="button" data-vue="pres" aria-pressed="true">De près</button>
+        <button type="button" data-vue="piece" aria-pressed="false">Dans une pièce</button>
+      </div>
+      <p class="scene__ref" data-ref></p>
+    </div>
+    <div class="scene__vues">
+      <div class="scene__vue scene__vue--pres" data-vue-pres>
+        <div class="epreuve reperes" data-epreuve><div data-epreuve-svg></div><span class="epreuve__l" data-cote-l aria-hidden="true"></span><span class="epreuve__h" data-cote-h aria-hidden="true"></span></div>
+      </div>
+      <div class="scene__vue scene__vue--piece" data-vue-piece hidden></div>
+      <div class="scene__alerte" data-alerte role="status" hidden></div>
+    </div>
+  </section>
+  <div class="panneau">
+    <p class="fil"><a href="collection.html">Les modèles</a> / <span data-fil>Naissance</span></p>
+    <div class="onglets" role="group" aria-label="Type d’affiche" data-onglets></div>
+    <div class="produit-tete">
+      <p class="produit-tete__type" data-type-nom>Affiche de naissance</p>
+      <h1 data-nom>La Toise</h1>
+      <p class="produit-tete__prix"><small>Votre affiche</small><span data-prix>39 €</span></p>
+    </div>
+    <p class="produit-accroche" data-accroche>Sa taille du premier jour, graduée au centimètre et imprimée à taille réelle.</p>
+    <p class="note-honnete" data-note hidden></p>
+    <form id="editeur" novalidate autocomplete="off" data-editeur></form>
+    <noscript><p class="note-honnete">L’atelier redessine l’affiche à chaque saisie : il a besoin de JavaScript pour fonctionner.</p></noscript>
+  </div>
+</div>
+
+<section class="section section--papier" aria-labelledby="comp-titre">
+  <div class="conteneur complements">
+    <div data-vu>
+      <p class="cote">Avant de signer</p>
+      <h2 id="comp-titre" style="margin-top:18px">Ce que vous recevez, <em>et ce que nous ne promettons pas.</em></h2>
+      <p>Une feuille de papier mat 230 g, imprimée aux encres pigmentaires, massicotée et contrôlée à la main. Avec ou sans cadre, elle arrive prête à être posée.</p>
+      <p><a class="lien" href="index.html#papier">Le papier et les cadres en détail<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+    <div class="questions" data-vu style="--d:100ms">
+      <details>
+        <summary>La carte du ciel est-elle exacte ?</summary>
+        <p>Non, et nous préférons le dire. Le ciel est une composition décorative : étoiles et constellations sont tirées de la date, de l’heure et du lieu saisis. Chaque combinaison donne un ciel unique, et la même saisie redonne toujours le même. Seule la phase de la Lune est calculée, à un jour près.</p>
+      </details>
+      <details>
+        <summary>Pourquoi la toise n’est-elle pas toujours à taille réelle ?</summary>
+        <p>Un nouveau-né mesure une cinquantaine de centimètres : il faut une feuille de 50 × 70 ou de 70 × 100 pour l’imprimer à l’échelle 1. Sur les formats plus petits, la toise passe à l’échelle 1:2 et l’affiche le mentionne en bas de page.</p>
+      </details>
+      <details>
+        <summary>Puis-je corriger après avoir signé ?</summary>
+        <p>Le tirage démarre le matin du jour ouvré suivant. Jusque-là, une correction reste possible depuis le courriel de confirmation de commande. Ensuite, la feuille est sous presse.</p>
+      </details>
+      <details>
+        <summary>Comment l’affiche est-elle emballée ?</summary>
+        <p>La feuille seule est roulée, face imprimée vers l’extérieur, dans un tube en carton rigide. L’affiche encadrée voyage à plat, coins protégés, dans une caisse en carton renforcé.</p>
+      </details>
+      <details>
+        <summary>Et si elle arrive abîmée ?</summary>
+        <p>Nous la retirons à nos frais, sur simple photo. Une affiche personnalisée ne peut pas être reprise pour un changement d’avis : c’est pour cela que le bon à tirer compte autant.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__grille">
+      <div class="pied__marque">
+        <a class="logo" href="index.html" aria-label="Premier Tirage, accueil"><svg class="logo__repere" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 1v22M1 12h22"/></svg><span class="logo__mot">Premier <em>Tirage</em></span></a>
+        <p>Atelier d’impression à Angers. Des affiches composées par vous, tirées par nous, une par une.</p>
+      </div>
+      <nav aria-labelledby="pied-1"><h2 id="pied-1">Les modèles</h2><ul>
+        <li><a href="produit.html?modele=toise">Affiche de naissance</a></li>
+        <li><a href="produit.html?modele=disque">Carte du ciel</a></li>
+        <li><a href="produit.html?modele=justifiee">Affiche des prénoms</a></li>
+        <li><a href="produit.html?modele=relief">Affiche d’un lieu</a></li>
+        <li><a href="collection.html">Tout le catalogue</a></li>
+      </ul></nav>
+      <nav aria-labelledby="pied-2"><h2 id="pied-2">Les occasions</h2><ul>
+        <li><a href="collection.html?occasion=naissance">Naissance</a></li>
+        <li><a href="collection.html?occasion=mariage">Mariage</a></li>
+        <li><a href="collection.html?occasion=anniversaire">Anniversaire</a></li>
+        <li><a href="collection.html?occasion=parents">Fête des mères et des pères</a></li>
+        <li><a href="collection.html?occasion=cremaillere">Crémaillère</a></li>
+      </ul></nav>
+      <nav aria-labelledby="pied-3"><h2 id="pied-3">L’atelier</h2><ul>
+        <li><a href="index.html#deroule">Comment ça se passe</a></li>
+        <li><a href="index.html#papier">Papier et cadres</a></li>
+        <li><a href="produit.html">Composer une affiche</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul></nav>
+    </div>
+    <div class="pied__bas">
+      <p>© 2026 Premier Tirage. Prix en euros, TVA incluse.</p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+      <span class="mire-couleurs" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/affiche.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/atelier.js"></script>
+</body>
+</html>

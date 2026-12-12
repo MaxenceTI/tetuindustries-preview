@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurateur&nbsp;: votre bibliothèque sur mesure | Travée</title>
+<meta name="description" content="Réglez largeur, hauteur, profondeur, travées et tablettes&nbsp;: le plan coté se redessine en direct, avec le prix et le délai de fabrication.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F1F2ED">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/travee.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-produit">
+<a class="evite" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="Travée, accueil"><span>Travée</span></a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html">Modèles</a></li>
+        <li><a href="produit.html" aria-current="page">Configurateur</a></li>
+        <li><a href="index.html#fabrication">Fabrication</a></li>
+        <li><a href="index.html#matieres">Matières</a></li>
+        <li><a href="index.html#cotes">Prendre ses cotes</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="panier-btn" data-ouvrir-panier aria-haspopup="dialog" aria-controls="panier" aria-label="Panier, vide">Panier<span class="panier-btn__n" data-panier-nombre aria-hidden="true">0</span></button>
+      <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="cfg">
+  <section class="cfg__plan" aria-label="Plan du meuble">
+    <div class="plan__barre">
+      <p class="plan__titre"><b>PL. 01</b><span>Face et profil, cotes en cm</span></p>
+      <div class="plan__vues" role="group" aria-label="Affichage du plan">
+        <label class="coche"><input type="checkbox" id="v-cotes" checked><i aria-hidden="true"></i>Cotes</label>
+        <label class="coche"><input type="checkbox" id="v-sil" checked><i aria-hidden="true"></i>Silhouette</label>
+        <label class="coche"><input type="checkbox" id="v-livres" checked><i aria-hidden="true"></i>Livres</label>
+      </div>
+    </div>
+    <div class="plan__feuille" id="plan-feuille">
+      <svg id="plan" role="img" aria-label="Plan coté du meuble"></svg>
+      <div class="annot" id="annot" role="status" aria-live="polite">
+        <svg class="annot__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 17.5v.5"/></svg>
+        <p id="annot-txt"></p>
+        <button type="button" id="annot-action" hidden></button>
+      </div>
+    </div>
+  </section>
+
+  <form class="cfg__reglages" id="reglages" novalidate>
+    <div class="cfg-tete">
+      <nav aria-label="Fil d’Ariane"><ol class="fil"><li><a href="index.html">Accueil</a></li><li><a href="collection.html">Modèles</a></li><li aria-current="page">Configurateur</li></ol></nav>
+      <h1>Bibliothèque sur mesure</h1>
+      <p class="cfg-tete__base" id="base-txt">Dessinée sur feuille blanche, à vos cotes.</p>
+      <div class="departs" role="group" aria-labelledby="departs-nom" id="departs">
+        <span class="departs__nom" id="departs-nom">Repartir d’un modèle</span>
+      </div>
+    </div>
+
+    <fieldset class="groupe">
+      <legend><span>01</span>Dimensions</legend>
+      <div>
+        <div class="cote-champ">
+          <div class="cote-champ__tete">
+            <label for="n-l">Largeur<span class="cote-champ__bornes">40 à 360</span></label>
+            <span class="nombre"><input type="number" id="n-l" min="40" max="360" step="1" inputmode="numeric" autocomplete="off"><span aria-hidden="true">cm</span></span>
+          </div>
+          <input type="range" id="r-l" min="40" max="360" step="1" aria-label="Largeur, en centimètres">
+        </div>
+        <div class="cote-champ">
+          <div class="cote-champ__tete">
+            <label for="n-h">Hauteur<span class="cote-champ__bornes">40 à 260</span></label>
+            <span class="nombre"><input type="number" id="n-h" min="40" max="260" step="1" inputmode="numeric" autocomplete="off"><span aria-hidden="true">cm</span></span>
+          </div>
+          <input type="range" id="r-h" min="40" max="260" step="1" aria-label="Hauteur, en centimètres">
+        </div>
+        <div class="cote-champ">
+          <div class="cote-champ__tete">
+            <label for="n-p">Profondeur<span class="cote-champ__bornes">20 à 50</span></label>
+            <span class="nombre"><input type="number" id="n-p" min="20" max="50" step="1" inputmode="numeric" autocomplete="off"><span aria-hidden="true">cm</span></span>
+          </div>
+          <input type="range" id="r-p" min="20" max="50" step="1" aria-label="Profondeur, en centimètres">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="groupe">
+      <legend><span>02</span>Structure</legend>
+      <div>
+        <div class="rang">
+          <span class="rang__nom" id="nom-t">Travées</span>
+          <div class="pas" role="group" aria-labelledby="nom-t">
+            <button type="button" data-pas="t" data-sens="-1" aria-label="Retirer une travée"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+            <output id="v-t" aria-live="polite"></output>
+            <button type="button" data-pas="t" data-sens="1" aria-label="Ajouter une travée"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+          </div>
+          <p class="rang__aide" id="aide-t"></p>
+        </div>
+        <div class="rang">
+          <span class="rang__nom" id="nom-n">Tablettes par travée</span>
+          <div class="pas" role="group" aria-labelledby="nom-n">
+            <button type="button" data-pas="n" data-sens="-1" aria-label="Retirer une tablette"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+            <output id="v-n" aria-live="polite"></output>
+            <button type="button" data-pas="n" data-sens="1" aria-label="Ajouter une tablette"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+          </div>
+          <p class="rang__aide" id="aide-n"></p>
+        </div>
+        <div class="rang">
+          <span class="rang__nom" id="nom-e">Épaisseur des panneaux</span>
+          <div class="seg" role="radiogroup" aria-labelledby="nom-e">
+            <label><input type="radio" name="e" value="19">19 mm</label>
+            <label><input type="radio" name="e" value="25">25 mm</label>
+          </div>
+          <p class="rang__aide" id="aide-e"></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="groupe">
+      <legend><span>03</span>Essence et finition</legend>
+      <div class="essences" id="essences"></div>
+      <div class="essence-detail" id="essence-detail" aria-live="polite"></div>
+    </fieldset>
+
+    <fieldset class="groupe">
+      <legend><span>04</span>Options</legend>
+      <div>
+        <label class="option" id="opt-po">
+          <span class="option__nom">Portes basses<small id="prix-po"></small></span>
+          <span class="option__txt" id="txt-po" data-txt="En applique, charnières invisibles, prise de main percée.">En applique, charnières invisibles, prise de main percée.</span>
+          <input type="checkbox" id="o-po" aria-describedby="txt-po">
+          <span class="option__int" aria-hidden="true"></span>
+        </label>
+        <label class="option" id="opt-fo">
+          <span class="option__nom">Fond<small id="prix-fo"></small></span>
+          <span class="option__txt" id="txt-fo" data-txt="Panneau de 8 mm rainuré, dans la même matière. Il raidit le meuble.">Panneau de 8 mm rainuré, dans la même matière. Il raidit le meuble.</span>
+          <input type="checkbox" id="o-fo" aria-describedby="txt-fo">
+          <span class="option__int" aria-hidden="true"></span>
+        </label>
+        <label class="option" id="opt-pl">
+          <span class="option__nom">Plinthe<small id="prix-pl"></small></span>
+          <span class="option__txt" id="txt-pl" data-txt="Socle de 8 cm en retrait, avec vérins de réglage pour les sols inégaux.">Socle de 8 cm en retrait, avec vérins de réglage pour les sols inégaux.</span>
+          <input type="checkbox" id="o-pl" aria-describedby="txt-pl">
+          <span class="option__int" aria-hidden="true"></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="bilan" id="bilan">
+      <p class="bilan__prix"><strong id="prix"></strong><span>TTC, livraison<br>à l’étage comprise</span></p>
+      <dl class="bilan__faits">
+        <div><dt>Fabrication</dt><dd id="delai"></dd></div>
+        <div><dt>Livraison estimée</dt><dd id="livraison"></dd></div>
+        <div><dt>Charge par tablette</dt><dd id="charge"></dd></div>
+        <div><dt>Poids du meuble</dt><dd id="poids"></dd></div>
+      </dl>
+      <div class="bilan__actions">
+        <button type="button" class="btn btn--plein" id="ajouter">Ajouter au panier<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="btn btn--trait btn--plein" id="partager">Copier le lien de ce plan</button>
+      </div>
+      <p class="bilan__note" id="note-fix"></p>
+    </div>
+  </form>
+</div>
+
+<section class="bloc" aria-label="Détail de la fabrication">
+  <div class="boite fiche">
+    <table class="nomenclature">
+      <caption>Nomenclature de votre meuble</caption>
+      <thead><tr><th scope="col">Pièce</th><th scope="col"><span aria-hidden="true">Qté</span><span class="sr">Quantité</span></th><th scope="col">Cotes, cm</th><th scope="col"><span aria-hidden="true">Ép.</span><span class="sr">Épaisseur</span></th></tr></thead>
+      <tbody id="pieces"></tbody>
+      <tfoot><tr><td colspan="4" id="pieces-pied"></td></tr></tfoot>
+    </table>
+    <div class="compris">
+      <h2>Compris dans le prix</h2>
+      <ul>
+        <li><b>La relecture de votre plan</b><span>Par un menuisier de l’atelier, sous deux jours ouvrés.</span></li>
+        <li><b>Toute la quincaillerie</b><span>Excentriques, tourillons, taquets, charnières, clé de montage.</span></li>
+        <li><b>La fixation murale</b><span>Équerres invisibles et chevilles adaptées à votre mur.</span></li>
+        <li><b>Une notice à vos cotes</b><span>Chaque pièce y porte le numéro gravé à son dos.</span></li>
+        <li><b>La livraison à l’étage</b><span>Sur rendez-vous, en France métropolitaine.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="barre-achat" id="barre-achat">
+  <p class="barre-achat__prix"><strong id="barre-prix"></strong><span id="barre-delai"></span></p>
+  <button type="button" class="btn" id="barre-ajouter">Ajouter au panier</button>
+</div>
+</main>
+
+<footer class="pied">
+  <div class="boite">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo logo--grand" href="index.html" aria-label="Travée, accueil"><span>Travée</span></a>
+        <p>Étagères et bibliothèques sur mesure, dessinées à vos cotes et fabriquées en atelier à Champagnole, dans le Jura.</p>
+        <p class="pied__adresse">Atelier Travée, 14 rue des Scieries, 39300 Champagnole.<br>Visite sur rendez-vous, du lundi au vendredi.</p>
+      </div>
+      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Modèles</h3><ul>
+        <li><a href="produit.html?modele=grand-mur">Grand Mur</a></li>
+        <li><a href="produit.html?modele=alcove">Alcôve</a></li>
+        <li><a href="produit.html?modele=enfilade">Enfilade</a></li>
+        <li><a href="produit.html?modele=colonne">Colonne</a></li>
+        <li><a href="collection.html">Tous les modèles</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">L’atelier</h3><ul>
+        <li><a href="index.html#fabrication">Fabrication</a></li>
+        <li><a href="index.html#matieres">Matières</a></li>
+        <li><a href="index.html#cotes">Prendre ses cotes</a></li>
+        <li><a href="index.html#questions">Questions</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Commander</h3><ul>
+        <li><a href="produit.html">Configurateur</a></li>
+        <li><a href="collection.html?format=bas">Meubles bas</a></li>
+        <li><a href="collection.html?format=mural">Bibliothèques murales</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+    </div>
+    <div class="pied__bas">
+      <p>© <span data-annee>2026</span> Travée. Prix TTC, livraison comprise en France métropolitaine.</p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/dessin.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/configurateur.js"></script>
+</body>
+</html>

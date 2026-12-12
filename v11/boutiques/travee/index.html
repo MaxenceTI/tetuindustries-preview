@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travée&nbsp;: étagères et bibliothèques sur mesure, dessinées à vos cotes</title>
+<meta name="description" content="Réglez la largeur, la hauteur et le nombre de travées&nbsp;: le plan se dessine en direct, le prix et le délai aussi. Fabrication en atelier à Champagnole, dans le Jura.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F1F2ED">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/travee.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-accueil">
+<a class="evite" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="Travée, accueil"><span>Travée</span></a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html">Modèles</a></li>
+        <li><a href="produit.html">Configurateur</a></li>
+        <li><a href="index.html#fabrication">Fabrication</a></li>
+        <li><a href="index.html#matieres">Matières</a></li>
+        <li><a href="index.html#cotes">Prendre ses cotes</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="panier-btn" data-ouvrir-panier aria-haspopup="dialog" aria-controls="panier" aria-label="Panier, vide">Panier<span class="panier-btn__n" data-panier-nombre aria-hidden="true">0</span></button>
+      <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- Hero -->
+<section class="hero quadrille" aria-labelledby="hero-titre">
+  <div class="hero__in">
+    <div class="hero__txt">
+      <p class="rep"><span>PL. 01</span>Atelier de Champagnole, Jura</p>
+      <h1 id="hero-titre">La bibliothèque qui tombe juste, <span class="surligne">au centimètre.</span></h1>
+      <p class="hero__chapo">Donnez la largeur de votre mur. Le plan se dessine sous vos yeux, le prix et le délai s’affichent, et nous fabriquons le meuble à ces cotes, dans notre atelier.</p>
+      <div class="hero__cta">
+        <a class="btn" href="produit.html">Dessiner la mienne<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--trait" href="collection.html">Partir d’un modèle</a>
+      </div>
+      <dl class="hero__faits">
+        <div><dt>Largeur</dt><dd>40 à 360 cm</dd></div>
+        <div><dt>Hauteur</dt><dd>40 à 260 cm</dd></div>
+        <div><dt>Matières</dt><dd>3 bois, 2 laques</dd></div>
+        <div><dt>Fabrication</dt><dd>3 à 6 semaines</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero__plan">
+      <div class="feuille">
+        <div class="feuille__dessin" id="hero-dessin"><svg id="hero-svg" role="img" aria-label="Plan coté d’une bibliothèque sur mesure"></svg></div>
+        <div class="feuille__essai">
+          <div class="essai__regle">
+            <label for="hero-l">Essayez&nbsp;: la largeur de votre mur</label>
+            <input type="range" id="hero-l" min="80" max="360" step="1" value="240" aria-describedby="hero-detail">
+            <output id="hero-val" for="hero-l">240 cm</output>
+          </div>
+          <dl class="essai__cases">
+            <div><dt>Structure</dt><dd id="hero-detail">3 travées</dd></div>
+            <div><dt>Fabrication</dt><dd id="hero-delai">4 semaines</dd></div>
+            <div><dt>Prix livré</dt><dd id="hero-prix" class="essai__prix"></dd></div>
+          </dl>
+          <a class="essai__suite" id="hero-suite" href="produit.html">Continuer avec ces cotes<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Définition -->
+<section class="definition" aria-label="Le mot travée">
+  <div class="boite definition__in">
+    <p class="definition__mot">travée <span>n. f.</span></p>
+    <p class="definition__sens">Espace compris entre deux montants d’une bibliothèque. C’est elle qui décide de tout&nbsp;: ce qu’une tablette peut porter, ce que vous y rangerez, le rythme du meuble sur le mur.</p>
+  </div>
+</section>
+
+<!-- Modèles -->
+<section class="bloc" id="modeles" aria-labelledby="t-modeles">
+  <div class="boite">
+    <header class="tete">
+      <p class="rep"><span>PL. 02</span>Modèles de départ</p>
+      <h2 id="t-modeles">Huit plans prêts à modifier. Aucun n’est à prendre tel quel.</h2>
+      <p class="tete__txt">Chaque modèle ouvre le configurateur avec ses cotes. Tous sont tracés à la même échelle, la silhouette mesure 1,75&nbsp;m.</p>
+    </header>
+    <div class="grille-modeles" id="modeles-accueil"></div>
+    <p class="suite"><a class="btn btn--trait" href="collection.html">Voir les huit modèles<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+</section>
+
+<!-- Fabrication -->
+<section class="bloc bleu" id="fabrication" aria-labelledby="t-fab">
+  <div class="boite">
+    <header class="tete">
+      <p class="rep"><span>PL. 03</span>De la commande à la livraison</p>
+      <h2 id="t-fab">Cinq étapes, un seul atelier, et quelqu’un qui relit votre plan.</h2>
+    </header>
+    <ol class="etapes">
+      <li class="etape" data-apparait>
+        <p class="etape__quand">Jour 0</p>
+        <svg class="etape__ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40h52v12H6z"/><path d="M14 40v5M22 40v7M30 40v5M38 40v7M46 40v5"/><path d="M28 12h12v20l-6 6-6-6z"/><path d="M28 20h12"/></svg>
+        <h3>Vous dessinez</h3>
+        <p>Dans le configurateur, à vos cotes. Le prix affiché est le prix payé, livraison comprise.</p>
+      </li>
+      <li class="etape" data-apparait>
+        <p class="etape__quand">Jour 2</p>
+        <svg class="etape__ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 8h30l10 10v38H12z"/><path d="M42 8v10h10"/><path d="M20 28h14M20 36h8"/><path d="M26 47l5 5 12-13"/></svg>
+        <h3>Nous relisons</h3>
+        <p>Un menuisier vérifie chaque plan sous deux jours ouvrés. Un doute sur une cote, il vous écrit avant de lancer le débit.</p>
+      </li>
+      <li class="etape" data-apparait>
+        <p class="etape__quand">Semaines 1 et 2</p>
+        <svg class="etape__ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 44h56v8H4z"/><path d="M14 44a18 18 0 0 1 36 0"/><path d="M32 26l2-6 3 6M41 29l5-4-1 7M23 29l-5-4 1 7"/><circle cx="32" cy="44" r="3"/></svg>
+        <h3>Débit et usinage</h3>
+        <p>Les panneaux sont débités à la scie à format, percés, chanfreinés. Chaque pièce reçoit son numéro, gravé au dos.</p>
+      </li>
+      <li class="etape" data-apparait>
+        <p class="etape__quand">Semaines 3 et 4</p>
+        <svg class="etape__ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 46h48v8H8z"/><path d="M20 10h24v14H20z"/><path d="M26 24v6h12v-6"/><path d="M29 30v10h6V30"/><path d="M12 46c6-3 12-3 18 0s14 3 22 0"/></svg>
+        <h3>Finition</h3>
+        <p>Ponçage au grain 240, deux couches de vernis mat ou d’huile dure, trois pour les laques. Séchage à plat, sans se presser.</p>
+      </li>
+      <li class="etape" data-apparait>
+        <p class="etape__quand">Semaine 5</p>
+        <svg class="etape__ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 42h40v10H6z"/><path d="M10 32h40v10H10z"/><path d="M14 22h30v10H14z"/><path d="M52 14v24M46 20l6-6 6 6"/></svg>
+        <h3>Livraison et montage</h3>
+        <p>Des colis plats portés dans la pièce, sur rendez-vous. Une notice à vos cotes, une clé fournie, deux personnes, une après-midi.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Matières -->
+<section class="bloc" id="matieres" aria-labelledby="t-mat">
+  <div class="boite">
+    <header class="tete">
+      <p class="rep"><span>PL. 04</span>Matières</p>
+      <h2 id="t-mat">Trois bois, deux laques. Pas de mélaminé, pas de faux chant.</h2>
+      <p class="tete__txt">Le prix est donné au mètre carré de panneau de 19&nbsp;mm, fini et usiné.</p>
+    </header>
+    <ul class="matieres" id="matieres-liste"></ul>
+
+    <div class="epaisseurs">
+      <div class="epaisseurs__txt" data-apparait>
+        <h3>Deux épaisseurs, une règle simple.</h3>
+        <p>Une tablette chargée de livres fléchit avec le temps si elle porte trop loin. En 19&nbsp;mm, nous limitons la portée libre à 80&nbsp;cm. En 25&nbsp;mm, à 100&nbsp;cm. Le configurateur applique la règle pour vous et ajoute une travée quand il le faut.</p>
+        <a class="lien" href="produit.html?l=300&amp;t=3&amp;e=19">Voir la règle à l’œuvre sur un mur de 3&nbsp;m</a>
+      </div>
+      <figure class="epaisseurs__fig" data-apparait>
+        <svg viewBox="0 0 560 250" role="img" aria-label="Schéma&nbsp;: portée maximale de 80 cm en 19 mm et de 100 cm en 25 mm">
+          <g class="sch">
+            <!-- 19 mm -->
+            <rect class="sch-bois" x="40" y="56" width="10" height="70"/><rect class="sch-bois" x="362" y="56" width="10" height="70"/>
+            <rect class="sch-bois" x="50" y="82" width="312" height="8"/>
+            <path class="sch-fleche" d="M206 40v36M200 69l6 8 6-8"/>
+            <path class="sch-cote" d="M50 110H362M50 104v12M362 104v12"/><path class="sch-tic" d="M46 114l8-8M358 114l8-8"/>
+            <rect class="sch-fond" x="160" y="100" width="92" height="20"/><text class="sch-t sch-t--maj" x="206" y="114" text-anchor="middle">80 max</text>
+            <text class="sch-t" x="388" y="90">19 mm</text>
+            <text class="sch-t" x="206" y="32" text-anchor="middle">25 kg répartis</text>
+            <!-- 25 mm -->
+            <rect class="sch-bois" x="40" y="166" width="10" height="70"/><rect class="sch-bois" x="440" y="166" width="10" height="70"/>
+            <rect class="sch-bois" x="50" y="192" width="390" height="11"/>
+            <path class="sch-fleche" d="M245 150v36M239 179l6 8 6-8"/>
+            <path class="sch-cote" d="M50 222H440M50 216v12M440 216v12"/><path class="sch-tic" d="M46 226l8-8M436 226l8-8"/>
+            <rect class="sch-fond" x="196" y="212" width="98" height="20"/><text class="sch-t sch-t--maj" x="245" y="226" text-anchor="middle">100 max</text>
+            <text class="sch-t" x="466" y="201">25 mm</text>
+            <text class="sch-t" x="245" y="142" text-anchor="middle">30 kg répartis</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="coffret" data-apparait>
+      <div class="coffret__pastilles" aria-hidden="true" id="coffret-pastilles"></div>
+      <div class="coffret__txt">
+        <h3>Le coffret d’échantillons</h3>
+        <p>Les cinq matières en plaquettes de 10&nbsp;×&nbsp;6&nbsp;cm, pour les poser contre votre mur à la lumière du jour. 12&nbsp;€, déduits de votre commande de meuble.</p>
+      </div>
+      <button type="button" class="btn" data-ajouter-echantillons>Ajouter le coffret, 12&nbsp;€</button>
+    </div>
+  </div>
+</section>
+
+<!-- Prendre ses cotes -->
+<section class="bloc bloc--feuille" id="cotes" aria-labelledby="t-cotes">
+  <div class="boite">
+    <header class="tete">
+      <p class="rep"><span>PL. 05</span>Prendre ses cotes</p>
+      <h2 id="t-cotes">Un mètre, un crayon, dix minutes.</h2>
+    </header>
+    <div class="releve">
+      <figure class="releve__fig" data-apparait>
+        <svg viewBox="0 0 520 380" role="img" aria-label="Schéma d’un mur mesuré à trois hauteurs&nbsp;: 248, 247 et 249 cm">
+          <g class="sch">
+            <path class="sch-mur" d="M60 30V320M460 34V320"/>
+            <path class="sch-hach" d="M60 40l-10 10M60 70l-10 10M60 100l-10 10M60 130l-10 10M60 160l-10 10M60 190l-10 10M60 220l-10 10M60 250l-10 10M60 280l-10 10M60 310l-10 10M460 44l10 -10M460 74l10 -10M460 104l10 -10M460 134l10 -10M460 164l10 -10M460 194l10 -10M460 224l10 -10M460 254l10 -10M460 284l10 -10M460 314l10 -10"/>
+            <path class="sch-mur" d="M40 320H480"/>
+            <path class="sch-hach" d="M52 321l-7 7M72 321l-7 7M92 321l-7 7M112 321l-7 7M132 321l-7 7M152 321l-7 7M172 321l-7 7M192 321l-7 7M212 321l-7 7M232 321l-7 7M252 321l-7 7M272 321l-7 7M292 321l-7 7M312 321l-7 7M332 321l-7 7M352 321l-7 7M372 321l-7 7M392 321l-7 7M412 321l-7 7M432 321l-7 7M452 321l-7 7M472 321l-7 7"/>
+            <rect class="sch-plinthe" x="60" y="304" width="400" height="16"/>
+            <rect class="sch-prise" x="396" y="262" width="20" height="20"/><circle class="sch-prise" cx="406" cy="272" r="5"/>
+            <path class="sch-cote" d="M60 80H460M60 180H460M60 280H380"/>
+            <path class="sch-tic" d="M56 84l8-8M456 84l8-8M56 184l8-8M456 184l8-8M56 284l8-8"/>
+            <text class="sch-t sch-t--maj" x="260" y="84" text-anchor="middle">248</text>
+            <text class="sch-t sch-t--maj sch-t--choix" x="260" y="184" text-anchor="middle">247</text>
+            <text class="sch-t sch-t--maj" x="220" y="284" text-anchor="middle">249</text>
+            <text class="sch-t" x="260" y="350" text-anchor="middle">plinthe, 16 mm d’épaisseur</text>
+            <text class="sch-t" x="406" y="252" text-anchor="middle">prise</text>
+            <path class="sch-rond" d="M232 180a28 16 0 1 0 56 0a28 16 0 1 0 -56 0"/>
+          </g>
+        </svg>
+      </figure>
+      <ol class="releve__liste">
+        <li data-apparait><span class="num">1</span><div><h3>Mesurez à trois hauteurs</h3><p>En bas, à mi-hauteur, en haut. Aucun mur n’est d’équerre&nbsp;: c’est la plus petite des trois mesures qui compte.</p></div></li>
+        <li data-apparait><span class="num">2</span><div><h3>Retirez un centimètre</h3><p>Cinq millimètres de jeu de chaque côté suffisent pour glisser le meuble sans forcer. Entre deux murs, c’est indispensable.</p></div></li>
+        <li data-apparait><span class="num">3</span><div><h3>Notez ce qui dépasse</h3><p>Plinthes, prises, interrupteurs, radiateur. Signalez-les à la commande&nbsp;: nous découpons les montants et le fond en conséquence, sans supplément.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Réassurance -->
+<section class="bloc bloc--serre" aria-labelledby="t-engage">
+  <div class="boite">
+    <h2 class="sr" id="t-engage">Nos engagements</h2>
+    <ul class="engagements">
+      <li data-apparait>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6h22l10 10v26H8z"/><path d="M30 6v10h10"/><path d="M16 30l5 5 11-12"/></svg>
+        <h3>Plan relu par un menuisier</h3>
+        <p>Aucune commande ne part au débit sans qu’une personne de l’atelier ait vérifié les cotes et la tenue du meuble.</p>
+      </li>
+      <li data-apparait>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h36v24H6z"/><path d="M6 20h36"/><path d="M12 28h10"/></svg>
+        <h3>Prix ferme, tout compris</h3>
+        <p>Fabrication, quincaillerie, fixations murales et livraison à l’étage en France métropolitaine. Rien ne s’ajoute au panier.</p>
+      </li>
+      <li data-apparait>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34h32v6H8z"/><path d="M12 8h24v26H12z"/><path d="M12 21h24"/><path d="M4 21h4M40 21h4"/></svg>
+        <h3>Une cote fausse, une pièce refaite</h3>
+        <p>Si l’erreur vient de nous, la pièce est refabriquée et expédiée sous dix jours. Si elle vient de vous, nous la refaisons à prix coûtant.</p>
+      </li>
+      <li data-apparait>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/></svg>
+        <h3>Des pièces numérotées, à vie</h3>
+        <p>Chaque panneau porte son numéro. Une tablette abîmée ou une travée de plus dans dix ans&nbsp;: nous retrouvons votre plan.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="bloc" id="questions" aria-labelledby="t-faq">
+  <div class="boite faq">
+    <header class="tete">
+      <p class="rep"><span>PL. 06</span>Questions</p>
+      <h2 id="t-faq">Ce qu’on nous demande avant de commander.</h2>
+    </header>
+    <div class="faq__liste">
+      <details>
+        <summary>Mon mur n’est pas droit, le meuble ira quand même&nbsp;?</summary>
+        <p>Oui. Le meuble est d’équerre, c’est le mur qui ne l’est pas&nbsp;: gardez la plus petite de vos trois mesures et retirez un centimètre. Pour un encastrement parfait entre deux murs, nous fournissons sur demande deux fileaux à recouper sur place, dans la même matière.</p>
+      </details>
+      <details>
+        <summary>Le montage demande-t-il de l’outillage&nbsp;?</summary>
+        <p>Un tournevis cruciforme et la clé fournie. Les panneaux s’assemblent par excentriques et tourillons, tout est prépercé. Comptez une après-midi à deux pour un meuble de 2,40&nbsp;m. La fixation murale demande une perceuse et des chevilles adaptées à votre mur, que nous joignons si vous nous indiquez sa nature.</p>
+      </details>
+      <details>
+        <summary>Puis-je fixer une bibliothèque sur une cloison en plaques de plâtre&nbsp;?</summary>
+        <p>Oui, avec des chevilles métalliques à expansion, fournies. Le meuble repose au sol&nbsp;: la fixation l’empêche de basculer, elle ne porte pas la charge. Au-delà de 120&nbsp;cm de haut, elle est obligatoire.</p>
+      </details>
+      <details>
+        <summary>Puis-je modifier ma commande après l’avoir validée&nbsp;?</summary>
+        <p>Jusqu’à la relecture du plan, soit deux jours ouvrés. Ensuite les panneaux sont débités à vos cotes et ne peuvent plus servir à personne d’autre. C’est aussi pour cette raison qu’un meuble sur mesure n’ouvre pas de droit de rétractation.</p>
+      </details>
+      <details>
+        <summary>Où livrez-vous&nbsp;?</summary>
+        <p>Partout en France métropolitaine, Corse comprise, par transporteur spécialisé dans le mobilier. La livraison se fait sur rendez-vous, dans la pièce de votre choix, jusqu’au cinquième étage sans ascenseur.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Appel -->
+<section class="appel quadrille" aria-labelledby="t-appel">
+  <div class="boite appel__in">
+    <h2 id="t-appel">Votre mur fait combien&nbsp;?</h2>
+    <form class="appel__form" action="produit.html" method="get">
+      <label for="appel-l">Largeur disponible, en centimètres</label>
+      <div class="appel__champ">
+        <input type="number" id="appel-l" name="l" min="40" max="360" step="1" value="250" inputmode="numeric" required>
+        <span aria-hidden="true">cm</span>
+        <button type="submit" class="btn">Tracer le plan<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="boite">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo logo--grand" href="index.html" aria-label="Travée, accueil"><span>Travée</span></a>
+        <p>Étagères et bibliothèques sur mesure, dessinées à vos cotes et fabriquées en atelier à Champagnole, dans le Jura.</p>
+        <p class="pied__adresse">Atelier Travée, 14 rue des Scieries, 39300 Champagnole.<br>Visite sur rendez-vous, du lundi au vendredi.</p>
+      </div>
+      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Modèles</h3><ul>
+        <li><a href="produit.html?modele=grand-mur">Grand Mur</a></li>
+        <li><a href="produit.html?modele=alcove">Alcôve</a></li>
+        <li><a href="produit.html?modele=enfilade">Enfilade</a></li>
+        <li><a href="produit.html?modele=colonne">Colonne</a></li>
+        <li><a href="collection.html">Tous les modèles</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">L’atelier</h3><ul>
+        <li><a href="index.html#fabrication">Fabrication</a></li>
+        <li><a href="index.html#matieres">Matières</a></li>
+        <li><a href="index.html#cotes">Prendre ses cotes</a></li>
+        <li><a href="index.html#questions">Questions</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Commander</h3><ul>
+        <li><a href="produit.html">Configurateur</a></li>
+        <li><a href="collection.html?format=bas">Meubles bas</a></li>
+        <li><a href="collection.html?format=mural">Bibliothèques murales</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+    </div>
+    <div class="pied__bas">
+      <p>© <span data-annee>2026</span> Travée. Prix TTC, livraison comprise en France métropolitaine.</p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/dessin.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/accueil.js"></script>
+</body>
+</html>

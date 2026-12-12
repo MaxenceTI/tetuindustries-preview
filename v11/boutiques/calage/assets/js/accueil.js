@@ -1,0 +1,72 @@
+/* =========================================================================
+   Calage : accueil. Familles, simulateur de prix par quantité,
+   dernière commande à recommander, outil de taille.
+   ========================================================================= */
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var C = window.Calage, D = window.Dessins, B = window.Boutique, $ = B.$, n;
+
+  /* outil de taille */
+  if ((n = $('[data-taille]'))) B.taille(n, {});
+
+  /* familles */
+  if ((n = $('[data-familles]'))) {
+    n.innerHTML = C.FAMILLES.map(function (fam, i) {
+      var mods = C.MODELES.filter(function (m) { return m.famille === fam.id; }), refs = 0, mini = Infinity, m = C.modele(fam.modele);
+      mods.forEach(function (x) { refs += x.formats.length; mini = Math.min(mini, C.prixMini(x)); });
+      return '<a class="famille" href="collection.html?famille=' + fam.id + '"><span class="famille__no" aria-hidden="true">0' + (i + 1) + '</span>' +
+        '<div class="famille__v">' + D.produit(m, D.vedette(m), {}) + '</div>' +
+        '<div class="famille__t"><h3>' + fam.nom + '</h3><p>' + fam.court + '</p>' +
+        '<span class="famille__n"><b>' + refs + ' réf.</b><span>dès ' + C.euro(mini) + '</span></span></div></a>';
+    }).join('');
+  }
+
+  /* simulateur de prix par quantité */
+  if ((n = $('[data-simu]'))) {
+    var f = C.format('BP-201408'), m = C.modele(f.modele), q = 75;
+    n.innerHTML = '<div class="simu__tete"><div>' + D.produit(m, f, { w: 160, h: 120, px: 8, py: 8 }) + '</div>' +
+      '<div><h3>' + m.court + '</h3><p>' + f.ref + ' · ' + f.label + '</p></div><span class="barres" aria-hidden="true"></span></div>' +
+      '<div class="simu__corps">' +
+      '<div class="simu__q"><label for="simu-q">Quantité</label><output for="simu-q" data-s-q></output>' +
+      '<input type="range" id="simu-q" min="' + f.lot + '" max="3000" step="' + f.lot + '" value="' + q + '"></div>' +
+      '<div class="paliers" style="--n:' + m.paliers.length + '" role="group" aria-label="Prix par quantité" data-s-p></div>' +
+      '<dl class="simu__tot"><div><dt>Prix unitaire</dt><dd data-s-u></dd></div><div><dt>Total</dt><dd data-s-t></dd></div><div class="est-gain"><dt>Économie</dt><dd data-s-e></dd></div></dl>' +
+      '<div data-s-n aria-live="polite"></div>' +
+      '<button type="button" class="btn btn--encre" data-s-a></button></div>';
+    var r = $('#simu-q', n);
+    var maj = function () {
+      var p = C.prix(f.ref, q), po = B.pouce(f, q), z = $('[data-s-n]', n);
+      r.style.setProperty('--p', ((q - r.min) / (r.max - r.min) * 100).toFixed(1) + '%');
+      r.setAttribute('aria-valuetext', C.nombre(q) + ' pièces, ' + C.euro(p.unit) + ' l’unité');
+      $('[data-s-q]', n).textContent = C.nombre(q) + ' pièces';
+      $('[data-s-p]', n).innerHTML = B.paliersHtml(f, q);
+      $('[data-s-u]', n).textContent = C.euro(p.unit);
+      $('[data-s-t]', n).textContent = C.euro(p.total);
+      $('[data-s-e]', n).textContent = p.economie ? '-' + C.euro(p.economie) : C.euro(0);
+      z.className = 'pouce' + (po.max ? ' pouce--max' : ''); z.innerHTML = po.html;
+      $('[data-s-a]', n).textContent = 'Ajouter ' + C.nombre(q) + ' pièces au panier';
+    };
+    r.addEventListener('input', function () { q = +r.value; maj(); });
+    n.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-palier]');
+      if (b) { q = +b.getAttribute('data-palier'); r.value = q; maj(); $('[data-palier="' + q + '"]', n).focus(); return; }
+      if (e.target.closest('[data-s-a]')) B.ajouter(f.ref, q);
+    });
+    maj();
+  }
+
+  /* dernière commande */
+  if ((n = $('[data-bon]'))) {
+    var d = C.DERNIERE, total = 0;
+    var lignes = d.lignes.map(function (x) {
+      var ff = C.format(x.ref), mm = C.modele(ff.modele), p = C.prix(x.ref, x.qte);
+      total += p.total;
+      return '<li>' + D.produit(mm, ff, { w: 104, h: 84, px: 6, py: 6 }) + '<div><b>' + mm.court + '</b><small>' + x.ref + ' · ' + ff.label + '</small></div>' +
+        '<span class="bon__q">' + C.nombre(x.qte) + ' ' + C.unite(mm, x.qte) + '</span><span class="bon__m">' + C.euro(p.total) + '</span></li>';
+    }).join('');
+    n.innerHTML = '<div class="bon__tete"><div><h3>Dernière commande</h3><p>' + d.numero + ' du ' + d.date + ' · compte de visite</p></div><span class="barres" aria-hidden="true"></span></div>' +
+      '<ul class="bon__lignes">' + lignes + '</ul>' +
+      '<div class="bon__pied"><p class="bon__total">Total aux prix du jour<b>' + C.euro(total) + '</b></p>' +
+      '<button type="button" class="btn btn--plein" data-recommander>Recommander la même chose' + B.ico('fleche', 'ico--fl') + '</button></div>';
+  }
+});

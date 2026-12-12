@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calage, emballages d’expédition à prix par quantité</title>
+<meta name="description" content="Cartons, boîtes postales, enveloppes, calage papier et adhésifs pour les boutiques en ligne et les ateliers. Prix par quantité dès 25 pièces, outil de taille, commande rapide.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16140F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>/* préchargement des polices en http(s) seulement : en file:// le navigateur refuse les préchargements crossorigin */
+if(/^https?:$/.test(location.protocol)){['BricolageGrotesque-Variable','IBMPlexSans-Variable'].forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='assets/fonts/'+f+'.woff2';document.head.appendChild(l);});}</script>
+<link rel="stylesheet" href="assets/css/calage.css">
+</head>
+<body class="page-accueil">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="bandeau"><div class="conteneur bandeau__in">
+  <p><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 5.5h12v11h-12zM13.5 9h4.5l3.5 3.5v4h-8zM6 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>Expédié sous 24 h ouvrées</span></p>
+  <p class="bandeau__c">Livraison offerte dès 250 € d’achat</p>
+  <p class="bandeau__d">Compte de visite : <strong>prix pro affichés</strong></p>
+</div></div>
+<header class="entete">
+  <div class="conteneur entete__in">
+    <button type="button" class="entete__menu" data-menu aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="logo" href="index.html" aria-label="Calage, retour à l’accueil"><svg class="logo__m" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect width="30" height="30" rx="2" fill="#1A44D9"/><path d="M9.5 21.5V9M5.5 13l4-4 4 4M20.5 21.5V9M16.5 13l4-4 4 4M5 25h20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Calage</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html">Catalogue</a></li>
+        <li><a href="commande-rapide.html">Commande rapide</a></li>
+        <li><a href="index.html#taille">Trouver la taille</a></li>
+        <li><a href="index.html#prix">Prix par quantité</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <form class="rech" action="collection.html" method="get" role="search">
+        <label class="sr" for="rech-entete">Rechercher une référence ou un produit</label>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4.2-4.2"/></svg><input id="rech-entete" type="search" name="q" placeholder="Référence ou produit" autocomplete="off">
+      </form>
+      <button type="button" class="panier-btn" data-panier-ouvrir aria-haspopup="dialog" aria-label="Ouvrir le panier"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2.6l2.2 11h10.4l1.8-8H6.6M9.2 20.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zM17 20.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z"/></svg><span data-panier-total>0,00 €</span><span class="panier-btn__n" data-panier-nb aria-hidden="true">0</span></button>
+    </div>
+  </div>
+  <div class="menu-mobile" id="menu-mobile" hidden>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="collection.html">Catalogue<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="commande-rapide.html">Commande rapide<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="index.html#taille">Trouver la taille<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="index.html#prix">Prix par quantité<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </nav>
+    <form class="rech" action="collection.html" method="get" role="search">
+      <label class="sr" for="rech-menu">Rechercher une référence ou un produit</label>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4.2-4.2"/></svg><input id="rech-menu" type="search" name="q" placeholder="Référence ou produit" autocomplete="off">
+    </form>
+    <p class="menu-mobile__note">Livraison offerte dès 250 € d’achat. Expédition sous 24 h ouvrées.</p>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
+
+<section class="hero">
+  <div class="conteneur hero__in">
+    <div class="hero__texte">
+      <p class="sur-titre"><span class="sur-titre__n">CA</span>Emballages d’expédition, prix par quantité</p>
+      <h1 class="t1">Un carton trop grand, c’est <em class="nb">de l’air</em> payé au kilo.</h1>
+      <p class="chapo">Calage fournit les boutiques en ligne et les ateliers en cartons, boîtes postales, enveloppes et calage papier. Le bon format au millimètre, un prix qui baisse dès 25 pièces, une expédition sous 24 h ouvrées.</p>
+      <div class="hero__actions">
+        <a class="btn btn--plein" href="#taille">Trouver ma taille<svg class="ico ico--fl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="commande-rapide.html">Commande rapide</a>
+      </div>
+      <ul class="hero__faits">
+        <li><strong>56</strong>références tenues en stock</li>
+        <li><strong>25</strong>pièces pour le premier palier</li>
+        <li><strong>250 €</strong>d’achat, livraison offerte</li>
+      </ul>
+    </div>
+    <div class="hero__visuel">
+      <span class="hero__coin hero__coin--hg" aria-hidden="true">Calage / expédition</span>
+      <span class="hero__coin hero__coin--bd" aria-hidden="true">Dessiné à l’échelle</span>
+      <svg class="dessin dessin--scene" viewBox="0 0 640 620" role="img" aria-label="Cartons, boîtes postales et rouleaux d’adhésif Calage"><polygon class="d-o" points="107,365.2 242.9,286.7 293.9,286.7 472.2,389.7 336.3,468.1 285.4,468.1"/><polygon class="d-o" points="349.1,470.6 442.5,416.6 488.4,416.6 620,492.6 526.6,546.6 480.7,546.6"/><polygon class="d-o" points="20,469.4 111.3,416.6 141.9,416.6 273.5,492.6 182.2,545.4 151.6,545.4"/><polygon class="d-kt" points="242.9,139.6 421.3,242.6 285.4,321 107,218.1"/><polygon class="d-kg" points="107,218.1 285.4,321 285.4,468.1 107,365.2"/><polygon class="d-kd" points="285.4,321 421.3,242.6 421.3,389.7 285.4,468.1"/><polygon class="d-r" points="185.6,172.7 363.9,275.7 342.7,287.9 164.4,185"/><polygon class="d-r d-r2" points="342.7,287.9 363.9,275.7 363.9,305.1 342.7,317.4"/><polyline class="d-f" points="175,178.8 353.3,281.8"/><g transform="matrix(0.4246 0.2452 0 0.4903 107 218.1)"><rect class="d-m" x="286.6" y="228.7" width="115" height="55.2"/><g transform="translate(294.9 233.3) scale(1.9167)"><path class="d-m" d="M6 19.5V5.5M2.5 9L6 5.5 9.5 9M18 19.5V5.5M14.5 9L18 5.5 21.5 9M2 22.5h20"/></g><g transform="translate(348.7 233.3) scale(1.9167)"><path class="d-m" d="M7 2.5h10l-.8 5.6a4.2 4.2 0 0 1-8.4 0zM12 12.4v7M8 21.5h8M12.6 2.5L11 5l2.2 1.6-1 2.2"/></g><text class="d-tm" x="20.8" y="44.2" font-size="26">CALAGE</text><text class="d-tr" x="20.8" y="75.4" font-size="14.6">CS-403030</text></g><polygon class="d-kt" points="238.7,93 366.1,166.6 281.1,215.6 153.8,142.1"/><polygon class="d-kg" points="153.8,142.1 281.1,215.6 281.1,289.2 153.8,215.6"/><polygon class="d-kd" points="281.1,215.6 366.1,166.6 366.1,240.1 281.1,289.2"/><polygon class="d-a" points="206.8,111.4 334.2,185 313,197.2 185.6,123.7"/><polygon class="d-a d-r2" points="313,197.2 334.2,185 334.2,214.4 313,226.6"/><polyline class="d-f" points="196.2,117.5 323.6,191.1"/><g transform="matrix(0.4246 0.2452 0 0.4903 153.8 142.1)"><rect class="d-m" x="195.6" y="94.2" width="90" height="43.2"/><g transform="translate(202.1 97.8) scale(1.5)"><path class="d-m" d="M6 19.5V5.5M2.5 9L6 5.5 9.5 9M18 19.5V5.5M14.5 9L18 5.5 21.5 9M2 22.5h20"/></g><g transform="translate(244.2 97.8) scale(1.5)"><path class="d-m" d="M7 2.5h10l-.8 5.6a4.2 4.2 0 0 1-8.4 0zM12 12.4v7M8 21.5h8M12.6 2.5L11 5l2.2 1.6-1 2.2"/></g><text class="d-tm" x="15.6" y="33.2" font-size="19.5">CALAGE</text><text class="d-tr" x="15.6" y="56.6" font-size="10.9">CS-302015</text></g><polygon class="d-bt" points="242.9,73.4 327.9,122.4 268.4,156.8 183.5,107.7"/><polygon class="d-bg" points="183.5,107.7 268.4,156.8 268.4,193.5 183.5,144.5"/><polygon class="d-bd" points="268.4,156.8 327.9,122.4 327.9,159.2 268.4,193.5"/><g transform="matrix(0.4246 0.2452 0 0.4903 183.5 107.7)"><path class="d-x" d="M85 0a15 11 0 0 0 30 0z"/><path class="d-f" d="M20 0v33.8M180 0v33.8"/></g><polyline class="d-f" points="268.4,158.7 327.9,124.4"/><polygon class="d-kt" points="442.5,318.6 574.1,394.6 480.7,448.5 349.1,372.5"/><polygon class="d-kg" points="349.1,372.5 480.7,448.5 480.7,546.6 349.1,470.6"/><polygon class="d-kd" points="480.7,448.5 574.1,394.6 574.1,492.6 480.7,546.6"/><polygon class="d-r" points="406.4,339.4 538,415.4 516.8,427.7 385.2,351.7"/><polygon class="d-r d-r2" points="516.8,427.7 538,415.4 538,444.8 516.8,457.1"/><polyline class="d-f" points="395.8,345.5 527.4,421.6"/><g transform="matrix(0.4246 0.2452 0 0.4903 349.1 372.5)"><rect class="d-m" x="193.1" y="137.5" width="100.8" height="48.4"/><g transform="translate(200.4 141.6) scale(1.6792)"><path class="d-m" d="M6 19.5V5.5M2.5 9L6 5.5 9.5 9M18 19.5V5.5M14.5 9L18 5.5 21.5 9M2 22.5h20"/></g><g transform="translate(247.5 141.6) scale(1.6792)"><path class="d-m" d="M7 2.5h10l-.8 5.6a4.2 4.2 0 0 1-8.4 0zM12 12.4v7M8 21.5h8M12.6 2.5L11 5l2.2 1.6-1 2.2"/></g><text class="d-tm" x="20.8" y="44.2" font-size="26">CALAGE</text><text class="d-tr" x="20.8" y="75.4" font-size="14.6">CS-312220</text></g><polygon class="d-kt" points="444.6,318.3 546.5,377.2 474.4,418.9 372.4,360"/><polygon class="d-kg" points="372.4,360 474.4,418.9 474.4,432.6 372.4,373.7"/><polygon class="d-kd" points="474.4,418.9 546.5,377.2 546.5,390.9 474.4,432.6"/><polyline class="d-f d-pt" points="394.1,347.5 496,406.4"/><g transform="matrix(0.4246 0.2452 0 0.4903 372.4 360)"><path class="d-x" d="M104 0a16 10 0 0 0 32 0z"/></g><polygon class="d-kt" points="111.3,367.6 242.9,443.6 151.6,496.3 20,420.3"/><polygon class="d-kg" points="20,420.3 151.6,496.3 151.6,545.4 20,469.4"/><polygon class="d-kd" points="151.6,496.3 242.9,443.6 242.9,492.6 151.6,545.4"/><g transform="matrix(0.4246 0.2452 0 0.4903 20 420.3)"><path class="d-x" d="M140 0a15 11 0 0 0 30 0z"/><path class="d-f" d="M31 0v34M279 0v34"/></g><polyline class="d-f" points="151.6,498.3 242.9,445.6"/><polygon class="d-kt" points="117.7,379.1 211.1,433.1 147.4,469.8 54,415.9"/><polygon class="d-kg" points="54,415.9 147.4,469.8 147.4,474.3 54,420.3"/><polygon class="d-kd" points="147.4,469.8 211.1,433.1 211.1,437.5 147.4,474.3"/><polygon class="d-kt" points="125.7,375.9 219.2,429.9 155.5,466.7 62,412.7"/><polygon class="d-kg" points="62,412.7 155.5,466.7 155.5,471.1 62,417.1"/><polygon class="d-kd" points="155.5,466.7 219.2,429.9 219.2,434.3 155.5,471.1"/><g transform="matrix(0.4246 0.2452 -0.4246 0.2452 125.7 375.9)"><path class="d-f" d="M189 0V150"/><path class="d-f d-pt" d="M200 6V144"/><rect class="d-bt" x="62" y="40" width="80" height="70"/><path class="d-f" d="M72 60h40M72 75h56M72 90h30"/></g><polygon class="d-o" points="277.2,522.1 279.8,514.6 287.1,508.3 298,504.1 310.9,502.7 327.9,502.7 340.7,504.1 351.6,508.3 358.9,514.6 361.5,522.1 358.9,529.5 351.6,535.8 340.7,540 327.9,541.5 310.9,541.5 298,540 287.1,535.8 279.8,529.5"/><polygon class="d-kg" points="277.2,497.6 277.7,494.5 278.9,491.6 280.9,488.7 283.7,486.1 287.1,483.8 291.1,481.8 295.6,480.3 300.5,479.1 305.6,478.4 310.9,478.1 316.1,478.4 321.3,479.1 326.1,480.3 330.6,481.8 334.6,483.8 338.1,486.1 340.8,488.7 342.9,491.6 344.1,494.5 344.5,497.6 344.5,522.1 344.1,525.1 342.9,528.1 340.8,530.9 338.1,533.5 334.6,535.8 330.6,537.8 326.1,539.4 321.3,540.5 316.1,541.2 310.9,541.5 305.6,541.2 300.5,540.5 295.6,539.4 291.1,537.8 287.1,535.8 283.7,533.5 280.9,530.9 278.9,528.1 277.7,525.1 277.2,522.1"/><polygon class="d-kt" points="334.6,511.3 330.6,513.3 326.1,514.9 321.3,516 316.1,516.7 310.9,517 305.6,516.7 300.5,516 295.6,514.9 291.1,513.3 287.1,511.3 283.7,509 280.9,506.4 278.9,503.6 277.7,500.6 277.2,497.6 277.7,494.5 278.9,491.6 280.9,488.7 283.7,486.1 287.1,483.8 291.1,481.8 295.6,480.3 300.5,479.1 305.6,478.4 310.9,478.1 316.1,478.4 321.3,479.1 326.1,480.3 330.6,481.8 334.6,483.8 338.1,486.1 340.8,488.7 342.9,491.6 344.1,494.5 344.5,497.6 344.1,500.6 342.9,503.6 340.8,506.4 338.1,509"/><polygon class="d-f" points="330.8,509.1 327.5,510.7 323.7,512.1 319.6,513.1 315.3,513.6 310.9,513.8 306.5,513.6 302.1,513.1 298.1,512.1 294.3,510.7 290.9,509.1 288,507.1 285.7,505 284,502.6 283,500.1 282.6,497.6 283,495 284,492.5 285.7,490.2 288,488 290.9,486 294.3,484.4 298.1,483 302.1,482.1 306.5,481.5 310.9,481.3 315.3,481.5 319.6,482.1 323.7,483 327.5,484.4 330.8,486 333.7,488 336,490.2 337.7,492.5 338.7,495 339.1,497.6 338.7,500.1 337.7,502.6 336,505 333.7,507.1"/><polygon class="d-x" points="327,506.9 324.3,508.2 321.2,509.3 317.9,510.1 314.4,510.6 310.9,510.7 307.3,510.6 303.8,510.1 300.5,509.3 297.5,508.2 294.7,506.9 292.4,505.3 290.5,503.5 289.2,501.6 288.3,499.6 288.1,497.6 288.3,495.5 289.2,493.5 290.5,491.6 292.4,489.8 294.7,488.2 297.5,486.9 300.5,485.8 303.8,485 307.3,484.5 310.9,484.4 314.4,484.5 317.9,485 321.2,485.8 324.3,486.9 327,488.2 329.3,489.8 331.2,491.6 332.6,493.5 333.4,495.5 333.7,497.6 333.4,499.6 332.6,501.6 331.2,503.5 329.3,505.3"/><polygon class="d-bg" points="286.6,474.5 287,471.5 288.2,468.5 290.2,465.7 293,463.1 296.4,460.8 300.4,458.8 304.9,457.2 309.8,456 315,455.3 320.2,455.1 325.5,455.3 330.6,456 335.5,457.2 340,458.8 344,460.8 347.4,463.1 350.2,465.7 352.2,468.5 353.4,471.5 353.8,474.5 353.8,499 353.4,502.1 352.2,505 350.2,507.8 347.4,510.4 344,512.8 340,514.7 335.5,516.3 330.6,517.5 325.5,518.2 320.2,518.4 315,518.2 309.8,517.5 304.9,516.3 300.4,514.7 296.4,512.8 293,510.4 290.2,507.8 288.2,505 287,502.1 286.6,499"/><polygon class="d-bt" points="344,488.2 340,490.2 335.5,491.8 330.6,493 325.5,493.7 320.2,493.9 315,493.7 309.8,493 304.9,491.8 300.4,490.2 296.4,488.2 293,485.9 290.2,483.3 288.2,480.5 287,477.5 286.6,474.5 287,471.5 288.2,468.5 290.2,465.7 293,463.1 296.4,460.8 300.4,458.8 304.9,457.2 309.8,456 315,455.3 320.2,455.1 325.5,455.3 330.6,456 335.5,457.2 340,458.8 344,460.8 347.4,463.1 350.2,465.7 352.2,468.5 353.4,471.5 353.8,474.5 353.4,477.5 352.2,480.5 350.2,483.3 347.4,485.9"/><polygon class="d-f" points="340.2,486 336.8,487.7 333,489 328.9,490 324.6,490.6 320.2,490.8 315.8,490.6 311.5,490 307.4,489 303.6,487.7 300.3,486 297.4,484.1 295.1,481.9 293.4,479.5 292.3,477.1 292,474.5 292.3,472 293.4,469.5 295.1,467.1 297.4,464.9 300.3,463 303.6,461.3 307.4,460 311.5,459 315.8,458.4 320.2,458.2 324.6,458.4 328.9,459 333,460 336.8,461.3 340.2,463 343,464.9 345.4,467.1 347.1,469.5 348.1,472 348.4,474.5 348.1,477.1 347.1,479.5 345.4,481.9 343,484.1"/><polygon class="d-x" points="336.3,483.8 333.6,485.2 330.6,486.2 327.3,487 323.8,487.5 320.2,487.7 316.6,487.5 313.2,487 309.9,486.2 306.8,485.2 304.1,483.8 301.8,482.3 299.9,480.5 298.5,478.6 297.7,476.6 297.4,474.5 297.7,472.4 298.5,470.4 299.9,468.5 301.8,466.8 304.1,465.2 306.8,463.8 309.9,462.8 313.2,462 316.6,461.5 320.2,461.3 323.8,461.5 327.3,462 330.6,462.8 333.6,463.8 336.3,465.2 338.7,466.8 340.5,468.5 341.9,470.4 342.8,472.4 343,474.5 342.8,476.6 341.9,478.6 340.5,480.5 338.7,482.3"/><polygon class="d-ab" points="353.4,484.4 350.9,489.3 350.9,500.1 353.4,495.2"/><polygon class="d-ab" points="348.4,491.9 342.7,495.8 342.7,506.6 348.4,502.7"/><polygon class="d-ab" points="338.5,497.7 330.6,499.8 330.6,510.6 338.5,508.4"/><polygon class="d-ab" points="325.5,500.5 316.7,500.7 316.7,511.5 325.5,511.3"/><polygon class="d-ab" points="311.5,500.1 303.4,498.2 303.4,509 311.5,510.9"/><polygon class="d-ab" points="299,496.5 293,492.8 293,503.6 299,507.2"/><polygon class="d-ab" points="290.2,490.2 287.3,485.4 287.3,496.2 290.2,501"/></svg>
+      <div class="etq hero__etq">
+        <span class="barres" aria-hidden="true"></span>
+        <p><b>CS-403030</b><br>Caisse 400 × 300 × 300</p>
+        <dl>
+          <dt>Par 25</dt><dd>1,29 €</dd>
+          <dt>Par 100</dt><dd>1,14 €</dd>
+          <dt>Par 500</dt><dd>0,98 €</dd>
+          <dt>Par 1 000</dt><dd>0,88 €</dd>
+        </dl>
+      </div>
+      <p class="etq hero__etq hero__etq--2"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 5.5h12v11h-12zM13.5 9h4.5l3.5 3.5v4h-8zM6 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Départ entrepôt sous 24 h ouvrées</p>
+    </div>
+  </div>
+</section>
+
+<section class="reperes" aria-label="Nos engagements">
+  <div class="conteneur">
+    <ul>
+      <li><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 5.5h12v11h-12zM13.5 9h4.5l3.5 3.5v4h-8zM6 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span><strong>Expédition sous 24 h</strong>jours ouvrés, depuis notre entrepôt</span></li>
+      <li><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 21.5h19M4 21.5V6h4v15.5M10 21.5V10h4v11.5M16 21.5V14h4v7.5"/></svg><span><strong>Prix par quantité</strong>visibles sur chaque référence</span></li>
+      <li><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8.5l7-3.5 7 3.5v7l-7 3.5-7-3.5zM5 8.5l7 3.5 7-3.5M12 12v7M12 1v2.5M3.5 3.5l1.6 1.6M20.5 3.5l-1.6 1.6"/></svg><span><strong>Échantillons offerts</strong>trois formats pour essayer</span></li>
+      <li><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 11a7.5 7.5 0 0 1 12.8-5.3L20 8.4M20 3.5v4.9h-4.9M19.5 13a7.5 7.5 0 0 1-12.8 5.3L4 15.6M4 20.5v-4.9h4.9"/></svg><span><strong>Tout se recycle</strong>du carton, du papier, pas de plastique</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section sec-taille" id="taille">
+  <div class="conteneur">
+    <div class="entete-section">
+      <p class="sur-titre"><span class="sur-titre__n">01</span>Trouver la bonne taille</p>
+      <h2 class="t2">Mesurez votre objet. On vous trouve la boîte.</h2>
+      <p class="chapo">Indiquez les trois dimensions de ce que vous expédiez. L’outil compare les 28 boîtes du catalogue, tient compte du calage et vous montre le jeu qui reste de chaque côté.</p>
+    </div>
+    <div data-taille></div>
+  </div>
+</section>
+
+<section class="section" id="catalogue">
+  <div class="conteneur">
+    <div class="entete-section entete-section--ligne">
+      <div class="entete-section" style="margin:0">
+        <p class="sur-titre"><span class="sur-titre__n">02</span>Le catalogue</p>
+        <h2 class="t2">Six familles, tout pour expédier.</h2>
+      </div>
+      <a class="lien" href="collection.html">Voir tout le catalogue<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="familles" data-familles></div>
+  </div>
+</section>
+
+<section class="section sec-prix" id="prix" style="padding-top:0">
+  <div class="conteneur sec-prix__in">
+    <div class="sec-prix__texte">
+      <p class="sur-titre"><span class="sur-titre__n">03</span>Prix par quantité</p>
+      <h2 class="t2">Plus vous commandez, moins la pièce coûte.</h2>
+      <p class="chapo">Chaque référence affiche sa grille. Le prix baisse par paliers, et la boutique vous dit toujours combien il manque pour atteindre le suivant.</p>
+      <ul class="sec-prix__liste">
+        <li><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 21.5h19M4 21.5V6h4v15.5M10 21.5V10h4v11.5M16 21.5V14h4v7.5"/></svg><span>Les paliers sont visibles avant d’ajouter au panier, sans compte à créer.</span></li>
+        <li><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6"/></svg><span>Le prix s’applique référence par référence, dès que la quantité est atteinte.</span></li>
+        <li><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 2.5h10l4 4v15H5zM15 2.5v4h4M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg><span>Au-delà du dernier palier, nous chiffrons un devis sous une demi-journée ouvrée.</span></li>
+      </ul>
+      <a class="btn" href="produit.html?p=boite-postale-kraft">Voir une fiche produit<svg class="ico ico--fl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="simu" data-simu></div>
+  </div>
+</section>
+
+<section class="section sec-rapide sur-encre" id="commande-rapide">
+  <div class="conteneur sec-rapide__in">
+    <div class="sec-rapide__texte">
+      <p class="sur-titre"><span class="sur-titre__n">04</span>Commande rapide</p>
+      <h2 class="t2">Vous connaissez vos références ? Saisissez, c’est commandé.</h2>
+      <p class="chapo">Un seul tableau pour tout le catalogue. Tapez vos quantités, le total se met à jour, tout part au panier d’un coup.</p>
+      <ul class="sec-rapide__pts">
+        <li>Recherche par référence ou par nom, filtres par famille</li>
+        <li>Collez une liste copiée depuis votre tableur</li>
+        <li>Palier atteint et total affichés ligne par ligne</li>
+      </ul>
+      <a class="btn btn--clair" href="commande-rapide.html">Ouvrir la commande rapide<svg class="ico ico--fl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="bon" data-bon></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="entete-section entete-section--ligne">
+      <div class="entete-section" style="margin:0">
+        <p class="sur-titre"><span class="sur-titre__n">05</span>Les indispensables</p>
+        <h2 class="t2">Les basiques du poste d’expédition.</h2>
+      </div>
+      <a class="lien" href="collection.html">Tout le catalogue<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="cartes" data-cartes="boite-postale-kraft,caisse-simple,papier-calage,adhesif-kraft"></div>
+  </div>
+</section>
+
+<section class="section" id="services" style="padding-top:0">
+  <div class="conteneur">
+    <div class="services">
+      <article class="service">
+        <svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8.5l7-3.5 7 3.5v7l-7 3.5-7-3.5zM5 8.5l7 3.5 7-3.5M12 12v7M12 1v2.5M3.5 3.5l1.6 1.6M20.5 3.5l-1.6 1.6"/></svg>
+        <h2 class="t3">Trois échantillons offerts</h2>
+        <p>Touchez le carton, montez la boîte, essayez-la avec votre produit. Nous envoyons jusqu’à trois formats, sans frais.</p>
+        <button type="button" class="btn btn--encre" data-echantillons>Choisir mes échantillons</button>
+      </article>
+      <article class="service service--kraft">
+        <svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 2.5h10l4 4v15H5zM15 2.5v4h4M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg>
+        <h2 class="t3">Un devis au-delà de 1 500 €</h2>
+        <p>Gros volumes, livraison sur palette, commande cadencée sur l’année : nous chiffrons un prix dédié sous une demi-journée ouvrée.</p>
+        <button type="button" class="btn btn--encre" data-devis>Demander un devis</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="pied">
+  <div class="conteneur pied__in">
+    <div class="pied__marque">
+      <a class="logo" href="index.html" aria-label="Calage, accueil"><svg class="logo__m" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect width="30" height="30" rx="2" fill="#1A44D9"/><path d="M9.5 21.5V9M5.5 13l4-4 4 4M20.5 21.5V9M16.5 13l4-4 4 4M5 25h20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Calage</span></a>
+      <p>Emballages d’expédition pour les boutiques en ligne et les ateliers. Du carton, du papier, des prix par quantité.</p>
+      <div class="pied__pictos" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 19.5V5.5M2.5 9L6 5.5 9.5 9M18 19.5V5.5M14.5 9L18 5.5 21.5 9M2 22.5h20"/></svg><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.5h10l-.8 5.6a4.2 4.2 0 0 1-8.4 0zM12 12.4v7M8 21.5h8M12.6 2.5L11 5l2.2 1.6-1 2.2"/></svg><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 18 0zM12 12v7.2a2.2 2.2 0 0 1-4.4 0M12 3V1.5"/></svg><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 11a7.5 7.5 0 0 1 12.8-5.3L20 8.4M20 3.5v4.9h-4.9M19.5 13a7.5 7.5 0 0 1-12.8 5.3L4 15.6M4 20.5v-4.9h4.9"/></svg></div>
+    </div>
+    <nav aria-labelledby="pied-1">
+      <h2 id="pied-1">Catalogue</h2>
+      <ul>
+        <li><a href="collection.html?famille=cartons">Cartons</a></li>
+        <li><a href="collection.html?famille=boites">Boîtes postales</a></li>
+        <li><a href="collection.html?famille=enveloppes">Enveloppes et pochettes</a></li>
+        <li><a href="collection.html?famille=calage">Calage papier</a></li>
+        <li><a href="collection.html?famille=adhesifs">Adhésifs</a></li>
+        <li><a href="collection.html?famille=etiquettes">Étiquettes</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="pied-2">
+      <h2 id="pied-2">Outils pro</h2>
+      <ul>
+        <li><a href="commande-rapide.html">Commande rapide</a></li>
+        <li><a href="index.html#taille">Trouver la bonne taille</a></li>
+        <li><a href="index.html#prix">Prix par quantité</a></li>
+        <li><a href="index.html#services">Échantillons et devis</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <div class="pied__aide">
+      <h2>Service client</h2>
+      <p>Du lundi au vendredi, de 8 h 30 à 18 h.</p>
+      <p>Une question de format ou de volume : nous répondons sous une demi-journée ouvrée.</p>
+      <button type="button" class="btn btn--clair btn--petit" data-devis>Demander un devis</button>
+    </div>
+  </div>
+  <div class="conteneur pied__bas">
+    <p>© 2026 Calage. Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    <p>Prix pro en euros, par quantité.</p>
+  </div>
+</footer>
+<script src="assets/js/catalogue.js"></script>
+<script src="assets/js/dessins.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/taille.js"></script>
+<script src="assets/js/accueil.js"></script>
+</body>
+</html>
