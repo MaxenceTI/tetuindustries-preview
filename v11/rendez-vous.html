@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zLOgMsaO5Q+cZtW61+MhhPVH/8tApPcwLb0rdXpQywk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zLOgMsaO5Q+cZtW61+MhhPVH/8tApPcwLb0rdXpQywk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://cal.com https://app.cal.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réserver un appel de 30 minutes — Tetu Industries</title>
@@ -273,36 +273,31 @@ html.lenis,html.lenis body{height:auto}
 
 <section class="sec" style="padding-top:0" aria-labelledby="rdv-book">
   <div class="wrap rdv-grid">
-    <div class="rdv-card" data-hero-in>
-      <h2 class="h2" id="rdv-book">Écrivez-moi.</h2>
-      <p>Écrivez-moi, je vous propose un créneau sous 24&nbsp;h ouvrées. Les appels ont lieu du lundi au samedi&nbsp;: 9&nbsp;h&nbsp;–&nbsp;13&nbsp;h en semaine, 10&nbsp;h&nbsp;–&nbsp;12&nbsp;h le samedi. Gratuit et sans engagement.</p>
+    <div class="rdv-card" data-hero-in data-rdv data-cal-url="">
+      <h2 class="h2" id="rdv-book">Choisissez un créneau.</h2>
+      <p data-rdv-intro>Proposez le jour et l'heure qui vous arrangent, je confirme par e-mail sous 24&nbsp;h ouvrées. Les appels ont lieu du lundi au samedi&nbsp;: 9&nbsp;h&nbsp;–&nbsp;13&nbsp;h en semaine, 10&nbsp;h&nbsp;–&nbsp;12&nbsp;h le samedi. Gratuit et sans engagement.</p>
+      <div data-rdv-form>
       <fieldset class="rdv-objet">
         <legend>Objet de l'appel</legend>
         <div class="rdv-pills">
           <label class="rdv-pill"><input type="radio" name="objet" value="Création de boutique">Création de boutique</label>
           <label class="rdv-pill"><input type="radio" name="objet" value="Refonte ou migration">Refonte ou migration</label>
           <label class="rdv-pill"><input type="radio" name="objet" value="Audit de boutique">Audit de boutique</label>
-          <label class="rdv-pill"><input type="radio" name="objet" value="Forfait évolution">Forfait évolution</label>
+          <label class="rdv-pill"><input type="radio" name="objet" value="Accompagnement">Accompagnement</label>
         </div>
       </fieldset>
-      <p class="rdv-help">Votre choix est ajouté à l'objet de l'e-mail.</p>
-      <p class="rdv-status" id="cal-status" aria-live="polite"></p>
-      <a class="btn btn-ink btn-lg" id="cal-link" href="mailto:contact@tetuindustries.com?subject=Rendez-vous%2030%20minutes" data-cal-placeholder="a-remplacer-par-url-cal-com" data-magnetic data-cursor="Écrire"><span class="btn-txt"><span>Demander un créneau</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sr-only"> par e-mail à contact@tetuindustries.com</span></a>
-      <p class="rdv-note">Le bouton ouvre votre messagerie, objet déjà rempli. Dites-moi en deux lignes ce que vous vendez et ce que vous cherchez.</p>
-      <p>Ou directement&nbsp;: <a href="mailto:contact@tetuindustries.com?subject=Rendez-vous%2030%20minutes" data-cal-placeholder="a-remplacer-par-url-cal-com">contact@tetuindustries.com</a></p>
-      <div class="week" data-week aria-label="Créneaux d'appel : du lundi au samedi : 9 h – 13 h en semaine, 10 h – 12 h le samedi" role="img">
-        <p class="week-h" aria-hidden="true"><span>Semaine type</span><span>9&nbsp;h → 13&nbsp;h · sam. 10&nbsp;h → 12&nbsp;h</span></p>
-        <div class="week-g" aria-hidden="true">
-          <div class="week-d on">L<span></span></div>
-          <div class="week-d on">M<span></span></div>
-          <div class="week-d on">M<span></span></div>
-          <div class="week-d on">J<span></span></div>
-          <div class="week-d on">V<span></span></div>
-          <div class="week-d on sat">S<span></span></div>
-          <div class="week-d">D<span></span></div>
-        </div>
-        <p class="week-legend" aria-hidden="true"><i></i>Plage d'appel, le matin</p>
+      <div class="cren" data-slot hidden>
+        <p class="cren-h" id="slot-day-h">Le jour</p>
+        <div class="cren-days" data-slot-days role="radiogroup" aria-labelledby="slot-day-h"></div>
+        <p class="cren-h" id="slot-time-h">L'heure <span>heure de Paris</span></p>
+        <div class="cren-times" data-slot-times role="radiogroup" aria-labelledby="slot-time-h"></div>
       </div>
+      <p class="rdv-status" id="cal-status" aria-live="polite"></p>
+      <a class="btn btn-verm btn-lg" id="cal-link" href="mailto:contact@tetuindustries.com?subject=Rendez-vous%2030%20minutes" data-magnetic data-cursor="Écrire"><span class="btn-txt"><span data-rdv-btn>Demander un créneau</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sr-only"> par e-mail à contact@tetuindustries.com</span></a>
+      <p class="rdv-note">Le bouton ouvre votre messagerie, avec l'objet et le créneau déjà écrits. Ajoutez deux lignes sur ce que vous vendez, puis envoyez.</p>
+      <p>Ou directement&nbsp;: <a href="mailto:contact@tetuindustries.com?subject=Rendez-vous%2030%20minutes">contact@tetuindustries.com</a></p>
+      </div>
+      <div class="rdv-cal" data-rdv-cal hidden></div>
     </div>
     <div>
       <h2 class="sr-only">Comment se passe l'appel</h2>
