@@ -157,6 +157,39 @@
       }, true);
     })();
 
+    /* ---------- Manifeste : chaque mot passe du gris au noir à mesure qu'on le lit ---------- */
+    (function () {
+      var t = $('[data-mani-t]'); if (!t || reduce) return;
+      var words = [];
+      (function walk(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = d.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(d.createTextNode(' ')); return; }
+              var s = d.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s); words.push(s);
+            });
+            node.replaceChild(frag, n);
+          } else if (n.nodeType === 1) walk(n);
+        });
+      })(t);
+      if (!words.length) return;
+      var near = !hasIO;
+      var paint = raf(function () {
+        if (!near) return;
+        var r = t.getBoundingClientRect(), vh = w.innerHeight;
+        var p = (vh * 0.82 - r.top) / (r.height + vh * 0.42);
+        p = Math.max(0, Math.min(1, p)) * (words.length + 2);
+        for (var i = 0; i < words.length; i++) words[i].style.setProperty('--o', (0.16 + 0.84 * Math.max(0, Math.min(1, p - i))).toFixed(2));
+      });
+      w.addEventListener('scroll', paint, { passive: true });
+      w.addEventListener('resize', paint);
+      if (hasIO) new IntersectionObserver(function (e) { near = e[0].isIntersecting; if (near) paint(); }, { rootMargin: '15% 0px' }).observe(t);
+      words.forEach(function (s) { s.style.setProperty('--o', '0.16'); });
+      paint();
+    })();
+
     /* ---------- Pied de page : le nom monte en entier quand il arrive ---------- */
     var word = $('[data-foot-word]');
     if (word && hasIO && !reduce) {
