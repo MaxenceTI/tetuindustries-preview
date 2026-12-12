@@ -1,0 +1,52 @@
+# Passation : refonte v12 du 12 décembre 2026
+
+Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dans `v11/`, les autres dossiers du dépôt n'ont pas été touchés.
+
+## Où regarder
+
+- Aperçu en ligne : la branche `main` de ce dépôt, servie par GitHub Pages, dossier `v11/`.
+- Pages du site : `index`, `portfolio`, `offre`, `accompagnement`, `a-propos`, `rendez-vous`, `ma-boutique` (présentation de l'espace client), `mentions-legales`, `cgv`, `confidentialite`, `404`.
+- Espace client de démonstration : `espace-client/` (9 pages, un projet fictif).
+- Boutiques concept : `boutiques/<nom>/`, chacune autonome (ses polices, son CSS, son JS).
+
+## Ce qui a changé
+
+1. **En-tête** : barre avec liens, lien « Espace client », bouton d'appel et bouton « Menu » qui ouvre un menu plein écran. Un filet en haut de page suit la lecture.
+2. **Accueil** : hero centré avec trois boutiques en éventail ; au défilement (ordinateur), la boutique du centre grandit, un curseur clique, la page produits arrive. Portfolio en grille filtrable par type de boutique. Méthode en six étapes avec compteur. Manifeste révélé mot à mot. Bloc « d'où viennent les avis ».
+3. **Portfolio** : index en trois colonnes, « ce que ça prouve » et « fonction phare » pour chaque concept, visionneuse qui ouvre une boutique concept dans la page (largeur ordinateur ou mobile).
+4. **Rendez-vous** : choix de l'objet, du jour et de l'heure ; le bouton ouvre un e-mail déjà rédigé.
+5. **Pied de page** : noir, appel à réserver, nom du studio sur toute la largeur.
+6. **Espace client** : refait en entier (connexion par lien, avancement, maquettes à annoter, contenus, documents, messages, rendez-vous, après la mise en ligne, parrainage et avis).
+7. **Nouveaux concepts** : voir la liste dans `portfolio.html`.
+8. **Partage** : image `assets/partage/tetu-industries.jpg` et balises Open Graph sur chaque page.
+9. **Textes** : « Accompagnement » remplace « forfait évolution » ; avoir de parrainage à 190 € (CGV, article 9).
+
+## Comment c'est fait
+
+- `js/v12.js` : tout le comportement ajouté (menu, hero, méthode, portfolio, visionneuse, manifeste, espace). Chargé avant `js/main.js`.
+- `styles.css` : le bloc ajouté est entre `/* === v12 === */` et `/* === /v12 === */`, à la fin du fichier.
+- Chaque page porte aussi un petit bloc de CSS critique entre `/* v12 critique` et `/* fin v12 critique */`.
+- L'en-tête, le menu, le pied de page, la grille du portfolio et les fiches des nouveaux concepts sont **générés** par un script gardé hors dépôt (`outils-site/v12/apply.js` et `data.js`, dans le dossier de projet de Maxence). Pour ajouter une boutique : une entrée dans `data.js`, les captures dans `assets/portfolio/`, puis relancer le script. Modifier ces blocs à la main dans une page fonctionne, mais le prochain passage du script les réécrit.
+- Noms de classes déjà pris par l'ancien CSS, à ne pas réutiliser : `.long`, `.slot`, `.pf-go`, `.ft`.
+
+## Ce qui a été contrôlé
+
+- 20 pages (site et espace client) à 1440 et 390 px : aucune erreur console, aucun débordement horizontal.
+- Le hero tient sur six tailles d'écran d'ordinateur, de 1280 × 620 à 1920 × 1080. La scène « une boutique se monte » n'est coupée sur aucune des 13 tailles testées.
+- Mots et signes interdits (« HT », « IA », lien `tel:`, tiret cadratin, « forfait évolution ») : zéro occurrence sur le site et l'espace client.
+
+## À faire avant la mise en production
+
+- [ ] **Référencement** : toutes les pages portent `noindex, nofollow`. À retirer sur les pages publiques au moment de la mise en ligne.
+- [ ] **Adresse du site** : les balises de partage pointent vers `https://tetuindustries.com/`. À vérifier si le site est servi ailleurs ou dans un sous-dossier.
+- [ ] **Rendez-vous** : pour une vraie réservation, coller l'adresse Cal.com dans l'attribut `data-cal-url` de `.rdv-card` (page `rendez-vous.html`). L'agenda remplace alors le choix de créneau. La règle de sécurité de la page autorise déjà `cal.com`.
+- [ ] **CGV** : relire l'article 9 (parrainage : 190 €, lien ou question).
+- [ ] **Espace client** : c'est une démonstration, rien n'est enregistré. Avant de le promettre tel quel à un client, il faut un vrai service derrière (comptes, fichiers, messages).
+- [ ] **Avis Google** : le bouton a été retiré faute de fiche. À remettre avec le vrai lien de dépôt d'avis.
+- [ ] **Navigateurs** : contrôles faits sous Chrome uniquement. Passer une fois sur Safari (iPhone) et Firefox.
+
+## Limites connues
+
+- La scène du hero et la visionneuse sont réservées aux écrans larges ; sur téléphone, le hero est fixe et les boutiques s'ouvrent normalement.
+- Sans JavaScript, le menu ne s'ouvre pas : les liens restent accessibles par le pied de page.
+- Les concepts sont dessinés en code, sans photo. Leurs boutons de commande s'arrêtent à un message sobre : aucune page de paiement.
