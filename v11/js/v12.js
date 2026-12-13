@@ -157,6 +157,8 @@
         w.setTimeout(function () { if (!vw.classList.contains('is-open')) frame.src = 'about:blank'; }, 500);
         if (last) last.focus();
       }
+      /* Lien « Retour au portfolio » cliqué dans la boutique affichée : on referme la visionneuse */
+      w.addEventListener('hashchange', function () { if (vw && vw.classList.contains('is-open')) close(); });
       d.addEventListener('click', function (e) {
         var a = e.target.closest ? e.target.closest('a[href^="boutiques/"]') : null;
         if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
