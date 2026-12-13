@@ -1,4 +1,4 @@
-/* Ondée — catalogue (équivalent de products.json, chargé en <script> pour fonctionner aussi en file://).
+/* Ondée, catalogue (équivalent de products.json, chargé en <script> pour fonctionner aussi en file://).
    Prix en centimes, comme l'API Shopify. */
 window.ONDEE_PRODUCTS = [
   {
@@ -190,9 +190,9 @@ window.ONDEE_PRODUCTS = [
       'Valable un an sur toute la boutique, en une ou plusieurs fois.',
       'Exemple de démonstration : aucune carte réelle n’est émise.'
     ],
-    inci: 'Sans ingrédient — mais avec une vague embossée et beaucoup d’attention.',
+    inci: 'Sans ingrédient, mais avec une vague embossée et beaucoup d’attention.',
     usage: 'Choisissez un montant, ajoutez un message au panier : la carte part par e-mail en quelques minutes.',
-    natural: '—',
+    natural: '–',
     next: 'coffret-matin',
     digital: true
   }

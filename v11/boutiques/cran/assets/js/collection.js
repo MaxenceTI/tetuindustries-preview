@@ -1,4 +1,4 @@
-/* CRAN/ — collection : filtres (catégorie, taille, en stock), tri cyclique, vue grille/liste */
+/* CRAN/ · collection : filtres (catégorie, taille, en stock), tri cyclique, vue grille/liste */
 (function () {
   'use strict';
   var C = window.CRAN, $ = C.$, $$ = C.$$, S = C.settings;
@@ -58,7 +58,7 @@
   function filler(n) {
     var per = desk.matches ? 4 : 2, rest = (per - n % per) % per;
     if (!rest) return '';
-    return '<a class="filler" href="index.html#acces" style="grid-column: span ' + rest * 2 + '"><span class="meta">PROCHAIN — SAM. 19:00 CET</span><span class="typo-art">DROP 05<br><em>BIENTÔT.</em></span><span class="meta">ACCÈS ANTICIPÉ — LE LIEN 1 H AVANT →</span></a>';
+    return '<a class="filler" href="index.html#acces" style="grid-column: span ' + rest * 2 + '"><span class="meta">PROCHAIN · SAM. 19:00 CET</span><span class="typo-art">DROP 05<br><em>BIENTÔT.</em></span><span class="meta">ACCÈS ANTICIPÉ · LE LIEN 1 H AVANT →</span></a>';
   }
   var lastDesk = desk.matches;
   window.addEventListener('resize', function () { if (desk.matches !== lastDesk) { lastDesk = desk.matches; render(); } });
@@ -77,8 +77,8 @@
     if (!n) {
       out = '<div class="no-results"><p class="wide">RIEN<span class="signal-txt">.</span></p><p class="up">Aucune pièce ne correspond. Essaie une autre taille ou retire un filtre.</p><button type="button" class="btn" data-reset>TOUT RÉINITIALISER</button></div>';
     } else if (state.view === 'grille') {
-      if (drop.length) out += '<div class="group-head"><h2 class="wide">EN LIGNE</h2><span class="meta">' + C.pad(drop.length) + ' PIÈCE' + (drop.length > 1 ? 'S' : '') + ' — DROP 04</span></div><div class="g cards">' + drop.map(function (p) { return C.cardHTML(p, { cls: 'span-2 d-2' }); }).join('') + filler(drop.length) + '</div>';
-      if (old.length) out += '<div class="group-head" id="archive"><h2 class="wide">ARCHIVE</h2><span class="meta">DROPS 01—03 — ÉPUISÉ, PAS DE RÉASSORT</span></div><div class="g cards">' + old.map(function (p) { return C.cardHTML(p, { cls: 'span-2 d-2' }); }).join('') + '</div>';
+      if (drop.length) out += '<div class="group-head"><h2 class="wide">EN LIGNE</h2><span class="meta">' + C.pad(drop.length) + ' PIÈCE' + (drop.length > 1 ? 'S' : '') + ' · DROP 04</span></div><div class="g cards">' + drop.map(function (p) { return C.cardHTML(p, { cls: 'span-2 d-2' }); }).join('') + filler(drop.length) + '</div>';
+      if (old.length) out += '<div class="group-head" id="archive"><h2 class="wide">ARCHIVE</h2><span class="meta">DROPS 01-03 · ÉPUISÉ, PAS DE RÉASSORT</span></div><div class="g cards">' + old.map(function (p) { return C.cardHTML(p, { cls: 'span-2 d-2' }); }).join('') + '</div>';
     } else {
       out = '<div class="table-scroll"><table class="list-table"><caption class="sr-only">Pièces du drop 04 et archive</caption><thead><tr><th class="m-col" scope="col">N°</th><th scope="col">Nom</th><th class="m-col" scope="col">Matière</th><th scope="col" style="text-align:right">Prix</th><th scope="col" style="text-align:right">Stock</th></tr></thead><tbody>' +
         drop.concat(old).map(rowHTML).join('') + '</tbody></table></div>';

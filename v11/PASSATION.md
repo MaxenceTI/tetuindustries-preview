@@ -52,8 +52,9 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 - Rendez-vous : étapes numérotées 1, 2, 3 ; bouton « Copier le message » si la messagerie ne s'ouvre pas ; heures sur une ligne.
 - Zones tactiles portées à 44 px (liens du pied de page, « Visiter », logo).
 - Mots clarifiés : « périmètre » remplacé, « modèle de page » expliqué (chiffres de l'accueil, liste des offres, nouvelle question dans la FAQ).
-- Huit nouvelles boutiques concept : bandeau « Concept réalisé par Tetu Industries · Retour au portfolio » en haut de chaque page (script rejouable `outils-site/v12/patch-ux-retour.js`).
-- Contrôle : 100 vérifications (11 pages du site, 39 pages de boutiques, en 1440 et 390), 0 erreur, 0 débordement.
+- Les treize boutiques concept : bandeau « Concept réalisé par Tetu Industries · Retour au portfolio » en haut de chacune des 103 pages (script rejouable `outils-site/v12/patch-ux-retour.js`). Dans la visionneuse, ce lien referme la boutique.
+- Tirets cadratins : 1 389 retirés des cinq premières boutiques (textes, scripts, styles) ; il n'en reste aucun dans le texte visible du site (`outils-site/v12/tirets.js` pour recompter).
+- Contrôle final : 246 vérifications en 1440 et 390 (11 pages du site, 9 de l'espace client, 103 de boutiques), 0 erreur, 0 débordement. Scène d'accueil jamais coupée sur 13 tailles d'écran.
 
 ## Limites connues
 

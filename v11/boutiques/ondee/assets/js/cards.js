@@ -1,4 +1,4 @@
-/* Ondée — carte produit partagée (accueil, collection, cross-sell) + ajout rapide. */
+/* Ondée, carte produit partagée (accueil, collection, cross-sell) + ajout rapide. */
 (function () {
   'use strict';
   var O = window.Ondee;

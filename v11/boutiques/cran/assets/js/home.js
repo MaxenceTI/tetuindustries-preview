@@ -1,4 +1,4 @@
-/* CRAN/ — accueil : compte à rebours, grille du drop, lookbook, code-barres */
+/* CRAN/ · accueil : compte à rebours, grille du drop, lookbook, code-barres */
 (function () {
   'use strict';
   var C = window.CRAN, $ = C.$, $$ = C.$$;

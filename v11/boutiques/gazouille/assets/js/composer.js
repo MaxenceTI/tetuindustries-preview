@@ -1,4 +1,4 @@
-/* Gazouille — « Composer ma box » : composant réutilisé sur l'accueil et sur produit.html?p=box */
+/* Gazouille · « Composer ma box » : composant réutilisé sur l'accueil et sur produit.html?p=box */
 (function () {
   'use strict';
   var GZ = window.GZ, A = window.GZapp;

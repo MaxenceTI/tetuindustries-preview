@@ -1,4 +1,4 @@
-/* YSAURE — accueil */
+/* YSAURE · accueil */
 (function () {
   'use strict';
   var Y = window.YS, $ = Y.$, $$ = Y.$$, D = Y.D;
@@ -77,7 +77,7 @@
       pop.innerHTML = Y.imgTag({ base: p.img.base, widths: [p.img.w[0]], ratio: p.img.ratio, alt: '', sizes: '64px', cls: 'pop__img' }) +
         '<div><p class="pop__name">' + p.name + '</p><p class="pop__price price">' + (Y.hasVarPrice(p) ? 'Dès ' : '') + Y.money(Y.minPrice(p)) + '</p>' +
         '<div class="pop__actions"><a href="produit.html?p=' + p.handle + '">Voir la pièce</a></div></div>' +
-        '<div style="grid-column:1/-1"><span class="label quick__label">Ajouter — ' + po.name.toLowerCase() + '</span><div class="quick__opts">' +
+        '<div style="grid-column:1/-1"><span class="label quick__label">Ajouter · ' + po.name.toLowerCase() + '</span><div class="quick__opts">' +
         po.values.map(function (v) {
           var so = po.soldout && po.soldout.indexOf(v) > -1;
           return '<button type="button" data-quick="' + p.handle + '" data-k="' + po.key + '" data-v="' + v + '"' + (so ? ' aria-disabled="true" aria-label="' + Y.optLabel(po.key, v) + ', indisponible"' : ' aria-label="Ajouter ' + p.name + ', ' + Y.optLabel(po.key, v) + '"') + '>' + v + '</button>';

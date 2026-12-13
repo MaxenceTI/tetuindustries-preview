@@ -1,4 +1,4 @@
-/* CRAN/ — catalogue (équivalent products.json, chargé en <script> pour fonctionner aussi en file://).
+/* CRAN/ · catalogue (équivalent products.json, chargé en <script> pour fonctionner aussi en file://).
    Prix en centimes. Le stock est une valeur FIXE par taille : il ne baisse que lorsque
    l'utilisateur ajoute au panier (aucun décompte automatique). */
 window.CRAN = window.CRAN || {};
@@ -34,7 +34,7 @@ CRAN.products = [
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     stock: { XS: 18, S: 41, M: 63, L: 47, XL: 29, XXL: 14 },
     short: 'Molleton 480 g/m² gratté, capuche double épaisseur, coupe carrée tombante. Ça tient debout tout seul, ou presque.',
-    model: 'Modèle 1,82 m — porte L',
+    model: 'Modèle 1,82 m, porte L',
     fit: 'ample', kind: 'hood',
     gallery: [
       { img: 'p-hoodie', alt: 'Packshot du hoodie noir à plat sur béton' },
@@ -44,7 +44,7 @@ CRAN.products = [
       { svg: 'hood', alt: 'Fiche de mesures du hoodie, taille M, en centimètres' }
     ],
     acc: {
-      details: '<ul><li>Capuche double épaisseur, sans cordon apparent au col</li><li>Poche kangourou doublée</li><li>Bords-côtes 2×2 de 9 cm aux poignets et à la taille</li><li>Étiquette tissée «&#8239;CRAN/04 — N° /300&#8239;» à l’intérieur</li></ul>',
+      details: '<ul><li>Capuche double épaisseur, sans cordon apparent au col</li><li>Poche kangourou doublée</li><li>Bords-côtes 2×2 de 9 cm aux poignets et à la taille</li><li>Étiquette tissée «&#8239;CRAN/04 · N° /300&#8239;» à l’intérieur</li></ul>',
       matiere: '<p>100 % coton biologique, molleton 480 g/m² gratté à l’intérieur. Filé, tricoté, teint et confectionné à Barcelos (Portugal), dans un rayon de 40 km. Prélavé&#8239;: rétrécissement inférieur à 3 %.</p><p>Lavage à 30 °C sur l’envers, pas de sèche-linge.</p>',
       taille: '<p>Coupe carrée, épaules tombantes, longueur courte. Taille normalement pour un tombé ample&#8239;; prends une taille en dessous pour un fit classique.</p>'
     },
@@ -59,7 +59,7 @@ CRAN.products = [
     sizes: ['28', '30', '32', '34', '36'],
     stock: { '28': 22, '30': 51, '32': 58, '34': 31, '36': 0 },
     short: 'Twill de coton 12 oz, six poches à soufflet, genoux articulés, chevilles à cordon. Droit, large, increvable.',
-    model: 'Modèle 1,82 m — porte 32',
+    model: 'Modèle 1,82 m, porte 32',
     fit: 'ample', kind: 'pants',
     gallery: [
       { img: 'p-cargo', alt: 'Packshot du cargo noir à plat sur béton' },
@@ -84,7 +84,7 @@ CRAN.products = [
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     stock: { XS: 0, S: 38, M: 71, L: 66, XL: 44, XXL: 21 },
     short: 'Jersey 260 g/m², col côtelé épais de 3 cm, épaules tombantes. Le tee qui ne vrille pas au troisième lavage.',
-    model: 'Modèle 1,82 m — porte L',
+    model: 'Modèle 1,82 m, porte L',
     fit: 'ample', kind: 'top',
     gallery: [
       { img: 'p-tee', alt: 'Packshot du tee couleur papier à plat' },
@@ -109,7 +109,7 @@ CRAN.products = [
     sizes: ['S', 'M', 'L', 'XL'],
     stock: { S: 9, M: 24, L: 19, XL: 7 },
     short: 'Veste de travail en twill ciré, col velours côtelé, doublure matelassée. La cire marque, se patine, raconte tes nuits.',
-    model: 'Modèle 1,82 m — porte M',
+    model: 'Modèle 1,82 m, porte M',
     fit: 'normal', kind: 'jacket',
     gallery: [
       { img: 'lookbook', pos: '50% 38%', zoom: 1, ratio: '3/4', alt: 'Veste Nuit portée de dos, lumière flash' },
@@ -134,7 +134,7 @@ CRAN.products = [
     sizes: ['TU'],
     stock: { TU: 131 },
     short: 'Laine mérinos en côtes 2×2, revers épais de 7 cm. Orange chantier : on te voit arriver.',
-    model: 'Taille unique — tour de tête 54 à 61 cm',
+    model: 'Taille unique, tour de tête 54 à 61 cm',
     fit: 'normal', kind: 'beanie',
     gallery: [
       { img: 'p-bonnet', alt: 'Packshot du bonnet orange sur béton fissuré' },
@@ -182,9 +182,9 @@ CRAN.archive = [
 ];
 
 CRAN.drops = [
-  { n: '01', name: 'BÉTON BRUT', pieces: '3 PIÈCES', date: 'SAM. 14.10.2023 — 19:00', gone: 'ÉPUISÉ EN 38 MIN' },
-  { n: '02', name: 'PÉRIPHÉRIQUE', pieces: '4 PIÈCES', date: 'SAM. 16.03.2024 — 19:00', gone: 'ÉPUISÉ EN 2 H 10' },
-  { n: '03', name: 'NIVEAU −3', pieces: '5 PIÈCES', date: 'SAM. 05.04.2025 — 19:00', gone: 'ÉPUISÉ EN 6 H' }
+  { n: '01', name: 'BÉTON BRUT', pieces: '3 PIÈCES', date: 'SAM. 14.10.2023 · 19:00', gone: 'ÉPUISÉ EN 38 MIN' },
+  { n: '02', name: 'PÉRIPHÉRIQUE', pieces: '4 PIÈCES', date: 'SAM. 16.03.2024 · 19:00', gone: 'ÉPUISÉ EN 2 H 10' },
+  { n: '03', name: 'NIVEAU −3', pieces: '5 PIÈCES', date: 'SAM. 05.04.2025 · 19:00', gone: 'ÉPUISÉ EN 6 H' }
 ];
 
 CRAN.reviews = [];

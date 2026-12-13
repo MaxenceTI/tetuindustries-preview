@@ -1,4 +1,4 @@
-/* Ondée — fiche produit : un seul gabarit (comme un template Liquid), ?p=handle. */
+/* Ondée, fiche produit : un seul gabarit (comme un template Liquid), ?p=handle. */
 (function () {
   'use strict';
   var O = window.Ondee, $ = O.$, $$ = O.$$, NN = O.NNBSP, I = O.I;
@@ -11,7 +11,7 @@
     root.innerHTML = '<section class="container notfound"><p class="eyebrow"><span class="eyebrow__dot"></span>Introuvable</p><h1 class="display">Ce soin <em>s’est évaporé.</em></h1><p>Le lien est peut-être ancien. Nos six soins vous attendent dans la collection.</p><a class="btn btn--primary" href="collection.html">Voir les soins</a></section>';
     return;
   }
-  document.title = p.name + ' — ' + p.kind + ' | Ondée';
+  document.title = p.name + ' · ' + p.kind + ' | Ondée';
   var md = $('meta[name="description"]'); if (md) md.setAttribute('content', p.name + ' : ' + p.tagline);
 
   var state = { variant: p.variants[0].id, sub: false, qty: 1 };
@@ -72,7 +72,7 @@
           '</div>' +
         '</section>' +
         '<section class="buy" aria-labelledby="p-title">' +
-          '<p class="eyebrow"><span class="eyebrow__dot"></span>' + O.esc(p.kind) + (p.natural !== '—' ? ' · ' + p.natural + NN + 'd’origine naturelle' : ' · envoi par e-mail') + '</p>' +
+          '<p class="eyebrow"><span class="eyebrow__dot"></span>' + O.esc(p.kind) + (p.natural !== '–' ? ' · ' + p.natural + NN + 'd’origine naturelle' : ' · envoi par e-mail') + '</p>' +
           '<h1 id="p-title" class="buy__title">' + titleHtml(p.name) + '</h1>' +
           '<p class="buy__tag">' + O.esc(tagline) + '</p>' +
           '<ul class="badges">' + (p.digital ? '<li class="bdg bdg--rose">Envoi immédiat</li><li class="bdg bdg--water">Valable 1 an</li>' : '<li class="bdg bdg--sage">' + p.natural + NN + 'naturel</li><li class="bdg bdg--rose">Vegan</li><li class="bdg bdg--water">Verre consigné</li><li class="bdg bdg--sand">Fait dans la Drôme</li>') + '</ul>' +
@@ -103,7 +103,7 @@
           '</ul>' +
           '<div class="accs">' +
             accordion('bienfaits', 'Bienfaits', '<ul class="ticks">' + p.benefits.map(function (b) { return '<li>' + I.check + '<span>' + b + '</span></li>'; }).join('') + '</ul>', true) +
-            accordion('ingredients', 'Ingrédients', '<p class="inci">' + p.inci + '</p><p class="muted small">Ingrédients clés en gras. ' + (p.natural !== '—' ? p.natural + ' du total est d’origine naturelle. ' : '') + 'Liste susceptible d’évoluer : référez-vous à l’emballage.</p>') +
+            accordion('ingredients', 'Ingrédients', '<p class="inci">' + p.inci + '</p><p class="muted small">Ingrédients clés en gras. ' + (p.natural !== '–' ? p.natural + ' du total est d’origine naturelle. ' : '') + 'Liste susceptible d’évoluer : référez-vous à l’emballage.</p>') +
             accordion('utilisation', 'Utilisation', '<p>' + p.usage + '</p>') +
             accordion('livraison', 'Livraison & retours', '<p><strong>Livraison</strong> : expédié depuis Crest (Drôme) sous 24 h ouvrées. Colissimo 4,90' + NN + '€, offert dès 60' + NN + '€. Point relais 3,90' + NN + '€.</p><p><strong>Retours</strong> : 30 jours pour changer d’avis, même si le flacon est entamé. Étiquette retour fournie.</p><p><strong>Consigne</strong> : 2' + NN + '€ remboursés par flacon renvoyé vide, lavé et rempli à nouveau à l’atelier.</p>') +
           '</div>' +

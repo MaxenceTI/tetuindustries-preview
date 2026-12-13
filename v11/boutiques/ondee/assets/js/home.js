@@ -1,4 +1,4 @@
-/* Ondée — accueil : rituels, produits phares, hotspots, diagnostic, geste, avis. */
+/* Ondée, accueil : rituels, produits phares, hotspots, diagnostic, geste, avis. */
 (function () {
   'use strict';
   var O = window.Ondee, $ = O.$, $$ = O.$$, NN = O.NNBSP;

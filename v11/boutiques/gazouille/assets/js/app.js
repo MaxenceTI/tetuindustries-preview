@@ -1,4 +1,4 @@
-/* Gazouille — socle front : panier, tiroir, toasts, vol de canette, pop-up, menu, accordéons, révélations.
+/* Gazouille, socle front : panier, tiroir, toasts, vol de canette, pop-up, menu, accordéons, révélations.
    Vanilla JS, aucune dépendance. Fonctionne en file:// comme en http. */
 (function () {
   'use strict';
@@ -253,8 +253,8 @@
   function tubeHTML(total) {
     var max = GZ.mysteryTier, pct = Math.min(100, total / max * 100), shipPct = GZ.freeShipping / max * 100;
     var msg;
-    if (total < GZ.freeShipping) msg = 'Livraison offerte dès 39 € — plus que <strong>' + moneyFixed(GZ.freeShipping - total) + '</strong>';
-    else if (total < GZ.mysteryTier) msg = '<strong>Livraison offerte</strong> ✓ Canette mystère offerte dès 55 € — plus que <strong>' + moneyFixed(GZ.mysteryTier - total) + '</strong>';
+    if (total < GZ.freeShipping) msg = 'Livraison offerte dès 39 € · plus que <strong>' + moneyFixed(GZ.freeShipping - total) + '</strong>';
+    else if (total < GZ.mysteryTier) msg = '<strong>Livraison offerte</strong> ✓ Canette mystère offerte dès 55 € · plus que <strong>' + moneyFixed(GZ.mysteryTier - total) + '</strong>';
     else msg = '<strong>Livraison offerte + canette mystère</strong> : on s’occupe de la surprise.';
     var bub = ''; for (var i = 0; i < 9; i++) bub += '<i style="--x:' + (6 + i * 11) + '%;--d:' + (1.6 + (i % 4) * 0.45) + 's;--delay:' + (i * 0.37).toFixed(2) + 's;--s:' + (4 + (i % 3) * 2) + 'px"></i>';
     return '<p class="tube__msg" id="tube-msg">' + msg + '</p>' +
@@ -432,7 +432,7 @@
     if (p.caffeine) return '<span class="badge badge--caf">Avec caféine</span>';
     return '';
   }
-  /* carte produit (collection, cross-sell) — un seul template, à la Liquid */
+  /* carte produit (collection, cross-sell), un seul template, à la Liquid */
   function cardHTML(p, o) {
     o = o || {};
     var def = p.packs[1] ? p.packs[1] : p.packs[0];
@@ -440,7 +440,7 @@
     var isBox = p.type === 'box';
     var media = isBox
       ? '<div class="card__box" aria-hidden="true">' + boxMiniSVG({ framboise: 3, yuzu: 3, concombre: 3, myrtille: 3 }) + '</div>'
-      : picture(p.image, { sizes: o.sizes || '(min-width: 1024px) 30vw, 50vw', alt: p.name + ' — canette ' + (p.type === 'bundle' ? 'et box en carton' : 'de 33 cl'), cls: 'card__img', style: 'object-position:' + (p.heroPos || '50% 50%') });
+      : picture(p.image, { sizes: o.sizes || '(min-width: 1024px) 30vw, 50vw', alt: p.name + ', canette ' + (p.type === 'bundle' ? 'et box en carton' : 'de 33 cl'), cls: 'card__img', style: 'object-position:' + (p.heroPos || '50% 50%') });
     return '<article class="card" data-card="' + p.handle + '" style="--c:' + p.color + ';--ca:' + p.accent + ';--pb:' + p.photoBg + '">' +
       '<a class="card__media" href="' + url + '" tabindex="-1" aria-hidden="true">' + media + badge(p) + '</a>' +
       '<div class="card__body">' +

@@ -1,4 +1,4 @@
-/* Gazouille — accueil : hero interactif, sélecteur de goûts, bento, box, comparateur, avis */
+/* Gazouille, accueil : hero interactif, sélecteur de goûts, bento, box, comparateur, avis */
 (function () {
   'use strict';
   var GZ = window.GZ, A = window.GZapp, $ = A.$, $$ = A.$$, esc = A.esc;

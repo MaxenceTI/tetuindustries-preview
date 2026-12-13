@@ -1,4 +1,4 @@
-/* Ouvrée — maison et artisanat
+/* Ouvrée, maison et artisanat
    DA : chaux, terre cuite, encre ; Instrument Serif + Hanken Grotesk ;
    grille magazine, images décalées ; révélation clip-path 700 ms ; jamais de fondu sur le LCP. */
 
@@ -171,7 +171,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .section { padding: clamp(56px, 8vw, 120px) 0; }
 .section--tight { padding: 32px 0; }
 
-/* Hero — LCP never faded or animated */
+/* Hero · LCP never faded or animated */
 .hero {
   display: grid; grid-template-columns: 1fr 1.05fr;
   grid-template-rows: 1fr auto auto 1fr;

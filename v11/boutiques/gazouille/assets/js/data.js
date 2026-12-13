@@ -1,4 +1,4 @@
-/* Gazouille — catalogue (équivalent products.json, chargé en <script> pour fonctionner aussi en file://).
+/* Gazouille, catalogue (équivalent products.json, chargé en <script> pour fonctionner aussi en file://).
    Prix en centimes. Le rendu se fait côté client avec un seul template, comme un section Liquid. */
 (function () {
   'use strict';
@@ -10,12 +10,12 @@
 
   var commonAccordions = {
     conservation:
-      '<p>À conserver au frais et à l’abri de la lumière. Meilleure entre 4 et 6 °C — compte 2 h au frigo, ou 15 min au congélateur si l’apéro a commencé sans toi.</p>' +
+      '<p>À conserver au frais et à l’abri de la lumière. Meilleure entre 4 et 6 °C · compte 2 h au frigo, ou 15 min au congélateur si l’apéro a commencé sans toi.</p>' +
       '<p>À consommer de préférence avant la date imprimée sous la canette (12 mois). Une fois ouverte, elle se boit dans la journée : les bulles n’attendent personne.</p>' +
       '<p><strong>Consigne&nbsp;:</strong> nos canettes sont en aluminium recyclé à 70&nbsp;% et recyclables à l’infini. Pas de consigne en France pour l’instant : direction le bac jaune, sans les écraser (le tri optique les reconnaît mieux entières).</p>',
     livraison:
       '<p><strong>Livraison&nbsp;:</strong> 4,90&nbsp;€ en point relais ou à domicile, offerte dès 39&nbsp;€. Commande passée avant 13 h un jour ouvré = expédiée le jour même, livrée le surlendemain.</p>' +
-      '<p id="retours"><strong>Retours&nbsp;:</strong> pas convaincu ? On te rembourse ton premier pack, même entamé, dans les 30 jours. Écris-nous, on t’envoie une étiquette de retour prépayée — ou on te dit de le garder pour tes potes.</p>' +
+      '<p id="retours"><strong>Retours&nbsp;:</strong> pas convaincu ? On te rembourse ton premier pack, même entamé, dans les 30 jours. Écris-nous, on t’envoie une étiquette de retour prépayée, ou on te dit de le garder pour tes potes.</p>' +
       '<p><strong>Abonnement&nbsp;:</strong> sans engagement. Tu changes de goût, décales ou annules en deux clics depuis ton compte, jusqu’à 3 jours avant l’envoi.</p>'
   };
 

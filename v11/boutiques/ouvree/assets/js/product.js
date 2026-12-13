@@ -1,4 +1,4 @@
-/* Ouvrée — fiche produit : galerie, variantes, cotes SVG, ATC sticky */
+/* Ouvrée, fiche produit : galerie, variantes, cotes SVG, ATC sticky */
 (function (w, d) {
   'use strict';
   var O = w.Ouvree;
@@ -10,9 +10,9 @@
     root.innerHTML = '<div class="notfound"><h1>Cette pièce n’est plus là.</h1><p><a class="btn" href="collection.html">Voir la collection</a></p></div>';
     return;
   }
-  d.title = p.name + ' — Ouvrée';
+  d.title = p.name + ' · Ouvrée';
   var desc = d.querySelector('meta[name="description"]');
-  if (desc) desc.setAttribute('content', p.tagline + ' Maquette — projet conceptuel.');
+  if (desc) desc.setAttribute('content', p.tagline + ' Maquette, projet conceptuel.');
 
   var state = { img: p.img, format: (p.variants && p.variants[0] && p.variants[0].opts[0]) || null, qty: 1 };
   var artisan = O.DATA.ARTISANS[p.artisan];
@@ -58,7 +58,7 @@
     if (!p.set || !p.set.length) return '';
     return '<div class="acc-body"><p>Pour assortir le service, dans le récit de la marque :</p><ul>' + p.set.map(function (h) {
       var x = O.byHandle(h); if (!x) return '';
-      return '<li><a href="produit.html?p=' + h + '">' + O.esc(x.name) + '</a> — ' + O.money(x.price) + ' <button type="button" class="btn btn--ghost" data-add-set="' + h + '">Ajouter</button></li>';
+      return '<li><a href="produit.html?p=' + h + '">' + O.esc(x.name) + '</a> · ' + O.money(x.price) + ' <button type="button" class="btn btn--ghost" data-add-set="' + h + '">Ajouter</button></li>';
     }).join('') + '</ul></div>';
   }
 
@@ -72,7 +72,7 @@
     (p.unique ? '<p class="note-unique">Pièce unique : l’émail et le geste varient un peu d’une fournée à l’autre. Ce que vous recevriez, dans une vraie boutique, ne serait pas une copie exacte de la photo.</p>' : '') +
     variant() +
     '<div class="buy__actions"><div class="qty" role="group" aria-label="Quantité"><button type="button" data-qty="-1" aria-label="Diminuer">−</button><output id="b-qty">1</output><button type="button" data-qty="1" aria-label="Augmenter">+</button></div>' +
-    '<button type="button" class="btn" id="atc">Ajouter au panier — ' + O.money(p.price) + '</button></div>' +
+    '<button type="button" class="btn" id="atc">Ajouter au panier · ' + O.money(p.price) + '</button></div>' +
     '<p class="ship-near">Livraison 6,90' + O.DATA.NB + '€, offerte dès 120' + O.DATA.NB + '€. Retours 30 jours. <a href="livraison-retours.html">Détail</a>. Aucun colis ne part : c’est une maquette.</p>' +
     dimSVG(p.dims) +
     (artisan ? '<aside class="artisan-card"><p class="eyebrow">L’artisan, dans le récit</p><h2>' + O.esc(artisan.name) + '</h2><p>' + O.esc(artisan.role) + ' · ' + O.esc(artisan.place) + '</p><p>' + O.esc(artisan.text) + '</p></aside>' : '') +
@@ -102,7 +102,7 @@
     if (q) {
       state.qty = Math.max(1, state.qty + parseInt(q.getAttribute('data-qty'), 10));
       var out = d.getElementById('b-qty'); if (out) out.textContent = state.qty;
-      var atc = d.getElementById('atc'); if (atc) atc.textContent = 'Ajouter au panier — ' + O.money(p.price * state.qty);
+      var atc = d.getElementById('atc'); if (atc) atc.textContent = 'Ajouter au panier · ' + O.money(p.price * state.qty);
     }
     if (set) O.addToCart(set.getAttribute('data-add-set'), {}, 1);
     if (e.target.id === 'atc') {

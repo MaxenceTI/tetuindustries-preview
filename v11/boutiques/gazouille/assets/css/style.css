@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GAZOUILLE — feuille de style
+   GAZOUILLE · feuille de style
    DA : un parfum = une couleur = un thème. Encre #1B1446 pour tout le texte,
    rayon 20 px, ombres dures décalées, ressort qui dépasse (250–400 ms).
    ========================================================================== */
@@ -1013,7 +1013,7 @@ input:focus-visible + .variant { outline: 3px solid var(--ink); outline-offset: 
 }
 
 /* ==========================================================================
-   ITÉRATION 2 — plus de couleur pleine, plus de densité
+   ITÉRATION 2 · plus de couleur pleine, plus de densité
    Palette enrichie : Mandarine #FF8A3D (Encre dessus : 7,2:1) et Nuit #2B1D7A (Crème dessus : 12,7:1)
    ========================================================================== */
 :root { --tangerine: #FF8A3D; --night: #2B1D7A; --lilac-t: #D9D4FF; --sec: clamp(64px, 7.5vw, 112px); }
@@ -1165,7 +1165,7 @@ input:focus-visible + .variant { outline: 3px solid var(--ink); outline-offset: 
 }
 
 
-/* Bandeau maquette — discret */
+/* Bandeau maquette, discret */
 .concept-banner {
   margin: 0;
   padding: 7px 16px;

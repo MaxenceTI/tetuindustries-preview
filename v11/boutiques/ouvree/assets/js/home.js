@@ -1,4 +1,4 @@
-/* Ouvrée — accueil : set builder */
+/* Ouvrée, accueil : set builder */
 (function (w, d) {
   'use strict';
   var O = w.Ouvree;
@@ -10,7 +10,7 @@
   root.innerHTML = picks.map(function (p) {
     return '<li><label><input type="checkbox" data-set="' + p.handle + '">' +
       O.picture(p.img, { w: 480, sizes: '(min-width:900px) 20vw, 45vw', alt: p.name }) +
-      '<span>' + O.esc(p.name) + ' — ' + O.money(p.price) + '</span></label></li>';
+      '<span>' + O.esc(p.name) + ' · ' + O.money(p.price) + '</span></label></li>';
   }).join('');
   var btn = d.getElementById('set-add');
   var live = d.getElementById('set-live');

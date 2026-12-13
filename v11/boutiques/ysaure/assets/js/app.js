@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YSAURE — scripts communs (vanilla, sans dépendance)
+   YSAURE · scripts communs (vanilla, sans dépendance)
    Panier · tiroirs · méga-menu · menu mobile · pop-up newsletter · toasts ·
    révélations · curseur · livraison estimée · rendu des cartes produit
    ========================================================================== */
@@ -48,8 +48,8 @@
     o = o || {};
     var name = (p && p.name) ? p.name : 'Pièce';
     var label = o.label || (p.img && p.img.phLabel) || 'Packshot à venir';
-    var note = o.note || (p.img && p.img.phNote) || 'Visuel non disponible — à fournir.';
-    return '<div class="ph" role="img" aria-label="' + name + ' — ' + label + '"><div><p class="ph__kicker">' + label + '</p><p class="ph__title">' + name + '</p><p class="ph__meta">' + note + '</p></div></div>';
+    var note = o.note || (p.img && p.img.phNote) || 'Visuel non disponible, à fournir.';
+    return '<div class="ph" role="img" aria-label="' + name + ' · ' + label + '"><div><p class="ph__kicker">' + label + '</p><p class="ph__title">' + name + '</p><p class="ph__meta">' + note + '</p></div></div>';
   }
   function productImg(p, o) {
     o = o || {};
@@ -176,7 +176,7 @@
     foot.hidden = false;
     var gap = D.freeExpress - total, pct = Math.min(1, total / D.freeExpress);
     var html = '<div class="ship-bar" role="status">' +
-      '<p>' + (gap > 0 ? 'Livraison express assurée offerte dès ' + money(D.freeExpress) + ' — plus que <strong>' + money(gap) + '</strong>' : 'La livraison express assurée vous est offerte.') + '</p>' +
+      '<p>' + (gap > 0 ? 'Livraison express assurée offerte dès ' + money(D.freeExpress) + ', plus que <strong>' + money(gap) + '</strong>' : 'La livraison express assurée vous est offerte.') + '</p>' +
       '<div class="ship-bar__track" aria-hidden="true"><span class="ship-bar__fill" style="--p:' + pct.toFixed(3) + '"></span></div>' +
       '<div class="ship-bar__marks" aria-hidden="true"><span>Livraison assurée offerte</span><span>Express · ' + money(D.freeExpress) + '</span></div></div>';
     html += '<ul class="lines" aria-label="Pièces du panier">';
@@ -306,7 +306,7 @@
   }
   doc.addEventListener('click', function (e) {
     var t = e.target.closest('[data-checkout]');
-    if (t) { e.preventDefault(); demoModal('Démo&#8239;: aucun paiement', 'Maquette — projet conceptuel, Tetu Industries. Aucune commande n’est enregistrée, aucun paiement n’est effectué, aucune pièce ne sera expédiée.', t); }
+    if (t) { e.preventDefault(); demoModal('Démo&#8239;: aucun paiement', 'Maquette, projet conceptuel, Tetu Industries. Aucune commande n’est enregistrée, aucun paiement n’est effectué, aucune pièce ne sera expédiée.', t); }
     var r = e.target.closest('[data-rdv]');
     if (r) { e.preventDefault(); demoModal('Rendez-vous simulé', 'Dans une vraie boutique, ce bouton ouvrirait un agenda de prise de rendez-vous. Ici, aucune demande n’est envoyée.', r); }
     var d = e.target.closest('[data-demo]');
@@ -411,7 +411,7 @@
       if (!EMAIL.test(v)) { msg.textContent = 'Cette adresse semble incomplète (ex. : prenom@domaine.fr).'; msg.classList.add('is-error'); input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
       msg.classList.remove('is-error'); input.removeAttribute('aria-invalid');
       form.classList.add('is-done');
-      msg.textContent = form.dataset.success || 'Merci, c’est noté. Inscription simulée — aucune donnée n’est envoyée.';
+      msg.textContent = form.dataset.success || 'Merci, c’est noté. Inscription simulée : aucune donnée n’est envoyée.';
       input.value = ''; input.blur();
       if (onDone) onDone();
     });
@@ -499,7 +499,7 @@
     var quick = '';
     if (o.quick !== false) {
       var qid = 'q-' + p.handle + '-' + (o.uid || '0');
-      quick = '<div class="quick"><button type="button" class="quick__toggle" aria-expanded="false" aria-label="Ajouter ' + p.name + ' — ' + chooseWord(po) + '" aria-controls="' + qid + '"><span>Ajouter<span class="quick__more"> — ' + chooseWord(po) + '</span></span>' + ICON.plus + '</button>' +
+      quick = '<div class="quick"><button type="button" class="quick__toggle" aria-expanded="false" aria-label="Ajouter ' + p.name + ' · ' + chooseWord(po) + '" aria-controls="' + qid + '"><span>Ajouter<span class="quick__more"> · ' + chooseWord(po) + '</span></span>' + ICON.plus + '</button>' +
         '<div class="quick__panel" id="' + qid + '"><div><div class="quick__inner" role="group" aria-label="' + po.name + ' pour ' + p.name + '"><span class="label quick__label">' + po.name + (p.options.length > 1 ? ' · ' + (p.options.filter(function (x) { return x !== po; })[0].values[0]) : '') + '</span><div class="quick__opts">' +
         po.values.map(function (v) {
           var so = po.soldout && po.soldout.indexOf(v) > -1;

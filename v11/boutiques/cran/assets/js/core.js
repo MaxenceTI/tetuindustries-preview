@@ -1,4 +1,4 @@
-/* CRAN/ — noyau commun : utilitaires, heure de Paris, panier, tiroir, modales,
+/* CRAN/ · noyau commun : utilitaires, heure de Paris, panier, tiroir, modales,
    pop-up newsletter, toasts, effets (shuffle, coupe). Vanilla, sans dépendance. */
 (function () {
   'use strict';
@@ -266,7 +266,7 @@
       : (unlocks ? 'AJOUTE ÇA, LIVRAISON OFFERTE' : 'ÇA MANQUE AU FIT');
     var img = pick.img ? C.imgTag(pick.img, '', { sizes: '72px' }) : '<span class="line__typo" style="width:72px" aria-hidden="true">×3</span>';
     return '<div class="upsell">' + img + '<div><p class="upsell__k">' + k + '</p><p class="line__name" style="margin-top:4px">' + C.esc(pick.name) + '</p>' +
-      '<div class="upsell__row"><span class="meta">' + (pick.colors[0]) + ' — ' + (size === 'TU' ? 'TAILLE UNIQUE' : size) + '</span>' +
+      '<div class="upsell__row"><span class="meta">' + (pick.colors[0]) + ' · ' + (size === 'TU' ? 'TAILLE UNIQUE' : size) + '</span>' +
       '<button type="button" class="btn btn--signal" data-upsell="' + pick.handle + '" data-size="' + C.esc(size) + '">+ ' + C.price(pick.price) + '</button></div></div></div>';
   }
   function renderDrawer() {
@@ -277,10 +277,10 @@
     if (!n) {
       bar.hidden = true; foot.hidden = true;
       body.innerHTML = '<div class="empty"><p class="wide empty__big">VIDE<span>.</span></p>' +
-        '<p class="up">Rien ici. Le drop 04, si — 300 pièces par modèle, pas une de plus.</p>' +
+        '<p class="up">Rien ici. Le drop 04, si : 300 pièces par modèle, pas une de plus.</p>' +
         '<a class="btn btn--signal btn--block" href="collection.html">VOIR LE DROP 04 →</a>' +
         '<ul class="empty__list">' + C.products.slice(0, 4).map(function (p) {
-          return '<li><a href="produit.html?p=' + p.handle + '"><span>' + p.n + ' — ' + C.esc(p.name) + '</span><span>' + C.price(p.price) + '</span></a></li>';
+          return '<li><a href="produit.html?p=' + p.handle + '"><span>' + p.n + ' · ' + C.esc(p.name) + '</span><span>' + C.price(p.price) + '</span></a></li>';
         }).join('') + '</ul></div>';
       return;
     }
@@ -308,8 +308,8 @@
       '<p class="sum"><span>Livraison</span><span>' + (express ? 'EXPRESS OFFERTE' : free ? 'OFFERTE' : C.price(S.shipping)) + '</span></p>' +
       '<p class="sum sum--total"><span>Total TTC</span><span class="tnum">' + C.price(sub + (free ? 0 : S.shipping)) + '</span></p>' +
       '<p class="cutoff">' + (sh.sameDay ? 'COMMANDE AVANT <b>14:00</b> → EXPÉDIÉ AUJOURD’HUI' : 'EXPÉDIÉ ' + sh.shipLabel + ' → CHEZ TOI ' + sh.deliveryFull) + '</p>' +
-      '<button type="button" class="btn btn--signal btn--block" data-checkout>COMMANDER — ' + C.price(sub + (free ? 0 : S.shipping)) + '</button>' +
-      '<p class="demo-note">Maquette — projet conceptuel, Tetu Industries. Aucune commande n’est réelle.</p>';
+      '<button type="button" class="btn btn--signal btn--block" data-checkout>COMMANDER · ' + C.price(sub + (free ? 0 : S.shipping)) + '</button>' +
+      '<p class="demo-note">Maquette, projet conceptuel, Tetu Industries. Aucune commande n’est réelle.</p>';
   }
   C.openCart = function (returnTo) {
     renderDrawer();
@@ -345,7 +345,7 @@
   C.addToCart = function (h, size, color, qty, opener) {
     var p = C.byHandle(h);
     var added = Cart.add(h, size, color || p.colors[0], qty || 1);
-    if (!added) { C.toast('ÉPUISÉ', p.name + ' — ' + size); return 0; }
+    if (!added) { C.toast('ÉPUISÉ', p.name + ' · ' + size); return 0; }
     var label = p.name + (size !== 'TU' ? ' / ' + size : '') + (added < (qty || 1) ? ' (×' + added + ', STOCK MAX)' : (qty > 1 ? ' ×' + added : ''));
     C.toast('AJOUTÉ', label, { label: 'VOIR', fn: function () { C.openCart(opener); } });
     return added;
@@ -357,16 +357,16 @@
     if (p.drop) { // archive
       return '<article class="card card--archive ' + (opt.cls || '') + '" aria-label="' + C.esc(p.name) + ', drop ' + p.drop + ', épuisé">' +
         '<div class="card__media" aria-hidden="true" style="display:flex;flex-direction:column;justify-content:space-between;padding:16px">' +
-        '<span class="meta">DROP ' + p.drop + ' — ' + p.date + '</span><span class="typo-art">' + C.esc(p.name).replace(' ', '<br>') + '</span><span class="stamp" style="align-self:flex-start;color:var(--papier)">ÉPUISÉ</span></div>' +
+        '<span class="meta">DROP ' + p.drop + ' · ' + p.date + '</span><span class="typo-art">' + C.esc(p.name).replace(' ', '<br>') + '</span><span class="stamp" style="align-self:flex-start;color:var(--papier)">ÉPUISÉ</span></div>' +
         '<div class="card__body"><div class="card__row"><h3 class="card__name">' + C.esc(p.name) + '</h3><span class="card__price">' + C.price(p.price) + '</span></div>' +
         '<p class="card__stock"><span>' + p.material + '</span><span>000/300</span></p>' +
-        '<p class="meta" style="margin-top:auto">' + p.gone + ' — PAS DE RÉASSORT</p></div></article>';
+        '<p class="meta" style="margin-top:auto">' + p.gone + ' · PAS DE RÉASSORT</p></div></article>';
     }
     var total = C.stockTotal(p);
     var media = p.img
       ? '<a class="card__media" href="produit.html?p=' + p.handle + '" tabindex="-1" aria-hidden="true"><span class="card__num">' + p.n + '/' + C.pad(C.products.length) + '</span>' + (total / S.dropSize < 0.25 ? '<span class="card__tag card__tag--bleu">STOCK BAS</span>' : (p.badge ? '<span class="card__tag">' + p.badge + '</span>' : '')) +
         C.imgTag(p.img, p.alt, { pos: p.handle === 'veste-nuit' ? '50% 40%' : null, sizes: '(min-width:1024px) 25vw, 50vw' }) + '</a>'
-      : '<a class="card__media" href="produit.html?p=' + p.handle + '" tabindex="-1" aria-hidden="true"><span class="meta">' + p.n + ' — LOT DE 3</span><span class="typo-art">CHAUS&shy;SETTES <em>×3</em></span><span class="meta">COTON PEIGNÉ — CÔTES HAUTES</span></a>';
+      : '<a class="card__media" href="produit.html?p=' + p.handle + '" tabindex="-1" aria-hidden="true"><span class="meta">' + p.n + ' · LOT DE 3</span><span class="typo-art">CHAUS&shy;SETTES <em>×3</em></span><span class="meta">COTON PEIGNÉ · CÔTES HAUTES</span></a>';
     var sizes = p.sizes.map(function (s) {
       var left = C.stockLeft(p.handle, s);
       return '<button type="button" class="size" data-quick="' + p.handle + '" data-size="' + C.esc(s) + '"' + (left <= 0 ? ' disabled aria-label="' + s + ', épuisé"' : ' aria-label="Ajouter ' + C.esc(p.name) + ' taille ' + s + ' au panier"') + '>' + s + '</button>';
@@ -376,7 +376,7 @@
       '<div class="card__body"><div class="card__row"><h3 class="card__name"><a href="produit.html?p=' + p.handle + '">' + C.esc(p.name) + '</a></h3>' +
       '<span class="card__price">' + C.price(p.price) + unit + '</span></div>' +
       '<p class="card__stock"><span class="tnum" aria-label="' + total + ' pièces restantes sur ' + S.dropSize + '">' + C.pad(total, 3) + '/' + S.dropSize + '</span>' + C.ascii(total / S.dropSize, 10) + '</p>' +
-      '<div class="card__sizes"><span class="meta">AJOUT RAPIDE — 1 TAP' + (p.colors.length > 1 ? ' · ' + p.colors[0] : '') + '</span><div class="sizes" role="group" aria-label="Tailles ' + C.esc(p.name) + '">' + sizes + '</div></div>' +
+      '<div class="card__sizes"><span class="meta">AJOUT RAPIDE · 1 TAP' + (p.colors.length > 1 ? ' · ' + p.colors[0] : '') + '</span><div class="sizes" role="group" aria-label="Tailles ' + C.esc(p.name) + '">' + sizes + '</div></div>' +
       '</div></article>';
   };
   doc.addEventListener('click', function (e) {
@@ -521,7 +521,7 @@
       e.preventDefault();
       if (!C.isEmail(input.value)) {
         input.setAttribute('aria-invalid', 'true');
-        msg.textContent = 'E-MAIL INVALIDE — EXEMPLE' + NNBSP + ': TOI@MAIL.FR';
+        msg.textContent = 'E-MAIL INVALIDE · EXEMPLE' + NNBSP + ': TOI@MAIL.FR';
         input.focus(); return;
       }
       input.removeAttribute('aria-invalid');
@@ -579,7 +579,7 @@
         msg.classList.toggle('is-err', !ok); msg.classList.toggle('is-ok', ok);
         if (!ok) {
           input.setAttribute('aria-invalid', 'true');
-          msg.textContent = allowPhone ? 'FORMAT NON RECONNU — 06 12 34 56 78 OU TOI@MAIL.FR' : 'E-MAIL INVALIDE — EXEMPLE' + NNBSP + ': TOI@MAIL.FR';
+          msg.textContent = allowPhone ? 'FORMAT NON RECONNU · 06 12 34 56 78 OU TOI@MAIL.FR' : 'E-MAIL INVALIDE · EXEMPLE' + NNBSP + ': TOI@MAIL.FR';
           input.focus(); return;
         }
         input.removeAttribute('aria-invalid');

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CRAN/ — feuille de styles
+   CRAN/ · feuille de styles
    Brutalisme discipliné : grille visible (filets 2 px à 12 %), rayon 0, aucune ombre,
    aucun easing : 0 ms ou steps(4) sur 120 ms.
    ========================================================================== */
@@ -33,7 +33,7 @@
   --signal: #FF4D00;
   --beton: #8E8E88;
   --trame: #1C1C1C;
-  --bleu: #2236FF;            /* 2e accent brut, avec parcimonie — texte Papier dessus (≈ 6:1) */
+  --bleu: #2236FF;            /* 2e accent brut, avec parcimonie, texte Papier dessus (≈ 6:1) */
   --encre: #4A4A45;           /* méta sur Papier (≈ 8:1) */
   --line: rgba(242, 242, 238, .12);
   --line-strong: rgba(242, 242, 238, .28);
@@ -678,7 +678,7 @@ a.logo:hover b { color: var(--papier); }
 .acc__panel p + p { margin-top: 10px; }
 .acc__panel li { padding-left: 18px; position: relative; }
 .acc__panel li + li { margin-top: 6px; }
-.acc__panel li::before { content: '—'; position: absolute; left: 0; color: var(--beton); }
+.acc__panel li::before { content: '–'; position: absolute; left: 0; color: var(--beton); }
 .acc__panel strong { font-weight: 600; color: var(--signal); }
 .desc p { font-size: 15px; max-width: 52ch; }
 
@@ -719,7 +719,7 @@ a.logo:hover b { color: var(--papier); }
 
 
 /* ==========================================================================
-   Itération 2 — plus de couleur et de densité
+   Itération 2 · plus de couleur et de densité
    ========================================================================== */
 /* Blocs pleins Signal (texte Noir uniquement) */
 .sec-signal { background: var(--signal); color: var(--noir); }
@@ -810,7 +810,7 @@ a.logo:hover b { color: var(--papier); }
 }
 
 
-/* Bandeau maquette — discret, non sticky */
+/* Bandeau maquette, discret, non sticky */
 :root { --concept-h: 30px; }
 .concept-banner {
   margin: 0;

@@ -1,4 +1,4 @@
-/* Gazouille — fiche produit : un seul template pour tous les produits (?p=handle), thème par parfum */
+/* Gazouille, fiche produit : un seul template pour tous les produits (?p=handle), thème par parfum */
 (function () {
   'use strict';
   var GZ = window.GZ, A = window.GZapp, $ = A.$, $$ = A.$$, esc = A.esc;
@@ -8,7 +8,7 @@
   var body = document.body;
 
   if (!p) {
-    document.title = 'Goût introuvable — Gazouille';
+    document.title = 'Goût introuvable · Gazouille';
     main.innerHTML = '<section class="container lost"><p class="eyebrow">Erreur de recette</p><h1 class="display">Ce goût n’existe pas (encore).</h1>' +
       '<p>On a cherché partout, même au fond du frigo. Mais voici les quatre qui existent vraiment :</p><ul class="empty__chips">' +
       GZ.flavors.map(function (f) { return '<li><a class="chip chip--flavor" style="--c:' + f.color + '" href="produit.html?p=' + f.handle + '"><span class="dot" aria-hidden="true"></span>' + esc(f.name) + '</a></li>'; }).join('') + '</ul></section>';
@@ -23,7 +23,7 @@
   var fi = GZ.flavors.indexOf(p);
   body.style.setProperty('--band', fi >= 0 ? GZ.flavors[(fi + 1) % 4].color : '#FF5C8D');
   body.classList.add('theme-' + p.handle);
-  document.title = p.name + ' — ' + (p.type === 'flavor' ? 'boisson pétillante peu sucrée' : p.tagline.split('.')[0].toLowerCase()) + ' | Gazouille';
+  document.title = p.name + ' · ' + (p.type === 'flavor' ? 'boisson pétillante peu sucrée' : p.tagline.split('.')[0].toLowerCase()) + ' | Gazouille';
   var md = $('meta[name="description"]'); if (md) md.setAttribute('content', p.tagline + ' ' + (p.type === 'flavor' ? p.sugar + ' g de sucre par canette, sans édulcorant.' : ''));
 
   var isFlavor = p.type === 'flavor', isBox = p.type === 'box';
@@ -126,7 +126,7 @@
         '<div class="acc__panel" id="accp-' + a[0] + '" role="region" aria-labelledby="acc-' + a[0] + '" hidden><div class="acc__inner">' + a[2] + '</div></div></div>';
     }).join('') + '</div>';
   function commonConservation() {
-    return '<p>À conserver au frais et à l’abri de la lumière. Meilleure entre 4 et 6 °C — compte 2 h au frigo, ou 15 min au congélateur si l’apéro a commencé sans toi.</p><p>À consommer de préférence avant la date imprimée sous la canette (12 mois). Une fois ouverte, elle se boit dans la journée : les bulles n’attendent personne.</p><p><strong>Consigne :</strong> nos canettes sont en aluminium recyclé à 70 % et recyclables à l’infini. Pas encore de consigne pour les canettes en France : direction le bac jaune, sans les écraser — le tri optique les reconnaît mieux entières.</p>';
+    return '<p>À conserver au frais et à l’abri de la lumière. Meilleure entre 4 et 6 °C · compte 2 h au frigo, ou 15 min au congélateur si l’apéro a commencé sans toi.</p><p>À consommer de préférence avant la date imprimée sous la canette (12 mois). Une fois ouverte, elle se boit dans la journée : les bulles n’attendent personne.</p><p><strong>Consigne :</strong> nos canettes sont en aluminium recyclé à 70 % et recyclables à l’infini. Pas encore de consigne pour les canettes en France : direction le bac jaune, sans les écraser, le tri optique les reconnaît mieux entières.</p>';
   }
   function commonLivraison() {
     return '<p><strong>Livraison :</strong> 4,90 € en point relais ou à domicile, offerte dès 39 €. Commande passée avant 13 h un jour ouvré = expédiée le jour même, livrée le surlendemain.</p><p id="retours"><strong>Retours :</strong> pas convaincu ? On te rembourse ton premier pack, même entamé, dans les 30 jours. Écris-nous, on t’envoie une étiquette de retour prépayée.</p><p><strong>Abonnement :</strong> sans engagement. Tu changes de goût, décales ou annules en deux clics depuis ton compte, jusqu’à 3 jours avant l’envoi.</p>';
@@ -169,7 +169,7 @@
         '<button type="button" class="btn btn--sm" data-add data-handle="' + f.handle + '" data-pack="p12" aria-label="Ajouter ' + esc(f.name) + ', Pack 12, en un clic">' + A.icon('plus') + 'Ajouter</button></div></article>';
     }).join('') + '</div></section>';
   var revs = GZ.reviews.filter(function (r) { return r.flavor === p.handle; }).concat(GZ.reviews.filter(function (r) { return r.flavor !== p.handle; })).slice(0, 3);
-  var reviewsHTML = '<section class="pdp-reviews container" aria-labelledby="rev-t"><div class="sec-head"><h2 class="h2" id="rev-t">Avis — exemples fictifs</h2><p class="muted">Rédigés pour cette démo, ils ne proviennent pas de vrais clients.</p></div><div class="pdp-reviews__grid">' +
+  var reviewsHTML = '<section class="pdp-reviews container" aria-labelledby="rev-t"><div class="sec-head"><h2 class="h2" id="rev-t">Avis, exemples fictifs</h2><p class="muted">Rédigés pour cette démo, ils ne proviennent pas de vrais clients.</p></div><div class="pdp-reviews__grid">' +
     revs.map(function (r, i) {
       var f = GZ.get(r.flavor);
       return '<figure class="review review--static" data-reveal style="--rot:' + [-1.5, 1, -0.8][i] + 'deg;--c:' + f.color + ';--i:' + i + '"><div class="review__stars" aria-label="Note d’exemple : 5 sur 5">★★★★★</div><blockquote>« ' + esc(r.text) + ' »</blockquote><figcaption><span class="review__name">' + esc(r.name) + '</span><span class="review__fav"><span class="dot" aria-hidden="true"></span>Fan de ' + esc(f.short) + '</span></figcaption></figure>';

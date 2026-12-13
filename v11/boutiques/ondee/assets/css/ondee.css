@@ -1,5 +1,5 @@
 /* =========================================================================
-   Ondée — feuille de style
+   Ondée, feuille de style
    DA : lait d'avoine, galets arrondis, arches, blobs qui respirent.
    Mouvement : cubic-bezier(.22,1,.36,1), 600–900 ms, effet de souffle.
    ========================================================================= */
@@ -993,7 +993,7 @@ main:focus { outline: none; }
 .notfound__ctas { display: flex; justify-content: center; align-items: center; gap: 16px 28px; flex-wrap: wrap; margin-top: 32px; }
 
 /* =========================================================================
-   ITÉRATION 2 — couleur, densité, vie
+   ITÉRATION 2 · couleur, densité, vie
    Palette enrichie : rose poudré saturé, terracotta profonde, sauge profonde,
    bleu eau (clair + profond), sable d'avoine. Tous les couples texte/fond ≥ AA.
    ========================================================================= */
@@ -1513,7 +1513,7 @@ a.tile:hover .tile__link .ico { transform: translateX(4px); }
   .hero__stamp, .hero__pebble2, .hero__pebble3 { animation: none !important; }
 }
 
-/* itération 2 — corrections après revue des captures */
+/* itération 2 · corrections après revue des captures */
 .quiz { color: var(--mousse); }
 .quiz .quiz__legend { color: var(--mousse); }
 .diag { background: var(--sable-l); padding-top: 0; }

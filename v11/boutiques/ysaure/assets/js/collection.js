@@ -1,4 +1,4 @@
-/* YSAURE — collection : filtres, tri, grille 2/3 colonnes, ajout rapide */
+/* YSAURE · collection : filtres, tri, grille 2/3 colonnes, ajout rapide */
 (function () {
   'use strict';
   var Y = window.YS, $ = Y.$, $$ = Y.$$, D = Y.D;
@@ -77,7 +77,7 @@
   }
   function renderChips() {
     var c = activeChips(), el = $('#chips'), badge = $('#f-badge');
-    el.innerHTML = c.map(function (x) { return '<button type="button" class="chip" data-k="' + x.k + '" data-v="' + x.v + '">' + x.l + Y.ICON.xs + '<span class="sr-only"> — retirer ce filtre</span></button>'; }).join('') +
+    el.innerHTML = c.map(function (x) { return '<button type="button" class="chip" data-k="' + x.k + '" data-v="' + x.v + '">' + x.l + Y.ICON.xs + '<span class="sr-only"> · retirer ce filtre</span></button>'; }).join('') +
       (c.length > 1 ? '<button type="button" class="text-btn" data-clear>Tout effacer</button>' : '');
     badge.hidden = !c.length; badge.textContent = c.length;
   }
@@ -124,8 +124,8 @@
     syncPills();
     var t = { bague: ['Les <em>bagues</em>', 'Bagues'], oreilles: ['Les <em>oreilles</em>', 'Boucles d’oreilles'], cou: ['Les <em>colliers</em>', 'Colliers'], poignet: ['Les <em>bracelets</em>', 'Bracelets'], ecrin: ['Les <em>écrins</em>', 'Écrins'] };
     var h = $('#plp-title .ln > span'), cur = $('#crumb-cur');
-    if (state.types.length === 1 && t[state.types[0]]) { h.innerHTML = t[state.types[0]][0]; cur.textContent = t[state.types[0]][1]; document.title = t[state.types[0]][1] + ' — Ysaure, joaillerie fine'; }
-    else { h.innerHTML = 'La <em>collection</em>'; cur.textContent = 'Collection'; document.title = 'La collection — Ysaure, joaillerie fine'; }
+    if (state.types.length === 1 && t[state.types[0]]) { h.innerHTML = t[state.types[0]][0]; cur.textContent = t[state.types[0]][1]; document.title = t[state.types[0]][1] + ' · Ysaure, joaillerie fine'; }
+    else { h.innerHTML = 'La <em>collection</em>'; cur.textContent = 'Collection'; document.title = 'La collection · Ysaure, joaillerie fine'; }
   }
   function writeURL() {
     var p = new URLSearchParams();

@@ -1,4 +1,4 @@
-/* Gazouille — collection : filtres en chips, tri, synchronisation d'URL, tuile éditoriale */
+/* Gazouille, collection : filtres en chips, tri, synchronisation d'URL, tuile éditoriale */
 (function () {
   'use strict';
   var GZ = window.GZ, A = window.GZapp, $ = A.$, $$ = A.$$, esc = A.esc;

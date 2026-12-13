@@ -1,4 +1,4 @@
-/* YSAURE — fiche produit (un seul gabarit, ?p=handle, comme un template Liquid) */
+/* YSAURE · fiche produit (un seul gabarit, ?p=handle, comme un template Liquid) */
 (function () {
   'use strict';
   var Y = window.YS, $ = Y.$, $$ = Y.$$, D = Y.D, ICON = Y.ICON;
@@ -8,7 +8,7 @@
   if (!p) {
     rootEl.innerHTML = '<div class="wrap notfound"><p class="label muted">Pièce introuvable</p><h1 class="h1">Cette pièce n’existe <em>pas</em>.</h1><p>Le lien est peut-être incomplet. Toutes nos pièces sont dans la collection.</p><div><a class="btn" href="collection.html">Voir la collection ' + ICON.arrow + '</a></div></div>';
     rootEl.setAttribute('aria-busy', 'false');
-    document.title = 'Pièce introuvable — Ysaure';
+    document.title = 'Pièce introuvable · Ysaure';
     return;
   }
 
@@ -26,9 +26,9 @@
     if (g.kind === 'image') return Y.imgTag({ base: g.src, widths: g.w, ratio: g.ratio, alt: g.alt, sizes: sizes, eager: i === 0 });
     if (g.kind === 'flat') {
       var src = g.src === 'hero' ? { base: 'hero', w: [800, 1280, 1920], r: [1920, 1080] } : { base: 'flatlay', w: [800, 1024], r: [1024, 1024] };
-      return Y.imgTag({ base: src.base, widths: src.w, ratio: src.r, alt: p.name + ' — ' + g.label.toLowerCase(), sizes: '(max-width: 960px) 200vw, 120vw', style: 'object-position:' + g.pos + ';transform:scale(' + g.zoom + ');transform-origin:' + g.pos });
+      return Y.imgTag({ base: src.base, widths: src.w, ratio: src.r, alt: p.name + ' · ' + g.label.toLowerCase(), sizes: '(max-width: 960px) 200vw, 120vw', style: 'object-position:' + g.pos + ';transform:scale(' + g.zoom + ');transform-origin:' + g.pos });
     }
-    var alt = g.kind === 'macro' ? p.name + ', vue rapprochée — ' + g.label.toLowerCase() : g.kind === 'scale' ? p.name + ' avec une règle graduée en millimètres pour l’échelle' : p.img.alt;
+    var alt = g.kind === 'macro' ? p.name + ', vue rapprochée · ' + g.label.toLowerCase() : g.kind === 'scale' ? p.name + ' avec une règle graduée en millimètres pour l’échelle' : p.img.alt;
     var style = g.kind === 'macro' ? 'transform:scale(' + g.zoom + ');transform-origin:' + g.pos : '';
     var img = Y.imgTag({ base: p.img.base, widths: p.img.w, ratio: p.img.ratio, alt: alt, sizes: sizes, eager: i === 0, style: style });
     if (g.kind === 'scale') img += rulerSVG(g.mm);
@@ -65,7 +65,7 @@
     var g = p.gallery;
     var html = '<div class="wrap pdp"><div class="grid pdp__in">' +
       '<section class="gallery" aria-label="Images de ' + p.name + '"><div class="gallery__track" id="g-track">' +
-      g.map(function (it, i) { return '<button type="button" class="gallery__item" data-i="' + i + '" data-cursor="Zoom" aria-label="Agrandir l’image ' + (i + 1) + ' sur ' + g.length + '\u202F: ' + it.label + '">' + galleryImg(it, i) + '<span class="tag label">' + (i + 1) + ' / ' + g.length + ' — ' + it.label + '</span></button>'; }).join('') +
+      g.map(function (it, i) { return '<button type="button" class="gallery__item" data-i="' + i + '" data-cursor="Zoom" aria-label="Agrandir l’image ' + (i + 1) + ' sur ' + g.length + '\u202F: ' + it.label + '">' + galleryImg(it, i) + '<span class="tag label">' + (i + 1) + ' / ' + g.length + ' · ' + it.label + '</span></button>'; }).join('') +
       '</div><p class="gallery__count label" aria-hidden="true"><span id="g-cur">1</span> / ' + g.length + '</p><div class="gallery__dots" aria-hidden="true"><span id="g-bar" style="width:' + (100 / g.length) + '%"></span></div></section>' +
       '<div class="buy" id="buy">' +
       '<nav aria-label="Fil d’Ariane"><ol class="crumbs"><li><a href="index.html">Accueil</a></li><li><a href="collection.html?type=' + p.type + '">' + p.typeLabel + (p.type === 'ecrin' ? 's' : 's').replace('ss', 's') + '</a></li><li aria-current="page">' + p.name + '</li></ol></nav>' +
@@ -89,7 +89,7 @@
       assureHTML() + savoirHTML() + withHTML();
     rootEl.innerHTML = html;
     rootEl.setAttribute('aria-busy', 'false');
-    document.title = p.name + ' — ' + Y.money(Y.minPrice(p)).replace(/\s/g, ' ') + ' · Ysaure, joaillerie fine';
+    document.title = p.name + ' · ' + Y.money(Y.minPrice(p)).replace(/\s/g, ' ') + ' · Ysaure, joaillerie fine';
     var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', p.name + ' en or 18 carats recyclé, fabriqué à Paris. ' + p.short.replace(/&nbsp;/g, '\u00A0').replace(/&#8239;/g, '\u202F').replace(/<[^>]+>/g, ''));
     update();
     bind();
@@ -97,7 +97,7 @@
   }
   function engraveHTML() {
     return '<div class="engrave"><div class="engrave__row"><div>' +
-      '<label class="check"><input type="checkbox" id="eng-on"><span>Ajouter une gravure <span class="muted">— offerte</span></span></label>' +
+      '<label class="check"><input type="checkbox" id="eng-on"><span>Ajouter une gravure <span class="muted">· offerte</span></span></label>' +
       '<div class="engrave__field" id="eng-field"><div><label class="sr-only" for="eng-text">Texte de la gravure, 12 caractères maximum</label>' +
       '<input type="text" id="eng-text" maxlength="12" placeholder="C. · 12.06.26" autocomplete="off" tabindex="-1" aria-describedby="eng-help">' +
       '<small id="eng-help"><span>Gravé à la main, à l’intérieur</span><span><span id="eng-c">0</span>/12</span></small></div></div></div>' +
@@ -141,7 +141,7 @@
       'bague-ecume': [['La perle n’est pas ronde. C’est précisément ce que je cherchais.', 'Inès M.', 'Or jaune, T. 52'], ['On m’a envoyé deux photos de perles avant de monter la bague. Rare.', 'Sophie L.', 'Or blanc, T. 54']],
       'chevaliere-heritage': [['La gravure est profonde, nette, faite à la main. Elle vieillira bien.', 'Thomas B.', 'T. 60']]
     }[p.handle] || [['Emballage sobre, pièce plus belle encore en vrai. Livrée en avance.', 'Claire V.', p.name], ['Le service après-vente a raccourci la chaîne sans frais, en quatre jours.', 'Marc T.', p.name]];
-    return '<section class="pdp-reviews wrap" aria-labelledby="rv-t"><div class="grid pdp-reviews__in"><div class="pdp-reviews__head"><p class="eyebrow label">Avis — exemples fictifs</p><h2 class="h3" id="rv-t">Ce qu’on en dit <em>(fictif)</em></h2><p class="muted" style="margin-top:14px;font-size:14px">Avis rédigés pour la démonstration&#8239;: ils ne proviennent pas de clients réels.</p></div>' +
+    return '<section class="pdp-reviews wrap" aria-labelledby="rv-t"><div class="grid pdp-reviews__in"><div class="pdp-reviews__head"><p class="eyebrow label">Avis, exemples fictifs</p><h2 class="h3" id="rv-t">Ce qu’on en dit <em>(fictif)</em></h2><p class="muted" style="margin-top:14px;font-size:14px">Avis rédigés pour la démonstration&#8239;: ils ne proviennent pas de clients réels.</p></div>' +
       '<div class="pdp-reviews__list">' + R.map(function (r) { return '<figure class="pdp-review"><blockquote><p>«&#8239;' + r[0] + '&#8239;»</p></blockquote><figcaption><span>' + r[1] + '</span><span>' + r[2] + '</span></figcaption></figure>'; }).join('') + '</div></div></section>';
   }
 
@@ -159,7 +159,7 @@
     $('#atc-price').textContent = Y.money(total);
     $('#b-qty').textContent = qty;
     var l = lead();
-    $('#b-make').textContent = l === 'stock' ? 'En stock à l’atelier — expédié sous 24 h ouvrées' : 'Fabriqué à la commande — expédié sous 3 semaines';
+    $('#b-make').textContent = l === 'stock' ? 'En stock à l’atelier, expédié sous 24 h ouvrées' : 'Fabriqué à la commande, expédié sous 3 semaines';
     var e = Y.estimateText(l);
     $('#b-eta').innerHTML = '<strong>' + e.lead + '</strong> → livraison estimée ' + e.range + '.';
     p.options.forEach(function (o) { var s = $('[data-sel="' + o.key + '"]'); if (s) s.textContent = sel[o.key] ? Y.optLabel(o.key, sel[o.key]) : ''; });
@@ -281,7 +281,7 @@
   function showLb(i) {
     lbi = (i + p.gallery.length) % p.gallery.length;
     $('#lb-fig').innerHTML = galleryImg(p.gallery[lbi], 1, true);
-    $('#lb-count').textContent = (lbi + 1) + ' / ' + p.gallery.length + ' — ' + p.gallery[lbi].label;
+    $('#lb-count').textContent = (lbi + 1) + ' / ' + p.gallery.length + ' · ' + p.gallery[lbi].label;
   }
   function openLb(i, trigger) { showLb(i); Y.openLayer(lb, { returnTo: trigger, focus: '.close-x' }); }
   $('#lb-prev').addEventListener('click', function () { showLb(lbi - 1); });

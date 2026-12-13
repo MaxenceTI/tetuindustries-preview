@@ -1,4 +1,4 @@
-/* Ondée — socle JS : formatage, panier, tiroir, modales, toasts, newsletter, menu, révélations.
+/* Ondée, socle JS : formatage, panier, tiroir, modales, toasts, newsletter, menu, révélations.
    Vanilla, sans dépendance. Fonctionne en file:// comme en http. */
 (function () {
   'use strict';
@@ -251,7 +251,7 @@
         '<div class="modal__drop" aria-hidden="true">' + I.drop + '</div>' +
         '<h2 id="demo-title" class="modal__title">Démo : aucun paiement</h2>' +
         '<p id="demo-desc">Ondée est une boutique de démonstration. Aucune commande n’est enregistrée, aucun paiement n’est effectué et rien ne vous sera expédié.</p>' +
-        '<p class="modal__small">Maquette — projet conceptuel, Tetu Industries.</p>' +
+        '<p class="modal__small">Maquette, projet conceptuel, Tetu Industries.</p>' +
         '<button type="button" class="btn btn--primary" data-close data-autofocus>Continuer la visite</button>' +
       '</div>' +
       '<div class="toasts" aria-live="polite" aria-atomic="false"></div>';
@@ -274,7 +274,7 @@
     var msg;
     if (sub >= GIFT_TIER) msg = '<strong>Tout est offert</strong> : la livraison et une Brume Ondée format voyage (30 ml).';
     else if (sub >= FREE_SHIP) msg = '<strong>Livraison offerte.</strong> Plus que ' + money(GIFT_TIER - sub) + ' pour une brume format voyage.';
-    else msg = 'Livraison offerte dès 60' + NNBSP + '€ — plus que <strong>' + money(FREE_SHIP - sub) + '</strong>.';
+    else msg = 'Livraison offerte dès 60' + NNBSP + '€ · plus que <strong>' + money(FREE_SHIP - sub) + '</strong>.';
     return '<div class="gauge" data-reached="' + (sub >= FREE_SHIP ? (sub >= GIFT_TIER ? 2 : 1) : 0) + '">' +
       '<p class="gauge__msg" aria-live="polite">' + msg + '</p>' +
       '<div class="gauge__track" role="progressbar" aria-label="Progression vers la livraison offerte" aria-valuemin="0" aria-valuemax="90" aria-valuenow="' + Math.round(Math.min(sub, GIFT_TIER) / 100) + '" aria-valuetext="' + money(Math.min(sub, GIFT_TIER)) + ' sur 90 €">' +
@@ -312,7 +312,7 @@
               '<button type="button" class="icon-btn icon-btn--soft" data-add="' + p.handle + '" data-variant="' + v.id + '" aria-label="Ajouter ' + esc(p.name) + ' au panier">' + I.plus + '</button></li>';
           }).join('') + '</ul>' +
         '</div>';
-      foot.innerHTML = '<p class="demo-note">Maquette — projet conceptuel, Tetu Industries. Boutique de démonstration, marque fictive.</p>';
+      foot.innerHTML = '<p class="demo-note">Maquette, projet conceptuel, Tetu Industries. Boutique de démonstration, marque fictive.</p>';
       return;
     }
     var lines = Cart.items.map(function (i) {
@@ -354,7 +354,7 @@
       '<div class="foot__row"><span>Sous-total</span><strong>' + money(sub) + '</strong></div>' +
       '<div class="foot__row foot__row--muted"><span>Livraison</span><span>' + (sub >= FREE_SHIP ? 'Offerte' : money(SHIPPING) + ' · offerte dès 60' + NNBSP + '€') + '</span></div>' +
       '<button type="button" class="btn btn--primary btn--block" data-checkout>Commander · ' + money(sub + (sub >= FREE_SHIP ? 0 : SHIPPING)) + '</button>' +
-      '<p class="demo-note">Maquette — projet conceptuel, Tetu Industries. Démo : aucune commande réelle.</p>';
+      '<p class="demo-note">Maquette, projet conceptuel, Tetu Industries. Démo : aucune commande réelle.</p>';
   }
 
   function waveSvg() {
@@ -506,7 +506,7 @@
             '<div class="field"><input id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.fr" required aria-describedby="nl-hint nl-err" data-autofocus>' +
             '<button type="submit" class="btn btn--primary">Recevoir le guide</button></div>' +
             '<p class="field__err" id="nl-err" role="alert"></p>' +
-            '<p class="modal__small" id="nl-hint">Inscription simulée — aucune donnée n’est envoyée. Maquette — projet conceptuel, Tetu Industries.</p>' +
+            '<p class="modal__small" id="nl-hint">Inscription simulée : aucune donnée n’est envoyée. Maquette, projet conceptuel, Tetu Industries.</p>' +
           '</form>' +
         '</div>' +
       '</div>';
@@ -528,7 +528,7 @@
       var success = '<div class="nl-success" tabindex="-1">' +
         '<span class="nl-success__ico" aria-hidden="true">' + I.check + '</span>' +
         '<p class="nl-success__title">C’est noté, merci.</p>' +
-        '<p>Votre code de bienvenue : <span class="code">ONDEE10</span> <span class="muted">(fictif)</span>. Le guide arriverait dans votre boîte d’ici quelques minutes — si cette boutique existait.</p>' +
+        '<p>Votre code de bienvenue : <span class="code">ONDEE10</span> <span class="muted">(fictif)</span>. Le guide arriverait dans votre boîte d’ici quelques minutes, si cette boutique existait.</p>' +
         '</div>';
       var host = form.closest('[data-nl-body]') || form;
       host.innerHTML = success + (host.closest('.modal') ? '<button type="button" class="btn btn--ghost" data-close>Reprendre la visite</button>' : '');

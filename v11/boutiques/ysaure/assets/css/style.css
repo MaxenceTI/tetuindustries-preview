@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YSAURE — joaillerie fine · feuille de style unique
+   YSAURE · joaillerie fine · feuille de style unique
    DA : ivoire / encre, Bodoni Moda + Hanken Grotesk, rayon 0, filets 1 px,
    mouvement lent ease-out-expo.
    ========================================================================== */
@@ -241,7 +241,7 @@ table { border-collapse: collapse; }
   .card:hover .quick, .card:focus-within .quick, .quick.is-sticky { opacity: 1; transform: none; }
 }
 
-/* Produits phares — grille décalée */
+/* Produits phares, grille décalée */
 .featured__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; margin-bottom: clamp(48px, 7vw, 96px); }
 .featured__head .h2 { grid-column: 1 / span 7; }
 .featured__head .featured__aside { grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
@@ -673,7 +673,7 @@ table { border-collapse: collapse; }
 .engrave__preview text { font-family: var(--serif); font-style: italic; font-size: 10.5px; fill: #6B5530; }
 .buy__actions { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-top: 28px; }
 .buy__actions .btn { min-height: 54px; padding: 0 18px; letter-spacing: .1em; white-space: nowrap; }
-.btn .btn__price::before { content: '—'; margin: 0 10px; opacity: .6; }
+.btn .btn__price::before { content: '–'; margin: 0 10px; opacity: .6; }
 .delivery { margin-top: 24px; border-top: 1px solid var(--rule); }
 .delivery__row { display: grid; grid-template-columns: 22px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 14.5px; line-height: 1.5; }
 .delivery__row svg { width: 20px; height: 20px; stroke: var(--ink); stroke-width: 1; fill: none; margin-top: 1px; }
@@ -921,7 +921,7 @@ table { border-collapse: collapse; }
 }
 
 /* ==========================================================================
-   ITÉRATION 2 — couleur, densité, chaleur
+   ITÉRATION 2 · couleur, densité, chaleur
    Palette enrichie : émeraude profond + oxblood, l’or passe en accent actif.
    ========================================================================== */
 :root {
@@ -1269,7 +1269,7 @@ table { border-collapse: collapse; }
 @media (max-width: 760px) { .nl__scrim { background: rgba(22,19,15,.45); } }
 
 
-/* Bandeau maquette — discret */
+/* Bandeau maquette, discret */
 .concept-banner {
   margin: 0;
   padding: 6px 16px;

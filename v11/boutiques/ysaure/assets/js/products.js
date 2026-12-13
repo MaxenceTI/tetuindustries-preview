@@ -1,4 +1,4 @@
-/* Ysaure — catalogue (équivalent products.json, chargé en <script> pour fonctionner aussi en file://) */
+/* Ysaure, catalogue (équivalent products.json, chargé en <script> pour fonctionner aussi en file://) */
 window.YSAURE_DATA = (function () {
   var IMG = 'assets/img/';
   var SHARED_ACC = {
@@ -111,12 +111,12 @@ window.YSAURE_DATA = (function () {
       added: '2026-03-12', rank: 5, lead: 'made',
       tagline: 'Un plateau ovale, des initiales, et rien de plus.',
       short: 'Chevalière plateau ovale, gravure d’initiales offerte.',
-      img: { placeholder: true, phLabel: 'Packshot à venir', phNote: 'Visuel demandé — pas de packshot dédié pour cette pièce.', alt: 'Chevalière Héritage — packshot à venir' },
+      img: { placeholder: true, phLabel: 'Packshot à venir', phNote: 'Visuel demandé, pas de packshot dédié pour cette pièce.', alt: 'Chevalière Héritage, packshot à venir' },
       hover: '50% 50%',
       gallery: [
         { kind: 'placeholder', label: 'Packshot à venir', note: 'Aucun packshot dédié n’a encore été produit pour cette pièce.' },
-        { kind: 'image', src: 'p-chevaliere', w: [504], ratio: [504, 672], label: 'À l’atelier', alt: 'Chevalière en cours de limage sur l’établi — vue d’atelier, non contractuelle' },
-        { kind: 'image', src: 'p-chevaliere-flat', w: [270], ratio: [270, 360], label: 'Composition', alt: 'Recadrage d’une composition d’atelier — visuel non contractuel' }
+        { kind: 'image', src: 'p-chevaliere', w: [504], ratio: [504, 672], label: 'À l’atelier', alt: 'Chevalière en cours de limage sur l’établi, vue d’atelier, non contractuelle' },
+        { kind: 'image', src: 'p-chevaliere-flat', w: [270], ratio: [270, 360], label: 'Composition', alt: 'Recadrage d’une composition d’atelier, visuel non contractuel' }
       ],
       options: [
         { name: 'Métal', key: 'metal', type: 'metal', values: ['Or jaune'] },
@@ -135,7 +135,7 @@ window.YSAURE_DATA = (function () {
       added: '2026-08-28', rank: 6, lead: 'made',
       tagline: 'Onze palmes ciselées, articulées une à une.',
       short: 'Maille palmier souple, fermoir mousqueton poinçonné.',
-      img: { placeholder: true, phLabel: 'Packshot à venir', phNote: 'Visuel demandé — pas de packshot dédié pour cette pièce.', alt: 'Bracelet Maille fine — packshot à venir' },
+      img: { placeholder: true, phLabel: 'Packshot à venir', phNote: 'Visuel demandé, pas de packshot dédié pour cette pièce.', alt: 'Bracelet Maille fine, packshot à venir' },
       hover: '50% 50%',
       gallery: [
         { kind: 'placeholder', label: 'Packshot à venir', note: 'Aucun packshot dédié n’a encore été produit pour cette pièce.' },

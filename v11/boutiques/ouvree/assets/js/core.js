@@ -1,4 +1,4 @@
-/* Ouvrée — noyau : panier, navigation, motion, formulaires, vidéo */
+/* Ouvrée, noyau : panier, navigation, motion, formulaires, vidéo */
 (function (w, d) {
   'use strict';
   var KEY = 'tetu:cart:ouvree';
@@ -37,7 +37,7 @@
     storeSet(cart);
     bump();
     renderCart();
-    toast(O.byHandle(handle).name + ' — ajouté au panier (démo).');
+    toast(O.byHandle(handle).name + ', ajouté au panier (démo).');
   }
   function setQty(key, qty) {
     if (qty <= 0) cart = cart.filter(function (i) { return i.key !== key; });
@@ -67,7 +67,7 @@
   function shipMsg(sub) {
     var S = O.DATA.SHIP;
     if (sub >= S.freeFrom) return 'Livraison offerte.';
-    return 'Livraison 6,90' + O.DATA.NB + '€ — plus que <strong>' + O.money(S.freeFrom - sub) + '</strong> pour l’offre.';
+    return 'Livraison 6,90' + O.DATA.NB + '€ · plus que <strong>' + O.money(S.freeFrom - sub) + '</strong> pour l’offre.';
   }
 
   function renderCart() {
@@ -80,7 +80,7 @@
     });
     $$('[data-cart-ship]').forEach(function (el) { el.innerHTML = cart.length ? shipMsg(sub) : ''; });
     $$('[data-cart-sub]').forEach(function (el) { el.textContent = O.money(sub); });
-    $$('[data-cart-fee]').forEach(function (el) { el.textContent = !cart.length ? '—' : (ship ? O.money(ship) : 'offerte'); });
+    $$('[data-cart-fee]').forEach(function (el) { el.textContent = !cart.length ? '–' : (ship ? O.money(ship) : 'offerte'); });
     $$('[data-cart-total]').forEach(function (el) { el.textContent = O.money(sub + ship); });
     $$('[data-checkout]').forEach(function (el) { el.disabled = !cart.length; el.setAttribute('aria-disabled', cart.length ? 'false' : 'true'); });
   }
@@ -233,7 +233,7 @@
       });
       if (!hits.length) { out.innerHTML = '<p>Aucun résultat pour « ' + O.esc(input.value) + ' ».</p>'; return; }
       out.innerHTML = '<ul>' + hits.map(function (p) {
-        return '<li><a href="produit.html?p=' + p.handle + '">' + O.esc(p.name) + ' — ' + O.money(p.price) + '</a></li>';
+        return '<li><a href="produit.html?p=' + p.handle + '">' + O.esc(p.name) + ' · ' + O.money(p.price) + '</a></li>';
       }).join('') + '</ul>';
     }
     input.addEventListener('input', run);

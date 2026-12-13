@@ -1,4 +1,4 @@
-/* Ouvrée — données de la maquette (marque fictive) */
+/* Ouvrée, données de la maquette (marque fictive) */
 (function (w) {
   'use strict';
   var NN = '\u202f';

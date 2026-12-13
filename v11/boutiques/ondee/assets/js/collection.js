@@ -1,4 +1,4 @@
-/* Ondée — collection : filtres à facettes, tri, chips de besoins, tiroir de filtres. */
+/* Ondée, collection : filtres à facettes, tri, chips de besoins, tiroir de filtres. */
 (function () {
   'use strict';
   var O = window.Ondee, $ = O.$, $$ = O.$$, NN = O.NNBSP;
@@ -105,7 +105,7 @@
     GROUPS.forEach(function (g) { state[g.key].forEach(function (v) { items.push({ g: g.key, v: v, label: g.labels ? g.labels[v] : v }); }); });
     activeEl.hidden = !items.length;
     activeEl.innerHTML = items.map(function (it) {
-      return '<button type="button" class="active-chip" data-unset="' + it.g + '" data-val="' + it.v + '">' + it.label + O.I.close + '<span class="sr-only"> — retirer ce filtre</span></button>';
+      return '<button type="button" class="active-chip" data-unset="' + it.g + '" data-val="' + it.v + '">' + it.label + O.I.close + '<span class="sr-only"> · retirer ce filtre</span></button>';
     }).join('') + (items.length ? '<button type="button" class="link-plain" data-clear>Tout effacer</button>' : '');
   }
   function renderGroups() {

@@ -1,4 +1,4 @@
-/* Ouvrée — collection : filtres, cartes, état vide */
+/* Ouvrée, collection : filtres, cartes, état vide */
 (function (w, d) {
   'use strict';
   var O = w.Ouvree;
