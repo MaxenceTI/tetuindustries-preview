@@ -1,0 +1,216 @@
+/* =========================================================================
+   Tournette : comportements communs
+   En-tête, menu mobile, panier en tiroir, cartes d'atelier, apparitions.
+   ========================================================================= */
+(function () {
+  'use strict';
+  var T = window.TRN;
+  var doc = document;
+  function $(s, r) { return (r || doc).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
+  T.$ = $; T.$$ = $$;
+
+  /* ---------- Dessins et pictogrammes posés dans le HTML ---------- */
+  $$('[data-dessin]').forEach(function (el) { el.innerHTML = T.dessin(el.getAttribute('data-dessin')); });
+  $$('[data-picto]').forEach(function (el) { el.insertAdjacentHTML('beforeend', T.picto(el.getAttribute('data-picto'))); });
+
+  /* ---------- Bandeau, navigation, année ---------- */
+  var annonce = $('[data-annonce]');
+  if (annonce) annonce.textContent = 'Les créneaux ' + T.deMois(T.FIN.getMonth()) + ' sont ouverts.';
+  var page = doc.body.getAttribute('data-page');
+  $$('.nav a, .menu__liens a').forEach(function (a) { if (a.getAttribute('data-nav') === page) a.setAttribute('aria-current', 'page'); });
+  $$('[data-annee]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- Jauge de places ---------- */
+  T.jauge = function (cap, reste) {
+    var s = '<span class="jauge" aria-hidden="true">';
+    for (var i = 0; i < cap; i++) s += '<i' + (i >= cap - reste ? ' class="libre"' : '') + '></i>';
+    return s + '</span>';
+  };
+  T.placesTxt = function (a, reste) {
+    return reste + ' ' + (a.unite === 'personne' ? (reste > 1 ? 'places' : 'place') : (reste > 1 ? a.unites : a.unite)) + ' sur ' + a.places;
+  };
+  T.lienAtelier = function (a, c) {
+    return 'produit.html?a=' + a.id + (c ? '&d=' + c.date + '&h=' + c.h.replace(':', '') : '');
+  };
+
+  /* ---------- Carte d'atelier ---------- */
+  T.carte = function (a, options) {
+    var c = T.prochain(a, options);
+    var bas;
+    if (c) {
+      var r = T.reste(c);
+      var u = a.unite === 'personne' ? 'place' : a.unite;
+      bas = '<strong>' + T.quand(a, c.date, c.h, true) + ', ' + T.heure(T.minutes(c.h)) + '</strong>' +
+        (r <= 3 ? '<em>' + (r === 1 ? (u === 'place' ? 'Dernière place' : 'Dernier ' + u) : 'Plus que ' + r + ' ' + u + 's') + '</em>' : '<span>' + r + ' ' + u + 's sur ' + a.places + '</span>');
+    } else {
+      bas = '<strong>Complet pour le moment</strong><span>Liste d’attente ouverte</span>';
+    }
+    return '<article class="carte">' +
+      '<div class="carte__image teinte-' + a.teinte + '">' + T.dessin(a.illu) + '<span class="carte__prix">' + T.euros(a.prix) + '</span></div>' +
+      '<div class="carte__corps">' +
+        '<p class="etiquettes"><span class="etiquette etiquette--plein">' + T.niveauTxt(a) + '</span><span class="etiquette">' + T.picto('horloge') + T.dureeTxt(a) + '</span></p>' +
+        '<h3><a href="' + T.lienAtelier(a, c) + '">' + T.nomHTML(a) + '</a></h3>' +
+        '<p class="carte__txt">' + a.accroche + '</p>' +
+        '<div class="carte__prochain"><p class="carte__prochain-in">' + T.picto('agenda') + '<span><small>Prochain créneau</small>' + bas + '</span></p></div>' +
+      '</div></article>';
+  };
+
+  /* ---------- Panneaux (panier, menu) ---------- */
+  doc.body.insertAdjacentHTML('beforeend',
+    '<div class="voile" data-fermer></div>' +
+    '<aside class="tiroir" id="panier" role="dialog" aria-modal="true" aria-labelledby="panier-titre" inert>' +
+      '<div class="tiroir__tete"><h2 id="panier-titre">Votre panier</h2><button type="button" class="rond" data-fermer aria-label="Fermer le panier">' + T.picto('croix') + '</button></div>' +
+      '<div class="tiroir__corps" data-panier-corps></div>' +
+      '<div class="tiroir__pied" data-panier-pied></div>' +
+    '</aside>' +
+    '<aside class="tiroir" id="menu-mobile" role="dialog" aria-modal="true" aria-labelledby="menu-titre" inert>' +
+      '<div class="tiroir__tete"><h2 id="menu-titre">Menu</h2><button type="button" class="rond" data-fermer aria-label="Fermer le menu">' + T.picto('croix') + '</button></div>' +
+      '<div class="tiroir__corps"><nav class="menu__liens" aria-label="Navigation mobile">' +
+        '<a href="collection.html" data-nav="collection">Les ateliers' + T.picto('fleche') + '</a>' +
+        '<a href="bon-cadeau.html" data-nav="bon">Bon cadeau' + T.picto('fleche') + '</a>' +
+        '<a href="index.html#atelier">L’atelier' + T.picto('fleche') + '</a>' +
+        '<a href="index.html#pratique">Infos pratiques' + T.picto('fleche') + '</a>' +
+      '</nav><p class="menu__adresse">Atelier Tournette, 8 impasse des Grès, Lyon 4e.<br>Du mardi au dimanche. Fermé le lundi.</p></div>' +
+    '</aside>');
+  $$('.menu__liens a').forEach(function (a) { if (a.getAttribute('data-nav') === page) a.setAttribute('aria-current', 'page'); });
+
+  var voile = $('.voile'), ouvert = null, retour = null;
+  function focusables(el) {
+    return $$('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])', el).filter(function (e) { return e.offsetParent !== null; });
+  }
+  function ouvrir(id, depuis) {
+    if (ouvert) fermer(true);
+    var p = doc.getElementById(id); if (!p) return;
+    ouvert = p; retour = depuis || doc.activeElement;
+    p.removeAttribute('inert'); p.classList.add('est-ouvert'); voile.classList.add('est-ouvert');
+    var barre = window.innerWidth - doc.documentElement.clientWidth;
+    if (barre > 0) doc.documentElement.style.paddingRight = barre + 'px';
+    doc.documentElement.classList.add('est-bloque');
+    var b = $('[data-ouvrir-menu]'); if (b && id === 'menu-mobile') b.setAttribute('aria-expanded', 'true');
+    setTimeout(function () { var f = $('[data-fermer]', p); if (f) f.focus(); }, 60);
+  }
+  function fermer(sansFocus) {
+    if (!ouvert) return;
+    ouvert.classList.remove('est-ouvert'); ouvert.setAttribute('inert', ''); voile.classList.remove('est-ouvert');
+    doc.documentElement.classList.remove('est-bloque');
+    var b = $('[data-ouvrir-menu]'); if (b) b.setAttribute('aria-expanded', 'false');
+    ouvert = null;
+    doc.documentElement.style.paddingRight = '';
+    if (sansFocus) return;
+    if (!retour || !doc.contains(retour)) retour = $('[data-ajouter]') || $('[data-ouvrir-panier]');
+    if (retour && retour.focus) retour.focus();
+  }
+  T.ouvrirPanier = function (depuis) { rendrePanier(); ouvrir('panier', depuis); };
+
+  doc.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-ouvrir-panier], [data-ouvrir-menu], [data-fermer]');
+    if (!t) return;
+    if (t.hasAttribute('data-ouvrir-panier')) T.ouvrirPanier(t);
+    else if (t.hasAttribute('data-ouvrir-menu')) ouvrir('menu-mobile', t);
+    else fermer();
+  });
+  doc.addEventListener('keydown', function (e) {
+    if (!ouvert) return;
+    if (e.key === 'Escape') { fermer(); return; }
+    if (e.key !== 'Tab') return;
+    var f = focusables(ouvert); if (!f.length) return;
+    var premier = f[0], dernier = f[f.length - 1];
+    if (e.shiftKey && doc.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+    else if (!e.shiftKey && doc.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+  });
+
+  /* ---------- Panier ---------- */
+  var corps = $('[data-panier-corps]'), pied = $('[data-panier-pied]');
+  var THEMES = { cobalt: 'bleu de cobalt', terre: 'terre cuite', faience: 'faïence' };
+
+  function ligneSeance(l, i) {
+    var a = T.atelier(l.id);
+    var c = T.creneaux(a, l.date).filter(function (x) { return x.cle === l.cle; })[0];
+    var max = c ? l.qte + T.reste(c) : l.qte;
+    return '<li class="ligne">' +
+      '<div class="ligne__img teinte-' + a.teinte + '">' + T.dessin(a.illu) + '</div>' +
+      '<div><h3>' + a.nom + '</h3>' +
+      '<p class="ligne__quand">' + T.quand(a, l.date, l.h) + '</p>' +
+      '<p class="ligne__info">' + (a.jours === 2 ? 'Les deux jours, de ' : 'De ') + T.horaire(a, l.h) + ', avec ' + a.avec + '</p>' +
+      '<div class="ligne__bas"><span><span class="mini-pas">' +
+        '<button type="button" data-qte="' + i + '" data-pas="-1" aria-label="Retirer ' + (a.unite === 'personne' ? 'un participant' : 'un ' + a.unite) + ', ' + a.nom + '"' + (l.qte <= 1 ? ' disabled' : '') + '>' + T.picto('moins') + '</button>' +
+        '<output aria-live="polite">' + l.qte + '</output>' +
+        '<button type="button" data-qte="' + i + '" data-pas="1" aria-label="Ajouter ' + (a.unite === 'personne' ? 'un participant' : 'un ' + a.unite) + ', ' + a.nom + '"' + (l.qte >= max ? ' disabled' : '') + '>' + T.picto('plus') + '</button>' +
+      '</span><span class="mini-pas__u">' + (l.qte > 1 ? a.unites : a.unite) + '</span></span>' +
+      '<span class="ligne__prix">' + T.euros(T.panier.prixLigne(l)) + '</span></div>' +
+      '<button type="button" class="ligne__retirer" data-retirer="' + i + '" aria-label="Retirer du panier : ' + a.nom + ', ' + T.quand(a, l.date, l.h) + '">Retirer</button>' +
+      '</div></li>';
+  }
+  function ligneBon(l, i) {
+    var a = l.mode === 'atelier' ? T.atelier(l.atelier) : null;
+    var titre = a ? 'Bon cadeau : ' + a.nom : 'Bon cadeau de ' + T.euros(l.montant);
+    var envoi = l.canal === 'email'
+      ? 'Envoi par e-mail le ' + T.dateSimple(T.date(l.envoi), true)
+      : 'À imprimer chez vous, disponible tout de suite';
+    return '<li class="ligne">' +
+      '<div class="ligne__img ligne__img--bon">' + T.picto('cadeau') + '</div>' +
+      '<div><h3>' + titre + '</h3>' +
+      '<p class="ligne__quand">Pour ' + T.propre(l.pour) + ', de la part de ' + T.propre(l.de) + '</p>' +
+      '<p class="ligne__info">' + (a ? l.places + ' ' + (l.places > 1 ? a.unites : a.unite) + '. ' : '') + envoi + '. Motif ' + THEMES[l.theme] + '.</p>' +
+      '<div class="ligne__bas"><span class="ligne__info">Valable 12 mois</span><span class="ligne__prix">' + T.euros(T.panier.prixLigne(l)) + '</span></div>' +
+      '<button type="button" class="ligne__retirer" data-retirer="' + i + '" aria-label="Retirer du panier : ' + titre + ' pour ' + T.propre(l.pour) + '">Retirer</button>' +
+      '</div></li>';
+  }
+  function rendrePanier() {
+    var lignes = T.panier.lignes();
+    if (!lignes.length) {
+      corps.innerHTML = '<div class="panier-vide">' + T.dessin('bol') + '<p>Votre panier est vide, comme un bol qui sort du four.</p><a class="btn" href="collection.html">Voir les ateliers</a></div>';
+      pied.hidden = true;
+    } else {
+      corps.innerHTML = '<ul>' + lignes.map(function (l, i) { return l.type === 'seance' ? ligneSeance(l, i) : ligneBon(l, i); }).join('') + '</ul>';
+      pied.hidden = false;
+      var seances = lignes.some(function (l) { return l.type === 'seance'; });
+      pied.innerHTML = '<p class="total"><span>Total</span><strong>' + T.euros(T.panier.total()) + '</strong></p>' +
+        '<p class="tiroir__note">' + (seances ? 'Report gratuit jusqu’à 48 h avant chaque séance. Terre, outils et cuissons compris.' : 'Bon valable douze mois sur tous les ateliers, utilisable en plusieurs fois.') + '</p>' +
+        '<button type="button" class="btn btn--plein" data-valider>' + (seances ? 'Valider ma réservation' : 'Valider ma commande') + '</button>' +
+        '<p class="tiroir__fin" data-fin role="status" hidden></p>';
+    }
+    var n = T.panier.compte();
+    $$('[data-panier-compte]').forEach(function (el) { el.textContent = n; el.classList.toggle('est-vide', !n); });
+    $$('[data-ouvrir-panier]').forEach(function (el) { el.setAttribute('aria-label', 'Panier, ' + (n ? n + (n > 1 ? ' articles' : ' article') : 'vide')); });
+  }
+  corps.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-qte], [data-retirer]'); if (!b) return;
+    if (b.hasAttribute('data-retirer')) {
+      T.panier.retirer(+b.getAttribute('data-retirer'));
+      var f = $('[data-retirer]', corps) || $('.btn', corps) || $('[data-fermer]', ouvert || doc); if (f) f.focus();
+      return;
+    }
+    var i = +b.getAttribute('data-qte'), pas = +b.getAttribute('data-pas');
+    T.panier.regler(i, T.panier.lignes()[i].qte + pas);
+    var again = $('[data-qte="' + i + '"][data-pas="' + pas + '"]', corps);
+    if (again && again.disabled) again = $('[data-qte="' + i + '"]:not(:disabled)', corps);
+    if (again) again.focus();
+  });
+  pied.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-valider]')) return;
+    var fin = $('[data-fin]', pied);
+    fin.hidden = false;
+    fin.textContent = 'Tournette est une marque fictive : aucune réservation n’est enregistrée, aucun paiement n’est demandé. Votre panier reste en place le temps de votre visite.';
+  });
+  var premierRendu = true;
+  doc.addEventListener('trn:panier', function () {
+    rendrePanier();
+    if (!premierRendu) $$('[data-panier-compte]').forEach(function (el) { el.classList.remove('saute'); void el.offsetWidth; el.classList.add('saute'); });
+  });
+  rendrePanier(); premierRendu = false;
+
+  /* ---------- Apparitions au défilement ---------- */
+  var mobiles = $$('[data-apparait]');
+  T.observer = function (liste) {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      liste.forEach(function (el) { el.classList.add('est-visible'); }); return;
+    }
+    var io = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('est-visible'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    liste.forEach(function (el) { io.observe(el); });
+  };
+  T.observer(mobiles);
+})();

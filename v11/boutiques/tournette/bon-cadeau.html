@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offrir un bon cadeau céramique, Tournette</title>
+<meta name="description" content="Offrez un montant ou un atelier précis : prénom, message, date d’envoi et aperçu du bon tel qu’il sera reçu. Valable 12 mois sur tous les ateliers Tournette.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF1E0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tournette.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="bon">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="annonce"><p><span data-annonce>De nouveaux créneaux ouvrent chaque mois.</span> <a href="collection.html">Voir les dates</a></p></div>
+<header class="entete">
+  <div class="entete__in conteneur">
+    <a class="logo" href="index.html" aria-label="Tournette, retour à l’accueil">
+      <svg class="logo__marque" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15"/><path d="M16 8.5a7.5 7.5 0 1 1-7.5 7.5M16 12.5a3.5 3.5 0 1 1-3.5 3.5"/></svg>
+      <span>tournette</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html" data-nav="collection">Les ateliers</a></li>
+        <li><a href="bon-cadeau.html" data-nav="bon">Bon cadeau</a></li>
+        <li><a href="index.html#atelier">L’atelier</a></li>
+        <li><a href="index.html#pratique">Infos pratiques</a></li>
+      </ul>
+    </nav>
+    <div class="entete__actions">
+      <a class="btn btn--petit entete__cta" href="collection.html">Réserver</a>
+      <button type="button" class="panier-btn" data-ouvrir-panier aria-haspopup="dialog" aria-controls="panier" aria-label="Panier, vide">
+        <svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 8.5h15l-1.3 10.2a2 2 0 0 1-2 1.8H7.8a2 2 0 0 1-2-1.8z"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg>
+        <span class="panier-btn__n est-vide" data-panier-compte aria-hidden="true">0</span>
+      </button>
+      <button type="button" class="burger" data-ouvrir-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="contenu">
+  <div class="conteneur page-tete">
+    <nav aria-label="Fil d’Ariane"><ol class="ariane"><li><a href="index.html">Accueil</a></li><li><span aria-current="page">Bon cadeau</span></li></ol></nav>
+    <h1>Offrir un bon cadeau</h1>
+    <p class="chapo">Un montant ou un atelier précis, un prénom, quelques mots de vous. L’aperçu se compose pendant que vous écrivez&nbsp;: c’est le bon tel qu’il sera reçu.</p>
+  </div>
+
+  <div class="conteneur cadeau">
+    <form class="champs" id="form-bon" data-bon novalidate>
+
+      <fieldset class="groupe">
+        <legend><i aria-hidden="true">1</i>Que souhaitez-vous offrir&nbsp;?</legend>
+        <div class="onglets">
+          <label><input type="radio" name="mode" value="montant" checked>Un montant</label>
+          <label><input type="radio" name="mode" value="atelier">Un atelier précis</label>
+        </div>
+        <div data-zone="montant">
+          <p class="champ__lib" id="lib-montant" style="margin-bottom:10px">Montant du bon</p>
+          <div class="radios" role="radiogroup" aria-labelledby="lib-montant">
+            <label><input type="radio" name="montant" value="40">40 €</label>
+            <label><input type="radio" name="montant" value="65" checked>65 €</label>
+            <label><input type="radio" name="montant" value="80">80 €</label>
+            <label><input type="radio" name="montant" value="130">130 €</label>
+            <label><input type="radio" name="montant" value="autre">Autre</label>
+          </div>
+          <div class="montant-libre" data-libre hidden>
+            <label for="b-libre">Votre montant, de 20 à 400 €</label>
+            <input id="b-libre" name="libre" type="number" min="20" max="400" step="5" inputmode="numeric" aria-describedby="err-montant">
+          </div>
+          <p class="erreur" id="err-montant" role="alert" style="margin-top:8px"></p>
+          <p class="idee" data-idee></p>
+        </div>
+        <div data-zone="atelier" hidden>
+          <div class="champ">
+            <label for="b-atelier">Atelier offert</label>
+            <select id="b-atelier" name="atelier"></select>
+          </div>
+          <div class="places-bon">
+            <div><p class="champ__lib" id="lib-places">Nombre de places</p><p class="combien__aide" data-places-aide></p></div>
+            <div class="pas" role="group" aria-labelledby="lib-places">
+              <button type="button" class="rond" data-places="-1" aria-label="Une place de moins" data-picto="moins"></button>
+              <output data-places-n aria-live="polite">1</output>
+              <button type="button" class="rond" data-places="1" aria-label="Une place de plus" data-picto="plus"></button>
+            </div>
+          </div>
+          <p class="idee">La personne choisit elle-même sa date, parmi tous les créneaux ouverts dans les douze mois.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="groupe">
+        <legend><i aria-hidden="true">2</i>Pour qui, et de la part de qui&nbsp;?</legend>
+        <div class="champs-2">
+          <div class="champ">
+            <label for="b-pour">Prénom du destinataire</label>
+            <input id="b-pour" name="pour" type="text" maxlength="16" autocomplete="off" aria-describedby="err-pour" required>
+            <p class="erreur" id="err-pour" role="alert"></p>
+          </div>
+          <div class="champ">
+            <label for="b-de">De la part de</label>
+            <input id="b-de" name="de" type="text" maxlength="24" autocomplete="given-name" aria-describedby="err-de" required>
+            <p class="erreur" id="err-de" role="alert"></p>
+          </div>
+        </div>
+        <div class="champ">
+          <label for="b-message">Votre message <small>(facultatif)</small></label>
+          <textarea id="b-message" name="message" maxlength="140" aria-describedby="aide-message"></textarea>
+          <p class="champ__aide" id="aide-message"><span>Il s’imprime sur le bon, sous le prénom.</span><span data-compteur>0 / 140</span></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="groupe">
+        <legend><i aria-hidden="true">3</i>Comment l’envoyer&nbsp;?</legend>
+        <div class="radios radios--large">
+          <label><input type="radio" name="canal" value="email" checked><span style="font-weight:600;font-size:1rem;opacity:1">Par e-mail<span>Au destinataire, à la date choisie</span></span></label>
+          <label><input type="radio" name="canal" value="imprimer"><span style="font-weight:600;font-size:1rem;opacity:1">À imprimer<span>Vous le recevez tout de suite, en PDF</span></span></label>
+        </div>
+        <div class="champs-2" data-zone="email" style="margin-top:16px">
+          <div class="champ">
+            <label for="b-mail">E-mail du destinataire</label>
+            <input id="b-mail" name="mail" type="email" inputmode="email" autocomplete="off" placeholder="prenom@courriel.fr" aria-describedby="err-mail">
+            <p class="erreur" id="err-mail" role="alert"></p>
+          </div>
+          <div class="champ">
+            <label for="b-date">Date d’envoi</label>
+            <input id="b-date" name="date" type="date" aria-describedby="err-date">
+            <p class="erreur" id="err-date" role="alert"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="groupe">
+        <legend><i aria-hidden="true">4</i>Quel motif pour le bon&nbsp;?</legend>
+        <div class="motifs">
+          <label><input type="radio" name="theme" value="cobalt" checked><i class="m-cobalt" aria-hidden="true"></i>Bleu de cobalt</label>
+          <label><input type="radio" name="theme" value="terre"><i class="m-terre" aria-hidden="true"></i>Terre cuite</label>
+          <label><input type="radio" name="theme" value="faience"><i class="m-faience" aria-hidden="true"></i>Faïence</label>
+        </div>
+      </fieldset>
+
+      <div class="cadeau__achat cadeau__achat--bas">
+        <p class="resa__total"><span data-total-lib>Bon cadeau</span><b data-total>65 €</b></p>
+        <button type="submit" class="btn btn--plein">Ajouter le bon au panier</button>
+        <p class="resa__aide">Valable douze mois sur tous les ateliers, utilisable en plusieurs fois.</p>
+      </div>
+    </form>
+
+    <aside class="cadeau__apercu" aria-label="Aperçu du bon cadeau">
+      <div class="cadeau__cadre" data-apercu></div>
+      <p class="cadeau__legende" data-legende aria-live="polite"></p>
+      <div class="cadeau__achat">
+        <p class="resa__total"><span data-total-lib>Bon cadeau</span><b data-total>65 €</b></p>
+        <button type="submit" form="form-bon" class="btn btn--plein">Ajouter le bon au panier</button>
+        <p class="resa__aide">Valable douze mois sur tous les ateliers, utilisable en plusieurs fois.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo" href="index.html" aria-label="Tournette, accueil">
+          <svg class="logo__marque" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15"/><path d="M16 8.5a7.5 7.5 0 1 1-7.5 7.5M16 12.5a3.5 3.5 0 1 1-3.5 3.5"/></svg>
+          <span>tournette</span>
+        </a>
+        <p>Atelier de céramique à Lyon. Cours de tour, modelage et émaillage en petit groupe, sur les pentes de la Croix-Rousse.</p>
+      </div>
+      <nav class="pied__col" aria-labelledby="pied-1"><h3 id="pied-1">Les ateliers</h3><ul>
+        <li><a href="produit.html?a=initiation-tour">Initiation au tour</a></li>
+        <li><a href="produit.html?a=modelage">Modelage à la main</a></li>
+        <li><a href="produit.html?a=stage-week-end">Stage week-end</a></li>
+        <li><a href="produit.html?a=atelier-duo">Atelier duo</a></li>
+        <li><a href="collection.html">Tous les ateliers</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pied-2"><h3 id="pied-2">À savoir</h3><ul>
+        <li><a href="bon-cadeau.html">Offrir un bon cadeau</a></li>
+        <li><a href="index.html#atelier">L’atelier</a></li>
+        <li><a href="index.html#pratique">Infos pratiques</a></li>
+        <li><a href="index.html#questions">Questions fréquentes</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+      <div class="pied__col"><h3>Nous trouver</h3>
+        <p>8 impasse des Grès<br>69004 Lyon</p>
+        <p>Séances du mardi au dimanche.<br>Fermé le lundi.</p>
+        <p>Retrait des pièces&nbsp;: mercredi et samedi, de 14 h à 18 h.</p>
+      </div>
+    </div>
+    <div class="pied__bas">
+      <p>© <span data-annee>2026</span> Tournette. Prix TTC, terre et cuissons comprises.</p>
+      <p>Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/dessins.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/bon-cadeau.js"></script>
+</body>
+</html>
