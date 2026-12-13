@@ -74,7 +74,7 @@
     $$('#avance li').forEach(function (li, i) { li.className = i < etape ? 'est-fait' : i === etape ? 'est-la' : ''; });
     $('#avance-txt').textContent = 'Question ' + (etape + 1) + ' sur ' + QUESTIONS.length;
     prec.hidden = etape === 0;
-    suiv.firstChild.nodeValue = etape === QUESTIONS.length - 1 ? 'Voir mes trois plantes' : (Q.multiple && !(rep.f && rep.f.length) ? 'Personne, continuer' : 'Continuer');
+    suiv.firstChild.nodeValue = etape === QUESTIONS.length - 1 ? 'Voir mes trois plantes' : (Q.multiple && !(rep.f && rep.f.length) ? 'Aucun des trois' : 'Continuer');
     err.hidden = true;
     if (focus) $('#q-titre').focus();
   }
@@ -84,7 +84,7 @@
   }
   zone.addEventListener('change', function () {
     var Q = QUESTIONS[etape], coches = $$('input:checked', zone).map(function (i) { return i.value; });
-    if (Q.multiple) { rep.f = coches; suiv.firstChild.nodeValue = coches.length ? 'Continuer' : 'Personne, continuer'; }
+    if (Q.multiple) { rep.f = coches; suiv.firstChild.nodeValue = coches.length ? 'Continuer' : 'Aucun des trois'; }
     else rep[Q.cle] = coches[0] || '';
     err.hidden = true;
     peindreHerbier(); ecrireAdresse();

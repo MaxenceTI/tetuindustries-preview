@@ -76,6 +76,7 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
 .btn:active { transform: scale(.98); }
 .btn .picto { width: 20px; height: 20px; transition: transform .3s var(--ease); }
 .btn:hover .picto { transform: translateX(4px); }
+.btn > span { display: inline-flex; flex: none; }
 .btn--prune { background: var(--prune); border-color: var(--prune); }
 .btn--prune:hover { background: var(--prune-2); border-color: var(--prune-2); }
 .btn--trait { background: transparent; color: var(--encre); }
@@ -186,7 +187,7 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
 .serre { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 104px); align-items: center; }
 .serre__vis { padding: 44px 14% 30px; }
 .serre__txt { display: grid; gap: 20px; justify-items: start; }
-.serre__txt > p { color: var(--encre-2); font-size: 1.08rem; max-width: 54ch; }
+.serre__txt > p:not(.etq) { color: var(--encre-2); font-size: 1.08rem; max-width: 54ch; }
 .chiffres { display: grid; grid-template-columns: repeat(3, auto); gap: 14px clamp(24px, 4vw, 56px); margin-top: 10px; }
 .chiffres dt { font: 400 clamp(2.4rem, 4vw, 3.4rem)/1 var(--serif); color: var(--prune); }
 .chiffres dd { font-size: .9rem; color: var(--encre-2); max-width: 17ch; margin-top: 6px; }
@@ -200,7 +201,7 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
 .faq details p { padding: 0 0 24px; color: var(--encre-2); max-width: 66ch; }
 
 .appel { text-align: center; display: grid; gap: 24px; justify-items: center; }
-.appel p { color: var(--encre-2); font-size: 1.1rem; max-width: 48ch; }
+.appel p:not(.etq) { color: var(--encre-2); font-size: 1.1rem; max-width: 48ch; }
 
 /* =========================== COLLECTION =========================== */
 .tetiere { padding-block: clamp(30px, 4vw, 56px) clamp(26px, 3vw, 40px); }
@@ -266,7 +267,7 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
 .jauge__dessin { height: 74px; display: flex; align-items: end; gap: 6px; color: var(--encre); }
 .jauge__dessin svg { overflow: visible; }
 .jauge h3 { font-size: 1.5rem; }
-.jauge p { font-size: .92rem; color: var(--encre-2); }
+.jauge > p { font-size: .92rem; color: var(--encre-2); }
 .cran { width: 34px; height: 42px; fill: none; stroke: var(--filet-2); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--ease); }
 .cran.est-toleree { stroke: var(--encre); }
 .cran.est-ideale { stroke: var(--prune); color: var(--prune); }
@@ -450,7 +451,9 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
   .jauge { border-left: 0; grid-template-columns: 96px 1fr; column-gap: 16px; }
   .jauge:nth-child(n+2) { border-top: 1px solid var(--filet); }
   .jauge__dessin { grid-row: span 2; height: auto; flex-wrap: wrap; align-items: center; }
-  .cran { width: 22px; height: 28px; }
+  .cran { width: 19px; height: 24px; }
+  .jauge__dessin { gap: 4px; }
+  .diag__nav #precedent { flex: 0 0 auto; padding-inline: 18px; }
   .choix, .choix--3 { grid-template-columns: 1fr; }
   .option label { min-height: 76px; }
   .pots__liste { gap: 6px; }

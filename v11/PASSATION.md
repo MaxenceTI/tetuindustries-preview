@@ -56,6 +56,16 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 - Tirets cadratins : 1 389 retirés des cinq premières boutiques (textes, scripts, styles) ; il n'en reste aucun dans le texte visible du site (`outils-site/v12/tirets.js` pour recompter).
 - Contrôle final : 246 vérifications en 1440 et 390 (11 pages du site, 9 de l'espace client, 103 de boutiques), 0 erreur, 0 débordement. Scène d'accueil jamais coupée sur 13 tailles d'écran.
 
+## Navigation et arborescence (13/12, soir)
+
+- `ma-boutique.html` est devenu `espace-client.html` : un mot, un endroit. « Offre » mène partout à `offre.html`, « Connexion » à `espace-client/login.html`.
+- Nouvelle page `plan-du-site.html` : toutes les pages par sujet, et le portfolio rangé par façon de vendre. Elle est liée dans le pied de page, sur la 404, et dans l'en-tête quand JavaScript est coupé.
+- Portfolio : pastille fixe en bas (précédent, suivant, liste complète, progression). Classe `.pfn`, code dans `js/v12.js`.
+- Fil « page suivante » en bas des pages intérieures : offre → portfolio → accompagnement → à propos → espace client → rendez-vous. Classe `.suite`, généré par `apply.js`.
+- `sitemap.xml` et `robots.txt` générés par `apply.js` (adresse `https://tetuindustries.com/` à confirmer avant la mise en ligne).
+- Transitions douces d'une page à l'autre (`@view-transition`), apparition en cascade des listes (`[data-stagger]`).
+- Trois nouveaux concepts : Serre Lente (conseil), Sous Cloche (retrait en boutique), Faufil (produit numérique). Portfolio : une réalisation et seize concepts, onze façons de vendre.
+
 ## Limites connues
 
 - La scène du hero et la visionneuse sont réservées aux écrans larges ; sur téléphone, le hero est fixe et les boutiques s'ouvrent normalement.
