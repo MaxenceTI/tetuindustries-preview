@@ -1972,4 +1972,21 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
 /* Estimation apportee depuis la page Estimation */
 .rdv-est{display:flex;gap:.6rem;margin:0 0 1.1rem;padding:.75rem .95rem;border-radius:var(--r-m);background:var(--paper-2);color:var(--ink-2);font-size:var(--fs-2);line-height:1.45}
 .rdv-est::before{content:"";flex:none;width:3px;border-radius:3px;background:var(--verm)}
+
+/* ---------- Filtres repliables sur telephone ---------- */
+/* Une carte filtree reste pleine largeur sur telephone, et demi-largeur sur tablette */
+@media (max-width:1000px){.pf-grid[data-n] .pf-card:not(.is-xl),.pf-grid[data-n="1"] .pf-card:not(.is-xl),.pf-grid[data-n="2"] .pf-card:not(.is-xl){grid-column:span 3}}
+@media (max-width:620px){.pf-grid[data-n] .pf-card:not(.is-xl),.pf-grid[data-n] .pf-card.is-xl{grid-column:1/-1}}
+
+.pf-ftoggle{display:none}
+@media (max-width:900px){
+  .pf-ftoggle{display:flex;align-items:center;gap:.7rem;width:100%;min-height:52px;margin:0 0 var(--sp-3);padding:.7rem 1rem;border:1px solid var(--edge);border-radius:var(--r-m);background:var(--paper);color:var(--ink);font:500 var(--fs-2)/1.2 var(--f-body);cursor:pointer;text-align:left}
+  .pf-ftoggle-t{flex:1}
+  .pf-ftoggle-n{font-weight:600}
+  .pf-ftoggle-i{flex:none;width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .35s var(--ease-out)}
+  .pf-ftoggle[aria-expanded="true"] .pf-ftoggle-i{transform:translateY(2px) rotate(225deg)}
+  .pf-filters[hidden]{display:none}
+  .pf-filters{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
+}
+
 /* === /v12 === */

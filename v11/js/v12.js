@@ -252,11 +252,25 @@
         /* Un filtre montre deja tout ce qui correspond : le bouton de depliage n'a plus d'objet. */
         if (pied) pied.hidden = grid && grid.classList.contains('is-all') ? true : t !== '*';
       }
+      /* Sur telephone, les filtres se replient derriere un bouton : un seul choix au lieu de quatorze. */
+      var bascule = $('[data-pf-toggle]', sec), compte = $('[data-pf-toggle-n]', sec);
+      var replie = function () { return bascule && getComputedStyle(bascule).display !== 'none'; };
+      if (bascule) {
+        var fermer = function () { if (replie()) { $('[data-pf-filters]', sec).hidden = true; bascule.setAttribute('aria-expanded', 'false'); } };
+        var poser = function () { if (replie()) fermer(); else { $('[data-pf-filters]', sec).hidden = false; bascule.setAttribute('aria-expanded', 'false'); } };
+        bascule.addEventListener('click', function () {
+          var f = $('[data-pf-filters]', sec), ouvert = f.hidden;
+          f.hidden = !ouvert; bascule.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+        });
+        w.addEventListener('resize', poser); poser();
+      }
       btns.forEach(function (b) {
         b.addEventListener('click', function () {
           var t = b.getAttribute('data-pf-f');
           btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
           if (d.startViewTransition && !reduce) d.startViewTransition(function () { apply(t); }); else apply(t);
+          if (compte) compte.textContent = b.textContent.replace(/\s*\d+\s*$/, '').trim();
+          if (bascule && replie()) { $('[data-pf-filters]', sec).hidden = true; bascule.setAttribute('aria-expanded', 'false'); bascule.focus(); }
           w.setTimeout(function () { if (w.ScrollTrigger) w.ScrollTrigger.refresh(); }, 700);
         });
       });
