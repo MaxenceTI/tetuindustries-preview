@@ -66,6 +66,9 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 - Transitions douces d'une page à l'autre (`@view-transition`), apparition en cascade des listes (`[data-stagger]`).
 - Trois nouveaux concepts : Serre Lente (conseil), Sous Cloche (retrait en boutique), Faufil (produit numérique). Portfolio : une réalisation et seize concepts, onze façons de vendre.
 
+- Sous Cloche garde un paramètre d'essai `?quand=AAAA-MM-JJTHH:MM` qui force la date, pratique pour revoir les créneaux. Sans le paramètre, rien ne change.
+- L'ancienne adresse `ma-boutique.html` n'existe plus. Aucun lien n'y mène ; rien à rediriger tant que le site n'est pas public.
+
 ## Limites connues
 
 - La scène du hero et la visionneuse sont réservées aux écrans larges ; sur téléphone, le hero est fixe et les boutiques s'ouvrent normalement.
