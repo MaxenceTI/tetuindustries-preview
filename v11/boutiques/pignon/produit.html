@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composer son vélo | Pignon</title>
+<meta name="description" content="Composez votre vélo pas à pas&nbsp;: taille de cadre, couleur, transmission, guidon, options. Le dessin, le prix, le poids et le délai se mettent à jour en direct.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#CFE4D8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/pignon.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-produit">
+<a class="evite" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="Pignon, accueil"><span aria-hidden="true">Pign</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="dents" cx="12" cy="12" r="10.4" stroke-width="3.2" stroke-dasharray="3.267 3.267"/><circle cx="12" cy="12" r="6.6" stroke-width="4.4"/></svg><span aria-hidden="true">n</span></a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html">Modèles</a></li>
+        <li><a href="produit.html" aria-current="page">Composer</a></li>
+        <li><a href="index.html#taille">Trouver sa taille</a></li>
+        <li><a href="comparer.html">Comparer</a></li>
+        <li><a href="index.html#essai">Essai en atelier</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="panier-btn" data-ouvrir-panier aria-haspopup="dialog" aria-controls="panier" aria-label="Panier, vide">Panier<span class="panier-btn__n" data-panier-nombre aria-hidden="true">0</span></button>
+      <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div class="boite">
+  <nav class="fil" aria-label="Fil d’Ariane" style="padding-top:18px"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="collection.html">Modèles</a><span aria-hidden="true">/</span><span id="fil-nom" aria-current="page">Faubourg</span></nav>
+
+  <div class="fiche">
+    <div class="fiche__vue">
+      <div class="vue">
+        <div class="vue__dessin">
+          <p class="vue__plaque"><span class="puce puce--minium" data-nom>Faubourg</span><span class="puce">Dessiné en direct</span></p>
+          <svg id="velo" role="img" aria-label="Votre vélo vu de profil"></svg>
+        </div>
+        <dl class="vue__chiffres">
+          <div class="est-prix"><dt>Prix, livré monté</dt><dd id="v-prix"></dd></div>
+          <div><dt>Poids</dt><dd id="v-poids"></dd></div>
+          <div><dt>Assemblage</dt><dd id="v-delai"></dd></div>
+        </dl>
+      </div>
+      <p class="fiche__sous"><span>Livraison comprise</span><span>Essai en atelier sur rendez-vous</span><span>30 jours pour changer d’avis</span></p>
+      <p class="sr" id="annonce" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="fiche__col">
+      <header class="fiche__intro">
+        <span class="puce" id="fiche-usage">Ville</span>
+        <h1 id="fiche-nom">Faubourg</h1>
+        <p class="fiche__accroche" id="fiche-accroche"></p>
+        <p class="fiche__texte" id="fiche-texte"></p>
+        <nav class="modeles-nav" id="modeles-nav" aria-label="Changer de modèle"></nav>
+      </header>
+
+      <form id="composeur" class="fiche__col" novalidate>
+        <fieldset class="choix" id="etape-cadre">
+          <legend><span class="choix__tete"><span class="choix__titre"><span class="choix__num" aria-hidden="true">1</span>Le cadre</span><span class="choix__valeur" id="val-taille" aria-hidden="true"></span></span></legend>
+          <p class="report" id="report" hidden></p>
+          <div class="tuiles tuiles--4" id="c-taille"></div>
+          <p class="choix__aide">Les tailles sont données pour votre stature, en centimètres, mais c’est l’entrejambe qui décide. <a href="#taille">Trouver ma taille en deux mesures</a></p>
+        </fieldset>
+        <fieldset class="choix" id="etape-couleur">
+          <legend><span class="choix__tete"><span class="choix__titre"><span class="choix__num" aria-hidden="true">2</span>La couleur</span><span class="choix__valeur" id="val-couleur" aria-hidden="true"></span></span></legend>
+          <div class="teintes teintes--grandes" id="c-couleur"></div>
+          <p class="choix__aide">Peinture poudre cuite au four, finition satinée. Le même prix pour les six.</p>
+        </fieldset>
+        <fieldset class="choix" id="etape-transmission">
+          <legend><span class="choix__tete"><span class="choix__titre"><span class="choix__num" aria-hidden="true">3</span>La transmission</span><span class="choix__valeur" id="val-transmission" aria-hidden="true"></span></span></legend>
+          <div class="tuiles" id="c-transmission"></div>
+        </fieldset>
+        <fieldset class="choix" id="etape-guidon">
+          <legend><span class="choix__tete"><span class="choix__titre"><span class="choix__num" aria-hidden="true">4</span>Le guidon</span><span class="choix__valeur" id="val-guidon" aria-hidden="true"></span></span></legend>
+          <div class="tuiles" id="c-guidon"></div>
+        </fieldset>
+        <fieldset class="choix" id="etape-options">
+          <legend><span class="choix__tete"><span class="choix__titre"><span class="choix__num" aria-hidden="true">5</span>Les options</span><span class="choix__valeur" id="val-options" aria-hidden="true"></span></span></legend>
+          <div class="tuiles" id="c-options"></div>
+        </fieldset>
+
+        <section class="recap" aria-labelledby="t-recap">
+          <h2 id="t-recap">Votre <span data-nom>Faubourg</span></h2>
+          <dl class="recap__liste" id="recap-liste"></dl>
+          <p class="recap__total"><span>Total TTC, livré monté</span><strong id="recap-total"></strong></p>
+          <p class="recap__fois" id="recap-fois"></p>
+          <button type="submit" class="btn btn--minium btn--plein" id="ajouter">Ajouter au panier<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          <ul class="recap__assure">
+            <li id="recap-delai"></li>
+            <li>Livraison sur rendez-vous, comprise dans le prix</li>
+            <li>30 jours pour nous le renvoyer s’il ne vous convient pas</li>
+          </ul>
+        </section>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section class="bloc" id="taille" aria-labelledby="t-taille">
+  <div class="boite">
+    <header class="tete">
+      <p class="sur">Guide des tailles</p>
+      <h2 id="t-taille">Quelle taille pour votre <span data-nom>Faubourg</span>&nbsp;?</h2>
+      <p class="tete__txt">Votre taille debout, votre entrejambe pieds nus. Le schéma montre où tombent la selle et le cadre, puis la taille conseillée se reporte sur la fiche.</p>
+    </header>
+    <div id="guide"></div>
+  </div>
+</section>
+
+<section class="bloc creme" id="paiement" aria-labelledby="t-paiement">
+  <div class="boite duo">
+    <div class="duo__txt">
+      <p class="sur">Paiement</p>
+      <h2 id="t-paiement">En une fois, ou en plusieurs.</h2>
+      <p>La simulation suit votre composition&nbsp;: changez une option plus haut, les mensualités se recalculent ici. En trois ou quatre fois, vous payez exactement le prix du vélo.</p>
+    </div>
+    <div id="simu"></div>
+  </div>
+</section>
+
+<section class="bloc" aria-labelledby="t-specs">
+  <div class="boite">
+    <header class="tete">
+      <p class="sur">Fiche technique</p>
+      <h2 id="t-specs">Ce qui ne change pas, quelle que soit votre composition.</h2>
+    </header>
+    <dl class="specs" id="specs"></dl>
+    <div class="appel" style="margin-top:clamp(40px,5vw,72px)">
+      <div>
+        <h2>Envie de l’essayer d’abord&nbsp;?</h2>
+        <p>Nous réglons un <span data-nom>Faubourg</span> à votre taille et vous partez faire le tour du quartier. Une demi-heure, sans engagement.</p>
+      </div>
+      <div class="appel__btns">
+        <a class="btn" href="index.html#essai">Réserver un essai<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--trait" href="comparer.html">Comparer les modèles</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="boite">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo" href="index.html" aria-label="Pignon, accueil"><span aria-hidden="true">Pign</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="dents" cx="12" cy="12" r="10.4" stroke-width="3.2" stroke-dasharray="3.267 3.267"/><circle cx="12" cy="12" r="6.6" stroke-width="4.4"/></svg><span aria-hidden="true">n</span></a>
+        <p>Vélos de ville et de voyage, composés par vous, assemblés à la main dans notre atelier de Roubaix et livrés montés.</p>
+        <p>Atelier Pignon, 31 rue du Vélodrome, 59100 Roubaix.<br>Du mardi au samedi, de 10&nbsp;h à 18&nbsp;h&nbsp;30.</p>
+      </div>
+      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Modèles</h3><ul>
+        <li><a href="produit.html?modele=faubourg">Faubourg</a></li>
+        <li><a href="produit.html?modele=canal">Canal</a></li>
+        <li><a href="produit.html?modele=navette">Navette</a></li>
+        <li><a href="produit.html?modele=halage">Halage</a></li>
+        <li><a href="produit.html?modele=etape">Étape</a></li>
+        <li><a href="produit.html?modele=long-cours">Long-Cours</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">Choisir</h3><ul>
+        <li><a href="collection.html">Toute la gamme</a></li>
+        <li><a href="produit.html">Composer son vélo</a></li>
+        <li><a href="index.html#taille">Trouver sa taille</a></li>
+        <li><a href="comparer.html">Comparer les modèles</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Pratique</h3><ul>
+        <li><a href="index.html#essai">Essai en atelier</a></li>
+        <li><a href="index.html#paiement">Payer en plusieurs fois</a></li>
+        <li><a href="index.html#livraison">Livraison du vélo monté</a></li>
+        <li><a href="index.html#questions">Questions</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+    </div>
+    <div class="pied__mot" aria-hidden="true"><span class="logo logo--grand"><span aria-hidden="true">Pign</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="dents" cx="12" cy="12" r="10.4" stroke-width="3.2" stroke-dasharray="3.267 3.267"/><circle cx="12" cy="12" r="6.6" stroke-width="4.4"/></svg><span aria-hidden="true">n</span></span></div>
+    <div class="pied__bas">
+      <p>© <span data-annee>2026</span> Pignon. Prix TTC, livraison comprise en France métropolitaine.</p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/velo.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/taille.js"></script>
+<script src="assets/js/composeur.js"></script>
+</body>
+</html>

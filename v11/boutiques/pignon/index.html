@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pignon&nbsp;: vélos de ville et de voyage, composés par vous, assemblés à Roubaix</title>
+<meta name="description" content="Cadre, couleur, vitesses, guidon&nbsp;: composez votre vélo en cinq choix, il se dessine sous vos yeux. Assemblé à la main à Roubaix, livré monté et réglé.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#CFE4D8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/pignon.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-accueil">
+<a class="evite" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="Pignon, accueil"><span aria-hidden="true">Pign</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="dents" cx="12" cy="12" r="10.4" stroke-width="3.2" stroke-dasharray="3.267 3.267"/><circle cx="12" cy="12" r="6.6" stroke-width="4.4"/></svg><span aria-hidden="true">n</span></a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html">Modèles</a></li>
+        <li><a href="produit.html">Composer</a></li>
+        <li><a href="index.html#taille">Trouver sa taille</a></li>
+        <li><a href="comparer.html">Comparer</a></li>
+        <li><a href="index.html#essai">Essai en atelier</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="panier-btn" data-ouvrir-panier aria-haspopup="dialog" aria-controls="panier" aria-label="Panier, vide">Panier<span class="panier-btn__n" data-panier-nombre aria-hidden="true">0</span></button>
+      <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- Hero -->
+<section class="hero" aria-labelledby="hero-titre">
+  <div class="boite hero__in">
+    <div class="hero__txt">
+      <p class="sur">Atelier d’assemblage, Roubaix</p>
+      <h1 id="hero-titre"><span>Choisi pièce</span> <span>par pièce.</span> <span>Monté</span> <span class="souligne">à la main.</span></h1>
+      <p class="hero__chapo">Cadre, couleur, vitesses, guidon&nbsp;: vous composez votre vélo en cinq choix et il se dessine sous vos yeux. Nous l’assemblons à Roubaix, il arrive chez vous monté, réglé, prêt à rouler.</p>
+      <div class="hero__cta">
+        <a class="btn btn--minium" href="produit.html">Composer mon vélo<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--trait" href="collection.html">Voir les six modèles</a>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene__dessin">
+        <div class="scene__plaque"><span class="puce puce--minium">Faubourg</span><span class="puce">Ville</span>
+          <p class="scene__prix"><small>Ce vélo, livré monté</small><strong id="hero-prix" aria-live="polite"></strong></p></div>
+        <svg id="hero-velo" role="img" aria-label="Vélo Faubourg vu de profil"></svg>
+      </div>
+      <div class="scene__reglages">
+        <fieldset class="reglage">
+          <legend class="reglage__lib">Essayez une couleur</legend>
+          <div class="teintes" id="hero-teintes"></div>
+        </fieldset>
+        <fieldset class="reglage">
+          <legend class="reglage__lib">Et un guidon</legend>
+          <div class="segments" id="hero-guidons"></div>
+        </fieldset>
+        <div class="scene__suite">
+          <a class="btn btn--petit" id="hero-suite" href="produit.html">Continuer avec ce vélo<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Faits -->
+<section class="faits" aria-label="Ce qui est compris">
+  <div class="boite">
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 6.4a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.2-6.2a4 4 0 0 0 5.2-5.4l-2.7 2.7-2.4-.6-.6-2.4z"/></svg>Assemblé à la main, à Roubaix</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8l4 8M9 5h3"/></svg>Livré monté et réglé</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4"/></svg>Essai en atelier sur rendez-vous</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>Paiement en 3, 4 ou 10 fois</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Gamme -->
+<section class="bloc" id="modeles" aria-labelledby="t-modeles">
+  <div class="boite">
+    <header class="tete">
+      <p class="sur">La gamme</p>
+      <h2 id="t-modeles">Six cadres, du coin de la rue au bout de la carte.</h2>
+      <p class="tete__txt">Chaque modèle est un point de départ. Vous changez ensuite ce que vous voulez&nbsp;: la couleur, les vitesses, le guidon, l’équipement.</p>
+    </header>
+    <div class="gamme" id="gamme"></div>
+    <p class="suite">
+      <a class="btn" href="collection.html">Filtrer par usage<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--trait" href="comparer.html">Comparer les modèles</a>
+    </p>
+  </div>
+</section>
+
+<!-- Composer -->
+<section class="bloc sombre" id="composer" aria-labelledby="t-composer">
+  <div class="boite">
+    <header class="tete">
+      <p class="sur">Le composeur</p>
+      <h2 id="t-composer">Cinq choix. Zéro jargon.</h2>
+      <p class="tete__txt">Chaque pièce est expliquée en une phrase et dessinée à l’échelle. Son prix s’ajoute sous vos yeux, le poids et le délai aussi&nbsp;: vous savez toujours ce que vous commandez.</p>
+    </header>
+    <ol class="pas">
+      <li class="pas__un">
+        <div class="pas__vue"><img data-vignette="cadre" alt="" width="300" height="200"></div>
+        <h3>Le cadre</h3>
+        <p>Quatre tailles. Le guide vous donne la vôtre à partir de deux mesures.</p>
+      </li>
+      <li class="pas__un">
+        <div class="pas__vue"><div class="teintes" id="pas-teintes" aria-hidden="true"></div></div>
+        <h3>La couleur</h3>
+        <p>Six teintes en peinture poudre, cuites au four. Le même prix pour toutes.</p>
+      </li>
+      <li class="pas__un">
+        <div class="pas__vue"><img data-vignette="transmission" alt="" width="300" height="200"></div>
+        <h3>La transmission</h3>
+        <p>Une, huit ou onze vitesses, selon le relief de vos trajets.</p>
+      </li>
+      <li class="pas__un">
+        <div class="pas__vue"><img data-vignette="guidon" alt="" width="300" height="200"></div>
+        <h3>Le guidon</h3>
+        <p>Droit, relevé ou course&nbsp;: c’est lui qui décide de votre position.</p>
+      </li>
+      <li class="pas__un">
+        <div class="pas__vue"><img data-vignette="options" alt="" width="300" height="200"></div>
+        <h3>Les options</h3>
+        <p>Garde-boue, porte-bagages, éclairage dynamo, béquille. Rien d’imposé.</p>
+      </li>
+    </ol>
+    <p class="suite"><a class="btn btn--minium" href="produit.html">Composer mon vélo<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+</section>
+
+<!-- Taille -->
+<section class="bloc" id="taille" aria-labelledby="t-taille">
+  <div class="boite">
+    <header class="tete">
+      <p class="sur">Guide des tailles</p>
+      <h2 id="t-taille">Deux mesures, et vous avez votre taille.</h2>
+      <p class="tete__txt">Votre taille debout, votre entrejambe pieds nus. Nous faisons le calcul et nous vous montrons où il tombe sur le cadre.</p>
+    </header>
+    <div id="guide"></div>
+  </div>
+</section>
+
+<!-- Comparer -->
+<section class="bande" aria-labelledby="t-comparer">
+  <div class="boite bande__in">
+    <div class="bande__txt">
+      <p class="sur">Le comparateur</p>
+      <h2 id="t-comparer">Vous hésitez entre deux&nbsp;? <span class="nb">Posez-les</span> côte à côte.</h2>
+      <p>Usage, poids, vitesses, prix&nbsp;: le comparateur aligne deux ou trois modèles et fait ressortir ce qui change vraiment.</p>
+      <a class="btn" href="comparer.html?m=canal,navette,etape">Ouvrir le comparateur<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="bande__trio">
+      <figure data-trio="canal"></figure>
+      <figure data-trio="navette"></figure>
+      <figure data-trio="etape"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Paiement -->
+<section class="bloc creme" id="paiement" aria-labelledby="t-paiement">
+  <div class="boite duo">
+    <div class="duo__txt">
+      <p class="sur">Paiement</p>
+      <h2 id="t-paiement">Payer en plusieurs fois, sans ligne cachée.</h2>
+      <p>En trois ou quatre fois, vous payez exactement le prix du vélo. En dix fois, les frais sont fixes et affichés avant de valider. Déplacez le curseur&nbsp;: tout est recalculé.</p>
+      <a class="lien" href="produit.html">Simuler sur ma composition</a>
+    </div>
+    <div id="simu"></div>
+  </div>
+</section>
+
+<!-- Essai -->
+<section class="bloc" id="essai" aria-labelledby="t-essai">
+  <div class="boite duo">
+    <div class="duo__txt">
+      <p class="sur">Essai en atelier</p>
+      <h2 id="t-essai">Essayez-le avant de le commander.</h2>
+      <p>Nous réglons un vélo à votre taille et vous partez faire le tour du quartier. Une demi-heure, sans engagement, du mardi au samedi.</p>
+      <p>L’atelier est au 31 rue du Vélodrome, à Roubaix, à dix minutes à pied du métro Eurotéléport.</p>
+    </div>
+    <div>
+      <form class="essai" id="essai-form" novalidate>
+        <div class="essai__rang">
+          <div class="champ">
+            <label for="essai-prenom">Prénom</label>
+            <input id="essai-prenom" name="prenom" type="text" autocomplete="given-name" required aria-describedby="essai-prenom-err">
+            <p class="champ__erreur" id="essai-prenom-err" hidden>Indiquez votre prénom.</p>
+          </div>
+          <div class="champ">
+            <label for="essai-mel">Adresse e-mail</label>
+            <input id="essai-mel" name="mel" type="email" autocomplete="email" required aria-describedby="essai-mel-err">
+            <p class="champ__erreur" id="essai-mel-err" hidden>Cette adresse semble incomplète.</p>
+          </div>
+        </div>
+        <div class="essai__rang">
+          <div class="champ">
+            <label for="essai-modele">Modèle à essayer</label>
+            <select id="essai-modele" name="modele"></select>
+          </div>
+          <div class="champ">
+            <label for="essai-jour">Jour</label>
+            <select id="essai-jour" name="jour"></select>
+          </div>
+        </div>
+        <fieldset class="champ">
+          <legend class="champ__lib">Heure d’arrivée</legend>
+          <div class="creneaux">
+            <label><input type="radio" name="essai-heure" value="10 h" checked><span>10 h</span></label>
+            <label><input type="radio" name="essai-heure" value="11 h 30"><span>11 h 30</span></label>
+            <label><input type="radio" name="essai-heure" value="14 h"><span>14 h</span></label>
+            <label><input type="radio" name="essai-heure" value="15 h 30"><span>15 h 30</span></label>
+            <label><input type="radio" name="essai-heure" value="17 h"><span>17 h</span></label>
+          </div>
+        </fieldset>
+        <button type="submit" class="btn btn--plein">Réserver mon essai<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <p class="essai__note">Gratuit et sans engagement. Vous pouvez déplacer le rendez-vous jusqu’à la veille.</p>
+      </form>
+      <div class="confirmation" id="essai-confirmation" role="status" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- Livraison -->
+<section class="bloc filet-haut" id="livraison" aria-labelledby="t-livraison">
+  <div class="boite">
+    <header class="tete">
+      <p class="sur">Livraison</p>
+      <h2 id="t-livraison">Il arrive monté. Vous roulez dans le quart d’heure.</h2>
+      <p class="tete__txt">La livraison est comprise dans le prix, partout en France métropolitaine.</p>
+    </header>
+    <ol class="etapes">
+      <li class="etape">
+        <svg class="etape__ico" viewBox="0 0 120 80" aria-hidden="true"><circle cx="42" cy="40" r="25" class="eau"/><circle cx="42" cy="40" r="29" stroke-width="6" stroke-dasharray="6 6.14" stroke-linecap="butt"/><circle cx="42" cy="40" r="8"/><path class="plein" d="M78 12h9v36a4 4 0 0 0 4 4h21v9H91a13 13 0 0 1-13-13z"/></svg>
+        <h3>Réglé à l’atelier</h3>
+        <p>Freins, vitesses, pression des pneus&nbsp;: chaque vélo roule dix minutes avant de partir.</p>
+      </li>
+      <li class="etape">
+        <svg class="etape__ico" viewBox="0 0 120 80" aria-hidden="true"><path class="eau" d="M10 20h100v52H10z"/><path d="M10 20l9-12h82l9 12M60 8v12"/><circle cx="38" cy="52" r="13"/><circle cx="82" cy="52" r="13"/><path d="M38 52l13-17h20l11 17M51 35l9 17h22M48 30h8"/><path class="plein" d="M96 26h9v9h-9z"/></svg>
+        <h3>Calé dans son carton</h3>
+        <p>Un carton à sa taille, les deux roues en place. Seuls le guidon et les pédales sont à remettre.</p>
+      </li>
+      <li class="etape">
+        <svg class="etape__ico" viewBox="0 0 120 80" aria-hidden="true"><rect class="eau" x="24" y="14" width="72" height="58" rx="8"/><path d="M24 30h72M42 6v14M78 6v14"/><circle class="plein" cx="60" cy="50" r="13"/><path d="M53.5 50.5l4.5 4.5 8.5-9.5"/></svg>
+        <h3>Livré sur rendez-vous</h3>
+        <p>Vous choisissez le jour. Le transporteur porte le carton jusqu’à votre porte, étage compris.</p>
+      </li>
+      <li class="etape">
+        <svg class="etape__ico" viewBox="0 0 120 80" aria-hidden="true"><circle class="eau" cx="60" cy="44" r="29"/><path class="plein" d="M60 44V15a29 29 0 0 1 25.1 14.5z"/><path d="M60 44V22M60 44l15 9M51 6h18M60 6v9"/><circle cx="60" cy="44" r="3.5"/></svg>
+        <h3>Une clé, dix minutes</h3>
+        <p>Guidon à redresser, pédales à visser. La clé est dans le carton, le pas à pas aussi.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="bloc filet-haut" id="questions" aria-labelledby="t-questions">
+  <div class="boite questions">
+    <header class="tete">
+      <p class="sur">Questions</p>
+      <h2 id="t-questions">Ce qu’on nous demande souvent.</h2>
+    </header>
+    <div class="questions__liste">
+      <details class="question" open>
+        <summary>Combien de temps pour recevoir mon vélo&nbsp;?</summary>
+        <p>L’assemblage prend 6 à 11 jours ouvrés selon votre composition&nbsp;: le délai exact s’affiche pendant que vous composez. Comptez ensuite 2 à 4 jours de transport.</p>
+      </details>
+      <details class="question">
+        <summary>Puis-je changer d’avis après la commande&nbsp;?</summary>
+        <p>Tant que l’assemblage n’a pas commencé, vous modifiez votre composition librement. Une fois le vélo livré, vous avez 30 jours pour nous le renvoyer s’il ne vous convient pas.</p>
+      </details>
+      <details class="question">
+        <summary>Je mesure moins de 1,60&nbsp;m, quel modèle choisir&nbsp;?</summary>
+        <p>Le Canal. Son cadre ouvert s’enjambe à 52&nbsp;cm et sa taille S se règle à partir de 64&nbsp;cm d’entrejambe. Le guide des tailles vous le dira de lui-même.</p>
+      </details>
+      <details class="question">
+        <summary>Qui entretient le vélo ensuite&nbsp;?</summary>
+        <p>La première révision est offerte à l’atelier dans les trois mois. Ailleurs, tout atelier vélo sait régler nos montages&nbsp;: nous n’utilisons que des pièces aux standards courants.</p>
+      </details>
+      <details class="question">
+        <summary>Le cadre est-il garanti&nbsp;?</summary>
+        <p>Dix ans pour le cadre et la fourche, deux ans pour les composants. La peinture poudre est garantie cinq ans contre l’écaillage.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="boite">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo" href="index.html" aria-label="Pignon, accueil"><span aria-hidden="true">Pign</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="dents" cx="12" cy="12" r="10.4" stroke-width="3.2" stroke-dasharray="3.267 3.267"/><circle cx="12" cy="12" r="6.6" stroke-width="4.4"/></svg><span aria-hidden="true">n</span></a>
+        <p>Vélos de ville et de voyage, composés par vous, assemblés à la main dans notre atelier de Roubaix et livrés montés.</p>
+        <p>Atelier Pignon, 31 rue du Vélodrome, 59100 Roubaix.<br>Du mardi au samedi, de 10&nbsp;h à 18&nbsp;h&nbsp;30.</p>
+      </div>
+      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Modèles</h3><ul>
+        <li><a href="produit.html?modele=faubourg">Faubourg</a></li>
+        <li><a href="produit.html?modele=canal">Canal</a></li>
+        <li><a href="produit.html?modele=navette">Navette</a></li>
+        <li><a href="produit.html?modele=halage">Halage</a></li>
+        <li><a href="produit.html?modele=etape">Étape</a></li>
+        <li><a href="produit.html?modele=long-cours">Long-Cours</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">Choisir</h3><ul>
+        <li><a href="collection.html">Toute la gamme</a></li>
+        <li><a href="produit.html">Composer son vélo</a></li>
+        <li><a href="index.html#taille">Trouver sa taille</a></li>
+        <li><a href="comparer.html">Comparer les modèles</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Pratique</h3><ul>
+        <li><a href="index.html#essai">Essai en atelier</a></li>
+        <li><a href="index.html#paiement">Payer en plusieurs fois</a></li>
+        <li><a href="index.html#livraison">Livraison du vélo monté</a></li>
+        <li><a href="index.html#questions">Questions</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+    </div>
+    <div class="pied__mot" aria-hidden="true"><span class="logo logo--grand"><span aria-hidden="true">Pign</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="dents" cx="12" cy="12" r="10.4" stroke-width="3.2" stroke-dasharray="3.267 3.267"/><circle cx="12" cy="12" r="6.6" stroke-width="4.4"/></svg><span aria-hidden="true">n</span></span></div>
+    <div class="pied__bas">
+      <p>© <span data-annee>2026</span> Pignon. Prix TTC, livraison comprise en France métropolitaine.</p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/velo.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/taille.js"></script>
+<script src="assets/js/accueil.js"></script>
+</body>
+</html>
