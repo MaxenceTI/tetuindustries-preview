@@ -45,6 +45,16 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 - [ ] **Avis Google** : le bouton a été retiré faute de fiche. À remettre avec le vrai lien de dépôt d'avis.
 - [ ] **Navigateurs** : contrôles faits sous Chrome uniquement. Passer une fois sur Safari (iPhone) et Firefox.
 
+## Passe « simple à utiliser » (13/12)
+
+- Un même mot mène au même endroit : « Offre » ouvre partout la page Offre ; « Espace client » présente l'espace ; « Connexion » (en-tête, menu, pied de page) ouvre la page de connexion.
+- Menu sur téléphone : le bouton « Réserver un appel » reste visible en bas, sans défiler.
+- Rendez-vous : étapes numérotées 1, 2, 3 ; bouton « Copier le message » si la messagerie ne s'ouvre pas ; heures sur une ligne.
+- Zones tactiles portées à 44 px (liens du pied de page, « Visiter », logo).
+- Mots clarifiés : « périmètre » remplacé, « modèle de page » expliqué (chiffres de l'accueil, liste des offres, nouvelle question dans la FAQ).
+- Huit nouvelles boutiques concept : bandeau « Concept réalisé par Tetu Industries · Retour au portfolio » en haut de chaque page (script rejouable `outils-site/v12/patch-ux-retour.js`).
+- Contrôle : 100 vérifications (11 pages du site, 39 pages de boutiques, en 1440 et 390), 0 erreur, 0 débordement.
+
 ## Limites connues
 
 - La scène du hero et la visionneuse sont réservées aux écrans larges ; sur téléphone, le hero est fixe et les boutiques s'ouvrent normalement.

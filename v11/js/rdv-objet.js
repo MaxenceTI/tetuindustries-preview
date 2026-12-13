@@ -28,6 +28,7 @@
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var MOISC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var state = { objet: '', day: null, time: '' };
+  var message = '';
 
   function heures(day) {
     var sat = day.getDay() === 6, out = [], h = sat ? 10 : 9, end = sat ? 12 : 13;
@@ -43,6 +44,7 @@
     if (state.objet) lines.push('Objet : ' + state.objet + '.');
     lines.push('', 'Ce que je vends : ', 'Ce que je cherche : ', '', 'Bonne journée,');
     link.setAttribute('href', 'mailto:contact@tetuindustries.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n')));
+    message = 'À : contact@tetuindustries.com\nObjet : ' + subject + '\n\n' + lines.join('\n');
     var parts = [];
     if (state.objet) parts.push(state.objet);
     if (state.day && state.time) parts.push(longDate(state.day) + ' à ' + state.time);
@@ -96,5 +98,25 @@
     r.addEventListener('change', function () { if (r.checked) { state.objet = r.value; update(); } });
     if (r.checked) state.objet = r.value; /* bouton Retour du navigateur : choix déjà coché */
   });
+  /* Secours : si la messagerie ne s'ouvre pas (pas de logiciel d'e-mail réglé sur l'appareil), le visiteur copie
+     la demande déjà rédigée et la colle dans sa messagerie habituelle. */
+  var copyBox = card.querySelector('[data-rdv-copy]'), copyBtn = card.querySelector('[data-rdv-copy-btn]'), copyTxt = card.querySelector('[data-rdv-copy-txt]'), direct = card.querySelector('[data-rdv-direct]');
+  if (copyBox && copyBtn) {
+    copyBox.hidden = false; if (direct) direct.hidden = true;
+    var done = function (ok) {
+      copyBtn.textContent = ok ? 'Message copié' : 'Copie impossible';
+      copyBtn.classList.toggle('is-done', ok);
+      if (copyTxt && ok) copyTxt.innerHTML = 'Collez-le dans un e-mail à <a href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a>, puis envoyez.';
+      setTimeout(function () { copyBtn.textContent = 'Copier le message'; copyBtn.classList.remove('is-done'); }, 4000);
+    };
+    var legacy = function () {
+      var t = d.createElement('textarea'); t.value = message; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      d.body.appendChild(t); t.select(); var ok = false; try { ok = d.execCommand('copy'); } catch (e) {} d.body.removeChild(t); copyBtn.focus(); done(ok);
+    };
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(message).then(function () { done(true); }, legacy);
+      else legacy();
+    });
+  }
   update();
 })();
