@@ -17,6 +17,21 @@
   function raf(fn) { var q = false; return function () { if (!q) { q = true; w.requestAnimationFrame(function () { q = false; fn(); }); } }; }
 
   function start() {
+    /* ---------- Portfolio : index repliable sur telephone ---------- */
+    (function () {
+      var bt = $('[data-ix-toggle]'), li = $('[data-ix-liste]');
+      if (!bt || !li) return;
+      var mqIx = w.matchMedia('(max-width:900px)');
+      var petit = function () { return mqIx.matches; };
+      var poser = function () { if (petit()) { if (bt.getAttribute('aria-expanded') !== 'true') li.hidden = true; } else { li.hidden = false; } };
+      bt.addEventListener('click', function () {
+        var ouvert = li.hidden; li.hidden = !ouvert; bt.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+      });
+      li.addEventListener('click', function (e) { if (e.target.closest('a') && petit()) { li.hidden = true; bt.setAttribute('aria-expanded', 'false'); } });
+      if (mqIx.addEventListener) mqIx.addEventListener('change', poser); else mqIx.addListener(poser);
+      poser();
+    })();
+
     /* ---------- Portfolio : passer d'un projet à l'autre ---------- */
     var pfn = $('[data-pfn]');
     if (pfn) (function () {
@@ -254,7 +269,8 @@
       }
       /* Sur telephone, les filtres se replient derriere un bouton : un seul choix au lieu de quatorze. */
       var bascule = $('[data-pf-toggle]', sec), compte = $('[data-pf-toggle-n]', sec);
-      var replie = function () { return bascule && getComputedStyle(bascule).display !== 'none'; };
+      var mqPf = w.matchMedia('(max-width:900px)');
+      var replie = function () { return !!bascule && mqPf.matches; };
       if (bascule) {
         var fermer = function () { if (replie()) { $('[data-pf-filters]', sec).hidden = true; bascule.setAttribute('aria-expanded', 'false'); } };
         var poser = function () { if (replie()) fermer(); else { $('[data-pf-filters]', sec).hidden = false; bascule.setAttribute('aria-expanded', 'false'); } };
@@ -262,7 +278,8 @@
           var f = $('[data-pf-filters]', sec), ouvert = f.hidden;
           f.hidden = !ouvert; bascule.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
         });
-        w.addEventListener('resize', poser); poser();
+        if (mqPf.addEventListener) mqPf.addEventListener('change', poser); else mqPf.addListener(poser);
+        poser();
       }
       btns.forEach(function (b) {
         b.addEventListener('click', function () {
