@@ -76,6 +76,98 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }).observe(el);
     });
 
+    /* ---------- Options montrees : six maquettes ----------
+       Chaque maquette est dessinee en CSS, sans image. Sans JavaScript, chacune reste
+       lisible dans son etat de depart : les reglages sont alors masques, jamais morts. */
+    (function () {
+      var oms = $$('[data-om]');
+      if (!oms.length) return;
+
+      function marque(el, sel) { $$(sel, el).forEach(function (k, i) { k.style.setProperty('--i', i); }); }
+
+      /* le compteur monte de 0 au nombre de fiches, une seule fois */
+      function compte(el, fin, ms) {
+        var t0 = 0;
+        (function pas(ts) {
+          if (!t0) t0 = ts || 0;
+          var k = ts ? Math.min(1, (ts - t0) / ms) : 0;
+          el.textContent = Math.round(k * fin);
+          if (k < 1) w.requestAnimationFrame(pas);
+        })(0);
+      }
+
+      function anime(om) {
+        var t = om.getAttribute('data-om');
+        if (t === 'prod') {
+          marque(om, '.omc');
+          om.classList.add('is-live');
+          var n = $('[data-om-n]', om);
+          if (n) compte(n, 20, 1100);
+        } else if (t === 'txt') {
+          marque(om, '.om-sheet > *');
+          om.classList.add('is-live');
+        } else if (t === 'logo') {
+          marque(om, '.om-use');
+          om.classList.add('is-live');
+        }
+      }
+
+      if (!reduce && hasIO) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); anime(e.target); } });
+        }, { threshold: 0.25, rootMargin: '0px 0px -5% 0px' });
+        oms.forEach(function (om) {
+          var t = om.getAttribute('data-om');
+          if (t === 'prod' || t === 'txt' || t === 'logo') io.observe(om);
+        });
+      }
+
+      /* avant / apres : le curseur deplace la coupe */
+      $$('[data-om="photo"]').forEach(function (om) {
+        var r = $('[data-om-range]', om);
+        if (!r) return;
+        om.classList.add('om-on');
+        var pose = function () { om.style.setProperty('--p', r.value + '%'); };
+        r.addEventListener('input', pose);
+        pose();
+      });
+
+      /* trois ambiances pour un meme objet */
+      $$('[data-om="scene"]').forEach(function (om) {
+        var tabs = $$('.om-tab', om);
+        if (!tabs.length) return;
+        om.classList.add('om-on');
+        tabs.forEach(function (b) {
+          b.addEventListener('click', function () {
+            tabs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+            om.setAttribute('data-amb', b.getAttribute('data-om-amb'));
+          });
+        });
+      });
+
+      /* trois exemples de page sur mesure */
+      $$('[data-om="page"]').forEach(function (om) {
+        var fils = $$('[data-om-wire]', om), tabs = $$('.om-tab', om);
+        if (!fils.length || !tabs.length) return;
+        om.classList.add('om-on');
+        fils.forEach(function (wr) { marque(wr, ':scope > *'); });
+        function montre(cle) {
+          fils.forEach(function (wr) {
+            var on = wr.getAttribute('data-om-wire') === cle;
+            wr.hidden = !on;
+            wr.classList.remove('is-in');
+            if (on && !reduce) { void wr.offsetWidth; wr.classList.add('is-in'); }
+          });
+        }
+        tabs.forEach(function (b) {
+          b.addEventListener('click', function () {
+            tabs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+            montre(b.getAttribute('data-om-pg'));
+          });
+        });
+      });
+    })();
+
     /* ---------- Estimation en quatre questions ----------
        Les prix viennent de la page Offre. Rien n'est envoyé : tout est calculé dans la page.
        Sans JavaScript, le panneau de droite affiche la marche à suivre et les prix restent lisibles sur la page Offre. */
@@ -179,7 +271,7 @@
           + voir.map(function (c) { return '<li><a href="portfolio.html#' + c[0] + '">' + c[1] + ' <span aria-hidden="true">→</span></a></li>'; }).join('')
           + '</ul></div>'
           + '<p class="est-go"><a class="btn btn-verm btn-lg" href="rendez-vous.html?objet=' + encodeURIComponent(objetRdv) + '&est=' + encodeURIComponent(resume) + '" data-magnetic><span class="btn-txt"><span>En parler 30 minutes</span></span></a></p>'
-          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur : rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Le détail des options est sur la <a href="offre.html">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
+          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur : rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est montrée en image sur la <a href="offre.html#options">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
           var q = etatQuery(); w.history.replaceState(null, "", q ? "?" + q : w.location.pathname);
         }
         if (txt === dernier) return;
