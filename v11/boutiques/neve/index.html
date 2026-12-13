@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Névé&nbsp;: location de matériel de montagne à Grenoble</title>
+<meta name="description" content="Skis, chaussures, raquettes et matériel de randonnée à louer à Grenoble. Vous choisissez une période, le tarif devient dégressif, la disponibilité s’affiche jour par jour.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E7EDEE">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/neve.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-accueil">
+<p data-retour-ti style="margin:0;padding:9px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;background:#0d0d0d;color:#f4f1ea;font:500 13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><span>Concept réalisé par Tetu Industries</span><a href="../../portfolio.html#neve" target="_top" style="color:#f4f1ea;text-decoration:underline;text-underline-offset:3px;padding:6px 0"><span aria-hidden="true">← </span>Retour au portfolio</a></p>
+<a class="evite" href="#contenu">Aller au contenu</a>
+
+<div class="annonce"><p>Retrait la veille à partir de 17 h, <b>sans journée de location en plus</b>. Atelier ouvert du lundi au samedi.</p></div>
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="Névé, accueil"><svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 21.5c3-6.5 6.2-9.5 11-9.5s8 3 11 9.5"/><path d="M6.5 15.5c1.8-3.8 3.8-5.8 6.5-5.8s4.7 2 6.5 5.8"/><path class="logo__pt" d="M13 1.5l5 8.2H8Z" stroke="none"/><path d="M13 1.5l5 8.2H8Z" stroke-linejoin="round"/></svg><span>Névé</span></a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html">Le matériel</a></li>
+        <li><a href="reserver.html">Réserver</a></li>
+        <li><a href="index.html#bareme">Le barème</a></li>
+        <li><a href="index.html#atelier">L’atelier</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="fiche-btn" data-ouvrir-fiche aria-haspopup="dialog" aria-label="Votre réservation, vide">Réservation<span class="fiche-btn__n" data-fiche-nombre aria-hidden="true">0</span></button>
+      <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="hero" aria-labelledby="hero-titre">
+  <div class="hero__carte" data-carte-topo aria-hidden="true"></div>
+  <div class="boite hero__in">
+    <div class="hero__txt">
+      <p class="etq etq--glacier">Location de matériel de montagne · Grenoble</p>
+      <h1 id="hero-titre">Nous ne vendons pas des skis. <em>Nous louons des journées.</em></h1>
+      <p class="hero__chapo">Dites-nous du quand au quand. Le tarif devient dégressif tout seul, la disponibilité s’affiche jour par jour, et chaque personne du groupe repart avec la bonne longueur de ski.</p>
+      <div class="hero__actes">
+        <a class="btn btn--glacier" href="reserver.html">Choisir mes dates<span data-picto="fleche"></span></a>
+        <a class="btn btn--trait" href="collection.html">Voir le matériel</a>
+      </div>
+      <ul class="hero__alt">
+        <li><b>13</b>références en atelier</li>
+        <li><b>7 jours</b>coûtent moins cher que 6</li>
+        <li><b>0 €</b>débité sur la caution</li>
+      </ul>
+    </div>
+    <div class="amorce" id="amorce" aria-labelledby="amorce-t">
+      <div class="amorce__t">
+        <h2 id="amorce-t">Combien de jours&nbsp;?</h2>
+        <span class="etq">Pack toutes pistes</span>
+      </div>
+      <div class="amorce__jours" role="group" aria-label="Durée de la location" id="amorce-jours"></div>
+      <div class="amorce__res">
+        <p class="amorce__prix"><b id="amorce-total">0 €</b><span id="amorce-jour"></span></p>
+        <p class="amorce__note" id="amorce-note" role="status" aria-live="polite"></p>
+      </div>
+      <a class="lien" href="reserver.html">Composer ma réservation<span data-picto="fleche"></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="bareme" aria-labelledby="t-bareme">
+  <div class="boite">
+    <header class="tete tete--large">
+      <div>
+        <p class="etq">Le barème</p>
+        <h2 id="t-bareme">Plus la période est longue, <em>moins la journée coûte.</em></h2>
+        <p>Quatre paliers, annoncés d’avance, appliqués automatiquement. Le septième jour est un palier et non une addition&nbsp;: une semaine coûte moins cher que six jours.</p>
+      </div>
+      <a class="lien" href="reserver.html">Tester sur mes dates<span data-picto="fleche"></span></a>
+    </header>
+    <div data-apparait>
+      <table class="bareme" id="bareme-t">
+        <caption>Exemple sur le pack toutes pistes&nbsp;: skis, chaussures, bâtons, casque et masque.</caption>
+        <thead><tr><th scope="col">Durée</th><th scope="col">Total</th><th scope="col">Par jour</th><th scope="col">Économie</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="etq" style="margin-top:14px">Au-delà de sept jours&nbsp;: chaque journée en plus est facturée à la moitié du tarif journée.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc sombre" aria-labelledby="t-pas">
+  <div class="boite">
+    <header class="tete">
+      <p class="etq">Comment ça se passe</p>
+      <h2 id="t-pas">Trois minutes au chaud, <em>cinq minutes à l’atelier.</em></h2>
+    </header>
+    <ol class="pas">
+      <li data-apparait><h3>Vous posez les dates</h3><p>Deux champs, ou un raccourci. La durée s’affiche, le palier aussi, et le prix suit immédiatement.</p></li>
+      <li data-apparait style="--i:1"><h3>Vous composez le groupe</h3><p>Un prénom, une taille, une pointure, un niveau par personne. Le matériel conseillé change avec le niveau.</p></li>
+      <li data-apparait style="--i:2"><h3>Vous passez le prendre</h3><p>À l’atelier la veille au soir, ou livré à votre hébergement. Les réglages sont déjà faits à votre nom.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bloc" aria-labelledby="t-act">
+  <div class="boite">
+    <header class="tete tete--large">
+      <div>
+        <p class="etq">Trois façons d’y aller</p>
+        <h2 id="t-act">Chaque activité a son matériel, <em>et ses tailles.</em></h2>
+      </div>
+      <a class="lien" href="collection.html">Tout le matériel<span data-picto="fleche"></span></a>
+    </header>
+    <div class="activites" data-apparait>
+      <a class="activite" href="collection.html?activite=ski" data-picto="ski"><h3>Ski de piste</h3><p>Du ski court et tolérant pour la première semaine au ski large des jours de poudre, avec chaussures et casque.</p><span class="lien">Voir les sept références<span data-picto="fleche"></span></span></a>
+      <a class="activite" href="collection.html?activite=rando" data-picto="rando"><h3>Ski de randonnée</h3><p>Skis légers à inserts, peaux découpées à votre longueur, pack sécurité vérifié devant vous avant le départ.</p><span class="lien">Voir les cinq références<span data-picto="fleche"></span></span></a>
+      <a class="activite" href="collection.html?activite=raquettes" data-picto="raquette"><h3>Raquettes</h3><p>Un tamis choisi selon votre stature, une cale de montée, des bâtons télescopiques et un sac si vous partez la journée.</p><span class="lien">Voir les trois références<span data-picto="fleche"></span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="bloc bis" id="atelier" aria-labelledby="t-atelier">
+  <div class="boite atelier">
+    <figure class="atelier__vis panneau" data-apparait><span class="ref" style="position:absolute;left:16px;top:13px">RA-088</span><span data-objet="vire" data-titre></span></figure>
+    <div class="atelier__txt">
+      <p class="etq">L’atelier</p>
+      <h2 id="t-atelier">Du matériel récent, <em>révisé entre chaque client.</em></h2>
+      <p>Nous gardons chaque paire trois hivers, pas davantage. Entre deux locations, les semelles passent à la machine, les carres sont reprises à la main et les chaussons sont séchés puis désinfectés.</p>
+      <p>Les fixations sont réglées à votre poids et à votre pointure avant votre arrivée, à partir de ce que vous nous indiquez en réservant. Vous n’attendez pas au comptoir le samedi matin.</p>
+      <dl class="chiffres">
+        <div><dt>3</dt><dd>hivers de service, puis le matériel est revendu</dd></div>
+        <div><dt>24 h</dt><dd>entre un retour et la location suivante</dd></div>
+        <div><dt>45 min</dt><dd>de rayon pour la livraison à l’hébergement</dd></div>
+      </dl>
+      <a class="lien" href="collection.html">Voir l’état de chaque référence<span data-picto="fleche"></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" aria-labelledby="t-questions">
+  <div class="boite">
+    <header class="tete">
+      <p class="etq">Questions</p>
+      <h2 id="t-questions">Ce qu’on nous demande <em>avant de réserver.</em></h2>
+    </header>
+    <div class="faq">
+      <details open><summary>La caution est-elle débitée&nbsp;?</summary><p>Non. Nous prenons une empreinte bancaire au moment du retrait, du montant indiqué dans votre récapitulatif. Elle n’est jamais encaissée et elle est effacée dès que le matériel revient. Si une pièce manque ou casse sans assurance, nous vous appelons avant toute opération.</p></details>
+      <details><summary>Que se passe-t-il si je rends le matériel plus tôt&nbsp;?</summary><p>Nous recalculons sur la durée réellement utilisée et nous remboursons la différence, au palier correspondant. Attention&nbsp;: six jours au lieu de sept peut coûter plus cher, puisque la semaine est un palier. Nous vous le disons au comptoir plutôt que de vous laisser perdre de l’argent.</p></details>
+      <details><summary>Je ne connais pas la pointure de chaussures de ski.</summary><p>Prenez votre pointure de ville. Les coques sont réglées là-dessus, et nous échangeons gratuitement pendant le séjour si le pied bouge ou serre. Un échange prend cinq minutes à l’atelier.</p></details>
+      <details><summary>Le matériel réservé peut-il être indisponible&nbsp;?</summary><p>Ce que vous voyez est l’état réel de l’atelier pour la période choisie, article par article et jour par jour. Quand il reste deux exemplaires, nous l’écrivons. Quand c’est complet, nous indiquons à partir de quelle date la même durée redevient possible.</p></details>
+      <details><summary>Faut-il prendre l’assurance casse&nbsp;?</summary><p>Elle est facultative. Sans elle, une casse est facturée au prix de la réparation, plafonné à la valeur de la caution. Avec elle, la réparation est prise en charge, hors perte et hors vol sans dépôt de plainte. Comptez 2,50&nbsp;€ par personne et par jour, plafonnés à 16&nbsp;€.</p></details>
+      <details><summary>Et si la neige n’est pas là&nbsp;?</summary><p>Vous pouvez décaler ou annuler sans frais jusqu’à la veille à midi. Nous préférons décaler&nbsp;: le matériel ne part pas pour rien et vous skiez quand il y a de quoi skier.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="bloc sombre appel-s" aria-labelledby="t-appel">
+  <div class="boite appel">
+    <p class="etq">Du jour A au jour B</p>
+    <h2 id="t-appel">Composez votre période, <em>le reste suit.</em></h2>
+    <p>Les dates, le groupe, le matériel, le créneau de retrait. Tout tient sur une page, et le prix se met à jour à chaque choix.</p>
+    <a class="btn btn--glacier" href="reserver.html">Réserver mes dates<span data-picto="fleche"></span></a>
+  </div>
+  <div data-courbes="8" data-graine="31" aria-hidden="true"></div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="boite">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo" href="index.html" aria-label="Névé, accueil"><svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 21.5c3-6.5 6.2-9.5 11-9.5s8 3 11 9.5"/><path d="M6.5 15.5c1.8-3.8 3.8-5.8 6.5-5.8s4.7 2 6.5 5.8"/><path class="logo__pt" d="M13 1.5l5 8.2H8Z" stroke="none"/><path d="M13 1.5l5 8.2H8Z" stroke-linejoin="round"/></svg><span>Névé</span></a>
+        <p>Location de matériel de montagne à Grenoble. Vous choisissez une période, nous préparons le matériel au nom de chaque personne.</p>
+      </div>
+      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Le matériel</h3><ul>
+        <li><a href="collection.html?activite=ski">Ski de piste</a></li>
+        <li><a href="collection.html?activite=rando">Ski de randonnée</a></li>
+        <li><a href="collection.html?activite=raquettes">Raquettes</a></li>
+        <li><a href="collection.html">Tout l’atelier</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">La location</h3><ul>
+        <li><a href="reserver.html">Réserver mes dates</a></li>
+        <li><a href="index.html#bareme">Le barème dégressif</a></li>
+        <li><a href="reserver.html#retrait">Retrait et livraison</a></li>
+        <li><a href="index.html#questions">Caution et assurance</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">La maison</h3><ul>
+        <li><a href="index.html#atelier">L’atelier de Grenoble</a></li>
+        <li><a href="index.html#questions">Questions fréquentes</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+    </div>
+    <div class="pied__bas">
+      <p>© <span data-annee>2026</span> Névé, Grenoble. Prix TTC, caution non débitée.</p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/dessin.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/accueil.js"></script>
+</body>
+</html>

@@ -351,7 +351,7 @@
       if (a) el.insertAdjacentHTML('beforeend', NV.dessin(a.id, el.hasAttribute('data-titre') ? { titre: a.nom + ', ' + NV.famille(a.famille).nom } : null));
     });
     $$('[data-picto]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', NV.picto(el.getAttribute('data-picto'))); });
-    $$('[data-carte-topo]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', NV.carte()); });
+    $$('[data-carte-topo]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', NV.topo()); });
     $$('[data-courbes]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', NV.courbes(+el.getAttribute('data-courbes') || 7, +el.getAttribute('data-graine') || 11)); });
     NV.observer(document);
   });

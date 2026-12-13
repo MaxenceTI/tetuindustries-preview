@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le matériel à louer · Névé</title>
+<meta name="description" content="Treize références à louer à Grenoble&nbsp;: skis, chaussures, bâtons, casque, raquettes et pack sécurité. Filtrez par activité, par niveau et par taille disponible.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E7EDEE">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/neve.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-collection">
+<p data-retour-ti style="margin:0;padding:9px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;background:#0d0d0d;color:#f4f1ea;font:500 13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><span>Concept réalisé par Tetu Industries</span><a href="../../portfolio.html#neve" target="_top" style="color:#f4f1ea;text-decoration:underline;text-underline-offset:3px;padding:6px 0"><span aria-hidden="true">← </span>Retour au portfolio</a></p>
+<a class="evite" href="#contenu">Aller au contenu</a>
+
+<div class="annonce"><p>Retrait la veille à partir de 17 h, <b>sans journée de location en plus</b>. Atelier ouvert du lundi au samedi.</p></div>
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="Névé, accueil"><svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 21.5c3-6.5 6.2-9.5 11-9.5s8 3 11 9.5"/><path d="M6.5 15.5c1.8-3.8 3.8-5.8 6.5-5.8s4.7 2 6.5 5.8"/><path class="logo__pt" d="M13 1.5l5 8.2H8Z" stroke="none"/><path d="M13 1.5l5 8.2H8Z" stroke-linejoin="round"/></svg><span>Névé</span></a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html" aria-current="page">Le matériel</a></li>
+        <li><a href="reserver.html">Réserver</a></li>
+        <li><a href="index.html#bareme">Le barème</a></li>
+        <li><a href="index.html#atelier">L’atelier</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="fiche-btn" data-ouvrir-fiche aria-haspopup="dialog" aria-label="Votre réservation, vide">Réservation<span class="fiche-btn__n" data-fiche-nombre aria-hidden="true">0</span></button>
+      <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="tetiere">
+  <div class="boite">
+    <nav class="fil" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Le matériel</span></nav>
+    <h1>Treize références, <em>toutes à louer.</em></h1>
+    <p class="chapo">Les prix affichés valent pour la période que vous avez retenue. Changez-la quand vous voulez&nbsp;: la disponibilité et le tarif suivent.</p>
+  </div>
+</section>
+<div class="boite" style="padding-bottom:var(--bloc)">
+  <p class="periode">
+    <span class="periode__t" data-picto="calendrier"><span>Période retenue&nbsp;: <b data-sejour-texte></b></span></span>
+    <span class="periode__d"><span data-sejour-duree></span> · <span data-sejour-palier></span></span>
+    <a class="lien" href="reserver.html">Changer de dates<span data-picto="fleche"></span></a>
+  </p>
+  <div class="filtres" role="group" aria-label="Filtrer le matériel">
+    <div class="filtres__rang"><p class="filtres__nom" id="f-act">Activité</p><div class="puces" role="group" aria-labelledby="f-act" data-filtre="activite"></div></div>
+    <div class="filtres__rang"><p class="filtres__nom" id="f-niv">Niveau</p><div class="puces" role="group" aria-labelledby="f-niv" data-filtre="niveau"></div></div>
+    <div class="filtres__rang"><label class="filtres__nom" for="f-taille">Taille disponible</label><div class="puces"><span class="sel"><select id="f-taille"></select></span></div></div>
+  </div>
+  <div class="filtres__bas"><p id="cat-nombre" role="status" aria-live="polite"></p><button type="button" class="effacer" id="effacer" hidden>Effacer les filtres</button></div>
+  <div class="grille" id="cat-grille"></div>
+  <div class="vide" id="cat-vide" hidden>
+    <p class="vide__t">Rien ne réunit ces critères.</p>
+    <p>Relâchez un filtre, ou dites-nous plutôt votre taille et votre niveau&nbsp;: la page Réserver conseille le matériel personne par personne.</p>
+    <a class="btn btn--trait" href="reserver.html">Composer ma réservation</a>
+  </div>
+</div>
+
+</main>
+
+<footer class="pied">
+  <div class="boite">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo" href="index.html" aria-label="Névé, accueil"><svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 21.5c3-6.5 6.2-9.5 11-9.5s8 3 11 9.5"/><path d="M6.5 15.5c1.8-3.8 3.8-5.8 6.5-5.8s4.7 2 6.5 5.8"/><path class="logo__pt" d="M13 1.5l5 8.2H8Z" stroke="none"/><path d="M13 1.5l5 8.2H8Z" stroke-linejoin="round"/></svg><span>Névé</span></a>
+        <p>Location de matériel de montagne à Grenoble. Vous choisissez une période, nous préparons le matériel au nom de chaque personne.</p>
+      </div>
+      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Le matériel</h3><ul>
+        <li><a href="collection.html?activite=ski">Ski de piste</a></li>
+        <li><a href="collection.html?activite=rando">Ski de randonnée</a></li>
+        <li><a href="collection.html?activite=raquettes">Raquettes</a></li>
+        <li><a href="collection.html">Tout l’atelier</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">La location</h3><ul>
+        <li><a href="reserver.html">Réserver mes dates</a></li>
+        <li><a href="index.html#bareme">Le barème dégressif</a></li>
+        <li><a href="reserver.html#retrait">Retrait et livraison</a></li>
+        <li><a href="index.html#questions">Caution et assurance</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">La maison</h3><ul>
+        <li><a href="index.html#atelier">L’atelier de Grenoble</a></li>
+        <li><a href="index.html#questions">Questions fréquentes</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+    </div>
+    <div class="pied__bas">
+      <p>© <span data-annee>2026</span> Névé, Grenoble. Prix TTC, caution non débitée.</p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/dessin.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/collection.js"></script>
+</body>
+</html>

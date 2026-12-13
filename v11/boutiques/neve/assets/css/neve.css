@@ -131,17 +131,17 @@ b, strong { font-weight: 600; }
 .menu-btn[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
 
 /* ---------- Le relief ---------- */
-.carte { width: 100%; height: 100%; position: absolute; inset: 0; }
-.carte__c { stroke: var(--bistre); stroke-width: 1; opacity: .5; }
-.carte__c--maitre { stroke-width: 1.8; opacity: .72; }
-.carte__crete { stroke: var(--ardoise); stroke-width: 1.4; stroke-dasharray: 9 5; opacity: .5; }
-.carte__route { stroke: var(--glacier); stroke-width: 2.2; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .85; }
-.carte__cote path { fill: var(--ardoise); }
-.carte__cote text { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ardoise); letter-spacing: .06em; }
-.js .carte__c, .js .carte__crete, .js .carte__route { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tracer 2.6s var(--ease) both; animation-delay: calc(var(--i, 0) * 130ms + 160ms); }
-.js .carte__crete { stroke-dasharray: 1; animation-delay: 1.5s; }
-.js .carte__route { animation-delay: 1.8s; animation-duration: 2.2s; }
+.topo { width: 100%; height: 100%; position: absolute; inset: 0; }
+.topo__c { stroke: var(--bistre); stroke-width: 1; opacity: .5; }
+.topo__c--maitre { stroke-width: 1.8; opacity: .72; }
+.topo__crete { stroke: var(--ardoise); stroke-width: 1.4; stroke-dasharray: 9 5; opacity: .5; }
+.topo__route { stroke: var(--glacier); stroke-width: 2.2; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .85; }
+.topo__cote path { fill: var(--ardoise); }
+.topo__cote text { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ardoise); letter-spacing: .06em; }
+.js .topo__c { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tracer 2.6s var(--ease) both; animation-delay: calc(var(--i, 0) * 130ms + 160ms); }
+.js .topo__tard { opacity: 0; animation: parait .9s var(--ease) 1.5s both; }
 @keyframes tracer { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes parait { to { opacity: 1; } }
 .courbes { width: 100%; height: clamp(74px, 9vw, 126px); display: block; }
 .courbes__l { stroke: var(--bistre); stroke-width: 1.1; opacity: .42; }
 .js .courbes__l { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tracer 2.4s var(--ease) both; animation-delay: calc(var(--i, 0) * 110ms); }
@@ -164,13 +164,12 @@ b, strong { font-weight: 600; }
 
 /* ---------- Carte d'article ---------- */
 .grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(22px, 2.4vw, 34px) clamp(14px, 1.6vw, 24px); }
-.carte { display: grid; }
-article.carte { position: static; display: grid; gap: 0; align-content: start; min-width: 0; background: var(--page); border: 1px solid var(--filet-2); transition: border-color .25s, transform .3s var(--ease); }
-article.carte:hover { border-color: var(--ardoise); transform: translateY(-3px); }
+.carte { position: relative; display: grid; gap: 0; align-content: start; min-width: 0; background: var(--page); border: 1px solid var(--filet-2); transition: border-color .25s, transform .3s var(--ease); }
+.carte:hover { border-color: var(--ardoise); transform: translateY(-3px); }
 .carte__vis { display: block; position: relative; padding: 22px 14% 8px; border-bottom: 1px solid var(--filet); background: linear-gradient(180deg, var(--glacier-p) 0%, var(--page) 78%); }
 .carte__vis .ref { position: absolute; left: 12px; top: 10px; }
 .carte__vis .objet { transition: transform .5s var(--ease); transform-origin: 50% 92%; }
-article.carte:hover .objet { transform: translateY(-5px) scale(1.02); }
+.carte:hover .objet { transform: translateY(-5px) scale(1.02); }
 .carte__txt { display: grid; gap: 6px; align-content: start; padding: 16px 16px 14px; }
 .carte__nom { font-size: 1.38rem; }
 .carte__nom a { text-decoration: none; }
@@ -182,7 +181,6 @@ article.carte:hover .objet { transform: translateY(-5px) scale(1.02); }
 .carte__prix b { font: 500 1.26rem var(--titre); letter-spacing: -.02em; }
 .carte__prix span { font: 400 .78rem var(--mono); color: var(--ardoise-3); }
 .carte__duree { font: 400 .78rem var(--mono); color: var(--glacier); }
-article.carte { position: relative; }
 
 /* État de disponibilité */
 .dispo { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; font: 500 .78rem/1.3 var(--mono); letter-spacing: .03em; }
@@ -630,5 +628,6 @@ article.carte { position: relative; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-apparait] { opacity: 1; transform: none; }
-  .js .carte__c, .js .carte__crete, .js .carte__route, .js .courbes__l { stroke-dasharray: none; stroke-dashoffset: 0; }
+  .js .topo__c, .js .courbes__l { stroke-dasharray: none; stroke-dashoffset: 0; }
+  .js .topo__tard { opacity: 1; }
 }

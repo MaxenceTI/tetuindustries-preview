@@ -44,15 +44,15 @@ window.NV = (function () {
   var LIVRAISON = { prix: 18, seuil: 300, rayon: '45 minutes autour de Grenoble' };
   var ATELIER = { nom: 'L’atelier Névé', lieu: 'Quartier Berriat, Grenoble', horaire: 'Du lundi au samedi, 8 h à 19 h' };
   var CRENEAUX_RETRAIT = [
-    { id: 'veille', nom: 'La veille, 17 h à 19 h', detail: 'Sans journée de location en plus.' },
-    { id: 'tot', nom: 'Le jour même, 7 h à 8 h 30', detail: 'Pour prendre la première benne.' },
-    { id: 'matin', nom: 'Le jour même, 8 h 30 à 12 h', detail: 'Le créneau le plus calme.' },
-    { id: 'aprem', nom: 'Le jour même, 14 h à 19 h', detail: 'Réglages sans attendre.' }
+    { id: 'veille', quand: -1, nom: '17 h à 19 h', detail: 'La veille au soir, sans journée de location en plus.' },
+    { id: 'tot', quand: 0, nom: '7 h à 8 h 30', detail: 'Pour prendre la première benne.' },
+    { id: 'matin', quand: 0, nom: '8 h 30 à 12 h', detail: 'Le créneau le plus calme de la journée.' },
+    { id: 'aprem', quand: 0, nom: '14 h à 19 h', detail: 'Réglages faits devant vous, sans attendre.' }
   ];
   var CRENEAUX_LIVRAISON = [
-    { id: 'fin-aprem', nom: 'La veille, 17 h à 19 h', detail: 'Le matériel vous attend sur place.' },
-    { id: 'soir', nom: 'La veille, 19 h à 21 h', detail: 'Après votre arrivée à l’hébergement.' },
-    { id: 'matin-liv', nom: 'Le jour même, 7 h à 9 h', detail: 'Essayage et réglages devant vous.' }
+    { id: 'liv-soir', quand: -1, nom: '17 h à 19 h', detail: 'La veille, à votre arrivée sur place.' },
+    { id: 'liv-tard', quand: -1, nom: '19 h à 21 h', detail: 'La veille, après le dîner.' },
+    { id: 'liv-matin', quand: 0, nom: '7 h à 9 h', detail: 'Le jour même, essayage et réglages devant vous.' }
   ];
 
   /* ============================ LE MATÉRIEL ============================
@@ -273,7 +273,7 @@ window.NV = (function () {
      Le calendrier de l'atelier est reconstruit de façon stable à partir de la date
      et de la référence de l'article : la même période rend toujours le même état. */
   var SAISON = [.08, .17, .06, -.04, -.13, -.13, -.13, -.13, -.13, -.09, .02, .10];
-  var SEMAINE = [.74, .38, .32, .36, .44, .60, .82];
+  var SEMAINE = [.62, .36, .30, .34, .42, .52, .70];
   function graine(s) {
     var h = 2166136261, i;
     for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }

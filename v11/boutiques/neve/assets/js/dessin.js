@@ -131,6 +131,7 @@
   }
   function paireSkis(p) {
     var H = p.H || 338, dx = p.hT * 2 + 14;
+    p.H = H;
     return '<g transform="translate(' + n(160 - dx / 2) + ' 36) rotate(-3.4 0 ' + H + ')">' + unSki(p) + '</g>'
       + '<g transform="translate(' + n(160 + dx / 2) + ' 36) rotate(3.4 0 ' + H + ')">' + unSki({
         hT: p.hT, hW: p.hW, hA: p.hA, H: H, corps: p.corps2 || p.corps, bande: p.bande, trait: p.trait,
@@ -144,50 +145,49 @@
      Profil, pointe à droite. Coque, collier, boucles à crémaillère, semelle.
      ======================================================================= */
   function chaussure(p) {
-    var h = '', i, y;
-    var col = p.col || GLACIER, coq = p.coq || '#E2E9EA';
-    /* semelle */
-    h += P('M52 348C52 360 58 366 70 366L252 366C266 366 274 358 272 346L268 338L58 338Z', { f: ARDOISE, s: ENCRE, w: 1.6 });
-    for (i = 0; i < 9; i++) { y = 72 + i * 22; h += L(y, 352, y + 8, 366, { s: NEIGE, w: 1.4, op: .45 }); }
-    h += P('M248 338L248 366M78 338L78 366', { s: ENCRE, w: 1.3, op: .8 });
-    /* coque inférieure */
-    h += P('M270 340C268 318 262 302 246 292C226 280 206 272 196 256C190 246 184 238 170 236'
-      + 'C150 233 128 238 112 250C96 262 82 282 74 304C70 316 68 330 68 340Z', { f: coq, s: ENCRE, w: 1.8 });
-    /* collier */
-    h += P('M196 258C198 236 198 206 196 180C195 166 190 158 176 154C158 149 136 150 122 158'
-      + 'C112 164 108 174 107 190C105 214 104 238 104 258C104 266 110 270 120 270'
-      + 'C140 270 170 268 186 266C193 265 196 263 196 258Z', { f: col, s: ENCRE, w: 1.8 });
-    /* spoiler arrière */
-    h += P('M107 190C98 192 92 200 92 214C92 230 95 248 100 258', { s: ENCRE, w: 1.6, f: col });
-    /* sangle de serrage */
-    h += P('M106 170L198 176', { s: ENCRE, w: 7, cap: 'round' });
-    h += P('M106 170L198 176', { s: OR, w: 4.4, cap: 'round' });
-    h += RR(150, 164, 16, 14, 2, { f: ARDOISE, s: ENCRE, w: 1.2 });
-    /* boucles : deux sur le collier, deux sur la coque */
+    var h = '', i;
+    var col = p.col || GLACIER, coq = p.coq || '#DCE6E7';
+    /* semelle, avec les talonnettes qui dépassent devant et derrière */
+    h += P('M46 346C46 338 50 334 58 334L272 334C282 334 288 340 288 350C288 360 280 366 268 366L62 366C52 366 46 358 46 350Z', { f: ARDOISE, s: ENCRE, w: 1.7 });
+    for (i = 0; i < 11; i++) h += L(70 + i * 17, 340, 62 + i * 17, 364, { s: NEIGE, w: 1.5, op: .35 });
+    h += P('M86 334L86 366M250 334L250 366', { s: ENCRE, w: 1.4, op: .85 });
+    /* coque : du bout du pied au talon, en passant par le cou-de-pied */
+    h += P('M286 332C284 312 278 300 264 294C246 286 226 282 210 272C198 264 190 254 182 244'
+      + 'L126 244C106 246 96 252 90 266C84 282 80 306 80 332Z', { f: coq, s: ENCRE, w: 1.9 });
+    h += P('M182 246C170 262 150 272 126 276C112 278 96 278 84 276', { s: ENCRE, w: 1.4, op: .5 });
+    h += P('M264 294C250 302 230 308 212 310C196 311 180 310 168 306', { s: ENCRE, w: 1.4, op: .5 });
+    h += P('M286 318C276 322 262 324 250 324', { s: ENCRE, w: 1.3, op: .4 });
+    /* collier, incliné vers l\u2019arrière */
+    h += P('M192 254C190 220 187 180 183 158C181 146 174 140 162 141L110 120'
+      + 'C98 118 91 126 90 140C88 180 91 228 98 254C110 268 150 272 178 270C188 269 192 262 192 254Z', { f: col, s: ENCRE, w: 1.9 });
+    /* spoiler et renfort arrière */
+    h += P('M90 142C78 148 74 164 74 188C74 214 80 240 88 254', { s: ENCRE, w: 1.7 });
+    h += P('M98 256C108 266 132 270 156 270', { s: ENCRE, w: 1.3, op: .4 });
+    /* sangle de serrage, en haut du collier */
+    h += P('M93 134L186 152', { s: ENCRE, w: 8, cap: 'round' });
+    h += P('M93 134L186 152', { s: OR, w: 5, cap: 'round' });
+    h += RR(132, 134, 17, 15, 2, { f: ARDOISE, s: ENCRE, w: 1.3 });
+    /* boucles à crémaillère : deux sur le collier, deux sur la coque */
     function boucle(x, y, a, lg) {
-      var g = '<g transform="rotate(' + a + ' ' + x + ' ' + y + ')">';
-      g += RR(x - lg / 2, y - 5, lg, 10, 2, { f: GRIS, s: ENCRE, w: 1.3 });
-      var k;
-      for (k = 0; k < Math.round(lg / 7); k++) g += L(x - lg / 2 + 4 + k * 7, y - 4, x - lg / 2 + 4 + k * 7, y + 4, { s: ENCRE, w: 1 });
-      g += RR(x + lg / 2 - 4, y - 7, 20, 14, 3, { f: ARDOISE, s: ENCRE, w: 1.4 });
-      g += L(x + lg / 2 + 2, y - 2, x + lg / 2 + 12, y - 2, { s: NEIGE, w: 1.2, op: .7 });
+      var g = '<g transform="rotate(' + a + ' ' + x + ' ' + y + ')">', k, nb = Math.round(lg / 8);
+      g += RR(x - lg / 2, y - 5.5, lg, 11, 1.5, { f: GRIS, s: ENCRE, w: 1.3 });
+      for (k = 1; k < nb; k++) g += L(x - lg / 2 + k * 8, y - 4.5, x - lg / 2 + k * 8, y + 4.5, { s: ENCRE, w: 1 });
+      g += RR(x + lg / 2 - 5, y - 8, 22, 16, 2, { f: ARDOISE, s: ENCRE, w: 1.4 });
+      g += L(x + lg / 2 + 3, y - 2.5, x + lg / 2 + 13, y - 2.5, { s: NEIGE, w: 1.3, op: .6 });
       return g + '</g>';
     }
-    h += boucle(132, 196, 4, 44);
-    h += boucle(136, 230, 3, 48);
-    h += boucle(150, 272, -12, 46);
-    h += boucle(196, 310, -26, 42);
-    /* détails de coque */
-    h += P('M196 256C186 262 160 268 132 268', { s: ENCRE, w: 1.3, op: .5 });
-    h += P('M246 292C232 300 214 306 196 308', { s: ENCRE, w: 1.3, op: .5 });
+    h += boucle(130, 182, 6, 50);
+    h += boucle(134, 226, 4, 52);
+    h += boucle(166, 268, -14, 48);
+    h += boucle(220, 298, -24, 44);
     if (p.marche) {
-      /* levier de mode marche, à l'arrière du collier */
-      h += RR(86, 206, 14, 34, 4, { f: GLACIER_C, s: ENCRE, w: 1.5 });
-      h += L(93, 214, 93, 232, { s: NEIGE, w: 1.6, cap: 'round' });
-      h += P('M100 196C112 190 120 192 124 198', { s: ENCRE, w: 1.3, dash: '3 3' });
+      /* levier de mode marche, à l\u2019arrière du collier */
+      h += RR(68, 176, 15, 40, 3, { f: GLACIER_C, s: ENCRE, w: 1.5 });
+      h += L(75.5, 186, 75.5, 206, { s: NEIGE, w: 1.8, cap: 'round' });
+      h += P('M84 170C96 164 106 166 111 172', { s: ENCRE, w: 1.3, dash: '3 3' });
     }
-    if (p.flex) h += TXT(150, 220, p.flex, { f: NEIGE, t: 17, g: 500, ls: 1.6 });
-    h += EL(160, 374, 110, 7, { f: ENCRE, op: .07 });
+    if (p.flex) h += TXT(138, 206, p.flex, { f: NEIGE, t: 18, g: 500, ls: 1.8 });
+    h += EL(166, 376, 116, 7, { f: ENCRE, op: .07 });
     return h;
   }
 
@@ -216,7 +216,7 @@
       h += L(px(yt) - 5, yt + 8, px(yt) + 5, yt + 8, { s: NEIGE, w: 1.3 });
     }
     /* rondelle */
-    var yr = y1 - (p.grande ? 44 : 34), r = p.grande ? 24 : 15;
+    var yr = y1 - (p.grande ? 56 : 46), r = p.grande ? 26 : 17;
     h += EL(px(yr), yr, r, r * .34, { f: p.rondelle || GRIS, s: ENCRE, w: 1.5 });
     var k;
     for (k = -2; k <= 2; k++) h += L(px(yr) + k * r * .42, yr - r * .3, px(yr) + k * r * .42, yr + r * .3, { s: ENCRE, w: 1, op: .6 });
@@ -235,28 +235,28 @@
      ======================================================================= */
   function casque() {
     var h = '', i;
-    /* calotte */
-    h += P('M58 236C58 158 104 108 170 108C238 108 276 156 276 214C276 226 274 236 270 244'
-      + 'L246 250C242 214 226 194 190 194C150 194 122 216 116 252Z', { f: GLACIER, s: ENCRE, w: 1.9 });
-    /* bord arrière et nuque */
-    h += P('M58 236C58 258 66 278 80 290C92 300 104 302 116 296C122 292 120 272 116 252Z', { f: GLACIER, s: ENCRE, w: 1.8 });
-    /* aérations */
-    for (i = 0; i < 4; i++) h += RR(118 + i * 30, 126 + i * 3, 10, 28 - i * 2, 5, { f: '#07434B', s: ENCRE, w: 1.2 });
-    h += P('M74 206C96 160 132 138 182 138C222 138 250 154 266 184', { s: NEIGE, w: 1.4, op: .45 });
+    /* calotte, profil tourné vers la droite */
+    h += P('M64 256C60 172 110 118 178 118C246 118 284 168 284 226C284 246 280 260 272 270'
+      + 'C262 282 240 290 212 292C170 296 118 294 84 288C70 284 64 270 64 256Z', { f: GLACIER, s: ENCRE, w: 2 });
+    /* visière avant */
+    h += P('M276 238C288 240 294 248 292 258C290 268 280 272 268 270', { f: '#07434B', s: ENCRE, w: 1.6 });
+    /* aérations sur le dessus */
+    for (i = 0; i < 4; i++) h += RR(128 + i * 34, 134 + Math.abs(i - 1.4) * 4, 11, 30, 5.5, { f: '#07343A', s: ENCRE, w: 1.2 });
+    /* reflet */
+    h += P('M86 216C98 164 132 138 180 138C228 138 262 162 274 202', { s: NEIGE, w: 1.6, op: .4 });
     /* oreillette */
-    h += P('M82 244C70 250 66 268 74 282C82 294 98 296 108 288', { f: '#1A2C30', s: ENCRE, w: 1.6 });
+    h += P('M82 250C70 256 66 278 77 290C88 301 108 300 118 291L116 250Z', { f: '#14262A', s: ENCRE, w: 1.6 });
     /* jugulaire */
-    h += P('M100 292C110 316 128 330 152 334', { s: ENCRE, w: 2.6, cap: 'round' });
-    h += P('M244 254C238 288 214 324 176 334', { s: ENCRE, w: 2.6, cap: 'round' });
-    h += RR(146, 326, 22, 16, 3, { f: ARDOISE, s: ENCRE, w: 1.4 });
-    /* masque posé devant */
-    h += P('M118 252C118 240 134 232 166 232C210 232 248 240 258 252C266 262 264 288 254 298'
-      + 'C244 308 206 312 170 310C136 308 118 296 118 276Z', { f: '#1A2C30', s: ENCRE, w: 1.9 });
-    h += P('M130 258C132 250 148 246 172 246C208 246 240 252 248 260C254 266 252 284 244 290'
-      + 'C234 296 204 298 174 297C146 295 130 286 130 272Z', { f: GLACIER_P, s: ENCRE, w: 1.4 });
-    h += P('M142 262C154 254 190 254 220 260C234 263 242 268 244 274', { s: NEIGE, w: 3, op: .8 });
-    h += P('M258 250C272 246 280 250 282 258C284 268 278 276 266 278', { s: '#1A2C30', w: 5 });
-    h += EL(170, 350, 104, 7, { f: ENCRE, op: .07 });
+    h += P('M94 294C102 322 126 338 154 342', { s: ENCRE, w: 2.8, cap: 'round' });
+    h += P('M252 290C246 316 220 336 176 342', { s: ENCRE, w: 2.8, cap: 'round' });
+    h += RR(152, 334, 24, 16, 2, { f: ARDOISE, s: ENCRE, w: 1.4 });
+    /* masque : sangle passée autour de la calotte, puis l\u2019écran */
+    h += P('M176 258C142 250 106 254 82 264', { s: '#14262A', w: 15, cap: 'round' });
+    h += P('M176 258C142 250 106 254 82 264', { s: ENCRE, w: 1.3, op: .5 });
+    h += P('M170 254C188 240 232 238 258 246C278 252 284 280 272 296C258 312 214 316 188 308C172 303 162 284 162 270Z', { f: '#14262A', s: ENCRE, w: 1.9 });
+    h += P('M180 260C196 250 232 249 254 256C270 261 274 281 265 291C254 303 216 306 194 299C182 295 174 281 174 270Z', { f: GLACIER_P, s: ENCRE, w: 1.3 });
+    h += P('M190 264C204 256 234 256 254 262', { s: NEIGE, w: 4, op: .85, cap: 'round' });
+    h += EL(176, 352, 108, 7, { f: ENCRE, op: .07 });
     return h;
   }
 
@@ -334,40 +334,55 @@
      ======================================================================= */
   function uneRaquette(H, W, corps) {
     var h = '', i, t, y, w;
-    var d = 'M0 0C' + n(W * .55) + ' 2 ' + n(W) + ' ' + n(H * .1) + ' ' + n(W) + ' ' + n(H * .26)
-      + 'C' + n(W) + ' ' + n(H * .46) + ' ' + n(W * .62) + ' ' + n(H * .62) + ' ' + n(W * .52) + ' ' + n(H * .8)
-      + 'C' + n(W * .46) + ' ' + n(H * .92) + ' ' + n(W * .3) + ' ' + n(H) + ' 0 ' + n(H)
-      + 'C' + n(-W * .3) + ' ' + n(H) + ' ' + n(-W * .46) + ' ' + n(H * .92) + ' ' + n(-W * .52) + ' ' + n(H * .8)
-      + 'C' + n(-W * .62) + ' ' + n(H * .62) + ' ' + n(-W) + ' ' + n(H * .46) + ' ' + n(-W) + ' ' + n(H * .26)
-      + 'C' + n(-W) + ' ' + n(H * .1) + ' ' + n(-W * .55) + ' 2 0 0Z';
-    h += P(d, { f: corps, s: ENCRE, w: 1.8 });
-    /* nervures du tamis */
-    for (i = 1; i < 11; i++) {
-      t = i / 11; y = t * H;
-      w = (t < .26 ? W * (.45 + .55 * t / .26) : t < .8 ? W * (1 - .48 * (t - .26) / .54) : W * (.52 - .52 * (t - .8) / .2)) * .74;
-      h += L(-w, y, w, y, { s: ENCRE, w: .9, op: .3 });
+    function demi(t) {
+      if (t < .28) return W * (.42 + .58 * (t / .28));
+      if (t < .7) return W * (1 - .45 * (t - .28) / .42);
+      if (t < .92) return W * (.55 - .25 * (t - .7) / .22);
+      return W * (.3 - .12 * (t - .92) / .08);
     }
-    h += L(0, 6, 0, H - 6, { s: ENCRE, w: 1.1, op: .35 });
-    /* cadre */
-    h += P('M' + n(-W * .86) + ' ' + n(H * .2) + 'C' + n(-W * .86) + ' ' + n(H * .44) + ' ' + n(-W * .5) + ' ' + n(H * .6) + ' ' + n(-W * .42) + ' ' + n(H * .8), { s: ENCRE, w: 1.2, op: .45 });
-    h += P('M' + n(W * .86) + ' ' + n(H * .2) + 'C' + n(W * .86) + ' ' + n(H * .44) + ' ' + n(W * .5) + ' ' + n(H * .6) + ' ' + n(W * .42) + ' ' + n(H * .8), { s: ENCRE, w: 1.2, op: .45 });
-    /* platine et sangles */
-    h += RR(-W * .44, H * .3, W * .88, H * .2, 6, { f: '#1A2C30', s: ENCRE, w: 1.6 });
-    h += P('M' + n(-W * .44) + ' ' + n(H * .35) + 'L' + n(W * .44) + ' ' + n(H * .35) + 'M' + n(-W * .44) + ' ' + n(H * .43) + 'L' + n(W * .44) + ' ' + n(H * .43), { s: OR, w: 3.4 });
-    h += RR(-10, H * .33 - 2, 20, 16, 3, { f: GRIS, s: ENCRE, w: 1.3 });
-    h += P('M' + n(-W * .3) + ' ' + n(H * .54) + 'L' + n(W * .3) + ' ' + n(H * .54), { s: OR, w: 3.4 });
-    /* cale de montée */
-    h += P('M-12 ' + n(H * .56) + 'L-12 ' + n(H * .49) + 'L12 ' + n(H * .49) + 'L12 ' + n(H * .56), { s: GLACIER_C, w: 2.6, cap: 'round' });
-    /* crampons */
-    h += P('M' + n(-W * .3) + ' ' + n(H * .5) + 'L' + n(-W * .3) + ' ' + n(H * .58) + 'L' + n(-W * .18) + ' ' + n(H * .5)
-      + 'M' + n(W * .3) + ' ' + n(H * .5) + 'L' + n(W * .3) + ' ' + n(H * .58) + 'L' + n(W * .18) + ' ' + n(H * .5), { s: ENCRE, w: 1.8, f: ARDOISE });
+    var d = 'M0 0C' + n(W * .5) + ' 2 ' + n(W) + ' ' + n(H * .1) + ' ' + n(W) + ' ' + n(H * .28)
+      + 'C' + n(W) + ' ' + n(H * .46) + ' ' + n(W * .62) + ' ' + n(H * .56) + ' ' + n(W * .55) + ' ' + n(H * .7)
+      + 'C' + n(W * .5) + ' ' + n(H * .82) + ' ' + n(W * .36) + ' ' + n(H * .9) + ' ' + n(W * .3) + ' ' + n(H * .92)
+      + 'C' + n(W * .3) + ' ' + n(H * .96) + ' ' + n(W * .28) + ' ' + n(H) + ' ' + n(W * .16) + ' ' + n(H)
+      + 'L' + n(-W * .16) + ' ' + n(H)
+      + 'C' + n(-W * .28) + ' ' + n(H) + ' ' + n(-W * .3) + ' ' + n(H * .96) + ' ' + n(-W * .3) + ' ' + n(H * .92)
+      + 'C' + n(-W * .36) + ' ' + n(H * .9) + ' ' + n(-W * .5) + ' ' + n(H * .82) + ' ' + n(-W * .55) + ' ' + n(H * .7)
+      + 'C' + n(-W * .62) + ' ' + n(H * .56) + ' ' + n(-W) + ' ' + n(H * .46) + ' ' + n(-W) + ' ' + n(H * .28)
+      + 'C' + n(-W) + ' ' + n(H * .1) + ' ' + n(-W * .5) + ' 2 0 0Z';
+    h += P(d, { f: corps, s: ENCRE, w: 2 });
+    /* rail du cadre, et le tamis tendu à l\u2019intérieur */
+    h += '<g transform="translate(0 ' + n(H * .035) + ') scale(.86 .935)">' + P(d, { f: GLACIER_P, s: ENCRE, w: 1.6, op: .22 }) + '</g>';
+    h += '<g transform="translate(0 ' + n(H * .035) + ') scale(.86 .935)">' + P(d, { s: ENCRE, w: 1.6, op: .55 }) + '</g>';
+    /* pointe relevée */
+    h += P('M' + n(-W * .52) + ' ' + n(H * .07) + 'Q0 ' + n(-H * .012) + ' ' + n(W * .52) + ' ' + n(H * .07), { s: ENCRE, w: 1.5, op: .55 });
+    /* trame du tamis */
+    for (i = 1; i < 13; i++) {
+      t = i / 13; y = t * H; w = demi(t) * .66;
+      h += L(-w, y, w, y, { s: ENCRE, w: .9, op: .22 });
+    }
+    for (i = -2; i <= 2; i++) h += L(i * W * .28, H * .12, i * W * .2, H * .9, { s: ENCRE, w: .9, op: .18 });
+    /* platine, sangles de serrage et talon libre */
+    h += RR(-W * .42, H * .25, W * .84, H * .22, 5, { f: '#17282C', s: ENCRE, w: 1.7 });
+    h += P('M' + n(-W * .5) + ' ' + n(H * .3) + 'L' + n(W * .5) + ' ' + n(H * .3), { s: OR, w: 4.4, cap: 'round' });
+    h += P('M' + n(-W * .5) + ' ' + n(H * .4) + 'L' + n(W * .5) + ' ' + n(H * .4), { s: OR, w: 4.4, cap: 'round' });
+    h += RR(-11, H * .275, 22, 17, 2, { f: GRIS, s: ENCRE, w: 1.3 });
+    h += RR(-11, H * .375, 22, 17, 2, { f: GRIS, s: ENCRE, w: 1.3 });
+    h += P('M' + n(-W * .34) + ' ' + n(H * .54) + 'C' + n(-W * .2) + ' ' + n(H * .58) + ' ' + n(W * .2) + ' ' + n(H * .58) + ' ' + n(W * .34) + ' ' + n(H * .54), { s: OR, w: 4, cap: 'round' });
+    /* axe de rotation sous la pointe du pied */
+    h += P('M' + n(-W * .66) + ' ' + n(H * .33) + 'L' + n(-W * .42) + ' ' + n(H * .33) + 'M' + n(W * .42) + ' ' + n(H * .33) + 'L' + n(W * .66) + ' ' + n(H * .33), { s: ENCRE, w: 2.2, cap: 'round' });
+    /* crampon avant, dents visibles sous la platine */
+    h += P('M' + n(-W * .34) + ' ' + n(H * .47) + 'L' + n(-W * .34) + ' ' + n(H * .53) + 'L' + n(-W * .22) + ' ' + n(H * .47)
+      + 'L' + n(-W * .1) + ' ' + n(H * .53) + 'L0 ' + n(H * .47) + 'L' + n(W * .1) + ' ' + n(H * .53)
+      + 'L' + n(W * .22) + ' ' + n(H * .47) + 'L' + n(W * .34) + ' ' + n(H * .53) + 'L' + n(W * .34) + ' ' + n(H * .47) + 'Z', { f: ARDOISE, s: ENCRE, w: 1.5 });
+    /* cale de montée relevée */
+    h += P('M-13 ' + n(H * .66) + 'L-13 ' + n(H * .59) + 'L13 ' + n(H * .59) + 'L13 ' + n(H * .66), { s: GLACIER_C, w: 3, cap: 'round' });
     return h;
   }
   function paireRaquettes(p) {
-    var H = 286, W = 46;
-    return '<g transform="translate(118 58) rotate(-4 0 ' + H + ')">' + uneRaquette(H, W, p.corps) + '</g>'
-      + '<g transform="translate(206 44) rotate(4 0 ' + H + ')">' + uneRaquette(H, W, p.corps2 || p.corps) + '</g>'
-      + EL(160, 378, 88, 8, { f: ENCRE, op: .07 });
+    var H = 282, W = 54;
+    return '<g transform="translate(100 60) rotate(-3 0 ' + H + ')">' + uneRaquette(H, W, p.corps) + '</g>'
+      + '<g transform="translate(220 46) rotate(3 0 ' + H + ')">' + uneRaquette(H, W, p.corps2 || p.corps) + '</g>'
+      + EL(160, 380, 94, 8, { f: ENCRE, op: .07 });
   }
 
   /* =======================================================================
@@ -421,34 +436,36 @@
     return d + 'Z';
   }
   /* Carte topographique : deux sommets, leurs courbes, la crête et le point coté. */
-  NV.carte = function (o) {
+  NV.topo = function (o) {
     o = o || {};
     var h = '', i, d, cl;
     var A = { x: 760, y: 330, r: 330, g: 7 }, B = { x: 300, y: 300, r: 190, g: 23 };
-    h += '<g class="carte__fond">';
+    h += '<g class="topo__fond">';
     h += P(boucle(A.x, A.y, A.r * 1.04, .78, A.g, .1), { f: GLACIER_P, op: .55 });
     h += P(boucle(B.x, B.y, B.r * 1.04, .8, B.g, .12), { f: GLACIER_P, op: .4 });
     h += '</g>';
     for (i = 0; i < 9; i++) {
       d = boucle(A.x, A.y - i * 9, A.r * (1 - i * .105), .78 - i * .005, A.g, .1 - i * .006);
-      cl = 'carte__c' + (i % 5 === 4 ? ' carte__c--maitre' : '');
-      h += '<path class="' + cl + '" style="--i:' + i + '" d="' + d + '" fill="none"/>';
+      cl = 'topo__c' + (i % 5 === 4 ? ' topo__c--maitre' : '');
+      h += '<path class="' + cl + '" style="--i:' + i + '" pathLength="1" d="' + d + '" fill="none"/>';
     }
     for (i = 0; i < 6; i++) {
       d = boucle(B.x, B.y - i * 8, B.r * (1 - i * .15), .8 - i * .006, B.g, .12 - i * .008);
-      cl = 'carte__c' + (i % 5 === 4 ? ' carte__c--maitre' : '');
-      h += '<path class="' + cl + '" style="--i:' + (i + 3) + '" d="' + d + '" fill="none"/>';
+      cl = 'topo__c' + (i % 5 === 4 ? ' topo__c--maitre' : '');
+      h += '<path class="' + cl + '" style="--i:' + (i + 3) + '" pathLength="1" d="' + d + '" fill="none"/>';
     }
     /* la crête qui relie les deux sommets */
-    h += '<path class="carte__crete" d="M' + n(B.x + 30) + ' ' + n(B.y - 46) + 'C460 236 540 318 ' + n(A.x - 40) + ' ' + n(A.y - 70) + '" fill="none"/>';
+    h += '<g class="topo__tard">';
+    h += '<path class="topo__crete" d="M' + n(B.x + 30) + ' ' + n(B.y - 46) + 'C460 236 540 318 ' + n(A.x - 40) + ' ' + n(A.y - 70) + '" fill="none"/>';
     /* itinéraire */
-    h += '<path class="carte__route" d="M120 500C300 470 380 420 520 430C640 438 690 392 742 300" fill="none"/>';
+    h += '<path class="topo__route" d="M120 500C300 470 380 420 520 430C640 438 690 392 742 300" fill="none"/>';
+    h += '</g>';
     /* points cotés */
-    h += '<g class="carte__cote"><path d="M' + n(A.x) + ' ' + n(A.y - 86) + 'l9 15h-18Z"/>'
+    h += '<g class="topo__cote"><path d="M' + n(A.x) + ' ' + n(A.y - 86) + 'l9 15h-18Z"/>'
       + '<text x="' + n(A.x + 20) + '" y="' + n(A.y - 72) + '">2 936</text></g>';
-    h += '<g class="carte__cote"><path d="M' + n(B.x) + ' ' + n(B.y - 54) + 'l8 13h-16Z"/>'
+    h += '<g class="topo__cote"><path d="M' + n(B.x) + ' ' + n(B.y - 54) + 'l8 13h-16Z"/>'
       + '<text x="' + n(B.x + 18) + '" y="' + n(B.y - 42) + '">2 184</text></g>';
-    return '<svg class="carte" viewBox="0 0 1100 620" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">' + h + '</svg>';
+    return '<svg class="topo" viewBox="0 0 1100 620" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">' + h + '</svg>';
   };
 
   /* Bandeau de courbes de niveau, pour séparer deux sections. */
@@ -462,7 +479,7 @@
       for (j = 0; j <= 24; j++) {
         d += 'L' + n(j * 50) + ' ' + n(y + 26 * Math.sin(j / 24 * 3.6 + ph[0] + i * .1) + 10 * Math.sin(j / 24 * 7.1 + ph[1]) + i * 2);
       }
-      h += '<path class="courbes__l" style="--i:' + i + '" d="' + d + '" fill="none"/>';
+      h += '<path class="courbes__l" style="--i:' + i + '" pathLength="1" d="' + d + '" fill="none"/>';
     }
     return '<svg class="courbes" viewBox="0 0 1200 170" aria-hidden="true" focusable="false" preserveAspectRatio="none">' + h + '</svg>';
   };

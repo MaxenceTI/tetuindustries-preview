@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La fiche d’un lot, La Resserre</title>
+<meta name="description" content="L’histoire de la pièce, son état avec ses défauts dessinés de près, ses dimensions à l’échelle et son transport calculé par encombrement.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F5F2">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/la-resserre.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-piece">
+<p data-retour-ti style="margin:0;padding:9px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;background:#0d0d0d;color:#f4f1ea;font:500 13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><span>Concept réalisé par Tetu Industries</span><a href="../../portfolio.html#la-resserre" target="_top" style="color:#f4f1ea;text-decoration:underline;text-underline-offset:3px;padding:6px 0"><span aria-hidden="true">← </span>Retour au portfolio</a></p>
+<a class="evite" href="#contenu">Aller au contenu</a>
+
+<div class="annonce"><div class="annonce__in"><p>Un seul exemplaire de chaque pièce</p><p aria-hidden="true">·</p><p>Réservation de <b>20 minutes</b> au panier</p><p aria-hidden="true">·</p><p>Retrait gratuit à l’atelier</p></div></div>
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="La Resserre, accueil"><svg viewBox="0 0 26 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5.2 1.4h15.6a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H5.2a3 3 0 0 1-3-3v-19a3 3 0 0 1 3-3z"/><circle cx="13" cy="7" r="2.2"/><path d="M6.8 14.6h12.4M6.8 19.6h7.6" stroke="#0D5E60"/></svg><span>La <em>Resserre</em></span></a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html" aria-current="page">L’inventaire</a></li>
+        <li><a href="index.html#reservation">La réservation</a></li>
+        <li><a href="depot.html">Déposer une pièce</a></li>
+        <li><a href="index.html#atelier">L’atelier</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="panier-btn" data-ouvrir-panier aria-haspopup="dialog" aria-label="Vos pièces retenues, aucune pour le moment">Retenues<span class="panier-btn__n" data-panier-nombre aria-hidden="true">0</span></button>
+      <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div class="boite">
+  <nav class="fil" aria-label="Fil d’Ariane" style="padding-block:10px"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="collection.html">L’inventaire</a><span aria-hidden="true">/</span><span aria-current="page" id="fil-nom">Lot</span></nav>
+  <div class="fiche">
+    <div class="fiche__col">
+      <figure class="fiche__vis feuille">
+        <span class="etiquette feuille__num etiquette--pose" id="p-lot">Lot <b></b></span>
+        <span class="etq feuille__coin" id="p-coin"></span>
+        <div id="p-dessin"></div>
+      </figure>
+      <div class="fiche__defauts" id="p-vignettes"></div>
+    </div>
+    <div class="fiche__txt">
+      <div class="fiche__tete" id="p-tete"></div>
+      <h1 id="p-nom"></h1>
+      <p class="fiche__accroche" id="p-accroche"></p>
+      <p class="prix"><b id="p-prix"></b><span>Prix TTC · Pièce unique</span></p>
+      <div id="p-reserve" style="width:100%"></div>
+      <dl class="releve" id="p-releve"></dl>
+    </div>
+  </div>
+</div>
+
+<section class="bloc bis" aria-labelledby="t-histoire">
+  <div class="boite histoire">
+    <div class="histoire__txt">
+      <p class="etq">Son histoire</p>
+      <h2 id="t-histoire">D’où elle vient, <em>ce que nous avons fait.</em></h2>
+      <p class="intro" id="p-histoire"></p>
+      <p id="p-histoire2"></p>
+    </div>
+    <div>
+      <p class="etq" style="display:block;margin-bottom:12px">Passé sur l’établi</p>
+      <ul class="repare" id="p-repare"></ul>
+      <p class="cote" style="margin-top:14px" id="p-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" aria-labelledby="t-etat">
+  <div class="boite">
+    <header class="tete">
+      <p class="etq">L’état</p>
+      <h2 id="t-etat">Ses défauts, <em>photographiés.</em></h2>
+      <p id="p-etat-txt"></p>
+    </header>
+    <div class="defauts" id="p-defauts"></div>
+  </div>
+</section>
+
+<section class="bloc bis" aria-labelledby="t-mesures">
+  <div class="boite">
+    <header class="tete">
+      <p class="etq">Les dimensions</p>
+      <h2 id="t-mesures">Mesurez chez vous <em>avant de dire oui.</em></h2>
+      <p>Le gabarit est dessiné à l’échelle, à côté d’une silhouette d’un mètre soixante-dix. Les cotes sont relevées au mètre, pas reprises d’un catalogue.</p>
+    </header>
+    <div class="mesures">
+      <figure class="mesures__feuille feuille" id="p-gabarit"></figure>
+      <dl class="cotes" id="p-cotes"></dl>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" aria-labelledby="t-transport">
+  <div class="boite">
+    <header class="tete">
+      <p class="etq">Le transport</p>
+      <h2 id="t-transport">Calculé par <em>encombrement.</em></h2>
+      <p>Un vase part en point relais, un buffet ne peut pas. Le volume et le poids décident du mode d’envoi, et le prix est affiché avant l’achat, jamais après.</p>
+    </header>
+    <div class="transport">
+      <p class="transport__calc" id="p-calc"></p>
+      <div class="ports" id="p-ports" role="group" aria-label="Mode de remise"></div>
+      <p class="cote" id="p-port-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc bis" aria-labelledby="t-voisines">
+  <div class="boite">
+    <header class="tete tete--large">
+      <div>
+        <p class="etq">À l’inventaire aussi</p>
+        <h2 id="t-voisines">Trois autres pièces, trois autres histoires.</h2>
+      </div>
+      <a class="lien" href="collection.html">Tout voir<span data-picto="fleche"></span></a>
+    </header>
+    <div class="grille" id="p-voisines"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="boite">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo" href="index.html" aria-label="La Resserre, accueil"><svg viewBox="0 0 26 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5.2 1.4h15.6a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H5.2a3 3 0 0 1-3-3v-19a3 3 0 0 1 3-3z"/><circle cx="13" cy="7" r="2.2"/><path d="M6.8 14.6h12.4M6.8 19.6h7.6" stroke="#0D5E60"/></svg><span>La <em>Resserre</em></span></a>
+        <p>Meubles et objets chinés dans le Sud-Ouest, réparés à l’atelier et vendus en un seul exemplaire. Bordeaux, rive droite.</p>
+        <p class="cote">Ouvert du mardi au samedi, 10 h à 18 h 30.</p>
+      </div>
+      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">L’inventaire</h3><ul>
+        <li><a href="collection.html">Toutes les pièces</a></li>
+        <li><a href="collection.html?piece=salon">Pour le salon</a></li>
+        <li><a href="collection.html?budget=b1">Moins de 100 €</a></li>
+        <li><a href="collection.html?epoque=atelier">Mobilier d’atelier</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">La maison</h3><ul>
+        <li><a href="index.html#reservation">La réservation</a></li>
+        <li><a href="depot.html">Déposer une pièce</a></li>
+        <li><a href="index.html#atelier">L’atelier</a></li>
+        <li><a href="index.html#questions">Questions fréquentes</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Le concept</h3><ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="../../portfolio.html#la-resserre">Le portfolio du studio</a></li></ul></nav>
+    </div>
+    <div class="pied__bas">
+      <p>© <span data-annee>2026</span> La Resserre, Bordeaux. Prix TTC.</p>
+      <p><button type="button" class="rejouer" data-remettre-pied>Remettre les pièces en vente (démonstration)</button></p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/dessin.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/piece.js"></script>
+</body>
+</html>

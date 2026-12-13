@@ -86,37 +86,37 @@
   PLANCHES.fauteuil = function (R) {
     var s = sol(160, 100);
     /* pieds arrière */
-    [108, 212].forEach(function (x) {
+    [112, 208].forEach(function (x) {
       s += p('M' + x + ' 236c-1 8-2 16-3 26h10c-1-10-2-18-3-26z', M.noyerO, ENCRE, 1.3);
     });
     /* dossier */
-    s += p('M100 216V154c0-32 20-46 60-46s60 14 60 46v62z', M.velours, ENCRE, 1.5);
-    s += p('M160 108c40 0 60 14 60 46v62h-18V156c0-28-18-44-42-46z', M.veloursO, null, 0, 'opacity=".5"');
+    s += p('M104 216V146c0-34 18-50 56-50s56 16 56 50v70z', M.velours, ENCRE, 1.5);
+    s += p('M160 96c38 0 56 16 56 50v70h-17V148c0-30-16-46-39-48z', M.veloursO, null, 0, 'opacity=".5"');
     /* capitons */
-    [[130, 152], [160, 145], [190, 152], [116, 182], [145, 175], [175, 175], [204, 182]].forEach(function (q) {
+    [[134, 140], [160, 132], [186, 140], [122, 174], [147, 166], [173, 166], [198, 174]].forEach(function (q) {
       s += cercle(q[0], q[1], 2.6, M.veloursO, ENCRE, 1);
       s += p('M' + (q[0] - 7) + ' ' + (q[1] - 5) + 'l5 3.4M' + (q[0] + 7) + ' ' + (q[1] - 5) + 'l-5 3.4M' + (q[0] - 7) + ' ' + (q[1] + 6) + 'l5-3.4M' + (q[0] + 7) + ' ' + (q[1] + 6) + 'l-5-3.4', 'none', M.veloursO, 1, 'opacity=".85"');
     });
     /* accoudoirs roulés */
-    s += p('M58 218v-30c0-16 10-26 25-26s23 10 23 26v30z', M.velours, ENCRE, 1.5);
-    s += p('M262 218v-30c0-16-10-26-25-26s-23 10-23 26v30z', M.veloursC, ENCRE, 1.5);
-    s += ell(83, 164, 23, 10, M.veloursC, ENCRE, 1.4);
-    s += ell(237, 164, 23, 10, M.velours, ENCRE, 1.4);
-    s += ell(83, 164, 12, 4.6, M.veloursO, null, 0, 'opacity=".45"');
-    s += ell(237, 164, 12, 4.6, M.veloursO, null, 0, 'opacity=".45"');
+    s += p('M62 216v-38c0-18 10-28 25-28s23 10 23 28v38z', M.velours, ENCRE, 1.5);
+    s += p('M258 216v-38c0-18-10-28-25-28s-23 10-23 28v38z', M.veloursC, ENCRE, 1.5);
+    s += ell(86, 152, 24, 10.5, M.veloursC, ENCRE, 1.4);
+    s += ell(234, 152, 24, 10.5, M.velours, ENCRE, 1.4);
+    s += ell(86, 152, 12, 4.6, M.veloursO, null, 0, 'opacity=".45"');
+    s += ell(234, 152, 12, 4.6, M.veloursO, null, 0, 'opacity=".45"');
     /* assise */
-    s += p('M56 214h208c5 0 8 3 8 8v16c0 7-5 12-12 12H60c-7 0-12-5-12-12v-16c0-5 3-8 8-8z', M.veloursC, ENCRE, 1.5);
-    s += p('M48 232h224', 'none', M.veloursO, 1.4, 'opacity=".65"');
-    s += p('M70 215c24 6 156 6 180 0', 'none', M.veloursO, 1.2, 'opacity=".55"');
+    s += p('M60 212h200c5 0 8 3 8 8v16c0 7-5 12-12 12H64c-7 0-12-5-12-12v-16c0-5 3-8 8-8z', M.veloursC, ENCRE, 1.5);
+    s += p('M52 230h216', 'none', M.veloursO, 1.4, 'opacity=".65"');
+    s += p('M74 213c24 6 148 6 172 0', 'none', M.veloursO, 1.2, 'opacity=".55"');
     /* pieds avant */
-    [76, 244].forEach(function (x) {
+    [80, 240].forEach(function (x) {
       s += p('M' + x + ' 250c-1 8-2 14-4 22h12c-2-8-3-14-4-22z', M.noyer, ENCRE, 1.3);
     });
     /* le défaut : accoudoir droit lustré */
-    s += ell(241, 162, 15, 6, M.veloursC, null, 0, 'opacity=".9"');
-    s += hachure(241, 162, 14, 5.2, '#E8B389', 3.4);
+    s += ell(238, 150, 15, 6, M.veloursC, null, 0, 'opacity=".9"');
+    s += hachure(238, 150, 14, 5.2, '#E8B389', 3.4);
     /* le défaut : deux entailles sur le pied arrière gauche */
-    s += p('M106 242l7 2.6M105.5 249l7 2.6', 'none', '#5C3721', 1.4);
+    s += p('M110 242l7 2.6M109.5 249l7 2.6', 'none', '#5C3721', 1.4);
     return s;
   };
 
