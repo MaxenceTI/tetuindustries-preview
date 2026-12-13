@@ -28,6 +28,21 @@
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var MOISC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var state = { objet: '', day: null, time: '' };
+  /* Estimation apportée depuis la page Estimation : elle part avec la demande. */
+  var venuDe = '';
+  (function () {
+    var p; try { p = new URLSearchParams(d.location ? d.location.search : window.location.search); } catch (e) { return; }
+    var o = p.get('objet'), est = (p.get('est') || '').slice(0, 120);
+    if (o) Array.prototype.forEach.call(radios, function (x) { if (x.value === o) { x.checked = true; state.objet = o; } });
+    if (est) {
+      venuDe = est;
+      var note = d.createElement('p');
+      note.className = 'rdv-est'; note.setAttribute('data-rdv-est', '');
+      note.textContent = 'Votre estimation : ' + est + '. Elle part avec votre demande.';
+      var cible = card.querySelector('fieldset');
+      if (cible && cible.parentNode) cible.parentNode.insertBefore(note, cible);
+    }
+  })();
   var message = '';
 
   function heures(day) {
@@ -42,6 +57,7 @@
     if (state.day && state.time) lines.push('Je vous propose un appel le ' + longDate(state.day) + ' à ' + state.time + ' (heure de Paris).');
     else lines.push('Je souhaite réserver un appel de 30 minutes.');
     if (state.objet) lines.push('Objet : ' + state.objet + '.');
+    if (venuDe) lines.push('Estimation faite sur votre site : ' + venuDe + '.');
     lines.push('', 'Ce que je vends : ', 'Ce que je cherche : ', '', 'Bonne journée,');
     link.setAttribute('href', 'mailto:contact@tetuindustries.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n')));
     message = 'À : contact@tetuindustries.com\nObjet : ' + subject + '\n\n' + lines.join('\n');

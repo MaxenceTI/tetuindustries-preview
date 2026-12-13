@@ -76,6 +76,21 @@
         unique: [['la-resserre', 'La Resserre'], ['cran', 'CRAN/']],
         location: [['neve', 'Névé'], ['calage', 'Calage']]
       };
+      /* Les reponses tiennent dans l adresse : le visiteur peut la garder, la renvoyer, ou revenir dessus. */
+      var CLES = { e: "etat", t: "taille", d: "deja", b: "besoin" };
+      function restaurer() {
+        var p; try { p = new URLSearchParams(w.location.search); } catch (err) { return; }
+        Object.keys(CLES).forEach(function (k) {
+          var v = p.get(k); if (v === null) return;
+          var vals = v.split("-");
+          $$('[name="' + CLES[k] + '"]', estForm).forEach(function (i) { i.checked = vals.indexOf(i.value) > -1; });
+        });
+      }
+      function etatQuery() {
+        var p = [];
+        Object.keys(CLES).forEach(function (k) { var v = lu(CLES[k]); if (v.length) p.push(k + "=" + encodeURIComponent(v.join("-"))); });
+        return p.join("&");
+      }
       function lu(name) {
         return $$('[name="' + name + '"]', estForm).filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
       }
@@ -134,7 +149,10 @@
         voir = voir.slice(0, 4);
 
         /* Le panneau */
-        var prix = total === haut ? euros(total) : euros(total) + ' à ' + euros(haut);
+        var prix0 = total === haut ? euros(total) : euros(total) + ' à ' + euros(haut);
+        var objetRdv = etat === 'neuve' ? 'Création de boutique' : (etat === 'doute' ? 'Audit de boutique' : 'Refonte ou migration');
+        var resume = offre + ', ' + prix0 + ', ' + delai;
+        var prix = prix0;
         var txt = '<h2>Ce que ça donne</h2>'
           + '<p class="est-offre">' + offre + '</p>'
           + '<p class="est-why">' + pourquoi + '</p>'
@@ -145,9 +163,10 @@
           + '<div class="est-voir"><p>À regarder avant l’appel</p><ul>'
           + voir.map(function (c) { return '<li><a href="portfolio.html#' + c[0] + '">' + c[1] + ' <span aria-hidden="true">→</span></a></li>'; }).join('')
           + '</ul></div>'
-          + '<p class="est-go"><a class="btn btn-verm btn-lg" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>En parler 30 minutes</span></span></a></p>'
-          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur : rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Le détail des options est sur la <a href="offre.html">page Offre</a>.</p>';
-
+          + '<p class="est-go"><a class="btn btn-verm btn-lg" href="rendez-vous.html?objet=' + encodeURIComponent(objetRdv) + '&est=' + encodeURIComponent(resume) + '" data-magnetic><span class="btn-txt"><span>En parler 30 minutes</span></span></a></p>'
+          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur : rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Le détail des options est sur la <a href="offre.html">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
+          var q = etatQuery(); w.history.replaceState(null, "", q ? "?" + q : w.location.pathname);
+        }
         if (txt === dernier) return;
         dernier = txt;
         out.innerHTML = txt;
@@ -156,6 +175,7 @@
         var live = $('[data-est-live]');
         if (live) live.textContent = offre + ', estimation ' + prix + '.';
       }
+      restaurer();
       estForm.addEventListener('change', calcul);
       estForm.addEventListener('submit', function (e) { e.preventDefault(); });
       calcul();
