@@ -123,7 +123,7 @@
     else if (ch === 'niveau') { g[i].niveau = +el.value; }
     else if (ch === 'activite') { g[i].activite = el.value; }
     NV.majGroupe(g);
-    if (ch !== 'nom') peindreKits();
+    if (ch !== 'nom' && ch !== 'taille') peindreKits();
     peindreRecap(); peindreDates();
   });
   zGens.addEventListener('change', function (e) {
@@ -214,7 +214,7 @@
       var nomsPack = lesIds.map(function (id) { return NV.art(id).nom; });
       return '<section class="kit">'
         + '<div class="kit__t"><h3>' + NV.picto('personne') + (p.nom || 'Personne ' + (i + 1)) + '</h3>'
-        + '<span class="etq">' + (p.taille / 100).toFixed(2).replace('.', ',') + ESP + 'm · pointure ' + p.pointure + ' · ' + NV.NIVEAUX[p.niveau - 1].nom.toLowerCase() + ' · ' + NV.de(NV.ACTIVITES, act).nom.toLowerCase() + '</span></div>'
+        + '<span class="etq">' + p.taille + ESP + 'cm · pointure ' + p.pointure + ' · ' + NV.NIVEAUX[p.niveau - 1].nom + ' · ' + NV.de(NV.ACTIVITES, act).nom + '</span></div>'
         + '<div class="kit__pack"><p><b>' + NV.nomPack(p, act) + '</b>, conseillé pour ce niveau : ' + NV.liste(nomsPack) + '.</p>'
         + '<button type="button" class="mini" data-pack="' + i + '"' + (manque.length ? '' : ' disabled') + '>'
         + (manque.length ? NV.picto('plus') + 'Ajouter le pack' : NV.picto('coche') + 'Pack au complet') + '</button></div>'
@@ -237,6 +237,8 @@
         NV.panier.ajouter(id, c.taille ? c.taille.v : 0, i); n++;
       });
       peindreKits(); peindreRecap(); peindreDates();
+      var rendu = zKits.querySelector('[data-pack="' + i + '"]');
+      if (rendu) rendu.focus();
       dire(n ? n + (n > 1 ? ' articles ajoutés' : ' article ajouté') + ' pour ' + NV.nomDe(i) + '.' : 'Rien à ajouter : le reste est complet sur cette période.');
       return;
     }
@@ -381,5 +383,4 @@
 
   peindreGens();
   peindreTout();
-  NV.surSejour(function () { peindreDates(); peindreKits(); peindreRetrait(); peindreOptions(); peindreRecap(); });
 })();

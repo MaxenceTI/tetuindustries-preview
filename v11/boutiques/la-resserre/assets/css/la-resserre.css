@@ -161,9 +161,9 @@ em { font-style: normal; color: var(--vert); }
 .carte__visuel .piece-svg { transition: transform .6s var(--ease); transform-origin: 50% 88%; }
 .carte:hover .carte__visuel { border-color: var(--encre); }
 .carte:hover .piece-svg { transform: scale(1.035); }
-.carte__etat { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; }
+.carte__etat { position: absolute; top: 12px; right: 13px; z-index: 2; }
 .carte__tete { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.carte__nom { font-size: 1.14rem; letter-spacing: -.02em; }
+.carte__nom { font-size: 1.14rem; letter-spacing: -.02em; min-height: 2.5em; }
 .carte__nom a { text-decoration: none; }
 .carte__nom a:hover { color: var(--vert); }
 .carte__prix { font: 500 .92rem var(--mono); white-space: nowrap; }
@@ -281,6 +281,9 @@ em { font-style: normal; color: var(--vert); }
 .fiche__col { position: sticky; top: calc(var(--entete-h) + 18px); display: grid; gap: 12px; }
 .fiche__vis { padding: 46px 8% 22px; }
 .fiche__vis .piece-svg { animation: entre-visuel .9s var(--ease) both; }
+.fiche__vis.est-partie { background: var(--gris); }
+.fiche__vis.est-partie .piece-svg { filter: grayscale(1); opacity: .5; }
+h1.est-barre { text-decoration: line-through; text-decoration-thickness: 3px; color: var(--gris-t); }
 .fiche__defauts { display: flex; flex-wrap: wrap; gap: 10px; }
 .defaut-vign { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; background: var(--feuille); border: 1px solid var(--filet-2); text-align: left; transition: border-color .2s, background-color .2s; }
 .defaut-vign:hover { border-color: var(--vert); }
@@ -306,6 +309,7 @@ em { font-style: normal; color: var(--vert); }
 .champ textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
 .champ input:focus, .champ select:focus, .champ textarea:focus { outline: 2px solid var(--vert); outline-offset: -1px; border-color: var(--vert); }
 .champ small { font-size: .84rem; color: var(--gris-t); }
+::placeholder { color: var(--gris-t); opacity: 1; }
 .champs-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
 .reponse { padding: 14px 16px; border-left: 3px solid var(--vert); background: var(--vert-p); font-size: .95rem; }
 .reponse b { display: block; font-weight: 600; margin-bottom: 2px; }
@@ -408,7 +412,7 @@ em { font-style: normal; color: var(--vert); }
 .pied__col a:hover { color: var(--vert); text-decoration: underline; }
 .pied__bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: clamp(28px, 3.4vw, 52px); padding-top: 18px; border-top: 1px solid var(--filet-2); font-size: .86rem; color: var(--encre-2); }
 .pied__bas a { color: var(--encre); display: inline-block; padding-block: 12px; margin-block: -12px; }
-.rejouer { font: 400 .8rem var(--mono); color: var(--gris-t); text-decoration: underline; text-underline-offset: .3em; padding-block: 12px; }
+.rejouer { display: inline-flex; align-items: center; min-height: 44px; font: 400 .8rem var(--mono); color: var(--gris-t); text-decoration: underline; text-underline-offset: .3em; }
 .rejouer:hover { color: var(--vert); }
 
 /* ====================== TIROIR DE RÉSERVATION ====================== */
@@ -431,6 +435,8 @@ em { font-style: normal; color: var(--vert); }
 .ligne__meta b { color: var(--encre); font-weight: 500; }
 .ligne__etat { display: grid; gap: 7px; margin-top: 10px; padding: 10px 12px; background: var(--vert-p); border-left: 3px solid var(--vert); }
 .ligne__etat p { font-size: .86rem; color: var(--encre-2); }
+.ligne__etat .compte { display: block; font-size: .86rem; color: var(--vert); }
+.ligne__etat .compte b { font-size: 1.08rem; white-space: nowrap; }
 .ligne--perdue .ligne__etat { background: var(--gris); border-left-color: var(--encre); }
 .ligne--perdue .ligne__vis .piece-svg { filter: grayscale(1); opacity: .5; }
 .ligne__actions { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; }
@@ -477,6 +483,7 @@ em { font-style: normal; color: var(--vert); }
 }
 @media (max-width: 640px) {
   :root { --entete-h: 64px; }
+  .annonce__in > p:nth-child(n+2) { display: none; }
   .logo { font-size: 1.1rem; }
   .logo svg { width: 22px; height: 24px; }
   .panier-btn { padding-left: 12px; font-size: .86rem; }

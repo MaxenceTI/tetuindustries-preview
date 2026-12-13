@@ -116,7 +116,7 @@
       Object.keys(res).forEach(function (id) { if (reste(id) > 0 && vendues.indexOf(id) < 0) vendues.push(id); });
       res = {}; garder();
     },
-    remettre: function () { res = {}; vendues = []; paliers = {}; garder(); }
+    remettre: function () { res = {}; vendues = []; paliers = {}; commande = null; garder(); }
   };
   LR.reinit = function () { LR.panier.remettre(); };
 
@@ -149,16 +149,16 @@
     var ep = LR.de(LR.EPOQUES, l.epoque), pi = LR.de(LR.PIECES, l.piece);
     art.innerHTML = '<a class="carte__visuel feuille" href="' + href + '" tabindex="-1" aria-hidden="true">'
       + '<span class="etiquette feuille__num">Lot <b>' + l.lot + '</b></span>'
-      + LR.dessin(l.type)
-      + '<span class="carte__etat">' + LR.pastille(e, true) + '</span></a>'
+      + LR.dessin(l.type) + '</a>'
       + '<div class="carte__tete"><h3 class="carte__nom"><a href="' + href + '">' + l.nom + '</a></h3>'
       + '<p class="carte__prix">' + LR.euros(l.prix) + '</p></div>'
-      + '<p class="carte__meta"><span>' + ep.court + '</span><span>' + pi.court + '</span><span>' + l.dim.l + ' x ' + l.dim.p + ' x ' + l.dim.h + ' cm</span></p>';
+      + '<p class="carte__etat">' + LR.pastille(e, true) + '</p>'
+      + '<p class="carte__meta"><span class="sr">Lot ' + l.lot + '</span><span>' + ep.court + '</span><span>' + pi.court + '</span><span>' + l.dim.l + ' x ' + l.dim.p + ' x ' + l.dim.h + ' cm</span></p>';
     return art;
   };
 
   /* =================== LE TIROIR =================== */
-  var tiroir, voile, dernierFocus, mode = 'livraison';
+  var tiroir, voile, dernierFocus, mode = 'livraison', commande = null;
 
   function monter() {
     voile = document.createElement('div');
@@ -217,12 +217,34 @@
     var nb = vifs.length, mini = 0;
     vifs.forEach(function (id) { var r = reste(id); if (!mini || r < mini) mini = r; });
     $$('[data-panier-nombre]').forEach(function (e) { e.textContent = nb; e.classList.toggle('est-plein', nb > 0); });
+    var restantes = 0;
+    LR.LOTS.forEach(function (x) { if (etat(x) !== 'vendue') restantes++; });
+    $$('[data-restantes]').forEach(function (e) { e.textContent = restantes; });
     $$('[data-ouvrir-panier]').forEach(function (b) {
       b.setAttribute('aria-label', nb ? 'Vos pièces retenues, ' + nb + (nb > 1 ? ' pièces' : ' pièce') : 'Vos pièces retenues, aucune pour le moment');
       b.classList.toggle('est-urgent', nb > 0 && mini > 0 && mini < 5 * MIN);
     });
     if (!tiroir) return;
     var corps = $('[data-panier-corps]', tiroir), pied = $('[data-panier-pied]', tiroir);
+    if (commande) {
+      corps.innerHTML = '<div class="panier-vide" style="padding-top:28px"><p class="etq etq--vert">Démonstration</p>'
+        + '<p class="vide__titre">Aucune commande n’est enregistrée.</p>'
+        + '<p>Dans une vraie boutique, ' + (commande.ids.length > 1 ? 'ces ' + commande.ids.length + ' pièces partiraient' : 'cette pièce partirait') + ' en préparation et '
+        + (commande.ids.length > 1 ? 'passeraient' : 'passerait') + ' en « vendue » pour tout le monde.</p></div>'
+        + '<ul>' + commande.ids.map(function (id) {
+          var l = LR.lot(id);
+          return '<li class="ligne ligne--perdue"><a class="ligne__vis" href="piece.html?p=' + id + '" tabindex="-1" aria-hidden="true">' + LR.dessin(l.type) + '</a>'
+            + '<div><p class="ligne__nom"><a href="piece.html?p=' + id + '">' + l.nom + '</a></p>'
+            + '<p class="ligne__meta"><span>Lot ' + l.lot + '</span><b>' + LR.euros(l.prix) + '</b></p>'
+            + '<div class="ligne__etat"><p><b>Vendue.</b> Elle apparaît barrée dans l’inventaire, comme la verrait le visiteur suivant.</p></div></div></li>';
+        }).join('') + '</ul>';
+      pied.hidden = false;
+      pied.innerHTML = '<dl class="comptes"><div class="comptes__total"><dt>Réglé</dt><dd>' + LR.euros(commande.total) + '</dd></div></dl>'
+        + '<p class="tiroir__note">Démonstration&nbsp;: aucune commande n’est enregistrée, aucun paiement n’est possible.</p>'
+        + '<a class="btn btn--trait btn--large" href="collection.html">Voir l’inventaire mis à jour</a>'
+        + '<p style="text-align:center"><button type="button" class="rejouer" data-remettre>Remettre toutes les pièces en vente</button></p>';
+      return;
+    }
     if (!ids.length) {
       corps.innerHTML = '<div class="panier-vide">' + LR.dessin('tabouret')
         + '<p class="vide__titre">Vous n’avez retenu aucune pièce.</p>'
@@ -260,14 +282,16 @@
     corps.innerHTML = h + '</ul>';
     var st = LR.panier.total(), tr = portPanier(vifs), frais = mode === 'retrait' ? 0 : tr.prix;
     pied.hidden = false;
-    pied.innerHTML = '<div class="puces" role="group" aria-label="Comment récupérer vos pièces">'
-      + '<button type="button" class="puce" data-mode="retrait" aria-pressed="' + (mode === 'retrait') + '">Retrait à l’atelier</button>'
-      + '<button type="button" class="puce" data-mode="livraison" aria-pressed="' + (mode === 'livraison') + '">Livraison</button></div>'
-      + '<dl class="comptes"><div><dt>' + nb + (nb > 1 ? ' pièces' : ' pièce') + '</dt><dd>' + LR.euros(st) + '</dd></div>'
-      + '<div><dt>' + (mode === 'retrait' ? 'Retrait à l’atelier, rive droite' : tr.nom + ', Bordeaux et Gironde') + '</dt><dd>' + (frais ? LR.euros(frais) : 'Offert') + '</dd></div>'
-      + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + LR.euros(st + frais) + '</dd></div></dl>'
-      + (nb ? '<button type="button" class="btn btn--vert btn--large" data-commander>Confirmer et payer</button>'
-        : '<a class="btn btn--trait btn--large" href="collection.html">Retourner à l’inventaire</a>')
+    pied.innerHTML = (nb
+      ? '<div class="puces" role="group" aria-label="Comment récupérer vos pièces">'
+        + '<button type="button" class="puce" data-mode="retrait" aria-pressed="' + (mode === 'retrait') + '">Retrait à l’atelier</button>'
+        + '<button type="button" class="puce" data-mode="livraison" aria-pressed="' + (mode === 'livraison') + '">Livraison</button></div>'
+        + '<dl class="comptes"><div><dt>' + nb + (nb > 1 ? ' pièces' : ' pièce') + '</dt><dd>' + LR.euros(st) + '</dd></div>'
+        + '<div><dt>' + (mode === 'retrait' ? 'Retrait à l’atelier, rive droite' : tr.nom + ', Bordeaux et Gironde') + '</dt><dd>' + (frais ? LR.euros(frais) : 'Offert') + '</dd></div>'
+        + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + LR.euros(st + frais) + '</dd></div></dl>'
+        + '<button type="button" class="btn btn--vert btn--large" data-commander>Confirmer et payer</button>'
+      : '<p class="tiroir__note">Plus aucune pièce ne vous est réservée. Celles de la liste sont reparties en vente.</p>'
+        + '<a class="btn btn--trait btn--large" href="collection.html">Retourner à l’inventaire</a>')
       + '<p class="tiroir__note" data-note-commande hidden>Démonstration&nbsp;: aucune commande n’est enregistrée.</p>'
       + '<p style="text-align:center"><button type="button" class="rejouer" data-remettre>Remettre toutes les pièces en vente</button></p>';
   }
@@ -296,16 +320,15 @@
       tiroir.focus(); return;
     }
     if (b.hasAttribute('data-mode')) { mode = b.getAttribute('data-mode'); peindre(); var m = $('[data-mode="' + mode + '"]', tiroir); if (m) m.focus(); return; }
-    if (b.hasAttribute('data-remettre')) { LR.panier.remettre(); LR.dire('Toutes les pièces sont de nouveau en vente.'); tiroir.focus(); return; }
+    if (b.hasAttribute('data-remettre')) { commande = null; LR.panier.remettre(); LR.dire('Toutes les pièces sont de nouveau en vente.'); tiroir.focus(); return; }
     if (b.hasAttribute('data-commander')) {
-      var note = $('[data-note-commande]', tiroir);
-      note.hidden = false; note.setAttribute('role', 'status');
-      b.disabled = true; b.textContent = 'Démonstration terminée';
+      var vifs = LR.panier.ids().filter(function (x) { return reste(x) > 0; });
+      if (!vifs.length) return;
+      var tr = portPanier(vifs), frais = mode === 'retrait' ? 0 : tr.prix;
+      commande = { ids: vifs, total: LR.panier.total() + frais };
       LR.panier.vendre();
-      setTimeout(function () {
-        var n2 = $('[data-note-commande]', tiroir);
-        if (n2) n2.hidden = false;
-      }, 0);
+      annoncer('Démonstration : aucune commande n’est enregistrée. Les pièces retenues passent en vendues.');
+      tiroir.focus();
     }
   }
 

@@ -71,7 +71,10 @@
       $('#a-conseil-t').textContent = 'Taille conseillée';
       p.textContent = c.pourquoi;
     }
-    if (a.tailles.length < 2) $('#a-tailles-b').hidden = true;
+    if (a.tailles.length < 2) {
+      $('#a-tailles-b').hidden = true;
+      $('#a-stature').closest('span').hidden = true;
+    }
   }
 
   $('#a-stature').value = moi.taille;

@@ -316,7 +316,7 @@
       o += p('M' + (cx - 28) + ' 242c18 6 38 6 56 0', 'none', ENCRE, 4.6);
       o += p('M' + (cx - 28) + ' 242c18 6 38 6 56 0', 'none', coulO, 2.6);
       /* le défaut : fente ancienne, recollée */
-      if (fente) o += p('M' + (cx - 10) + ' ' + (top + 18) + 'c1 10 2 18 1.4 26', 'none', M.noyerO, 1.3, 'opacity=".9"');
+      if (fente) o += p('M' + (cx - 25) + ' ' + (top + 24) + 'c1.4 9 2 17 1.6 25', 'none', '#7A5A33', 1.4, 'opacity=".95"');
       return o;
     }
     s += une(210, M.hetreO, '#A5854F', false);

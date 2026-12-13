@@ -439,33 +439,33 @@
   NV.topo = function (o) {
     o = o || {};
     var h = '', i, d, cl;
-    var A = { x: 760, y: 330, r: 330, g: 7 }, B = { x: 300, y: 300, r: 190, g: 23 };
+    var A = { x: 950, y: 300, r: 282, g: 7 }, B = { x: 330, y: 414, r: 136, g: 23 };
     h += '<g class="topo__fond">';
-    h += P(boucle(A.x, A.y, A.r * 1.04, .78, A.g, .1), { f: GLACIER_P, op: .55 });
-    h += P(boucle(B.x, B.y, B.r * 1.04, .8, B.g, .12), { f: GLACIER_P, op: .4 });
+    h += P(boucle(A.x, A.y, A.r * 1.02, .78, A.g, .1), { f: GLACIER_P, op: .55 });
+    h += P(boucle(B.x, B.y, B.r * 1.02, .8, B.g, .12), { f: GLACIER_P, op: .4 });
     h += '</g>';
     for (i = 0; i < 9; i++) {
-      d = boucle(A.x, A.y - i * 9, A.r * (1 - i * .105), .78 - i * .005, A.g, .1 - i * .006);
+      d = boucle(A.x, A.y - i * 8, A.r * (1 - i * .105), .78 - i * .005, A.g, .1 - i * .006);
       cl = 'topo__c' + (i % 5 === 4 ? ' topo__c--maitre' : '');
       h += '<path class="' + cl + '" style="--i:' + i + '" pathLength="1" d="' + d + '" fill="none"/>';
     }
     for (i = 0; i < 6; i++) {
-      d = boucle(B.x, B.y - i * 8, B.r * (1 - i * .15), .8 - i * .006, B.g, .12 - i * .008);
+      d = boucle(B.x, B.y - i * 7, B.r * (1 - i * .15), .8 - i * .006, B.g, .12 - i * .008);
       cl = 'topo__c' + (i % 5 === 4 ? ' topo__c--maitre' : '');
       h += '<path class="' + cl + '" style="--i:' + (i + 3) + '" pathLength="1" d="' + d + '" fill="none"/>';
     }
-    /* la crête qui relie les deux sommets */
     h += '<g class="topo__tard">';
-    h += '<path class="topo__crete" d="M' + n(B.x + 30) + ' ' + n(B.y - 46) + 'C460 236 540 318 ' + n(A.x - 40) + ' ' + n(A.y - 70) + '" fill="none"/>';
-    /* itinéraire */
-    h += '<path class="topo__route" d="M120 500C300 470 380 420 520 430C640 438 690 392 742 300" fill="none"/>';
+    /* la crête qui relie les deux sommets */
+    h += '<path class="topo__crete" d="M' + n(B.x + 22) + ' ' + n(B.y - 40) + 'C470 326 600 290 ' + n(A.x - 48) + ' ' + n(A.y - 76) + '" fill="none"/>';
+    /* l\u2019itinéraire tracé en pointillé */
+    h += '<path class="topo__route" d="M70 510C260 500 400 470 540 452C690 432 790 364 912 272" fill="none"/>';
     h += '</g>';
     /* points cotés */
-    h += '<g class="topo__cote"><path d="M' + n(A.x) + ' ' + n(A.y - 86) + 'l9 15h-18Z"/>'
-      + '<text x="' + n(A.x + 20) + '" y="' + n(A.y - 72) + '">2 936</text></g>';
-    h += '<g class="topo__cote"><path d="M' + n(B.x) + ' ' + n(B.y - 54) + 'l8 13h-16Z"/>'
-      + '<text x="' + n(B.x + 18) + '" y="' + n(B.y - 42) + '">2 184</text></g>';
-    return '<svg class="topo" viewBox="0 0 1100 620" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">' + h + '</svg>';
+    h += '<g class="topo__cote"><path d="M' + n(A.x) + ' ' + n(A.y - 84) + 'l9 15h-18Z"/>'
+      + '<text x="' + n(A.x + 20) + '" y="' + n(A.y - 70) + '">2 936</text></g>';
+    h += '<g class="topo__cote"><path d="M' + n(B.x) + ' ' + n(B.y - 44) + 'l8 13h-16Z"/>'
+      + '<text x="' + n(B.x + 18) + '" y="' + n(B.y - 32) + '">2 184</text></g>';
+    return '<svg class="topo" viewBox="0 0 1400 560" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">' + h + '</svg>';
   };
 
   /* Bandeau de courbes de niveau, pour séparer deux sections. */

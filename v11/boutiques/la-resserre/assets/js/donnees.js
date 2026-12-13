@@ -9,12 +9,12 @@ window.LR = (function () {
 
   /* ---------- Repères de classement ---------- */
   var PIECES = [
-    { id: 'salon',   nom: 'Salon',          court: 'Salon' },
-    { id: 'table',   nom: 'Salle à manger', court: 'Salle à manger' },
-    { id: 'chambre', nom: 'Chambre',        court: 'Chambre' },
-    { id: 'entree',  nom: 'Entrée',         court: 'Entrée' },
-    { id: 'cuisine', nom: 'Cuisine',        court: 'Cuisine' },
-    { id: 'bureau',  nom: 'Bureau',         court: 'Bureau' }
+    { id: 'salon',   nom: 'Salon',          court: 'Salon',         art: 'le salon' },
+    { id: 'table',   nom: 'Salle à manger', court: 'Salle à manger', art: 'la salle à manger' },
+    { id: 'chambre', nom: 'Chambre',        court: 'Chambre',       art: 'la chambre' },
+    { id: 'entree',  nom: 'Entrée',         court: 'Entrée',        art: 'l’entrée' },
+    { id: 'cuisine', nom: 'Cuisine',        court: 'Cuisine',       art: 'la cuisine' },
+    { id: 'bureau',  nom: 'Bureau',         court: 'Bureau',        art: 'le bureau' }
   ];
   var EPOQUES = [
     { id: '1900', nom: 'Avant 1920', court: 'Avant 1920' },

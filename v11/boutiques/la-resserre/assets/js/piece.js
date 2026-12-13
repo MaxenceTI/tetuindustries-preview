@@ -48,6 +48,7 @@
         return '<a class="defaut-vign" href="#defaut-' + i + '">' + LR.defaut(d.d) + '<span>' + (NOMS[d.d] || 'Défaut') + '<br>' + d.ou.split(',')[0] + '</span></a>';
       }).join('');
     } else {
+      $('#p-etat-titre').innerHTML = 'Rien à cacher <em>sur celle-ci.</em>';
       $('#p-defauts').innerHTML = '<div class="sans-defaut">' + LR.picto('coche')
         + '<div><h3>Aucun défaut à signaler</h3><p>C’est rare, et nous ne l’écrivons que lorsque c’est vrai. La pièce a sa patine, rien de plus.</p></div></div>';
       $('#p-vignettes').innerHTML = '<p class="cote">' + LR.picto('coche') + ' Aucun défaut relevé sur ce lot.</p>';
@@ -105,7 +106,7 @@
         + '<p>' + quoi + ' Nous déballons le jeudi&nbsp;: si un lot du même genre entre à l’atelier, vous recevez un message. Rien d’autre.</p>'
         + '<div class="champ"><label for="av-mail">Votre adresse</label><input type="email" id="av-mail" name="mail" autocomplete="email" placeholder="prenom@exemple.fr" required></div>'
         + '<div class="champ"><label for="av-quoi">Ce que vous cherchez</label><select id="av-quoi" name="quoi">'
-        + LR.PIECES.map(function (x) { return '<option value="' + x.id + '"' + (x.id === l.piece ? ' selected' : '') + '>Une pièce pour ' + (x.id === 'table' ? 'la salle à manger' : x.nom.toLowerCase()) + '</option>'; }).join('')
+        + LR.PIECES.map(function (x) { return '<option value="' + x.id + '"' + (x.id === l.piece ? ' selected' : '') + '>Une pièce pour ' + x.art + '</option>'; }).join('')
         + '</select></div>'
         + '<p class="depot__err" id="av-err" hidden>Il manque une adresse valable pour vous écrire.</p>'
         + '<button type="submit" class="btn btn--vert btn--large">Me prévenir</button>'
@@ -114,6 +115,8 @@
     function peindre() {
       var e = LR.etat(l), r = LR.reste(l.id), h = '';
       tete.innerHTML = LR.pastille(e) + '<span class="etq">' + ep.nom + ' · ' + pi.nom + '</span>';
+      $('.fiche__vis').classList.toggle('est-partie', e === 'vendue');
+      $('#p-nom').classList.toggle('est-barre', e === 'vendue');
       if (e === 'mienne') {
         var tot = (LR.RESERVE.minutes + (LR.panier.prolongee(l.id) ? LR.RESERVE.prolonge : 0)) * 60000;
         h = '<div class="reserve-bloc"><div class="reserve-bloc__tete"><p class="etq etq--vert">Elle est à vous</p>'
@@ -138,7 +141,7 @@
           + formAvertir('Celle-ci est retenue par quelqu’un d’autre.');
       } else if (e === 'vendue') {
         h = '<div class="reserve-bloc reserve-bloc--noir"><p class="etq">Vendue</p>'
-          + '<p style="color:#fff"><b>Cette pièce est partie.</b> Il n’y en avait qu’une, et nous ne pouvons pas la recommander : elle venait d’une maison, pas d’un catalogue.</p></div>'
+          + '<p style="color:#fff"><b>Cette pièce est partie.</b> Il n’y en avait qu’une, et nous ne pouvons pas la recommander&nbsp;: elle venait d’une maison, pas d’un catalogue.</p></div>'
           + formAvertir('Celle-ci est vendue.');
       } else {
         h = '<div class="reserve-bloc"><p class="etq etq--vert">En vente, un seul exemplaire</p>'
@@ -155,8 +158,8 @@
       if (!mail.value || mail.value.indexOf('@') < 1 || mail.value.indexOf('.', mail.value.indexOf('@')) < 0) {
         err.hidden = false; mail.setAttribute('aria-invalid', 'true'); mail.focus(); return;
       }
-      var quoi = $('#av-quoi', f), txt = quoi.options[quoi.selectedIndex].textContent.toLowerCase();
-      f.innerHTML = '<div class="reponse" tabindex="-1" id="av-ok"><b>C’est noté.</b> Nous vous écrirons quand ' + txt.replace('une pièce', 'une pièce') + ' du même genre entrera à l’atelier, le jeudi.</div>'
+      var quoi = $('#av-quoi', f), pc = LR.de(LR.PIECES, quoi.value);
+      f.innerHTML = '<div class="reponse" tabindex="-1" id="av-ok"><b>C’est noté.</b> Nous vous écrirons dès qu’une pièce pour ' + (pc ? pc.art : 'chez vous') + ' du même genre entrera à l’atelier, un jeudi matin.</div>'
         + '<p class="cote">Démonstration&nbsp;: aucun message n’est envoyé, aucune adresse n’est conservée.</p>';
       $('#av-ok').focus();
     }
