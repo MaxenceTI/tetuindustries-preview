@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composer un coffret de trois bougies | Cire et Sel</title>
+<meta name="description" content="Choisissez trois bougies parmi les neuf, le format, la boîte et le papier de soie. Ajoutez une carte manuscrite et une date d’arrivée si c’est un cadeau.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B1317">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/cire-et-sel.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page-coffret">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="bandeau">
+  <p><span>Coulées à la main à Batz-sur-Mer</span><span>Livraison offerte dès 60 €</span><span>Coffret de trois dès 49 €</span></p>
+</div>
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="Cire et Sel, accueil"><svg class="logo__signe" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><path d="M10 2C6 8 4.5 11 4.5 14.5a5.5 5.5 0 0 0 11 0C15.5 11 14 8 10 2z"/><rect x="8.4" y="13" width="3.2" height="3.2" transform="rotate(45 10 14.6)"/></svg><span class="logo__mot">Cire <em>et</em> Sel</span></a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html">La gamme</a></li>
+        <li><a href="coffret.html" aria-current="page">Composer un coffret</a></li>
+        <li><a href="index.html#guide">Choisir sa senteur</a></li>
+        <li><a href="index.html#atelier">L’atelier</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="panier-btn" data-ouvrir-panier aria-haspopup="dialog" aria-label="Panier, 0 article"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5H6.2zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="panier-btn__mot">Panier</span><span class="panier-btn__n" data-panier-n aria-hidden="true">0</span></button>
+      <button type="button" class="burger" data-ouvrir-menu aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="conteneur compo">
+  <header class="page-tete page-tete--compo">
+    <p class="cote">Le coffret de trois</p>
+    <h1 class="h1">Composez votre coffret, <em>bougie après bougie.</em></h1>
+    <p class="page-tete__texte">Touchez une bougie pour la déposer dans la boîte, ou glissez-la à la souris. Touchez un emplacement pour l’échanger.</p>
+  </header>
+
+  <div class="compo__grille">
+    <div class="compo__etapes">
+      <section class="etape" aria-labelledby="etape-1">
+        <h2 id="etape-1" class="etape__titre"><span>1</span>Trois bougies</h2>
+        <ul class="choix-grille" data-choix></ul>
+      </section>
+
+      <section class="etape" aria-labelledby="etape-2">
+        <h2 id="etape-2" class="etape__titre"><span>2</span>Le format et l’emballage</h2>
+        <div class="options">
+          <fieldset class="option">
+            <legend>Le format des pots</legend>
+            <div class="option__liste option__liste--2">
+              <label class="tuile"><input type="radio" name="format" value="120" checked><span class="tuile__face"><strong>Petits pots, 120 g</strong><small>25 heures chacun</small><b>49 €</b></span></label>
+              <label class="tuile"><input type="radio" name="format" value="220"><span class="tuile__face"><strong>Pots d’atelier, 220 g</strong><small>45 heures chacun</small><b>75 €</b></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="option">
+            <legend>La boîte</legend>
+            <div class="option__liste option__liste--2">
+              <label class="tuile"><input type="radio" name="boite" value="kraft" checked><span class="tuile__face"><i class="tuile__teinte" style="background:#B9936B"></i><strong>Kraft naturel</strong><small>Carton brut, étiquette ivoire</small><b>Incluse</b></span></label>
+              <label class="tuile"><input type="radio" name="boite" value="noir"><span class="tuile__face"><i class="tuile__teinte" style="background:#0F0A0C"></i><strong>Noir mat</strong><small>Carton teinté, marquage bronze</small><b>+ 3 €</b></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="option">
+            <legend>Le papier de soie</legend>
+            <div class="option__liste option__liste--soie">
+              <label class="pastille"><input type="radio" name="soie" value="sel" checked><span class="pastille__face"><i style="background:#E9DFCD"></i>Sel</span></label>
+              <label class="pastille"><input type="radio" name="soie" value="braise"><span class="pastille__face"><i style="background:#D2643C"></i>Braise</span></label>
+              <label class="pastille"><input type="radio" name="soie" value="sauge"><span class="pastille__face"><i style="background:#7C9070"></i>Sauge</span></label>
+              <label class="pastille"><input type="radio" name="soie" value="encre"><span class="pastille__face"><i style="background:#3B4A72"></i>Encre</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="etape" id="offrir" aria-labelledby="etape-3">
+        <h2 id="etape-3" class="etape__titre"><span>3</span>Pour offrir</h2>
+        <div data-cadeau-page></div>
+      </section>
+    </div>
+
+    <aside class="compo__cote" aria-label="Votre coffret">
+      <div class="scene" data-scene>
+        <div class="scene__vue" data-coffret-vue></div>
+        <ol class="scene__slots" data-slots aria-label="Les trois emplacements du coffret"></ol>
+        <p class="scene__etat" data-etat role="status" aria-live="polite"></p>
+        <button type="button" class="btn btn--plein btn--bloc scene__ajout" data-ajouter-coffret hidden></button>
+      </div>
+      <div class="recap">
+        <h2 class="recap__titre">Le prix du coffret</h2>
+        <dl class="recap__lignes" data-recap></dl>
+        <button type="button" class="btn btn--plein btn--bloc" data-ajouter-coffret data-principal>Ajouter le coffret au panier<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <p class="recap__aide" data-recap-aide></p>
+        <button type="button" class="lien-btn recap__vider" data-vider hidden>Vider le coffret</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__grille">
+      <div class="pied__marque">
+        <a class="logo" href="index.html" aria-label="Cire et Sel, accueil"><svg class="logo__signe" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><path d="M10 2C6 8 4.5 11 4.5 14.5a5.5 5.5 0 0 0 11 0C15.5 11 14 8 10 2z"/><rect x="8.4" y="13" width="3.2" height="3.2" transform="rotate(45 10 14.6)"/></svg><span class="logo__mot">Cire <em>et</em> Sel</span></a>
+        <p>Bougies parfumées coulées à la main à Batz-sur-Mer, entre l’océan et les marais salants.</p>
+      </div>
+      <nav aria-labelledby="pied-1"><h2 id="pied-1">La gamme</h2><ul>
+        <li><a href="collection.html">Les neuf senteurs</a></li>
+        <li><a href="collection.html?famille=marin">Marin et frais</a></li>
+        <li><a href="collection.html?famille=vert">Vert et agrume</a></li>
+        <li><a href="collection.html?famille=floral">Floral et aromatique</a></li>
+        <li><a href="collection.html?famille=boise">Boisé et épicé</a></li>
+      </ul></nav>
+      <nav aria-labelledby="pied-2"><h2 id="pied-2">Offrir</h2><ul>
+        <li><a href="coffret.html">Composer un coffret de trois</a></li>
+        <li><a href="coffret.html#offrir">Préparer un cadeau</a></li>
+        <li><a href="index.html#guide">Choisir sans sentir</a></li>
+      </ul></nav>
+      <nav aria-labelledby="pied-3"><h2 id="pied-3">La maison</h2><ul>
+        <li><a href="index.html#atelier">L’atelier</a></li>
+        <li><a href="produit.html#premiere-combustion">La première combustion</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul></nav>
+    </div>
+    <div class="pied__bas">
+      <p>© 2026 Cire et Sel. Prix en euros, TVA incluse.</p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/dessin.js"></script>
+<script src="assets/js/socle.js"></script>
+<script src="assets/js/coffret.js"></script>
+</body>
+</html>
