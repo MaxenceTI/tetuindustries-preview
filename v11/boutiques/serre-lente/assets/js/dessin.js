@@ -15,6 +15,7 @@
   }
   function n(v) { return Math.round(v * 10) / 10; }
   function entre(R, a, b) { return a + (b - a) * R(); }
+  function sinp(x) { return Math.max(0, Math.sin(x)); }
   /* Repère d'une feuille : origine à l'attache, pointe vers le haut (y négatif). rot en degrés, sens horaire. */
   function repere(x, y, rot, sx, sy) {
     var c = Math.cos(rot * RAD), s = Math.sin(rot * RAD);
@@ -56,8 +57,8 @@
   var PROFILS = {
     epee: function (t) { return t < .1 ? .6 + .4 * (t / .1) : t < .72 ? 1 : Math.max(0, 1 - Math.pow((t - .72) / .28, 1.7)); },
     herbe: function (t) { return t < .25 ? .62 + .38 * (t / .25) : Math.max(0, 1 - Math.pow((t - .25) / .75, 1.5)); },
-    lance: function (t) { return Math.pow(Math.sin(PI * Math.pow(t, .8)), .85); },
-    petiole: function (t) { return t < .3 ? .09 : Math.pow(Math.sin(PI * Math.pow((t - .3) / .7, .72)), .8) * .91 + .09 * (1 - (t - .3) / .7); },
+    lance: function (t) { return Math.pow(sinp(PI * Math.pow(t, .8)), .85); },
+    petiole: function (t) { return t < .3 ? .09 : Math.pow(sinp(PI * Math.pow((t - .3) / .7, .72)), .8) * .91 + .09 * (1 - (t - .3) / .7); },
     tige: function (t) { return 1 - .68 * t; }
   };
   /* Ruban : une feuille qui suit une courbe (p0, contrôle c, p1), de demi-largeur w. */
@@ -437,7 +438,7 @@
         var t = k / N, p = quad(q.p0, q.c, q.p1, t), tg = quadTan(q.p0, q.c, q.p1, t);
         axe.push(p);
         if (t < .1) continue;
-        var u = (t - .1) / .9, l = 3 + 15 * Math.pow(Math.sin(PI * Math.pow(u, .62)), .8), cote;
+        var u = (t - .1) / .9, l = 3 + 15 * Math.pow(sinp(PI * Math.pow(u, .62)), .8), cote;
         for (cote = -1; cote <= 1; cote += 2) {
           var nx = tg[1] * cote, ny = -tg[0] * cote;
           var dx = nx * .93 + tg[0] * .36, dy = ny * .93 + tg[1] * .36;
@@ -465,7 +466,7 @@
       var coul = q.fond ? '#335F48' : (idx % 2 ? '#3F7255' : '#47795A'), nb = 15;
       for (k = 0; k < nb; k++) {
         var t = .42 + k * (.58 / (nb - 1)), p = quad(P0, C, P1, t), tg = quadTan(P0, C, P1, t), u = (t - .42) / .58;
-        var L = 22 + 50 * Math.pow(Math.sin(PI * Math.pow(u, .6)), .7), cote;
+        var L = 22 + 50 * Math.pow(sinp(PI * Math.pow(u, .6)), .7), cote;
         for (cote = -1; cote <= 1; cote += 2) {
           /* la foliole part en avant, de biais, puis retombe sous son poids */
           var a = Math.atan2(tg[1], tg[0]) + cote * (64 - 26 * u) * RAD;

@@ -89,6 +89,7 @@
   function ouvrir() {
     if (!tiroir.hidden) return;
     dernierFocus = document.activeElement;
+    if (bulle) bulle.classList.remove('est-la');
     document.documentElement.style.setProperty('--barre', (window.innerWidth - document.documentElement.clientWidth) + 'px');
     document.documentElement.classList.add('est-fige');
     voile.hidden = false; tiroir.hidden = false; void tiroir.offsetWidth;

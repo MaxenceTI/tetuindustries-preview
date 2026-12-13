@@ -228,7 +228,7 @@ window.SL = (function () {
     var s = (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
     return s.replace(/,00$/, '') + '&nbsp;€';
   }
-  function hauteur(cm) { return cm >= 100 ? (cm / 100).toFixed(2).replace('.', ',').replace(/0$/, '') + '&nbsp;m' : cm + '&nbsp;cm'; }
+  function hauteur(cm) { return cm >= 100 ? (cm / 100).toFixed(2).replace('.', ',').replace(/,00$/, '') + '&nbsp;m' : cm + '&nbsp;cm'; }
   function planche(p) { var r = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']; return 'Pl. ' + r[p.n - 1]; }
   function prixMin(p) { return p.pots[0].prix; }
   function liste(mots) { return mots.length < 2 ? mots.join('') : mots.slice(0, -1).join(', ') + ' et ' + mots[mots.length - 1]; }
