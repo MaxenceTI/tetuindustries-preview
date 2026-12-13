@@ -17,7 +17,7 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 4. **Rendez-vous** : choix de l'objet, du jour et de l'heure ; le bouton ouvre un e-mail déjà rédigé.
 5. **Pied de page** : noir, appel à réserver, nom du studio sur toute la largeur.
 6. **Espace client** : refait en entier (connexion par lien, avancement, maquettes à annoter, contenus, documents, messages, rendez-vous, après la mise en ligne, parrainage et avis).
-7. **Nouveaux concepts** : voir la liste dans `portfolio.html`.
+7. **Huit nouveaux concepts**, dessinés en code, sans photo : Travée (sur mesure), Calage (vente aux pros), Premier Tirage (personnalisation), Tournette (réservation), Pignon (vélo à composer), Brûlerie Nord (abonnement), Cire et Sel (coffrets et cadeaux), Petit Lundi (tailles par âge). Le portfolio compte une réalisation et treize concepts.
 8. **Partage** : image `assets/partage/tetu-industries.jpg` et balises Open Graph sur chaque page.
 9. **Textes** : « Accompagnement » remplace « forfait évolution » ; avoir de parrainage à 190 € (CGV, article 9).
 
@@ -31,7 +31,7 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 
 ## Ce qui a été contrôlé
 
-- 20 pages (site et espace client) à 1440 et 390 px : aucune erreur console, aucun débordement horizontal.
+- 20 pages (site et espace client) à 1440 et 390 px, puis les 11 pages du site et 16 pages des nouveaux concepts après leur intégration : aucune erreur console, aucun débordement horizontal.
 - Le hero tient sur six tailles d'écran d'ordinateur, de 1280 × 620 à 1920 × 1080. La scène « une boutique se monte » n'est coupée sur aucune des 13 tailles testées.
 - Mots et signes interdits (« HT », « IA », lien `tel:`, tiret cadratin, « forfait évolution ») : zéro occurrence sur le site et l'espace client.
 

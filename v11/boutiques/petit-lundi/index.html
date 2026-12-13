@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petit Lundi&nbsp;: vêtements simples et solides pour enfants, du 3 mois au 10 ans</title>
+<meta name="description" content="Donnez l’âge et la stature de votre enfant&nbsp;: Petit Lundi vous dit quelle taille prendre et combien de temps elle ira. Douze pièces solides, du 3 mois au 10 ans, et des lots frères et sœurs.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F0E2">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/petit-lundi.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-accueil">
+<a class="evite" href="#contenu">Aller au contenu</a>
+
+<div class="annonce"><p>Livraison offerte dès 60&nbsp;€ d’achat. Échange de taille gratuit pendant 30 jours.</p></div>
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="Petit Lundi, accueil"><span class="logo__txt">Petit Lundi</span><span class="logo__etq" aria-hidden="true"></span></a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html">Le vestiaire</a></li>
+        <li><a href="lot.html">Lots frères et sœurs</a></li>
+        <li><a href="index.html#tailles">Trouver sa taille</a></li>
+        <li><a href="index.html#solide">Nos habits</a></li>
+        <li><a href="index.html#questions">Questions</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="panier-btn" data-ouvrir-panier aria-haspopup="dialog" aria-label="Panier, vide">Panier<span class="panier-btn__n" data-panier-nombre aria-hidden="true">0</span></button>
+      <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- Ouverture -->
+<section class="hero" aria-labelledby="hero-titre">
+  <div class="boite hero__in">
+    <div class="hero__txt">
+      <p class="etq">Vêtements d’enfants, 0 à 10 ans</p>
+      <h1 id="hero-titre">Ils grandissent vite. <em>Nos habits suivent.</em></h1>
+      <p class="hero__chapo">Des vêtements simples et solides, taillés pour durer plus d’une saison. Donnez son âge et sa stature&nbsp;: nous vous disons quelle taille prendre, et combien de temps elle ira.</p>
+
+      <form class="essai" id="essai" novalidate>
+        <p class="essai__titre">Sa taille en deux questions</p>
+        <div class="essai__champs">
+          <div class="champ">
+            <label for="essai-age">Son âge</label>
+            <select id="essai-age" name="age" required></select>
+          </div>
+          <div class="champ">
+            <label for="essai-cm">Sa stature <span>(si vous l’avez)</span></label>
+            <div class="cm"><input type="text" id="essai-cm" name="cm" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="essai-err"><span aria-hidden="true">cm</span></div>
+          </div>
+          <button type="submit" class="btn btn--encre">Trouver sa taille</button>
+        </div>
+        <p class="champ__err" id="essai-err" role="alert" hidden></p>
+        <div class="essai__res" id="essai-res" aria-live="polite" hidden></div>
+      </form>
+    </div>
+
+    <div class="collage">
+      <span class="collage__pastille" aria-hidden="true">Du 3 mois au 10 ans</span>
+      <a class="tuile tuile--1" href="produit.html?p=salopette-cabane&amp;c=bleu" data-vet="salopette-cabane" data-c="bleu" data-titre><span class="forme"></span><span class="etq">La Cabane, 42&nbsp;€</span></a>
+      <a class="tuile tuile--2" href="produit.html?p=bonnet-givre&amp;c=tomate" data-vet="bonnet-givre" data-c="tomate" data-titre><span class="forme forme--rond"></span><span class="etq">Le Givre, 16&nbsp;€</span></a>
+      <a class="tuile tuile--3" href="produit.html?p=sweat-preau&amp;c=moutarde" data-vet="sweat-preau" data-c="moutarde" data-titre><span class="forme forme--carre"></span><span class="etq">Le Préau, 34&nbsp;€</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Rayons -->
+<section aria-labelledby="t-rayons">
+  <div class="boite">
+    <h2 class="sr" id="t-rayons">Les quatre rayons</h2>
+    <div class="rayons">
+      <a class="rayon rayon--tomate" href="collection.html?type=hauts" data-vet="tee-lundi" data-c="ecru" data-apparait>
+        <span class="rayon__bas"><span><span class="rayon__nom">Hauts</span><span class="rayon__n">3 modèles</span></span><span class="rayon__fl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+      <a class="rayon rayon--bleu" href="collection.html?type=bas" data-vet="salopette-cabane" data-c="tomate" data-apparait>
+        <span class="rayon__bas"><span><span class="rayon__nom">Bas</span><span class="rayon__n">4 modèles</span></span><span class="rayon__fl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+      <a class="rayon rayon--moutarde" href="collection.html?type=pyjamas" data-vet="pyjama-dodo" data-c="marine" data-apparait>
+        <span class="rayon__bas"><span><span class="rayon__nom">Pyjamas</span><span class="rayon__n">2 modèles</span></span><span class="rayon__fl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+      <a class="rayon rayon--sapin" href="collection.html?type=exterieur" data-vet="veste-cour" data-c="moutarde" data-apparait>
+        <span class="rayon__bas"><span><span class="rayon__nom">Extérieur</span><span class="rayon__n">3 modèles</span></span><span class="rayon__fl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Vestiaire -->
+<section class="bloc" aria-labelledby="t-vestiaire">
+  <div class="boite">
+    <header class="tete tete--large">
+      <div>
+        <p class="etq etq--tomate">Le vestiaire</p>
+        <h2 id="t-vestiaire">Douze pièces, pas une de trop.</h2>
+        <p>Chaque modèle existe en plusieurs couleurs&nbsp;: touchez une pastille, le vêtement change de teinte.</p>
+      </div>
+      <a class="lien" href="collection.html">Tout le vestiaire<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </header>
+    <div class="grille" id="accueil-grille"></div>
+  </div>
+</section>
+
+<!-- Trouver sa taille -->
+<section class="bloc tailles" id="tailles" aria-labelledby="t-tailles">
+  <div class="boite tailles__in">
+    <div class="tailles__txt">
+      <p class="etq">Trouver sa taille</p>
+      <h2 id="t-tailles">La stature commande, pas l’âge.</h2>
+      <p>Deux enfants de quatre ans peuvent avoir dix centimètres d’écart. Nos tailles suivent donc la hauteur de l’enfant, et chaque fiche vous dit jusqu’où le vêtement ira.</p>
+      <ol class="pas">
+        <li><div><b>Mesurez-le pieds nus</b><span>Dos au mur, un livre posé à plat sur la tête. Un trait de crayon, un mètre ruban, c’est fait.</span></div></li>
+        <li><div><b>Donnez son âge et sa stature</b><span>La boutique conseille une taille, et calcule la marge qu’il lui reste avant de la dépasser.</span></div></li>
+        <li><div><b>Choisissez juste, ou pour durer</b><span>Nous indiquons aussi la taille au-dessus, quand elle vaut le coup. Les revers font le reste.</span></div></li>
+      </ol>
+      <a class="btn" href="collection.html">Voir le vestiaire à sa taille<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="toise" id="toise" data-apparait></div>
+  </div>
+</section>
+
+<!-- Lots -->
+<section class="lotb sombre" id="lots" aria-labelledby="t-lots">
+  <div class="boite lotb__in">
+    <div class="lotb__txt">
+      <p class="etq">Lots frères et sœurs</p>
+      <h2 id="t-lots">Un lot, plusieurs enfants, une taille par pièce.</h2>
+      <p>Composez un lot de trois ou cinq pièces et choisissez la taille de chacune&nbsp;: un sweat en 8 ans pour l’aînée, un tee-shirt en 2 ans pour le petit dernier. La remise s’applique sur l’ensemble.</p>
+      <div class="paliers">
+        <p class="palier"><b>−10&nbsp;%</b><span>Lot de 3 pièces</span><small>Tailles et couleurs libres</small></p>
+        <p class="palier"><b>−15&nbsp;%</b><span>Lot de 5 pièces</span><small>Tailles et couleurs libres</small></p>
+      </div>
+      <a class="btn btn--moutarde" href="lot.html">Composer un lot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="corde" data-apparait>
+      <svg class="corde__fil" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q300 58 600 10" vector-effect="non-scaling-stroke"/></svg>
+      <div class="pendu" data-vet="sweat-preau" data-c="moutarde" data-titre><span class="etq etq--carte">8 ans</span></div>
+      <div class="pendu" data-vet="tee-lundi" data-c="tomate" data-titre><span class="etq etq--carte">2 ans</span></div>
+      <div class="pendu" data-vet="jogging-mou" data-c="ciel" data-titre><span class="etq etq--carte">5 ans</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Solidité -->
+<section class="bloc" id="solide" aria-labelledby="t-solide">
+  <div class="boite">
+    <header class="tete">
+      <p class="etq etq--tomate">Nos habits</p>
+      <h2 id="t-solide">Faits pour les genoux, les lavages et le petit frère.</h2>
+      <p>Un vêtement d’enfant sert peu de temps à chaque enfant. Autant qu’il serve à plusieurs.</p>
+    </header>
+    <div class="solide__grille">
+      <article class="atout" data-apparait>
+        <div class="atout__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2F5DA8"/><rect x="24" y="17" width="52" height="66" rx="19" fill="#24498A" stroke="#1E2547" stroke-width="2.4"/><rect x="30.5" y="23.5" width="39" height="53" rx="13" fill="none" stroke="#F6EBD2" stroke-width="2.4" stroke-dasharray="5 4.6" stroke-linecap="round"/></svg></div>
+        <h3>Genoux doublés</h3>
+        <p>Une seconde épaisseur de toile, piquée deux fois, là où tous les pantalons finissent par céder.</p>
+      </article>
+      <article class="atout" data-apparait>
+        <div class="atout__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#EDB432"/><path d="M33 -4h34v64a17 17 0 0 1-34 0z" fill="#DD472E" stroke="#1E2547" stroke-width="2.4"/><path d="M39.5 0v60M60.5 0v60" fill="none" stroke="#FBEFD9" stroke-width="2" stroke-dasharray="4.6 4" stroke-linecap="round"/><path d="M50 16v13" stroke="#1E2547" stroke-width="3.6" stroke-linecap="round"/><circle cx="50" cy="57" r="10.5" fill="#FBEFD9" stroke="#1E2547" stroke-width="2.4"/><circle cx="46.4" cy="57" r="1.7" fill="#1E2547"/><circle cx="53.6" cy="57" r="1.7" fill="#1E2547"/></svg></div>
+        <h3>Bretelles à deux crans</h3>
+        <p>Deux boutonnières par bretelle&nbsp;: la salopette gagne une taille quand votre enfant en prend une.</p>
+      </article>
+      <article class="atout" data-apparait>
+        <div class="atout__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#F3B9A3"/><path d="M30 -4h40l2 62H28z" fill="#1E5F48" stroke="#1E2547" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 46h50v20H25z" fill="#174B39" stroke="#1E2547" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 66v18h44V66" fill="none" stroke="#1E2547" stroke-width="2.2" stroke-dasharray="4 4.4" stroke-linecap="round"/><path d="M50 71v9M46 76.5l4 4 4-4" fill="none" stroke="#1E2547" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Ourlets à revers</h3>
+        <p>Quatre centimètres de réserve repliés au bas des jambes. Vous dépliez, le pantalon repart pour une saison.</p>
+      </article>
+      <article class="atout" data-apparait>
+        <div class="atout__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#C5DBEE"/><path d="M20 34l8 38h44l8-38" fill="#FFFCF3" stroke="#1E2547" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 44c8-7 13 5 21 0s13-7 20 0 10 4 15 0" fill="none" stroke="#2F5DA8" stroke-width="2.6" stroke-linecap="round"/><text x="50" y="66.5" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="17" fill="#1E2547">40</text></svg></div>
+        <h3>Lavage à 40&nbsp;°C</h3>
+        <p>Des cotons épais, teints dans le fil ou dans la masse, qui gardent leur couleur et leur tenue.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="bloc tailles" id="questions" aria-labelledby="t-questions">
+  <div class="boite questions__in">
+    <header class="tete">
+      <p class="etq">Questions</p>
+      <h2 id="t-questions">Ce qu’on nous demande le plus.</h2>
+      <p>Tailles, échanges, lots, entretien&nbsp;: les réponses courtes.</p>
+    </header>
+    <div class="faq">
+      <details open>
+        <summary>Comment mesurer la stature de mon enfant&nbsp;?</summary>
+        <p>Pieds nus, talons joints, dos contre un mur. Posez un livre à plat sur sa tête, faites un trait de crayon sous le livre, puis mesurez du sol au trait. Pour un bébé qui ne tient pas debout, mesurez-le allongé, du sommet de la tête au talon.</p>
+      </details>
+      <details>
+        <summary>Mon enfant est entre deux tailles, laquelle prendre&nbsp;?</summary>
+        <p>Celle du dessus. Quand il reste deux centimètres ou moins dans une taille, la boutique vous conseille d’elle-même la suivante. Les bords-côtes et les ourlets à revers sont là pour que le vêtement tombe bien dès le premier jour.</p>
+      </details>
+      <details>
+        <summary>Et si la taille ne va pas&nbsp;?</summary>
+        <p>Vous avez 30 jours pour l’échanger. L’échange de taille est gratuit, étiquette de retour comprise, tant que le vêtement n’a été ni porté ni lavé.</p>
+      </details>
+      <details>
+        <summary>Comment fonctionnent les lots frères et sœurs&nbsp;?</summary>
+        <p>Vous choisissez trois ou cinq pièces dans le vestiaire, puis une couleur et une taille pour chacune. Trois pièces donnent 10&nbsp;% de remise, cinq pièces 15&nbsp;%. Dans le panier, le lot est détaillé enfant par enfant.</p>
+      </details>
+      <details>
+        <summary>Les vêtements passent-ils au sèche-linge&nbsp;?</summary>
+        <p>Oui pour tout le coton, en programme doux. Seul le bonnet Le Givre, en laine et coton, sèche à plat. Chaque fiche reprend l’étiquette d’entretien du vêtement.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied sombre cran cran--haut" style="margin-top:0">
+  <div class="boite">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo" href="index.html" aria-label="Petit Lundi, accueil"><span class="logo__txt">Petit Lundi</span><span class="logo__etq" aria-hidden="true"></span></a>
+        <p>Vêtements simples et solides pour enfants, du 3 mois au 10 ans. Des tailles expliquées, des couleurs franches, des habits qui se transmettent.</p>
+      </div>
+      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Le vestiaire</h3><ul>
+        <li><a href="collection.html?type=hauts">Hauts</a></li>
+        <li><a href="collection.html?type=bas">Bas</a></li>
+        <li><a href="collection.html?type=pyjamas">Pyjamas</a></li>
+        <li><a href="collection.html?type=exterieur">Extérieur</a></li>
+        <li><a href="collection.html">Tout voir</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">Par âge</h3><ul>
+        <li><a href="collection.html?age=bebe">Bébé, 3 à 18 mois</a></li>
+        <li><a href="collection.html?age=petit">Petit, 2 à 4 ans</a></li>
+        <li><a href="collection.html?age=grand">Grand, 5 à 10 ans</a></li>
+        <li><a href="lot.html">Lots frères et sœurs</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Aide</h3><ul>
+        <li><a href="index.html#tailles">Trouver sa taille</a></li>
+        <li><a href="index.html#solide">Nos habits</a></li>
+        <li><a href="index.html#questions">Questions</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+    </div>
+    <div class="pied__bas">
+      <p>© <span data-annee>2026</span> Petit Lundi. Prix TTC.</p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/dessin.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/accueil.js"></script>
+</body>
+</html>

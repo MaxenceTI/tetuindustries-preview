@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petit Lundi&nbsp;: la fiche du vêtement</title>
+<meta name="description" content="Choisissez la couleur et la taille. Donnez l’âge et la stature de votre enfant&nbsp;: la fiche conseille une taille et dit jusqu’où elle ira.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F0E2">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/petit-lundi.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-produit">
+<a class="evite" href="#contenu">Aller au contenu</a>
+
+<div class="annonce"><p>Livraison offerte dès 60&nbsp;€ d’achat. Échange de taille gratuit pendant 30 jours.</p></div>
+<header class="entete">
+  <div class="entete__in">
+    <a class="logo" href="index.html" aria-label="Petit Lundi, accueil"><span class="logo__txt">Petit Lundi</span><span class="logo__etq" aria-hidden="true"></span></a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="collection.html">Le vestiaire</a></li>
+        <li><a href="lot.html">Lots frères et sœurs</a></li>
+        <li><a href="index.html#tailles">Trouver sa taille</a></li>
+        <li><a href="index.html#solide">Nos habits</a></li>
+        <li><a href="index.html#questions">Questions</a></li>
+      </ul>
+    </nav>
+    <div class="entete__droite">
+      <button type="button" class="panier-btn" data-ouvrir-panier aria-haspopup="dialog" aria-label="Panier, vide">Panier<span class="panier-btn__n" data-panier-nombre aria-hidden="true">0</span></button>
+      <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div class="boite" style="padding-top:18px"><nav class="fil" aria-label="Fil d’Ariane" id="fil"></nav></div>
+
+<section class="boite fiche" id="fiche" aria-labelledby="fiche-titre">
+  <div class="fiche__visuel" id="visuel"></div>
+  <div class="fiche__achat" id="achat"></div>
+</section>
+
+<section class="bloc" aria-labelledby="t-details">
+  <div class="boite details__in">
+    <div class="details__txt">
+      <p class="etq etq--tomate">Le vêtement</p>
+      <h2 id="t-details"></h2>
+      <p id="details-txt"></p>
+    </div>
+    <div class="soin" id="soin" data-apparait></div>
+  </div>
+</section>
+
+<section class="bloc mesures" id="mesures" aria-labelledby="t-mesures">
+  <div class="boite mesures__in">
+    <div class="schema" id="schema"></div>
+    <div class="mesures__txt">
+      <p class="etq" style="justify-self:start">Tableau de mesures</p>
+      <h2 id="t-mesures">Les mesures du corps, taille par taille.</h2>
+      <p id="mesures-intro">Ce sont les mesures de l’enfant, pas celles du vêtement. Survolez une colonne pour voir où elle se prend. Toutes les valeurs sont en centimètres.</p>
+      <div id="table"></div>
+      <p class="table__note" id="table-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" aria-labelledby="t-avec" style="padding-bottom:0">
+  <div class="boite">
+    <header class="tete">
+      <p class="etq etq--tomate">Ça va avec</p>
+      <h2 id="t-avec">Pour compléter la tenue.</h2>
+    </header>
+    <div class="grille" id="avec"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied sombre cran cran--haut">
+  <div class="boite">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo" href="index.html" aria-label="Petit Lundi, accueil"><span class="logo__txt">Petit Lundi</span><span class="logo__etq" aria-hidden="true"></span></a>
+        <p>Vêtements simples et solides pour enfants, du 3 mois au 10 ans. Des tailles expliquées, des couleurs franches, des habits qui se transmettent.</p>
+      </div>
+      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Le vestiaire</h3><ul>
+        <li><a href="collection.html?type=hauts">Hauts</a></li>
+        <li><a href="collection.html?type=bas">Bas</a></li>
+        <li><a href="collection.html?type=pyjamas">Pyjamas</a></li>
+        <li><a href="collection.html?type=exterieur">Extérieur</a></li>
+        <li><a href="collection.html">Tout voir</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">Par âge</h3><ul>
+        <li><a href="collection.html?age=bebe">Bébé, 3 à 18 mois</a></li>
+        <li><a href="collection.html?age=petit">Petit, 2 à 4 ans</a></li>
+        <li><a href="collection.html?age=grand">Grand, 5 à 10 ans</a></li>
+        <li><a href="lot.html">Lots frères et sœurs</a></li></ul></nav>
+      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Aide</h3><ul>
+        <li><a href="index.html#tailles">Trouver sa taille</a></li>
+        <li><a href="index.html#solide">Nos habits</a></li>
+        <li><a href="index.html#questions">Questions</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+    </div>
+    <div class="pied__bas">
+      <p>© <span data-annee>2026</span> Petit Lundi. Prix TTC.</p>
+      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">Tetu Industries</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/dessin.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/produit.js"></script>
+</body>
+</html>
