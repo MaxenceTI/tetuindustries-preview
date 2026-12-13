@@ -74,7 +74,9 @@
       if (current === spot) { close(true); return; }
       close(false);
       var p = D.get(spot.dataset.p), po = Y.primaryOpt(p);
-      pop.innerHTML = Y.imgTag({ base: p.img.base, widths: [p.img.w[0]], ratio: p.img.ratio, alt: '', sizes: '64px', cls: 'pop__img' }) +
+      var vign = (p.css || !p.img || !p.img.w) ? Y.productImg(p, { alt: '', sizes: '64px' })
+        : Y.imgTag({ base: p.img.base, widths: [p.img.w[0]], ratio: p.img.ratio, alt: '', sizes: '64px', cls: 'pop__img' });
+      pop.innerHTML = vign +
         '<div><p class="pop__name">' + p.name + '</p><p class="pop__price price">' + (Y.hasVarPrice(p) ? 'Dès ' : '') + Y.money(Y.minPrice(p)) + '</p>' +
         '<div class="pop__actions"><a href="produit.html?p=' + p.handle + '">Voir la pièce</a></div></div>' +
         '<div style="grid-column:1/-1"><span class="label quick__label">Ajouter · ' + po.name.toLowerCase() + '</span><div class="quick__opts">' +

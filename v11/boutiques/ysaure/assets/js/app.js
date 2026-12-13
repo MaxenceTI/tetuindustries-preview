@@ -152,6 +152,7 @@
   }
   function lineThumb(p, l) {
     if (p.css) return caseTag(l && l.opts.coloris, false);
+    if (!p.img || !p.img.w) return placeholderHTML(p, {});
     return imgTag({ base: p.img.base, widths: [p.img.w[0]], ratio: p.img.ratio, alt: '', sizes: '88px' });
   }
   function renderCart() {
@@ -204,7 +205,7 @@
       html += '<section class="upsell" aria-labelledby="ups-t"><h3 class="label upsell__title" id="ups-t">Pour l’accompagner</h3>';
       ups.forEach(function (p) {
         var po = primaryOpt(p), needs = !p.css && (po.type === 'size' || po.values.length > 1);
-        html += '<div class="upsell__item"><div class="upsell__img">' + (p.css ? caseTag('Sable') : imgTag({ base: p.img.base, widths: [p.img.w[0]], ratio: p.img.ratio, alt: '', sizes: '64px' })) + '</div>' +
+        html += '<div class="upsell__item"><div class="upsell__img">' + (p.css ? caseTag('Sable') : (!p.img || !p.img.w ? placeholderHTML(p, {}) : imgTag({ base: p.img.base, widths: [p.img.w[0]], ratio: p.img.ratio, alt: '', sizes: '64px' }))) + '</div>' +
           '<div><p class="upsell__name">' + p.name + '</p><p class="upsell__meta">' + (p.css ? 'Cuir tanné végétal · Sable' : p.typeLabel) + ' · <span class="price">' + money(minPrice(p)) + '</span></p></div>' +
           (needs ? '<a class="upsell__add" href="produit.html?p=' + p.handle + '" style="display:inline-grid;place-items:center">Choisir<span class="sr-only"> ' + p.name + '</span></a>'
             : '<button type="button" class="upsell__add" data-up="' + p.handle + '">Ajouter<span class="sr-only"> ' + p.name + '</span></button>') + '</div>';

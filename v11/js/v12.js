@@ -16,6 +16,40 @@
   var hasIO = 'IntersectionObserver' in w;
   function raf(fn) { var q = false; return function () { if (!q) { q = true; w.requestAnimationFrame(function () { q = false; fn(); }); } }; }
 
+  /* ---------- Replier et deplier a vue ----------
+     Un bloc qui disparait d'un coup donne l'impression d'un bug. Il se plie et se
+     deplie donc a sa hauteur reelle. En mouvement reduit, le pli reste instantane. */
+  function plier(el, ouvrir, apres) {
+    if (reduce || !el.animate) { el.hidden = !ouvrir; if (apres) apres(); return; }
+    if (el.__pli) { el.__pli.cancel(); el.__pli = null; }
+    var fini = function () {
+      el.style.overflow = ''; el.__pli = null;
+      if (!ouvrir) el.hidden = true;
+      if (apres) apres();
+      if (w.ScrollTrigger) w.ScrollTrigger.refresh();
+    };
+    el.style.overflow = 'hidden';
+    if (ouvrir) el.hidden = false;
+    var h = el.offsetHeight;
+    var de = ouvrir ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }]
+                    : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }];
+    el.__pli = el.animate(de, { duration: ouvrir ? 340 : 240, easing: ouvrir ? 'cubic-bezier(.16,1,.3,1)' : 'cubic-bezier(.7,0,.2,1)' });
+    el.__pli.onfinish = fini;
+    el.__pli.oncancel = function () { el.style.overflow = ''; };
+  }
+
+  /* Un fondu entre deux etats de grille, quand le navigateur sait le faire.
+     Si l'onglet passe en arriere-plan pendant le fondu, le navigateur refuse :
+     on absorbe le refus au lieu de laisser une erreur dans la console. */
+  function transition(fn) {
+    if (!d.startViewTransition || reduce || d.hidden) { fn(); return; }
+    var t;
+    try { t = d.startViewTransition(fn); } catch (e) { fn(); return; }
+    if (t && t.finished && t.finished.catch) t.finished.catch(function () { });
+    if (t && t.ready && t.ready.catch) t.ready.catch(function () { });
+    if (t && t.updateCallbackDone && t.updateCallbackDone.catch) t.updateCallbackDone.catch(function () { });
+  }
+
   function start() {
     /* ---------- Portfolio : index repliable sur telephone ---------- */
     (function () {
@@ -25,9 +59,9 @@
       var petit = function () { return mqIx.matches; };
       var poser = function () { if (petit()) { if (bt.getAttribute('aria-expanded') !== 'true') li.hidden = true; } else { li.hidden = false; } };
       bt.addEventListener('click', function () {
-        var ouvert = li.hidden; li.hidden = !ouvert; bt.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+        var ouvrir = li.hidden; bt.setAttribute('aria-expanded', ouvrir ? 'true' : 'false'); plier(li, ouvrir);
       });
-      li.addEventListener('click', function (e) { if (e.target.closest('a') && petit()) { li.hidden = true; bt.setAttribute('aria-expanded', 'false'); } });
+      li.addEventListener('click', function (e) { if (e.target.closest('a') && petit()) { plier(li, false); bt.setAttribute('aria-expanded', 'false'); } });
       if (mqIx.addEventListener) mqIx.addEventListener('change', poser); else mqIx.addListener(poser);
       poser();
     })();
@@ -367,8 +401,8 @@
         var fermer = function () { if (replie()) { $('[data-pf-filters]', sec).hidden = true; bascule.setAttribute('aria-expanded', 'false'); } };
         var poser = function () { if (replie()) fermer(); else { $('[data-pf-filters]', sec).hidden = false; bascule.setAttribute('aria-expanded', 'false'); } };
         bascule.addEventListener('click', function () {
-          var f = $('[data-pf-filters]', sec), ouvert = f.hidden;
-          f.hidden = !ouvert; bascule.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+          var f = $('[data-pf-filters]', sec), ouvrir = f.hidden;
+          bascule.setAttribute('aria-expanded', ouvrir ? 'true' : 'false'); plier(f, ouvrir);
         });
         if (mqPf.addEventListener) mqPf.addEventListener('change', poser); else mqPf.addListener(poser);
         poser();
@@ -377,9 +411,9 @@
         b.addEventListener('click', function () {
           var t = b.getAttribute('data-pf-f');
           btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-          if (d.startViewTransition && !reduce) d.startViewTransition(function () { apply(t); }); else apply(t);
+          transition(function () { apply(t); });
           if (compte) compte.textContent = b.textContent.replace(/\s*\d+\s*$/, '').trim();
-          if (bascule && replie()) { $('[data-pf-filters]', sec).hidden = true; bascule.setAttribute('aria-expanded', 'false'); bascule.focus(); }
+          if (bascule && replie()) { plier($('[data-pf-filters]', sec), false); bascule.setAttribute('aria-expanded', 'false'); bascule.focus(); }
           w.setTimeout(function () { if (w.ScrollTrigger) w.ScrollTrigger.refresh(); }, 700);
         });
       });
@@ -387,7 +421,7 @@
       var all = $('[data-pf-all]', sec);
       if (all && grid) all.addEventListener('click', function () {
         var run = function () { grid.classList.add('is-all'); if (pied) pied.hidden = true; };
-        if (d.startViewTransition && !reduce) d.startViewTransition(run); else run();
+        transition(run);
         var first = $('[data-pf-extra] a', grid);
         if (first) first.focus({ preventScroll: true });
         w.setTimeout(function () { if (w.ScrollTrigger) w.ScrollTrigger.refresh(); }, 700);

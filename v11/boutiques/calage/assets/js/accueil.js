@@ -23,8 +23,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* simulateur de prix par quantité */
   if ((n = $('[data-simu]'))) {
+    /* le simulateur garde sa propre reference : la variable n sert ensuite a un autre bloc */
+    var s = n;
     var f = C.format('BP-201408'), m = C.modele(f.modele), q = 75;
-    n.innerHTML = '<div class="simu__tete"><div>' + D.produit(m, f, { w: 160, h: 120, px: 8, py: 8 }) + '</div>' +
+    s.innerHTML = '<div class="simu__tete"><div>' + D.produit(m, f, { w: 160, h: 120, px: 8, py: 8 }) + '</div>' +
       '<div><h3>' + m.court + '</h3><p>' + f.ref + ' · ' + f.label + '</p></div><span class="barres" aria-hidden="true"></span></div>' +
       '<div class="simu__corps">' +
       '<div class="simu__q"><label for="simu-q">Quantité</label><output for="simu-q" data-s-q></output>' +
@@ -33,23 +35,23 @@ document.addEventListener('DOMContentLoaded', function () {
       '<dl class="simu__tot"><div><dt>Prix unitaire</dt><dd data-s-u></dd></div><div><dt>Total</dt><dd data-s-t></dd></div><div class="est-gain"><dt>Économie</dt><dd data-s-e></dd></div></dl>' +
       '<div data-s-n aria-live="polite"></div>' +
       '<button type="button" class="btn btn--encre" data-s-a></button></div>';
-    var r = $('#simu-q', n);
+    var r = $('#simu-q', s);
     var maj = function () {
-      var p = C.prix(f.ref, q), po = B.pouce(f, q), z = $('[data-s-n]', n);
+      var p = C.prix(f.ref, q), po = B.pouce(f, q), z = $('[data-s-n]', s);
       r.style.setProperty('--p', ((q - r.min) / (r.max - r.min) * 100).toFixed(1) + '%');
       r.setAttribute('aria-valuetext', C.nombre(q) + ' pièces, ' + C.euro(p.unit) + ' l’unité');
-      $('[data-s-q]', n).textContent = C.nombre(q) + ' pièces';
-      $('[data-s-p]', n).innerHTML = B.paliersHtml(f, q);
-      $('[data-s-u]', n).textContent = C.euro(p.unit);
-      $('[data-s-t]', n).textContent = C.euro(p.total);
-      $('[data-s-e]', n).textContent = p.economie ? '-' + C.euro(p.economie) : C.euro(0);
+      $('[data-s-q]', s).textContent = C.nombre(q) + ' pièces';
+      $('[data-s-p]', s).innerHTML = B.paliersHtml(f, q);
+      $('[data-s-u]', s).textContent = C.euro(p.unit);
+      $('[data-s-t]', s).textContent = C.euro(p.total);
+      $('[data-s-e]', s).textContent = p.economie ? '-' + C.euro(p.economie) : C.euro(0);
       z.className = 'pouce' + (po.max ? ' pouce--max' : ''); z.innerHTML = po.html;
-      $('[data-s-a]', n).textContent = 'Ajouter ' + C.nombre(q) + ' pièces au panier';
+      $('[data-s-a]', s).textContent = 'Ajouter ' + C.nombre(q) + ' pièces au panier';
     };
     r.addEventListener('input', function () { q = +r.value; maj(); });
-    n.addEventListener('click', function (e) {
+    s.addEventListener('click', function (e) {
       var b = e.target.closest('[data-palier]');
-      if (b) { q = +b.getAttribute('data-palier'); r.value = q; maj(); $('[data-palier="' + q + '"]', n).focus(); return; }
+      if (b) { q = +b.getAttribute('data-palier'); r.value = q; maj(); $('[data-palier="' + q + '"]', s).focus(); return; }
       if (e.target.closest('[data-s-a]')) B.ajouter(f.ref, q);
     });
     maj();

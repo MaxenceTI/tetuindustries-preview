@@ -126,10 +126,17 @@
       swap(html, focus ? '.quiz__legend' : null);
     }
     function renderResult() {
+      /* Une reponse manquante, par exemple deux clics rapides sur la meme question :
+         on revient a la question restee vide plutot que de casser la page. */
+      var id = answers.moment, r = O.RITUALS[id];
+      if (!r) {
+        for (var k = 0; k < Q.length; k++) { if (!answers[Q[k].key]) { step = k; renderQ(true); return; } }
+        step = 0; renderQ(true); return;
+      }
+      var pr = ritualPrices(id);
       bar.style.width = '100%';
       count.textContent = 'Votre rituel';
       back.hidden = false;
-      var id = answers.moment, r = O.RITUALS[id], pr = ritualPrices(id);
       var html = '<div class="quiz__result">' +
         '<p class="eyebrow"><span class="eyebrow__dot"></span>Notre suggestion</p>' +
         '<h3 class="quiz__rtitle">Le rituel <em>' + r.of + '</em>, pour ' + SENS[answers.sensation] + '.</h3>' +
@@ -144,10 +151,13 @@
       swap(html, '.quiz__rtitle');
       var t = stage; setTimeout(function () { var h = $('.quiz__rtitle', t); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }, O.reduceMotion.matches ? 0 : 400);
     }
+    var enRoute = false;
     stage.addEventListener('change', function (e) {
-      if (e.target.type !== 'radio') return;
+      if (e.target.type !== 'radio' || enRoute) return;
+      enRoute = true;
       answers[Q[step].key] = e.target.value;
       setTimeout(function () {
+        enRoute = false;
         step++;
         if (step >= Q.length) renderResult(); else renderQ(true);
       }, O.reduceMotion.matches ? 0 : 260);

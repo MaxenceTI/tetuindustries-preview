@@ -1987,7 +1987,7 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
   .pf-ftoggle[aria-expanded="true"] .pf-ftoggle-i{transform:translateY(2px) rotate(225deg)}
   .pf-filters[hidden]{display:none}
   .pf-filters{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
-  [data-ix-liste][hidden]{display:none}
+  [data-ix-liste][hidden],.page-portfolio .pf-index ol[hidden]{display:none}
   .pf-index .pf-ftoggle{margin-bottom:0}
 }
 
