@@ -61,6 +61,106 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }).observe(el);
     });
 
+    /* ---------- Estimation en quatre questions ----------
+       Les prix viennent de la page Offre. Rien n'est envoyé : tout est calculé dans la page.
+       Sans JavaScript, le panneau de droite affiche la marche à suivre et les prix restent lisibles sur la page Offre. */
+    var estForm = $('[data-est]');
+    if (estForm) (function () {
+      var out = $('[data-est-out]'), PRIX = { sig: 2900, sigp: 3500, audit: 390, prod: 150, texte: 150, photo: 150, logo: 250, page: 300 };
+      var CONCEPTS = {
+        surmesure: [['travee', 'Travée'], ['pignon', 'Pignon']],
+        abo: [['brulerie-nord', 'Brûlerie Nord'], ['gazouille', 'Gazouille']],
+        retrait: [['sous-cloche', 'Sous Cloche'], ['tournette', 'Tournette']],
+        catalogue: [['ouvree', 'Ouvrée'], ['petit-lundi', 'Petit Lundi']],
+        conseil: [['serre-lente', 'Serre Lente'], ['ysaure', 'Ysaure']],
+        unique: [['la-resserre', 'La Resserre'], ['cran', 'CRAN/']],
+        location: [['neve', 'Névé'], ['calage', 'Calage']]
+      };
+      function lu(name) {
+        return $$('[name="' + name + '"]', estForm).filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
+      }
+      function euros(n) { return n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' €'; }
+      function ligne(t, p, d) {
+        return '<p class="est-line"><span>' + t + (d ? '<small>' + d + '</small>' : '') + '</span><span>' + (typeof p === 'number' ? euros(p) : p) + '</span></p>';
+      }
+      var dernier = '';
+      function calcul() {
+        var etat = lu('etat')[0] || 'neuve', taille = lu('taille')[0] || 'petit',
+          a = lu('deja'), b = lu('besoin'), lignes = [], total = 0, haut = 0, notes = [], vus = {}, voir = [];
+
+        /* L'offre */
+        var offre, pourquoi, delai, base, baseHaut;
+        if (etat === 'neuve') {
+          offre = 'Signature'; base = baseHaut = PRIX.sig; delai = '3 semaines';
+          pourquoi = 'Une boutique neuve, montée à votre image.';
+        } else if (etat === 'refonte' || etat === 'migration') {
+          offre = 'Signature+'; base = baseHaut = PRIX.sigp; delai = '4 semaines';
+          pourquoi = etat === 'migration'
+            ? 'Une migration : reprise des produits et des clients, redirections, et votre boutique actuelle reste en ligne jusqu’à la bascule.'
+            : 'Une refonte : votre boutique actuelle reste en ligne pendant le travail, et bascule le jour de la mise en ligne.';
+        } else {
+          offre = 'Audit de boutique, puis refonte'; base = PRIX.sig; baseHaut = PRIX.sigp; delai = '30 min d’audit, puis 3 à 4 semaines';
+          pourquoi = 'On commence par 390 €, un rapport écrit et 30 minutes ensemble. Les 390 € sont déduits si vous signez dans les 30 jours.';
+        }
+        lignes.push(ligne(offre === 'Signature' ? 'Signature' : offre === 'Signature+' ? 'Signature+' : 'Refonte, selon ce que dit l’audit',
+          etat === 'doute' ? euros(base) + ' à ' + euros(baseHaut) : base, null));
+        total += base; haut += baseHaut;
+
+        /* Les produits */
+        var lots = { petit: 1, moyen: 3 }[taille];
+        if (lots) {
+          lignes.push(ligne('Intégration des produits', PRIX.prod * lots, lots + (lots > 1 ? ' lots de 20 produits' : ' lot de 20 produits')));
+          total += PRIX.prod * lots; haut += PRIX.prod * lots;
+        } else {
+          notes.push('Au-delà de 100 produits, l’import se fait par fichier plutôt qu’à la main. On le chiffre pendant l’appel, c’est en général moins cher que l’intégration au lot.');
+        }
+
+        /* Ce qui manque */
+        var nLots = taille === 'petit' ? 1 : 2;
+        if (a.indexOf('logo') < 0) { lignes.push(ligne('Logo et déclinaisons', PRIX.logo, 'forfait')); total += PRIX.logo; haut += PRIX.logo; }
+        if (a.indexOf('photos') < 0) { lignes.push(ligne('Visuels produits mis en scène', PRIX.photo * nLots, nLots + (nLots > 1 ? ' lots de 10' : ' lot de 10'))); total += PRIX.photo * nLots; haut += PRIX.photo * nLots; }
+        if (a.indexOf('textes') < 0) { lignes.push(ligne('Rédaction des fiches produits', PRIX.texte * nLots, nLots + (nLots > 1 ? ' lots de 10' : ' lot de 10'))); total += PRIX.texte * nLots; haut += PRIX.texte * nLots; }
+
+        /* La façon de vendre */
+        var spec = b.filter(function (x) { return x !== 'simple'; });
+        if (spec.length) {
+          lignes.push(ligne('Page ou section sur mesure', PRIX.page, 'pour votre façon de vendre'));
+          total += PRIX.page; haut += PRIX.page;
+          spec.forEach(function (k) {
+            (CONCEPTS[k] || []).forEach(function (c) { if (!vus[c[0]]) { vus[c[0]] = 1; voir.push(c); } });
+          });
+        }
+        if (!voir.length) voir = [['perche', 'Perché'], ['ouvree', 'Ouvrée']];
+        voir = voir.slice(0, 4);
+
+        /* Le panneau */
+        var prix = total === haut ? euros(total) : euros(total) + ' à ' + euros(haut);
+        var txt = '<h2>Ce que ça donne</h2>'
+          + '<p class="est-offre">' + offre + '</p>'
+          + '<p class="est-why">' + pourquoi + '</p>'
+          + '<div class="est-sum">' + lignes.join('') + '</div>'
+          + '<p class="est-tot"><b>Estimation</b><span class="est-prix">' + prix + '</span></p>'
+          + '<p class="est-delai">Compter ' + delai + ', à partir du devis signé et de la réception de vos contenus. Paiement en deux fois, moitié à la commande, moitié à la livraison.</p>'
+          + (notes.length ? '<p class="est-fine">' + notes.join(' ') + '</p>' : '')
+          + '<div class="est-voir"><p>À regarder avant l’appel</p><ul>'
+          + voir.map(function (c) { return '<li><a href="portfolio.html#' + c[0] + '">' + c[1] + ' <span aria-hidden="true">→</span></a></li>'; }).join('')
+          + '</ul></div>'
+          + '<p class="est-go"><a class="btn btn-verm btn-lg" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>En parler 30 minutes</span></span></a></p>'
+          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur : rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Le détail des options est sur la <a href="offre.html">page Offre</a>.</p>';
+
+        if (txt === dernier) return;
+        dernier = txt;
+        out.innerHTML = txt;
+        var p = $('.est-prix', out);
+        if (p && !reduce) { p.classList.add('is-new'); w.setTimeout(function () { p.classList.remove('is-new'); }, 480); }
+        var live = $('[data-est-live]');
+        if (live) live.textContent = offre + ', estimation ' + prix + '.';
+      }
+      estForm.addEventListener('change', calcul);
+      estForm.addEventListener('submit', function (e) { e.preventDefault(); });
+      calcul();
+    })();
+
     /* ---------- Progression de lecture ---------- */
     var prog = $('.read-prog');
     if (prog) {
@@ -121,6 +221,7 @@
     /* ---------- Portfolio : filtres par type de boutique, page qui défile dans la carte ---------- */
     $$('[data-pf]').forEach(function (sec) {
       var btns = $$('[data-pf-f]', sec), cards = $$('[data-pf-card]', sec), grid = $('[data-pf-grid]', sec);
+      var dep = $('[data-pf-all]', sec), pied = dep ? dep.parentNode : null;
       function apply(t) {
         var n = 0;
         cards.forEach(function (c) {
@@ -128,6 +229,8 @@
           c.hidden = !ok; if (ok) n++;
         });
         if (grid) { if (t === '*') grid.removeAttribute('data-n'); else grid.setAttribute('data-n', n); }
+        /* Un filtre montre deja tout ce qui correspond : le bouton de depliage n'a plus d'objet. */
+        if (pied) pied.hidden = grid && grid.classList.contains('is-all') ? true : t !== '*';
       }
       btns.forEach(function (b) {
         b.addEventListener('click', function () {
@@ -140,7 +243,7 @@
       /* « Voir les autres concepts » : la grille se déplie */
       var all = $('[data-pf-all]', sec);
       if (all && grid) all.addEventListener('click', function () {
-        var run = function () { grid.classList.add('is-all'); all.parentNode.hidden = true; };
+        var run = function () { grid.classList.add('is-all'); if (pied) pied.hidden = true; };
         if (d.startViewTransition && !reduce) d.startViewTransition(run); else run();
         var first = $('[data-pf-extra] a', grid);
         if (first) first.focus({ preventScroll: true });
