@@ -79,6 +79,13 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 - **Défaut corrigé** : le bloc v12 avait été ajouté 14 fois à `styles.css` (716 Ko). `apply.js` nettoyait à partir du marqueur de fin **en fin de fichier** ; les ajouts récents passaient après. Le nettoyage part maintenant du premier marqueur. Conséquence : 166 Ko, accueil 1 911 Ko au lieu de 2 134, portfolio 1 082 au lieu de 1 732. **Tout ajout de style va dans `outils-site/v12/main.css`, AVANT la ligne `/* === /v12 === */`.**
 - Contrôles ajoutés dans le dossier de session : `clavier.js` (parcours au clavier et poids), `mouvement.js` (mouvement réduit et sans JavaScript), `liens.js` (5 552 liens internes et ancres), `audit.js` (ids en double, alt, ordre des titres), `quick-tab.js` et `quick-mini.js` (1024/768 et 360/320).
 
+## Dix-huit concepts (13/12, 19 h 20)
+
+- Deux de plus : **Névé** (location de matériel de montagne : dates, tarif dégressif par palier, disponibilité jour par jour, plusieurs personnes avec leurs tailles) et **La Resserre** (brocante : chaque pièce en un exemplaire, retenue 20 minutes au panier avec compte à rebours, dépôt-vente en trois étapes).
+- Deux façons de vendre de plus dans `data.js` : `location` et `unique`. Treize au total.
+- Portfolio : une réalisation et dix-huit concepts, 19 projets. Accueil : Travée, Serre Lente, La Resserre, Sous Cloche, Névé, Faufil, puis « Voir les douze autres concepts ».
+- Contrôles : 20 vérifications sur les dix nouvelles pages en 1440 et 390, 8 de plus en 1024 et 768, 0 problème. 5 756 liens internes vérifiés, 0 cassé. 0 tiret cadratin, 0 mot interdit, 0 requête externe.
+
 ## Limites connues
 
 - La scène du hero et la visionneuse sont réservées aux écrans larges ; sur téléphone, le hero est fixe et les boutiques s'ouvrent normalement.
