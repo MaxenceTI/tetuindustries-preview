@@ -66,12 +66,20 @@
     if (T.calme) { vue.l = cfg.l; vue.h = cfg.h; vue.p = cfg.p; vue.bas = cible.bas; tracer(); return; }
     dernier = performance.now();
     var pas = function (t) {
-      var k = 1 - Math.exp(-(t - dernier) / 85); dernier = t;
+      /* Le temps de l'horloge des images peut etre en retard sur performance.now() :
+         sans borne, le pas devient negatif et le plan se dessine a l'envers. */
+      var dt = t - dernier; if (!(dt > 0)) dt = 0; else if (dt > 200) dt = 200;
+      var k = 1 - Math.exp(-dt / 85); dernier = t;
       var fini = true;
       [['l', cfg.l], ['h', cfg.h], ['p', cfg.p], ['bas', cible.bas]].forEach(function (a) {
         var d = a[1] - vue[a[0]];
         if (Math.abs(d) < .12) vue[a[0]] = a[1]; else { vue[a[0]] += d * k; fini = false; }
       });
+      /* et le plan reste dans les cotes fabricables, meme en cours de glissement */
+      vue.l = Math.min(T.LIM.l[1], Math.max(T.LIM.l[0], vue.l));
+      vue.h = Math.min(T.LIM.h[1], Math.max(T.LIM.h[0], vue.h));
+      vue.p = Math.min(T.LIM.p[1], Math.max(T.LIM.p[0], vue.p));
+      vue.bas = Math.max(0, vue.bas);
       tracer();
       if (!fini) image = requestAnimationFrame(pas);
     };

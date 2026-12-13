@@ -158,7 +158,8 @@
   });
   fPrev.addEventListener('submit', function (e) {
     e.preventDefault();
-    var m = $('#pv-mail', fPrev), err = $('.champ__err', fPrev), v = m.value.trim(), t = taille();
+    var m = $('#pv-mail', fPrev); if (!m) return; /* formulaire deja remplace par le message de confirmation */
+    var err = $('.champ__err', fPrev), v = m.value.trim(), t = taille();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { err.textContent = 'Cette adresse semble incomplète : il manque peut-être le @ ou le point.'; err.hidden = false; m.focus(); return; }
     fPrev.innerHTML = '<p class="prevenir__ok" role="status" tabindex="-1"><span>C’est noté. Nous écrirons à <b>' + esc(v) + '</b> dès le retour ' + (prod.bonnet ? 'de la taille ' : 'du ') + esc(t.nom) + ' en ' + esc(PL.couleur(etat.c).nom) + '.</span></p>';
     $('.prevenir__ok', fPrev).focus();
