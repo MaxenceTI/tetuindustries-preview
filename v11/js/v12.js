@@ -52,6 +52,15 @@
       d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(true); });
     })();
 
+    /* ---------- Apparition en cascade ---------- */
+    if (!reduce && hasIO) $$('[data-stagger]').forEach(function (el) {
+      Array.prototype.forEach.call(el.children, function (k, i) { k.style.setProperty('--i', i); });
+      el.classList.add('has-stagger');
+      new IntersectionObserver(function (e, o) {
+        if (e[0].isIntersecting) { el.classList.add('is-in'); o.disconnect(); }
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }).observe(el);
+    });
+
     /* ---------- Progression de lecture ---------- */
     var prog = $('.read-prog');
     if (prog) {
