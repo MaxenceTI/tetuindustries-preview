@@ -69,6 +69,16 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 - Sous Cloche garde un paramètre d'essai `?quand=AAAA-MM-JJTHH:MM` qui force la date, pratique pour revoir les créneaux. Sans le paramètre, rien ne change.
 - L'ancienne adresse `ma-boutique.html` n'existe plus. Aucun lien n'y mène ; rien à rediriger tant que le site n'est pas public.
 
+## Estimation, impression, poids (13/12, fin de soirée)
+
+- Nouvelle page `estimation.html` : quatre questions, offre conseillée, options chiffrées, fourchette, délai et concepts à regarder. Tout est calculé dans le navigateur (bloc « Estimation en quatre questions » de `js/v12.js`), rien n'est envoyé. Les réponses tiennent dans l'adresse (`?e=&t=&d=&b=`) et le bouton d'appel passe l'objet et le résumé à `rendez-vous.html?objet=&est=`, que `js/rdv-objet.js` ajoute au message.
+- Les prix de l'estimation viennent de la page Offre. **Si un prix change, le mettre à jour dans l'objet `PRIX` de `js/v12.js`** autant que dans `offre.html`.
+- Feuille d'impression : l'offre et l'estimation sortent en PDF sans navigation ni aplats. Les réponses cochées sont rappelées sous chaque question.
+- Comparatif des offres : cartes jusqu'à 1023 px, tableau au-delà. Il était illisible en 768.
+- `assets/logos/apple-touch-icon.png` (180 px) posé sur les 22 pages, pour l'écran d'accueil d'un téléphone.
+- **Défaut corrigé** : le bloc v12 avait été ajouté 14 fois à `styles.css` (716 Ko). `apply.js` nettoyait à partir du marqueur de fin **en fin de fichier** ; les ajouts récents passaient après. Le nettoyage part maintenant du premier marqueur. Conséquence : 166 Ko, accueil 1 911 Ko au lieu de 2 134, portfolio 1 082 au lieu de 1 732. **Tout ajout de style va dans `outils-site/v12/main.css`, AVANT la ligne `/* === /v12 === */`.**
+- Contrôles ajoutés dans le dossier de session : `clavier.js` (parcours au clavier et poids), `mouvement.js` (mouvement réduit et sans JavaScript), `liens.js` (5 552 liens internes et ancres), `audit.js` (ids en double, alt, ordre des titres), `quick-tab.js` et `quick-mini.js` (1024/768 et 360/320).
+
 ## Limites connues
 
 - La scène du hero et la visionneuse sont réservées aux écrans larges ; sur téléphone, le hero est fixe et les boutiques s'ouvrent normalement.
