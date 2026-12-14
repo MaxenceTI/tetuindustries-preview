@@ -24,71 +24,6 @@
   linear-gradient(var(--paper), var(--paper)) 0 0 / 100% 170px no-repeat,
   repeating-linear-gradient(var(--paper) 0 16px, var(--paper-2) 16px 17px, var(--paper) 17px 46px); }
 
-/* ---------- A : elle se replie ---------- */
-.nvA { position: sticky; top: 0; z-index: 4; padding: 14px 16px; transition: padding .35s var(--ease, cubic-bezier(.22,1,.36,1)); }
-.nvA-in { display: flex; align-items: center; gap: 18px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px;
-  background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(9px);
-  transition: max-width .45s var(--ease, cubic-bezier(.22,1,.36,1)), padding .35s, box-shadow .35s; max-width: 100%; margin: 0 auto; }
-.nvA-logo { display: flex; align-items: center; gap: 9px; font-weight: 500; text-decoration: none; color: inherit; flex: none; }
-.nvA-sig { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: var(--paper);
-  font-family: var(--f-mono); font-size: 11px; letter-spacing: .02em; }
-.nvA-nom { font-size: 15px; white-space: nowrap; }
-.nvA-liens { display: flex; gap: 16px; margin-right: auto; }
-.nvA-liens a { font-size: 14px; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
-.nvA-liens a:hover { color: var(--ink); }
-.nvA-fin { display: flex; align-items: center; gap: 12px; flex: none; }
-.nvA-co { font-size: 14px; color: var(--ink-3); text-decoration: none; }
-.nvA-cta { padding: 8px 15px; border-radius: 999px; background: var(--verm); color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
-.nvA-menu { display: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
-.nvA-menu span { display: block; height: 1.5px; margin: 5px auto; width: 16px; background: var(--ink); }
-/* repliee */
-.nvA.est-reduite .nvA-in { max-width: 310px; box-shadow: 0 10px 26px -16px rgba(0,0,0,.4); }
-.nvA.est-reduite .nvA-liens, .nvA.est-reduite .nvA-co, .nvA.est-reduite .nvA-nom { display: none; }
-.nvA.est-reduite .nvA-menu { display: block; }
-.nvA.est-reduite .nvA-fin { margin-left: auto; }
-
-/* ---------- B : elle est numerotee ---------- */
-.nvB { position: sticky; top: 0; z-index: 4; background: var(--paper); border-bottom: 1px solid var(--ink); }
-.nvB-in { display: flex; align-items: stretch; gap: 22px; padding: 0 16px; }
-.nvB-logo { display: flex; align-items: center; padding: 14px 0; font-family: var(--f-mono); font-size: 13px; letter-spacing: .1em; text-decoration: none; color: var(--ink); flex: none; }
-.nvB-logo b { font-weight: 400; color: var(--ink-3); margin-left: .4em; }
-.nvB-liens { position: relative; display: flex; align-items: stretch; gap: 0; margin-right: auto; }
-.nvB-liens a { display: flex; align-items: baseline; gap: 7px; padding: 15px 13px 14px; font-size: 14px; text-decoration: none; color: var(--ink-2); transition: color .2s; }
-.nvB-liens a i { font-family: var(--f-mono); font-size: 10px; font-style: normal; color: var(--ink-3); transition: color .2s; }
-.nvB-liens a:hover, .nvB-liens a[aria-current] { color: var(--ink); }
-.nvB-liens a:hover i, .nvB-liens a[aria-current] i { color: var(--verm); }
-.nvB-jauge { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--verm); transition: transform .34s var(--ease, cubic-bezier(.22,1,.36,1)), width .34s; }
-.nvB-cta { display: flex; align-items: center; padding: 0 16px; margin: 8px 0; border: 1px solid var(--ink); border-radius: 2px; font-size: 14px; text-decoration: none; color: var(--ink); white-space: nowrap; transition: background .2s, color .2s; }
-.nvB-cta:hover { background: var(--ink); color: var(--paper); }
-@media (max-width: 1100px) { .nvB-liens a span, .nvB-cta span { display: none; } }
-
-/* ---------- C : plus de barre ---------- */
-.nvC { position: absolute; top: 0; left: 0; right: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; }
-.nvC-logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--paper); font-family: var(--f-mono); font-size: 12px; text-decoration: none; }
-.nvC-som { display: flex; align-items: center; gap: 9px; padding: 8px 4px; border: 0; background: none; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
-.nvC-som i { display: block; width: 22px; height: 1.5px; background: var(--ink); box-shadow: 0 5px 0 var(--ink); }
-.nvC-rail { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  margin: -62px 12px 12px; padding: 9px 9px 9px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); }
-.nvC-rail p { margin: 0; display: flex; flex-direction: column; line-height: 1.25; }
-.nvC-rail b { font-size: 14px; font-weight: 500; color: var(--verm-clair, #f0866c); }
-.nvC-rail span { font-size: 11.5px; color: rgba(255,255,255,.66); }
-.nvC-cta { padding: 9px 16px; border-radius: 999px; background: var(--verm); color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
-
-/* ---------- celle d'aujourd'hui ---------- */
-.nvD { position: sticky; top: 0; z-index: 4; background: var(--paper); border-bottom: 1px solid var(--line); }
-.nvD-in { display: flex; align-items: center; gap: 20px; padding: 13px 16px; }
-.nvD-logo { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 500; text-decoration: none; color: inherit; flex: none; }
-.nvD-liens { display: flex; gap: 15px; margin-right: auto; }
-.nvD-liens a { font-size: 14px; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
-.nvD-fin { display: flex; align-items: center; gap: 12px; }
-
-.mq-pied { padding: clamp(32px, 5vw, 64px) 0; border-top: 1px solid var(--line); }
-.mq-pied p { margin: 0 0 .4rem; font-size: var(--fs-2); color: var(--ink-3); }
-
-@media (prefers-reduced-motion: reduce) {
-  .nvA-in, .nvB-jauge, .nvA { transition: none; }
-}
-
 /* ---------- le sommaire des choix ---------- */
 .mq-som{margin:1.6rem 0 0;padding:0;list-style:none;counter-reset:d;border-top:1px solid var(--line);max-width:620px}
 .mq-som li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);counter-increment:d}
@@ -153,3 +88,66 @@
 .fpC-cta b{font-size:clamp(1.1rem,.9rem + 1vw,1.7rem);font-weight:500}
 .fpC-cta em{font-family:var(--f-serif,Georgia,serif);font-style:italic;font-size:clamp(1.1rem,.9rem + 1vw,1.7rem);color:var(--verm)}
 .fpC-mark{position:absolute;left:22px;right:22px;bottom:-8px;font-size:clamp(2rem,6vw,4.4rem);font-weight:600;letter-spacing:-.02em;color:rgba(255,255,255,.075);pointer-events:none;white-space:nowrap}
+
+/* ================= D : la barre fiche produit ================= */
+.nvD2{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}
+.nvD2-haut{display:flex;align-items:center;gap:20px;padding:12px 18px;border-bottom:1px solid var(--line);transition:padding .32s var(--ease,cubic-bezier(.22,1,.36,1)),opacity .25s}
+.nvD2-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;flex:none}
+.nvD2-logo b{font-weight:500;font-size:15px}
+.nvD2-liens{display:flex;gap:16px;margin-right:auto}
+.nvD2-liens a{font-size:14px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.nvD2-liens a:hover{color:var(--ink)}
+.nvD2-achat{display:flex;align-items:center;gap:16px;padding:10px 18px;transition:padding .32s}
+.nvD2-var{display:flex;gap:6px;flex:none}
+.nvD2-v{padding:7px 13px;border:1px solid var(--edge);border-radius:999px;background:none;font:inherit;font-size:13.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:border-color .18s,background .18s,color .18s}
+.nvD2-v:hover{border-color:var(--ink-3)}
+.nvD2-v[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.nvD2-prix{display:flex;flex-direction:column;margin:0 auto 0 4px;line-height:1.25}
+.nvD2-prix b{font-size:17px;font-weight:500}
+.nvD2-prix span{font-family:var(--f-mono);font-size:11px;color:var(--ink-3)}
+.nvD2-cta{flex:none;padding:10px 18px;border-radius:999px;background:var(--verm);color:#fff;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+.nvD2.est-reduite .nvD2-haut{padding-top:0;padding-bottom:0;height:0;overflow:hidden;opacity:0;border-bottom-color:transparent}
+.nvD2.est-reduite .nvD2-var{display:none}
+.nvD2.est-reduite .nvD2-achat{padding-top:9px;padding-bottom:9px}
+.nvD2.est-reduite .nvD2-achat::before{content:"TETU Industries · Signature";font-size:14px;color:var(--ink-2);margin-right:auto}
+
+/* ================= E : la plaque d'atelier ================= */
+.nvE{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--ink)}
+.nvE-in{display:flex;align-items:center;gap:22px;padding:0 18px}
+.nvE-logo{display:flex;flex-direction:column;padding:11px 0;font-family:var(--f-mono);font-size:13px;line-height:1.15;letter-spacing:.14em;text-decoration:none;color:var(--ink);flex:none;border-right:1px solid var(--line);padding-right:20px}
+.nvE-logo span{font-size:9.5px;letter-spacing:.2em;color:var(--ink-3)}
+.nvE-liens{display:flex;margin-right:auto}
+.nvE-liens a{display:flex;align-items:baseline;gap:7px;padding:14px 12px;font-size:14px;text-decoration:none;color:var(--ink-2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.nvE-liens a i{font-family:var(--f-mono);font-size:10px;font-style:normal;color:var(--ink-3)}
+.nvE-liens a:hover,.nvE-liens a[aria-current]{color:var(--ink);border-bottom-color:var(--verm)}
+.nvE-liens a:hover i,.nvE-liens a[aria-current] i{color:var(--verm)}
+.nvE-etat{display:flex;align-items:center;gap:7px;margin:0;font-family:var(--f-mono);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.nvE-etat b{font-weight:400;color:var(--ink)}
+.nvE-pt{width:6px;height:6px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 0 rgba(31,157,85,.55);animation:nvE-bat 2.4s infinite}
+@keyframes nvE-bat{0%{box-shadow:0 0 0 0 rgba(31,157,85,.5)}70%{box-shadow:0 0 0 7px rgba(31,157,85,0)}100%{box-shadow:0 0 0 0 rgba(31,157,85,0)}}
+.nvE-cta{flex:none;padding:7px 15px;border:1px solid var(--ink);border-radius:2px;font-size:13.5px;text-decoration:none;color:var(--ink);transition:background .2s,color .2s}
+.nvE-cta:hover{background:var(--ink);color:var(--paper)}
+.nvE.est-reduite .nvE-liens{display:none}
+.nvE.est-reduite .nvE-etat{margin-right:auto}
+
+/* ================= F : la barre qui montre ================= */
+.nvF{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}
+.nvF-in{display:flex;align-items:center;gap:20px;padding:13px 18px}
+.nvF-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;flex:none}
+.nvF-logo b{font-weight:500;font-size:15px}
+.nvF-liens{display:flex;gap:4px;margin-right:auto}
+.nvF-liens a{padding:7px 11px;border-radius:7px;font-size:14px;color:var(--ink-2);text-decoration:none;white-space:nowrap;transition:background .18s,color .18s}
+.nvF-liens a:hover{background:var(--paper-2);color:var(--ink)}
+.nvF-ap{position:absolute;left:18px;right:18px;top:100%;display:flex;gap:16px;padding:14px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--paper);box-shadow:0 20px 40px -26px rgba(0,0,0,.45);opacity:0;transform:translateY(-8px);transition:opacity .22s,transform .22s}
+.nvF-ap.est-la{opacity:1;transform:none}
+.nvF-ap img{width:260px;height:auto;aspect-ratio:760/444;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--paper-2)}
+.nvF-ap p{margin:0;align-self:center;max-width:34ch;font-size:var(--fs-2);color:var(--ink-2);line-height:1.55}
+.nvF.est-reduite .nvF-liens{display:none}
+.nvF.est-reduite .nvF-logo{margin-right:auto}
+@media (prefers-reduced-motion:reduce){.nvE-pt{animation:none}.nvF-ap,.nvD2-haut{transition:none}}
+
+/* trois briques communes aux trois barres */
+.nvA-sig{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:11px;letter-spacing:.02em;flex:none}
+.nvA-co{font-size:14px;color:var(--ink-3);text-decoration:none;flex:none}
+.nvA-co:hover{color:var(--ink)}
+.nvA-cta{flex:none;padding:9px 17px;border-radius:999px;background:var(--verm);color:#fff;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
