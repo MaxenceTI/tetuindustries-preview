@@ -2188,4 +2188,8 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
 @media (max-width:900px){.film-cap{left:8px;bottom:8px;font-size:11px}}
 @media print{.ds-film video{display:none}.film-cap{position:static;background:none;color:#000}}
 
+/* la phrase qui dit ou aller ensuite, au bas d'une section */
+.sec-suite{margin:var(--sp-3) 0 0}
+.sec-suite .link-arrow{font-size:var(--fs-3)}
+
 /* === /v12 === */
