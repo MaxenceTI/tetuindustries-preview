@@ -762,3 +762,8 @@ body.a-barre { padding-bottom: 84px; }
   .pas{grid-template-columns:minmax(0,1fr)}
   h1,h2,h3,.display{overflow-wrap:break-word;hyphens:auto}
 }
+
+
+/* Bande photo pleine largeur, entre deux sections. */
+.bande-photo { position: relative; height: clamp(150px, 19vw, 250px); overflow: hidden; background: #13241C; }
+.bande-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }

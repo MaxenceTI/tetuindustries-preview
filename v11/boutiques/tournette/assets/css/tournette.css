@@ -790,3 +790,8 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 
 /* ====== Le focus fait paraitre ====== */
 .js [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+
+
+/* Bande photo pleine largeur, entre deux sections. */
+.bande-photo { position: relative; height: clamp(150px, 19vw, 250px); overflow: hidden; background: #1B2A5E; }
+.bande-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
