@@ -443,7 +443,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 .carte__f { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 4px 7px; background: var(--blanc); border: 1px solid var(--encre); font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .carte__c { display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 14px; }
 .carte__c h3 { font: 800 22px/1.02 var(--titre); font-stretch: 75%; text-transform: uppercase; }
-.carte__m { font: 400 12px/1.35 var(--mono); color: var(--encre-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carte__m { font: 400 12px/1.35 var(--mono); color: var(--encre-2); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .carte__p { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--filet); font-size: 13px; color: var(--encre-2); }
 .carte__p b { font: 500 18px/1 var(--mono); color: var(--encre); }
 .carte__p span:last-child { font: 400 12px/1.2 var(--mono); }

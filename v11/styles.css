@@ -1524,8 +1524,8 @@ html.menu-open .hd2 nav,html.menu-open .hd-client{visibility:hidden}
 .meth-list{display:grid;margin:0;padding:0;list-style:none;counter-reset:m}
 .mstep{display:grid;grid-template-columns:72px minmax(0,1fr);gap:clamp(16px,2.4vw,34px);padding:clamp(26px,5svh,54px) 0;border-top:1px solid var(--line);transition:opacity .6s var(--ease-out)}
 .mstep:last-child{border-bottom:1px solid var(--line)}
-.mstep-ico{width:72px;height:72px;border-radius:var(--r-m);background:var(--paper-2);border:1px solid var(--line);display:grid;place-items:center;transition:background .6s var(--ease-out),border-color .6s,color .6s}
-.mstep-ico svg{display:block;width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mstep-ico{width:64px;height:64px;border-radius:var(--r-m);background:var(--paper-2);border:1px solid var(--line);display:grid;place-items:center;transition:background .6s var(--ease-out),border-color .6s,color .6s}
+.mstep-ico svg{display:block;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .mstep-k{margin:0 0 .5rem;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .mstep h3{margin:0 0 .6rem;font-family:var(--f-display);font-weight:600;font-size:clamp(1.3rem,1rem + 1.1vw,1.9rem);letter-spacing:-.025em;line-height:1.12}
 .mstep p{margin:0;max-width:34em;color:var(--ink-2)}

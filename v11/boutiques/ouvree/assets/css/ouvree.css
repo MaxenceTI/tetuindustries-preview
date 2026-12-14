@@ -287,9 +287,9 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .footer__brand .logo { color: var(--chaux); font-size: 36px; }
 .footer__mark {
   font-family: var(--serif); font-style: italic;
-  font-size: clamp(64px, 16vw, 220px); line-height: .8;
-  height: calc(0.8 * clamp(64px, 16vw, 220px));
-  overflow: hidden;
+  font-size: clamp(64px, 16vw, 220px); line-height: .95;
+  height: auto;
+  overflow: visible;
   margin: 48px 0 16px; color: #8A7B70; letter-spacing: -.04em; user-select: none;
 }
 .footer__bottom { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 13px; color: #C9B8A8; padding-top: 16px; border-top: 1px solid #3F3732; }
