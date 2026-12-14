@@ -185,8 +185,20 @@ main:focus { outline: none; }
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background:
     radial-gradient(46% 58% at 76% 60%, rgba(226, 112, 58, .2), rgba(226, 112, 58, 0) 72%),
-    radial-gradient(38% 46% at 6% 0%, rgba(132, 62, 96, .22), rgba(132, 62, 96, 0) 72%);
+    radial-gradient(38% 46% at 6% 0%, rgba(132, 62, 96, .22), rgba(132, 62, 96, 0) 72%),
+    linear-gradient(to bottom, rgba(27, 19, 23, .62), rgba(27, 19, 23, .86) 56%, var(--nuit) 96%),
+    url("../img/marais-1280.webp") 50% 38% / cover no-repeat;
 }
+@media (min-width: 1100px) { .hero::before { background-image:
+    radial-gradient(46% 58% at 76% 60%, rgba(226, 112, 58, .2), rgba(226, 112, 58, 0) 72%),
+    radial-gradient(38% 46% at 6% 0%, rgba(132, 62, 96, .22), rgba(132, 62, 96, 0) 72%),
+    linear-gradient(to bottom, rgba(27, 19, 23, .62), rgba(27, 19, 23, .86) 56%, var(--nuit) 96%),
+    url("../img/marais-1920.webp"); }
+}
+/* Bande photo pleine largeur, entre deux sections. */
+.bande-photo { position: relative; height: clamp(150px, 19vw, 250px); overflow: hidden; background: var(--nuit); }
+.bande-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; opacity: .82; filter: saturate(.86); }
+.bande-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--nuit), rgba(27, 19, 23, 0) 26%, rgba(27, 19, 23, 0) 72%, var(--nuit)); pointer-events: none; }
 .hero__grille { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
 .hero__titre { font: 300 clamp(46px, 6.2vw, 96px)/.98 var(--serif); letter-spacing: -.026em; margin: 20px 0 28px; }
 .hero__titre em { font-style: italic; color: var(--flamme); display: block; }
