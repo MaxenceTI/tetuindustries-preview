@@ -942,3 +942,7 @@ h2{letter-spacing:0!important}
 /* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
 :root { --concept-h: 0px; }
 .concept-banner { display: none !important; }
+/* ====== Un nom de produit ne sort plus de sa carte ====== */
+@media (max-width:460px){
+  .card__name,.card__name a{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+}

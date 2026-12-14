@@ -1289,3 +1289,7 @@ ul.coll-hero__stats>li{font-size:13px!important}
 
 /* ====== Le focus fait paraitre ====== */
 .js [data-reveal]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+/* ====== Un courriel ne sort plus de sa boite sur un petit ecran ====== */
+@media (max-width:460px){
+  .site-footer a,.site-footer li,.footer a,.footer li{overflow-wrap:anywhere;word-break:break-word}
+}

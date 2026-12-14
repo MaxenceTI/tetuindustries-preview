@@ -109,6 +109,28 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 
 **Animations.** Les deux replis du portfolio s'ouvrent et se ferment à leur hauteur réelle au lieu de disparaître d'un coup. Cascade à l'arrivée sur les options, les quatre offres, les engagements et la foire aux questions. Les maquettes d'options s'animent à l'écran : la grille se remplit, le compteur monte, la fiche s'écrit ligne par ligne, les usages du logo se posent un par un.
 
+## Passe design du 14 décembre
+
+**Le filigrane et la couleur.** Le lettrage géant du pied de page était blanc plein : il criait plus fort que la page. Il passe en filigrane, sans contour (le contour, c'était lui qui faisait « mal tracé »). Le vermillon baisse d'un cran partout : #C53A22 devient #B8402B sur blanc, #E8432B devient #DB5540 sur noir. `node patch-teinte.js --retour` fait l'aller-retour.
+
+**Une seule navigation.** Au-dessus de 1280 px les liens suffisent et le bouton Menu disparaît ; en dessous le bouton reprend la main. Estimation entre dans la barre. « Haut de page » retiré du pied de page. La bande « page suivante » passe à une taille mesurée.
+
+**Le curseur dessiné est retiré.** Dans `js/main.js`, la fonction `setupCursor` commence par `return`. Il décrochait du pointeur et restait parfois bloqué. Enlever cette ligne le remet.
+
+**Le premier écran.** La scène dure 125 % de défilement au lieu de 190 %, et les deux boutiques de côté s'ouvrent : trois choix au lieu d'un.
+
+**Cinq films.** `tools/film.js` enregistre une mécanique de concept en train d'être utilisée et la monte en MP4 muet, image par image, avec la durée de chaque geste. Les films remplacent la capture d'accueil sur la page Portfolio et se jouent au survol sur les cartes de l'accueil : Travée, Premier Tirage, Serre Lente, Pignon, Névé. Treize concepts restent à filmer, une commande chacun.
+
+**Les options montrées sur du vrai.** La section était dessinée en CSS et faisait machine. Elle montre maintenant six vraies pages des concepts, avec leurs photos : `assets/options/*.webp`, 216 Ko en tout.
+
+**Ce qui est possible.** Nouvelle section sur la page Offre, avant les options : vingt-trois mécaniques en quatre colonnes, chacune avec la boutique qui la prouve et un lien pour l'ouvrir.
+
+**La façade des concepts.** 75 mentions retirées (« prix de démonstration », « inscription simulée », « aucun colis ne part ») et 162 adoucies (« maquette, marque fictive, projet conceptuel » devient « un concept Tetu Industries »). Les pages légales gardent tout, et le message affiché après l'envoi d'un formulaire dit toujours que rien n'est parti.
+
+**Réparations de détail.** Calage : la ligne de formats coupait une valeur en deux, elle passe sur deux lignes. Ouvrée : le mot géant du pied de page était coupé sous la ligne de base. Méthode : les icônes des six étapes étaient trop fines, trait épaissi. Avis : avec un seul témoignage, la section s'appelle maintenant « Tout ce qui suit se vérifie » et annonce les quatre preuves. Parrainage : une question dans la foire aux questions.
+
+**Deux outils de contrôle de plus.** `tools/visuel.js` repère le texte coupé, le texte qui sort de sa boîte, les images cassées et les commandes sans libellé. `tools/saisie.js` remplit chaque champ, bouge chaque curseur et envoie chaque formulaire. Avec `clique.js` et `balaye.js`, le site passe sept largeurs de 320 à 1920.
+
 ## Limites connues
 
 - La scène du hero et la visionneuse sont réservées aux écrans larges ; sur téléphone, le hero est fixe et les boutiques s'ouvrent normalement.
