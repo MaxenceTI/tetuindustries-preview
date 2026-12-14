@@ -68,12 +68,12 @@
     '<p class="eyebrow">Ouvrée · ' + (p.matter === 'lin' ? 'Lin' : 'Grès') + '</p>' +
     '<h1>' + O.esc(p.name) + '</h1>' +
     '<p>' + O.esc(p.tagline) + '</p>' +
-    '<p class="price-line"><span class="price">' + O.money(p.price) + '</span> TTC · prix de démonstration</p>' +
+    '<p class="price-line"><span class="price">' + O.money(p.price) + '</span></p>' +
     (p.unique ? '<p class="note-unique">Pièce unique : l’émail et le geste varient un peu d’une fournée à l’autre. Ce que vous recevriez, dans une vraie boutique, ne serait pas une copie exacte de la photo.</p>' : '') +
     variant() +
     '<div class="buy__actions"><div class="qty" role="group" aria-label="Quantité"><button type="button" data-qty="-1" aria-label="Diminuer">−</button><output id="b-qty">1</output><button type="button" data-qty="1" aria-label="Augmenter">+</button></div>' +
     '<button type="button" class="btn" id="atc">Ajouter au panier · ' + O.money(p.price) + '</button></div>' +
-    '<p class="ship-near">Livraison 6,90' + O.DATA.NB + '€, offerte dès 120' + O.DATA.NB + '€. Retours 30 jours. <a href="livraison-retours.html">Détail</a>. Aucun colis ne part : c’est une maquette.</p>' +
+    '<p class="ship-near">Livraison 6,90' + O.DATA.NB + '€, offerte dès 120' + O.DATA.NB + '€. Retours 30 jours. <a href="livraison-retours.html">Détail</a>.</p>' +
     dimSVG(p.dims) +
     (artisan ? '<aside class="artisan-card"><p class="eyebrow">L’artisan, dans le récit</p><h2>' + O.esc(artisan.name) + '</h2><p>' + O.esc(artisan.role) + ' · ' + O.esc(artisan.place) + '</p><p>' + O.esc(artisan.text) + '</p></aside>' : '') +
     '<div class="acc"><details><summary>Matière et composition</summary><div class="acc-body"><p>' + O.esc(p.desc) + '</p><p>' + O.esc(p.composition) + '</p></div></details>' +

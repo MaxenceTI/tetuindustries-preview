@@ -506,7 +506,7 @@
             '<div class="field"><input id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.fr" required aria-describedby="nl-hint nl-err" data-autofocus>' +
             '<button type="submit" class="btn btn--primary">Recevoir le guide</button></div>' +
             '<p class="field__err" id="nl-err" role="alert"></p>' +
-            '<p class="modal__small" id="nl-hint">Inscription simulée : aucune donnée n’est envoyée. Maquette, projet conceptuel, Tetu Industries.</p>' +
+            '<p class="modal__small" id="nl-hint"></p>' +
           '</form>' +
         '</div>' +
       '</div>';

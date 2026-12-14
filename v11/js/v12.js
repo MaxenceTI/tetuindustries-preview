@@ -110,6 +110,38 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }).observe(el);
     });
 
+    /* ---------- Cartes du portfolio : celles qui ont un film le jouent ----------
+       Toutes les cartes faisaient defiler la meme capture. Les concepts filmes
+       jouent leur film au survol, au focus, ou en arrivant au centre sur un
+       ecran tactile. En mouvement reduit, l'affiche suffit. */
+    (function () {
+      var films = $$('[data-pf-film]');
+      if (!films.length || reduce) return;
+      var tactile = w.matchMedia && w.matchMedia('(hover: none)').matches;
+      films.forEach(function (v) {
+        var zone = v.parentNode;
+        while (zone && zone.classList && !zone.classList.contains('pf-card')) zone = zone.parentNode;
+        if (!zone || !zone.addEventListener) zone = v.parentNode;
+        var lance = function () { var j = v.play(); if (j && j.catch) j.catch(function () { }); };
+        var stop = function () { if (!v.paused) v.pause(); };
+        if (!tactile) {
+          zone.addEventListener('pointerenter', lance);
+          zone.addEventListener('pointerleave', stop);
+          zone.addEventListener('focusin', lance);
+          zone.addEventListener('focusout', stop);
+        }
+      });
+      if (tactile && hasIO) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { var j = e.target.play(); if (j && j.catch) j.catch(function () { }); }
+            else if (!e.target.paused) e.target.pause();
+          });
+        }, { threshold: 0.6 });
+        films.forEach(function (v) { io.observe(v); });
+      }
+    })();
+
     /* ---------- Les films des concepts ----------
        Chaque film est la demo filmee en train d'etre utilisee. Il ne se charge
        qu'a l'arrivee a l'ecran, il est muet, et il s'arrete des qu'on le quitte.
@@ -141,121 +173,24 @@
       films.forEach(function (v) { io.observe(v); });
     })();
 
-    /* ---------- Options montrees : six maquettes ----------
-       Chaque maquette est dessinee en CSS, sans image. Sans JavaScript, chacune reste
-       lisible dans son etat de depart : les reglages sont alors masques, jamais morts. */
-    (function () {
-      var oms = $$('[data-om]');
-      if (!oms.length) return;
-
-      function marque(el, sel) { $$(sel, el).forEach(function (k, i) { k.style.setProperty('--i', i); }); }
-
-      /* le compteur monte de 0 au nombre de fiches, une seule fois */
-      function compte(el, fin, ms) {
-        var t0 = 0;
-        (function pas(ts) {
-          if (!t0) t0 = ts || 0;
-          var k = ts ? Math.min(1, (ts - t0) / ms) : 0;
-          el.textContent = Math.round(k * fin);
-          if (k < 1) w.requestAnimationFrame(pas);
-        })(0);
-      }
-
-      function anime(om) {
-        var t = om.getAttribute('data-om');
-        if (t === 'prod') {
-          marque(om, '.omc');
-          om.classList.add('is-live');
-          var n = $('[data-om-n]', om);
-          if (n) compte(n, 20, 1100);
-        } else if (t === 'txt') {
-          marque(om, '.om-sheet > *');
-          om.classList.add('is-live');
-        } else if (t === 'logo') {
-          marque(om, '.om-use');
-          om.classList.add('is-live');
-        }
-      }
-
-      if (!reduce && hasIO) {
-        var io = new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); anime(e.target); } });
-        }, { threshold: 0.25, rootMargin: '0px 0px -5% 0px' });
-        oms.forEach(function (om) {
-          var t = om.getAttribute('data-om');
-          if (t === 'prod' || t === 'txt' || t === 'logo') io.observe(om);
-        });
-      }
-
-      /* avant / apres : le curseur deplace la coupe */
-      $$('[data-om="photo"]').forEach(function (om) {
-        var r = $('[data-om-range]', om);
-        if (!r) return;
-        om.classList.add('om-on');
-        var pose = function () { om.style.setProperty('--p', r.value + '%'); };
-        r.addEventListener('input', pose);
-        pose();
-
-        /* Au premier passage, la coupe fait un aller-retour : on voit qu'elle se tire.
-           Le moindre geste du visiteur l'arrete net. */
-        if (reduce || !hasIO) return;
-        var mains = false, stop = function () { mains = true; };
-        ['pointerdown', 'input', 'keydown', 'touchstart'].forEach(function (e) {
-          r.addEventListener(e, stop, { once: true, passive: true });
-        });
-        new IntersectionObserver(function (es, obs) {
-          if (!es[0].isIntersecting) return;
-          obs.disconnect();
-          var etapes = [52, 24, 78, 52], duree = 620, t0 = 0, i = 0;
-          (function pas(ts) {
-            if (mains) return;
-            if (!t0) t0 = ts;
-            var k = Math.min(1, (ts - t0) / duree);
-            var doux = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-            var v = etapes[i] + (etapes[i + 1] - etapes[i]) * doux;
-            r.value = Math.round(v); pose();
-            if (k < 1) { w.requestAnimationFrame(pas); return; }
-            i++; t0 = 0;
-            if (i < etapes.length - 1) w.requestAnimationFrame(pas);
-          })(0);
-        }, { threshold: 0.45 }).observe(om);
-      });
-
-      /* trois ambiances pour un meme objet */
-      $$('[data-om="scene"]').forEach(function (om) {
-        var tabs = $$('.om-tab', om);
-        if (!tabs.length) return;
-        om.classList.add('om-on');
-        tabs.forEach(function (b) {
-          b.addEventListener('click', function () {
-            tabs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-            om.setAttribute('data-amb', b.getAttribute('data-om-amb'));
-          });
+    /* ---------- Options : trois exemples de page sur mesure ----------
+       Les six options sont montrees par de vraies captures. Seule la derniere
+       carte change d image : trois pages sur mesure, trois onglets. Sans
+       JavaScript, la premiere reste affichee et les onglets ne s affichent pas. */
+    $$('[data-om="page"]').forEach(function (om) {
+      var imgs = $$('[data-om-img]', om), tabs = $$('.om-tab', om), leg = $('[data-om-leg]', om);
+      if (!imgs.length || !tabs.length) return;
+      om.classList.add('om-on');
+      tabs.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var cle = b.getAttribute('data-om-pg');
+          tabs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+          imgs.forEach(function (im) { im.hidden = im.getAttribute('data-om-img') !== cle; });
+          if (leg) leg.innerHTML = b.getAttribute('data-om-nom') || '';
         });
       });
+    });
 
-      /* trois exemples de page sur mesure */
-      $$('[data-om="page"]').forEach(function (om) {
-        var fils = $$('[data-om-wire]', om), tabs = $$('.om-tab', om);
-        if (!fils.length || !tabs.length) return;
-        om.classList.add('om-on');
-        fils.forEach(function (wr) { marque(wr, ':scope > *'); });
-        function montre(cle) {
-          fils.forEach(function (wr) {
-            var on = wr.getAttribute('data-om-wire') === cle;
-            wr.hidden = !on;
-            wr.classList.remove('is-in');
-            if (on && !reduce) { void wr.offsetWidth; wr.classList.add('is-in'); }
-          });
-        }
-        tabs.forEach(function (b) {
-          b.addEventListener('click', function () {
-            tabs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-            montre(b.getAttribute('data-om-pg'));
-          });
-        });
-      });
-    })();
 
     /* ---------- Estimation en quatre questions ----------
        Les prix viennent de la page Offre. Rien n'est envoyé : tout est calculé dans la page.
@@ -640,7 +575,7 @@
       function y0() { return copy.offsetHeight - c.offsetTop; }
       var tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: TI.stick(pin, 1.9), start: 'top top', end: '+=190%', scrub: 0.5, invalidateOnRefresh: true }
+        scrollTrigger: { trigger: TI.stick(pin, 1.25), start: 'top top', end: '+=125%', scrub: 0.5, invalidateOnRefresh: true }
       });
       tl.to(copy, { autoAlpha: 0, y: -70, duration: 0.2, ease: 'power1.in' }, 0)
         .fromTo(l, { xPercent: 0, rotation: -5, autoAlpha: 1 }, { xPercent: -135, rotation: -16, autoAlpha: 0, duration: 0.28, ease: 'power2.in' }, 0)

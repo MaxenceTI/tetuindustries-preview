@@ -412,7 +412,7 @@
       if (!EMAIL.test(v)) { msg.textContent = 'Cette adresse semble incomplète (ex. : prenom@domaine.fr).'; msg.classList.add('is-error'); input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
       msg.classList.remove('is-error'); input.removeAttribute('aria-invalid');
       form.classList.add('is-done');
-      msg.textContent = form.dataset.success || 'Merci, c’est noté. Inscription simulée : aucune donnée n’est envoyée.';
+      msg.textContent = form.dataset.success || 'Merci, c’est noté. ';
       input.value = ''; input.blur();
       if (onDone) onDone();
     });
