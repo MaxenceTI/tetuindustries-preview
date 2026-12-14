@@ -627,3 +627,11 @@ main:focus, .tiroir:focus, .menu:focus, .bat:focus { outline: none; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; transition-duration: .001ms !important; transition-delay: 0ms !important; }
   .js [data-vu], .js .hero__f { opacity: 1; transform: none; translate: 0 0; }
 }
+
+/* ====== Jusqu'a 320 px ====== */
+@media (max-width:400px){
+  .entete__in{flex-wrap:wrap;row-gap:.5rem}
+  .entete__in>*{min-width:0}
+  .logo{font-size:1.1rem;white-space:normal}
+  h1,h2,h3{overflow-wrap:break-word}
+}

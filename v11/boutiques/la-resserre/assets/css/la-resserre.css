@@ -513,3 +513,11 @@ h1.est-barre { text-decoration: line-through; text-decoration-thickness: 3px; co
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-apparait] { opacity: 1; transform: none; }
 }
+
+/* ====== Jusqu'a 320 px ====== */
+@media (max-width:400px){
+  .entete__in{flex-wrap:wrap;row-gap:.5rem}
+  .entete__in>*{min-width:0}
+  .logo{font-size:1.15rem}
+  h1,h2,h3{overflow-wrap:break-word}
+}

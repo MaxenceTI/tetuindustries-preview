@@ -636,3 +636,16 @@ b, strong { font-weight: 600; }
   .js .topo__c, .js .courbes__l { stroke-dasharray: none; stroke-dashoffset: 0; }
   .js .topo__tard { opacity: 1; }
 }
+
+/* ====== Jusqu'a 320 px ====== */
+@media (max-width:400px){
+  .bareme{font-size:.78rem}
+  .bareme th,.bareme td{padding-left:.35rem;padding-right:.35rem}
+  .entete__in{flex-wrap:wrap;row-gap:.5rem}
+  h1,h2,h3{overflow-wrap:break-word}
+}
+/* second passage 320 */
+@media (max-width:400px){
+  .bareme{table-layout:fixed;width:100%}
+  .bareme td,.bareme th{white-space:normal;word-break:break-word}
+}

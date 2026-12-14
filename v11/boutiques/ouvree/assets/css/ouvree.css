@@ -520,3 +520,11 @@ main .nl-consent{color:#6B5A4E}
 
 /* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
 .concept-banner { display: none !important; }
+
+/* ====== Jusqu'a 320 px ====== */
+@media (max-width:400px){
+  .nl-form .row{flex-wrap:wrap}
+  .nl-form input[type="email"]{min-width:0;flex:1 1 150px}
+  .footer__grid{grid-template-columns:minmax(0,1fr)}
+  h1,h2,h3,.display{overflow-wrap:break-word}
+}

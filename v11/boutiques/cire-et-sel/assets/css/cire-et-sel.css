@@ -748,3 +748,17 @@ html.est-en-glisse, html.est-en-glisse * { cursor: grabbing !important; -webkit-
   .bougie .b-flamme, .bougie .b-lueur { animation: none !important; }
   .js [data-vu] { opacity: 1; transform: none; }
 }
+
+/* ====== Jusqu'a 320 px ====== */
+@media (max-width:400px){
+  .achat__ligne{flex-wrap:wrap;gap:.6rem}
+  .achat__ligne>*{min-width:0}
+  .pas,.pas--grand{flex:none}
+  h1,h2,h3{overflow-wrap:break-word}
+}
+/* second passage 320 */
+@media (max-width:400px){
+  .achat__ligne{gap:.5rem}
+  .achat__ligne>.btn,.achat__ligne>button:not(.pas button){flex:1 1 100%;min-width:0}
+  .pas button{width:34px;min-width:0}
+}

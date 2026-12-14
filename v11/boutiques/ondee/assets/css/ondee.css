@@ -1642,3 +1642,8 @@ span>s{font-size:13px!important}
 
 /* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
 .concept-banner { display: none !important; }
+
+/* ====== Jusqu'a 320 px ====== */
+@media (max-width:400px){
+  h1,h2,h3,.display,.h1,.h2{overflow-wrap:break-word;hyphens:auto}
+}

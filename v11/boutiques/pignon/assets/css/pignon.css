@@ -755,3 +755,10 @@ body.a-barre { padding-bottom: 84px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
 }
+
+/* ====== Jusqu'a 320 px ====== */
+@media (max-width:400px){
+  .pas__un,.pas__vue{min-width:0}
+  .pas{grid-template-columns:minmax(0,1fr)}
+  h1,h2,h3,.display{overflow-wrap:break-word;hyphens:auto}
+}

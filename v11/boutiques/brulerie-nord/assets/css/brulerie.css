@@ -811,3 +811,21 @@ html.js .rev[data-d="3"] { transition-delay: .24s; }
 }
 
 .liste-page { padding-bottom: var(--sec); }
+
+/* ====== Jusqu'a 320 px ====== */
+@media (max-width:400px){
+  .cafe{flex-wrap:wrap}
+  .cafe__vis{min-width:0}
+  .achat__ligne,.pas{flex-wrap:wrap}
+  h1,h2,h3,.titre{overflow-wrap:break-word}
+}
+/* second passage 320 */
+@media (max-width:400px){
+  .cafe{flex-direction:column}
+  .cafe__vis{width:100%;max-width:140px}
+  .opts--3,.opts--5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opt__c{padding:10px}
+  .achat__ligne{gap:.5rem}
+  .achat__ligne>.btn,.achat__ligne>button:not(.btn-rond){flex:1 1 100%;min-width:0}
+  .cafe .btn-rond{width:38px;height:38px}
+}

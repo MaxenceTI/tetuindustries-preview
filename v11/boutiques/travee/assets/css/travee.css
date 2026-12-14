@@ -763,3 +763,10 @@ circle.leg-trait { fill: var(--feuille); }
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
   .js [data-apparait] { opacity: 1; transform: none; }
 }
+
+/* ====== Jusqu'a 320 px ====== */
+@media (max-width:400px){
+  .liste-tete{flex-wrap:wrap;row-gap:.5rem}
+  .liste-tete>*{min-width:0}
+  h1,h2,h3{overflow-wrap:break-word}
+}
