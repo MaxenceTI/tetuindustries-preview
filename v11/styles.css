@@ -2072,6 +2072,33 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
 .poss-l a:hover,.poss-l a:focus-visible{border-bottom-color:var(--verm)}
 @media (max-width:520px){.poss-l li{flex-direction:column;gap:.25rem}}
 
+/* l'estimation, avant toute reponse */
+.est-attente{margin:.3rem 0 1rem;font-family:var(--f-display);font-weight:600;font-size:var(--fs-4);letter-spacing:-.02em;line-height:1.2;color:var(--ink-3)}
+
+
+/* Les deux boutiques de cote, dans le premier ecran, s'ouvrent aussi */
+.hs-go{position:relative;display:block}
+.hs-go-t{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%) scale(.94);padding:.45rem 1rem;border-radius:999px;background:rgba(10,10,11,.82);color:#fff;font:600 var(--fs-2)/1 var(--f-body);white-space:nowrap;opacity:0;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out);pointer-events:none}
+@media (hover:hover){.hs-go:hover .hs-go-t,.hs-go:focus-visible .hs-go-t{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.hs-go:focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+@media (max-width:900px){.hs-go-t{display:none}}
+
+/* Une carte sur trois ne defile pas : elle joue son film */
+.pf-film{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--paper-2)}
+.pf-card:has(.pf-film) .pf-more{opacity:1}
+
+/* ---------- Ce qui est possible : la liste des mecaniques, avec la preuve en face ---------- */
+.poss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4) clamp(28px,4vw,64px);margin:var(--sp-4) 0 var(--sp-3)}
+@media (max-width:900px){.poss-grid{grid-template-columns:1fr;gap:var(--sp-3)}}
+.poss-h{margin:0 0 .9rem;padding-bottom:.6rem;border-bottom:1px solid var(--ink);font-family:var(--f-mono);font-size:var(--fs-1);font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.poss-l{margin:0;padding:0;list-style:none}
+.poss-l li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.poss-l b{font-weight:500;font-size:var(--fs-2);line-height:1.45;color:var(--ink)}
+.poss-l a{flex:none;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.03em;color:var(--verm);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+.poss-l a::after{content:" ↗";opacity:.6}
+.poss-l a:hover,.poss-l a:focus-visible{border-bottom-color:var(--verm)}
+@media (max-width:520px){.poss-l li{flex-direction:column;gap:.25rem}}
+
 
 /* Les deux boutiques de cote, dans le premier ecran, s'ouvrent aussi */
 .hs-go{position:relative;display:block}

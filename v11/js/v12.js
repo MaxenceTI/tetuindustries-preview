@@ -231,6 +231,15 @@
       }
       var dernier = '';
       function calcul() {
+        /* Tant qu'aucune reponse n'est donnee, le panneau invite au lieu d'annoncer
+           un montant que personne n'a demande. */
+        if (!lu('etat').length && !lu('taille').length && !lu('deja').length && !lu('besoin').length) {
+          out.innerHTML = '<p class="est-k">Ce que ça donne</p>'
+            + '<p class="est-attente">Répondez aux quatre questions, à gauche.</p>'
+            + '<p class="est-fine">Le montant s’affiche ici et se met à jour à chaque réponse. Rien n’est envoyé : tout est calculé dans votre navigateur.</p>';
+          dernier = '';
+          return;
+        }
         var etat = lu('etat')[0] || 'neuve', taille = lu('taille')[0] || 'petit',
           a = lu('deja'), b = lu('besoin'), lignes = [], total = 0, haut = 0, notes = [], vus = {}, voir = [];
 
