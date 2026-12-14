@@ -11,7 +11,7 @@
 :root{
   --paper:#FFFFFF;--paper-2:#F4F4F5;--paper-3:#E6E6E9;
   --ink:#0A0A0B;--ink-2:#3B3B40;--ink-3:#606068;
-  --verm:#C53A22;--verm-nuit:#E8432B;--verm-voile:rgba(197,58,34,.07);--verm-filet:rgba(197,58,34,.32);
+  --verm:#B8402B;--verm-nuit:#DB5540;--verm-voile:rgba(197,58,34,.07);--verm-filet:rgba(197,58,34,.32);
   --edge:rgba(10,10,11,.16);--line:rgba(10,10,11,.09);
   --r-s:10px;--r-m:18px;
   --f-d:"Unbounded","DM Sans","DM Sans repli",sans-serif;

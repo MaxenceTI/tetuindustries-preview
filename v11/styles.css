@@ -1,6 +1,6 @@
 /* =========================================================
    Tetu Industries — v7a « Atelier en lumière »
-   Charte v11b (12/12/2026) : noir #0A0A0B, blanc #FFFFFF, vermillon #E8432B sur noir et #C53A22 sur blanc (voir bloc v11b en fin de fichier). Unbounded / DM Sans / Newsreader.
+   Charte v11b (12/12/2026) : noir #0A0A0B, blanc #FFFFFF, vermillon #DB5540 sur noir et #B8402B sur blanc (voir bloc v11b en fin de fichier). Unbounded / DM Sans / Newsreader.
    Règle : le CSS par défaut = état final lisible (sans JS).
    ========================================================= */
 
@@ -20,9 +20,9 @@
   --ink:#0A0A0B;
   --ink-2:#3B3B40;
   --ink-3:#606068;
-  --verm-light:#E8432B;
-  --verm:#C53A22;
-  --verm-ink:#C53A22;
+  --verm-light:#DB5540;
+  --verm:#B8402B;
+  --verm-ink:#B8402B;
   --line:rgba(10,10,11,.14);--edge:rgba(10,10,11,.16);--on-verm:#FFFFFF;
   --f-display:"Unbounded","Unbounded Fb","DM Sans","DM Sans Fb",ui-sans-serif,sans-serif;
   --f-body:"DM Sans","DM Sans Fb",ui-sans-serif,sans-serif;
@@ -1154,13 +1154,13 @@ main.e404::after{justify-self:stretch;align-self:end;width:100%;margin-top:40px}
 @property --ink{syntax:"<color>";inherits:true;initial-value:#0A0A0B}
 @property --ink-2{syntax:"<color>";inherits:true;initial-value:#3B3B40}
 @property --ink-3{syntax:"<color>";inherits:true;initial-value:#606068}
-@property --verm{syntax:"<color>";inherits:true;initial-value:#C53A22}
-@property --verm-light{syntax:"<color>";inherits:true;initial-value:#E8432B}
-@property --verm-ink{syntax:"<color>";inherits:true;initial-value:#C53A22}
+@property --verm{syntax:"<color>";inherits:true;initial-value:#B8402B}
+@property --verm-light{syntax:"<color>";inherits:true;initial-value:#DB5540}
+@property --verm-ink{syntax:"<color>";inherits:true;initial-value:#B8402B}
 @property --on-verm{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
 @property --line{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.14)}
 @property --edge{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.16)}
-html[data-theme="dark"],.ft{--paper:#0A0A0B;--paper-2:#151517;--paper-3:#232327;--ink:#FFFFFF;--ink-2:#C8C8CE;--ink-3:#9C9CA6;--verm:#E8432B;--verm-light:#C53A22;--verm-ink:#E8432B;--on-verm:#0A0A0B;--line:rgba(255,255,255,.14);--edge:rgba(255,255,255,.18)}
+html[data-theme="dark"],.ft{--paper:#0A0A0B;--paper-2:#151517;--paper-3:#232327;--ink:#FFFFFF;--ink-2:#C8C8CE;--ink-3:#9C9CA6;--verm:#DB5540;--verm-light:#B8402B;--verm-ink:#DB5540;--on-verm:#0A0A0B;--line:rgba(255,255,255,.14);--edge:rgba(255,255,255,.18)}
 html.tone-ready{transition:--paper .7s ease,--paper-2 .7s ease,--paper-3 .7s ease,--ink .7s ease,--ink-2 .7s ease,--ink-3 .7s ease,--verm .7s ease,--verm-light .7s ease,--verm-ink .7s ease,--on-verm .7s ease,--line .7s ease,--edge .7s ease}
 @media (prefers-reduced-motion:reduce){html.tone-ready{transition:none}}
 img[src*="logo-ti-noir"]{transition:filter .7s ease}
@@ -1623,7 +1623,7 @@ html.menu-open .hd2 nav,html.menu-open .hd-client{visibility:hidden}
 .pf-desc b{font-weight:600;color:var(--ink)}
 
 /* ---------- Pied de page ---------- */
-.foot{position:relative;z-index:3;background:#0A0A0B;color:#fff;overflow:hidden;--f-dim:#B4B4BC;--f-line:rgba(255,255,255,.16);--f-acc:#E8432B}
+.foot{position:relative;z-index:3;background:#0A0A0B;color:#fff;overflow:hidden;--f-dim:#B4B4BC;--f-line:rgba(255,255,255,.16);--f-acc:#DB5540}
 .foot a{color:inherit;text-decoration:none}
 .foot :focus-visible{outline-color:var(--f-acc)}
 .foot-cta{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:clamp(20px,4vw,60px);align-items:end;padding-block:clamp(52px,9svh,110px) clamp(36px,6svh,64px);border-bottom:1px solid var(--f-line)}
@@ -1649,7 +1649,7 @@ html.menu-open .hd2 nav,html.menu-open .hd-client{visibility:hidden}
 .foot-small{margin:.9rem 0 0;font-size:var(--fs-1);color:var(--f-dim)}
 .foot-word{display:block;padding:0 var(--gut);line-height:0}
 .foot-word svg{display:block;width:100%;height:auto;overflow:visible}
-.foot-word text{font-family:var(--f-display);font-weight:700;fill:#fff}
+.foot-word text{font-family:var(--f-display);font-weight:700;fill:rgba(255,255,255,.11);stroke:rgba(255,255,255,.17);stroke-width:.6}
 .foot-word .dot{fill:var(--f-acc)}
 .foot-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 2rem;padding-block:clamp(18px,3svh,28px) clamp(20px,3svh,30px);font-size:var(--fs-1);color:var(--f-dim)}
 .foot-end p{margin:0}
@@ -1701,10 +1701,10 @@ body:has(.mbar) .foot-end{padding-bottom:calc(clamp(20px,3svh,30px) + 0px)}
 .vw-sw button{min-height:36px;padding:0 .95rem;border:0;border-radius:999px;background:transparent;color:#fff;font:500 var(--fs-2)/1 var(--f-body);cursor:pointer;transition:background .3s,color .3s}
 .vw-sw button[aria-pressed="true"]{background:#fff;color:#0A0A0B}
 .vw-open{color:#fff;font-size:var(--fs-2);font-weight:500;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:1px}
-.vw-open:hover{border-color:#E8432B}
+.vw-open:hover{border-color:#DB5540}
 .vw-x{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:600 var(--fs-2)/1 var(--f-body);cursor:pointer}
 .vw-x:hover{background:#fff;color:#0A0A0B}
-.vw :focus-visible{outline:2px solid #E8432B;outline-offset:2px}
+.vw :focus-visible{outline:2px solid #DB5540;outline-offset:2px}
 .vw-stage{display:grid;place-items:start center;min-height:0;padding:0 clamp(10px,2vw,28px) clamp(10px,2vw,24px)}
 .vw-frame{width:min(1440px,100%);height:100%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);transform:translateY(24px) scale(.985);transition:width .7s var(--ease-io),border-radius .7s var(--ease-io),transform .7s var(--ease-out)}
 .vw.is-open .vw-frame{transform:none}
@@ -2177,30 +2177,15 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
   .om-tabs,.om-range{display:none}
 }
 
-/* ---------- Ce que vous risquez : trois craintes, trois reponses ---------- */
-.risq-l{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3);margin:var(--sp-4) 0 var(--sp-3);padding:0;list-style:none}
-@media (max-width:1000px){.risq-l{grid-template-columns:1fr;gap:var(--sp-2)}}
-.risq{display:flex;flex-direction:column;gap:.7rem;padding:clamp(20px,2.2vw,30px);border:1px solid var(--edge);border-radius:var(--r-l);background:var(--paper)}
-.risq-q{margin:0;font-family:var(--f-serif);font-style:italic;font-size:var(--fs-4);line-height:1.25;color:var(--ink-3)}
-.risq-a{margin:0;font-family:var(--f-display);font-weight:600;font-size:var(--fs-4);letter-spacing:-.02em;line-height:1.2}
-.risq-c{position:relative;margin:.2rem 0 0;padding:.9rem 1rem .9rem 1.2rem;border-radius:var(--r-m);background:var(--paper-2)}
-.risq-c::before{content:"";position:absolute;left:0;top:.9rem;bottom:.9rem;width:3px;border-radius:3px;background:var(--verm)}
-.risq-c p{margin:0;font-size:var(--fs-2);line-height:1.55;color:var(--ink)}
-.risq-n{margin:auto 0 0;font-size:var(--fs-2);line-height:1.5;color:var(--ink-3)}
-.risq-u{display:grid;gap:.6rem;margin:.1rem 0 0;padding:0;list-style:none}
-.risq-u li{position:relative;padding-left:1.3rem;font-size:var(--fs-2);line-height:1.5;color:var(--ink-2)}
-.risq-u li::before{content:"";position:absolute;left:0;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--verm);opacity:.75}
-.risq-u b{color:var(--ink)}
-.risq-sec .fine{max-width:62ch}
-
-/* la garantie, rappelee la ou l'on decide */
-.gar-list li.gar-key{border-top:0;color:var(--ink)}
-.gar-list li.gar-key b{color:inherit}
-.gar-plus{display:block;margin-top:.35rem;font-size:var(--fs-2);color:var(--ink-3)}
-
-@media print{
-  .risq{border:1px solid #999;break-inside:avoid-page}
-  .risq-l{grid-template-columns:1fr}
-}
+/* ---------- Les films des concepts : la demo filmee, pas une promesse ---------- */
+.demo-scene .ds video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--paper-2)}
+.ds-film{position:relative}
+.film-cap{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:.5rem;max-width:calc(100% - 20px);padding:.3rem .75rem .32rem;border-radius:999px;background:rgba(10,10,11,.74);color:#fff;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.03em;line-height:1.35}
+.film-cap::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--verm-light);animation:filmPouls 2.4s ease-out infinite}
+@keyframes filmPouls{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--verm-light) 55%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.film-off .film-cap::before{animation:none;background:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){.film-cap::before{animation:none}}
+@media (max-width:900px){.film-cap{left:8px;bottom:8px;font-size:11px}}
+@media print{.ds-film video{display:none}.film-cap{position:static;background:none;color:#000}}
 
 /* === /v12 === */

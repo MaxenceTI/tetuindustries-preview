@@ -110,6 +110,37 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }).observe(el);
     });
 
+    /* ---------- Les films des concepts ----------
+       Chaque film est la demo filmee en train d'etre utilisee. Il ne se charge
+       qu'a l'arrivee a l'ecran, il est muet, et il s'arrete des qu'on le quitte.
+       En mouvement reduit ou en mode economie de donnees, rien ne part tout seul :
+       l'affiche reste, avec les commandes pour lancer si on le veut. */
+    (function () {
+      var films = $$('[data-film]');
+      if (!films.length) return;
+      var econome = false;
+      try { econome = !!(w.navigator.connection && w.navigator.connection.saveData); } catch (e) { }
+      if (reduce || econome || !hasIO) {
+        films.forEach(function (v) {
+          v.setAttribute('controls', '');
+          v.setAttribute('preload', 'metadata');
+          var fig = v.parentNode;
+          if (fig && fig.classList) fig.classList.add('film-off');
+        });
+        return;
+      }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) {
+            var j = v.play();
+            if (j && j.catch) j.catch(function () { v.setAttribute('controls', ''); });
+          } else if (!v.paused) v.pause();
+        });
+      }, { threshold: 0.35 });
+      films.forEach(function (v) { io.observe(v); });
+    })();
+
     /* ---------- Options montrees : six maquettes ----------
        Chaque maquette est dessinee en CSS, sans image. Sans JavaScript, chacune reste
        lisible dans son etat de depart : les reglages sont alors masques, jamais morts. */

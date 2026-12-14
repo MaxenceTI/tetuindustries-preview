@@ -27,7 +27,7 @@
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
-<style id="critical-css">:root{--paper:#FFFFFF;--ink:#0A0A0B;--ink-2:#3B3B40;--verm-ink:#C53A22;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
+<style id="critical-css">:root{--paper:#FFFFFF;--ink:#0A0A0B;--ink-2:#3B3B40;--verm-ink:#B8402B;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:var(--fs-3);line-height:1.6}
 h1,h2,p{margin:0}h1,h2{font-weight:inherit}
@@ -54,13 +54,13 @@ h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 @property --ink{syntax:"<color>";inherits:true;initial-value:#0A0A0B}
 @property --ink-2{syntax:"<color>";inherits:true;initial-value:#3B3B40}
 @property --ink-3{syntax:"<color>";inherits:true;initial-value:#606068}
-@property --verm{syntax:"<color>";inherits:true;initial-value:#C53A22}
-@property --verm-light{syntax:"<color>";inherits:true;initial-value:#E8432B}
-@property --verm-ink{syntax:"<color>";inherits:true;initial-value:#C53A22}
+@property --verm{syntax:"<color>";inherits:true;initial-value:#B8402B}
+@property --verm-light{syntax:"<color>";inherits:true;initial-value:#DB5540}
+@property --verm-ink{syntax:"<color>";inherits:true;initial-value:#B8402B}
 @property --on-verm{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
 @property --line{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.14)}
 @property --edge{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.16)}
-html[data-theme="dark"],.ft{--paper:#0A0A0B;--paper-2:#151517;--paper-3:#232327;--ink:#FFFFFF;--ink-2:#C8C8CE;--ink-3:#9C9CA6;--verm:#E8432B;--verm-light:#C53A22;--verm-ink:#E8432B;--on-verm:#0A0A0B;--line:rgba(255,255,255,.14);--edge:rgba(255,255,255,.18)}
+html[data-theme="dark"],.ft{--paper:#0A0A0B;--paper-2:#151517;--paper-3:#232327;--ink:#FFFFFF;--ink-2:#C8C8CE;--ink-3:#9C9CA6;--verm:#DB5540;--verm-light:#B8402B;--verm-ink:#DB5540;--on-verm:#0A0A0B;--line:rgba(255,255,255,.14);--edge:rgba(255,255,255,.18)}
 html.tone-ready{transition:--paper .7s ease,--paper-2 .7s ease,--paper-3 .7s ease,--ink .7s ease,--ink-2 .7s ease,--ink-3 .7s ease,--verm .7s ease,--verm-light .7s ease,--verm-ink .7s ease,--on-verm .7s ease,--line .7s ease,--edge .7s ease}
 @media (prefers-reduced-motion:reduce){html.tone-ready{transition:none}}
 img[src*="logo-ti-noir"]{transition:filter .7s ease}
@@ -98,7 +98,9 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .menu-btn .t-close,.menu-btn[aria-expanded="true"] .t-open{display:none}
 .menu-btn[aria-expanded="true"] .t-close{display:inline}
 .menu{position:fixed;inset:0;z-index:79;visibility:hidden;clip-path:inset(0 0 100% 0);background:var(--paper)}
-@media (max-width:1120px){.hd2 nav,.hd-client{display:none}.hd2 .brand{margin-right:auto}}
+@media (max-width:1280px){.hd2 nav,.hd-client{display:none}.hd2 .brand{margin-right:auto}}
+/* Au-dessus de 1120 px, les liens sont tous la : un bouton Menu en plus ferait une seconde navigation pour les memes pages. */
+@media (min-width:1281px){.hd2 .menu-btn{display:none}}
 @media (max-width:620px){.hd2 .hd-cta{display:none}.hd2 .hd-in{padding-inline:0}}
 
 .hero2{--peek:clamp(170px,29svh,290px);position:relative;z-index:2;background:var(--paper)}
@@ -237,6 +239,7 @@ html.lenis,html.lenis body{height:auto}
     <nav aria-label="Principal">
       <ul class="hd-links">
         <li><a href="offre.html" aria-current="page">Offre</a></li>
+        <li><a href="estimation.html">Estimation</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="index.html#methode">Méthode</a></li>
         <li><a href="accompagnement.html">Accompagnement</a></li>
