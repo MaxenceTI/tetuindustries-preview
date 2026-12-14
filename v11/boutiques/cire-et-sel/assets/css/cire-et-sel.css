@@ -762,3 +762,6 @@ html.est-en-glisse, html.est-en-glisse * { cursor: grabbing !important; -webkit-
   .achat__ligne>.btn,.achat__ligne>button:not(.pas button){flex:1 1 100%;min-width:0}
   .pas button{width:34px;min-width:0}
 }
+
+/* ====== Le focus fait paraitre ====== */
+.js [data-vu]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}

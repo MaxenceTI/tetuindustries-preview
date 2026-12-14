@@ -787,3 +787,6 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
   .entete__in{flex-wrap:wrap;row-gap:.5rem}
   h1,h2,h3{overflow-wrap:break-word}
 }
+
+/* ====== Le focus fait paraitre ====== */
+.js [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}

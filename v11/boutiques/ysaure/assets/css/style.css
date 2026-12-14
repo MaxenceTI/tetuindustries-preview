@@ -353,6 +353,8 @@ table { border-collapse: collapse; }
 .underline-form input { flex: 1; min-width: 0; height: 56px; border: 0; background: transparent; font-size: 17px; padding: 0; border-radius: 0; }
 .underline-form input::placeholder { color: var(--stone); opacity: 1; }
 .underline-form input:focus-visible { outline: none; }
+/* le trait dore marque aussi le focus : sans lui, on ne sait pas ou l'on ecrit */
+.underline-form__row:focus-within::after { transform: scaleX(1); transition-duration: 220ms; }
 .underline-form__row:focus-within::before { height: 2px; }
 .underline-form button[type='submit'] { min-height: 44px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
 .form-msg { margin-top: 12px; font-size: 14px; min-height: 1.6em; }

@@ -529,3 +529,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .logo,.logo__txt{font-size:1.1rem;white-space:normal}
   h1,h2,h3{overflow-wrap:break-word}
 }
+
+/* ====== Le focus fait paraitre ====== */
+.js [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.js [data-apparait]:focus-within .cloche{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}

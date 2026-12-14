@@ -635,3 +635,6 @@ main:focus, .tiroir:focus, .menu:focus, .bat:focus { outline: none; }
   .logo{font-size:1.1rem;white-space:normal}
   h1,h2,h3{overflow-wrap:break-word}
 }
+
+/* ====== Le focus fait paraitre ====== */
+.js [data-vu]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}

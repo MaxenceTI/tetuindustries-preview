@@ -1647,3 +1647,6 @@ span>s{font-size:13px!important}
 @media (max-width:400px){
   h1,h2,h3,.display,.h1,.h2{overflow-wrap:break-word;hyphens:auto}
 }
+
+/* ====== Le focus fait paraitre ====== */
+.js [data-reveal]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}

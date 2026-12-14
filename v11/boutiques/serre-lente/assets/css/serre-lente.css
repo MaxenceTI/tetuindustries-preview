@@ -468,3 +468,6 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-apparait] { opacity: 1; transform: none; }
 }
+
+/* ====== Le focus fait paraitre ====== */
+.js [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}

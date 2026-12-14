@@ -649,3 +649,6 @@ b, strong { font-weight: 600; }
   .bareme{table-layout:fixed;width:100%}
   .bareme td,.bareme th{white-space:normal;word-break:break-word}
 }
+
+/* ====== Le focus fait paraitre ====== */
+.js [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}

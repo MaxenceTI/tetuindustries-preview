@@ -521,3 +521,6 @@ h1.est-barre { text-decoration: line-through; text-decoration-thickness: 3px; co
   .logo{font-size:1.15rem}
   h1,h2,h3{overflow-wrap:break-word}
 }
+
+/* ====== Le focus fait paraitre ====== */
+.js [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}

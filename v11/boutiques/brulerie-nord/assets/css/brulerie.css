@@ -829,3 +829,6 @@ html.js .rev[data-d="3"] { transition-delay: .24s; }
   .achat__ligne>.btn,.achat__ligne>button:not(.btn-rond){flex:1 1 100%;min-width:0}
   .cafe .btn-rond{width:38px;height:38px}
 }
+
+/* ====== Le focus fait paraitre ====== */
+html.js .rev:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}

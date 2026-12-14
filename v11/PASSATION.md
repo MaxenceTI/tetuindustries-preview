@@ -42,6 +42,7 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 - [ ] **Rendez-vous** : pour une vraie réservation, coller l'adresse Cal.com dans l'attribut `data-cal-url` de `.rdv-card` (page `rendez-vous.html`). L'agenda remplace alors le choix de créneau. La règle de sécurité de la page autorise déjà `cal.com`.
 - [ ] **CGV** : relire l'article 9 (parrainage : 190 €, lien ou question).
 - [ ] **Espace client** : c'est une démonstration, rien n'est enregistré. Avant de le promettre tel quel à un client, il faut un vrai service derrière (comptes, fichiers, messages).
+- [ ] **Garantie** : l'arrêt après les maquettes est posé sur cinq pages et à l'article 10 des CGV. C'est un engagement : à valider, ou à retirer d'un coup avec `node patch-risque.js --retirer`.
 - [ ] **Avis Google** : le bouton a été retiré faute de fiche. À remettre avec le vrai lien de dépôt d'avis.
 - [ ] **Navigateurs** : contrôles faits sous Chrome uniquement. Passer une fois sur Safari (iPhone) et Firefox.
 
@@ -85,6 +86,28 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 - Deux façons de vendre de plus dans `data.js` : `location` et `unique`. Treize au total.
 - Portfolio : une réalisation et dix-huit concepts, 19 projets. Accueil : Travée, Serre Lente, La Resserre, Sous Cloche, Névé, Faufil, puis « Voir les douze autres concepts ».
 - Contrôles : 20 vérifications sur les dix nouvelles pages en 1440 et 390, 8 de plus en 1024 et 768, 0 problème. 5 756 liens internes vérifiés, 0 cassé. 0 tiret cadratin, 0 mot interdit, 0 requête externe.
+
+## Nuit du 13 au 14 décembre
+
+**Les options sont montrées.** La page Offre ne liste plus six prix : chaque option a sa maquette dessinée, sans aucune image. Une grille de vingt fiches qui se remplit, des notes brutes qui deviennent une fiche rédigée, un avant/après de retouche avec un curseur à tirer, trois ambiances de mise en scène, un logo décliné en six usages, trois exemples de page sur mesure. Tout est en CSS et en SVG : rien à télécharger. Sans JavaScript, chaque maquette reste lisible dans son état de départ et les réglages se masquent au lieu de rester morts.
+
+**Deux outils neufs, et sept bugs trouvés avec.** Le premier clique chaque bouton de chaque page ; le second remplit chaque champ, bouge chaque curseur et envoie chaque formulaire, avec des valeurs plausibles puis hostiles. Sur 150 pages, 2 800 clics et 1 580 saisies :
+
+- Calage : le simulateur de prix partageait sa variable avec un autre bloc. Tout clic sur un palier cassait l'affichage.
+- Ondée : deux clics rapides dans le quiz sautaient une question, la page cassait à l'arrivée. Elle revient maintenant à la question restée vide.
+- Ysaure : les deux pièces sans packshot cassaient la vignette du panier, de la suggestion et du point chaud.
+- Travée : le plan se redessinait avec un pas de temps négatif quand l'horloge des images retardait sur celle des événements. Cotes bornées.
+- Petit Lundi : renvoyer deux fois « prévenez-moi » cassait la page.
+- Accueil : le fondu des filtres laissait une erreur si l'onglet passait en arrière-plan.
+- Portfolio : l'index des dix-neuf projets ne se repliait pas vraiment. Une règle plus forte le rouvrait aussitôt.
+
+**Jusqu'à 320 px.** Trente-six pages des concepts débordaient horizontalement en 320 px, le format d'un petit téléphone et celui d'un zoom à 200 %. Douze boutiques, douze causes : une ligne de formulaire qui ne revient pas à la ligne, un en-tête qui refuse deux lignes, un tableau trop large, un long mot dans un grand titre, une grille de cinq colonnes, un bouton rond hors cadre. Corrigé sous un marqueur à la fin de chaque feuille, uniquement sous 400 px. Cinq largeurs de 320 à 1920 : plus aucun débordement.
+
+**Le focus se voit.** Un bloc qui apparaît au défilement restait invisible si on l'atteignait au clavier avant son tour : il se montre maintenant dès qu'il reçoit le focus, dans les treize boutiques concernées. Chez Ysaure, le champ de la lettre de saison n'avait aucune marque de focus : le trait doré la porte désormais.
+
+**La confiance.** Section « Ce que vous risquez » sur la page Offre : trois craintes dites comme un client les pense, trois réponses vérifiables. La garantie d'arrêt après les maquettes entre en tête des engagements sur l'accueil et le portfolio, en entier sur la page Offre, et mot pour mot à l'article 10 des CGV. **À valider avant la mise en ligne** : `node patch-risque.js --retirer` l'enlève des quatre pages d'un coup.
+
+**Animations.** Les deux replis du portfolio s'ouvrent et se ferment à leur hauteur réelle au lieu de disparaître d'un coup. Cascade à l'arrivée sur les options, les quatre offres, les engagements et la foire aux questions. Les maquettes d'options s'animent à l'écran : la grille se remplit, le compteur monte, la fiche s'écrit ligne par ligne, les usages du logo se posent un par un.
 
 ## Limites connues
 
