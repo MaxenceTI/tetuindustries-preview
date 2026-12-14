@@ -1,33 +1,66 @@
-/* Fait vivre les barres dans leur cadre. Chaque cadre defile pour lui-meme. */
+/* Fait vivre les maquettes. Chaque cadre defile pour lui-meme. */
 (function () {
   'use strict';
   var doux = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* se replie au defilement du cadre */
-  function replie(cle, barre) {
-    var cadre = document.querySelector('[data-mq="' + cle + '"] .mq-scroll');
-    if (!cadre || !barre) return;
+  function cadreDe(cle) { return document.querySelector('[data-mq="' + cle + '"] .mq-scroll'); }
+
+  /* se replie au defilement du cadre ; rend aussi l'avancement en 0 -> 1 */
+  function replie(cle, barre, suite) {
+    var cadre = cadreDe(cle);
+    if (!cadre || !barre) return null;
     cadre.addEventListener('scroll', function () {
       barre.classList.toggle('est-reduite', cadre.scrollTop > 40);
+      if (suite) {
+        var course = cadre.scrollHeight - cadre.clientHeight;
+        suite(course > 0 ? Math.min(1, cadre.scrollTop / course) : 0, cadre);
+      }
     }, { passive: true });
+    return cadre;
   }
 
-  /* D : la barre fiche produit */
-  var d = document.querySelector('[data-nav-d]');
-  if (d) {
-    replie('d', d);
-    var prix = d.querySelector('[data-nav-d-prix]'), sous = d.querySelector('[data-nav-d-sous]');
-    [].forEach.call(d.querySelectorAll('.nvD2-v'), function (b) {
-      b.addEventListener('click', function () {
-        [].forEach.call(d.querySelectorAll('.nvD2-v'), function (x) { x.setAttribute('aria-pressed', 'false'); });
-        b.setAttribute('aria-pressed', 'true');
-        prix.textContent = b.getAttribute('data-prix');
-        sous.textContent = b.getAttribute('data-sous');
-      });
+  /* ---------- G : le ruban qui s'inverse ---------- */
+  var g = document.querySelector('[data-nav-g]');
+  if (g) {
+    var gj = g.querySelector('[data-nav-g-jauge]');
+    replie('g', g, function (part) { if (gj) gj.style.width = (part * 100).toFixed(1) + '%'; });
+  }
+
+  /* ---------- H : la capsule, avec deux faits qui alternent ---------- */
+  var h = document.querySelector('[data-nav-h]');
+  if (h) {
+    replie('h', h);
+    var liste = h.querySelector('[data-nav-h-tick]');
+    if (liste && !doux) {
+      var n = liste.children.length, i = 0;
+      setInterval(function () {
+        i = (i + 1) % n;
+        liste.style.transform = 'translateY(' + (-i * 15) + 'px)';
+      }, 4200);
+    }
+  }
+
+  /* ---------- I : la barre qui sait ou vous en etes ---------- */
+  var ai = document.querySelector('[data-nav-i]');
+  if (ai) {
+    var ou = ai.querySelector('.nvI-ou'), nom = ai.querySelector('[data-nav-i-ou]'),
+        ij = ai.querySelector('[data-nav-i-jauge]'), dernier = '';
+    var sections = [].slice.call(document.querySelectorAll('.mq-faux-i section'));
+    replie('i', ai, function (part, cadre) {
+      if (ij) ij.style.width = (part * 100).toFixed(1) + '%';
+      if (!nom || !sections.length) return;
+      var haut = cadre.getBoundingClientRect().top + 70, vu = sections[0];
+      sections.forEach(function (s) { if (s.getBoundingClientRect().top <= haut) vu = s; });
+      var titre = vu.getAttribute('data-sec');
+      if (titre === dernier) return;
+      dernier = titre;
+      if (doux) { nom.textContent = titre; return; }
+      ou.classList.add('change');
+      setTimeout(function () { nom.textContent = titre; ou.classList.remove('change'); }, 190);
     });
   }
 
-  /* E : la plaque, avec l'heure de Paris qui avance */
+  /* ---------- E : la plaque, avec l'heure de Paris qui avance ---------- */
   var e = document.querySelector('[data-nav-e]');
   if (e) {
     replie('e', e);
@@ -41,40 +74,75 @@
     setInterval(battre, 1000);
   }
 
-  /* F : la barre qui montre l'apercu de la page survolee */
-  var f = document.querySelector('[data-nav-f]');
-  if (f) {
-    replie('f', f);
-    var boite = f.querySelector('[data-nav-f-ap]');
-    var vis = f.querySelector('[data-nav-f-img]');
-    var txt = f.querySelector('[data-nav-f-txt]');
-    var MOTS = {
-      'offre': 'Les trois formules, les six ajouts, et les trente-et-une façons de vendre.',
-      'portfolio': 'Dix-neuf concepts ouverts, panier compris.',
-      'estimation': 'Quatre questions, un ordre de prix, sans laisser d’adresse.',
-      'accompagnement': 'Ce qui se passe après la mise en ligne, 190 € par mois.',
-      'a-propos': 'Qui fait le travail, et comment je travaille.'
+  /* ---------- N : le nom en contour qui se remplit en arrivant ---------- */
+  var fn = document.querySelector('[data-fp-n]');
+  if (fn) {
+    var cn = cadreDe('n');
+    if (doux || !('IntersectionObserver' in window)) {
+      fn.classList.add('est-rempli');
+    } else if (cn) {
+      new IntersectionObserver(function (vus, obs) {
+        vus.forEach(function (v) {
+          if (v.isIntersecting) { fn.classList.add('est-rempli'); obs.disconnect(); }
+        });
+      }, { root: cn, threshold: .3 }).observe(fn);
+    }
+  }
+
+  /* ---------- le composeur : on enleve, on remet, le total suit ---------- */
+  var cp = document.querySelector('[data-cp]');
+  if (cp) {
+    var BASE = 2900;
+    var manettes = [].slice.call(cp.querySelectorAll('[data-cp-opt]'));
+    var sortieNb = cp.querySelector('[data-cp-nb]');
+    var sortieOpt = cp.querySelector('[data-cp-opt-tot]');
+    var sortieTot = cp.querySelector('[data-cp-total]');
+    var collk = cp.querySelector('[data-cp-collk]');
+
+    var euros = function (n) {
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
     };
-    var minuteur = null;
-    var montre = function (a) {
-      var cle = a.getAttribute('data-ap');
-      vis.src = '../assets/apercus/' + cle + '.webp';
-      vis.alt = 'Aperçu de la page ' + a.textContent;
-      txt.textContent = MOTS[cle] || '';
-      boite.hidden = false;
-      boite.classList.add('est-la');
+
+    var recompte = function () {
+      var sans = [], somme = 0, pris = 0;
+      manettes.forEach(function (b) {
+        var cle = b.getAttribute('data-cp-opt');
+        var mis = b.getAttribute('aria-checked') === 'true';
+        b.parentNode.classList.toggle('cp-off', !mis);
+        if (mis) { somme += parseInt(b.getAttribute('data-prix'), 10) || 0; pris++; }
+        else sans.push(cle);
+      });
+      cp.setAttribute('data-sans', sans.join(' '));
+
+      /* les titres et les prix tels qu'ils arrivent, quand l'integration saute */
+      var brut = sans.indexOf('produits') !== -1;
+      [].forEach.call(cp.querySelectorAll('[data-cp-t],[data-cp-p]'), function (el) {
+        var v = el.getAttribute(brut ? 'data-brut' : 'data-net');
+        if (v) el.textContent = v;
+      });
+      if (collk) collk.textContent = brut ? '4 produits' : 'Les soins · 4 produits';
+
+      if (sortieNb) sortieNb.textContent = pris;
+      if (sortieOpt) sortieOpt.textContent = euros(somme);
+      if (sortieTot) sortieTot.textContent = euros(BASE + somme);
     };
-    var cache = function () {
-      boite.classList.remove('est-la');
-      clearTimeout(minuteur);
-      minuteur = setTimeout(function () { boite.hidden = true; }, doux ? 0 : 260);
-    };
-    [].forEach.call(f.querySelectorAll('.nvF-liens a'), function (a) {
-      a.addEventListener('mouseenter', function () { clearTimeout(minuteur); montre(a); });
-      a.addEventListener('focus', function () { clearTimeout(minuteur); montre(a); });
-      a.addEventListener('blur', cache);
+
+    manettes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.setAttribute('aria-checked', b.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+        recompte();
+      });
     });
-    f.querySelector('.nvF-liens').addEventListener('mouseleave', cache);
+
+    var toutes = function (val) {
+      manettes.forEach(function (b) { b.setAttribute('aria-checked', val ? 'true' : 'false'); });
+      recompte();
+    };
+    var rien = cp.querySelector('[data-cp-rien]'), tout = cp.querySelector('[data-cp-tout]');
+    if (rien) rien.addEventListener('click', function () { toutes(false); });
+    if (tout) tout.addEventListener('click', function () { toutes(true); });
+
+    recompte();
   }
 
   /* on ne quitte pas la page depuis un exemple */
