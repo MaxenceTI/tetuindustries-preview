@@ -1,4 +1,4 @@
-/* Espace client Tetu Industries (démonstration).
+/* Espace client TETU Industries (démonstration).
    Tout est simulé dans le navigateur : rien n'est envoyé, l'état vit dans sessionStorage (clé « ti-espace-demo »)
    et disparaît à la fermeture de l'onglet. Chaque bloc ci-dessous ne s'active que si la page contient ses éléments. */
 (function () {
@@ -753,7 +753,7 @@
     function composer() {
       var q1 = reponses(0)[0], q2 = reponses(1).map(function (x) { return x.value; }), q3 = reponses(2)[0];
       var refonte = questions[0].querySelectorAll('input')[2] === q1;
-      return q1.value + ' J\'ai confié ' + (refonte ? 'sa refonte' : 'la création de ma boutique Shopify') + ' à Maxence, de Tetu Industries. '
+      return q1.value + ' J\'ai confié ' + (refonte ? 'sa refonte' : 'la création de ma boutique Shopify') + ' à Maxence, de TETU Industries. '
         + 'Ce que j\'ai le plus apprécié' + NB + ': ' + q2.join(', et ') + '. ' + q3.value;
     }
     form.addEventListener('change', function (e) {

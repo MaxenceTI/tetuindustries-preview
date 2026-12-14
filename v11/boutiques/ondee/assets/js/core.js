@@ -251,7 +251,7 @@
         '<div class="modal__drop" aria-hidden="true">' + I.drop + '</div>' +
         '<h2 id="demo-title" class="modal__title">Démo : aucun paiement</h2>' +
         '<p id="demo-desc">Ondée est une boutique de démonstration. Aucune commande n’est enregistrée, aucun paiement n’est effectué et rien ne vous sera expédié.</p>' +
-        '<p class="modal__small">Maquette, projet conceptuel, Tetu Industries.</p>' +
+        '<p class="modal__small">Maquette, projet conceptuel, TETU Industries.</p>' +
         '<button type="button" class="btn btn--primary" data-close data-autofocus>Continuer la visite</button>' +
       '</div>' +
       '<div class="toasts" aria-live="polite" aria-atomic="false"></div>';
@@ -312,7 +312,7 @@
               '<button type="button" class="icon-btn icon-btn--soft" data-add="' + p.handle + '" data-variant="' + v.id + '" aria-label="Ajouter ' + esc(p.name) + ' au panier">' + I.plus + '</button></li>';
           }).join('') + '</ul>' +
         '</div>';
-      foot.innerHTML = '<p class="demo-note">Maquette, projet conceptuel, Tetu Industries. Boutique de démonstration, marque fictive.</p>';
+      foot.innerHTML = '<p class="demo-note">Maquette, projet conceptuel, TETU Industries. Boutique de démonstration, marque fictive.</p>';
       return;
     }
     var lines = Cart.items.map(function (i) {
@@ -354,7 +354,7 @@
       '<div class="foot__row"><span>Sous-total</span><strong>' + money(sub) + '</strong></div>' +
       '<div class="foot__row foot__row--muted"><span>Livraison</span><span>' + (sub >= FREE_SHIP ? 'Offerte' : money(SHIPPING) + ' · offerte dès 60' + NNBSP + '€') + '</span></div>' +
       '<button type="button" class="btn btn--primary btn--block" data-checkout>Commander · ' + money(sub + (sub >= FREE_SHIP ? 0 : SHIPPING)) + '</button>' +
-      '<p class="demo-note">Maquette, projet conceptuel, Tetu Industries. Démo : aucune commande réelle.</p>';
+      '<p class="demo-note">Maquette, projet conceptuel, TETU Industries. Démo : aucune commande réelle.</p>';
   }
 
   function waveSvg() {

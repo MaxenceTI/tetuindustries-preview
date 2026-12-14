@@ -1,5 +1,5 @@
 /* =========================================================
-   Tetu Industries v7a — main.js (cœur commun à toutes les pages)
+   TETU Industries v7a — main.js (cœur commun à toutes les pages)
    - Lenis + GSAP ScrollTrigger synchronisés (gsap.ticker, lagSmoothing(0))
    - split de lignes maison (pas de SplitText)
    - curseur (pointer: fine), boutons magnétiques, tilt, transitions de page

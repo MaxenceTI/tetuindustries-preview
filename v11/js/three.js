@@ -1,5 +1,5 @@
 /* =========================================================
-   Tetu Industries v7a — three.js (notre code, pas la lib)
+   TETU Industries v7a — three.js (notre code, pas la lib)
    « Lumière d'atelier » : un plan plein écran, un fragment shader.
    Rayon de fenêtre oblique, lames de store, feuillage qui bouge,
    petite lampe chaude qui suit la souris, sur papier ivoire.

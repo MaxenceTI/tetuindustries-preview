@@ -1,5 +1,5 @@
 /* =========================================================
-   Tetu Industries v7a — scroll.js : scènes par page
+   TETU Industries v7a — scroll.js : scènes par page
    Chaque scène est enregistrée dans TI.scenes et reçoit gsap.matchMedia().
    Conditions : desk = ≥900px sans reduced-motion, mob = <900px sans reduced-motion.
    En reduced-motion, aucune scène n'est créée : le HTML/CSS est déjà l'état final.

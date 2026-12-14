@@ -1,5 +1,5 @@
 /* =========================================================
-   Tetu Industries, refonte v12 (12/12/2026, soir)
+   TETU Industries, refonte v12 (12/12/2026, soir)
    Progression de lecture, menu plein écran, hero en scène (on entre dans Perché),
    méthode à compteur, portfolio filtrable, pied de page.
    Chargé avant main.js : les scènes sont seulement inscrites ici, main.js les lance.

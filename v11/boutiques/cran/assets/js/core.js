@@ -309,7 +309,7 @@
       '<p class="sum sum--total"><span>Total TTC</span><span class="tnum">' + C.price(sub + (free ? 0 : S.shipping)) + '</span></p>' +
       '<p class="cutoff">' + (sh.sameDay ? 'COMMANDE AVANT <b>14:00</b> → EXPÉDIÉ AUJOURD’HUI' : 'EXPÉDIÉ ' + sh.shipLabel + ' → CHEZ TOI ' + sh.deliveryFull) + '</p>' +
       '<button type="button" class="btn btn--signal btn--block" data-checkout>COMMANDER · ' + C.price(sub + (free ? 0 : S.shipping)) + '</button>' +
-      '<p class="demo-note">Maquette, projet conceptuel, Tetu Industries. Aucune commande n’est réelle.</p>';
+      '<p class="demo-note">Maquette, projet conceptuel, TETU Industries. Aucune commande n’est réelle.</p>';
   }
   C.openCart = function (returnTo) {
     renderDrawer();

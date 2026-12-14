@@ -307,7 +307,7 @@
   }
   doc.addEventListener('click', function (e) {
     var t = e.target.closest('[data-checkout]');
-    if (t) { e.preventDefault(); demoModal('Démo&#8239;: aucun paiement', 'Maquette, projet conceptuel, Tetu Industries. Aucune commande n’est enregistrée, aucun paiement n’est effectué, aucune pièce ne sera expédiée.', t); }
+    if (t) { e.preventDefault(); demoModal('Démo&#8239;: aucun paiement', 'Maquette, projet conceptuel, TETU Industries. Aucune commande n’est enregistrée, aucun paiement n’est effectué, aucune pièce ne sera expédiée.', t); }
     var r = e.target.closest('[data-rdv]');
     if (r) { e.preventDefault(); demoModal('Rendez-vous simulé', 'Dans une vraie boutique, ce bouton ouvrirait un agenda de prise de rendez-vous. Ici, aucune demande n’est envoyée.', r); }
     var d = e.target.closest('[data-demo]');
