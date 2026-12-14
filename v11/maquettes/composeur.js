@@ -191,12 +191,31 @@
       if (tot2) { tot2.textContent = euros(somme); }
     };
 
+    var vue2 = bq2.querySelector('.bq-vue');
+    var cible2 = { produits: 'produits', textes: 'produits', photos: 'produits', visuels: 'visuels', logo: '', surmesure: 'surmesure' };
+    var vers2 = function (cle) {
+      if (!vue2) { return; }
+      var nom = cible2[cle], y = 0;
+      if (nom) {
+        var el = bq2.querySelector('[data-bq-el="' + nom + '"]');
+        if (!el) { return; }
+        y = vue2.scrollTop + (el.getBoundingClientRect().top - vue2.getBoundingClientRect().top) - 44;
+        if (y < 0) { y = 0; }
+      }
+      if (vue2.scrollTo) { vue2.scrollTo({ top: y, behavior: douce ? 'smooth' : 'auto' }); }
+      else { vue2.scrollTop = y; }
+    };
+
     var courant = -1;
     var obs = new IntersectionObserver(function (ents) {
       ents.forEach(function (e) {
         if (!e.isIntersecting) { return; }
         var i = pasList.indexOf(e.target);
-        if (i !== -1 && i !== courant) { courant = i; pose(i); }
+        if (i !== -1 && i !== courant) {
+          courant = i;
+          pose(i);
+          vers2(e.target.getAttribute('data-pas'));
+        }
       });
     }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
     pasList.forEach(function (p) { obs.observe(p); });
