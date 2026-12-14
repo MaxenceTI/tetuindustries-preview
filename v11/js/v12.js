@@ -192,6 +192,91 @@
     });
 
 
+    /* ---------- Le test en vingt points ----------
+       Tout se calcule dans la page : aucune reponse ne part, aucune adresse
+       n'est demandee. Chaque reponse porte ses points et, quand ce n'est pas
+       la bonne, le conseil qui va avec. On montre les trois qui coutent le plus. */
+    var audForm = $('[data-aud]');
+    if (audForm) (function () {
+      var out = $('[data-aud-out]'), live = $('[data-aud-live]');
+      var qs = $$('[data-aud-q]', audForm);
+      var TOTAL = qs.length * 2;
+
+      var PALIERS = [
+        [88, 'Votre boutique tient la route.', 'Il reste des détails, pas des trous. Les trois ci-dessous sont les plus rentables.'],
+        [68, 'Des fuites, pas des trous.', 'Rien de grave, mais chaque point manqué coûte des commandes tous les mois.'],
+        [45, 'Plusieurs points coûtent cher.', 'Ce ne sont pas des détails : ce sont des raisons de partir sans acheter.'],
+        [0, 'La boutique travaille contre vous.', 'Le fond est peut-être bon, mais le parcours perd les visiteurs avant le panier.']
+      ];
+
+      function etat() {
+        var pts = 0, repondu = 0, manques = [];
+        qs.forEach(function (q, i) {
+          var c = $('input:checked', q);
+          if (!c) return;
+          repondu++;
+          var p = +c.getAttribute('data-p') || 0;
+          pts += p;
+          var reco = c.getAttribute('data-reco');
+          if (reco) manques.push({ perte: 2 - p, reco: reco, no: i + 1 });
+        });
+        return { pts: pts, repondu: repondu, manques: manques };
+      }
+
+      function rendre() {
+        var e = etat();
+        if (!e.repondu) {
+          out.innerHTML = '<p class="est-k">Votre note</p>'
+            + '<p class="est-attente">Répondez aux vingt questions.</p>'
+            + '<p class="est-fine">La note et les trois corrections prioritaires s’affichent ici, et se mettent à jour à chaque réponse. Rien n’est envoyé : tout est calculé dans votre navigateur.</p>';
+          if (live) live.textContent = '';
+          return;
+        }
+        /* La note porte sur les questions repondues, pas sur les vingt :
+           sinon une personne a mi-parcours se croit mauvaise alors qu elle repond bien. */
+        var note = Math.round(e.pts / (e.repondu * 2) * 100);
+        var pal = PALIERS[0];
+        for (var i = 0; i < PALIERS.length; i++) if (note >= PALIERS[i][0]) { pal = PALIERS[i]; break; }
+        e.manques.sort(function (a, b) { return b.perte - a.perte || a.no - b.no; });
+        var trois = e.manques.slice(0, 3);
+
+        var h = '<p class="est-k">Votre note</p>'
+          + '<p class="aud-note"><b>' + note + '</b><span>/ 100</span></p>'
+          + '<div class="aud-jauge" aria-hidden="true"><i style="width:' + note + '%"></i></div>'
+          + '<p class="aud-verdict">' + pal[1] + '</p>'
+          + '<p class="aud-dit">' + pal[2] + '</p>';
+
+        if (e.repondu < qs.length) {
+          h += '<p class="aud-reste">' + e.repondu + ' réponse' + (e.repondu > 1 ? 's' : '') + ' sur ' + qs.length
+            + '. La note porte sur celles-là, et se précise à chaque réponse.</p>';
+        }
+
+        if (trois.length) {
+          h += '<p class="aud-sous">' + (trois.length === 1 ? 'La correction qui rapporte le plus' : 'Les ' + (trois.length === 2 ? 'deux' : 'trois') + ' corrections qui rapportent le plus') + '</p><ol class="aud-reco">';
+          trois.forEach(function (m) {
+            h += '<li><span class="aud-reco-n" aria-hidden="true">' + (m.no < 10 ? '0' + m.no : m.no) + '</span><span>' + m.reco + '</span></li>';
+          });
+          h += '</ol>';
+          if (e.manques.length > 3) {
+            h += '<p class="aud-reste">' + (e.manques.length - 3) + ' autre' + (e.manques.length - 3 > 1 ? 's' : '') + ' point' + (e.manques.length - 3 > 1 ? 's' : '') + ' à reprendre, moins urgent' + (e.manques.length - 3 > 1 ? 's' : '') + '.</p>';
+          }
+        } else if (e.repondu === qs.length) {
+          h += '<p class="aud-sous">Rien à corriger dans ces vingt points.</p>';
+        }
+
+        h += '<div class="aud-suite">'
+          + '<p class="btn-row"><a class="btn btn-ink" href="rendez-vous.html?objet=audit"><span class="btn-txt"><span>En parler 30 minutes</span></span></a></p>'
+          + '<p class="est-fine">Ce test regarde ce qui se voit. L’<a href="offre.html">audit de boutique</a> à 390 € regarde aussi ce qui ne se voit pas : le code, la vitesse mesurée, le parcours de paiement, le référencement. Il est déduit si vous signez une refonte dans les 30 jours.</p>'
+          + '</div>';
+
+        out.innerHTML = h;
+        if (live) live.textContent = 'Note : ' + note + ' sur 100. ' + pal[1];
+      }
+
+      audForm.addEventListener('change', function (ev) { if (ev.target.type === 'radio') rendre(); });
+      rendre();
+    })();
+
     /* ---------- Estimation en quatre questions ----------
        Les prix viennent de la page Offre. Rien n'est envoyé : tout est calculé dans la page.
        Sans JavaScript, le panneau de droite affiche la marche à suivre et les prix restent lisibles sur la page Offre. */
@@ -241,7 +326,7 @@
           return;
         }
         var etat = lu('etat')[0] || 'neuve', taille = lu('taille')[0] || 'petit',
-          a = lu('deja'), b = lu('besoin'), lignes = [], total = 0, haut = 0, notes = [], vus = {}, voir = [];
+          a = lu('deja'), b = lu('besoin'), lignes = [], opts = [], optTotal = 0, total = 0, haut = 0, notes = [], vus = {}, voir = [];
 
         /* L'offre */
         var offre, pourquoi, delai, base, baseHaut;
@@ -264,7 +349,7 @@
         /* Les produits */
         var lots = { petit: 1, moyen: 3 }[taille];
         if (lots) {
-          lignes.push(ligne('Intégration des produits', PRIX.prod * lots, lots + (lots > 1 ? ' lots de 20 produits' : ' lot de 20 produits')));
+          opts.push(ligne('Intégration des produits', PRIX.prod * lots, lots + (lots > 1 ? ' lots de 20 produits' : ' lot de 20 produits'))); optTotal += PRIX.prod * lots;
           total += PRIX.prod * lots; haut += PRIX.prod * lots;
         } else {
           notes.push('Au-delà de 100 produits, l’import se fait par fichier plutôt qu’à la main. On le chiffre pendant l’appel, c’est en général moins cher que l’intégration au lot.');
@@ -272,9 +357,9 @@
 
         /* Ce qui manque */
         var nLots = taille === 'petit' ? 1 : 2;
-        if (a.indexOf('logo') < 0) { lignes.push(ligne('Logo et déclinaisons', PRIX.logo, 'forfait')); total += PRIX.logo; haut += PRIX.logo; }
-        if (a.indexOf('photos') < 0) { lignes.push(ligne('Visuels produits mis en scène', PRIX.photo * nLots, nLots + (nLots > 1 ? ' lots de 10' : ' lot de 10'))); total += PRIX.photo * nLots; haut += PRIX.photo * nLots; }
-        if (a.indexOf('textes') < 0) { lignes.push(ligne('Rédaction des fiches produits', PRIX.texte * nLots, nLots + (nLots > 1 ? ' lots de 10' : ' lot de 10'))); total += PRIX.texte * nLots; haut += PRIX.texte * nLots; }
+        if (a.indexOf('logo') < 0) { opts.push(ligne('Logo et déclinaisons', PRIX.logo, 'forfait')); optTotal += PRIX.logo; total += PRIX.logo; haut += PRIX.logo; }
+        if (a.indexOf('photos') < 0) { opts.push(ligne('Visuels produits mis en scène', PRIX.photo * nLots, nLots + (nLots > 1 ? ' lots de 10' : ' lot de 10'))); optTotal += PRIX.photo * nLots; total += PRIX.photo * nLots; haut += PRIX.photo * nLots; }
+        if (a.indexOf('textes') < 0) { opts.push(ligne('Rédaction des fiches produits', PRIX.texte * nLots, nLots + (nLots > 1 ? ' lots de 10' : ' lot de 10'))); optTotal += PRIX.texte * nLots; total += PRIX.texte * nLots; haut += PRIX.texte * nLots; }
 
         /* La façon de vendre */
         var spec = b.filter(function (x) { return x !== 'simple'; });
@@ -297,6 +382,11 @@
           + '<p class="est-offre">' + offre + '</p>'
           + '<p class="est-why">' + pourquoi + '</p>'
           + '<div class="est-sum">' + lignes.join('') + '</div>'
+          + (opts.length
+            ? '<p class="est-opt-h">Options, parce qu’il vous manque de quoi remplir la boutique</p>'
+              + '<div class="est-sum est-sum-opt">' + opts.join('') + '</div>'
+              + '<p class="est-sous"><span>Sous-total options</span><span>' + euros(optTotal) + '</span></p>'
+            : '<p class="est-opt-h">Aucune option : vous avez déjà tout ce qu’il faut.</p>')
           + '<p class="est-tot"><b>Estimation</b><span class="est-prix">' + prix + '</span></p>'
           + '<p class="est-delai">Compter ' + delai + ', à partir du devis signé et de la réception de vos contenus. Paiement en deux fois, moitié à la commande, moitié à la livraison.</p>'
           + (notes.length ? '<p class="est-fine">' + notes.join(' ') + '</p>' : '')
