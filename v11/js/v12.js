@@ -695,3 +695,94 @@
     });
   });
 })();
+
+/* ------------------------------------------------------------------
+   Ce que contient une boutique : la liste a gauche, la preuve a droite.
+   Un clic sur une ligne change l'apercu. Un ajout montre sa maquette
+   reelle, un concept filme joue son film, les autres montrent la carte
+   du concept avec le lien pour l'ouvrir.
+   ------------------------------------------------------------------ */
+(function () {
+  var liste = document.querySelector('[data-aj-liste]');
+  if (!liste) return;
+  var vue = document.querySelector('.aj-vue');
+  var fig = vue.querySelector('.aj-fig');
+  var img = vue.querySelector('[data-aj-img]');
+  var vid = vue.querySelector('[data-aj-vid]');
+  var leg = vue.querySelector('[data-aj-leg]');
+  var k = vue.querySelector('[data-aj-k]');
+  var t = vue.querySelector('[data-aj-t]');
+  var dd = vue.querySelector('[data-aj-d]');
+  var p = vue.querySelector('[data-aj-p]');
+  var go = vue.querySelector('[data-aj-go]');
+  var a = vue.querySelector('[data-aj-a]');
+  var boutons = [].slice.call(liste.querySelectorAll('.aj-li'));
+  if (!boutons.length) return;
+  var doux = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function film(cle) {
+    vid.innerHTML = '<source src="assets/films/' + cle + '.mp4" type="video/mp4">';
+    vid.poster = 'assets/films/' + cle + '.jpg';
+    vid.load();
+    if (!doux) { var j = vid.play(); if (j && j.catch) j.catch(function () {}); }
+  }
+
+  function montre(b, bouger) {
+    boutons.forEach(function (x) { x.removeAttribute('aria-current'); });
+    b.setAttribute('aria-current', 'true');
+    var titre = b.getAttribute('data-aj-t') || '';
+    var monImg = b.getAttribute('data-aj-img');
+    var monFilm = b.getAttribute('data-aj-film');
+    var lien = b.getAttribute('data-aj-lien');
+    var boutique = b.getAttribute('data-aj-boutique') || '';
+
+    vid.pause();
+    var estAjout = b.classList.contains('aj-li-plus');
+
+    /* l'image : un film s'il y en a un, sinon la vraie page */
+    if (monFilm) {
+      fig.hidden = false; img.hidden = true; vid.hidden = false;
+      film(monFilm);
+      leg.innerHTML = 'Vid\u00e9o \u00b7 ' + boutique + ', en cours d\u2019utilisation';
+    } else if (monImg) {
+      fig.hidden = false; vid.hidden = true; img.hidden = false;
+      img.src = monImg;
+      img.alt = b.getAttribute('data-aj-alt') || '';
+      leg.innerHTML = b.getAttribute('data-aj-leg') || '';
+    } else {
+      fig.hidden = true;
+    }
+
+    /* le texte */
+    t.textContent = titre;
+    if (estAjout) {
+      k.textContent = 'Ajout, en plus du prix';
+      dd.innerHTML = b.getAttribute('data-aj-d') || '';
+      p.innerHTML = '<b>' + (b.getAttribute('data-aj-prix') || '') + '</b><span>' + (b.getAttribute('data-aj-unite') || '') + '</span>';
+      p.hidden = false; go.hidden = true;
+    } else {
+      k.textContent = 'Compris dans le prix';
+      dd.innerHTML = 'Construit sur le concept <b>' + boutique + '</b>. Vous pouvez l\u2019essayer tout de suite\u00a0: c\u2019est la m\u00eame chose qui sera dans votre boutique.';
+      p.hidden = true; go.hidden = false; a.href = lien;
+    }
+    if (bouger && window.matchMedia('(max-width: 900px)').matches) {
+      vue.scrollIntoView({ block: 'nearest', behavior: doux ? 'auto' : 'smooth' });
+    }
+  }
+
+  boutons.forEach(function (b) {
+    b.addEventListener('click', function () { montre(b, true); });
+  });
+  /* fleches haut et bas dans la liste, comme un vrai menu */
+  liste.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    var i = boutons.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    var j = e.key === 'ArrowDown' ? i + 1 : i - 1;
+    if (j < 0) j = boutons.length - 1;
+    if (j >= boutons.length) j = 0;
+    boutons[j].focus(); montre(boutons[j], false);
+  });
+  montre(boutons[0], false);
+})();

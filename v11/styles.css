@@ -2088,6 +2088,216 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
 .est-opt-h{margin:1.1rem 0 .5rem;padding-top:.9rem;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.05em;line-height:1.5;color:var(--ink-3)}
 .est-sous{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:.5rem 0 0;padding-top:.5rem;border-top:1px dashed var(--edge);font-size:var(--fs-2);color:var(--ink-2)}
 
+/* ---------- Ce que contient une boutique : liste a gauche, preuve a droite ---------- */
+.aj-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,3.4vw,60px);align-items:start}
+@media (max-width:900px){.aj-grid{grid-template-columns:1fr;gap:var(--sp-3)}}
+.aj-sticky{position:sticky;top:96px}
+@media (max-width:900px){.aj-sticky{position:static}.aj-vue{order:-1}}
+.aj-fig{margin:0}
+.aj-fig img[hidden],.aj-vid[hidden],.aj-fig[hidden]{display:none}
+.aj-fig img,.aj-vid{display:block;width:100%;aspect-ratio:900/525;object-fit:cover;border:1px solid var(--line);border-radius:var(--r-2);background:var(--paper-2)}
+.aj-leg{margin:.55rem 0 0;font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3);line-height:1.5}
+.aj-det{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.aj-det-k{margin:0 0 .25rem;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.07em;text-transform:uppercase;color:var(--verm)}
+.aj-det-t{margin:0 0 .5rem;font-size:var(--fs-4);font-weight:500;line-height:1.2}
+.aj-det-d{margin:0;color:var(--ink-2);font-size:var(--fs-2);line-height:1.6}
+.aj-det [hidden],.aj-det-p[hidden]{display:none}
+.aj-det-p{display:flex;align-items:baseline;gap:.6rem;margin:.9rem 0 0}
+.aj-det-p b{font-size:var(--fs-4);font-weight:500}
+.aj-det-p span{font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3)}
+.aj-det-go{margin:1rem 0 0}
+.aj-grp + .aj-grp{margin-top:1.6rem}
+.aj-grp-t{margin:0 0 .15rem;font-size:var(--fs-2);font-weight:500}
+.aj-grp-s{margin:0 0 .5rem;font-size:var(--fs-1);color:var(--ink-3)}
+.aj-ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.aj-li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;width:100%;padding:.72rem .6rem .72rem .7rem;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .18s ease,padding-left .18s ease}
+.aj-li:hover{background:var(--paper-2);padding-left:1rem}
+.aj-li[aria-current]{background:var(--ink);color:var(--paper);padding-left:1rem}
+.aj-li[aria-current] .aj-li-c,.aj-li[aria-current] .aj-li-p{color:rgba(255,255,255,.72)}
+.aj-li-n{font-size:var(--fs-2);line-height:1.45}
+.aj-li-c,.aj-li-p{flex:none;font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3);white-space:nowrap}
+.aj-li-p{color:var(--verm)}
+.aj-pied{margin:var(--sp-3) 0 0;padding-top:1rem;border-top:1px solid var(--line);font-size:var(--fs-1);color:var(--ink-3);line-height:1.6}
+
+
+/* Les deux boutiques de cote, dans le premier ecran, s'ouvrent aussi */
+.hs-go{position:relative;display:block}
+.hs-go-t{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%) scale(.94);padding:.45rem 1rem;border-radius:999px;background:rgba(10,10,11,.82);color:#fff;font:600 var(--fs-2)/1 var(--f-body);white-space:nowrap;opacity:0;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out);pointer-events:none}
+@media (hover:hover){.hs-go:hover .hs-go-t,.hs-go:focus-visible .hs-go-t{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.hs-go:focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+@media (max-width:900px){.hs-go-t{display:none}}
+
+/* Une carte sur trois ne defile pas : elle joue son film */
+.pf-film{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--paper-2)}
+.pf-card:has(.pf-film) .pf-more{opacity:1}
+
+/* ---------- Ce qui est possible : la liste des mecaniques, avec la preuve en face ---------- */
+.poss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4) clamp(28px,4vw,64px);margin:var(--sp-4) 0 var(--sp-3)}
+@media (max-width:900px){.poss-grid{grid-template-columns:1fr;gap:var(--sp-3)}}
+.poss-h{margin:0 0 .9rem;padding-bottom:.6rem;border-bottom:1px solid var(--ink);font-family:var(--f-mono);font-size:var(--fs-1);font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.poss-l{margin:0;padding:0;list-style:none}
+.poss-l li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.poss-l b{font-weight:500;font-size:var(--fs-2);line-height:1.45;color:var(--ink)}
+.poss-l a{flex:none;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.03em;color:var(--verm);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+.poss-l a::after{content:" ↗";opacity:.6}
+.poss-l a:hover,.poss-l a:focus-visible{border-bottom-color:var(--verm)}
+@media (max-width:520px){.poss-l li{flex-direction:column;gap:.25rem}}
+
+/* l'estimation, avant toute reponse */
+.est-attente{margin:.3rem 0 1rem;font-family:var(--f-display);font-weight:600;font-size:var(--fs-4);letter-spacing:-.02em;line-height:1.2;color:var(--ink-3)}
+
+/* la bande du test sur l'accueil */
+.test-b{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center}
+@media (max-width:900px){.test-b{grid-template-columns:1fr;gap:var(--sp-3)}}
+.test-b-l{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.test-b-l li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.test-b-l b{font-weight:500;font-size:var(--fs-3)}
+.test-b-l span{font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3)}
+.opt-test{margin:.7rem 0 0}
+
+/* l'estimation : les options, separees du prix de l'offre */
+.est-opt-h{margin:1.1rem 0 .5rem;padding-top:.9rem;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.05em;line-height:1.5;color:var(--ink-3)}
+.est-sous{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:.5rem 0 0;padding-top:.5rem;border-top:1px dashed var(--edge);font-size:var(--fs-2);color:var(--ink-2)}
+
+/* ---------- Ce que contient une boutique : liste a gauche, preuve a droite ---------- */
+.aj-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,3.4vw,60px);align-items:start}
+@media (max-width:900px){.aj-grid{grid-template-columns:1fr;gap:var(--sp-3)}}
+.aj-sticky{position:sticky;top:96px}
+@media (max-width:900px){.aj-sticky{position:static}.aj-vue{order:-1}}
+.aj-fig{margin:0}
+.aj-fig img[hidden],.aj-vid[hidden],.aj-fig[hidden]{display:none}
+.aj-fig img,.aj-vid{display:block;width:100%;aspect-ratio:900/525;object-fit:cover;border:1px solid var(--line);border-radius:var(--r-2);background:var(--paper-2)}
+.aj-leg{margin:.55rem 0 0;font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3);line-height:1.5}
+.aj-det{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.aj-det-k{margin:0 0 .25rem;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.07em;text-transform:uppercase;color:var(--verm)}
+.aj-det-t{margin:0 0 .5rem;font-size:var(--fs-4);font-weight:500;line-height:1.2}
+.aj-det-d{margin:0;color:var(--ink-2);font-size:var(--fs-2);line-height:1.6}
+.aj-det-p{display:flex;align-items:baseline;gap:.6rem;margin:.9rem 0 0}
+.aj-det-p b{font-size:var(--fs-4);font-weight:500}
+.aj-det-p span{font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3)}
+.aj-det-go{margin:1rem 0 0}
+.aj-grp + .aj-grp{margin-top:1.6rem}
+.aj-grp-t{margin:0 0 .15rem;font-size:var(--fs-2);font-weight:500}
+.aj-grp-s{margin:0 0 .5rem;font-size:var(--fs-1);color:var(--ink-3)}
+.aj-ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.aj-li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;width:100%;padding:.72rem .6rem .72rem .7rem;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .18s ease,padding-left .18s ease}
+.aj-li:hover{background:var(--paper-2);padding-left:1rem}
+.aj-li[aria-current]{background:var(--ink);color:var(--paper);padding-left:1rem}
+.aj-li[aria-current] .aj-li-c,.aj-li[aria-current] .aj-li-p{color:rgba(255,255,255,.72)}
+.aj-li-n{font-size:var(--fs-2);line-height:1.45}
+.aj-li-c,.aj-li-p{flex:none;font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3);white-space:nowrap}
+.aj-li-p{color:var(--verm)}
+.aj-pied{margin:var(--sp-3) 0 0;padding-top:1rem;border-top:1px solid var(--line);font-size:var(--fs-1);color:var(--ink-3);line-height:1.6}
+
+
+/* Les deux boutiques de cote, dans le premier ecran, s'ouvrent aussi */
+.hs-go{position:relative;display:block}
+.hs-go-t{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%) scale(.94);padding:.45rem 1rem;border-radius:999px;background:rgba(10,10,11,.82);color:#fff;font:600 var(--fs-2)/1 var(--f-body);white-space:nowrap;opacity:0;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out);pointer-events:none}
+@media (hover:hover){.hs-go:hover .hs-go-t,.hs-go:focus-visible .hs-go-t{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.hs-go:focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+@media (max-width:900px){.hs-go-t{display:none}}
+
+/* Une carte sur trois ne defile pas : elle joue son film */
+.pf-film{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--paper-2)}
+.pf-card:has(.pf-film) .pf-more{opacity:1}
+
+/* ---------- Ce qui est possible : la liste des mecaniques, avec la preuve en face ---------- */
+.poss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4) clamp(28px,4vw,64px);margin:var(--sp-4) 0 var(--sp-3)}
+@media (max-width:900px){.poss-grid{grid-template-columns:1fr;gap:var(--sp-3)}}
+.poss-h{margin:0 0 .9rem;padding-bottom:.6rem;border-bottom:1px solid var(--ink);font-family:var(--f-mono);font-size:var(--fs-1);font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.poss-l{margin:0;padding:0;list-style:none}
+.poss-l li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.poss-l b{font-weight:500;font-size:var(--fs-2);line-height:1.45;color:var(--ink)}
+.poss-l a{flex:none;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.03em;color:var(--verm);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+.poss-l a::after{content:" ↗";opacity:.6}
+.poss-l a:hover,.poss-l a:focus-visible{border-bottom-color:var(--verm)}
+@media (max-width:520px){.poss-l li{flex-direction:column;gap:.25rem}}
+
+/* l'estimation, avant toute reponse */
+.est-attente{margin:.3rem 0 1rem;font-family:var(--f-display);font-weight:600;font-size:var(--fs-4);letter-spacing:-.02em;line-height:1.2;color:var(--ink-3)}
+
+/* la bande du test sur l'accueil */
+.test-b{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center}
+@media (max-width:900px){.test-b{grid-template-columns:1fr;gap:var(--sp-3)}}
+.test-b-l{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.test-b-l li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.test-b-l b{font-weight:500;font-size:var(--fs-3)}
+.test-b-l span{font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3)}
+.opt-test{margin:.7rem 0 0}
+
+/* l'estimation : les options, separees du prix de l'offre */
+.est-opt-h{margin:1.1rem 0 .5rem;padding-top:.9rem;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.05em;line-height:1.5;color:var(--ink-3)}
+.est-sous{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:.5rem 0 0;padding-top:.5rem;border-top:1px dashed var(--edge);font-size:var(--fs-2);color:var(--ink-2)}
+
+/* ---------- Ce que contient une boutique : liste a gauche, preuve a droite ---------- */
+.aj-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,3.4vw,60px);align-items:start}
+@media (max-width:900px){.aj-grid{grid-template-columns:1fr;gap:var(--sp-3)}}
+.aj-sticky{position:sticky;top:96px}
+@media (max-width:900px){.aj-sticky{position:static}.aj-vue{order:-1}}
+.aj-fig{margin:0}
+.aj-fig img,.aj-vid{display:block;width:100%;aspect-ratio:900/525;object-fit:cover;border:1px solid var(--line);border-radius:var(--r-2);background:var(--paper-2)}
+.aj-leg{margin:.55rem 0 0;font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3);line-height:1.5}
+.aj-det{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.aj-det-k{margin:0 0 .25rem;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.07em;text-transform:uppercase;color:var(--verm)}
+.aj-det-t{margin:0 0 .5rem;font-size:var(--fs-4);font-weight:500;line-height:1.2}
+.aj-det-d{margin:0;color:var(--ink-2);font-size:var(--fs-2);line-height:1.6}
+.aj-det-p{display:flex;align-items:baseline;gap:.6rem;margin:.9rem 0 0}
+.aj-det-p b{font-size:var(--fs-4);font-weight:500}
+.aj-det-p span{font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3)}
+.aj-det-go{margin:1rem 0 0}
+.aj-grp + .aj-grp{margin-top:1.6rem}
+.aj-grp-t{margin:0 0 .15rem;font-size:var(--fs-2);font-weight:500}
+.aj-grp-s{margin:0 0 .5rem;font-size:var(--fs-1);color:var(--ink-3)}
+.aj-ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.aj-li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;width:100%;padding:.72rem .6rem .72rem .7rem;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .18s ease,padding-left .18s ease}
+.aj-li:hover{background:var(--paper-2);padding-left:1rem}
+.aj-li[aria-current]{background:var(--ink);color:var(--paper);padding-left:1rem}
+.aj-li[aria-current] .aj-li-c,.aj-li[aria-current] .aj-li-p{color:rgba(255,255,255,.72)}
+.aj-li-n{font-size:var(--fs-2);line-height:1.45}
+.aj-li-c,.aj-li-p{flex:none;font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3);white-space:nowrap}
+.aj-li-p{color:var(--verm)}
+.aj-pied{margin:var(--sp-3) 0 0;padding-top:1rem;border-top:1px solid var(--line);font-size:var(--fs-1);color:var(--ink-3);line-height:1.6}
+
+
+/* Les deux boutiques de cote, dans le premier ecran, s'ouvrent aussi */
+.hs-go{position:relative;display:block}
+.hs-go-t{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%) scale(.94);padding:.45rem 1rem;border-radius:999px;background:rgba(10,10,11,.82);color:#fff;font:600 var(--fs-2)/1 var(--f-body);white-space:nowrap;opacity:0;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out);pointer-events:none}
+@media (hover:hover){.hs-go:hover .hs-go-t,.hs-go:focus-visible .hs-go-t{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.hs-go:focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+@media (max-width:900px){.hs-go-t{display:none}}
+
+/* Une carte sur trois ne defile pas : elle joue son film */
+.pf-film{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--paper-2)}
+.pf-card:has(.pf-film) .pf-more{opacity:1}
+
+/* ---------- Ce qui est possible : la liste des mecaniques, avec la preuve en face ---------- */
+.poss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4) clamp(28px,4vw,64px);margin:var(--sp-4) 0 var(--sp-3)}
+@media (max-width:900px){.poss-grid{grid-template-columns:1fr;gap:var(--sp-3)}}
+.poss-h{margin:0 0 .9rem;padding-bottom:.6rem;border-bottom:1px solid var(--ink);font-family:var(--f-mono);font-size:var(--fs-1);font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.poss-l{margin:0;padding:0;list-style:none}
+.poss-l li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.poss-l b{font-weight:500;font-size:var(--fs-2);line-height:1.45;color:var(--ink)}
+.poss-l a{flex:none;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.03em;color:var(--verm);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+.poss-l a::after{content:" ↗";opacity:.6}
+.poss-l a:hover,.poss-l a:focus-visible{border-bottom-color:var(--verm)}
+@media (max-width:520px){.poss-l li{flex-direction:column;gap:.25rem}}
+
+/* l'estimation, avant toute reponse */
+.est-attente{margin:.3rem 0 1rem;font-family:var(--f-display);font-weight:600;font-size:var(--fs-4);letter-spacing:-.02em;line-height:1.2;color:var(--ink-3)}
+
+/* la bande du test sur l'accueil */
+.test-b{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center}
+@media (max-width:900px){.test-b{grid-template-columns:1fr;gap:var(--sp-3)}}
+.test-b-l{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.test-b-l li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.test-b-l b{font-weight:500;font-size:var(--fs-3)}
+.test-b-l span{font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink-3)}
+.opt-test{margin:.7rem 0 0}
+
+/* l'estimation : les options, separees du prix de l'offre */
+.est-opt-h{margin:1.1rem 0 .5rem;padding-top:.9rem;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.05em;line-height:1.5;color:var(--ink-3)}
+.est-sous{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:.5rem 0 0;padding-top:.5rem;border-top:1px dashed var(--edge);font-size:var(--fs-2);color:var(--ink-2)}
+
 
 /* Les deux boutiques de cote, dans le premier ecran, s'ouvrent aussi */
 .hs-go{position:relative;display:block}
