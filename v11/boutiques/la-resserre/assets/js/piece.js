@@ -14,7 +14,7 @@
     $('#fil-nom').textContent = 'Lot ' + l.lot;
     $('#p-lot').innerHTML = 'Lot <b>' + l.lot + '</b>';
     $('#p-coin').textContent = ep.nom;
-    $('#p-dessin').innerHTML = LR.dessin(l.type, { titre: l.nom + ', dessin de la pièce avec ses défauts' });
+    $('#p-dessin').innerHTML = LR.visuel(l, { titre: l.nom + ', photographié dans l’atelier', sizes: '(max-width: 900px) 92vw, 46vw', urgent: true });
     $('#p-nom').textContent = l.nom;
     $('#p-accroche').textContent = l.accroche;
     $('#p-prix').innerHTML = LR.euros(l.prix);

@@ -149,7 +149,7 @@
     var ep = LR.de(LR.EPOQUES, l.epoque), pi = LR.de(LR.PIECES, l.piece);
     art.innerHTML = '<a class="carte__visuel feuille" href="' + href + '" tabindex="-1" aria-hidden="true">'
       + '<span class="etiquette feuille__num">Lot <b>' + l.lot + '</b></span>'
-      + LR.dessin(l.type) + '</a>'
+      + LR.visuel(l) + '</a>'
       + '<div class="carte__tete"><h3 class="carte__nom"><a href="' + href + '">' + l.nom + '</a></h3>'
       + '<p class="carte__prix">' + LR.euros(l.prix) + '</p></div>'
       + '<p class="carte__etat">' + LR.pastille(e, true) + '</p>'
@@ -233,7 +233,7 @@
         + (commande.ids.length > 1 ? 'passeraient' : 'passerait') + ' en « vendue » pour tout le monde.</p></div>'
         + '<ul>' + commande.ids.map(function (id) {
           var l = LR.lot(id);
-          return '<li class="ligne ligne--perdue"><a class="ligne__vis" href="piece.html?p=' + id + '" tabindex="-1" aria-hidden="true">' + LR.dessin(l.type) + '</a>'
+          return '<li class="ligne ligne--perdue"><a class="ligne__vis" href="piece.html?p=' + id + '" tabindex="-1" aria-hidden="true">' + LR.visuel(l) + '</a>'
             + '<div><p class="ligne__nom"><a href="piece.html?p=' + id + '">' + l.nom + '</a></p>'
             + '<p class="ligne__meta"><span>Lot ' + l.lot + '</span><b>' + LR.euros(l.prix) + '</b></p>'
             + '<div class="ligne__etat"><p><b>Vendue.</b> Elle apparaît barrée dans l’inventaire, comme la verrait le visiteur suivant.</p></div></div></li>';
@@ -258,7 +258,7 @@
       var l = LR.lot(id), r = reste(id), vif = r > 0, e = etat(l);
       var pct = vif ? Math.max(0, Math.min(100, r / duree(res[id]) * 100)) : 0;
       h += '<li class="ligne' + (vif ? '' : ' ligne--perdue') + '">'
-        + '<a class="ligne__vis" href="piece.html?p=' + l.id + '" tabindex="-1" aria-hidden="true">' + LR.dessin(l.type) + '</a>'
+        + '<a class="ligne__vis" href="piece.html?p=' + l.id + '" tabindex="-1" aria-hidden="true">' + LR.visuel(l) + '</a>'
         + '<div><p class="ligne__nom"><a href="piece.html?p=' + l.id + '">' + l.nom + '</a></p>'
         + '<p class="ligne__meta"><span>Lot ' + l.lot + '</span><b>' + LR.euros(l.prix) + '</b></p>';
       if (vif) {
@@ -390,7 +390,7 @@
     $$('[data-picto]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', LR.picto(el.getAttribute('data-picto'))); });
     $$('[data-piece]').forEach(function (el) {
       var l = LR.lot(el.getAttribute('data-piece'));
-      if (l) el.insertAdjacentHTML('beforeend', LR.dessin(l.type, { titre: l.nom + ', dessin de la pièce' }));
+      if (l) el.insertAdjacentHTML('beforeend', LR.visuel(l, { titre: l.nom + ', photographié dans l’atelier', sizes: '(max-width: 900px) 92vw, 40vw', urgent: true }));
     });
     $$('[data-remettre-pied]').forEach(function (b) {
       b.addEventListener('click', function () { LR.panier.remettre(); LR.dire('Toutes les pièces sont de nouveau en vente.'); });

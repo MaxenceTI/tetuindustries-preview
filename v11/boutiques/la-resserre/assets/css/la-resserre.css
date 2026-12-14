@@ -524,3 +524,14 @@ h1.est-barre { text-decoration: line-through; text-decoration-thickness: 3px; co
 
 /* ====== Le focus fait paraitre ====== */
 .js [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+
+/* La photo de la piece. Elle remplace le dessin : meme place, meme respiration. */
+.piece-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  background: var(--gris); transition: transform .6s var(--ease); }
+.carte:hover .carte__visuel .piece-photo { transform: scale(1.03); }
+.carte__visuel { padding: 0; overflow: hidden; }
+.carte__visuel .etiquette { position: absolute; top: 12px; left: 12px; z-index: 2; }
+.carte__visuel { position: relative; }
+.fiche__vis { padding: 0; overflow: hidden; }
+.fiche__vis .piece-photo { animation: entre-visuel .9s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .piece-photo, .carte:hover .carte__visuel .piece-photo { transition: none; transform: none; } }

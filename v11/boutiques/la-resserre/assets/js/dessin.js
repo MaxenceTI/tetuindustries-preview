@@ -798,4 +798,25 @@
   LR.picto = function (nom, cls) {
     return '<svg class="picto' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (PICTOS[nom] || '') + '</svg>';
   };
+
+  /* ---------- La photo de la piece ----------
+     Chaque lot est photographie. Le fichier porte le nom du lot.
+     Si la photo manque, on retombe sur le dessin, pour ne jamais
+     laisser un trou dans la grille. */
+  var AVEC_PHOTO = ['fauteuil-cognac', 'buffet-compas', 'lampe-architecte', 'miroir-pareclose',
+    'service-faience', 'chaises-bistrot', 'table-ferme', 'commode-noyer', 'gueridon-marbre',
+    'suspension-tole', 'horloge-ecole', 'etagere-atelier', 'vase-gres', 'tabouret-vis'];
+
+  LR.visuel = function (l, o) {
+    o = o || {};
+    if (AVEC_PHOTO.indexOf(l.id) < 0) return LR.dessin(l.type, o);
+    var b = 'assets/img/' + l.id;
+    var alt = o.titre || (l.nom + ', photographi\u00e9 dans l\u2019atelier');
+    return '<img class="piece-photo" src="' + b + '-800.webp"'
+      + ' srcset="' + b + '-480.webp 480w, ' + b + '-800.webp 800w, ' + b + '-1280.webp 1280w"'
+      + ' sizes="' + (o.sizes || '(max-width: 700px) 92vw, 30vw') + '"'
+      + ' width="800" height="1000" alt="' + alt.replace(/"/g, '&quot;') + '"'
+      + ' loading="' + (o.urgent ? 'eager' : 'lazy') + '" decoding="async">';
+  };
+
 })();
