@@ -37,7 +37,7 @@ Note pour la personne ou l'agent qui reprend ce dossier. Tout le travail est dan
 
 ## À faire avant la mise en production
 
-- [ ] **Référencement** : toutes les pages portent `noindex, nofollow`. À retirer sur les pages publiques au moment de la mise en ligne.
+- [ ] **Référencement** : toutes les pages portent `noindex, nofollow`. À retirer sur les treize pages du studio au moment de la mise en ligne, et **à garder** sur `boutiques/` et `espace-client/`. Ne pas les bloquer dans `robots.txt` pour autant : un moteur qui ne peut pas lire la page ne peut pas lire son `noindex`, et il peut alors en indexer l'adresse quand même. Laisser le passage ouvert, garder le `noindex`.
 - [ ] **Adresse du site** : les balises de partage pointent vers `https://tetuindustries.com/`. À vérifier si le site est servi ailleurs ou dans un sous-dossier.
 - [ ] **Rendez-vous** : pour une vraie réservation, coller l'adresse Cal.com dans l'attribut `data-cal-url` de `.rdv-card` (page `rendez-vous.html`). L'agenda remplace alors le choix de créneau. La règle de sécurité de la page autorise déjà `cal.com`.
 - [ ] **CGV** : relire l'article 9 (parrainage : 190 €, lien ou question).

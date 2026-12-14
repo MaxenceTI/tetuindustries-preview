@@ -164,6 +164,30 @@
         var pose = function () { om.style.setProperty('--p', r.value + '%'); };
         r.addEventListener('input', pose);
         pose();
+
+        /* Au premier passage, la coupe fait un aller-retour : on voit qu'elle se tire.
+           Le moindre geste du visiteur l'arrete net. */
+        if (reduce || !hasIO) return;
+        var mains = false, stop = function () { mains = true; };
+        ['pointerdown', 'input', 'keydown', 'touchstart'].forEach(function (e) {
+          r.addEventListener(e, stop, { once: true, passive: true });
+        });
+        new IntersectionObserver(function (es, obs) {
+          if (!es[0].isIntersecting) return;
+          obs.disconnect();
+          var etapes = [52, 24, 78, 52], duree = 620, t0 = 0, i = 0;
+          (function pas(ts) {
+            if (mains) return;
+            if (!t0) t0 = ts;
+            var k = Math.min(1, (ts - t0) / duree);
+            var doux = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+            var v = etapes[i] + (etapes[i + 1] - etapes[i]) * doux;
+            r.value = Math.round(v); pose();
+            if (k < 1) { w.requestAnimationFrame(pas); return; }
+            i++; t0 = 0;
+            if (i < etapes.length - 1) w.requestAnimationFrame(pas);
+          })(0);
+        }, { threshold: 0.45 }).observe(om);
       });
 
       /* trois ambiances pour un meme objet */
