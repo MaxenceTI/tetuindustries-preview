@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Planche logo · TETU Industries</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: #E6E6E9; }
+  .pl {
+    width: 1200px; height: 700px; box-sizing: border-box;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr);
+    gap: 2px; padding: 2px; background: #DCDCE0;
+    font-family: var(--f-body);
+  }
+  .pc { position: relative; display: grid; place-items: center; background: #FBFBFB; overflow: hidden; }
+  .pk {
+    position: absolute; top: 14px; left: 16px; margin: 0;
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: #8A8A92;
+  }
+  .goutte { color: #6E8F93; display: block; }
+
+  /* 1 · le logo */
+  .l1 { display: flex; align-items: center; gap: 13px; }
+  .l1 b { font-family: var(--f-display); font-weight: 600; font-size: 38px; letter-spacing: .13em; text-transform: uppercase; color: #15161A; }
+
+  /* 2 · la pastille */
+  .l2 { width: 148px; height: 148px; border-radius: 50%; background: #6E8F93; display: grid; place-items: center; box-shadow: 0 18px 40px -22px rgba(0,0,0,.6); }
+  .l2 .goutte { color: #fff; }
+
+  /* 3 · le favicon */
+  .l3 { width: 290px; }
+  .l3-onglet { display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 9px 9px 0 0; background: #fff; border: 1px solid #E2E2E6; border-bottom: 0; }
+  .l3-onglet span { font-size: 12px; color: #3B3B40; white-space: nowrap; }
+  .l3-barre { height: 7px; background: #E2E2E6; border-radius: 0 0 3px 3px; }
+  .l3-zoom { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+  .l3-zoom i { font-family: var(--f-mono); font-size: 10px; color: #8A8A92; font-style: normal; }
+
+  /* 4 · une seule couleur */
+  .pc-noir { background: #15161A; }
+  .pc-noir .pk { color: rgba(255,255,255,.44); }
+  .l4 { display: flex; align-items: center; gap: 13px; }
+  .l4 .goutte { color: #fff; }
+  .l4 b { font-family: var(--f-display); font-weight: 600; font-size: 34px; letter-spacing: .13em; text-transform: uppercase; color: #fff; }
+
+  /* 5 · le filigrane */
+  .pc-fil { background: #F2EFE9; }
+  .l5 { position: absolute; inset: 0; display: grid; place-items: center; }
+  .l5 svg.fil { position: absolute; left: -6%; width: 112%; height: auto; }
+  .l5 svg.fil text { font-family: var(--f-display); font-weight: 700; fill: rgba(21,22,26,.07); }
+  .l5 .goutte { position: relative; color: #6E8F93; }
+
+  /* 6 · l'etiquette */
+  .l6 { width: 212px; padding: 22px 18px 18px; background: #FFFDF8; border: 1px solid #E4DFD4; border-radius: 3px; text-align: center; box-shadow: 0 14px 34px -22px rgba(0,0,0,.55); }
+  .l6 .goutte { margin: 0 auto 9px; }
+  .l6 b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 17px; letter-spacing: .15em; text-transform: uppercase; color: #15161A; }
+  .l6 i { display: block; margin-top: 9px; font-family: var(--f-serif); font-style: italic; font-size: 15px; color: #3B3B40; }
+  .l6 u { display: block; margin-top: 13px; padding-top: 9px; border-top: 1px solid #E4DFD4; text-decoration: none; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #8A8A92; }
+</style>
+</head>
+<body>
+
+<div class="pl">
+  <div class="pc">
+    <p class="pk">01 · le logo</p>
+    <div class="l1">
+      <svg class="goutte" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 3c3.6 4.3 6 7.4 6 10.2A6 6 0 0 1 6 13.2C6 10.4 8.4 7.3 12 3Z" fill="currentColor"/></svg>
+      <b>Ondée</b>
+    </div>
+  </div>
+
+  <div class="pc">
+    <p class="pk">02 · la pastille</p>
+    <div class="l2">
+      <svg class="goutte" viewBox="0 0 24 24" width="74" height="74" aria-hidden="true"><path d="M12 3c3.6 4.3 6 7.4 6 10.2A6 6 0 0 1 6 13.2C6 10.4 8.4 7.3 12 3Z" fill="currentColor"/></svg>
+    </div>
+  </div>
+
+  <div class="pc">
+    <p class="pk">03 · le favicon</p>
+    <div class="l3">
+      <div class="l3-onglet">
+        <svg class="goutte" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3c3.6 4.3 6 7.4 6 10.2A6 6 0 0 1 6 13.2C6 10.4 8.4 7.3 12 3Z" fill="currentColor"/></svg>
+        <span>Ondée · soins pour la peau</span>
+      </div>
+      <div class="l3-barre"></div>
+      <div class="l3-zoom">
+        <svg class="goutte" viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path d="M12 3c3.6 4.3 6 7.4 6 10.2A6 6 0 0 1 6 13.2C6 10.4 8.4 7.3 12 3Z" fill="currentColor"/></svg>
+        <i>lisible à 16 pixels</i>
+      </div>
+    </div>
+  </div>
+
+  <div class="pc pc-noir">
+    <p class="pk">04 · une seule couleur</p>
+    <div class="l4">
+      <svg class="goutte" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M12 3c3.6 4.3 6 7.4 6 10.2A6 6 0 0 1 6 13.2C6 10.4 8.4 7.3 12 3Z" fill="currentColor"/></svg>
+      <b>Ondée</b>
+    </div>
+  </div>
+
+  <div class="pc pc-fil">
+    <p class="pk">05 · le filigrane</p>
+    <div class="l5">
+      <svg class="fil" viewBox="0 0 400 96" aria-hidden="true"><text x="0" y="78" font-size="106" textLength="400" lengthAdjust="spacingAndGlyphs">ONDÉE</text></svg>
+      <svg class="goutte" viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path d="M12 3c3.6 4.3 6 7.4 6 10.2A6 6 0 0 1 6 13.2C6 10.4 8.4 7.3 12 3Z" fill="currentColor"/></svg>
+    </div>
+  </div>
+
+  <div class="pc pc-fil">
+    <p class="pk">06 · l’étiquette</p>
+    <div class="l6">
+      <svg class="goutte" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3c3.6 4.3 6 7.4 6 10.2A6 6 0 0 1 6 13.2C6 10.4 8.4 7.3 12 3Z" fill="currentColor"/></svg>
+      <b>Ondée</b>
+      <i>Huile lactée</i>
+      <u>Visage et corps · 50 ml</u>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

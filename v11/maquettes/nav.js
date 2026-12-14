@@ -280,6 +280,107 @@
     czCompte();
   }
 
+  /* ---------- P : la pastille qui se remplit et change de couleur ---------- */
+  var np = document.querySelector('[data-nav-p]');
+  if (np) {
+    var npOu = np.querySelector('[data-nav-p-ou]'), npDer = '';
+    var npSecs = [].slice.call(document.querySelectorAll('[data-mq="p"] .mq-faux-i section'));
+    replie('p', np, function (part, cadre) {
+      np.style.setProperty('--p', (part * 100).toFixed(1));
+      if (!npSecs.length) return;
+      var haut = cadre.getBoundingClientRect().top + 78, vu = npSecs[0];
+      npSecs.forEach(function (s) { if (s.getBoundingClientRect().top <= haut) vu = s; });
+      var titre = vu.getAttribute('data-sec');
+      if (titre === npDer) return;
+      npDer = titre;
+      np.style.setProperty('--c', vu.getAttribute('data-ton'));
+      if (npOu) npOu.textContent = titre;
+    });
+  }
+
+  /* ---------- Q : le bouton qui se remplit pendant qu'on lit ---------- */
+  var nq = document.querySelector('[data-nav-q]');
+  if (nq) {
+    var nqF = nq.querySelector('[data-nav-q-fond]'),
+        nqC = nq.querySelector('[data-nav-q-cta]'),
+        nqT = nq.querySelector('[data-nav-q-t]'),
+        nqPlein = false;
+    replie('q', nq, function (part) {
+      if (nqF) nqF.style.width = (part * 100).toFixed(1) + '%';
+      var plein = part > .985;
+      if (plein === nqPlein) return;
+      nqPlein = plein;
+      if (nqC) nqC.classList.toggle('est-plein', plein);
+      if (nqT && nqC) nqT.textContent = nqC.getAttribute(plein ? 'data-t2' : 'data-t1');
+    });
+  }
+
+  /* ---------- R : la barre qui se range dans un rond ---------- */
+  var nr = document.querySelector('[data-nav-r]');
+  if (nr) {
+    var nrPt = nr.querySelector('[data-nav-r-pt]'), nrDer = '';
+    var nrSecs = [].slice.call(document.querySelectorAll('[data-mq="r"] .mq-faux-i section'));
+    var nrFerme = function () {
+      nr.classList.remove('est-ouverte');
+      if (nrPt) nrPt.setAttribute('aria-expanded', 'false');
+    };
+    replie('r', nr, function (part, cadre) {
+      if (cadre.scrollTop <= 40) nrFerme();
+      if (!nrSecs.length) return;
+      var haut = cadre.getBoundingClientRect().top + 78, vu = nrSecs[0];
+      nrSecs.forEach(function (s) { if (s.getBoundingClientRect().top <= haut) vu = s; });
+      var t2 = vu.getAttribute('data-sec');
+      if (t2 === nrDer) return;
+      nrDer = t2;
+      nr.style.setProperty('--c', vu.getAttribute('data-ton'));
+    });
+    if (nrPt) {
+      nrPt.addEventListener('click', function () {
+        var ouv = !nr.classList.contains('est-ouverte');
+        nr.classList.toggle('est-ouverte', ouv);
+        nrPt.setAttribute('aria-expanded', ouv ? 'true' : 'false');
+      });
+    }
+  }
+
+  /* ---------- U : la lumiere qui passe sur le nom ---------- */
+  var fu = document.querySelector('[data-fp-u]');
+  if (fu) {
+    var mk = fu.querySelector('[data-fp-u-mark]');
+    var finPointeur = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!mk || doux) {
+      if (fu) fu.classList.add('est-fixe');
+    } else if (finPointeur) {
+      mk.style.setProperty('--mx', '-500px');
+      mk.addEventListener('pointermove', function (ev) {
+        var b = mk.getBoundingClientRect();
+        mk.style.setProperty('--mx', (ev.clientX - b.left) + 'px');
+        mk.style.setProperty('--my', (ev.clientY - b.top) + 'px');
+      });
+      mk.addEventListener('pointerleave', function () { mk.style.setProperty('--mx', '-500px'); });
+    } else if ('IntersectionObserver' in window) {
+      mk.style.setProperty('--mx', '-500px');
+      new IntersectionObserver(function (vus, obs) {
+        vus.forEach(function (v) {
+          if (!v.isIntersecting) return;
+          obs.disconnect();
+          var b = mk.getBoundingClientRect(), t0 = 0;
+          mk.style.setProperty('--my', (b.height / 2) + 'px');
+          var pas = function (t) {
+            if (!t0) t0 = t;
+            var k = Math.min(1, (t - t0) / 2000);
+            mk.style.setProperty('--mx', (k * (b.width + 340) - 170) + 'px');
+            if (k < 1) requestAnimationFrame(pas);
+            else mk.style.setProperty('--mx', '-500px');
+          };
+          requestAnimationFrame(pas);
+        });
+      }, { threshold: .35 }).observe(mk);
+    } else {
+      fu.classList.add('est-fixe');
+    }
+  }
+
   /* on ne quitte pas la page depuis un exemple */
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[href="#x"]');
