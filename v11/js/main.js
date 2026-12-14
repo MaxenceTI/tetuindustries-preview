@@ -339,7 +339,11 @@
   /* ---------------------------------------------------------
      Curseur custom (pointer: fine, hors reduced-motion)
      --------------------------------------------------------- */
+  /* Le curseur dessine a ete retire le 14/12 : il decrochait du pointeur et restait
+     parfois bloque. Le pointeur du systeme ne rate jamais sa cible.
+     Pour le remettre : enlever la ligne return ci-dessous. */
   function setupCursor() {
+    return;
     var c = d.querySelector('.cursor');
     if (!c || !mqFine.matches || TI.reduce) return;
     h.classList.add('has-cursor');
