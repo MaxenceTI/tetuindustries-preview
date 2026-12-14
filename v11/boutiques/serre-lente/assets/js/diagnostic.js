@@ -44,7 +44,7 @@
   /* ---------- L'herbier : les douze plantes, triées en direct ---------- */
   var herbier = $('#herbier');
   SL.PLANTES.forEach(function (p) {
-    herbier.insertAdjacentHTML('beforeend', '<li data-id="' + p.id + '">' + SL.dessin(p.id) + '<span class="sr"></span></li>');
+    herbier.insertAdjacentHTML('beforeend', '<li data-id="' + p.id + '">' + SL.photo(p.id) + '<span class="sr"></span></li>');
   });
   function peindreHerbier() {
     var r = reponses(), n = 0;
@@ -125,7 +125,7 @@
       j.raisons.forEach(function (t) { rs += '<li>' + SL.picto('coche') + '<span>' + t + '</span></li>'; });
       var ec = '';
       if (j.ecarts.length) ec = '<div class="reserve"><b>' + ['Un compromis', 'Deux compromis', 'Trois compromis', 'Plusieurs compromis'][Math.min(3, j.ecarts.length - 1)] + '</b>' + j.ecarts.join(' ') + '</div>';
-      art.innerHTML = '<a class="reco__visuel cadre" href="' + href + '" aria-label="' + p.nom + ', voir la fiche"><span class="etq cadre__num reco__rang">' + (j.ecarts.length ? 'À un détail près' : 'Choix n° ' + (i + 1)) + '</span>' + SL.dessin(p.id) + '</a>'
+      art.innerHTML = '<a class="reco__visuel cadre" href="' + href + '" aria-label="' + p.nom + ', voir la fiche"><span class="etq cadre__num reco__rang">' + (j.ecarts.length ? 'À un détail près' : 'Choix n° ' + (i + 1)) + '</span>' + SL.photo(p.id) + '</a>'
         + '<h3><a href="' + href + '">' + p.nom + '</a></h3><p class="latin">' + p.latin + '</p>'
         + '<ul class="raisons" aria-label="Pourquoi elle vous convient">' + rs + '</ul>' + ec
         + '<div class="reco__bas"><button type="button" class="btn btn--large" data-ajouter="' + p.id + '" data-pot="' + pot + '">Ajouter, ' + SL.euros(p.pots[pot].prix) + '</button>'

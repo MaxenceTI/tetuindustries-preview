@@ -471,3 +471,10 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
 
 /* ====== Le focus fait paraitre ====== */
 .js [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+
+/* La photo de la plante, dans le cadre de la planche botanique. */
+.plante-photo { transform-origin: 50% 100%; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  background: var(--pale, #f3f1ec); transition: transform .7s cubic-bezier(.22,1,.36,1); }
+.carte:hover .carte__visuel .plante-photo { transform: scale(1.035); }
+.carte__visuel, .reco__visuel { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .plante-photo { transition: none; transform: none; } }

@@ -16,7 +16,7 @@
   $('#f-legende').textContent = p.latin;
   $('#f-accroche').innerHTML = p.accroche;
   $('#f-texte').innerHTML = p.texte;
-  $('#f-dessin').innerHTML = SL.dessin(p.id, { titre: p.nom + ', ' + p.latin + ', dessin de la plante en pot' });
+  $('#f-dessin').innerHTML = SL.photo(p.id, { titre: p.nom + ', ' + p.latin + ', en pot', sizes: '(max-width: 900px) 92vw, 44vw', urgent: true });
 
   /* ---------- Taille du pot ---------- */
   var zp = $('#f-pots'), noms = ['Petit', 'Moyen', 'Grand'];
@@ -26,15 +26,15 @@
       + '<label for="pot-' + i + '"><svg viewBox="0 0 40 44" aria-hidden="true"><g transform="translate(20 44) scale(' + e + ') translate(-20 -44)" fill="#CC8D6B" stroke="#2E2731" stroke-width="' + (1.3 / e).toFixed(2) + '" stroke-linejoin="round"><path d="M8 18l3.500 24a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2L32 18z"/><rect x="5" y="10" width="30" height="8" rx="1.500" fill="#DBA688"/></g></svg>'
       + '<b>' + noms[i] + '</b><small>Pot ' + po.d + '&nbsp;cm</small><small>Plante ' + SL.hauteur(po.h) + '</small></label></div>');
   });
-  var g = $('#f-dessin .plante__g'), btn = $('#f-ajouter'), maxi = p.pots[p.pots.length - 1].h;
+  var g = $('#f-dessin .plante__g') || $('#f-dessin .plante-photo'), btn = $('#f-ajouter'), maxi = p.pots[p.pots.length - 1].h;
   function poser() {
     var po = p.pots[pot];
     $('#f-prix').innerHTML = SL.euros(po.prix);
     btn.innerHTML = 'Ajouter au panier, ' + SL.euros(po.prix);
-    g.style.transform = 'scale(' + [.7, .85, 1][pot] + ')';
+    if (g) g.style.transform = 'scale(' + (g.classList.contains('plante-photo') ? [.86, .93, 1][pot] : [.7, .85, 1][pot]) + ')';
     var t = $('#f-toise');
     t.innerHTML = '≈ ' + SL.hauteur(po.h);
-    var haut = 40; try { haut = g.getBBox().y; } catch (e) { /* dessin pas encore mesurable */ }
+    var haut = 40; try { haut = g.getBBox().y; }  catch (e) { /* dessin pas encore mesurable */ }
     t.style.setProperty('--h', Math.round((368 - haut) * [.7, .85, 1][pot] / 368 * 100));
     try { history.replaceState(null, '', location.pathname + '?p=' + p.id + '&pot=' + pot); } catch (e) { /* ouvert en fichier local */ }
   }

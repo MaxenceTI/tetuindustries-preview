@@ -483,7 +483,7 @@
     return s;
   };
 
-  PLANCHES.aspidistra = function (R) {
+  PLANCHES.philodendron = function (R) {
     var s = pot(160, 368, 100, 80), haut = 288;
     var feuilles = [
       [-4, 150, 60, 118, 44, 19], [6, 178, 70, 214, 34, 19], [-10, 120, 120, 66, 84, 18], [12, 206, 130, 262, 100, 18],
@@ -596,4 +596,24 @@
   SL.picto = function (nom, cls) {
     return '<svg class="picto' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (PICTOS[nom] || '') + '</svg>';
   };
+
+  /* ---------- La photo de la plante ----------
+     Le cadre de la planche botanique ne bouge pas : seul le dessin central
+     devient une vraie plante. Si la photo manque, le dessin reprend sa place. */
+  var AVEC_PHOTO = ['monstera', 'pilea', 'sanseviere', 'calathea', 'pothos', 'caoutchouc',
+    'zamioculcas', 'chlorophytum', 'fougere', 'kentia', 'philodendron', 'echeveria'];
+
+  SL.photo = function (id, o) {
+    o = o || {};
+    if (AVEC_PHOTO.indexOf(id) < 0) return SL.dessin(id, o);
+    var b = 'assets/img/' + id;
+    var p = SL.plante ? SL.plante(id) : null;
+    var alt = o.titre || ((p ? p.nom + ', ' + p.latin : id) + ', en pot');
+    return '<img class="plante-photo" src="' + b + '-800.webp"'
+      + ' srcset="' + b + '-480.webp 480w, ' + b + '-800.webp 800w, ' + b + '-1280.webp 1280w"'
+      + ' sizes="' + (o.sizes || '(max-width: 700px) 92vw, 30vw') + '"'
+      + ' width="800" height="1000" alt="' + String(alt).replace(/"/g, '&quot;') + '"'
+      + ' loading="' + (o.urgent ? 'eager' : 'lazy') + '" decoding="async">';
+  };
+
 })();

@@ -60,7 +60,7 @@ window.SL = (function () {
       lum: [2, 3], ideal: 3, eau: 2, diff: 2, sure: true, adulte: 35, places: ['etagere', 'meuble'],
       eauTxt: 'Tous les 8 à 10 jours. Les feuilles qui s’affaissent vous préviennent.',
       lumTxt: 'Lumière vive sans soleil direct. Tournez le pot d’un quart de tour chaque semaine pour un port régulier.',
-      toxTxt: 'Sans danger pour les chats, les chiens et les enfants.',
+      toxTxt: 'Toxique si on la mâche : à tenir hors de portée des chats, des chiens et des enfants.',
       pots: [{ d: 10, h: 15, prix: 12 }, { d: 13, h: 25, prix: 19 }, { d: 17, h: 35, prix: 32 }],
       signes: [
         ['Elle penche toute d’un côté', 'Elle cherche la lumière. Un quart de tour par semaine suffit.'],
@@ -189,10 +189,10 @@ window.SL = (function () {
       ]
     },
     {
-      id: 'aspidistra', nom: 'Aspidistra', latin: 'Aspidistra elatior', famille: 'Asparagacées', origine: 'Sous-bois du Japon',
-      accroche: 'La plante des cages d’escalier, qui traverse les décennies sans se plaindre.',
-      texte: 'Les Anglais la surnomment la plante en fonte. Elle vit dans l’ombre, le froid, l’oubli, et se transmet de génération en génération. Elle pousse lentement, mais elle ne meurt pas.',
-      lum: [1, 2], ideal: 1, eau: 1, diff: 1, sure: true, adulte: 70, places: ['meuble', 'sol'],
+      id: 'philodendron', nom: 'Philodendron', latin: 'Philodendron hederaceum', famille: 'Aracées', origine: 'Sous-bois d’Amérique centrale',
+      accroche: 'Celle qui pousse dans un couloir sombre et qu’on oublie d’arroser sans conséquence.',
+      texte: 'Sous les arbres d’Amérique centrale, elle grimpe dans la pénombre. Chez vous, c’est la même chose : un coin sans fenêtre proche lui suffit, et ses feuilles panachées s’allongent sans qu’on s’en occupe. Elle pardonne les oublis d’arrosage, et elle se bouture en trois minutes dans un verre d’eau.',
+      lum: [1, 2], ideal: 1, eau: 1, diff: 1, sure: false, adulte: 70, places: ['meuble', 'sol'],
       eauTxt: 'Toutes les 3 semaines. Elle préfère manquer d’eau qu’en avoir trop.',
       lumTxt: 'L’ombre lui convient. C’est la seule de la serre à se plaire vraiment dans une entrée sans fenêtre proche.',
       toxTxt: 'Sans danger pour les chats, les chiens et les enfants.',

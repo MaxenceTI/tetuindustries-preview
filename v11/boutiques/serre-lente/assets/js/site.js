@@ -65,7 +65,7 @@
     art.setAttribute('data-apparait', '');
     art.style.setProperty('--i', (i || 0) % 4);
     var href = 'produit.html?p=' + p.id;
-    art.innerHTML = '<a class="carte__visuel cadre" href="' + href + '" aria-label="' + p.nom + ', ' + p.latin + '"><span class="etq cadre__num">' + SL.planche(p) + '</span>' + SL.dessin(p.id) + '</a>'
+    art.innerHTML = '<a class="carte__visuel cadre" href="' + href + '" aria-label="' + p.nom + ', ' + p.latin + '"><span class="etq cadre__num">' + SL.planche(p) + '</span>' + SL.photo(p.id) + '</a>'
       + '<div class="carte__tete"><h3 class="carte__nom"><a href="' + href + '">' + p.nom + '</a></h3><p class="carte__prix">dès ' + SL.euros(SL.prixMin(p)) + '</p></div>'
       + '<p class="latin">' + p.latin + '</p>' + SL.reperes(p);
     return art;
@@ -152,7 +152,7 @@
     var h = '<ul class="lignes">';
     lignes.forEach(function (l, i) {
       var p = SL.plante(l.id), po = p.pots[l.pot], href = 'produit.html?p=' + p.id + '&pot=' + l.pot;
-      h += '<li class="ligne"><a class="ligne__vis" href="' + href + '" aria-label="' + p.nom + '">' + SL.dessin(p.id) + '</a>'
+      h += '<li class="ligne"><a class="ligne__vis" href="' + href + '" aria-label="' + p.nom + '">' + SL.photo(p.id) + '</a>'
         + '<div><p class="ligne__nom"><a href="' + href + '">' + p.nom + '</a></p>'
         + '<p class="ligne__var">Pot de ' + po.d + '&nbsp;cm, plante de ' + SL.hauteur(po.h) + ' environ</p>'
         + '<div class="ligne__bas">' + qte(i, l.q) + '<button type="button" class="ligne__ret" data-retirer="' + i + '">Retirer</button></div></div>'
