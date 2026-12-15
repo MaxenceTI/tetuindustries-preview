@@ -1,0 +1,214 @@
+/* ============================================================
+   reponses.css  ·  la page ou Max coche, et recopie le resume
+   ============================================================ */
+
+.rp-l {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.rp-q {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  gap: 18px clamp(16px, 2.6vw, 38px);
+  align-items: center;
+  margin: 0;
+  padding: 15px clamp(15px, 2vw, 22px);
+  background: var(--paper);
+  transition: background-color .2s var(--ease-out);
+}
+.rp-q.est-repondu { background: var(--paper); }
+.rp-q:hover { background: var(--paper-2); }
+
+.rp-q-t { min-width: 0; }
+.rp-qt {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: .98rem;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.rp-qn { margin: .25rem 0 0; max-width: 56ch; font-size: .86rem; line-height: 1.58; color: var(--ink-2); }
+.rp-qn b { color: var(--ink); font-weight: 600; }
+
+.rp-os { display: flex; flex-wrap: wrap; gap: .4rem; align-content: center; }
+.rp-os-gd { margin-top: .9rem; }
+
+.rp-o {
+  position: relative;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  font-family: var(--f-body);
+  font-size: .85rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color .16s var(--ease-out), background-color .16s var(--ease-out),
+              color .16s var(--ease-out), box-shadow .16s var(--ease-out);
+}
+.rp-o:hover { border-color: var(--ink-3); color: var(--ink); }
+.rp-o[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 8px -3px rgba(10, 10, 11, .5);
+}
+.rp-o:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+
+.rp-cs {
+  display: inline-block;
+  margin-left: .5em;
+  padding: 1px 6px;
+  border-radius: 20px;
+  background: rgba(184, 64, 43, .11);
+  color: var(--verm);
+  font-family: var(--f-mono);
+  font-size: .56rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.rp-o[aria-pressed="true"] .rp-cs { background: rgba(255, 255, 255, .16); color: var(--verm-light); }
+
+/* les champs libres */
+.rp-ch { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); }
+.rp-in {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-2);
+  font-family: var(--f-body);
+  font-size: .9rem;
+  line-height: 1.55;
+  color: var(--ink);
+  transition: border-color .18s var(--ease-out), background-color .18s var(--ease-out);
+}
+.rp-in::placeholder { color: var(--ink-3); }
+.rp-in:focus { outline: none; border-color: var(--ink); background: var(--paper); }
+.rp-ta { resize: vertical; min-height: 70px; }
+
+.rp-urgent { background: #FDF7F5; }
+.rp-urgent:hover { background: #FBF0EC; }
+.rp-urgent .rp-qt { color: var(--verm); }
+
+/* la question mise en avant : combien de fiches */
+.rp-pr {
+  margin-top: 1.7rem;
+  padding: clamp(18px, 2.2vw, 26px);
+  border: 1px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.rp-pr-t {
+  margin: 0 0 .6rem;
+  font-family: var(--f-mono);
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--verm);
+}
+.rp-pr-q {
+  margin: 0;
+  max-width: 48ch;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(1.02rem, 1.6vw, 1.22rem);
+  line-height: 1.3;
+  letter-spacing: -.024em;
+  color: var(--ink);
+}
+.rp-pr-n {
+  margin: 1.1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  max-width: 76ch;
+  font-size: .89rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.rp-pr-n b { color: var(--ink); font-weight: 600; }
+
+/* ---------- le resume ---------- */
+
+.rp-fin {
+  border: 1px solid var(--ink);
+  border-radius: var(--r-l);
+  background: var(--ink);
+  overflow: hidden;
+}
+.rp-fin-t {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px clamp(16px, 2vw, 22px);
+  border-bottom: 1px solid rgba(255, 255, 255, .15);
+}
+.rp-fin-c { margin: 0; font-family: var(--f-mono); font-size: .74rem; letter-spacing: .04em; color: rgba(255, 255, 255, .55); }
+.rp-fin-c b { font-weight: 400; color: #fff; font-size: 1.1rem; }
+.rp-fin-b { display: flex; align-items: center; gap: 12px; }
+
+.rp-cop {
+  padding: 8px 17px;
+  border: 1px solid var(--verm);
+  border-radius: 22px;
+  background: var(--verm);
+  font-family: var(--f-body);
+  font-size: .87rem;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color .18s var(--ease-out), border-color .18s var(--ease-out);
+}
+.rp-cop:hover { background: var(--verm-light); border-color: var(--verm-light); }
+.rp-cop.est-fait { background: #157543; border-color: #157543; }
+
+.rp-raz {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--f-body);
+  font-size: .8rem;
+  color: rgba(255, 255, 255, .45);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.rp-raz:hover { color: var(--verm-light); }
+
+.rp-out {
+  margin: 0;
+  padding: clamp(16px, 2vw, 24px);
+  max-height: 460px;
+  overflow: auto;
+  font-family: var(--f-mono);
+  font-size: .74rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, .8);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 860px) {
+  .rp-q, .rp-ch { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rp-o { font-size: .82rem; padding: 7px 11px; }
+  .rp-fin-t { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-o, .rp-q, .rp-in { transition: none; }
+}
