@@ -381,6 +381,24 @@
     }
   }
 
+  /* ---------- FAQ 1 : les familles rangent les questions ---------- */
+  var fq = document.querySelector('[data-fq-list]');
+  if (fq) {
+    var fqB = [].slice.call(document.querySelectorAll('[data-fq-f]'));
+    var fqI = [].slice.call(fq.querySelectorAll('details[data-fam]'));
+    fqB.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-fq-f');
+        fqB.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        fqI.forEach(function (it) {
+          var ok = f === '*' || it.getAttribute('data-fam') === f;
+          if (!ok) it.open = false;
+          if (ok) it.removeAttribute('hidden'); else it.setAttribute('hidden', '');
+        });
+      });
+    });
+  }
+
   /* on ne quitte pas la page depuis un exemple */
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[href="#x"]');

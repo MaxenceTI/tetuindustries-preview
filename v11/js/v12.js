@@ -227,7 +227,7 @@
         var e = etat();
         if (!e.repondu) {
           out.innerHTML = '<p class="est-k">Votre note</p>'
-            + '<p class="est-attente">Répondez aux vingt questions.</p>'
+            + '<p class="est-attente">Répondez aux six questions.</p>'
             + '<p class="est-fine">La note et les trois corrections prioritaires s’affichent ici, et se mettent à jour à chaque réponse. Rien n’est envoyé : tout est calculé dans votre navigateur.</p>';
           if (live) live.textContent = '';
           return;
@@ -411,17 +411,222 @@
       calcul();
     })();
 
-    /* ---------- Progression de lecture ---------- */
-    var prog = $('.read-prog');
-    if (prog) {
-      var updProg = raf(function () {
-        var max = h.scrollHeight - w.innerHeight;
-        prog.style.setProperty('--read', max > 0 ? Math.min(1, w.scrollY / max).toFixed(4) : '0');
+    /* ---------- Progression de lecture et partie en cours ---------- */
+    (function () {
+      var prog = $('.read-prog'), barre = $('[data-hd]'), ou = $('[data-hd-ou] b');
+      if (!prog && !barre) return;
+
+      /* les parties de la page : on lit le titre que la section designe deja */
+      var parts = [];
+      $$('main section[aria-labelledby]').forEach(function (s) {
+        var t = d.getElementById(s.getAttribute('aria-labelledby'));
+        if (!t) return;
+        var nom = (t.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!nom) return;
+        nom = nom.split(/[.!?]/)[0].trim();
+        if (nom.length > 34) nom = nom.slice(0, 33).replace(/[\s,;:]+\S*$/, '') + '\u2026';
+        parts.push({ el: s, nom: nom });
       });
-      w.addEventListener('scroll', updProg, { passive: true });
-      w.addEventListener('resize', updProg);
-      updProg();
+      var dernier = '';
+
+      var upd = raf(function () {
+        var max = h.scrollHeight - w.innerHeight;
+        var part = max > 0 ? Math.min(1, w.scrollY / max) : 0;
+        var v = part.toFixed(4);
+        if (prog) prog.style.setProperty('--read', v);
+        if (barre) barre.style.setProperty('--read', v);
+        if (!ou || !parts.length) return;
+        var seuil = 110, vue = null;
+        parts.forEach(function (p) { if (p.el.getBoundingClientRect().top <= seuil) vue = p; });
+        var nom = vue ? vue.nom : '';
+        if (nom === dernier) return;
+        dernier = nom;
+        ou.textContent = nom;
+      });
+      w.addEventListener('scroll', upd, { passive: true });
+      w.addEventListener('resize', upd);
+      upd();
+    })();
+
+    /* ---------- Le composeur et le curseur avant / apres ---------- */
+    (function () {
+      var douce = !(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var euros = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0\u20ac'; };
+      var BASE = 2900;
+
+  /* =====================================================================
+     Version 1 : le plan de travail
+     ===================================================================== */
+  var bq = $('[data-bq]');
+  if (bq) {
+    var vue = bq.querySelector('[data-bq-vue]');
+    var etat = bq.querySelector('[data-bq-etat]');
+    var collk = bq.querySelector('[data-bq-collk]');
+    var dock = $('.cq-dock');
+    var tuiles = ($$('[data-opt]'));
+    var jauge = $('[data-jauge]');
+    var nb = $('[data-nb]');
+    var total = $('[data-total]');
+    var dit = $('[data-dit]');
+    var jouer = $('[data-jouer]');
+    var jouerT = $('[data-jouer-t]');
+    var lignes = ($$('[data-li]'));
+
+    var ordre = ['produits', 'photos', 'textes', 'visuels', 'logo', 'surmesure'];
+    var cible = { produits: 'produits', textes: 'produits', photos: 'produits', visuels: 'visuels', logo: '', surmesure: 'surmesure' };
+    var minuteur = null;
+
+    var pris = function (b) { return b.getAttribute('aria-pressed') === 'true'; };
+
+    var txt = function (el, cle) {
+      var v = el.getAttribute(cle);
+      if (v !== null) { el.textContent = v; }
+    };
+
+    var compte = function () {
+      var manque = [], somme = BASE, n = 0;
+      tuiles.forEach(function (b) {
+        var cle = b.getAttribute('data-opt');
+        if (pris(b)) { somme += parseInt(b.getAttribute('data-prix'), 10) || 0; n++; }
+        else { manque.push(cle); }
+        var li = b.parentNode;
+        if (li) { li.className = pris(b) ? 'est-on' : ''; }
+      });
+      bq.setAttribute('data-manque', manque.join(' '));
+
+      var net = manque.indexOf('produits') === -1;
+      if (collk) { txt(collk, net ? 'data-net' : 'data-brut'); }
+      [].slice.call(bq.querySelectorAll('.bq-t, .bq-p')).forEach(function (el) {
+        txt(el, net ? 'data-net' : 'data-brut');
+      });
+
+      lignes.forEach(function (li) {
+        var on = manque.indexOf(li.getAttribute('data-li')) === -1;
+        li.classList.toggle('est-on', on);
+      });
+
+      if (jauge) { jauge.style.width = (n / 6 * 100) + '%'; }
+      if (nb) { nb.textContent = String(n); }
+      if (total) { total.textContent = euros(somme); }
+      if (etat) { txt(etat, n === 0 ? 'data-dep' : (n === 6 ? 'data-fin' : 'data-mi')); }
+      return n;
+    };
+
+    var vers = function (cle) {
+      if (!vue) { return; }
+      var nom = cible[cle], y = 0;
+      if (nom) {
+        var el = bq.querySelector('[data-bq-el="' + nom + '"]');
+        if (!el) { return; }
+        y = vue.scrollTop + (el.getBoundingClientRect().top - vue.getBoundingClientRect().top) - 54;
+        if (y < 0) { y = 0; }
+      }
+      if (vue.scrollTo) { vue.scrollTo({ top: y, behavior: douce ? 'smooth' : 'auto' }); }
+      else { vue.scrollTop = y; }
+    };
+
+    var phrase = function (b, ok) {
+      if (!dit) { return; }
+      var tous = tuiles.every(pris), aucun = !tuiles.some(pris);
+      if (tous) { txt(dit, 'data-fini'); return; }
+      if (aucun) { txt(dit, 'data-dep'); return; }
+      dit.textContent = b.getAttribute(ok ? 'data-on' : 'data-off') || '';
+    };
+
+    var libelleJouer = function () {
+      if (!jouerT || !jouer) { return; }
+      var tous = tuiles.every(pris);
+      var cle = minuteur ? 'data-t2' : (tous ? 'data-t3' : 'data-t1');
+      txt(jouerT, cle);
+    };
+
+    var stop = function () {
+      if (minuteur) { clearTimeout(minuteur); minuteur = null; }
+      if (dock) { dock.classList.remove('est-en-cours'); }
+      libelleJouer();
+    };
+
+    var joue = function () {
+      if (minuteur) { stop(); return; }
+      tuiles.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      compte();
+      if (dit) { txt(dit, 'data-dep'); }
+      if (vue) { vue.scrollTop = 0; }
+      if (dock) { dock.classList.add('est-en-cours'); }
+      var i = 0;
+      var pas = function () {
+        if (i >= ordre.length) { stop(); return; }
+        var cle = ordre[i++];
+        var b = null;
+        tuiles.forEach(function (t) { if (t.getAttribute('data-opt') === cle) { b = t; } });
+        if (b) {
+          b.setAttribute('aria-pressed', 'true');
+          compte();
+          phrase(b, true);
+          vers(cle);
+        }
+        minuteur = setTimeout(pas, 1150);
+      };
+      libelleJouer();
+      minuteur = setTimeout(pas, 420);
+    };
+
+    tuiles.forEach(function (b) {
+      b.addEventListener('click', function () {
+        stop();
+        var ok = !pris(b);
+        b.setAttribute('aria-pressed', ok ? 'true' : 'false');
+        compte();
+        phrase(b, ok);
+        if (ok) { vers(b.getAttribute('data-opt')); }
+        libelleJouer();
+      });
+    });
+    if (jouer) { jouer.addEventListener('click', joue); }
+    compte();
+    libelleJouer();
+  }
+
+  /* =====================================================================
+     Version 2 : le curseur avant / apres
+     ===================================================================== */
+  var cu = $('[data-cu]');
+  if (cu) {
+    var rg = cu.querySelector('[data-cu-range]');
+    var bouge = function () {
+      cu.style.setProperty('--x', rg.value + '%');
+    };
+    if (rg) {
+      rg.addEventListener('input', bouge);
+      rg.addEventListener('change', bouge);
+      bouge();
     }
+  }
+
+    })();
+
+    /* ---------- FAQ : les familles rangent les questions ---------- */
+    (function () {
+      var zone = $('[data-faq2]');
+      if (!zone) return;
+      var boutons = $$('[data-faq-f]', zone);
+      var items = $$('details[data-fam]', zone);
+      var vide = $('[data-faq-vide]', zone);
+      if (!boutons.length || !items.length) return;
+      boutons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = b.getAttribute('data-faq-f');
+          boutons.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+          var n = 0;
+          items.forEach(function (it) {
+            var ok = f === '*' || it.getAttribute('data-fam') === f;
+            if (ok) n++; else it.open = false;
+            if (ok) it.removeAttribute('hidden'); else it.setAttribute('hidden', '');
+          });
+          if (vide) { if (n) vide.setAttribute('hidden', ''); else vide.removeAttribute('hidden'); }
+        });
+      });
+    })();
 
     /* ---------- Menu : les vignettes ne se chargent qu'à la première ouverture ---------- */
     var mb = $('.menu-btn'), menu = $('#menu');
