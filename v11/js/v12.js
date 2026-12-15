@@ -419,12 +419,16 @@
       /* les parties de la page : on lit le titre que la section designe deja */
       var parts = [];
       $$('main section[aria-labelledby]').forEach(function (s) {
-        var t = d.getElementById(s.getAttribute('aria-labelledby'));
-        if (!t) return;
-        var nom = (t.textContent || '').replace(/\s+/g, ' ').trim();
+        /* le surtitre porte le nom de la partie ; le titre n'est qu'une phrase */
+        var k = $('.kicker, .mq-l, .demo-tag', s);
+        var nom = k ? (k.textContent || '') : '';
+        if (!nom) {
+          var ti = d.getElementById(s.getAttribute('aria-labelledby'));
+          nom = ti ? (ti.textContent || '') : '';
+        }
+        nom = nom.replace(/\s+/g, ' ').trim().split(/[.!?]/)[0].trim();
         if (!nom) return;
-        nom = nom.split(/[.!?]/)[0].trim();
-        if (nom.length > 34) nom = nom.slice(0, 33).replace(/[\s,;:]+\S*$/, '') + '\u2026';
+        if (nom.length > 30) nom = nom.slice(0, 29).replace(/[\s,;:]+\S*$/, '') + '\u2026';
         parts.push({ el: s, nom: nom });
       });
       var dernier = '';
