@@ -57,7 +57,7 @@
     function ligneBase() {
       var li = document.createElement('li');
       li.className = 'dv-base';
-      li.innerHTML = '<span class="dv-n">—</span>' +
+      li.innerHTML = '<span class="dv-n">–</span>' +
         '<span class="dv-t">Signature, la boutique complète</span>' +
         '<span class="dv-u">tout ce qui est compris</span>' +
         '<span class="dv-p">' + euros(BASE) + '</span>';

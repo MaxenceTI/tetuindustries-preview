@@ -1,0 +1,393 @@
+/* ============================================================
+   faq.css  ·  la FAQ actuelle retravaillee, trois versions
+   Les classes faq2-* viennent de styles.css et sont reprises
+   telles quelles : filtres, carte d'appel, etat vide.
+   ============================================================ */
+
+.fa-cadre {
+  padding: clamp(20px, 2.6vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--paper);
+}
+
+.fa-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: clamp(22px, 3.4vw, 58px);
+  align-items: start;
+}
+
+.fa-h {
+  margin: .35rem 0 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.2vw, 1.72rem);
+  line-height: 1.12;
+  letter-spacing: -.028em;
+  color: var(--ink);
+}
+.fa-h em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--verm); }
+
+.fa-side .faq2-card { margin-top: 1.5rem; border-radius: 16px; }
+.fa-side .faq2-card-t { font-size: 1.02rem; }
+.fa-side .faq2-card p { font-size: .9rem; }
+
+/* ---------- la liste, commune aux versions 1 et 2 ---------- */
+
+.fa-l { border-top: 1px solid var(--line); }
+
+.fa-d { border-bottom: 1px solid var(--line); }
+
+.fa-d > summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  gap: 16px;
+  align-items: start;
+  padding: 1.05rem 0 1rem;
+}
+.fa-d > summary::-webkit-details-marker { display: none; }
+.fa-d > summary:focus-visible { outline: 2px solid var(--verm); outline-offset: 3px; border-radius: 4px; }
+
+.fa-sq { display: block; }
+
+.fa-n {
+  display: block;
+  margin-bottom: .3rem;
+  font-family: var(--f-mono);
+  font-size: .66rem;
+  letter-spacing: .1em;
+  color: var(--ink-3);
+}
+
+.fa-q {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1.01rem;
+  line-height: 1.3;
+  letter-spacing: -.018em;
+  color: var(--ink);
+  transition: color .2s var(--ease-out);
+}
+
+/* c'est tout l'interet de la version 1 : elle est la sans clic */
+.fa-c {
+  display: block;
+  margin-top: .32rem;
+  max-width: 48ch;
+  font-size: .915rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.fa-c b { font-weight: 600; color: var(--ink); }
+
+.fa-sg {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: border-color .2s var(--ease-out), background-color .2s var(--ease-out);
+}
+.fa-sg::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-right: 1.4px solid var(--ink-3);
+  border-bottom: 1.4px solid var(--ink-3);
+  transform: rotate(45deg);
+  transition: transform .34s var(--ease-out), border-color .2s var(--ease-out);
+}
+.fa-d > summary:hover .fa-q { color: var(--verm); }
+.fa-d > summary:hover .fa-sg { border-color: var(--verm); }
+.fa-d > summary:hover .fa-sg::after { border-color: var(--verm); }
+.fa-d[open] > summary .fa-sg { border-color: var(--ink); background: var(--ink); }
+.fa-d[open] > summary .fa-sg::after { border-color: #fff; transform: rotate(-135deg) translate(-1.5px, -1.5px); }
+
+.fa-a { overflow: hidden; }
+.fa-a > *:first-child { margin-top: .1rem; }
+.fa-a p {
+  margin: 0 0 .75rem;
+  max-width: 58ch;
+  font-size: .94rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+.fa-a p:last-child { margin-bottom: 1.2rem; }
+.fa-a b { color: var(--ink); font-weight: 600; }
+.fa-a a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.fa-a a:hover { color: var(--verm); }
+.fa-pr a { text-decoration: none; }
+
+.fa-d[hidden] { display: none; }
+
+/* la pastille neuf, sur les quatre questions ajoutees */
+.fa-d[data-neuf] .fa-q::after,
+.fa3-q[data-neuf] .fa3-t::after {
+  content: 'neuf';
+  display: inline-block;
+  margin-left: .5em;
+  transform: translateY(-1px);
+  padding: 1px 6px;
+  border-radius: 20px;
+  background: var(--verm);
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: .56rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.fa-pz {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 20px;
+  background: var(--verm);
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: .58rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+/* ---------- le diagnostic ---------- */
+
+.fa-diag {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.fa-diag li {
+  margin: 0;
+  padding: 17px 19px 19px;
+  background: var(--paper);
+  font-size: .92rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.fa-diag b {
+  display: block;
+  margin-bottom: .3rem;
+  font-family: var(--f-mono);
+  font-size: .68rem;
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---------- version 2 : le champ ---------- */
+
+.fa2-champ {
+  position: relative;
+  margin-top: 1.3rem;
+}
+.fa2-loupe {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  margin-top: -8px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 50%;
+}
+.fa2-loupe::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  bottom: -3px;
+  width: 7px;
+  height: 1.5px;
+  background: var(--ink-3);
+  transform: rotate(45deg);
+}
+.fa2-in {
+  width: 100%;
+  padding: 13px 14px 13px 38px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  font-family: var(--f-body);
+  font-size: .97rem;
+  color: var(--ink);
+  transition: border-color .2s var(--ease-out), background-color .2s var(--ease-out);
+}
+.fa2-in::placeholder { color: var(--ink-3); }
+.fa2-in:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: var(--paper);
+}
+.fa2-in::-webkit-search-cancel-button { cursor: pointer; }
+
+.fa2-etat {
+  margin: .7rem 0 .6rem;
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+}
+.fa2-etat b { color: var(--verm); font-weight: 400; }
+
+.fa2-sug { display: flex; flex-wrap: wrap; gap: .4rem; }
+.fa2-s {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: transparent;
+  font-family: var(--f-body);
+  font-size: .82rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color .18s var(--ease-out), color .18s var(--ease-out), background-color .18s var(--ease-out);
+}
+.fa2-s:hover { border-color: var(--ink); color: var(--ink); }
+.fa2-s[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.fa2-rien {
+  margin: 1.4rem 0;
+  font-size: .94rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+.fa2-rien a { color: var(--verm); text-decoration: none; }
+
+/* le mot trouve, surligne dans la question */
+.fa-mk { background: rgba(184, 64, 43, .14); color: var(--ink); border-radius: 2px; }
+
+/* ---------- version 3 : tout ouvert ---------- */
+
+.fa3-cadre { padding: clamp(22px, 3vw, 40px); }
+
+.fa3-tete {
+  max-width: 54ch;
+  padding-bottom: clamp(18px, 2.4vw, 28px);
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--line);
+}
+.fa3-lead {
+  margin: .7rem 0 0;
+  font-size: .95rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.fa3-cols { columns: 2; column-gap: clamp(26px, 3.6vw, 56px); }
+
+.fa3-f { break-inside: avoid-column; margin-bottom: 1.7rem; }
+
+.fa3-fn {
+  margin: 0 0 .9rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--f-mono);
+  font-size: .68rem;
+  font-weight: 400;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.fa3-fn sup { font-size: .8em; color: var(--ink-3); }
+
+.fa3-q { margin-bottom: 1.15rem; break-inside: avoid-column; }
+
+.fa3-t {
+  margin: 0 0 .25rem;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: .95rem;
+  line-height: 1.32;
+  letter-spacing: -.016em;
+  color: var(--ink);
+}
+.fa3-t span {
+  margin-right: .55em;
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: .62rem;
+  letter-spacing: .08em;
+  color: var(--ink-3);
+}
+.fa3-c {
+  margin: 0 0 .4rem;
+  font-size: .9rem;
+  line-height: 1.52;
+  color: var(--ink);
+  font-weight: 500;
+}
+.fa3-a p {
+  margin: 0 0 .5rem;
+  font-size: .875rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+.fa3-a p:last-child { margin-bottom: 0; }
+.fa3-a b { color: var(--ink); font-weight: 600; }
+.fa3-a a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.fa3-a .fa-pr { display: none; } /* en document, le lien de preuve alourdit la colonne */
+
+/* ---------- version 4 : les questions ajoutees ---------- */
+
+.fa4 {
+  list-style: none;
+  counter-reset: fa4;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.fa4 li { margin: 0; padding: 18px 20px 19px; background: var(--paper); }
+.fa4-q {
+  margin: 0 0 .3rem;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: -.018em;
+  color: var(--ink);
+}
+.fa4-q span {
+  margin-right: .6em;
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: .64rem;
+  letter-spacing: .09em;
+  color: var(--verm);
+}
+.fa4-r { margin: 0; font-size: .92rem; line-height: 1.6; color: var(--ink-2); }
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 860px) {
+  .fa-grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .fa-diag { grid-template-columns: minmax(0, 1fr); }
+  .fa3-cols { columns: 1; }
+  .fa-cadre { padding: 16px; border-radius: 18px; }
+  .fa-q { font-size: .96rem; }
+  .fa-c { font-size: .88rem; }
+  .fa-sg { margin-top: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-sg, .fa-sg::after, .fa-q { transition: none; }
+}
