@@ -74,6 +74,54 @@
     });
   }
 
+  /* ---------- E1 : la ligne qui s'ouvre sur son exemple ---------- */
+  var opL = document.querySelector('[data-op-liste]');
+  if (opL) {
+    [].slice.call(opL.querySelectorAll('.op-bt')).forEach(function (bt) {
+      bt.addEventListener('click', function () {
+        var vol = bt.nextElementSibling, ouvre = bt.getAttribute('aria-expanded') !== 'true';
+        [].slice.call(opL.querySelectorAll('.op-bt')).forEach(function (a) {
+          a.setAttribute('aria-expanded', 'false');
+          if (a.nextElementSibling) a.nextElementSibling.hidden = true;
+        });
+        bt.setAttribute('aria-expanded', ouvre ? 'true' : 'false');
+        if (vol) vol.hidden = !ouvre;
+      });
+    });
+  }
+
+  /* ---------- E2 : la meme liste, l'exemple dans une vitrine qui reste ----------
+     Les textes ne sont ecrits qu'une fois : E2 recopie ceux de E1. */
+  var op2 = document.querySelector('[data-op2]');
+  if (op2 && opL) {
+    var liste2 = op2.querySelector('[data-op2-liste]'),
+        vit = op2.querySelector('[data-op2-vitrine]'),
+        boutons2 = [];
+
+    [].slice.call(opL.querySelectorAll('.op-bt')).forEach(function (bt) {
+      var ex = bt.nextElementSibling ? bt.nextElementSibling.querySelector('.op-ex') : null;
+      if (!ex) return;
+      var li = document.createElement('li');
+      var b2 = document.createElement('button');
+      b2.type = 'button';
+      b2.className = 'op2-bt';
+      b2.setAttribute('aria-pressed', 'false');
+      b2.innerHTML = '<span class="op-t">' + bt.querySelector('.op-t').innerHTML + '</span>' +
+                     '<span class="op-p">' + bt.querySelector('.op-p').innerHTML + '</span>';
+      b2.addEventListener('click', function () {
+        boutons2.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b2.setAttribute('aria-pressed', 'true');
+        vit.textContent = '';
+        vit.appendChild(ex.cloneNode(true));
+      });
+      boutons2.push(b2);
+      li.appendChild(b2);
+      liste2.appendChild(li);
+    });
+
+    if (boutons2.length > 1) boutons2[1].click();
+  }
+
   /* ---------- D1 : le nom qui se remplit sur le dernier tiers ---------- */
   var fpv = document.querySelector('[data-fp-v] .fpV-pl');
   if (fpv) {
