@@ -204,7 +204,6 @@
   .fpX-img { transform: none; }
 }
 
-.mq-ail-neuf { margin-top: 1.1rem; padding: 11px 14px; border-left: 3px solid var(--verm); background: var(--paper-2); }
 
 /* ================= E · LA LISTE DES OPTIONS ================= */
 .op { max-width: 860px; margin: 0 auto; }
@@ -295,3 +294,4 @@
   .op-ab { grid-template-columns: 1fr; }
   .op-oui { grid-template-columns: 1fr; }
 }
+
