@@ -1,0 +1,207 @@
+/* Deuxieme passe des maquettes : registre, barre P, engagements, bas de page.
+   Depend de nav.css pour le cadre des fausses fenetres. */
+
+.c2-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.c2-c { display: flex; flex-direction: column; }
+.c2-d { margin: .9rem 0 0; font-size: var(--fs-2); line-height: 1.6; color: var(--ink-2); }
+.c2-d b, .c2-v b { color: var(--ink); font-weight: 500; }
+.c2-v { margin: .6rem 0 0; padding-top: .6rem; border-top: 1px solid var(--line); font-size: var(--fs-1); line-height: 1.55; color: var(--ink-3); }
+.c2-v b:first-child { display: block; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--verm); margin-bottom: .2rem; }
+.c2-v-att b:first-child { color: #9A5B12; }
+.mq-pour-large li { font-size: var(--fs-2); }
+.mq-ail { margin: 1.3rem 0 0; font-family: var(--f-mono); font-size: var(--fs-1); }
+.mq-ail a { color: var(--verm); text-decoration: none; }
+.mq-ail a:hover { text-decoration: underline; }
+
+/* ================= A · LA MATIERE, TROIS TAILLES DE VERRE ================= */
+.mt { position: relative; isolation: isolate; display: flex; min-height: 372px; padding: 20px; overflow: hidden; }
+.mt::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .24; mix-blend-mode: overlay; z-index: 3; pointer-events: none; }
+.mt-in { display: flex; flex-direction: column; gap: 11px; width: 100%; position: relative; z-index: 2; }
+.mt-k, .mt-h, .mt-p { margin: 0; }
+.mt-l { list-style: none; margin: 0; padding: 0; display: grid; }
+.mt-b { margin-top: auto; display: block; text-align: center; transition: background .3s, color .3s; }
+
+/* version 1 : le verre taille */
+.mt1 { background: #1B1512 url("../boutiques/brulerie-nord/assets/img/atelier-1280.webp") 46% 42% / cover no-repeat; }
+.mt1::before { content: ""; position: absolute; inset: 0; background: linear-gradient(166deg, rgba(14, 10, 9, .16), rgba(14, 10, 9, .74)); z-index: 1; }
+.mt1 .mt-in { background: rgba(255, 255, 255, .13); -webkit-backdrop-filter: blur(14px) saturate(1.25); backdrop-filter: blur(14px) saturate(1.25); border: 1px solid rgba(255, 255, 255, .22); border-radius: 3px; padding: 22px; color: #fff; }
+.mt1 .mt-k { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .15em; text-transform: uppercase; color: rgba(255, 255, 255, .62); }
+.mt1 .mt-h { font-family: var(--f-serif); font-weight: 400; font-size: 30px; line-height: 1.04; }
+.mt1 .mt-p { font-family: var(--f-display); font-weight: 600; font-size: 42px; line-height: 1; letter-spacing: -.045em; }
+.mt1 .mt-l li { padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, .17); font-size: 11.5px; color: rgba(255, 255, 255, .86); line-height: 1.45; }
+.mt1 .mt-b { margin-top: 16px; border: 1px solid rgba(255, 255, 255, .72); border-radius: 2px; padding: 12px 16px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+.mt1:hover .mt-b { background: #fff; color: #15100E; }
+
+/* version 2 : le calque */
+.mt2 { padding: 26px 24px; background: #2A2724 url("../boutiques/la-resserre/assets/img/lieu-1-1280.webp") 50% 44% / cover no-repeat; }
+.mt2::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 16, 13, .18), rgba(20, 16, 13, .42)); z-index: 1; }
+.mt2 .mt-in { background: rgba(255, 255, 255, .74); -webkit-backdrop-filter: blur(5px) saturate(.8); backdrop-filter: blur(5px) saturate(.8); border: 1px solid rgba(255, 255, 255, .9); border-radius: 2px; padding: 22px; color: var(--ink); box-shadow: 0 20px 42px -26px rgba(0, 0, 0, .78); }
+.mt2 .mt-k { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .15em; text-transform: uppercase; color: var(--ink-3); }
+.mt2 .mt-h { font-family: var(--f-serif); font-weight: 400; font-size: 30px; line-height: 1.04; color: var(--ink); }
+.mt2 .mt-p { font-family: var(--f-display); font-weight: 600; font-size: 42px; line-height: 1; letter-spacing: -.045em; color: var(--ink); }
+.mt2 .mt-l li { padding: 9px 0; border-top: 1px solid rgba(10, 10, 11, .14); font-size: 11.5px; color: var(--ink-2); line-height: 1.45; }
+.mt2 .mt-b { margin-top: 16px; border-radius: 2px; padding: 13px 16px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 500; }
+.mt2:hover .mt-b { background: var(--verm); }
+
+/* version 3 : la vitrine */
+.mt3 { padding: 0; background: #14110F url("../boutiques/la-resserre/assets/img/table-ferme-1280.webp") 50% 46% / cover no-repeat; }
+.mt3::before { content: ""; position: absolute; inset: 13px; border: 1px solid rgba(255, 255, 255, .34); z-index: 2; pointer-events: none; }
+.mt3 .mt-in { margin: auto 14px 14px; width: auto; flex: 1 1 auto; padding: 46px 18px 18px; background: linear-gradient(to top, rgba(8, 6, 5, .93) 32%, rgba(8, 6, 5, .5) 68%, rgba(8, 6, 5, 0)); color: #fff; }
+.mt3 .mt-k { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .15em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.mt3 .mt-h { font-family: var(--f-serif); font-weight: 400; font-size: 32px; line-height: 1.02; }
+.mt3 .mt-p { font-family: var(--f-display); font-weight: 600; font-size: 46px; line-height: 1; letter-spacing: -.05em; }
+.mt3 .mt-l { gap: 4px; }
+.mt3 .mt-l li { font-size: 11.5px; color: rgba(255, 255, 255, .78); line-height: 1.45; }
+.mt3 .mt-b { margin-top: 13px; width: -moz-max-content; width: max-content; text-align: left; padding: 0 0 4px; border-bottom: 1px solid rgba(255, 255, 255, .62); font-size: 13px; color: #fff; }
+.mt3 .mt-b::after { content: " \2192"; }
+.mt3:hover .mt-b { border-bottom-color: var(--verm-light); color: var(--verm-light); }
+
+/* ================= B · LA BARRE P, RETRAVAILLEE ================= */
+.nvB { position: sticky; top: 0; z-index: 5; padding: 12px 14px; --c: #2B2B30; --p: 0; transition: padding .45s var(--ease-io); }
+.nvB.est-reduite { padding: 8px 12px; }
+.nvB-in {
+  display: flex; align-items: center; gap: 14px;
+  padding: 8px 9px 8px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border: 1px solid rgba(10, 10, 11, .07);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 10px 30px -20px rgba(10, 10, 11, .5);
+  transition: background .45s, box-shadow .45s, border-color .45s;
+}
+.nvB.est-reduite .nvB-in { background: rgba(255, 255, 255, .9); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 14px 34px -18px rgba(10, 10, 11, .55); border-color: rgba(10, 10, 11, .1); }
+.nvB-nom { display: flex; align-items: center; gap: 9px; flex: none; color: var(--ink); text-decoration: none; }
+.nvB-nom b { font-family: var(--f-display); font-weight: 600; font-size: 14px; letter-spacing: -.01em; white-space: nowrap; }
+
+/* l'anneau : plus epais, borde de blanc, lisible sur n'importe quel fond */
+.nvB-rond { position: relative; display: block; width: 30px; height: 30px; flex: none; border-radius: 50%; background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(10, 10, 11, .13) 0); box-shadow: 0 0 0 1px rgba(255, 255, 255, .85); }
+.nvB-rond i { position: absolute; inset: 5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px #fff; transition: background .6s var(--ease-out), opacity .25s; }
+.nvB-ok { position: absolute; inset: 8px; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.55); transition: opacity .3s, transform .42s var(--ease-out); z-index: 2; }
+.nvB.est-lue .nvB-ok { opacity: 1; transform: none; }
+
+/* le creneau, visible en haut de page seulement */
+.nvB-cr { display: flex; align-items: center; gap: 6px; margin: 0; max-width: 250px; overflow: hidden; white-space: nowrap; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .04em; color: var(--ink-3); transition: max-width .5s var(--ease-io), opacity .28s; }
+.nvB-cr b { font-weight: 400; color: var(--ink); }
+.nvB-pt { width: 6px; height: 6px; flex: none; border-radius: 50%; background: #1F9D55; animation: nvB-bat 2.4s infinite; }
+@keyframes nvB-bat { 0% { box-shadow: 0 0 0 0 rgba(31, 157, 85, .5) } 70% { box-shadow: 0 0 0 6px rgba(31, 157, 85, 0) } 100% { box-shadow: 0 0 0 0 rgba(31, 157, 85, 0) } }
+.nvB.est-reduite .nvB-cr { max-width: 0; opacity: 0; }
+
+/* la partie lue, visible une fois repliee */
+.nvB-ou { display: flex; align-items: baseline; gap: 7px; margin: 0; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .55s var(--ease-io), opacity .3s; }
+.nvB.est-reduite .nvB-ou { max-width: 250px; opacity: 1; }
+.nvB-ou span { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.nvB-ou b { font-size: 12.5px; color: var(--c); transition: color .6s var(--ease-out); }
+
+.nvB-l { display: flex; gap: 16px; margin-left: auto; max-width: 420px; overflow: hidden; transition: max-width .5s var(--ease-io), opacity .3s, gap .4s; }
+.nvB-l a { font-size: 12.5px; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.nvB-l a:hover { color: var(--ink); }
+
+.nvB-cta { position: relative; flex: none; overflow: hidden; padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12.5px; text-decoration: none; white-space: nowrap; text-align: center; transition: background .35s, flex .5s var(--ease-io); }
+.nvB-cta-t, .nvB-cta-s { position: relative; z-index: 2; }
+.nvB-cta-s { display: none; color: rgba(255, 255, 255, .72); }
+.nvB.est-reduite .nvB-cta-s { display: inline; }
+.nvB-cta:hover { background: var(--c); }
+
+/* la jauge dans le bouton, versions P2 et P3 */
+.nvB-jus { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--verm); z-index: 1; transition: width .14s linear; box-shadow: 7px 0 11px -3px rgba(184, 64, 43, .7); }
+.nvB-cta-j.est-plein { background: var(--verm); }
+.nvB-cta-j.est-plein .nvB-cta-s { display: none; }
+
+/* P3 : les liens s'effacent, le bouton prend la place */
+.nvB-3.est-lue .nvB-l { max-width: 0; opacity: 0; gap: 0; }
+.nvB-3.est-lue .nvB-cta { flex: 1 1 auto; }
+
+/* ================= C · LES CINQ ENGAGEMENTS ================= */
+/* version 1 : le releve signe */
+.eg1 { max-width: 720px; margin: 0 auto; }
+.eg1-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 9px; border-bottom: 2px solid var(--ink); }
+.eg1-k { margin: 0; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.eg1-r { margin: 0; font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
+.eg1-ol { margin: 0; padding: 0; list-style: none; counter-reset: eg; }
+.eg1-ol li { counter-increment: eg; display: grid; grid-template-columns: 40px 1fr; gap: 0 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.eg1-ol li::before { content: counter(eg, decimal-leading-zero); grid-column: 1; grid-row: 1 / span 2; font-family: var(--f-mono); font-size: 11px; color: var(--verm); padding-top: 3px; }
+.eg1-t { grid-column: 2; grid-row: 1; margin: 0; font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.35; }
+.eg1-d { grid-column: 2; grid-row: 2; margin: .25rem 0 0; font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+.eg1-pied { display: flex; justify-content: space-between; gap: 26px; flex-wrap: wrap; margin-top: 26px; }
+.eg1-sig { display: grid; gap: 5px; margin: 0; min-width: 240px; }
+.eg1-sig span { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.eg1-sig i { font-style: normal; font-size: 12px; color: var(--ink-3); border-bottom: 1px dashed var(--edge); padding-bottom: 9px; }
+.eg1-n { margin: 18px 0 0; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .05em; color: var(--ink-3); }
+
+/* version 2 : ce qu'il m'en coute */
+.eg2 { display: grid; gap: 8px; max-width: 760px; margin: 0 auto; }
+.eg2-c { position: relative; display: grid; grid-template-columns: 38px 1fr; align-items: start; gap: 0 14px; width: 100%; text-align: left; padding: 15px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; font: inherit; color: inherit; overflow: hidden; transition: border-color .3s, box-shadow .3s; }
+.eg2-c::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--verm); transition: width .3s var(--ease-out); }
+.eg2-c:hover, .eg2-c.est-ouvert { border-color: var(--ink); box-shadow: 0 12px 28px -22px rgba(10, 10, 11, .7); }
+.eg2-c:hover::before, .eg2-c.est-ouvert::before { width: 3px; }
+.eg2-n { grid-area: 1 / 1; font-family: var(--f-mono); font-size: 11px; color: var(--verm); padding-top: 3px; }
+.eg2-f, .eg2-v { grid-area: 1 / 2; transition: opacity .3s var(--ease-out), transform .34s var(--ease-out); }
+.eg2-f b { display: block; font-size: 14.5px; font-weight: 500; color: var(--ink); line-height: 1.35; }
+.eg2-f i { display: block; margin-top: 3px; font-style: normal; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
+.eg2-v { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.eg2-v em { display: block; font-style: normal; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--verm); }
+.eg2-v i { display: block; margin-top: 5px; font-style: normal; font-size: 14px; color: var(--ink); line-height: 1.4; }
+.eg2-v-q em { color: #7C6A4E; }
+.eg2-c:hover .eg2-f, .eg2-c.est-ouvert .eg2-f { opacity: 0; transform: translateY(-8px); }
+.eg2-c:hover .eg2-v, .eg2-c.est-ouvert .eg2-v { opacity: 1; transform: none; }
+.eg2-aide { margin: .3rem 0 0; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); text-align: right; }
+
+/* version 3 : chacun mene a sa preuve */
+.eg3 { max-width: 760px; margin: 0 auto; }
+.eg3-k { margin: 0 0 13px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.eg3-dl { margin: 0; border-top: 2px solid var(--ink); }
+.eg3-dl > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 8px 22px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.eg3-dl dt { font-size: 14.5px; color: var(--ink); line-height: 1.35; }
+.eg3-dl dd { margin: 0; }
+.eg3-p { font-family: var(--f-mono); font-size: 10.5px; color: var(--verm); border-bottom: 1px solid currentColor; padding-bottom: 2px; white-space: nowrap; }
+.eg3-n { margin: 14px 0 0; font-size: 12px; color: var(--ink-3); }
+
+/* ================= D · LE BAS DE PAGE ================= */
+.fp { position: relative; background: var(--ink); color: #fff; padding: 30px 24px 16px; overflow: hidden; }
+.fp-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.fp-cta p { margin: 0; font-size: 15.5px; color: rgba(255, 255, 255, .7); }
+.fp-cta b { color: #fff; font-weight: 500; }
+.fp-b { flex: none; padding: 11px 18px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 500; }
+.fp-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; padding: 20px 0 24px; }
+.fp-cols p { margin: 0 0 5px; font-size: 12.5px; color: rgba(255, 255, 255, .56); }
+.fp-cols .fp-k { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .4); margin-bottom: 9px; }
+.fp-fin { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 0; padding-top: 13px; border-top: 1px solid rgba(255, 255, 255, .12); font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .05em; color: rgba(255, 255, 255, .4); }
+
+/* version V : le nom qui se remplit */
+.fpV-nom { --fpv: 0%; margin: 0 0 6px; }
+.fpV-nom svg { display: block; width: 100%; height: auto; }
+.fpV-tr { fill: none; stroke: rgba(255, 255, 255, .24); stroke-width: 1.1; font-family: var(--f-display); font-weight: 600; letter-spacing: -.02em; }
+.fpV-pl { fill: rgba(255, 255, 255, .82); font-family: var(--f-display); font-weight: 600; letter-spacing: -.02em; clip-path: inset(0 calc(100% - var(--fpv)) 0 0); }
+
+/* version W : le nom coupe par la ligne de fin */
+.fpW-nom { --cut: 58.6%; margin: 0 0 6px; }
+.fpW-nom svg { display: block; width: 100%; height: auto; }
+.fpW-h, .fpW-b { font-family: var(--f-display); font-weight: 600; letter-spacing: -.03em; }
+.fpW-h { fill: #fff; clip-path: inset(0 0 calc(100% - var(--cut)) 0); }
+.fpW-b { fill: rgba(255, 255, 255, .2); clip-path: inset(var(--cut) 0 0 0); }
+.fpW-r { fill: rgba(255, 255, 255, .5); }
+
+/* version X : le nom decoupe dans la matiere */
+.fpX-nom { --fpx: 0px; margin: 0 0 6px; }
+.fpX-nom svg { display: block; width: 100%; height: auto; }
+.fpX-t { font-family: var(--f-display); font-weight: 600; letter-spacing: -.03em; }
+.fpX-fond { fill: #8E6845; }
+.fpX-img { opacity: .9; filter: brightness(1.38) contrast(1.04) saturate(1.06); transform: translateY(var(--fpx)); }
+
+/* ================= PETITS ECRANS ================= */
+@media (max-width: 980px) {
+  .c2-g3 { grid-template-columns: 1fr; }
+  .mt { min-height: 330px; }
+}
+@media (max-width: 760px) {
+  .fp-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eg3-dl > div { grid-template-columns: 1fr; }
+  .eg1-pied { gap: 16px; }
+  .nvB-l { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nvB-pt { animation: none; }
+  .fpX-img { transform: none; }
+}
+
+.mq-ail-neuf { margin-top: 1.1rem; padding: 11px 14px; border-left: 3px solid var(--verm); background: var(--paper-2); }
