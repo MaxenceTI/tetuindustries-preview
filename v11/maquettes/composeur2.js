@@ -220,6 +220,22 @@
     }
   }
 
+  /* ---------- la demo qu'on allege ---------- */
+  var de = document.querySelector('.de');
+  if (de) {
+    var deBz = de.querySelector('.bz');
+    [].slice.call(de.querySelectorAll('[data-de]')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var cle = b.getAttribute('data-de'),
+            liste = (deBz.getAttribute('data-sans') || '').split(' ').filter(Boolean),
+            dedans = liste.indexOf(cle) !== -1;
+        liste = dedans ? liste.filter(function (c) { return c !== cle; }) : liste.concat([cle]);
+        deBz.setAttribute('data-sans', liste.join(' '));
+        b.setAttribute('aria-pressed', dedans ? 'false' : 'true');
+      });
+    });
+  }
+
   /* ---------- idee 1 : les deux boutiques qui se chargent ---------- */
   var ln = document.querySelector('[data-ln]');
   if (ln) {
