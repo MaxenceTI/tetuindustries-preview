@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ton tableau de bord · TETU Industries</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="reponses.css">
+<link rel="stylesheet" href="interne3.css">
+</head>
+<body class="page-maquettes">
+
+<header class="mq-head">
+  <div class="wrap">
+    <p class="kicker">Maquettes · l’espace interne, réuni</p>
+    <h1 class="h1">Tout sur un seul écran. <em>Un instrument, plus une brochure.</em></h1>
+    <p class="mq-lead">«&nbsp;J’aime bien tes idées mais je suis pas convaincu de tout séparer comme ça, peut-être réunir et refaire un design.&nbsp;» Tu as raison&nbsp;: j’avais fait six sections qui se lisent dans l’ordre, alors que ce truc-là, tu vas l’ouvrir cinquante fois en passant, pour vérifier <b>un</b> chiffre. Un écran qu’on parcourt ne se lit pas, il se consulte. Alors&nbsp;: un seul tableau, noir, tout visible d’un coup.</p>
+    <p class="mq-lead mq-lead-2">Et ta question sur l’ordinateur éteint est la bonne, j’y réponds franchement juste en dessous du tableau.</p>
+    <p class="mq-ail mq-ail-neuf"><a href="bas3.html">La barre sur téléphone sans rail qui glisse, et un bas de page qui tient vraiment en une ligne →</a></p>
+    <p class="mq-ail"><a href="interne2.html">← La version en six sections</a> &#160;·&#160; <a href="signature.html">Ce qui est compris</a> &#160;·&#160; <a href="reponses.html">Les réponses</a></p>
+  </div>
+</header>
+
+<main data-in3>
+
+  <!-- ============ LE TABLEAU ============ -->
+  <section class="mq mq-board" data-tone="dark" aria-label="Le tableau de bord">
+    <div class="wrap wrap-xl">
+
+      <div class="tb" data-tb data-ca="24400" data-taux="25.6">
+
+        <!-- ---- bandeau ---- -->
+        <header class="tb-h">
+          <span class="tb-h-m">TETU Industries</span>
+          <span class="tb-h-d">Relevé au 16 décembre 2026 · douze projets</span>
+          <span class="tb-h-p" data-tb-etat>Sous le seuil de TVA</span>
+        </header>
+
+        <!-- ---- la règle de TVA, pleine largeur, en haut parce que c'est ce qui compte ---- -->
+        <div class="tb-c tb-tva">
+          <div class="tb-c-h"><p class="tb-c-t">Le seuil de TVA</p><p class="tb-c-s">Franchise en base, prestations de services, 2026</p></div>
+          <div class="tb-regle">
+            <div class="tb-r-barre">
+              <span class="tb-r-plein" data-tb-plein></span>
+              <span class="tb-r-s tb-r-s1" data-tb-s1><i>37 500 €</i></span>
+              <span class="tb-r-s tb-r-s2" data-tb-s2><i>41 250 €</i></span>
+              <span class="tb-r-ou" data-tb-ou><b data-tb-ou-n>24 400 €</b><em>tu es ici</em></span>
+            </div>
+            <p class="tb-r-l"><span>0</span><span>83 600 € · plafond micro</span></p>
+          </div>
+          <p class="tb-c-f" data-tb-tva-f></p>
+        </div>
+
+        <!-- ---- l'argent ---- -->
+        <div class="tb-c tb-arg">
+          <div class="tb-c-h"><p class="tb-c-t">Ce que tu dois</p><p class="tb-c-s">À 25,6 %, prestations de services</p></div>
+          <ul class="tb-k">
+            <li><span>Encaissé</span><b data-tb-ca>24 400 €</b></li>
+            <li class="est-du"><span>Cotisations à provisionner</span><b data-tb-cot>6 246 €</b></li>
+            <li class="est-net"><span>Reste, avant impôt sur le revenu</span><b data-tb-net>18 154 €</b></li>
+          </ul>
+          <p class="tb-c-f">Il provisionne, il ne déclare pas. La déclaration reste chez l’URSSAF. Et il ne connaît pas ton impôt, qui dépend de ton foyer&nbsp;: je préfère une case vide à un net qui n’existe pas.</p>
+        </div>
+
+        <!-- ---- le tarif ---- -->
+        <div class="tb-c tb-tarif">
+          <div class="tb-c-h"><p class="tb-c-t">Ce que vaut ton heure</p><p class="tb-c-s">Bouge les curseurs, tout suit</p></div>
+
+          <div class="tb-ch">
+            <label class="tb-f">
+              <span class="tb-f-l">Net voulu par mois</span>
+              <input type="range" min="1200" max="6000" step="100" value="2500" data-tb-net-i>
+              <output data-tb-net-v>2 500 €</output>
+            </label>
+            <label class="tb-f">
+              <span class="tb-f-l">Jours travaillés par mois</span>
+              <input type="range" min="10" max="24" step="1" value="18" data-tb-jours>
+              <output data-tb-jours-v>18 jours</output>
+            </label>
+            <label class="tb-f">
+              <span class="tb-f-l">Part facturable d’une journée</span>
+              <input type="range" min="30" max="90" step="5" value="60" data-tb-part>
+              <output data-tb-part-v>60 %</output>
+            </label>
+          </div>
+
+          <div class="tb-sortie">
+            <p class="tb-s-gd"><b data-tb-tarif>42 €</b><span>de l’heure, c’est ton plancher</span></p>
+            <ul class="tb-s-l">
+              <li><span>Il te faut par mois</span><b data-tb-camois>3 360 €</b></li>
+              <li><span>Soit sur l’année</span><b data-tb-caan>40 323 €</b></li>
+              <li><span>Heures facturables</span><b data-tb-hf>76 h</b></li>
+            </ul>
+          </div>
+          <p class="tb-verdict" data-tb-verdict></p>
+        </div>
+
+        <!-- ---- les projets ---- -->
+        <div class="tb-c tb-proj">
+          <div class="tb-c-h">
+            <p class="tb-c-t">Ce que chaque projet rapporte à l’heure</p>
+            <p class="tb-c-s" data-tb-moy>82 € de l’heure en moyenne</p>
+          </div>
+
+          <div class="tb-tri" role="group" aria-label="Trier">
+            <button class="tb-t est-on" type="button" data-tb-tri="taux">À l’heure</button>
+            <button class="tb-t" type="button" data-tb-tri="prix">Prix</button>
+            <button class="tb-t" type="button" data-tb-tri="heures">Heures</button>
+            <button class="tb-t" type="button" data-tb-tri="nom">Nom</button>
+          </div>
+
+          <ol class="tb-l" data-tb-l>
+            <li class="tb-p" data-nom="Ondée" data-offre="Signature+" data-prix="3500" data-heures="41"></li>
+            <li class="tb-p" data-nom="Brûlerie Nord" data-offre="Signature" data-prix="2900" data-heures="38"></li>
+            <li class="tb-p" data-nom="CRAN" data-offre="Signature+" data-prix="3500" data-heures="52"></li>
+            <li class="tb-p" data-nom="Ysaure" data-offre="Signature" data-prix="2900" data-heures="31"></li>
+            <li class="tb-p" data-nom="La Resserre" data-offre="Audit" data-prix="390" data-heures="4"></li>
+            <li class="tb-p" data-nom="Gazouille" data-offre="Signature" data-prix="2900" data-heures="44"></li>
+            <li class="tb-p" data-nom="Ouvrée" data-offre="Signature+" data-prix="3500" data-heures="36"></li>
+            <li class="tb-p" data-nom="Faufil" data-offre="Audit" data-prix="390" data-heures="3"></li>
+            <li class="tb-p" data-nom="Travée" data-offre="Signature" data-prix="2900" data-heures="29"></li>
+            <li class="tb-p" data-nom="Pignon" data-offre="Signature" data-prix="2900" data-heures="47"></li>
+            <li class="tb-p" data-nom="Sous Cloche" data-offre="Audit" data-prix="390" data-heures="5"></li>
+            <li class="tb-p" data-nom="Nève" data-offre="Signature+" data-prix="3500" data-heures="33"></li>
+          </ol>
+          <p class="tb-c-f" data-tb-proj-f></p>
+        </div>
+
+      </div>
+
+      <p class="tb-note">Les douze projets, le chiffre d’affaires et la date sont des valeurs de démonstration, pour que le tableau se lise. Le jour où on le branche, ils viendront de ton relevé à toi et de rien d’autre.</p>
+
+    </div>
+  </section>
+
+  <!-- ============ L'ORDINATEUR ETEINT ============ -->
+  <section class="mq mq-tete" id="n1" aria-labelledby="n-t1">
+    <div class="wrap">
+      <p class="mq-l">Ta question</p>
+      <h2 class="h2" id="n-t1">«&nbsp;Si mon ordi est éteint, <em>il se passe quoi&nbsp;?</em>&nbsp;»</h2>
+      <p class="mq-intro">Rien. Et c’est exactement pour ça que je te le conseille. Ce tableau n’est pas un service qui tourne, c’est un <b>fichier posé sur ton disque</b>, comme une facture ou une photo. Un fichier éteint ne tombe pas en panne, ne se met pas à jour tout seul et ne se fait pas pirater. Il attend. Mais ta question cache deux vraies inquiétudes, et celles-là méritent une réponse chacune.</p>
+
+      <div class="et2">
+        <div class="et2-c">
+          <p class="et2-q">«&nbsp;Et si mon disque dur lâche&nbsp;?&nbsp;»</p>
+          <p class="et2-r">Là, oui, tu perds tout. <b>Mais le problème n’est pas le tableau, c’est ton disque.</b> Le tableau vit dans le dossier de ton site, qui est déjà sauvegardé en ligne à chaque fois que tu l’envoies. Tu le récupères en le retéléchargeant, comme n’importe quelle page du site.</p>
+          <p class="et2-k">Coût&nbsp;: 0 € · Ce qu’il te reste à faire&nbsp;: rien de plus que ce que tu fais déjà</p>
+        </div>
+        <div class="et2-c">
+          <p class="et2-q">«&nbsp;Et si je veux le regarder depuis mon téléphone&nbsp;?&nbsp;»</p>
+          <p class="et2-r">Là, le fichier sur ton disque ne suffit plus, et je ne vais pas te dire le contraire. <b>C’est la seule vraie limite, et elle n’a qu’une solution&nbsp;: mettre le tableau en ligne.</b> Gratuit aussi, au même endroit que ton site, mais tes marges par client seraient alors sur un serveur. Pas le mien, pas le tien.</p>
+          <p class="et2-k">Mon conseil&nbsp;: commence sur ton disque. Si au bout de deux mois tu l’ouvres souvent, on le met en ligne à ce moment-là.</p>
+        </div>
+      </div>
+
+      <div class="et2-av">
+        <p class="et2-av-t">Ce que je ne ferai pas, sauf si tu me le demandes</p>
+        <ul class="et2-av-l">
+          <li><b>Le mettre en ligne sans mot de passe.</b> Une page avec ton chiffre d’affaires et tes marges, même avec une adresse impossible à deviner, finit par se retrouver quelque part. Si on le met en ligne, ce sera derrière un mot de passe, et donc avec un service qui le gère.</li>
+          <li><b>Le brancher sur ton compte en banque.</b> Ça existe, ça coûte un abonnement, et ça te demande de confier tes accès bancaires à un intermédiaire. Pour douze projets par an, taper douze lignes à la main te prend dix minutes et ne risque rien.</li>
+          <li><b>Le transformer en logiciel de comptabilité.</b> Il ne déclare pas, il ne facture pas, il n’édite rien pour l’URSSAF. Il répond à trois questions que tu te poses dans ta tête. Le jour où il veut faire plus, il devient un truc à maintenir, et tu as déjà un métier.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CE QUI A CHANGE ============ -->
+  <section class="mq mq-fin" id="n2" aria-labelledby="n-t2" data-tone="dark">
+    <div class="wrap">
+      <p class="mq-l">Pour finir</p>
+      <h2 class="h2" id="n-t2">Ce que j’ai changé <em>depuis la version en six sections.</em></h2>
+      <ul class="n2-l">
+        <li><b>Un seul écran au lieu de six sections.</b> Tout est visible sans défiler sur un écran d’ordinateur. Tu ouvres, tu vois, tu fermes.</li>
+        <li><b>Un design d’instrument, pas de page.</b> Fond noir, chiffres en chasse fixe, une seule couleur d’alerte. Ce n’est pas un document à lire, c’est un cadran à consulter.</li>
+        <li><b>Le seuil de TVA tout en haut, pleine largeur.</b> C’est la seule ligne qui peut te coûter de l’argent sans prévenir. Elle a droit à la meilleure place.</li>
+        <li><b>Le taux à 25,6 %</b>, comme tu me l’as confirmé, partout et sans bouton à cocher.</li>
+        <li><b>L’explication technique est sortie du tableau.</b> Elle est devenue la section du dessus, parce qu’on la lit une fois et plus jamais.</li>
+      </ul>
+      <p class="n2-f">Si ce format te va, c’est celui que je construis pour de vrai. Si c’est encore trop, dis-moi quel bloc tu n’ouvrirais jamais et je le retire&nbsp;: un tableau de bord se juge à ce qu’on en enlève.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="mq-pied">
+  <div class="wrap">
+    <p><a href="interne2.html">← La version en six sections</a> &#160;·&#160; <a href="signature.html">Ce qui est compris</a> &#160;·&#160; <a href="reponses.html">Les réponses</a></p>
+  </div>
+</footer>
+
+<script src="interne3.js" defer></script>
+</body>
+</html>

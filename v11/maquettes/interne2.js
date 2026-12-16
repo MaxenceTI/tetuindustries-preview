@@ -85,7 +85,7 @@
     var kNet = racine.querySelector('[data-in2-k-net]');
 
     var HEURES_JOUR = 7;
-    var taux = 21.2;
+    var taux = 25.6;   /* confirme par Max : prestations de services */
 
     function rendre() {
       var net = +iNet.value;

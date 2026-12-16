@@ -1,0 +1,446 @@
+/* ==========================================================================
+   interne3.css — l'espace interne reuni en un seul tableau
+   « peut-etre reunir et refaire un design ». Registre d'instrument :
+   fond noir, chiffres en chasse fixe, une seule couleur d'alerte.
+   Ce n'est pas une page a lire, c'est un cadran a consulter.
+   ========================================================================== */
+
+.wrap-xl { max-width: 1480px; }
+.mq-lead-2 { margin-top: .9rem; }
+
+.mq-board { padding-top: var(--sp-4); padding-bottom: var(--sp-5); }
+
+/* --------------------------------------------------------------------------
+   LA GRILLE DU TABLEAU
+   -------------------------------------------------------------------------- */
+
+.tb {
+  --tb-ln: rgba(255, 255, 255, .13);
+  --tb-f1: #FFFFFF;
+  --tb-f2: rgba(255, 255, 255, .62);
+  --tb-f3: rgba(255, 255, 255, .4);
+  --tb-al: #DB5540;
+  --tb-ok: #3FA873;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.15fr);
+  grid-template-areas:
+    "head  head   head"
+    "tva   tva    tva"
+    "arg   tarif  proj";
+  gap: 1px;
+  background: var(--tb-ln);
+  border: 1px solid var(--tb-ln);
+  border-radius: var(--r-m);
+  overflow: hidden;
+}
+
+/* -- le bandeau -- */
+.tb-h {
+  grid-area: head;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: .85rem 1.2rem;
+  background: #131315;
+}
+.tb-h-m { font-family: var(--f-display); font-size: .88rem; font-weight: 700; color: var(--tb-f1); letter-spacing: -.01em; }
+.tb-h-d { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .05em; color: var(--tb-f3); margin-right: auto; }
+.tb-h-p {
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: .62rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: rgba(63, 168, 115, .16);
+  color: var(--tb-ok);
+}
+.tb-h-p.est-chaud { background: rgba(219, 85, 64, .18); color: var(--tb-al); }
+
+/* -- une case -- */
+.tb-c { background: var(--ink); padding: 1.15rem 1.2rem 1.25rem; min-width: 0; }
+.tb-tva   { grid-area: tva; }
+.tb-arg   { grid-area: arg; }
+.tb-tarif { grid-area: tarif; }
+.tb-proj  { grid-area: proj; display: flex; flex-direction: column; }
+
+.tb-c-h { margin-bottom: 1rem; }
+.tb-c-t {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--tb-f1);
+}
+.tb-c-s { margin: .22rem 0 0; font-size: .76rem; line-height: 1.45; color: var(--tb-f3); }
+.tb-c-f { margin: .95rem 0 0; font-size: .76rem; line-height: 1.55; color: var(--tb-f3); }
+.tb-c-f b { color: var(--tb-f2); font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   LA REGLE DE TVA
+   -------------------------------------------------------------------------- */
+
+.tb-regle { padding-top: 1.9rem; }
+
+.tb-r-barre {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+}
+.tb-r-plein {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 29%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .5), #fff);
+  transition: width .5s var(--ease-out), background .3s;
+}
+.tb-r-barre.est-chaud .tb-r-plein { background: linear-gradient(90deg, rgba(219, 85, 64, .6), var(--tb-al)); }
+
+/* les deux seuils */
+.tb-r-s {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 1px;
+  background: rgba(255, 255, 255, .45);
+}
+.tb-r-s i {
+  position: absolute;
+  left: 0;
+  bottom: -20px;
+  font-family: var(--f-mono);
+  font-size: .62rem;
+  font-style: normal;
+  letter-spacing: .04em;
+  color: var(--tb-f3);
+  white-space: nowrap;
+}
+.tb-r-s1 i { transform: translateX(-100%); padding-right: 6px; }
+.tb-r-s2 i { transform: translateX(0); padding-left: 6px; }
+.tb-r-s2 { background: rgba(219, 85, 64, .7); }
+.tb-r-s2 i { color: rgba(219, 85, 64, .85); }
+
+/* le curseur « tu es ici » */
+.tb-r-ou {
+  position: absolute;
+  top: -34px;
+  transform: translateX(-50%);
+  text-align: center;
+  transition: left .5s var(--ease-out);
+}
+.tb-r-ou b {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: .9rem;
+  color: var(--tb-f1);
+  white-space: nowrap;
+}
+.tb-r-ou em {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: .56rem;
+  font-style: normal;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--tb-f3);
+}
+.tb-r-ou::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -12px;
+  transform: translateX(-50%);
+  width: 1px; height: 10px;
+  background: var(--tb-f1);
+}
+
+.tb-r-l {
+  display: flex;
+  justify-content: space-between;
+  margin: 2rem 0 0;
+  font-family: var(--f-mono);
+  font-size: .62rem;
+  letter-spacing: .05em;
+  color: var(--tb-f3);
+}
+
+/* --------------------------------------------------------------------------
+   L'ARGENT
+   -------------------------------------------------------------------------- */
+
+.tb-k { list-style: none; margin: 0; padding: 0; }
+.tb-k li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .9rem;
+  padding: .72rem 0;
+  border-bottom: 1px solid var(--tb-ln);
+}
+.tb-k li:first-child { border-top: 1px solid var(--tb-ln); }
+.tb-k span { font-size: .8rem; color: var(--tb-f2); }
+.tb-k b {
+  font-family: var(--f-mono);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--tb-f1);
+  white-space: nowrap;
+}
+.tb-k .est-du b { color: var(--tb-al); }
+.tb-k .est-net b { font-size: 1.5rem; }
+
+/* --------------------------------------------------------------------------
+   LE TARIF
+   -------------------------------------------------------------------------- */
+
+.tb-ch { display: grid; gap: .75rem; }
+.tb-f { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: baseline; }
+.tb-f-l { font-size: .78rem; color: var(--tb-f2); }
+.tb-f output {
+  grid-row: 1;
+  grid-column: 2;
+  font-family: var(--f-mono);
+  font-size: .82rem;
+  color: var(--tb-f1);
+  text-align: right;
+  white-space: nowrap;
+}
+.tb-f input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.tb-f input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .22);
+}
+.tb-f input[type="range"]::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .22);
+}
+.tb-f input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px; height: 15px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--tb-f1);
+  border: 0;
+}
+.tb-f input[type="range"]::-moz-range-thumb {
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--tb-f1);
+  border: 0;
+}
+.tb-f input[type="range"]:focus-visible { outline: 2px solid var(--tb-al); outline-offset: 3px; border-radius: 4px; }
+
+.tb-sortie {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--tb-ln);
+}
+.tb-s-gd { margin: 0 0 .7rem; display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.tb-s-gd b {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 4.4vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1;
+  color: var(--tb-f1);
+}
+.tb-s-gd span { font-size: .8rem; color: var(--tb-f2); }
+
+.tb-s-l { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.tb-s-l li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .4rem 0;
+  border-top: 1px solid var(--tb-ln);
+}
+.tb-s-l span { font-size: .76rem; color: var(--tb-f3); }
+.tb-s-l b { font-family: var(--f-mono); font-size: .86rem; font-weight: 400; color: var(--tb-f1); white-space: nowrap; }
+
+.tb-verdict {
+  margin: 1rem 0 0;
+  padding: .65rem .8rem;
+  border-left: 2px solid var(--tb-ok);
+  background: rgba(63, 168, 115, .09);
+  font-size: .79rem;
+  line-height: 1.55;
+  color: var(--tb-f2);
+}
+.tb-verdict.est-chaud { border-left-color: var(--tb-al); background: rgba(219, 85, 64, .1); }
+.tb-verdict b { color: var(--tb-f1); font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   LES PROJETS
+   -------------------------------------------------------------------------- */
+
+.tb-tri { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: .7rem; }
+.tb-t {
+  padding: .32rem .7rem;
+  border: 1px solid var(--tb-ln);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tb-f3);
+  font-family: var(--f-mono);
+  font-size: .66rem;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.tb-t:hover { color: var(--tb-f1); border-color: rgba(255, 255, 255, .3); }
+.tb-t.est-on { background: var(--tb-f1); border-color: var(--tb-f1); color: var(--ink); }
+
+.tb-l {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+}
+.tb-p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46px 40px 54px;
+  gap: .6rem;
+  align-items: baseline;
+  padding: .46rem 0;
+  border-bottom: 1px solid var(--tb-ln);
+  font-family: var(--f-mono);
+  font-size: .72rem;
+  color: var(--tb-f2);
+}
+.tb-p-n { color: var(--tb-f1); font-family: var(--f-body); font-size: .8rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-p-o { color: var(--tb-f3); font-size: .62rem; letter-spacing: .04em; text-transform: uppercase; }
+.tb-p-p, .tb-p-h { text-align: right; }
+.tb-p-tx { text-align: right; color: var(--tb-f1); }
+.tb-p.est-haut .tb-p-tx { color: var(--tb-ok); }
+.tb-p.est-bas .tb-p-tx { color: var(--tb-al); }
+
+/* --------------------------------------------------------------------------
+   LA NOTE SOUS LE TABLEAU
+   -------------------------------------------------------------------------- */
+
+.tb-note {
+  margin: 1.1rem 0 0;
+  max-width: 76ch;
+  font-size: .78rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .45);
+}
+
+/* --------------------------------------------------------------------------
+   L'ORDINATEUR ETEINT
+   -------------------------------------------------------------------------- */
+
+.et2 {
+  margin-top: var(--sp-4);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  overflow: hidden;
+}
+.et2-c { padding: clamp(1.3rem, 3vw, 2rem); background: var(--paper); }
+.et2-q {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: var(--fs-4);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.et2-r { margin: .8rem 0 0; max-width: 54ch; font-size: .88rem; line-height: 1.62; color: var(--ink-2); }
+.et2-r b { color: var(--ink); font-weight: 600; }
+.et2-k {
+  margin: .9rem 0 0;
+  padding-top: .8rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: .73rem;
+  line-height: 1.5;
+  color: #157543;
+}
+
+.et2-av {
+  margin-top: var(--sp-4);
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--paper-2);
+}
+.et2-av-t {
+  margin: 0 0 .9rem;
+  font-family: var(--f-mono);
+  font-size: var(--fs-1);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--verm);
+}
+.et2-av-l { margin: 0; padding-left: 1.1rem; display: grid; gap: .72rem; }
+.et2-av-l li { font-size: .87rem; line-height: 1.6; color: var(--ink-2); }
+.et2-av-l b { color: var(--ink); font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   CE QUI A CHANGE
+   -------------------------------------------------------------------------- */
+
+.n2-l { margin: var(--sp-4) 0 0; padding: 0; list-style: none; display: grid; gap: .7rem; max-width: 72ch; }
+.n2-l li { position: relative; padding-left: 1.1rem; font-size: .93rem; line-height: 1.6; color: rgba(255, 255, 255, .7); }
+.n2-l li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--verm-light); }
+.n2-l b { color: #fff; font-weight: 600; }
+.n2-f {
+  margin: var(--sp-4) 0 0;
+  max-width: 56ch;
+  font-family: var(--f-serif);
+  font-size: var(--fs-4);
+  font-style: italic;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .82);
+}
+
+/* --------------------------------------------------------------------------
+   ECRANS PLUS ETROITS
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .tb {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head  head"
+      "tva   tva"
+      "arg   tarif"
+      "proj  proj";
+  }
+  .tb-l { max-height: none; }
+}
+
+@media (max-width: 720px) {
+  .tb {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "tva" "arg" "tarif" "proj";
+  }
+  .tb-r-s1 i, .tb-r-s2 i { font-size: .56rem; }
+  .tb-p { grid-template-columns: minmax(0, 1fr) 38px 50px; }
+  .tb-p-o { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-r-plein, .tb-r-ou { transition: none; }
+}
