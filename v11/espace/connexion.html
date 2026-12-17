@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Connexion · Votre espace · TETU Industries</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="espace.css">
+</head>
+<body class="es-body es-body-nu">
+
+<main class="es-main es-main-nu">
+
+  <div class="cx" data-cx>
+    <img class="cx-logo" src="../assets/logo/logo-ti-noir.svg" width="42" height="45" alt="TETU Industries">
+
+    <div class="cx-etape" data-cx-1>
+      <h1 class="cx-h">Votre espace</h1>
+      <p class="cx-x">Entrez l’adresse mail que vous m’avez donnée. Je vous envoie un lien pour entrer. <b>Il n’y a pas de mot de passe à retenir.</b></p>
+      <form class="cx-f" data-cx-form novalidate>
+        <label class="cx-l" for="cx-mail">Votre adresse mail</label>
+        <input class="cx-i" id="cx-mail" name="mail" type="email" autocomplete="email" placeholder="vous@votreboutique.fr" required>
+        <p class="cx-err" data-cx-err hidden>Cette adresse ne ressemble pas à une adresse mail.</p>
+        <button class="cx-b" type="submit">Recevoir mon lien</button>
+      </form>
+      <p class="cx-n">Le lien est valable <b>15 minutes</b> et ne sert qu’une seule fois. Ensuite vous restez connecté 30 jours sur cet appareil.</p>
+    </div>
+
+    <div class="cx-etape" data-cx-2 hidden>
+      <p class="cx-ok" aria-hidden="true"></p>
+      <h1 class="cx-h">Regardez vos mails</h1>
+      <p class="cx-x">Un lien vient de partir vers <b data-cx-mail>votre adresse</b>. Cliquez dessus depuis n’importe quel appareil, vous serez dans votre espace.</p>
+      <ul class="cx-u">
+        <li>Valable 15 minutes, utilisable une fois.</li>
+        <li>Rien ne s’affiche&nbsp;? Regardez dans les indésirables.</li>
+        <li>Toujours rien&nbsp;? <a href="mailto:contact@tetuindustries.com">Écrivez-moi</a>, je vous ouvre l’accès à la main.</li>
+      </ul>
+      <button class="cx-r" type="button" data-cx-retour>Changer d’adresse</button>
+    </div>
+
+    <p class="cx-pied"><a href="../index.html">← Retour au site</a></p>
+  </div>
+
+</main>
+
+<script src="espace.js" defer></script>
+</body>
+</html>

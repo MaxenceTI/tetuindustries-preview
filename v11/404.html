@@ -101,6 +101,13 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 @media (max-width:1280px){.hd2 nav,.hd-client{display:none}.hd2 .brand{margin-right:auto}}
 /* Au-dessus de 1120 px, les liens sont tous la : un bouton Menu en plus ferait une seconde navigation pour les memes pages. */
 @media (min-width:1281px){.hd2 .menu-btn{display:none}}
+.hd-r2{display:none}
+@media (max-width:1280px){
+  .hd2 nav.hd-r2{display:flex;gap:0;align-items:stretch;margin-top:6px;max-height:40px;overflow:hidden;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--paper) 97%,transparent);transition:max-height .26s var(--ease-io),opacity .2s ease,margin-top .26s var(--ease-io)}
+  .hd2 .hd-r2 a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:.1rem .35rem;font-size:.82rem;font-weight:500;line-height:1.1;text-align:center;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--line)}
+  .hd2 .hd-r2 a:last-child{border-right:0}
+  .hd2 .hd-r2 a[aria-current="page"]{color:var(--verm);font-weight:600}
+}
 @media (max-width:620px){.hd2 .hd-cta{display:none}.hd2 .hd-in{padding-inline:0}}
 
 .hero2{--peek:clamp(170px,29svh,290px);position:relative;z-index:2;background:var(--paper)}
@@ -253,6 +260,12 @@ html.lenis,html.lenis body{height:auto}
     <noscript><a class="hd-plan" href="plan-du-site.html">Plan du site</a></noscript>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="t-open" aria-hidden="true">Menu</span><span class="t-close" aria-hidden="true">Fermer</span><span class="menu-btn-ico" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Ouvrir le menu</span></button>
   </div>
+  <nav class="hd-r2" aria-label="Sections du site">
+    <a href="offre.html">Offre</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="index.html#methode">Méthode</a>
+    <a href="accompagnement.html">Suivi</a>
+  </nav>
 </header>
 <div class="menu" id="menu">
   <div class="menu-in">
