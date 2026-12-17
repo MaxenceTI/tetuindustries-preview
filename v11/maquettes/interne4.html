@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Atelier · TETU Industries</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="interne4.css">
+</head>
+<body class="app">
+
+<div class="at" data-at>
+
+  <!-- ============ LA BARRE ============ -->
+  <header class="at-bar">
+    <span class="at-marque">TETU<i>Atelier</i></span>
+    <nav class="at-jauges" aria-label="Vue d’ensemble">
+      <span class="at-j"><b data-at-actifs>0</b> en cours</span>
+      <span class="at-j at-j-rouge"><b data-at-bloques>0</b> bloqués</span>
+      <span class="at-j"><b data-at-taches>0</b> tâches à faire</span>
+      <span class="at-j at-j-sep"><b data-at-du>0 €</b> à encaisser</span>
+    </nav>
+    <span class="at-date" data-at-date></span>
+  </header>
+
+  <!-- ============ LA PROCHAINE ACTION ============ -->
+  <div class="at-urg" data-at-urg hidden>
+    <span class="at-urg-l">À faire maintenant</span>
+    <p class="at-urg-t" data-at-urg-t></p>
+    <button class="at-urg-b" type="button" data-at-urg-b>Aller au projet</button>
+  </div>
+
+  <div class="at-corps">
+
+    <!-- ============ LA COLONNE DES CLIENTS ============ -->
+    <aside class="at-liste">
+      <p class="at-liste-t">Projets</p>
+      <ul class="at-cl" data-at-cl></ul>
+      <p class="at-liste-t at-liste-t2">Terminés</p>
+      <ul class="at-cl at-cl-fin" data-at-cl-fin></ul>
+    </aside>
+
+    <!-- ============ LA FICHE DU CLIENT ============ -->
+    <main class="at-fiche" data-at-fiche aria-live="polite"></main>
+
+  </div>
+
+  <p class="at-pied">
+    Les cases cochées restent sur cet ordinateur. <a href="probleme.html">Maquettes</a>
+  </p>
+
+</div>
+
+<script src="interne4.js" defer></script>
+</body>
+</html>
