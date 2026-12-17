@@ -1,0 +1,432 @@
+/* ==========================================================================
+   probleme.css · la brique qui manque : relever le probleme
+   depend de composeur3.css pour la boutique Faubourg (.bq*)
+   ========================================================================== */
+
+.wrap-lg { max-width: 1320px; }
+.mq-scene { padding-top: 0; }
+
+/* --------------------------------------------------------------------------
+   P1 · LA SCENE : la boutique, et ce qu'il se demande
+   -------------------------------------------------------------------------- */
+
+.pb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 352px);
+  gap: clamp(1.2rem, 2.6vw, 2.4rem);
+  align-items: start;
+}
+
+.pb-ecran { position: relative; }
+
+/* -- l'anneau qui se pose sur ce qu'il regarde -- */
+.pb-ring {
+  position: absolute;
+  left: 0; top: 0;
+  width: 0; height: 0;
+  border: 2px solid var(--verm);
+  border-radius: 7px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition:
+    left .62s var(--ease-io), top .62s var(--ease-io),
+    width .62s var(--ease-io), height .62s var(--ease-io),
+    opacity .34s var(--ease-out);
+}
+.pb-ring.est-la { opacity: 1; }
+.pb-ring::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px rgba(184, 64, 43, .22);
+}
+
+/* -- l'onglet qui se ferme -- */
+.pb-parti {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  background: rgba(244, 244, 245, .9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s var(--ease-out);
+}
+.pb-parti span {
+  font-family: var(--f-mono);
+  font-size: var(--fs-1);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: .5rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+}
+.pb.est-partie .pb-parti { opacity: 1; }
+
+/* -- la marge : les cinq questions -- */
+.pb-marge { position: sticky; top: calc(var(--hd-h) + 20px); }
+
+.pb-m-t {
+  margin: 0 0 1rem;
+  font-family: var(--f-mono);
+  font-size: var(--fs-1);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.pb-m-l { list-style: none; margin: 0; padding: 0; }
+
+.pb-m-i {
+  position: relative;
+  padding: .85rem 0 .85rem 1.6rem;
+  border-top: 1px solid var(--line);
+  opacity: .18;
+  transform: translateY(6px);
+  transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+}
+.pb-m-i:last-child { border-bottom: 1px solid var(--line); }
+
+.pb-m-i b {
+  display: block;
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  font-family: var(--f-serif);
+}
+.pb-m-d { display: block; margin-top: .26rem; font-size: .79rem; line-height: 1.55; color: var(--ink-3); }
+
+/* la pastille */
+.pb-m-i::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 1.2rem;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-3);
+  transition: background .3s, border-color .3s, box-shadow .3s;
+}
+.pb-m-i.est-la { opacity: 1; transform: none; }
+.pb-m-i.est-la::before {
+  background: var(--verm);
+  border-color: var(--verm);
+  box-shadow: 0 0 0 4px rgba(184, 64, 43, .13);
+}
+.pb-m-i.est-vue { opacity: 1; transform: none; }
+.pb-m-i.est-vue::before { background: var(--verm); border-color: var(--verm); box-shadow: none; }
+
+/* le bouton reparer, revele seulement a la fin de la visite */
+.pb-m-b {
+  display: none;
+  margin-top: .6rem;
+  padding: .36rem .8rem;
+  font-family: var(--f-mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.pb-m-b:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pb.est-finie .pb-m-b { display: inline-block; }
+
+/* la ligne de la liste qui repond, revelee une fois repare */
+.pb-m-r {
+  display: none;
+  margin-top: .55rem;
+  padding-top: .5rem;
+  border-top: 1px dotted var(--line);
+  font-size: .8rem;
+  line-height: 1.45;
+  color: var(--ink);
+  font-weight: 600;
+}
+.pb-m-r i {
+  display: block;
+  font-style: normal;
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  font-weight: 400;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #157543;
+  margin-top: .2rem;
+}
+
+.pb-m-i.est-repare { opacity: 1; transform: none; }
+.pb-m-i.est-repare::before { background: #157543; border-color: #157543; box-shadow: none; }
+.pb-m-i.est-repare b { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line); }
+.pb-m-i.est-repare .pb-m-d { display: none; }
+.pb-m-i.est-repare .pb-m-b { display: none; }
+.pb-m-i.est-repare .pb-m-r { display: block; }
+
+/* le mot de la fin, dans la marge */
+.pb-m-fin {
+  margin-top: 1.2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-s);
+  background: var(--paper-2);
+}
+.pb-m-fin p { margin: 0 0 .5rem; font-size: .83rem; line-height: 1.6; color: var(--ink-2); }
+.pb-m-fin p:last-child { margin-bottom: 0; }
+.pb-m-fin-t {
+  font-family: var(--f-serif);
+  font-size: 1.12rem !important;
+  font-weight: 600;
+  color: var(--ink) !important;
+  letter-spacing: -.015em;
+}
+.pb-m-fin-a { font-family: var(--f-mono); font-size: .74rem !important; letter-spacing: .06em; text-transform: uppercase; color: var(--verm) !important; }
+
+.pb-m-tout {
+  margin-top: 1.2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #157543;
+  border-radius: var(--r-s);
+  background: rgba(21, 117, 67, .06);
+  font-size: .85rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.pb-m-tout b { color: var(--ink); }
+
+.pb-m-rej {
+  margin-top: 1rem;
+  padding: .5rem .95rem;
+  font-family: var(--f-mono);
+  font-size: .73rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.pb-m-rej:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* --------------------------------------------------------------------------
+   deux morceaux ajoutes a la boutique Faubourg
+   -------------------------------------------------------------------------- */
+
+/* le bandeau de livraison : absent par defaut */
+.bq-liv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  max-height: 0;
+  padding: 0 clamp(1rem, 2.6vw, 2.1rem);
+  overflow: hidden;
+  opacity: 0;
+  background: var(--clay-3);
+  border-bottom: 0 solid var(--clay-ln);
+  transition: max-height .5s var(--ease-io), opacity .4s var(--ease-out), padding .5s var(--ease-io);
+}
+.bq.avec-liv .bq-liv {
+  max-height: 60px;
+  padding: .62rem clamp(1rem, 2.6vw, 2.1rem);
+  opacity: 1;
+  border-bottom-width: 1px;
+}
+.bq-liv-p { font-size: .76rem; font-weight: 600; color: var(--clay-ink); }
+.bq-liv-s { font-size: .73rem; color: var(--clay-ink2); }
+
+/* six fiches sur deux rangs : la scene tient dans un ecran */
+.pb-ecran .bq-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) { .pb-ecran .bq-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* le pied de page : trois barres grises, ou de vrais liens */
+.bq-pied { display: block; }
+.bq-pied-g { display: flex; gap: 1.4rem; }
+.bq-pied-v {
+  display: none;
+  flex-wrap: wrap;
+  gap: .4rem 1.3rem;
+}
+.bq-pied-v span {
+  font-size: .72rem;
+  color: rgba(255, 255, 255, .72);
+  border-bottom: 1px solid rgba(255, 255, 255, .22);
+  padding-bottom: 1px;
+}
+.bq.avec-legal .bq-pied-g { display: none; }
+.bq.avec-legal .bq-pied-v { display: flex; }
+
+/* --------------------------------------------------------------------------
+   P2 · LE TABLEAU : une question, une ligne
+   -------------------------------------------------------------------------- */
+
+.pb-tab {
+  margin-top: var(--sp-4);
+  border-top: 1px solid var(--ink);
+}
+
+.pb-tab-e, .pb-tab-r {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 160px);
+  gap: clamp(.6rem, 1.6vw, 1.6rem);
+  align-items: baseline;
+  padding: .95rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pb-tab-e {
+  padding: .6rem 0;
+  font-family: var(--f-mono);
+  font-size: var(--fs-1);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.pb-tab-r span:first-child {
+  font-family: var(--f-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.pb-tab-r span:nth-child(2) { font-size: .88rem; line-height: 1.5; color: var(--ink-2); }
+.pb-tab-r span:last-child { font-family: var(--f-mono); font-size: .76rem; color: var(--ink-3); }
+.pb-tab-r span:last-child em { font-style: normal; color: #157543; font-weight: 600; }
+
+.pb-apres {
+  margin-top: var(--sp-3);
+  max-width: 62ch;
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+.pb-apres b { color: var(--ink); }
+
+.pb-note {
+  margin-top: var(--sp-3);
+  max-width: 62ch;
+  padding: 1rem 1.2rem;
+  border-left: 2px solid var(--line);
+}
+.pb-note-t {
+  margin: 0 0 .4rem;
+  font-family: var(--f-mono);
+  font-size: var(--fs-1);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.pb-note p { margin: 0; font-size: .92rem; line-height: 1.65; color: var(--ink-2); }
+
+/* --------------------------------------------------------------------------
+   P3 · JE PEUX LE FAIRE MOI-MEME
+   -------------------------------------------------------------------------- */
+
+.pb-g {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.8rem);
+  margin-top: var(--sp-4);
+}
+
+.pb-c {
+  padding: 1.3rem 1.4rem 1.5rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-m);
+  background: var(--paper);
+}
+.pb-c-n {
+  margin: 0 0 .7rem;
+  font-family: var(--f-mono);
+  font-size: var(--fs-1);
+  letter-spacing: .1em;
+  color: var(--verm);
+}
+.pb-c-t {
+  margin: 0 0 .55rem;
+  font-family: var(--f-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.pb-c p:last-child { margin: 0; font-size: .89rem; line-height: 1.62; color: var(--ink-2); }
+
+.pb-aveu {
+  margin-top: var(--sp-4);
+  max-width: 64ch;
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+.pb-aveu b { color: var(--ink); }
+
+/* --------------------------------------------------------------------------
+   P4 · CE QUE JE NE PROMETS PAS
+   -------------------------------------------------------------------------- */
+
+/* la section de fin est vraiment sombre : c'est la derniere masse noire de la page */
+#p4 { background: var(--ink); color: rgba(255, 255, 255, .8); }
+#p4 .mq-l { color: var(--verm-light); }
+#p4 .h2 { color: #fff; }
+#p4 .h2 em { color: var(--verm-light); }
+#p4 .mq-intro { color: rgba(255, 255, 255, .72); }
+#p4 .pb-ne-t { color: #fff; }
+
+.pb-ne {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.8rem);
+  margin-top: var(--sp-4);
+}
+.pb-ne-c {
+  padding: 1.25rem 1.35rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: var(--r-m);
+}
+.pb-ne-t {
+  margin: 0 0 .5rem;
+  font-family: var(--f-serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+.pb-ne-c p:last-child { margin: 0; font-size: .88rem; line-height: 1.6; opacity: .78; }
+
+.pb-fin {
+  margin-top: var(--sp-4);
+  max-width: 66ch;
+  font-size: 1.06rem;
+  line-height: 1.7;
+  opacity: .9;
+}
+
+/* --------------------------------------------------------------------------
+   TELEPHONE
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .pb { grid-template-columns: minmax(0, 1fr); }
+  .pb-marge { position: static; }
+  .pb-g, .pb-ne { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .pb-tab-e { display: none; }
+  .pb-tab-r { grid-template-columns: minmax(0, 1fr); gap: .3rem; padding: 1rem 0; }
+  .pb-tab-r span:last-child { margin-top: .2rem; }
+  .pb-ring { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-ring, .pb-m-i, .pb-parti, .bq-liv { transition: none; }
+}
