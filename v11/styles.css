@@ -2858,4 +2858,9 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
 .aud-plus-in .aud-bloc+.aud-bloc{margin-top:var(--sp-3)}
 .aud-plus-in .aud-th{font-size:var(--fs-3)}
 
+
+/* ---------- Tarif de lancement de l’Accompagnement ---------- */
+.ac-price s,.cmp-price s,.cmp-tab s,td s,dd s{margin-right:.35em;font-family:var(--f-mono);font-size:.78em;font-weight:400;color:inherit;opacity:.52;text-decoration:line-through;text-decoration-thickness:1px}
+.ac-lanc{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .6rem;margin:.7rem 0 0;max-width:46ch;font-size:var(--fs-2);line-height:1.6;color:inherit;opacity:.82}
+.ac-lanc span{padding:.16rem .55rem;border-radius:999px;background:var(--verm);color:#fff;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.07em;text-transform:uppercase}
 /* === /v12 === */
