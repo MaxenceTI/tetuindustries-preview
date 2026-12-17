@@ -1,0 +1,330 @@
+/* ==========================================================================
+   composeur4.css · la boutique est l'interface. Les options sont dedans.
+   depend de composeur3.css pour la boutique Faubourg (.bq*)
+   ========================================================================== */
+
+body.app {
+  margin: 0;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+body.app::before { display: none; }
+
+.cm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  grid-template-areas: "tete tete" "scene prix";
+  gap: clamp(1rem, 2.4vw, 2.2rem);
+  align-items: start;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: clamp(1.4rem, 3.4vw, 3rem) clamp(1rem, 2.6vw, 2.2rem) 4rem;
+}
+
+/* --------------------------------------------------------------------------
+   LE TITRE
+   -------------------------------------------------------------------------- */
+
+.cm-tete { grid-area: tete; max-width: 56ch; }
+.cm-k {
+  margin: 0 0 .55rem;
+  font-family: var(--f-mono);
+  font-size: var(--fs-1);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--verm);
+}
+.cm-h {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.04;
+}
+.cm-h em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  color: var(--verm);
+}
+.cm-s { margin: .6rem 0 0; font-size: .95rem; color: var(--ink-3); }
+
+.cm-scene { grid-area: scene; min-width: 0; }
+
+/* --------------------------------------------------------------------------
+   UNE OPTION, DANS LA BOUTIQUE
+   -------------------------------------------------------------------------- */
+
+.op {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.op-on { display: none; }
+.op.est-prise .op-off { display: none; }
+.op.est-prise .op-on { display: inline-block; }
+
+/* le trait en pointilles autour de ce qui manque */
+.op-ghost {
+  display: inline-block;
+  padding: .22rem .5rem;
+  margin-right: .3rem;
+  border: 1px dashed var(--clay-2);
+  border-radius: 5px;
+  font-size: .78rem;
+  color: var(--clay-2);
+  background: rgba(200, 169, 138, .09);
+  transition: background .2s, border-color .2s;
+}
+.op-ghost-s { font-size: .7rem; font-family: var(--f-mono); }
+.op-prix { display: none; margin-left: .45rem; font-family: var(--f-mono); font-size: .68rem; font-weight: 600; color: var(--verm); }
+.op-avis .op-prix { display: none; }
+@media (max-width: 620px) {
+  .op-avis .op-off { display: flex; align-items: baseline; gap: .45rem; }
+  .op-avis .op-prix { display: inline; order: 2; margin-left: 0; }
+}
+.op:hover .op-ghost { background: rgba(200, 169, 138, .22); border-color: var(--clay-ink); color: var(--clay-ink); }
+
+/* l'etiquette qui dit ce que c'est et combien */
+.op-chip {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 7px);
+  z-index: 9;
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .3rem .6rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: .68rem;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity .22s var(--ease-out), transform .22s var(--ease-out);
+}
+.op-chip::before { content: "+"; font-weight: 700; color: var(--verm-light); }
+.op-chip i { font-style: normal; color: var(--verm-light); font-weight: 600; }
+.op:hover .op-chip, .op:focus-visible .op-chip { opacity: 1; transform: none; }
+.op-chip-h { top: auto; bottom: calc(100% + 7px); }
+.op-chip-l { left: 50%; transform: translate(-50%, -4px); }
+.op:hover .op-chip-l, .op:focus-visible .op-chip-l { transform: translateX(-50%); }
+
+/* -- le nom -- */
+.op-nom { min-width: 0; }
+.op-nom .op-off {
+  display: inline-block;
+  padding: .24rem .55rem;
+  border: 1px dashed var(--clay-2);
+  border-radius: 5px;
+  background: rgba(200, 169, 138, .09);
+  transition: background .2s, border-color .2s;
+}
+.op-nom:hover .op-off { background: rgba(200, 169, 138, .22); border-color: var(--clay-ink); }
+.op-nom .bq-nom-b { display: inline-block; }
+.op-nom .op-ghost { margin-right: 0; }
+
+/* -- les entrees de menu -- */
+.op-pages, .op-blog { display: inline-flex; align-items: center; }
+.op-pages .op-on, .op-blog .op-on { display: none; }
+.op-pages.est-prise .op-on, .op-blog.est-prise .op-on { display: inline-flex; align-items: center; gap: 0; }
+.op-pages.est-prise .bq-lien, .op-blog.est-prise .bq-lien { padding: 0 clamp(.5rem, 1.1vw, .95rem); }
+
+/* -- l'anglais -- */
+.op-lang.est-prise .bq-lang { max-width: 90px; padding-left: 9px; padding-right: 9px; border-width: 1px; opacity: 1; }
+
+/* -- la bande d'avis -- */
+.op-avis {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid var(--clay-ln);
+}
+.op-avis .op-off {
+  display: block;
+  position: relative;
+  margin: .55rem clamp(1rem, 2.6vw, 2.1rem);
+  padding: .78rem 1rem;
+  border: 1px dashed var(--clay-2);
+  border-radius: 7px;
+  background: rgba(200, 169, 138, .09);
+  min-height: 20px;
+  transition: background .2s, border-color .2s;
+}
+.op-avis:hover .op-off { background: rgba(200, 169, 138, .2); border-color: var(--clay-ink); }
+.op-avis .op-off::after {
+  content: "Aucun avis sur cette page";
+  font-family: var(--f-mono);
+  font-size: .72rem;
+  color: var(--clay-2);
+}
+.op-avis.est-prise { border-bottom: 0; }
+.op-avis .op-on { display: none; }
+.op-avis.est-prise .op-on { display: block; }
+.op-avis .bq-avis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem .85rem;
+  max-height: none;
+  opacity: 1;
+  padding: .8rem clamp(1rem, 2.6vw, 2.1rem);
+  border-bottom: 1px solid var(--clay-ln);
+}
+.bq-av-n2 { font-size: .84rem; font-weight: 600; color: var(--clay-ink); }
+
+/* -- le journal -- */
+.cm-blog {
+  display: none;
+  padding: 0 clamp(1rem, 2.6vw, 2.1rem) clamp(1.1rem, 2.6vw, 2.1rem);
+}
+.bq.avec-blog .cm-blog { display: block; }
+.cm-blog-t {
+  margin: 0 0 .7rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--clay-ln);
+  font-family: var(--f-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--clay-ink);
+}
+.cm-blog-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.7rem, 1.6vw, 1.3rem); }
+.cm-blog-c { display: block; }
+.cm-blog-c i {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--clay-3), var(--clay-1));
+  margin-bottom: .45rem;
+}
+.cm-blog-c b { display: block; font-size: .82rem; font-weight: 600; color: var(--clay-ink); }
+.cm-blog-c em { display: block; margin-top: .15rem; font-style: normal; font-family: var(--f-mono); font-size: .68rem; color: var(--clay-ink2); }
+
+/* -- le pied de la boutique -- */
+.bq-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.2rem; }
+.bq-pied-v { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.bq-pied-v span { font-size: .72rem; color: rgba(255, 255, 255, .66); }
+.op-mail .op-ghost { border-color: rgba(255, 255, 255, .34); color: rgba(255, 255, 255, .62); background: rgba(255, 255, 255, .06); }
+.op-mail:hover .op-ghost { background: rgba(255, 255, 255, .14); border-color: #fff; color: #fff; }
+.op-mail-v { font-family: var(--f-mono); font-size: .72rem; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .4); }
+
+/* -- compris : le bandeau de livraison -- */
+.bq-liv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  padding: .62rem clamp(1rem, 2.6vw, 2.1rem);
+  background: var(--clay-3);
+  border-bottom: 1px solid var(--clay-ln);
+}
+.bq-liv-p { font-size: .76rem; font-weight: 600; color: var(--clay-ink); }
+.bq-liv-s { font-size: .73rem; color: var(--clay-ink2); }
+
+/* --------------------------------------------------------------------------
+   LE PRIX
+   -------------------------------------------------------------------------- */
+
+.cm-prix { grid-area: prix; position: sticky; top: clamp(1rem, 3vw, 2rem); }
+.cm-prix-in {
+  padding: 1.15rem 1.25rem 1.3rem;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-m);
+}
+.cm-prix-n {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+.cm-prix-d { margin: .4rem 0 0; font-size: .82rem; line-height: 1.5; color: var(--ink-3); }
+
+.cm-prix-l { list-style: none; margin: .9rem 0 0; padding: 0; }
+.cm-prix-l:empty { margin: 0; }
+.cm-prix-l li {
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .36rem 0;
+  border-top: 1px solid var(--line);
+  font-size: .82rem;
+  color: var(--ink-2);
+}
+.cm-prix-l li b { font-family: var(--f-mono); font-weight: 600; color: var(--ink); }
+
+.cm-prix-raz {
+  margin-top: .8rem;
+  padding: .32rem .75rem;
+  font-family: var(--f-mono);
+  font-size: .68rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cm-prix-raz:hover { color: var(--ink); border-color: var(--ink); }
+
+.cm-prix-f { margin: 1rem 0 0; font-size: .7rem; line-height: 1.5; color: var(--ink-3); }
+
+.cm-prix-b {
+  display: block;
+  margin-top: .9rem;
+  padding: .78rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  text-decoration: none;
+  font-size: .92rem;
+  font-weight: 600;
+  transition: background .2s;
+}
+.cm-prix-b:hover { background: var(--verm); }
+
+/* --------------------------------------------------------------------------
+   TELEPHONE
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .cm { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tete" "scene" "prix"; }
+  .cm-prix { position: static; }
+  .cm-blog-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  /* le menu de la boutique reste visible : trois options vivent dedans */
+  .bq-nav { flex-wrap: wrap; row-gap: .5rem; }
+  .bq-liens { display: flex; flex-wrap: wrap; order: 3; width: 100%; gap: .3rem; }
+  .op-pages.est-prise .bq-lien, .op-blog.est-prise .bq-lien { padding: 0 .5rem; }
+}
+
+@media (max-width: 620px) {
+  .cm-blog-g { grid-template-columns: minmax(0, 1fr); }
+  /* l'etiquette flottante gene au doigt : le prix passe dans le pointille */
+  .op-prix { display: inline; }
+  .op-chip { display: none; }
+  .op-avis .op-off::after { content: "Aucun avis sur cette page"; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-chip, .op-ghost { transition: none; }
+}
