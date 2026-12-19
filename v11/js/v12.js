@@ -364,8 +364,7 @@
         /* La façon de vendre */
         var spec = b.filter(function (x) { return x !== 'simple'; });
         if (spec.length) {
-          lignes.push(ligne('Page ou section sur mesure', PRIX.page, 'pour votre façon de vendre'));
-          total += PRIX.page; haut += PRIX.page;
+          notes.push('Votre façon de vendre est déjà comprise dans la Signature : le configurateur, l’abonnement, la réservation de créneaux, la location, la pièce unique, le diagnostic guidé et le méga-menu rangé n’entraînent aucun supplément.');
           spec.forEach(function (k) {
             (CONCEPTS[k] || []).forEach(function (c) { if (!vus[c[0]]) { vus[c[0]] = 1; voir.push(c); } });
           });

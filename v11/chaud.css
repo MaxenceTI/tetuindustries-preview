@@ -1,8 +1,10 @@
 /* ESSAI DE COMPARAISON, chargé seulement par essai-chaud.html.
-   Remet la palette ivoire d'avant le 12 décembre, la matière papier,
-   et le trait d'atelier. index.html n'est pas touché. */
+   Remet la palette ivoire d'avant le 12 décembre, la matière papier
+   et le trait d'atelier. index.html n'est pas touché.
+   La spécificité est montée à html:root parce que styles.css est
+   chargé en différé et arrive donc après cette feuille. */
 
-:root{
+html:root{
   --paper:#F5EDDF;
   --paper-2:#EEE3CF;
   --paper-3:#E3D3B5;
@@ -17,7 +19,7 @@
 }
 
 /* le ton sombre, réchauffé lui aussi, sinon la bascule tombe sur du gris */
-html[data-theme="dark"],.ft{
+html:root[data-theme="dark"]{
   --paper:#1B1410;
   --paper-2:#241A15;
   --paper-3:#33251C;
@@ -31,7 +33,19 @@ html[data-theme="dark"],.ft{
   --line:rgba(245,237,223,.16);
   --edge:rgba(245,237,223,.24);
 }
+html:root .ft{
+  --paper:#1B1410;
+  --paper-2:#241A15;
+  --paper-3:#33251C;
+  --ink:#F5EDDF;
+  --ink-2:#D8C8B2;
+  --ink-3:#AD9A86;
+  --verm:#FF6B3E;
+  --verm-light:#E5481F;
+  --verm-ink:#FF6B3E;
+  --on-verm:#1B1410;
+}
 
 /* la matière : les fibres dessous, le grain par-dessus */
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:var(--fibers);opacity:.6}
-body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background-image:var(--grain);opacity:.14}
+html:root body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:var(--fibers);opacity:.6}
+html:root body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background-image:var(--grain);opacity:.14}
