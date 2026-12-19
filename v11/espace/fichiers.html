@@ -2,83 +2,211 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Fichiers · Votre espace · TETU Industries</title>
+<title>Fichiers et documents · Votre espace · TETU Industries</title>
+<link rel="icon" href="../assets/logos/favicon.png" type="image/png">
+<link rel="preload" href="../assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="espace.css">
 </head>
 <body class="es-body">
+<a class="es-skip" href="#contenu">Aller au contenu</a>
+<p class="es-demo"><span class="es-demo-p">Démonstration</span><span class="es-demo-x">Ondée est un projet fictif. Rien de ce que vous faites ici n’est envoyé.</span><a href="../index.html">Retour au site</a></p>
 
-<header class="es-bar">
-  <a class="es-marque" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="26" height="28" alt=""><span>TETU<i>votre espace</i></span></a>
-  <span class="es-qui"><b>Faubourg Céramique</b><i>Signature · livraison le 19 décembre</i></span>
-  <a class="es-sortie" href="connexion.html">Se déconnecter</a>
+<header class="es-top">
+  <a class="es-top-m" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="24" height="26" alt=""><span><b>Ondée</b><i>Étape 3 sur 6 · Design</i></span></a>
+  <a class="es-top-s" href="connexion.html" aria-label="Se déconnecter"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg></a>
 </header>
 
-<nav class="es-nav" aria-label="Votre espace">
-  <div class="es-nav-in">
-      <a class="es-o" href="index.html"><b>Suivi</b><i>Où en est votre boutique</i></a>
-      <a class="es-o est-ici" href="fichiers.html" aria-current="page"><b>Fichiers</b><i>Ce qu’on s’échange</i></a>
-      <a class="es-o" href="remarques.html"><b>Remarques</b><i>Ce que vous voulez changer</i></a>
-      <a class="es-o" href="documents.html"><b>Documents</b><i>Devis, factures, contrat</i></a>
-      <a class="es-o" href="videos.html"><b>Vidéos</b><i>Apprendre à vous en servir</i></a>
-  </div>
-</nav>
+<div class="es-app">
+  <aside class="es-cote" aria-label="Votre espace">
+    <a class="es-marque" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="26" height="28" alt=""><span>Votre espace<i>TETU Industries</i></span></a>
 
-<main class="es-main">
-
-  <section class="es-haut">
-    <p class="es-k">Fichiers</p>
-    <h1 class="es-h">Tout passe par ici. <em>Plus de pièces jointes perdues.</em></h1>
-    <p class="es-x">Vous déposez ce que je vous demande, je dépose ce que je vous dois. Chaque dépôt est horodaté, et rien ne se perd dans une boîte mail.</p>
-  </section>
-
-  <div class="es-g2">
-
-    <section class="es-bl">
-      <h2 class="es-bl-t">Ce que vous m’avez déposé <span>3</span></h2>
-
-      <div class="dz" data-dz tabindex="0" role="button" aria-label="Déposer un fichier">
-        <p class="dz-t">Glissez vos fichiers ici</p>
-        <p class="dz-x">ou cliquez pour les choisir</p>
-        <p class="dz-f">Images, PDF, documents, archives zip. 50 Mo par fichier.</p>
-        <input class="dz-i" type="file" multiple data-dz-input aria-hidden="true" tabindex="-1">
-      </div>
-
-      <ul class="es-l es-l-f" data-dz-liste>
-        <li class="fi"><span class="fi-t fi-t-img" aria-hidden="true"></span><span class="fi-n"><b>logo-faubourg.svg</b><i>Déposé le 9 décembre · 24 Ko</i></span><span class="fi-a">Reçu</span></li>
-        <li class="fi"><span class="fi-t fi-t-doc" aria-hidden="true"></span><span class="fi-n"><b>liste-des-produits.xlsx</b><i>Déposé le 11 décembre · 41 Ko</i></span><span class="fi-a">Reçu</span></li>
-        <li class="fi"><span class="fi-t fi-t-img" aria-hidden="true"></span><span class="fi-n"><b>atelier-limoges.jpg</b><i>Déposé le 11 décembre · 2,4 Mo</i></span><span class="fi-a">Reçu</span></li>
-      </ul>
-    </section>
-
-    <section class="es-bl">
-      <h2 class="es-bl-t">Ce que je vous ai déposé <span>4</span></h2>
-      <ul class="es-l es-l-f">
-        <li class="fi"><span class="fi-t fi-t-pdf" aria-hidden="true"></span><span class="fi-n"><b>Devis Faubourg Céramique.pdf</b><i>28 novembre · 180 Ko</i></span><a class="fi-d" href="#x">Télécharger</a></li>
-        <li class="fi"><span class="fi-t fi-t-pdf" aria-hidden="true"></span><span class="fi-n"><b>Facture d’acompte.pdf</b><i>29 novembre · 164 Ko</i></span><a class="fi-d" href="#x">Télécharger</a></li>
-        <li class="fi"><span class="fi-t fi-t-img" aria-hidden="true"></span><span class="fi-n"><b>Maquette page d’accueil.png</b><i>6 décembre · 1,1 Mo</i></span><a class="fi-d" href="#x">Télécharger</a></li>
-        <li class="fi"><span class="fi-t fi-t-doc" aria-hidden="true"></span><span class="fi-n"><b>Textes des fiches produits.docx</b><i>8 décembre · 38 Ko</i></span><a class="fi-d" href="#x">Télécharger</a></li>
-      </ul>
-    </section>
-
-  </div>
-
-  <p class="es-note">Vos fichiers sont rangés sur un serveur en Europe, accessibles seulement depuis cet espace. Ils sont conservés un an après la livraison, puis supprimés. Vous pouvez m’en demander la suppression à tout moment.</p>
-
-</main>
-
-<footer class="es-pied">
-  <div class="es-pied-in">
-    <div>
-      <p class="es-pied-t">Une question&nbsp;?</p>
-      <p class="es-pied-x">Écrivez-moi, le message part avec le nom de votre projet et l’étape en cours. Je réponds sous 48&nbsp;h ouvrées.</p>
+    <div class="es-projet">
+      <span class="es-projet-m" aria-hidden="true">o</span>
+      <p class="es-projet-n"><b>Ondée</b><i>Signature · étape 3 sur 6</i></p>
+      <p class="es-projet-j" aria-hidden="true"><span></span></p>
     </div>
-    <a class="es-pied-b" href="mailto:contact@tetuindustries.com?subject=Faubourg%20C%C3%A9ramique%20%C2%B7%20question&amp;body=Projet%20%3A%20Faubourg%20C%C3%A9ramique%0AEtape%20%3A%20Integration%20Shopify%0A%0AMa%20question%20%3A%0A">J’ai une question</a>
-  </div>
-  <p class="es-pied-f">TETU Industries · Maxence Tetu, entrepreneur individuel · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a> · TVA non applicable, art. 293&nbsp;B du CGI.</p>
-</footer>
+
+    <nav class="es-nav" aria-label="Rubriques">
+      <a class="es-o" href="index.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><span>Suivi</span></a>
+      <a class="es-o" href="remarques.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h5m-5 3h8"/></svg><span>Maquettes</span><em class="es-badge" data-badge="maq">1<span class="es-sr"> à valider</span></em></a>
+      <a class="es-o" href="fichiers.html" aria-current="page"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Fichiers et documents</span><em class="es-badge" data-badge="dossier">2<span class="es-sr"> à envoyer</span></em></a>
+      <a class="es-o" href="videos.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span>Vidéos</span></a>
+    </nav>
+
+    <div class="es-cote-bas">
+      <div class="es-cote-aide">
+        <p class="es-cote-t">Une question&nbsp;?</p>
+        <p class="es-cote-x">Je vous réponds sous 48&nbsp;h ouvrées.</p>
+        <a class="es-btn es-btn-ink es-btn-bloc" href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20une%20question&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%C3%89tape%20%3A%20Design%0A%0AMa%20question%20%3A%0A"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>M’écrire</a>
+      </div>
+      <a class="es-sortie" href="connexion.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>Se déconnecter</a>
+    </div>
+  </aside>
+
+  <main class="es-main" id="contenu" tabindex="-1">
+
+    <header class="es-tete">
+      <p class="es-sur">Fichiers et documents</p>
+      <h1 class="es-h">Il me manque <em>deux choses.</em></h1>
+      <p class="es-x">Déposez-les juste en dessous. Plus bas, vous retrouvez vos devis, vos factures et tout ce qu’on s’est échangé.</p>
+    </header>
+
+    <nav class="fx-sauts" aria-label="Sur cette page">
+      <a href="#a-envoyer">À m’envoyer <em data-fx-reste>2</em></a>
+      <a href="#documents">Devis et factures</a>
+      <a href="#echanges">Nos échanges</a>
+    </nav>
+
+    <section class="es-bloc" id="a-envoyer" aria-labelledby="t-envoyer">
+      <div class="es-bloc-tete">
+        <h2 class="es-bloc-t" id="t-envoyer">À m’envoyer</h2>
+        <p class="es-bloc-n" data-fx-compte>4 contenus reçus sur 6</p>
+      </div>
+      <p class="es-jauge" aria-hidden="true"><span class="es-jauge-vert" data-fx-jauge></span></p>
+
+      <ul class="fx-att">
+        <li class="fx-a" data-fx-a>
+          <div class="fx-a-tete">
+            <span class="fx-a-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg></span>
+            <div>
+              <h3>Les photos des trois coffrets</h3>
+              <p>Une vue d’ensemble et deux détails par coffret. Avec la même lumière que pour les soins, si vous pouvez.</p>
+            </div>
+            <p class="es-chip es-chip-chaud" data-fx-q>Avant jeudi 10&nbsp;déc.</p>
+          </div>
+          <div class="fx-a-bas">
+            <div class="fx-dz" data-dz tabindex="0" role="button" aria-label="Choisir mes photos">
+              <svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              <p class="fx-dz-t"><span class="es-souris">Glissez vos photos ici, ou choisissez‑les</span><span class="es-doigt">Choisir mes photos</span></p>
+              <p class="fx-dz-x">JPG, PNG ou dossier compressé. Je m’occupe du recadrage.</p>
+              <input class="fx-dz-i" type="file" multiple data-dz-input aria-hidden="true" tabindex="-1">
+            </div>
+            <ul class="fx-recus" data-dz-liste></ul>
+          </div>
+        </li>
+        <li class="fx-a" data-fx-a>
+          <div class="fx-a-tete">
+            <span class="fx-a-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7m-7 4h5"/></svg></span>
+            <div>
+              <h3>Vos mentions légales</h3>
+              <p>Raison sociale, numéro SIRET, adresse du siège et e‑mail de contact. Un simple document texte suffit.</p>
+            </div>
+            <p class="es-chip" data-fx-q>Avant vendredi 11&nbsp;déc.</p>
+          </div>
+          <div class="fx-a-bas">
+            <div class="fx-dz" data-dz tabindex="0" role="button" aria-label="Choisir mon document">
+              <svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              <p class="fx-dz-t"><span class="es-souris">Glissez votre document ici, ou choisissez‑le</span><span class="es-doigt">Choisir mon document</span></p>
+              <p class="fx-dz-x">PDF, document texte ou photo.</p>
+              <input class="fx-dz-i" type="file" multiple data-dz-input aria-hidden="true" tabindex="-1">
+            </div>
+            <ul class="fx-recus" data-dz-liste></ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="es-bloc" id="documents" aria-labelledby="t-docs">
+      <div class="es-bloc-tete">
+        <h2 class="es-bloc-t" id="t-docs">Devis et factures</h2>
+        <p class="es-bloc-n">1&nbsp;450&nbsp;€ réglés sur 2&nbsp;900&nbsp;€</p>
+      </div>
+      <ul class="fx-docs">
+        <li class="fx-doc">
+          <span class="fx-doc-k">Devis</span>
+          <div class="fx-doc-n"><b>Boutique Signature</b><i>D-2026-014 · signé le 17&nbsp;novembre</i></div>
+          <p class="fx-doc-m">2&nbsp;900,00&nbsp;€</p>
+          <p class="fx-etat est-ok"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Signé</p>
+          <a class="fx-telech" href="#documents" data-demo><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>PDF</span></a>
+        </li>
+        <li class="fx-doc">
+          <span class="fx-doc-k">Facture</span>
+          <div class="fx-doc-n"><b>Acompte, 50&nbsp;% à la commande</b><i>F-2026-031 · réglée par virement le 18&nbsp;novembre</i></div>
+          <p class="fx-doc-m">1&nbsp;450,00&nbsp;€</p>
+          <p class="fx-etat est-ok"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Payée</p>
+          <a class="fx-telech" href="#documents" data-demo><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>PDF</span></a>
+        </li>
+        <li class="fx-doc est-futur">
+          <span class="fx-doc-k">Facture</span>
+          <div class="fx-doc-n"><b>Solde, 50&nbsp;% à la mise en ligne</b><i>Je vous l’envoie le jour de la mise en ligne. Rien à régler avant.</i></div>
+          <p class="fx-doc-m">1&nbsp;450,00&nbsp;€</p>
+          <p class="fx-etat">À venir</p>
+          <span class="fx-telech est-vide" aria-hidden="true"></span>
+        </li>
+        <li class="fx-doc">
+          <span class="fx-doc-k">Conditions</span>
+          <div class="fx-doc-n"><b>Conditions générales de vente</b><i>Acceptées avec le devis, le 17&nbsp;novembre</i></div>
+          <p class="fx-doc-m"></p>
+          <p class="fx-etat est-ok"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Acceptées</p>
+          <a class="fx-telech" href="../cgv.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14 4h6v6m0-6-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span>Lire</span></a>
+        </li>
+      </ul>
+      <p class="es-note">Les factures sont émises sur Shine, mon compte professionnel&nbsp;; vous en avez ici une copie. Montants nets, TVA non applicable, art. 293&nbsp;B du CGI.</p>
+    </section>
+
+    <div class="es-deux es-deux-egal" id="echanges">
+      <section class="es-bloc es-carte" aria-labelledby="t-vous">
+        <div class="es-bloc-tete">
+          <h2 class="es-carte-t" id="t-vous">Ce que vous m’avez envoyé</h2>
+          <p class="es-bloc-n" data-dz-total>4 fichiers</p>
+        </div>
+        <ul class="fx-l" data-dz-general>
+          <li class="fx-f"><span class="fx-t fx-t-svg" aria-hidden="true">SVG</span><span class="fx-f-n"><b>logo-ondee.svg</b><i>26 nov. · 48 Ko</i></span><span class="fx-etat est-ok"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reçu</span></li>
+          <li class="fx-f"><span class="fx-t fx-t-svg" aria-hidden="true">SVG</span><span class="fx-f-n"><b>logo-ondee-clair.svg</b><i>26 nov. · 46 Ko</i></span><span class="fx-etat est-ok"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reçu</span></li>
+          <li class="fx-f"><span class="fx-t fx-t-doc" aria-hidden="true">DOC</span><span class="fx-f-n"><b>textes-ondee.docx</b><i>26 nov. · 212 Ko</i></span><span class="fx-etat est-ok"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reçu</span></li>
+          <li class="fx-f"><span class="fx-t fx-t-zip" aria-hidden="true">ZIP</span><span class="fx-f-n"><b>photos-soins.zip</b><i>26 nov. · 18 photos · 64 Mo</i></span><span class="fx-etat est-ok"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reçu</span></li>
+        </ul>
+        <div class="fx-autre">
+          <div class="fx-dz" data-dz tabindex="0" role="button" aria-label="Autre chose à m’envoyer&nbsp;?">
+              <svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              <p class="fx-dz-t"><span class="es-souris">Autre chose à m’envoyer&nbsp;?</span><span class="es-doigt">Autre chose à m’envoyer&nbsp;?</span></p>
+              <p class="fx-dz-x">Une inspiration, une étiquette, un visuel&nbsp;: tout ce qui peut m’aider.</p>
+              <input class="fx-dz-i" type="file" multiple data-dz-input aria-hidden="true" tabindex="-1">
+            </div>
+            <ul class="fx-recus" data-dz-liste></ul>
+        </div>
+      </section>
+
+      <section class="es-bloc es-carte" aria-labelledby="t-moi">
+        <div class="es-bloc-tete">
+          <h2 class="es-carte-t" id="t-moi">Ce que je vous ai remis</h2>
+          <p class="es-bloc-n">3 fichiers</p>
+        </div>
+        <ul class="fx-l">
+          <li class="fx-f"><span class="fx-t fx-t-img" aria-hidden="true">IMG</span><span class="fx-f-n"><b>Accueil, ordinateur, version 2</b><i>2 déc. · validée</i></span><a class="fx-telech" href="../assets/mockups/ondee-desktop.webp" download="ondee-accueil-ordinateur-v2.webp"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Télécharger</span></a></li>
+          <li class="fx-f"><span class="fx-t fx-t-img" aria-hidden="true">IMG</span><span class="fx-f-n"><b>Accueil, téléphone, version 2</b><i>2 déc. · validée</i></span><a class="fx-telech" href="../assets/mockups/ondee-mobile.webp" download="ondee-accueil-telephone-v2.webp"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Télécharger</span></a></li>
+          <li class="fx-f"><span class="fx-t fx-t-img" aria-hidden="true">IMG</span><span class="fx-f-n"><b>Fiche produit, version 1</b><i>4 déc. · à valider</i></span><a class="fx-telech" href="../assets/mockups/ondee-produit.webp" download="ondee-fiche-produit-v1.webp"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Télécharger</span></a></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="es-note">Vos fichiers restent disponibles ici jusqu’à un an après la livraison, puis ils sont supprimés.</p>
+
+
+  <footer class="es-pied">
+    <div class="es-pied-aide">
+      <p class="es-pied-t">Une question&nbsp;?</p>
+      <p class="es-pied-x">Écrivez-moi, je vous réponds sous 48&nbsp;h ouvrées.</p>
+      <a class="es-btn es-btn-ink" href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20une%20question&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%C3%89tape%20%3A%20Design%0A%0AMa%20question%20%3A%0A"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>M’écrire</a>
+    </div>
+    <p class="es-pied-f">TETU Industries · Maxence Tetu, entrepreneur individuel · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a></p>
+  </footer>
+  </main>
+</div>
+
+<nav class="es-tab" aria-label="Rubriques">
+  <a class="es-tab-o" href="index.html"><span class="es-tab-i"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg></span>Suivi</a>
+  <a class="es-tab-o" href="remarques.html"><span class="es-tab-i"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h5m-5 3h8"/></svg><em class="es-badge" data-badge="maq">1<span class="es-sr"> à valider</span></em></span>Maquettes</a>
+  <a class="es-tab-o" href="fichiers.html" aria-current="page"><span class="es-tab-i"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><em class="es-badge" data-badge="dossier">2<span class="es-sr"> à envoyer</span></em></span>Fichiers</a>
+  <a class="es-tab-o" href="videos.html"><span class="es-tab-i"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>Vidéos</a>
+</nav>
 
 <script src="espace.js" defer></script>
 </body>
