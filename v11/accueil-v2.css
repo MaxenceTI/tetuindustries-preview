@@ -1,0 +1,97 @@
+/* =========================================================
+   TETU Industries — accueil-v2.css
+   Chargée seulement par accueil-v2.html (fabriquée par outils-site/v12/accueil-v2.js),
+   après palette-p2.css et essai-animations.css.
+   styles.css arrive APRÈS cette feuille (chargement différé) : toute règle qui reprend une
+   classe de styles.css commence par « html:root » pour passer devant, sans !important.
+   ========================================================= */
+
+/* 1. Surtitres cachés : ils nomment la section pour la barre (« Vous lisez »), sans s'afficher.
+      styles.css met .kicker en flex, ce qui passerait devant l'attribut hidden. */
+html:root .kicker[hidden]{display:none}
+
+/* 2. Palette P2 : ce que palette-p2.css ne couvre pas.
+   2a. Sur une section sombre, la barre repliée reste claire : styles.css lui redonne les valeurs
+       claires de l'ancienne palette (blanc pur, noir #0A0A0B). On lui donne celles de P2. */
+html:root[data-theme="dark"] .hd2.is-compact{--paper:#F8F8F6;--ink:#0F1B2D;--ink-2:#3A4557;--ink-3:#56606F;--verm:#CC3D0F;--on-verm:#FFFFFF;--line:rgba(15,27,45,.10);--edge:rgba(15,27,45,.18)}
+
+/* 2b. Méthode sur fond marine : le vermillon foncé (--verm-ink) ne se lit pas sur le marine,
+       les accents passent au vermillon clair ; l'étape en cours (carte claire) garde le vermillon franc. */
+html:root[data-theme="dark"] .mr-step{--acc:var(--verm-light)}
+html:root[data-theme="dark"] .mr-now em{color:var(--verm-light)}
+html:root[data-theme="dark"] .mr .mr-step.is-cur{--acc:var(--verm)}
+html:root[data-theme="dark"] .mr .mr-step.is-cur .mr-n{color:var(--verm);-webkit-text-stroke-color:var(--verm)}
+
+/* 3. Premier écran : les trois repères sous les boutons en texte courant, pas en capitales machine */
+html:root .hx-facts{font-family:var(--f-body);font-size:var(--fs-2);letter-spacing:0;text-transform:none;color:var(--ink-2)}
+html:root .hx-facts b{font-weight:600;color:var(--ink)}
+
+/* 3b. Inclinaison légère (menée par js/accueil-v2.js au défilement ; la scène de scroll.js, plus
+       inclinée, ne s'accroche pas). Entrée en cascade raccourcie : 0,6 s par élément au lieu de 1 à 1,4 s. */
+html:root .hx-browser{transform:rotateX(5deg)}
+@media (min-width:900px){html:root .hx-browser{transform:rotateY(-8deg) rotateX(4deg)}}
+@media (prefers-reduced-motion:no-preference){
+  html:root .hx-in{animation-duration:.6s;animation-delay:calc(.05s + var(--i,0) * .08s)}
+  html:root .hx .hx-h1.hx-in{animation-duration:.75s}
+  html:root .hx-visual.hx-in{animation-duration:.9s}
+}
+
+/* 4. Variante spectacle : le rail épinglé ne garde que l'essentiel.
+      La méthode montre numéro, titre et phrase ; le détail (ce que vous recevez, votre part)
+      reste dans la variante sobre et sur téléphone. */
+@media (min-width:1024px) and (prefers-reduced-motion:no-preference){
+  html.js .mr .mr-dl{display:none}
+  html.js .mr .mr-step{min-height:0}
+}
+
+/* 5. Portfolio en galerie libre (.prl, variante sobre ; spectacle sous 1024 px).
+      Le visiteur fait glisser les projets lui-même : aucun épinglage, la page défile normalement. */
+.prl{position:relative;z-index:2}
+.prl .pr-ctl{display:flex;align-items:center;gap:1.2rem;flex:none}
+.prl .pr-vp{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding-block:8px 24px;cursor:grab}
+.prl .pr-vp::-webkit-scrollbar{display:none}
+.prl .pr-vp.is-drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.prl .pr-vp:focus-visible{outline:3px solid var(--verm-ink);outline-offset:-3px}
+.prl .pr-track{display:flex;align-items:center;gap:clamp(20px,4vw,64px);width:max-content;margin:0;padding-inline:var(--gut)}
+.prl .pr-dock{flex:none;width:min(1120px,calc(100vw - 2 * var(--gut) - 56px));scroll-snap-align:center}
+.prl .pr-end{flex:none;width:min(440px,calc(100vw - 2 * var(--gut) - 56px));scroll-snap-align:center}
+.prl .pr-progress{display:block;position:relative;height:2px;margin-top:var(--sp-2);background:var(--line)}
+@media (max-width:599px){
+  .prl .pr-head{margin-bottom:var(--sp-3)}
+  .prl .pr-side{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:no-preference){
+  html.js .prl[data-v2-anim] .pr-stage{opacity:.35;transform:perspective(1600px) rotateY(-16deg) translateX(36px) scale(.95);transition:transform .7s var(--ease-out),opacity .5s}
+  html.js .prl[data-v2-anim] .pr-dock.is-vu .pr-stage{opacity:1;transform:none}
+  /* la page longue d'une boutique défile doucement dans l'écran du projet au centre */
+  .prl .pr-long{transition:transform 1s var(--ease-io)}
+  .prl .pr-dock.is-on .pr-long{transform:translateY(-36%);transition:transform 7s cubic-bezier(.45,0,.55,1) .8s}
+}
+
+/* 6. Méthode en grille (.mrl, variante sobre ; spectacle sous 1024 px).
+      Les six étapes sont toutes lisibles ; elles apparaissent une fois, en 0,4 s, à l'entrée dans l'écran. */
+@media (min-width:900px){
+  .mrl .mr-vp{padding:34px 0 0}
+  .mrl .mr-rail{left:0;right:0;top:0;bottom:auto;width:auto;height:2px}
+  .mrl .mr-rail i{transform-origin:left}
+  .mrl .mr-track{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+}
+@media (prefers-reduced-motion:no-preference){
+  html.js .mrl[data-v2-anim] .mr-rail i{transform:scale(0);transition:transform 1s var(--ease-io)}
+  html.js .mrl[data-v2-anim].is-vu .mr-rail i{transform:none}
+  html.js .mrl[data-v2-anim] .mr-step{opacity:0;transform:translateY(22px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out);transition-delay:calc(var(--k,0) * 80ms)}
+  html.js .mrl[data-v2-anim].is-vu .mr-step{opacity:1;transform:none}
+  html.js .mrl[data-v2-anim] .mr-ico path{stroke-dashoffset:1}
+  html.js .mrl[data-v2-anim].is-vu .mr-ico path{stroke-dashoffset:0;transition-delay:calc(.2s + var(--k,0) * 80ms)}
+}
+
+/* 7. Pour qui : les deux cartes commencent à la même hauteur (centrées, la plus courte descendait) */
+html:root .gar{justify-content:flex-start}
+
+/* --- Sections branchees depuis les essais (20 decembre) --- */
+/* l avant/apres apporte son propre noir (#0B0B0D) : on le ramene au bleu nuit de la palette P2,
+   comme la Methode et le pied de page */
+html:root .ea{background:#0F1B2D}
+/* en fin de construction, le telephone recouvrait ce lien ; le portfolio, juste au-dessus,
+   porte deja le lien vers les dix-neuf projets */
+html:root #construction a.link-arrow[href="portfolio.html"]{display:none}

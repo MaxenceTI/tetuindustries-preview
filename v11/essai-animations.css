@@ -35,7 +35,9 @@
 .hx-view img,.hx-phone-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .hx-view img.is-next,.hx-phone-screen img.is-next{clip-path:inset(100% 0 0 0);transition:clip-path .95s var(--ease-io)}
 .hx-view img.is-next.is-in,.hx-phone-screen img.is-next.is-in{clip-path:inset(0 0 0 0)}
-.hx-meta{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:clamp(20px,4vw,36px);font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+/* la légende commence après le téléphone, qui déborde sous le navigateur (sinon il la masque) */
+.hx-meta{display:flex;align-items:center;justify-content:flex-end;gap:14px;padding-left:calc(22% - clamp(18px,5vw,40px) + 12px);margin-top:clamp(20px,4vw,36px);font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.hx-cap{margin-right:auto;min-width:0}
 [data-cycle-url],[data-cycle-cap]{display:inline-block;transition:opacity .3s,transform .4s var(--ease-out)}
 [data-cycle-url].is-out,[data-cycle-cap].is-out{opacity:0;transform:translateY(6px)}
 .hx-pips,.hx-pause{display:none}
@@ -54,6 +56,7 @@
   .hx-visual{padding-left:0}
   .hx-browser{transform:rotateY(-16deg) rotateX(7deg) rotateZ(1deg)}
   .hx-phone{left:-9%;bottom:-16%;width:21%}
+  .hx-meta{padding-left:calc(12% + 16px)}
 }
 
 /* entrée en cascade : pastille, titre, chapeau, boutons, repères ; la maquette monte en même temps */
