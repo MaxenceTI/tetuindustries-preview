@@ -1,0 +1,77 @@
+/* Essais de pied de page (19/12). Charge seulement par essai-pied-*.html, juste apres js/css-defer.js.
+   styles.css arrive ensuite en differe : chaque regle commence par « html body footer.foot.pX »
+   pour passer devant .foot (styles.css) et html:root .foot (palette-p2.css) sans !important.
+   A : colonnes sombres pleine largeur. B : encart sombre pose dans la page. C : clair et discret. */
+
+/* ---------- Commun aux trois ---------- */
+html body footer.foot :is(.pa-cta,.pb-cta,.pc-cta) h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:var(--fs-5);letter-spacing:-.03em;line-height:1.08;max-width:15em;text-wrap:balance}
+html body footer.foot :is(.pa-cta,.pb-cta,.pc-cta) h2 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:0;color:var(--f-acc)}
+html body footer.foot :is(.pa-cta-side,.pb-cta-side){display:grid;gap:.85rem;justify-items:start}
+html body footer.foot :is(.pa-cta-side,.pb-cta-side,.pc-cta) p{margin:0;max-width:34ch;color:var(--f-dim);font-size:var(--fs-2);line-height:1.55}
+html body footer.foot :is(.pa-cta-side,.pb-cta-side,.pc-cta) .btn{margin:0}
+html body footer.foot :is(.pa-h,.pb-h,.pc-h){margin:0 0 .55rem;font-family:var(--f-mono);font-size:var(--fs-1);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--f-dim)}
+html body footer.foot :is(.pa-col,.pb-col,.pc-col){min-width:0}
+html body footer.foot :is(.pa-col,.pb-col,.pc-col) ul{display:grid;margin:0;padding:0;list-style:none}
+html body footer.foot :is(.pa-col,.pb-col,.pc-col) a{position:relative;display:inline-flex;align-items:center;min-height:36px;font-size:var(--fs-2);line-height:1.3;transition:color .25s}
+html body footer.foot :is(.pa-col,.pb-col,.pc-col) a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
+html body footer.foot :is(.pa-col,.pb-col,.pc-col) a:hover,html body footer.foot :is(.pa-col,.pb-col,.pc-col) a:focus-visible{color:var(--f-acc)}
+html body footer.foot :is(.pa-col,.pb-col,.pc-col) a:hover::after,html body footer.foot :is(.pa-col,.pb-col,.pc-col) a:focus-visible::after,html body footer.foot :is(.pa-col,.pb-col,.pc-col) a[aria-current="page"]::after{transform:scaleX(1)}
+html body footer.foot :is(.pa-marque,.pb-marque,.pc-marque){display:flex;align-items:center;gap:.6rem;margin:0;font-family:var(--f-display);font-weight:600;font-size:var(--fs-3);letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
+html body footer.foot :is(.pa-marque,.pb-marque,.pc-marque) img{width:24px;height:auto;flex:none}
+html body footer.foot :is(.pa-id,.pb-id,.pc-id){display:grid;gap:.8rem;align-content:start;min-width:0}
+html body footer.foot :is(.pa-id,.pb-id,.pc-id) p:not([class$="marque"]){text-wrap:pretty;margin:0;color:var(--f-dim);font-size:var(--fs-2);line-height:1.6}
+html body footer.foot :is(.pa-contact,.pc-contact){display:grid;gap:.15rem}
+html body footer.foot :is(.pa-contact,.pc-contact) span{font-size:var(--fs-1)}
+html body footer.foot a.mail{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere;transition:color .25s}
+html body footer.foot a.mail:hover,html body footer.foot a.mail:focus-visible{color:var(--f-acc)}
+html body footer.foot :is(.pa-contact,.pc-contact) a.mail,html body footer.foot .pb-ou a.mail{color:var(--f-txt,#fff)}
+html body footer.foot :is(.pa-fin,.pb-fin,.pc-fin){display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 2rem;border-top:1px solid var(--f-line);font-size:var(--fs-1);color:var(--f-dim)}
+html body footer.foot :is(.pa-fin,.pb-fin,.pc-fin) p{margin:0}
+
+/* ---------- A : colonnes, sombre, pleine largeur ---------- */
+html body footer.foot.pa .pa-cta{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:clamp(20px,4vw,60px);align-items:end;padding-block:clamp(48px,8svh,96px) clamp(32px,5svh,56px);border-bottom:1px solid var(--f-line)}
+html body footer.foot.pa .pa-grid{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding-block:clamp(32px,5svh,56px)}
+html body footer.foot.pa .pa-fin{padding-block:18px 26px}
+
+/* ---------- B : encart sombre pose dans la page ---------- */
+html body footer.foot.pb{background:var(--paper,#fff);color:#fff;padding:0 clamp(10px,1.4vw,20px) clamp(10px,1.4vw,20px)}
+html body footer.foot.pb .pb-carte{background:var(--pb-fond,#0A0A0B);border-radius:clamp(18px,2.2vw,30px);padding:clamp(40px,6vw,84px) clamp(20px,4vw,56px) 0}
+html body footer.foot.pb .pb-carte>*{width:min(100%,var(--maxw));margin-inline:auto}
+html body footer.foot.pb .pb-cta{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:clamp(20px,4vw,60px);align-items:center;padding-bottom:clamp(32px,5svh,56px);border-bottom:1px solid var(--f-line)}
+html body footer.foot.pb .pb-ou{font-size:var(--fs-1)}
+html body footer.foot.pb .pb-grid{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding-block:clamp(30px,5svh,52px)}
+html body footer.foot.pb .pb-fin{padding-block:16px 22px}
+html.pied-p2 body footer.foot.pb{--pb-fond:#0F1B2D}
+
+/* ---------- C : clair et discret ---------- */
+html body footer.foot.pc{background:#F3F3F1;color:#0A0A0B;border-top:1px solid rgba(10,10,11,.10);--f-dim:#55555C;--f-line:rgba(10,10,11,.12);--f-acc:#B8402B;--f-txt:#0A0A0B}
+html body footer.foot.pc .pc-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,60px);align-items:end;padding-block:clamp(44px,7svh,84px) clamp(30px,5svh,52px);border-bottom:1px solid var(--f-line)}
+html body footer.foot.pc .pc-cta>div{display:grid;gap:.9rem}
+html body footer.foot.pc .btn-verm{background:#B8402B;border-color:#B8402B;color:#fff}
+html body footer.foot.pc .btn-verm::before{background:#0A0A0B}
+html body footer.foot.pc .btn-verm .btn-ico{background:#fff;color:#B8402B}
+html body footer.foot.pc .pc-grid{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding-block:clamp(30px,5svh,52px)}
+html body footer.foot.pc .pc-fin{padding-block:18px 26px}
+html.pied-p2 body footer.foot.pc{background:#EEEFEF;color:#0F1B2D;--f-dim:#56606F;--f-line:rgba(15,27,45,.12);--f-acc:#CC3D0F;--f-txt:#0F1B2D}
+html.pied-p2 body footer.foot.pc .btn-verm{background:#CC3D0F;border-color:#CC3D0F}
+html.pied-p2 body footer.foot.pc .btn-verm::before{background:#0F1B2D}
+html.pied-p2 body footer.foot.pc .btn-verm .btn-ico{color:#CC3D0F}
+
+/* ---------- Tablette et telephone ----------
+   Memes poids que les regles d ordinateur (footer.foot:is(.pa,.pb,.pc) + classe) pour passer devant elles. */
+@media (max-width:900px){
+  html body footer.foot:is(.pa,.pb,.pc) :is(.pa-cta,.pb-cta,.pc-cta){grid-template-columns:1fr;align-items:start;gap:22px}
+  html body footer.foot:is(.pa,.pb,.pc) :is(.pa-grid,.pb-grid,.pc-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+  html body footer.foot:is(.pa,.pb,.pc) :is(.pa-id,.pb-id,.pc-id){grid-column:1/-1}
+  html body footer.foot:is(.pa,.pb,.pc) .pc-cta .btn{justify-self:start}
+  html body footer.foot:is(.pa,.pb,.pc) :is(.pa-col,.pb-col,.pc-col):last-child{grid-column:1/-1}
+  html body footer.foot:is(.pa,.pb,.pc) :is(.pa-col,.pb-col,.pc-col):last-child ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+}
+@media (max-width:520px){
+  html body footer.foot:is(.pa,.pb,.pc) :is(.pa-cta,.pb-cta,.pc-cta) .btn{width:100%}
+  html body footer.foot:is(.pa,.pb,.pc) :is(.pa-cta-side,.pb-cta-side,.pc-cta) p{max-width:none}
+  html body footer.foot:is(.pa,.pb,.pc) :is(.pa-col,.pb-col,.pc-col) a{min-height:44px}
+  html body footer.foot:is(.pa,.pb,.pc) :is(.pa-col,.pb-col,.pc-col) a::after{bottom:11px}
+  html body footer.foot:is(.pa,.pb,.pc) :is(.pa-fin,.pb-fin,.pc-fin){flex-direction:column}
+  html body footer.foot:is(.pa,.pb,.pc) .pb-carte{padding-inline:20px}
+}
