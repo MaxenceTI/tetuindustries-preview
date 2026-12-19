@@ -27,7 +27,7 @@
     var badge = p.compareAt ? '<span class="badge">−' + O.money(p.compareAt - p.variants[0].price) + '</span>' :
       (p.added > '2026-09-01' && p.format === 'Soin' ? '<span class="badge badge--soft">Nouveau</span>' : '');
     var quick = multi
-      ? '<button type="button" class="card__quick" aria-expanded="false" aria-controls="' + qid + '" aria-label="Ajout rapide : ' + O.esc(p.name) + ', choisir le format">' + O.I.plus + '</button>' +
+      ? '<button type="button" class="card__quick" aria-expanded="false" aria-controls="' + qid + '" aria-label="Ajout rapide\u202f: ' + O.esc(p.name) + ', choisir le format">' + O.I.plus + '</button>' +
         '<div class="quick" id="' + qid + '" hidden><p class="quick__title">' + (p.digital ? 'Montant' : p.format === 'Coffret' ? 'Version' : 'Format') + '</p><div class="quick__opts" role="radiogroup" aria-label="Choisir">' +
           p.variants.map(function (v, i) {
             return '<label class="pill-opt"><input type="radio" name="' + qid + '" value="' + v.id + '"' + (i === 0 ? ' checked' : '') + '><span>' + O.esc(v.label) + (v.ml || p.format === 'Coffret' ? ' · ' + O.money(v.price) : '') + '</span></label>';

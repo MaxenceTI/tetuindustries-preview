@@ -1,7 +1,7 @@
 /* =========================================================================
    Ondée, feuille de style
    DA : lait d'avoine, galets arrondis, arches, blobs qui respirent.
-   Mouvement : cubic-bezier(.22,1,.36,1), 600–900 ms, effet de souffle.
+   Mouvement : cubic-bezier(.22,1,.36,1), 600 a 900 ms, effet de souffle.
    ========================================================================= */
 
 /* ---------- Polices (Google Fonts auto-hébergées, sous-ensemble latin, OFL) ---------- */
@@ -388,8 +388,6 @@ main:focus { outline: none; }
 .foot__row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
 .foot__row strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .foot__row--muted { font-size: .875rem; color: var(--muted); margin-bottom: 16px; }
-.demo-note { margin-top: 12px; font-size: .75rem; color: var(--muted); text-align: center; line-height: 1.5; }
-.demo-note a { color: var(--terre); }
 
 .cart-empty { text-align: center; padding: 12px 0 0; }
 .cart-empty__art { width: 180px; margin: 0 auto 8px; }
@@ -1531,7 +1529,6 @@ a.tile:hover .tile__link .ico { transform: translateX(4px); }
 .gal::after { left: auto; right: -18px; bottom: 10%; }
 @media (max-width: 960px) { .gal::after { right: -6px; bottom: 90px; } }
 
-
 /* Texture papier, et un rendu moins lisse (sans nouvelles photos) */
 .hero__blob,
 .hero__pebble2,
@@ -1546,23 +1543,7 @@ body {
   background-size: 180px 180px;
 }
 
-.concept-banner {
-  margin: 0;
-  padding: 7px 16px;
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  background: var(--mousse-d, #3E4938);
-  color: var(--lait, #F3EEE6);
-  text-align: center;
-}
-.concept-banner a { color: inherit; text-underline-offset: 3px; }
-
-
 .hero__ctas .btn--primary { background: var(--mousse-d); color: var(--lait); border-color: var(--mousse-d); }
-
 
 /* ---------- Pages de contenu ---------- */
 .page-doc { padding: 72px 0 120px; }
@@ -1578,7 +1559,7 @@ body {
 .faq-page summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: 1.15rem; }
 .faq-page summary::-webkit-details-marker { display: none; }
 .faq-page summary::after { content: "+"; }
-.faq-page details[open] summary::after { content: "–"; }
+.faq-page details[open] summary::after { content: "−"; }
 .faq-page .faq-a { padding: 0 0 22px; max-width: 62ch; }
 .doc-form { display: grid; gap: 0; max-width: 32rem; }
 .doc-form label { display: block; margin: 16px 0 8px; }
@@ -1601,8 +1582,6 @@ li.bdg.bdg--water,
 li.fact.fact--sage>span,
 li.fact.fact--terra>span,
 li.fact.fact--water>span,
-p.concept-banner,
-p.concept-banner>a,
 span.badge,
 span.badge.badge--soft,
 span.chip__n,
@@ -1639,9 +1618,6 @@ span>s{font-size:13px!important}
 .ritual__title,
 /* ---------- Typo ---------- */
 .display{letter-spacing:0!important}
-
-/* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
-.concept-banner { display: none !important; }
 
 /* ====== Jusqu'a 320 px ====== */
 @media (max-width:400px){

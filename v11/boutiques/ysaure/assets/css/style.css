@@ -177,29 +177,6 @@ table { border-collapse: collapse; }
 .mobile-nav__list a small { font-family: var(--sans); font-size: 12px; letter-spacing: .1em; color: var(--stone); }
 .mobile-nav__foot { margin-top: auto; display: grid; gap: 10px; font-size: 14px; color: var(--stone); }
 
-/* ---------- Hero ---------- */
-.hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; max-height: 1200px; overflow: hidden; background: var(--lime); }
-.hero__media { position: absolute; inset: -6% 0 0; will-change: transform; }
-.hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
-.hero__cta { position: absolute; left: var(--margin); bottom: clamp(28px, 6vh, 64px); z-index: 2; display: flex; flex-direction: column; gap: 14px; }
-.hero__cta .label { color: var(--ink); }
-.hero__link { font-family: var(--serif); font-size: clamp(22px, 2vw, 30px); line-height: 1.2; display: inline-flex; align-items: center; gap: 16px; position: relative; padding-bottom: 10px; }
-.hero__link em { font-style: italic; }
-.hero__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 1400ms var(--ease) 500ms; }
-.is-loaded .hero__link::after { transform: scaleX(1); }
-.hero__link .arrow { width: 30px; }
-.hero__link:hover .arrow { transform: translateX(6px); }
-.hero__index { position: absolute; right: var(--margin); bottom: clamp(28px, 6vh, 64px); z-index: 2; text-align: right; color: var(--stone); }
-
-/* ---------- Manifeste ---------- */
-.manifesto { padding-block: calc(var(--section) * 1.1); }
-.manifesto__text { grid-column: 2 / span 10; font-family: var(--serif); font-size: clamp(34px, 4.6vw, 72px); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
-.manifesto__text em { font-style: italic; }
-.manifesto__text .w { opacity: .15; transition: opacity 500ms linear; }
-.manifesto__text .w.is-read { opacity: 1; }
-.manifesto__meta { grid-column: 2 / span 4; margin-top: 56px; display: flex; gap: 28px; align-items: center; color: var(--stone); }
-.manifesto__sig { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink); }
-
 /* ---------- Cartes produit ---------- */
 .card { position: relative; display: flex; flex-direction: column; }
 .card__media { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--lime); }
@@ -323,22 +300,6 @@ table { border-collapse: collapse; }
 .pledge h3 { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; }
 .pledge p { color: var(--stone); font-size: 15px; }
 
-/* ---------- Avis ---------- */
-.reviews { background: var(--lime); text-align: center; }
-.reviews__label { display: flex; justify-content: center; gap: 12px; color: var(--stone); margin-bottom: 48px; }
-.reviews__stage { display: grid; max-width: 1100px; margin-inline: auto; }
-.quote { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 900ms var(--ease), visibility 0s 900ms; }
-.quote.is-on { opacity: 1; visibility: visible; transition: opacity 900ms var(--ease) 200ms, visibility 0s; }
-.quote blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(30px, 3.8vw, 58px); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
-.quote figcaption { margin-top: 36px; display: flex; justify-content: center; gap: 12px; align-items: center; font-size: 14px; }
-.quote figcaption span + span::before { content: '·'; margin-right: 12px; color: var(--stone); }
-.quote figcaption .muted { color: var(--stone); }
-.reviews__nav { margin-top: 56px; display: inline-flex; align-items: center; gap: 24px; }
-.reviews__nav button { min-height: 44px; min-width: 44px; padding: 0 6px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
-.reviews__nav button:hover { text-decoration: underline; text-underline-offset: 5px; }
-.reviews__frac { font-family: var(--serif); font-size: 22px; min-width: 72px; font-variant-numeric: lining-nums; }
-.reviews__frac i { font-style: normal; color: var(--stone); margin-left: .3em; }
-
 /* ---------- RDV + newsletter ---------- */
 .rdv__in { row-gap: 64px; }
 .rdv__block { grid-column: span 6; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
@@ -451,8 +412,6 @@ table { border-collapse: collapse; }
 .totals div { display: flex; justify-content: space-between; }
 .totals .grand { font-size: 17px; padding-top: 8px; }
 .totals .grand span:last-child { font-size: 22px; font-weight: 500; line-height: 1; letter-spacing: -.01em; }
-.drawer__demo { margin-top: 12px; font-size: 12px; color: var(--stone); text-align: center; line-height: 1.5; }
-.drawer__demo a { text-decoration: underline; text-underline-offset: 2px; color: var(--ink); }
 
 /* Écrin en CSS */
 .case { position: relative; width: 100%; height: 100%; background: var(--lime); display: grid; place-items: center; overflow: hidden; }
@@ -675,7 +634,7 @@ table { border-collapse: collapse; }
 .engrave__preview text { font-family: var(--serif); font-style: italic; font-size: 10.5px; fill: #6B5530; }
 .buy__actions { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-top: 28px; }
 .buy__actions .btn { min-height: 54px; padding: 0 18px; letter-spacing: .1em; white-space: nowrap; }
-.btn .btn__price::before { content: '–'; margin: 0 10px; opacity: .6; }
+.btn .btn__price::before { content: '·'; margin: 0 10px; opacity: .6; }
 .delivery { margin-top: 24px; border-top: 1px solid var(--rule); }
 .delivery__row { display: grid; grid-template-columns: 22px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 14.5px; line-height: 1.5; }
 .delivery__row svg { width: 20px; height: 20px; stroke: var(--ink); stroke-width: 1; fill: none; margin-top: 1px; }
@@ -763,8 +722,6 @@ table { border-collapse: collapse; }
   .site-header.is-scrolled .logo { font-size: 22px; }
   .cart-btn .cart-btn__label { display: none; }
   .mega { display: none; }
-  .manifesto__text { grid-column: 1 / -1; }
-  .manifesto__meta { grid-column: 1 / -1; }
   .featured__head .h2, .featured__head .featured__aside { grid-column: 1 / -1; }
   .featured__head { row-gap: 24px; }
   .featured__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -814,11 +771,6 @@ table { border-collapse: collapse; }
   body { font-size: 15.5px; }
   .announce { font-size: 11px; letter-spacing: .04em; }
   .announce__in { min-height: 34px; }
-  .hero { height: calc(100svh - 34px); min-height: 520px; }
-  .hero__media img { object-position: 74% 40%; }
-  .hero__index { display: none; }
-  .manifesto__text { font-size: clamp(30px, 8.4vw, 40px); }
-  .manifesto__meta { margin-top: 36px; }
   .featured__grid { grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 40px; }
   .featured__grid > :nth-child(2) { margin-top: 48px; }
   .featured__grid > :nth-child(3) { grid-column: 1 / -1; margin-top: 0; }
@@ -840,7 +792,6 @@ table { border-collapse: collapse; }
   .pledge, .pledge + .pledge { padding: 28px 0; border-left: 0; }
   .pledge + .pledge { border-top: 1px solid var(--rule); }
   .pledge svg { margin-bottom: 4px; }
-  .quote blockquote p { font-size: clamp(26px, 7.4vw, 34px); }
   .footer__col, .footer__col:first-of-type { grid-column: span 6; }
   .footer__top { gap: 40px 16px; }
   .footer__bottom { flex-direction: column; align-items: flex-start; }
@@ -907,8 +858,6 @@ table { border-collapse: collapse; }
   .js .lines .ln > span { transform: none; transition: none; }
   .js .fade { transform: none; transition: opacity .3s linear; }
   .card__media:hover img, .card__media:focus-visible img, .js .card__media.reveal-img.is-in:hover img { transform: none; }
-  .manifesto__text .w { opacity: 1; transition: none; }
-  .hero__media { inset: 0; transform: none !important; }
   .index__row .t, .index__row:hover .t { transform: none; transition: none; }
   .drawer, .mega, .mobile-nav, .modal__box, .nl__card, .toast, .lightbox { transition-duration: .2s !important; }
   .drawer { transform: none; opacity: 0; transition-property: opacity, visibility !important; }
@@ -1098,12 +1047,6 @@ table { border-collapse: collapse; }
 .pledges-sec .pledge svg { stroke: var(--emerald); margin-bottom: 8px; }
 .pledge__badge { align-self: flex-start; margin-top: auto; background: var(--emerald); color: var(--ivory); padding: 6px 10px 5px; font-size: 10.5px; }
 
-/* ---------- Avis sur émeraude ---------- */
-.reviews.on-emerald .reviews__label { color: var(--gold-l); }
-.on-emerald .quote figcaption .muted, .on-emerald .quote figcaption span + span::before { color: var(--on-dark-2); }
-.on-emerald .reviews__frac i { color: var(--on-dark-2); }
-.reviews__nav button:hover { color: var(--gold-l); }
-
 /* ---------- Rendez-vous + lettre ---------- */
 .rdv.section { padding-block: clamp(56px, 7vw, 96px); }
 .rdv__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -1264,70 +1207,13 @@ table { border-collapse: collapse; }
   .hero2__card { transition: none; }
 }
 
-/* Revue Tetu Industries : tuiles texte de la mosaïque sur fond profond (contraste AA) */
+/* Revue TETU Industries : tuiles texte de la mosaïque sur fond profond (contraste AA) */
 .tile--c { background: var(--emerald); color: var(--on-night); }
 .tile--f { background: var(--oxblood); color: var(--on-night); }
 .tile--c a, .tile--f a { color: var(--gold-l); }
 @media (max-width: 760px) { .nl__scrim { background: rgba(22,19,15,.45); } }
 
-
 /* Bandeau maquette, discret */
-.concept-banner {
-  margin: 0;
-  padding: 6px 16px;
-  font-family: var(--sans, 'Hanken Grotesk', system-ui, sans-serif);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  background: var(--night, #1E1B17);
-  color: var(--ivory, #F4F0E8);
-  text-align: center;
-}
-.concept-banner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-
-/* Packshot manquant : placeholder typographique, pas de visuel inventé */
-.ph {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  min-height: 100%;
-  aspect-ratio: 3 / 4;
-  background:
-    linear-gradient(180deg, rgba(22,19,15,.03), rgba(22,19,15,.07)),
-    var(--calcaire, #E9E3D8);
-  border: 0;
-  text-align: center;
-  padding: 24px 18px;
-  color: var(--ink, #16130F);
-}
-.ph__kicker {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--stone, #6E675E);
-  margin: 0 0 10px;
-}
-.ph__title {
-  font-family: var(--serif, 'Bodoni Moda', Georgia, serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(22px, 3vw, 32px);
-  line-height: 1.15;
-  letter-spacing: -.01em;
-  margin: 0 0 8px;
-}
-.ph__meta {
-  font-size: 13px;
-  color: var(--stone, #6E675E);
-  max-width: 22em;
-  margin: 0;
-}
-.card__media .ph { position: absolute; inset: 0; aspect-ratio: auto; }
-.gallery__item .ph { aspect-ratio: auto; min-height: 100%; }
-
 
 /* ---------- Pages de contenu ---------- */
 .page-doc { padding: 72px 0 128px; }
@@ -1344,7 +1230,7 @@ table { border-collapse: collapse; }
 .faq-page summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-family: var(--serif); font-size: 1.35rem; }
 .faq-page summary::-webkit-details-marker { display: none; }
 .faq-page summary::after { content: "+"; color: var(--gold); }
-.faq-page details[open] summary::after { content: "–"; }
+.faq-page details[open] summary::after { content: "−"; }
 .faq-page .faq-a { padding: 0 0 24px; max-width: 62ch; }
 .doc-form { display: grid; gap: 0; max-width: 32rem; }
 .doc-form label { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin: 18px 0 8px; color: var(--stone); }
@@ -1377,8 +1263,6 @@ li>button,
 li>span,
 li>sup,
 p.announce__msg.is-on,
-p.concept-banner,
-p.concept-banner>a,
 p.eyebrow.label,
 p.eyebrow.label.fade.is-in,
 p.form-note,
@@ -1419,18 +1303,12 @@ ul.buy__badges>li{font-size:13px!important}
 .h3,
 .hero2__title,
 .index__row .t,
-.manifesto__text,
 .mega__list a,
 .mobile-nav__list a,
 .nl__title,
-.ph__title,
-.quote blockquote p,
 .tile__big,
 .tile__num,
 .totals .grand span:last-child{letter-spacing:0!important}
-
-/* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
-.concept-banner { display: none !important; }
 
 /* ====== Jusqu'a 320 px ====== */
 @media (max-width:400px){

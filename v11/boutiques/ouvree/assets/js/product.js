@@ -12,7 +12,7 @@
   }
   d.title = p.name + ' · Ouvrée';
   var desc = d.querySelector('meta[name="description"]');
-  if (desc) desc.setAttribute('content', p.tagline + ' Maquette, projet conceptuel.');
+  if (desc) desc.setAttribute('content', p.tagline + ' Grès tourné et lin lavé, faits à la main.');
 
   var state = { img: p.img, format: (p.variants && p.variants[0] && p.variants[0].opts[0]) || null, qty: 1 };
   var artisan = O.DATA.ARTISANS[p.artisan];
@@ -56,7 +56,7 @@
 
   function setHTML() {
     if (!p.set || !p.set.length) return '';
-    return '<div class="acc-body"><p>Pour assortir le service, dans le récit de la marque :</p><ul>' + p.set.map(function (h) {
+    return '<div class="acc-body"><p>Les pièces qui se répondent&#8239;:</p><ul>' + p.set.map(function (h) {
       var x = O.byHandle(h); if (!x) return '';
       return '<li><a href="produit.html?p=' + h + '">' + O.esc(x.name) + '</a> · ' + O.money(x.price) + ' <button type="button" class="btn btn--ghost" data-add-set="' + h + '">Ajouter</button></li>';
     }).join('') + '</ul></div>';
@@ -69,15 +69,15 @@
     '<h1>' + O.esc(p.name) + '</h1>' +
     '<p>' + O.esc(p.tagline) + '</p>' +
     '<p class="price-line"><span class="price">' + O.money(p.price) + '</span></p>' +
-    (p.unique ? '<p class="note-unique">Pièce unique : l’émail et le geste varient un peu d’une fournée à l’autre. Ce que vous recevriez, dans une vraie boutique, ne serait pas une copie exacte de la photo.</p>' : '') +
+    (p.unique ? '<p class="note-unique">Pièce unique&#8239;: l’émail et le geste varient un peu d’une fournée à l’autre. La vôtre ne sera pas une copie exacte de la photo.</p>' : '') +
     variant() +
     '<div class="buy__actions"><div class="qty" role="group" aria-label="Quantité"><button type="button" data-qty="-1" aria-label="Diminuer">−</button><output id="b-qty">1</output><button type="button" data-qty="1" aria-label="Augmenter">+</button></div>' +
     '<button type="button" class="btn" id="atc">Ajouter au panier · ' + O.money(p.price) + '</button></div>' +
     '<p class="ship-near">Livraison 6,90' + O.DATA.NB + '€, offerte dès 120' + O.DATA.NB + '€. Retours 30 jours. <a href="livraison-retours.html">Détail</a>.</p>' +
     dimSVG(p.dims) +
-    (artisan ? '<aside class="artisan-card"><p class="eyebrow">L’artisan, dans le récit</p><h2>' + O.esc(artisan.name) + '</h2><p>' + O.esc(artisan.role) + ' · ' + O.esc(artisan.place) + '</p><p>' + O.esc(artisan.text) + '</p></aside>' : '') +
+    (artisan ? '<aside class="artisan-card"><p class="eyebrow">L’atelier</p><h2>' + O.esc(artisan.name) + '</h2><p>' + O.esc(artisan.role) + ' · ' + O.esc(artisan.place) + '</p><p>' + O.esc(artisan.text) + '</p></aside>' : '') +
     '<div class="acc"><details><summary>Matière et composition</summary><div class="acc-body"><p>' + O.esc(p.desc) + '</p><p>' + O.esc(p.composition) + '</p></div></details>' +
-    '<details><summary>Livraison et retours</summary><div class="acc-body"><p>Livraison 6,90' + O.DATA.NB + '€, offerte dès 120' + O.DATA.NB + '€. Retours sous 30 jours, pièce intacte. Dans cette maquette, aucun colis n’est expédié.</p></div></details>' +
+    '<details><summary>Livraison et retours</summary><div class="acc-body"><p>Livraison 6,90' + O.DATA.NB + '€, offerte dès 120' + O.DATA.NB + '€. Retours sous 30&nbsp;jours, pièce intacte, dans son emballage d’origine.</p></div></details>' +
     (p.set && p.set.length ? '<details open><summary>Assortir le service</summary>' + setHTML() + '</details>' : '') +
     '</div></div></div>';
 

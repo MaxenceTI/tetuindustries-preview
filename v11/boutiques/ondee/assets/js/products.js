@@ -29,7 +29,7 @@ window.ONDEE_PRODUCTS = [
       'Laisse la peau souple, jamais tiraillée, dès le premier rinçage.'
     ],
     inci: '<strong>Helianthus Annuus Seed Oil</strong>, Polyglyceryl-4 Oleate, <strong>Avena Sativa Kernel Oil</strong>, Caprylic/Capric Triglyceride, <strong>Avena Sativa Kernel Extract</strong>, Tocopherol, Parfum (huiles essentielles), Linalool.',
-    usage: 'Sur visage sec, masser une à deux pressions du bout des doigts pendant 30 secondes. Mouiller les mains, masser encore : l’huile devient lait. Rincer à l’eau tiède.',
+    usage: 'Sur visage sec, masser une à deux pressions du bout des doigts pendant 30 secondes. Mouiller les mains, masser encore\u202f: l’huile devient lait. Rincer à l’eau tiède.',
     natural: '99 %',
     next: 'serum-rosee'
   },
@@ -132,7 +132,7 @@ window.ONDEE_PRODUCTS = [
     keys: [{ n: 'Huile Lactée', pc: '50 ml', r: 'Étape 1 · démaquiller', c: '#E3C988' }, { n: 'Sérum Rosée', pc: '30 ml', r: 'Étape 2 · hydrater', c: '#E79AA0' }, { n: 'Brume Ondée', pc: '100 ml', r: 'Étape 3 · sceller', c: '#8DB6B6' }],
     name: 'Coffret Rituel du Matin',
     kind: 'Coffret',
-    tagline: 'Huile, sérum et brume : les trois gestes du matin, réunis.',
+    tagline: 'Huile, sérum et brume\u202f: les trois gestes du matin, réunis.',
     texture: 'trois textures',
     color: '#D9B8A3',
     image: 'hero',
@@ -153,18 +153,18 @@ window.ONDEE_PRODUCTS = [
     contents: 'Huile Lactée 50 ml · Sérum Rosée 30 ml · Brume Ondée 100 ml',
     forSkin: 'toutes les peaux, idéal à offrir',
     benefits: [
-      'Les trois formats pleine taille, soit 12 € d’économie sur l’achat séparé.',
+      'Les trois formats pleine taille, soit 12\u202f€ d’économie sur l’achat séparé.',
       'Trousse en lin lavé, cousue dans un atelier d’insertion à Valence.',
       'Une carte rituel illustrée détaille chaque geste.'
     ],
-    inci: 'Voir chaque soin : Huile Lactée, Sérum Rosée, Brume Ondée. Listes complètes imprimées dans le coffret.',
-    usage: 'Le matin : Huile Lactée émulsionnée à l’eau, Sérum Rosée pressé sur peau humide, Brume Ondée pour sceller. Quatre minutes, pas une de plus.',
+    inci: 'Voir chaque soin\u202f: Huile Lactée, Sérum Rosée, Brume Ondée. Listes complètes imprimées dans le coffret.',
+    usage: 'Le matin\u202f: Huile Lactée émulsionnée à l’eau, Sérum Rosée pressé sur peau humide, Brume Ondée pour sceller. Quatre minutes, pas une de plus.',
     natural: '99 %',
     next: 'baume-nuit'
   },
   {
     handle: 'carte-rituel',
-    keys: [{ n: '30 €', pc: '1 soin', r: 'Une brume, un sérum', c: '#E79AA0' }, { n: '50 €', pc: '1 rituel', r: 'Deux soins complices', c: '#8DB6B6' }, { n: '80 €', pc: 'le coffret', r: 'Le matin complet', c: '#D98A70' }],
+    keys: [{ n: '30\u202f€', pc: '1 soin', r: 'Une brume, un sérum', c: '#E79AA0' }, { n: '50\u202f€', pc: '1 rituel', r: 'Deux soins complices', c: '#8DB6B6' }, { n: '80\u202f€', pc: 'le coffret', r: 'Le matin complet', c: '#D98A70' }],
     name: 'Carte rituel',
     kind: 'Carte cadeau',
     tagline: 'Offrez un rituel, laissez-lui choisir les gestes.',
@@ -180,19 +180,19 @@ window.ONDEE_PRODUCTS = [
     added: '2026-11-10',
     subscribable: false,
     variants: [
-      { id: '30', label: '30 €', price: 3000 },
-      { id: '50', label: '50 €', price: 5000 },
-      { id: '80', label: '80 €', price: 8000 }
+      { id: '30', label: '30\u202f€', price: 3000 },
+      { id: '50', label: '50\u202f€', price: 5000 },
+      { id: '80', label: '80\u202f€', price: 8000 }
     ],
     forSkin: 'toutes les personnes qui méritent une pause',
     benefits: [
       'Envoyée par e-mail à la date de votre choix, avec un mot personnalisé.',
       'Valable un an sur toute la boutique, en une ou plusieurs fois.',
-      'Exemple de démonstration : aucune carte réelle n’est émise.'
+      'Utilisable sur les soins, les coffrets et la recharge de consigne.'
     ],
     inci: 'Sans ingrédient, mais avec une vague embossée et beaucoup d’attention.',
-    usage: 'Choisissez un montant, ajoutez un message au panier : la carte part par e-mail en quelques minutes.',
-    natural: '–',
+    usage: 'Choisissez un montant, ajoutez un message au panier\u202f: la carte part par e-mail en quelques minutes.',
+    natural: '',
     next: 'coffret-matin',
     digital: true
   }

@@ -44,17 +44,9 @@
   function caseTag(color, open) {
     return '<div class="case' + (open ? ' case--open' : '') + '" data-c="' + (color || 'Sable') + '" role="img" aria-label="Écrin voyage en cuir coloris ' + (color || 'Sable') + (open ? ', ouvert' : '') + '"><div class="case__box"><span class="case__strap"></span></div></div>';
   }
-  function placeholderHTML(p, o) {
-    o = o || {};
-    var name = (p && p.name) ? p.name : 'Pièce';
-    var label = o.label || (p.img && p.img.phLabel) || 'Packshot à venir';
-    var note = o.note || (p.img && p.img.phNote) || 'Visuel non disponible, à fournir.';
-    return '<div class="ph" role="img" aria-label="' + name + ' · ' + label + '"><div><p class="ph__kicker">' + label + '</p><p class="ph__title">' + name + '</p><p class="ph__meta">' + note + '</p></div></div>';
-  }
   function productImg(p, o) {
     o = o || {};
     if (p.css) return caseTag(o.color, false);
-    if (p.img && p.img.placeholder) return placeholderHTML(p, o);
     return imgTag({ base: p.img.base, widths: p.img.w, ratio: p.img.ratio, alt: o.alt === undefined ? p.img.alt : o.alt, sizes: o.sizes, eager: o.eager, style: o.style });
   }
 
@@ -152,7 +144,6 @@
   }
   function lineThumb(p, l) {
     if (p.css) return caseTag(l && l.opts.coloris, false);
-    if (!p.img || !p.img.w) return placeholderHTML(p, {});
     return imgTag({ base: p.img.base, widths: [p.img.w[0]], ratio: p.img.ratio, alt: '', sizes: '88px' });
   }
   function renderCart() {
@@ -194,7 +185,7 @@
         '<button type="button" class="text-btn" data-remove>Retirer<span class="sr-only"> ' + p.name + '</span></button></div></div></li>';
     });
     html += '</ul>';
-    // upsell : écrin (si absent) + 1 pièce « se porte avec »
+    // upsell: écrin (si absent) + 1 pièce « se porte avec »
     var inCart = cart.lines.map(function (l) { return l.handle; }), ups = [];
     if (inCart.indexOf(D.upsellHandle) === -1) ups.push(D.get(D.upsellHandle));
     for (var i = 0; i < cart.lines.length && ups.length < 2; i++) {
@@ -205,7 +196,7 @@
       html += '<section class="upsell" aria-labelledby="ups-t"><h3 class="label upsell__title" id="ups-t">Pour l’accompagner</h3>';
       ups.forEach(function (p) {
         var po = primaryOpt(p), needs = !p.css && (po.type === 'size' || po.values.length > 1);
-        html += '<div class="upsell__item"><div class="upsell__img">' + (p.css ? caseTag('Sable') : (!p.img || !p.img.w ? placeholderHTML(p, {}) : imgTag({ base: p.img.base, widths: [p.img.w[0]], ratio: p.img.ratio, alt: '', sizes: '64px' }))) + '</div>' +
+        html += '<div class="upsell__item"><div class="upsell__img">' + (p.css ? caseTag('Sable') : imgTag({ base: p.img.base, widths: [p.img.w[0]], ratio: p.img.ratio, alt: '', sizes: '64px' })) + '</div>' +
           '<div><p class="upsell__name">' + p.name + '</p><p class="upsell__meta">' + (p.css ? 'Cuir tanné végétal · Sable' : p.typeLabel) + ' · <span class="price">' + money(minPrice(p)) + '</span></p></div>' +
           (needs ? '<a class="upsell__add" href="produit.html?p=' + p.handle + '" style="display:inline-grid;place-items:center">Choisir<span class="sr-only"> ' + p.name + '</span></a>'
             : '<button type="button" class="upsell__add" data-up="' + p.handle + '">Ajouter<span class="sr-only"> ' + p.name + '</span></button>') + '</div>';
@@ -307,14 +298,14 @@
   }
   doc.addEventListener('click', function (e) {
     var t = e.target.closest('[data-checkout]');
-    if (t) { e.preventDefault(); demoModal('Démo&#8239;: aucun paiement', 'Maquette, projet conceptuel, TETU Industries. Aucune commande n’est enregistrée, aucun paiement n’est effectué, aucune pièce ne sera expédiée.', t); }
+    if (t) { e.preventDefault(); demoModal('Démonstration&#8239;: aucun paiement', 'Ysaure est une boutique de démonstration réalisée par TETU Industries. Aucune commande n’est enregistrée, aucun paiement n’est effectué, aucune pièce ne sera expédiée.', t); }
     var r = e.target.closest('[data-rdv]');
-    if (r) { e.preventDefault(); demoModal('Rendez-vous simulé', 'Dans une vraie boutique, ce bouton ouvrirait un agenda de prise de rendez-vous. Ici, aucune demande n’est envoyée.', r); }
+    if (r) { e.preventDefault(); demoModal('Prise de rendez-vous', 'Dans la boutique finale, ce bouton ouvre l’agenda de l’atelier. Sur cette démonstration, aucun créneau n’est réservé.', r); }
     var d = e.target.closest('[data-demo]');
-    if (d) { e.preventDefault(); demoModal('Page hors démo', '«&#8239;' + d.textContent.trim() + '&#8239;» n’est pas incluse dans ce prototype. Dans la boutique Shopify finale, ce lien mène à la page correspondante.', d); }
+    if (d) { e.preventDefault(); demoModal('Page non incluse', '«&#8239;' + d.textContent.trim() + '&#8239;» ne fait pas partie des pages construites pour cette démonstration. Dans la boutique finale, ce lien mène à la page correspondante.', d); }
   });
   doc.addEventListener('change', function (e) {
-    if (e.target.id === 'lang' && e.target.value !== 'fr') { toastPlain('Démo&#8239;: seule la version française est disponible.', true); e.target.value = 'fr'; }
+    if (e.target.id === 'lang' && e.target.value !== 'fr') { toastPlain('Seule la version française est disponible pour l’instant.', true); e.target.value = 'fr'; }
   });
 
   /* ---------- toasts ---------- */
@@ -549,7 +540,7 @@
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         var msg = $('.form-msg', f);
-        if (msg) msg.textContent = 'C’est noté. (Démonstration : rien n’est envoyé.)';
+        if (msg) msg.textContent = 'C’est noté, merci.';
         f.reset();
       });
     });
@@ -564,7 +555,7 @@
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
 
   window.YS = {
-    $: $, $$: $$, D: D, money: money, esc: esc, ICON: ICON, imgTag: imgTag, caseTag: caseTag, placeholderHTML: placeholderHTML, productImg: productImg, srcset: srcset,
+    $: $, $$: $$, D: D, money: money, esc: esc, ICON: ICON, imgTag: imgTag, caseTag: caseTag, productImg: productImg, srcset: srcset,
     cardHTML: cardHTML, initQuick: initQuick, observeReveals: observeReveals, revealAll: revealAll, addToCart: addToCart, openDrawer: openDrawer, closeLayer: closeLayer, openLayer: openLayer,
     priceFor: priceFor, minPrice: minPrice, hasVarPrice: hasVarPrice, primaryOpt: primaryOpt, optLabel: optLabel, metalClass: metalClass,
     estimateText: estimateText, estimate: estimate, reduce: reduce, finePointer: finePointer, toastPlain: toastPlain, store: store, isKeyboard: function () { return e_isKeyboard; }

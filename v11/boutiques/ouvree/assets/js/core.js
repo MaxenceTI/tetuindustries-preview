@@ -37,7 +37,7 @@
     storeSet(cart);
     bump();
     renderCart();
-    toast(O.byHandle(handle).name + ', ajouté au panier (démo).');
+    toast(O.byHandle(handle).name + ' a rejoint votre panier.');
   }
   function setQty(key, qty) {
     if (qty <= 0) cart = cart.filter(function (i) { return i.key !== key; });
@@ -80,7 +80,7 @@
     });
     $$('[data-cart-ship]').forEach(function (el) { el.innerHTML = cart.length ? shipMsg(sub) : ''; });
     $$('[data-cart-sub]').forEach(function (el) { el.textContent = O.money(sub); });
-    $$('[data-cart-fee]').forEach(function (el) { el.textContent = !cart.length ? '–' : (ship ? O.money(ship) : 'offerte'); });
+    $$('[data-cart-fee]').forEach(function (el) { el.textContent = !cart.length ? 'à calculer' : (ship ? O.money(ship) : 'offerte'); });
     $$('[data-cart-total]').forEach(function (el) { el.textContent = O.money(sub + ship); });
     $$('[data-checkout]').forEach(function (el) { el.disabled = !cart.length; el.setAttribute('aria-disabled', cart.length ? 'false' : 'true'); });
   }
@@ -211,10 +211,10 @@
         var consent = $('input[name="consent"]', f);
         var msg = $('[role="status"], .form-msg', f);
         if (consent && !consent.checked) {
-          if (msg) msg.textContent = 'Cochez la case de consentement (démo) pour continuer.';
+          if (msg) msg.textContent = 'Cochez la case de consentement pour continuer.';
           return;
         }
-        if (msg) msg.textContent = 'C’est noté. (Démo : rien n’est envoyé.)';
+        if (msg) msg.textContent = 'C’est noté, merci.';
         f.reset();
       });
     });

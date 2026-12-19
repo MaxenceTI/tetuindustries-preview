@@ -12,51 +12,6 @@
     Y.initQuick(feat); Y.observeReveals(feat);
   }
 
-  /* Hero : parallaxe 6 % */
-  var hm = $('.hero__media');
-  if (hm && !Y.reduce.matches) {
-    var hero = hm.parentElement, ticking = false;
-    var par = function () {
-      ticking = false;
-      var h = hero.offsetHeight, y = Math.min(window.scrollY, h);
-      hm.style.transform = 'translate3d(0,' + (y / h * 0.06 * h).toFixed(1) + 'px,0)';
-    };
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(par); } }, { passive: true });
-  }
-
-  /* Manifeste : lecture mot à mot au scroll */
-  var man = $('.manifesto__text');
-  if (man) {
-    var walk = function (node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(part));
-            else { var s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s); }
-          });
-          n.parentNode.replaceChild(frag, n);
-        } else if (n.nodeType === 1 && n.tagName === 'EM') { n.classList.add('w'); }
-        else if (n.nodeType === 1) walk(n);
-      });
-    };
-    if (!Y.reduce.matches) {
-      walk(man);
-      var words = $$('.w', man), tick = false;
-      var read = function () {
-        tick = false;
-        var r = man.getBoundingClientRect(), vh = window.innerHeight;
-        var p = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
-        p = Math.max(0, Math.min(1, p));
-        var n = Math.round(p * words.length);
-        words.forEach(function (w, i) { if (i < n) w.classList.add('is-read'); });
-      };
-      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(read); } }, { passive: true });
-      read();
-    }
-  }
-
   /* Shop the look : hotspots */
   var look = $('.look');
   if (look) {
@@ -74,7 +29,7 @@
       if (current === spot) { close(true); return; }
       close(false);
       var p = D.get(spot.dataset.p), po = Y.primaryOpt(p);
-      var vign = (p.css || !p.img || !p.img.w) ? Y.productImg(p, { alt: '', sizes: '64px' })
+      var vign = p.css ? Y.productImg(p, { alt: '', sizes: '64px' })
         : Y.imgTag({ base: p.img.base, widths: [p.img.w[0]], ratio: p.img.ratio, alt: '', sizes: '64px', cls: 'pop__img' });
       pop.innerHTML = vign +
         '<div><p class="pop__name">' + p.name + '</p><p class="pop__price price">' + (Y.hasVarPrice(p) ? 'Dès ' : '') + Y.money(Y.minPrice(p)) + '</p>' +
@@ -147,20 +102,4 @@
     }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
     io.observe(el);
   });
-
-  /* Avis : navigation par fractions */
-  var rv = $('.reviews');
-  if (rv) {
-    var qs = $$('.quote', rv), i = 0, frac = $('.reviews__frac', rv);
-    var show = function (n) {
-      qs[i].classList.remove('is-on'); qs[i].setAttribute('aria-hidden', 'true');
-      i = (n + qs.length) % qs.length;
-      qs[i].classList.add('is-on'); qs[i].removeAttribute('aria-hidden');
-      frac.innerHTML = (i + 1) + '<i>/ ' + qs.length + '</i>';
-    };
-    qs.forEach(function (q, k) { if (k) q.setAttribute('aria-hidden', 'true'); });
-    $('[data-prev]', rv).addEventListener('click', function () { show(i - 1); });
-    $('[data-next]', rv).addEventListener('click', function () { show(i + 1); });
-    $('.reviews__stage', rv).addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
-  }
 })();

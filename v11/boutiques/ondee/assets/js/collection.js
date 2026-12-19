@@ -48,7 +48,7 @@
       '<div class="promo__in">' +
         '<p class="eyebrow"><span class="eyebrow__dot"></span>À offrir</p>' +
         '<h3 class="promo__title">Composer <em>mon coffret</em></h3>' +
-        '<p>Choisissez un rituel : on réunit les trois soins dans une trousse de lin lavé, avec une carte illustrée.</p>' +
+        '<p>Choisissez un rituel\u202f: on réunit les trois soins dans une trousse de lin lavé, avec une carte illustrée.</p>' +
         '<a class="btn btn--light" href="index.html#rituels">Choisir mon rituel</a>' +
         '<p class="promo__small">−10' + NN + '% sur chaque rituel complet</p>' +
       '</div></article>';
@@ -84,7 +84,7 @@
     }
     grid.innerHTML = html.join('');
     var n = list.length;
-    countEl.textContent = n + ' ' + (n > 1 ? 'soins' : 'soin');
+    countEl.textContent = n + ' ' + (n > 1 ? 'références' : 'référence');
     applyBtn.textContent = n ? 'Voir ' + n + ' ' + (n > 1 ? 'résultats' : 'résultat') : 'Aucun résultat';
     var ac = activeCount();
     badge.textContent = ac; badge.hidden = !ac;

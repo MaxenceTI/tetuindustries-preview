@@ -22,7 +22,6 @@
   function galleryImg(g, i, big) {
     var sizes = big ? '(max-width: 960px) 100vw, 60vw' : '(max-width: 960px) 100vw, 55vw';
     if (g.kind === 'css') return Y.caseTag(sel.coloris || 'Sable', g.open);
-    if (g.kind === 'placeholder') return Y.placeholderHTML(p, { label: g.label, note: g.note });
     if (g.kind === 'image') return Y.imgTag({ base: g.src, widths: g.w, ratio: g.ratio, alt: g.alt, sizes: sizes, eager: i === 0 });
     if (g.kind === 'flat') {
       var src = g.src === 'hero' ? { base: 'hero', w: [800, 1280, 1920], r: [1920, 1080] } : { base: 'flatlay', w: [800, 1024], r: [1024, 1024] };
@@ -119,12 +118,12 @@
   function savoirHTML() {
     if (p.css) return '';
     return '<section class="savoir on-emerald section" aria-labelledby="sv-t"><div class="wrap grid savoir__in">' +
-      '<div class="savoir__text"><p class="eyebrow label">Derrière la pièce</p><h2 class="h2 lines" id="sv-t"><span class="ln"><span>Trois semaines,</span></span><span class="ln"><span><em>quatre</em> mains.</span></span></h2>' +
+      '<div class="savoir__text"><p class="eyebrow label">Derrière la pièce</p><h2 class="h2 lines" id="sv-t"><span class="ln"><span>Trois semaines,</span></span><span class="ln"><span><em>huit</em> mains.</span></span></h2>' +
       '<p class="muted fade">Votre ' + p.name + ' n’existe pas encore&nbsp;: elle sera fondue pour vous, à votre taille, dans notre atelier du Marais.</p></div>' +
       '<ol class="savoir__steps">' +
-      '<li class="fade"><span class="savoir__n">01</span><strong>Fonte</strong><p>L’or recyclé 18&nbsp;k est coulé en lingot, puis laminé à l’épaisseur voulue.</p><span class="label">Jours 1 à 4</span></li>' +
-      '<li class="fade d1"><span class="savoir__n">02</span><strong>Façonnage</strong><p>Mise en forme, martelage ou sertissage à l’établi, à la main.</p><span class="label">Jours 5 à 12</span></li>' +
-      '<li class="fade d2"><span class="savoir__n">03</span><strong>Poinçon &amp; écrin</strong><p>Contrôle à la Garantie de Paris, polissage, gravure, mise en écrin.</p><span class="label">Jours 13 à 15</span></li>' +
+      '<li class="fade"><span class="savoir__n">01</span><strong>Fonte</strong><p>L’or recyclé 18&nbsp;k est coulé en lingot, puis laminé à l’épaisseur voulue.</p><span class="label">Jours 1 à 5</span></li>' +
+      '<li class="fade d1"><span class="savoir__n">02</span><strong>Façonnage</strong><p>Mise en forme, martelage ou sertissage à l’établi, à la main.</p><span class="label">Jours 6 à 16</span></li>' +
+      '<li class="fade d2"><span class="savoir__n">03</span><strong>Poinçon &amp; écrin</strong><p>Contrôle à la Garantie de Paris, polissage, gravure, mise en écrin.</p><span class="label">Jours 17 à 21</span></li>' +
       '</ol>' +
       '<figure class="savoir__media reveal-img">' + Y.imgTag({ base: 'atelier-crop', widths: [800, 1152], ratio: [1152, 560], alt: 'Chevalière en cours de limage à l’établi', sizes: '(max-width: 960px) 100vw, 40vw' }) + '</figure>' +
       '</div></section>';
@@ -134,15 +133,6 @@
     if (!w.length) return '';
     return '<section class="with-sec" aria-labelledby="with-t"><div class="with wrap"><div class="with__head"><h2 class="h2 lines" id="with-t"><span class="ln"><span>Se porte <em>avec</em></span></span></h2><a class="link" href="collection.html">Toute la collection ' + ICON.arrow + '</a></div>' +
       '<div class="with__grid">' + w.map(function (x) { return Y.cardHTML(x, { uid: 'w', sizes: '(max-width: 960px) 50vw, 40vw' }); }).join('') + '</div></div></section>';
-  }
-  function reviewsHTML() {
-    var R = {
-      'jonc-sillon': [['Le jonc a pris en quelques semaines la forme exacte de mon doigt.', 'Camille R.', 'Or jaune, T. 54'], ['Plus fin qu’en photo, ce qui est une bonne nouvelle. Le martelage accroche la lumière.', 'Julien P.', 'Or blanc, T. 58']],
-      'bague-ecume': [['La perle n’est pas ronde. C’est précisément ce que je cherchais.', 'Inès M.', 'Or jaune, T. 52'], ['On m’a envoyé deux photos de perles avant de monter la bague. Rare.', 'Sophie L.', 'Or blanc, T. 54']],
-      'chevaliere-heritage': [['La gravure est profonde, nette, faite à la main. Elle vieillira bien.', 'Thomas B.', 'T. 60']]
-    }[p.handle] || [['Emballage sobre, pièce plus belle encore en vrai. Livrée en avance.', 'Claire V.', p.name], ['Le service après-vente a raccourci la chaîne sans frais, en quatre jours.', 'Marc T.', p.name]];
-    return '<section class="pdp-reviews wrap" aria-labelledby="rv-t"><div class="grid pdp-reviews__in"><div class="pdp-reviews__head"><p class="eyebrow label">Avis, exemples fictifs</p><h2 class="h3" id="rv-t">Ce qu’on en dit <em>(fictif)</em></h2><p class="muted" style="margin-top:14px;font-size:14px">Avis rédigés pour la démonstration&#8239;: ils ne proviennent pas de clients réels.</p></div>' +
-      '<div class="pdp-reviews__list">' + R.map(function (r) { return '<figure class="pdp-review"><blockquote><p>«&#8239;' + r[0] + '&#8239;»</p></blockquote><figcaption><span>' + r[1] + '</span><span>' + r[2] + '</span></figcaption></figure>'; }).join('') + '</div></div></section>';
   }
 
   /* ---------- mises à jour ---------- */
@@ -254,7 +244,7 @@
       var i = $('input', f), m = $('.form-msg', f);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value.trim())) { m.textContent = 'Indiquez une adresse e-mail valide.'; m.classList.add('is-error'); i.setAttribute('aria-invalid', 'true'); i.focus(); return; }
       m.classList.remove('is-error'); i.removeAttribute('aria-invalid'); f.classList.add('is-done');
-      m.textContent = 'C’est noté. Démo\u202F: aucune adresse n’est enregistrée.';
+      m.textContent = 'C’est noté, merci.';
     });
     // galerie : compteur mobile + lightbox
     var track = $('#g-track'), items = $$('.gallery__item', track), cur = $('#g-cur'), bar = $('#g-bar');

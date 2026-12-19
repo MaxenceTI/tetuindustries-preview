@@ -72,7 +72,7 @@
     state.types.forEach(function (t) { c.push({ k: 'types', v: t, l: TYPES.filter(function (x) { return x[0] === t; })[0][1] }); });
     state.metals.forEach(function (m) { c.push({ k: 'metals', v: m, l: m }); });
     state.stones.forEach(function (s) { c.push({ k: 'stones', v: s, l: STONES.filter(function (x) { return x[0] === s; })[0][1] }); });
-    if (state.pmin !== PMIN || state.pmax !== PMAX) c.push({ k: 'price', v: '', l: Y.money(state.pmin * 100) + ' – ' + Y.money(state.pmax * 100) });
+    if (state.pmin !== PMIN || state.pmax !== PMAX) c.push({ k: 'price', v: '', l: Y.money(state.pmin * 100) + ' à ' + Y.money(state.pmax * 100) });
     return c;
   }
   function renderChips() {

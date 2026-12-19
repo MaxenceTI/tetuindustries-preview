@@ -8,7 +8,7 @@
   var p = O.byHandle(handle);
 
   if (!p) {
-    root.innerHTML = '<section class="container notfound"><p class="eyebrow"><span class="eyebrow__dot"></span>Introuvable</p><h1 class="display">Ce soin <em>s’est évaporé.</em></h1><p>Le lien est peut-être ancien. Nos six soins vous attendent dans la collection.</p><a class="btn btn--primary" href="collection.html">Voir les soins</a></section>';
+    root.innerHTML = '<section class="container notfound"><p class="eyebrow"><span class="eyebrow__dot"></span>Introuvable</p><h1 class="display">Ce soin <em>s’est évaporé.</em></h1><p>Le lien est peut-être ancien. Nos quatre soins vous attendent dans la collection.</p><a class="btn btn--primary" href="collection.html">Voir les soins</a></section>';
     return;
   }
   document.title = p.name + ' · ' + p.kind + ' | Ondée';
@@ -27,7 +27,7 @@
     var main = p.image;
     return [
       { label: 'Flacon', html: O.img(main, { alt: p.alt, sizes: '(min-width: 1000px) 46vw, 100vw', eager: true, pos: p.imagePos }) },
-      { label: 'Texture', html: '<div class="gal__macro" style="--c:' + p.color + '">' + O.img(main, { alt: 'Gros plan sur la matière : ' + p.texture, sizes: '(min-width: 1000px) 46vw, 100vw', pos: p.imagePos }) + '<span class="gal__macro-label">Texture · ' + p.texture + '</span></div>' },
+      { label: 'Texture', html: '<div class="gal__macro" style="--c:' + p.color + '">' + O.img(main, { alt: 'Gros plan sur la matière\u202f: ' + p.texture, sizes: '(min-width: 1000px) 46vw, 100vw', pos: p.imagePos }) + '<span class="gal__macro-label">Texture · ' + p.texture + '</span></div>' },
       { label: 'Le geste', html: O.img('rituel', { alt: 'Mains en coupe au-dessus d’une vasque en pierre, une goutte d’huile s’en échappe', sizes: '(min-width: 1000px) 46vw, 100vw', pos: '52% 50%' }) },
       { label: 'Ingrédients', html: O.img('ingredients', { alt: 'Flocons d’avoine, camomille séchée, argile rose et pétales de rose sur un lin naturel', sizes: '(min-width: 1000px) 46vw, 100vw', pos: '40% 50%' }) }
     ];
@@ -72,7 +72,7 @@
           '</div>' +
         '</section>' +
         '<section class="buy" aria-labelledby="p-title">' +
-          '<p class="eyebrow"><span class="eyebrow__dot"></span>' + O.esc(p.kind) + (p.natural !== '–' ? ' · ' + p.natural + NN + 'd’origine naturelle' : ' · envoi par e-mail') + '</p>' +
+          '<p class="eyebrow"><span class="eyebrow__dot"></span>' + O.esc(p.kind) + (p.natural !== '' ? ' · ' + p.natural + NN + 'd’origine naturelle' : ' · envoi par e-mail') + '</p>' +
           '<h1 id="p-title" class="buy__title">' + titleHtml(p.name) + '</h1>' +
           '<p class="buy__tag">' + O.esc(tagline) + '</p>' +
           '<ul class="badges">' + (p.digital ? '<li class="bdg bdg--rose">Envoi immédiat</li><li class="bdg bdg--water">Valable 1 an</li>' : '<li class="bdg bdg--sage">' + p.natural + NN + 'naturel</li><li class="bdg bdg--rose">Vegan</li><li class="bdg bdg--water">Verre consigné</li><li class="bdg bdg--sand">Fait dans la Drôme</li>') + '</ul>' +
@@ -103,7 +103,7 @@
           '</ul>' +
           '<div class="accs">' +
             accordion('bienfaits', 'Bienfaits', '<ul class="ticks">' + p.benefits.map(function (b) { return '<li>' + I.check + '<span>' + b + '</span></li>'; }).join('') + '</ul>', true) +
-            accordion('ingredients', 'Ingrédients', '<p class="inci">' + p.inci + '</p><p class="muted small">Ingrédients clés en gras. ' + (p.natural !== '–' ? p.natural + ' du total est d’origine naturelle. ' : '') + 'Liste susceptible d’évoluer : référez-vous à l’emballage.</p>') +
+            accordion('ingredients', 'Ingrédients', '<p class="inci">' + p.inci + '</p><p class="muted small">Ingrédients clés en gras. ' + (p.natural !== '' ? p.natural + ' du total est d’origine naturelle. ' : '') + 'Liste susceptible d’évoluer\u202f: référez-vous à l’emballage.</p>') +
             accordion('utilisation', 'Utilisation', '<p>' + p.usage + '</p>') +
             accordion('livraison', 'Livraison & retours', '<p><strong>Livraison</strong> : expédié depuis Crest (Drôme) sous 24 h ouvrées. Colissimo 4,90' + NN + '€, offert dès 60' + NN + '€. Point relais 3,90' + NN + '€.</p><p><strong>Retours</strong> : 30 jours pour changer d’avis, même si le flacon est entamé. Étiquette retour fournie.</p><p><strong>Consigne</strong> : 2' + NN + '€ remboursés par flacon renvoyé vide, lavé et rempli à nouveau à l’atelier.</p>') +
           '</div>' +
@@ -112,7 +112,7 @@
     '</div>' +
     '<section class="keys" aria-labelledby="keys-title"><div class="container"><div class="keys__in" data-reveal>' +
       '<div class="keys__head"><p class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span>' + (p.digital ? 'Montants' : p.format === 'Coffret' ? 'Dans le coffret' : 'Ingrédients clés') + '</p><h2 id="keys-title" class="h2">' + (p.digital ? 'Trois montants, <em>trois attentions.</em>' : p.format === 'Coffret' ? 'Trois soins, <em>pleine taille.</em>' : 'Ce qui fait <em>la différence.</em>') + '</h2></div>' +
-      '<ul class="keys__list">' + p.keys.map(function (k, i) { return '<li class="key" style="--c:' + k.c + ';--d:' + i * 90 + 'ms"><span class="key__dot" aria-hidden="true"></span><strong class="key__pc">' + k.pc.replace(' ', NN) + '</strong><span class="key__n">' + k.n.replace(' €', NN + '€') + '</span><span class="key__r">' + k.r + '</span></li>'; }).join('') + '</ul>' +
+      '<ul class="keys__list">' + p.keys.map(function (k, i) { return '<li class="key" style="--c:' + k.c + ';--d:' + i * 90 + 'ms"><span class="key__dot" aria-hidden="true"></span><strong class="key__pc">' + k.pc.replace(' ', NN) + '</strong><span class="key__n">' + k.n + '</span><span class="key__r">' + k.r + '</span></li>'; }).join('') + '</ul>' +
     '</div></div></section>' +
     (next ? '<section class="xsell" aria-labelledby="xsell-title"><div class="container xsell__in" data-reveal>' +
       '<div class="xsell__text"><p class="eyebrow"><span class="eyebrow__dot"></span>Étape suivante</p><h2 id="xsell-title" class="h2">Complétez <em>le rituel</em></h2><p>' + O.esc(p.name) + ' se prolonge naturellement avec ' + O.esc(next.name) + '. ' + O.esc(next.tagline) + '</p></div>' +

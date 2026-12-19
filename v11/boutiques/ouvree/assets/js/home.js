@@ -18,6 +18,6 @@
     var boxes = root.querySelectorAll('input[data-set]:checked');
     if (!boxes.length) { if (live) live.textContent = 'Choisissez au moins une pièce.'; return; }
     Array.prototype.forEach.call(boxes, function (b) { O.addToCart(b.getAttribute('data-set'), {}, 1); });
-    if (live) live.textContent = boxes.length + ' pièce' + (boxes.length > 1 ? 's' : '') + ' ajoutée' + (boxes.length > 1 ? 's' : '') + ' au panier (démo).';
+    if (live) live.textContent = boxes.length + ' pièce' + (boxes.length > 1 ? 's' : '') + ' ajoutée' + (boxes.length > 1 ? 's' : '') + ' au panier.';
   });
 })(window, document);

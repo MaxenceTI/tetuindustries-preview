@@ -40,7 +40,6 @@
   --sans: 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --pad: clamp(20px, 5vw, 72px);
   --header: 64px;
-  --banner: 30px;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --max: 1400px;
   --focus: 0 0 0 3px var(--chaux), 0 0 0 5px var(--terre);
@@ -71,15 +70,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   background: var(--encre); color: var(--chaux); padding: 8px 14px;
 }
 .skip:focus { top: 8px; }
-
-/* Banner */
-.concept-banner {
-  margin: 0; min-height: var(--banner);
-  background: var(--encre); color: var(--chaux);
-  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  text-align: center; padding: 7px 16px; line-height: 1.3;
-}
-.concept-banner a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* Header */
 .site-header {
@@ -367,7 +357,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .acc summary::-webkit-details-marker { display: none; }
 .acc summary::after { content: "+"; color: var(--terre); }
-.acc details[open] summary::after { content: "–"; }
+.acc details[open] summary::after { content: "−"; }
 .acc .acc-body { padding: 0 0 16px; max-width: 58ch; }
 .cross { padding: 0 var(--pad) 80px; }
 .cross h2 { font-family: var(--serif); font-size: 36px; font-weight: 400; padding: 0; }
@@ -442,7 +432,7 @@ body:has(.overlay.is-open) .toast-wrap, body:has(.modal.is-open) .toast-wrap { d
 }
 .faq-page summary::-webkit-details-marker { display: none; }
 .faq-page summary::after { content: "+"; color: var(--terre); }
-.faq-page details[open] summary::after { content: "–"; }
+.faq-page details[open] summary::after { content: "−"; }
 
 /* Cart page */
 .cart-page { padding: 48px var(--pad) 100px; display: grid; grid-template-columns: 1fr 360px; gap: 48px; align-items: start; }
@@ -501,8 +491,6 @@ button.vid-toggle,
 div>h2,
 h2.eyebrow,
 nav>h2,
-p.concept-banner,
-p.concept-banner>a,
 p.eyebrow,
 p.sort-wrap>label,
 span.badge,
@@ -517,9 +505,6 @@ main .nl-consent{color:#6B5A4E}
 .logo{letter-spacing:0!important}
 .display em,h2.display>em{color:#8E3F22}
 .room-card::after{background:linear-gradient(to top,rgba(43,37,34,.78),transparent 62%)!important}
-
-/* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
-.concept-banner { display: none !important; }
 
 /* ====== Jusqu'a 320 px ====== */
 @media (max-width:400px){

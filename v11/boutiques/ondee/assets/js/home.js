@@ -102,7 +102,7 @@
     var answers = {}, step = 0;
     var stage = $('.quiz__stage', quiz), bar = $('.quiz__bar span', quiz), count = $('.quiz__count', quiz), back = $('.quiz__back', quiz);
     var SENS = { fraicheur: 'une fraîcheur immédiate', confort: 'un confort qui dure', eclat: 'un teint reposé' };
-    var SKIN = { sensible: 'Pour une peau qui rougit vite, on mise sur l’eau de rose et l’avoine, sans frottement.', seche: 'Pour une peau qui tiraille, on superpose : eau, sérum, puis un corps gras qui scelle.', mixte: 'Pour une peau mixte, des textures légères qui ne laissent aucun film.', inconnue: 'Sans certitude sur votre type de peau, on choisit les formules les plus tolérantes de la gamme.' };
+    var SKIN = { sensible: 'Pour une peau qui rougit vite, on mise sur l’eau de rose et l’avoine, sans frottement.', seche: 'Pour une peau qui tiraille, on superpose\u202f: eau, sérum, puis un corps gras qui scelle.', mixte: 'Pour une peau mixte, des textures légères qui ne laissent aucun film.', inconnue: 'Sans certitude sur votre type de peau, on choisit les formules les plus tolérantes de la gamme.' };
 
     function swap(html, focusSel) {
       var go = function () {
@@ -175,20 +175,6 @@
     quote.setAttribute('aria-label', quote.textContent.trim());
     quote.innerHTML = words.map(function (w, i) { return '<span class="w" aria-hidden="true" style="--wd:' + Math.round(i * per) + 'ms">' + w + '</span>'; }).join(' ');
   }
-
-  /* ---------- Avis : filtre par type de peau ---------- */
-  var filters = $$('[data-review-filter]'), reviews = $$('[data-skin]'), rc = $('[data-review-count]');
-  filters.forEach(function (f) {
-    f.addEventListener('click', function () {
-      var val = f.getAttribute('data-review-filter'), n = 0;
-      filters.forEach(function (x) { x.setAttribute('aria-pressed', x === f ? 'true' : 'false'); });
-      reviews.forEach(function (r) {
-        var show = val === 'all' || r.getAttribute('data-skin') === val;
-        r.hidden = !show; if (show) n++;
-      });
-      if (rc) rc.textContent = n + ' avis affiché' + (n > 1 ? 's' : '');
-    });
-  });
 
   O.reveal();
 })();

@@ -249,9 +249,9 @@
       '<div class="modal modal--demo" id="demo-modal" data-overlay role="dialog" aria-modal="true" aria-labelledby="demo-title" aria-describedby="demo-desc" tabindex="-1" hidden>' +
         '<button type="button" class="icon-btn modal__close" data-close aria-label="Fermer">' + I.close + '</button>' +
         '<div class="modal__drop" aria-hidden="true">' + I.drop + '</div>' +
-        '<h2 id="demo-title" class="modal__title">Démo : aucun paiement</h2>' +
+        '<h2 id="demo-title" class="modal__title">Démonstration\u202f: aucun paiement</h2>' +
         '<p id="demo-desc">Ondée est une boutique de démonstration. Aucune commande n’est enregistrée, aucun paiement n’est effectué et rien ne vous sera expédié.</p>' +
-        '<p class="modal__small">Maquette, projet conceptuel, TETU Industries.</p>' +
+        '<p class="modal__small">Un concept TETU Industries.</p>' +
         '<button type="button" class="btn btn--primary" data-close data-autofocus>Continuer la visite</button>' +
       '</div>' +
       '<div class="toasts" aria-live="polite" aria-atomic="false"></div>';
@@ -277,7 +277,7 @@
     else msg = 'Livraison offerte dès 60' + NNBSP + '€ · plus que <strong>' + money(FREE_SHIP - sub) + '</strong>.';
     return '<div class="gauge" data-reached="' + (sub >= FREE_SHIP ? (sub >= GIFT_TIER ? 2 : 1) : 0) + '">' +
       '<p class="gauge__msg" aria-live="polite">' + msg + '</p>' +
-      '<div class="gauge__track" role="progressbar" aria-label="Progression vers la livraison offerte" aria-valuemin="0" aria-valuemax="90" aria-valuenow="' + Math.round(Math.min(sub, GIFT_TIER) / 100) + '" aria-valuetext="' + money(Math.min(sub, GIFT_TIER)) + ' sur 90 €">' +
+      '<div class="gauge__track" role="progressbar" aria-label="Progression vers la livraison offerte" aria-valuemin="0" aria-valuemax="90" aria-valuenow="' + Math.round(Math.min(sub, GIFT_TIER) / 100) + '" aria-valuetext="' + money(Math.min(sub, GIFT_TIER)) + ' sur 90'+NNBSP+'€">' +
         '<div class="gauge__fill" style="width:' + pct + '%">' +
           '<svg class="gauge__wave" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 7.5 0 15 6 T 30 6 T 45 6 T 60 6 T 75 6 T 90 6 T 105 6 T 120 6 V12 H0z"/></svg>' +
         '</div>' +
@@ -297,13 +297,14 @@
     if (!drawerEl) return;
     var body = $('[data-cart-body]', drawerEl), foot = $('[data-cart-foot]', drawerEl);
     var sub = Cart.subtotal();
+    foot.hidden = false;
     if (!Cart.items.length) {
       var picks = ['serum-rosee', 'coffret-matin'].map(byHandle);
       body.innerHTML =
         '<div class="cart-empty">' +
           '<div class="cart-empty__art" aria-hidden="true"><svg viewBox="0 0 200 160"><path class="blob-a" d="M42 92c-8-34 22-64 58-66s70 18 66 54-36 58-70 56-46-10-54-44z"/><path class="drop-a" d="M100 40c12 16 24 29 24 42a24 24 0 0 1-48 0c0-13 12-26 24-42z"/><path class="ripple" d="M60 132c16-6 64-6 80 0"/><path class="ripple" d="M78 144c10-3 34-3 44 0"/></svg></div>' +
           '<h3 class="cart-empty__title">Votre panier est léger<br><em>comme une brume.</em></h3>' +
-          '<p>Commencez par un geste : le diagnostic vous oriente en trois questions.</p>' +
+          '<p>Commencez par un geste\u202f: le diagnostic vous oriente en trois questions.</p>' +
           '<div class="cart-empty__ctas"><a class="btn btn--primary" href="index.html#diagnostic">Trouver mon rituel</a><a class="link-wave" href="collection.html">Voir tous les soins' + waveSvg() + '</a></div>' +
           '<p class="cart-empty__eyebrow">On les aime en ce moment</p>' +
           '<ul class="mini-list">' + picks.map(function (p) {
@@ -312,7 +313,7 @@
               '<button type="button" class="icon-btn icon-btn--soft" data-add="' + p.handle + '" data-variant="' + v.id + '" aria-label="Ajouter ' + esc(p.name) + ' au panier">' + I.plus + '</button></li>';
           }).join('') + '</ul>' +
         '</div>';
-      foot.innerHTML = '<p class="demo-note">Maquette, projet conceptuel, TETU Industries. Boutique de démonstration, marque fictive.</p>';
+      foot.innerHTML = ''; foot.hidden = true;
       return;
     }
     var lines = Cart.items.map(function (i) {
@@ -353,8 +354,7 @@
     foot.innerHTML =
       '<div class="foot__row"><span>Sous-total</span><strong>' + money(sub) + '</strong></div>' +
       '<div class="foot__row foot__row--muted"><span>Livraison</span><span>' + (sub >= FREE_SHIP ? 'Offerte' : money(SHIPPING) + ' · offerte dès 60' + NNBSP + '€') + '</span></div>' +
-      '<button type="button" class="btn btn--primary btn--block" data-checkout>Commander · ' + money(sub + (sub >= FREE_SHIP ? 0 : SHIPPING)) + '</button>' +
-      '<p class="demo-note">Maquette, projet conceptuel, TETU Industries. Démo : aucune commande réelle.</p>';
+      '<button type="button" class="btn btn--primary btn--block" data-checkout>Commander · ' + money(sub + (sub >= FREE_SHIP ? 0 : SHIPPING)) + '</button>';
   }
 
   function waveSvg() {
@@ -528,7 +528,7 @@
       var success = '<div class="nl-success" tabindex="-1">' +
         '<span class="nl-success__ico" aria-hidden="true">' + I.check + '</span>' +
         '<p class="nl-success__title">C’est noté, merci.</p>' +
-        '<p>Votre code de bienvenue : <span class="code">ONDEE10</span> <span class="muted">(fictif)</span>. Le guide arriverait dans votre boîte d’ici quelques minutes, si cette boutique existait.</p>' +
+        '<p>Votre code de bienvenue\u202f: <span class="code">ONDEE10</span> <span class="muted">(fictif)</span>. Le guide arriverait dans votre boîte d’ici quelques minutes, si cette boutique existait.</p>' +
         '</div>';
       var host = form.closest('[data-nl-body]') || form;
       host.innerHTML = success + (host.closest('.modal') ? '<button type="button" class="btn btn--ghost" data-close>Reprendre la visite</button>' : '');
@@ -576,7 +576,7 @@
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         var msg = $('.form-msg', f) || $('.field__err', f);
-        if (msg) msg.textContent = 'C’est noté, merci. (Démo : rien n’est envoyé.)';
+        if (msg) msg.textContent = 'C’est noté, merci.';
         f.reset();
       });
     });
