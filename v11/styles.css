@@ -2873,4 +2873,27 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
   .hd.is-hidden{transform:none}
   .hd.is-hidden .hd-r2{max-height:0;opacity:0;margin-top:0;border-width:0}
 }
+
+/* ---- Le bouton de l en-tete : il se remplit pendant qu on lit ---- */
+.hd2 .hd-cta{flex:0 0 auto;background:transparent;color:var(--ink);border-color:var(--ink);transition:color .35s var(--ease-out),border-color .35s var(--ease-out),width .5s var(--ease-io),box-shadow .35s var(--ease-out)}
+.hd2 .hd-cta::before{background:var(--ink)}
+.hd2 .hd-cta:hover,.hd2 .hd-cta:focus-visible{color:var(--paper)}
+.hd-cta-fond{position:absolute;left:0;top:0;bottom:0;z-index:-2;width:calc(var(--read,0) * 100%);background:var(--verm);transition:width .14s linear;pointer-events:none}
+.hd2 .hd-cta.est-plein{color:var(--on-verm);border-color:var(--verm);animation:hd-cta-bat .7s var(--ease-out)}
+@keyframes hd-cta-bat{0%,100%{transform:none}42%{transform:scale(1.045)}}
+@media (prefers-reduced-motion:reduce){.hd-cta-fond{transition:none}.hd2 .hd-cta{transition:color .35s,border-color .35s}.hd2 .hd-cta.est-plein{animation:none}}
+
+/* en bas de page, la phrase longue prend la place du Vous lisez */
+.hd2.est-fin .hd-ou{opacity:0;visibility:hidden;transition:opacity .3s ease}
+@media (max-width:1360px){.hd2.est-fin nav .hd-links{gap:0}}
+
+/* ---- La barre H : les faits qui alternent, dans l emplacement du Vous lisez ---- */
+.hd-tick{--tick-h:1.5rem;max-width:0;height:var(--tick-h);overflow:hidden;opacity:0;transition:max-width .55s var(--ease-io),opacity .3s}
+.hd.is-compact .hd-tick{max-width:19rem;opacity:1}
+.hd-tick ul{margin:0;padding:0;list-style:none;transition:transform .55s var(--ease-out)}
+.hd-tick li{display:flex;align-items:baseline;gap:.45rem;height:var(--tick-h);white-space:nowrap}
+.hd2.est-fin .hd-tick{opacity:0;visibility:hidden;max-width:0}
+@media (max-width:1280px){.hd-tick{display:none}}
+@media (prefers-reduced-motion:reduce){.hd-tick ul{transition:none}}
+
 /* === /v12 === */

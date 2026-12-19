@@ -349,7 +349,12 @@ html.lenis,html.lenis body{height:auto}
 <header class="hd hd2" data-hd>
   <div class="hd-in">
     <a class="brand" href="index.html" aria-label="TETU Industries, accueil"><span class="brand-rond" aria-hidden="true"><img src="assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""></span><span>TETU Industries</span></a>
-    <p class="hd-ou" data-hd-ou aria-hidden="true"><span>Vous lisez</span><b></b></p>
+    <div class="hd-tick" data-hd-tick aria-hidden="true">
+      <ul data-hd-tick-l>
+        <li class="hd-ou" data-hd-ou><span>Vous lisez</span><b></b></li>
+        <li class="hd-ou"><span>Réponse</span><b>sous 24&nbsp;h ouvrées</b></li>
+      </ul>
+    </div>
     <nav aria-label="Principal">
       <ul class="hd-links">
         <li><a href="offre.html">Offre</a></li>
@@ -362,7 +367,7 @@ html.lenis,html.lenis body{height:auto}
       </ul>
     </nav>
     <a class="hd-client" href="espace-client/login.html" aria-label="Connexion à l’espace client">Connexion</a>
-    <a class="btn btn-verm btn-sm hd-cta" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a>
+    <a class="btn btn-sm hd-cta" href="rendez-vous.html" data-magnetic data-hd-cta data-t1="Réserver un appel" data-t2="Vous avez tout lu. On en parle&nbsp;?"><i class="hd-cta-fond" aria-hidden="true"></i><span class="btn-txt"><span data-hd-cta-t>Réserver un appel</span></span></a>
     <noscript><a class="hd-plan" href="plan-du-site.html">Plan du site</a></noscript>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="t-open" aria-hidden="true">Menu</span><span class="t-close" aria-hidden="true">Fermer</span><span class="menu-btn-ico" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Ouvrir le menu</span></button>
   </div>
