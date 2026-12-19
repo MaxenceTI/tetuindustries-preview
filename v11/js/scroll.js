@@ -31,29 +31,31 @@
   TI.unstick = function (el) { el.parentElement.style.height = ''; el.style.position = ''; el.style.top = ''; };
 
   /* ---------------------------------------------------------
-     ACCUEIL — Hero : parallaxe + bascule du navigateur
+     ACCUEIL — Navigateurs qui se redressent au défilement
+     - [data-build] [data-browser] : le navigateur de la scène 1 se redresse à son approche ;
+     - [data-hero] [data-hero-browser] : la maquette du premier écran (essai-hero.html) se redresse
+       pendant qu'on quitte le premier écran, le téléphone [data-hero-phone] remonte plus vite (parallaxe).
+     L'inclinaison de départ est aussi écrite dans essai-animations.css : rien ne saute quand la scène démarre.
      --------------------------------------------------------- */
   TI.scenes.push(function (mm) {
-    var hero = $('[data-hero]');
     var build = $('[data-build]');
-    if (!build) return;
-    var browser = $('[data-browser]', build);
-    var grid = hero ? $('.hero-grid', hero) : null;
+    var browser = build ? $('[data-browser]', build) : null;
+    var hero = $('[data-hero]');
+    var hb = hero ? $('[data-hero-browser]', hero) : null;
+    var phone = hero ? $('[data-hero-phone]', hero) : null;
+    if (!browser && !hb) return;
 
     mm.add(MQ, function (ctx) {
       var desk = ctx.conditions.desk;
-      if (grid) gsap.to(grid, {
-        yPercent: desk ? -14 : -6, opacity: desk ? 0.15 : 1, ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
-      });
-      gsap.fromTo(browser,
+      if (browser) gsap.fromTo(browser,
         { rotationX: desk ? 28 : 12, y: desk ? 70 : 24, scale: desk ? 0.86 : 0.95 },
         { rotationX: 0, y: 0, scale: 1, ease: 'none',
           scrollTrigger: { trigger: build, start: 'top bottom', end: 'top top', scrub: true } });
-      var hb = hero ? $('[data-hero-browser]', hero) : null;
-      if (hb) gsap.fromTo(hb, { rotationY: desk ? -14 : 0, rotationX: desk ? 6 : 8 }, { rotationY: 0, rotationX: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-      var hint = hero ? $('.hero-scroll', hero) : null;
-      if (hint) gsap.fromTo(hint, { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '15% top', scrub: true } });
+      if (!hb) return;
+      var st = { trigger: hero, start: 'top top', end: '70% top', scrub: true };
+      gsap.fromTo(hb, { rotationY: desk ? -16 : 0, rotationX: desk ? 7 : 10, rotationZ: desk ? 1 : 0, scale: 1 },
+        { rotationY: 0, rotationX: 0, rotationZ: 0, scale: desk ? 1.04 : 1, ease: 'none', scrollTrigger: st });
+      if (phone) gsap.fromTo(phone, { y: 0 }, { y: desk ? -110 : -36, ease: 'none', scrollTrigger: st });
     });
   });
 
@@ -204,150 +206,186 @@
   });
 
   /* ---------------------------------------------------------
-     ACCUEIL — Scène 3 : méthode en rail horizontal (pin ~220vh)
+     ACCUEIL — Scène 3 : méthode en rail horizontal (essai-methode.html)
+     Ordinateur : la section colle 220 vh, les six cartes défilent latéralement, le filet se remplit,
+     le point glisse et chaque carte s'allume quand il atteint son bord ; l'étape courante est nommée en tête.
+     Téléphone : liste verticale, le filet descend le long des cartes et les allume une à une.
+     Mouvement réduit ou sans JS : liste lisible, toutes les cartes allumées (état final écrit en CSS).
      --------------------------------------------------------- */
   TI.scenes.push(function (mm) {
     var sec = $('[data-method]');
     if (!sec) return;
-    var pinEl = $('.method-pin', sec);
+    var pinEl = $('[data-method-pin]', sec);
     var vp = $('[data-method-vp]', sec);
     var track = $('[data-method-track]', sec);
     var rail = $('[data-method-rail]', sec);
     var dot = $('[data-method-dot]', sec);
-    var stepEls = $$('.step', track);
+    var num = $('[data-method-n]', sec);
+    var name = $('[data-method-name]', sec);
+    var stepEls = $$('[data-method-step]', sec);
+    if (!pinEl || !vp || !track || !stepEls.length) return;
 
-    /* Clavier : en mobile (défilement natif, snap) la flèche gauche/droite fait défiler
-       le rail focalisé (tabindex=0) ; en desktop le rail suit le scroll de la page. */
-    // Scrub horizontal : desktop seulement. Mobile : défilement natif avec scroll-snap.
-    mm.add({ desk: MQ.desk }, function (ctx) {
-      var desk = true;
+    var cur = -1;
+    function setCur(i) {
+      if (i === cur) return;
+      cur = i;
+      stepEls.forEach(function (s, k) { s.classList.toggle('is-cur', k === i); });
+      if (num) num.textContent = (i < 9 ? '0' : '') + (i + 1);
+      if (name) name.textContent = stepEls[i].getAttribute('data-name') || '';
+    }
+    function reset() {
+      stepEls.forEach(function (s) { s.classList.remove('is-on', 'is-cur'); });
+      if (rail) rail.style.transform = '';
+      if (dot) { dot.style.opacity = ''; dot.style.left = ''; }
+      cur = -1; setCur(0);
+    }
+
+    mm.add({ desk: MQ.desk }, function () {
       sec.classList.add('is-scrubbed');
-      vp.scrollLeft = 0;
       var lefts = [];
       function cache() { lefts = stepEls.map(function (s) { return s.offsetLeft; }); }
       function dist() { return Math.max(0, track.scrollWidth - vp.clientWidth); }
       cache();
 
-      var tween = gsap.fromTo(track, { x: 0 }, {
+      gsap.fromTo(track, { x: 0 }, {
         x: function () { return -dist(); }, ease: 'none',
         scrollTrigger: {
-          trigger: TI.stick(pinEl, desk ? 2.2 : 2.0), pin: false, start: 'top top', end: desk ? '+=220%' : '+=200%',
-          scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onRefresh: cache,
-          onUpdate: function (self) {
-            if (rail) rail.style.transform = 'scaleX(' + self.progress.toFixed(3) + ')';
-          }
+          trigger: TI.stick(pinEl, 2.2), pin: false, start: 'top top', end: '+=220%',
+          scrub: 0.8, invalidateOnRefresh: true, onRefresh: cache,
+          onUpdate: function (self) { if (rail) rail.style.transform = 'scaleX(' + self.progress.toFixed(3) + ')'; }
         },
         onUpdate: function () {
           var x = gsap.getProperty(track, 'x');
-          var vw = vp.clientWidth;
           var p = dist() ? -x / dist() : 0;
+          var dotX = rail ? rail.parentNode.offsetLeft + p * rail.parentNode.offsetWidth : vp.clientWidth * 0.62;
+          var last = 0;
           if (dot) { dot.style.opacity = 1; dot.style.left = (p * 100).toFixed(2) + '%'; }
-          stepEls.forEach(function (s, i) { s.classList.toggle('is-on', lefts[i] + x < vw * 0.62 || (i === stepEls.length - 1 && p > 0.97)); });
+          // une carte s'allume quand le point atteint son bord gauche
+          stepEls.forEach(function (s, i) {
+            var on = lefts[i] + x <= dotX + 1;
+            s.classList.toggle('is-on', on);
+            if (on) last = i;
+          });
+          setCur(last);
         }
       });
 
       return function () {
         sec.classList.remove('is-scrubbed');
-        stepEls.forEach(function (s) { s.classList.remove('is-on'); });
-        if (rail) rail.style.transform = '';
-        if (dot) { dot.style.opacity = ''; dot.style.left = ''; }
-        tween = null;
+        TI.unstick(pinEl);
+        gsap.set(track, { clearProps: 'transform' });
+        reset();
+      };
+    });
+
+    mm.add({ mob: MQ.mob }, function () {
+      sec.classList.add('is-live');
+      if (rail) gsap.fromTo(rail, { scaleY: 0 }, {
+        scaleY: 1, ease: 'none',
+        scrollTrigger: { trigger: track, start: 'top 62%', end: 'bottom 62%', scrub: true }
+      });
+      stepEls.forEach(function (s, i) {
+        ScrollTrigger.create({
+          trigger: s, start: 'top 62%',
+          onEnter: function () { s.classList.add('is-on'); setCur(i); },
+          onLeaveBack: function () { s.classList.remove('is-on'); setCur(Math.max(0, i - 1)); }
+        });
+      });
+      return function () {
+        sec.classList.remove('is-live');
+        if (rail) gsap.set(rail, { clearProps: 'transform' });
+        reset();
       };
     });
   });
 
   /* ---------------------------------------------------------
-     ACCUEIL — Scène 4 : rail de devices 3D (pin ~300vh)
+     ACCUEIL — Scène 4 : portfolio en rail de devices 3D (essai-portfolio.html)
+     Ordinateur : la section colle (60 vh par projet), les projets défilent latéralement ; chaque
+     ordinateur pivote en approchant du centre, son téléphone se soulève, la page de la boutique
+     défile dans l'écran et un halo prend la couleur du projet. Compteur, boutons et flèches du
+     clavier mènent d'un projet à l'autre ; un lien qui prend le focus amène son projet au centre.
+     Téléphone, mouvement réduit ou sans JS : liste verticale (aucun défilement horizontal).
      --------------------------------------------------------- */
   TI.scenes.push(function (mm) {
     var sec = $('[data-work]');
     if (!sec) return;
-    var pinEl = $('.work-pin', sec);
+    var pinEl = $('[data-work-pin]', sec);
     var vp = $('[data-work-vp]', sec);
     var track = $('[data-work-track]', sec);
-    var docks = $$('.dock', track);
+    var docks = $$('[data-dock]', sec);
     var counter = $('[data-work-n]', sec);
+    var bar = $('[data-work-bar]', sec);
+    var pv = $('[data-work-prev]', sec), nx = $('[data-work-next]', sec);
+    if (!pinEl || !vp || !track || !docks.length) return;
 
-    // halos de couleur par projet (décor)
+    // halos de couleur par projet (décor), couleur lue dans --accent de chaque projet
     var glow = d.createElement('div');
-    glow.className = 'work-glow';
+    glow.className = 'pr-glow';
     glow.setAttribute('aria-hidden', 'true');
     docks.forEach(function (dk) {
       var i = d.createElement('i');
-      i.style.setProperty('--c', getComputedStyle(dk).getPropertyValue('--accent').trim() || '#FFCE2E');
+      i.style.setProperty('--c', getComputedStyle(dk).getPropertyValue('--accent').trim() || '#DB5540');
       glow.appendChild(i);
     });
-    sec.insertBefore(glow, sec.firstChild);
+    pinEl.insertBefore(glow, pinEl.firstChild);
     var glows = $$('i', glow);
-    glows[0] && glows[0].classList.add('is-on');
 
-    /* Navigation clavier / boutons (27/11 18h30) : marche en mode scrubbé (desktop) et natif (mobile, snap) */
-    var go = null;
+    var go = null, active = -1;
     function setActive(best) {
+      active = best;
       if (counter) counter.textContent = (best < 9 ? '0' : '') + (best + 1);
       glows.forEach(function (g, k) { g.classList.toggle('is-on', k === best); });
-      sec.setAttribute('data-active', best);
-      var pv = $('[data-work-prev]', sec), nx = $('[data-work-next]', sec);
+      docks.forEach(function (dk, k) { dk.classList.toggle('is-on', k === best); });
       if (pv) pv.disabled = best <= 0;
       if (nx) nx.disabled = best >= docks.length - 1;
     }
-    function current() { return +(sec.getAttribute('data-active') || 0); }
-    function goNative(i, smooth) {
-      var dk = docks[i]; if (!dk) return;
-      vp.scrollTo({ left: dk.offsetLeft - (vp.clientWidth - dk.offsetWidth) / 2, behavior: smooth && !TI.reduce ? 'smooth' : 'auto' });
-    }
-    function goTo(i) { i = clamp(i, 0, docks.length - 1); if (go) go(i); else goNative(i, true); }
-    var pv = $('[data-work-prev]', sec), nx = $('[data-work-next]', sec);
-    pv && pv.addEventListener('click', function () { goTo(current() - 1); });
-    nx && nx.addEventListener('click', function () { goTo(current() + 1); });
+    function goTo(i) { if (go) go(clamp(i, 0, docks.length - 1)); }
+    if (pv) pv.addEventListener('click', function () { goTo(active - 1); });
+    if (nx) nx.addEventListener('click', function () { goTo(active + 1); });
     sec.addEventListener('keydown', function (e) {
-      if (e.target !== vp && !e.target.closest('.work-nav')) return;
-      var k = e.key, i = current();
-      if (k === 'ArrowRight') { e.preventDefault(); goTo(i + 1); }
-      else if (k === 'ArrowLeft') { e.preventDefault(); goTo(i - 1); }
+      if (!go || (e.target !== vp && e.target !== pv && e.target !== nx)) return;
+      var k = e.key;
+      if (k === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+      else if (k === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
       else if (k === 'Home') { e.preventDefault(); goTo(0); }
       else if (k === 'End') { e.preventDefault(); goTo(docks.length - 1); }
     });
     docks.forEach(function (dk, i) {
-      dk.addEventListener('focusin', function () { if (i !== current()) { if (go) go(i, true); else goNative(i, false); } });
+      dk.addEventListener('focusin', function () { if (go && i !== active) go(i, true); });
     });
-    // mode natif : compteur au défilement
-    var tk = 0;
-    vp.addEventListener('scroll', function () {
-      if (sec.classList.contains('is-scrubbed') || tk) return;
-      tk = requestAnimationFrame(function () {
-        tk = 0; var c = vp.scrollLeft + vp.clientWidth / 2, best = 0, bd = 1e9;
-        docks.forEach(function (dk, i) { var dd = Math.abs(dk.offsetLeft + dk.offsetWidth / 2 - c); if (dd < bd) { bd = dd; best = i; } });
-        if (best !== current()) setActive(best);
-      });
-    }, { passive: true });
     setActive(0);
 
-    // Scrub horizontal : desktop seulement. Mobile : défilement natif avec scroll-snap.
-    mm.add({ desk: MQ.desk }, function (ctx) {
-      var desk = true;
+    var PIN = Math.max(2.4, docks.length * 0.6);
+    mm.add({ desk: MQ.desk }, function () {
       sec.classList.add('is-scrubbed');
-      vp.scrollLeft = 0;
-      var offs = [], wds = [];
+      vp.tabIndex = 0;
+      var offs = [], wds = [], travel = [];
       var setters = docks.map(function (dk) {
-        var st = $('.dock-stage', dk), ph = $('.dev-phone', dk), meta = $('.dock-meta', dk);
+        var st = $('[data-dock-stage]', dk), ph = $('[data-dock-phone]', dk), meta = $('[data-dock-meta]', dk);
+        var page = $('[data-dock-scroll]', dk);
         return {
           ry: gsap.quickSetter(st, 'rotationY', 'deg'),
           sc: gsap.quickSetter(st, 'scale'),
-          /* 0712 : plus de z ni de x sur le téléphone (en rotation, z·sin θ le poussait sur le portable).
-             Il reste dans sa cellule ; seul un léger soulèvement vertical marque la carte active. */
-          py: gsap.quickSetter(ph, 'y', 'px'),
+          py: ph ? gsap.quickSetter(ph, 'y', 'px') : null,
           mo: gsap.quickSetter(meta, 'opacity'),
-          my: gsap.quickSetter(meta, 'y', 'px')
+          my: gsap.quickSetter(meta, 'y', 'px'),
+          page: page,
+          pg: page ? gsap.quickSetter(page, 'y', 'px') : null
         };
       });
       function cache() {
         offs = docks.map(function (dk) { return dk.offsetLeft; });
         wds = docks.map(function (dk) { return dk.offsetWidth; });
+        // course de la page dans l'écran : au plus deux hauteurs d'écran
+        travel = setters.map(function (s) {
+          if (!s.page) return 0;
+          var box = s.page.parentNode.clientHeight;
+          return Math.max(0, Math.min(s.page.offsetHeight - box, box * 2));
+        });
       }
       function dist() { return Math.max(0, track.scrollWidth - vp.clientWidth); }
       cache();
-      var active = -1;
 
       function fx() {
         var x = gsap.getProperty(track, 'x');
@@ -358,22 +396,24 @@
           var dd = (c - vw / 2) / vw;
           var a = Math.min(Math.abs(dd), 1);
           var s = setters[i];
-          s.ry(clamp(-dd * (desk ? 48 : 30), -34, 34));
+          s.ry(clamp(-dd * 48, -34, 34));
           s.sc(1 - a * 0.1);
-          s.py(-(1 - a) * 10);
+          if (s.py) s.py(-(1 - a) * 14);
           s.mo(clamp(1.25 - a * 1.6, 0.8, 1));
           s.my(a * 24);
+          if (s.pg) s.pg(-travel[i] * clamp((0.55 - dd) / 1.1, 0, 1));
           if (Math.abs(dd) < bestD) { bestD = Math.abs(dd); best = i; }
         });
-        if (best !== active) { active = best; setActive(best); }
+        if (best !== active) setActive(best);
       }
 
       var tw = gsap.fromTo(track, { x: 0 }, {
         x: function () { return -dist(); }, ease: 'none',
         scrollTrigger: {
-          trigger: TI.stick(pinEl, desk ? 3.0 : 2.1), pin: false, start: 'top top', end: desk ? '+=300%' : '+=210%',
-          scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
-          onRefresh: function () { cache(); fx(); }
+          trigger: TI.stick(pinEl, PIN), pin: false, start: 'top top', end: '+=' + Math.round(PIN * 100) + '%',
+          scrub: 1, invalidateOnRefresh: true,
+          onRefresh: function () { cache(); fx(); },
+          onUpdate: function (self) { if (bar) bar.style.transform = 'scaleX(' + self.progress.toFixed(3) + ')'; }
         },
         onUpdate: fx
       });
@@ -382,18 +422,19 @@
         var st = tw.scrollTrigger; if (!st) return;
         var p = clamp((offs[i] + wds[i] * 0.42 - vp.clientWidth / 2) / (dist() || 1), 0, 1);
         var y = st.start + p * (st.end - st.start);
-        if (TI.lenis && !instant) TI.lenis.scrollTo(y, { duration: 0.9 });
-        else if (TI.lenis) TI.lenis.scrollTo(y, { immediate: true });
+        if (TI.lenis) TI.lenis.scrollTo(y, instant ? { immediate: true } : { duration: 0.9 });
         else w.scrollTo({ top: y, behavior: instant ? 'auto' : 'smooth' });
       };
 
       return function () {
         go = null;
         sec.classList.remove('is-scrubbed');
+        vp.removeAttribute('tabindex');
         TI.unstick(pinEl);
         gsap.set(track, { clearProps: 'transform' });
+        if (bar) bar.style.transform = '';
         docks.forEach(function (dk) {
-          gsap.set([$('.dock-stage', dk), $('.dev-phone', dk), $('.dock-meta', dk)].filter(Boolean), { clearProps: 'transform,opacity' });
+          gsap.set($$('[data-dock-stage], [data-dock-phone], [data-dock-meta], [data-dock-scroll]', dk), { clearProps: 'transform,opacity' });
         });
         setActive(0);
       };
