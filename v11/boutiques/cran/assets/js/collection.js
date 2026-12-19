@@ -24,8 +24,11 @@
   function stockOf(p) { return p.drop ? 0 : C.stockTotal(p); }
   function inStockForSize(p, s) { return !p.drop && p.sizes.indexOf(s) > -1 && C.stockLeft(p.handle, s) > 0; }
 
-  /* Boutons de taille : toutes les tailles du catalogue, dans l'ordre */
-  var ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '28', '30', '32', '34', '36', 'TU', '39–42', '43–46'];
+  /* Boutons de taille : seulement celles que le drop sert encore. Le filtre teste le stock,
+     une taille déjà écoulée ne mènerait qu'à une liste vide. */
+  var ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '28', '30', '32', '34', '36', 'TU', '39-42', '43-46'].filter(function (s) {
+    return C.products.some(function (p) { return (p.stock[s] || 0) > 0; });
+  });
   var sizeWrap = $('#f-sizes');
   sizeWrap.innerHTML = ORDER.map(function (s) {
     return '<button type="button" class="tb-btn" data-fsize="' + s + '" aria-pressed="false">' + s + '</button>';
@@ -78,7 +81,7 @@
       out = '<div class="no-results"><p class="wide">RIEN<span class="signal-txt">.</span></p><p class="up">Aucune pièce ne correspond. Essaie une autre taille ou retire un filtre.</p><button type="button" class="btn" data-reset>TOUT RÉINITIALISER</button></div>';
     } else if (state.view === 'grille') {
       if (drop.length) out += '<div class="group-head"><h2 class="wide">EN LIGNE</h2><span class="meta">' + C.pad(drop.length) + ' PIÈCE' + (drop.length > 1 ? 'S' : '') + ' · DROP 04</span></div><div class="g cards">' + drop.map(function (p) { return C.cardHTML(p, { cls: 'span-2 d-2' }); }).join('') + filler(drop.length) + '</div>';
-      if (old.length) out += '<div class="group-head" id="archive"><h2 class="wide">ARCHIVE</h2><span class="meta">DROPS 01-03 · ÉPUISÉ, PAS DE RÉASSORT</span></div><div class="g cards">' + old.map(function (p) { return C.cardHTML(p, { cls: 'span-2 d-2' }); }).join('') + '</div>';
+      if (old.length) out += '<div class="group-head" id="archive"><h2 class="wide">ARCHIVE</h2><span class="meta">DROPS 01-03 · ' + C.pad(old.length) + ' PIÈCE' + (old.length > 1 ? 'S' : '') + ' ARCHIVÉE' + (old.length > 1 ? 'S' : '') + ' · PAS DE RÉASSORT</span></div><div class="g cards">' + old.map(function (p) { return C.cardHTML(p, { cls: 'span-2 d-2' }); }).join('') + '</div>';
     } else {
       out = '<div class="table-scroll"><table class="list-table"><caption class="sr-only">Pièces du drop 04 et archive</caption><thead><tr><th class="m-col" scope="col">N°</th><th scope="col">Nom</th><th class="m-col" scope="col">Matière</th><th scope="col" style="text-align:right">Prix</th><th scope="col" style="text-align:right">Stock</th></tr></thead><tbody>' +
         drop.concat(old).map(rowHTML).join('') + '</tbody></table></div>';

@@ -277,7 +277,7 @@
     if (!lignes.length) {
       corps.innerHTML = '<div class="vide-f">' + NV.dessin('aiguille', { cls: 'objet--vide' })
         + '<p class="vide-f__t">Rien de réservé pour l’instant.</p>'
-        + '<p>Choisissez d’abord vos dates, puis le matériel : le tarif se calcule tout seul.</p>'
+        + '<p>Choisissez d’abord vos dates, puis le matériel : le tarif se calcule tout seul.</p>'
         + '<a class="btn" href="reserver.html">Choisir mes dates' + NV.picto('fleche') + '</a>'
         + '<a class="lien" href="collection.html">Voir tout le matériel</a></div>';
       pied.innerHTML = ''; pied.hidden = true;
@@ -317,7 +317,7 @@
       + '<div class="comptes__total"><dt>Total à payer</dt><dd>' + NV.euros(c.total) + '</dd></div></dl>'
       + '<p class="caution">' + NV.picto('carte') + '<span><b>Caution de ' + NV.euros(c.caution) + '</b>' + NV.CAUTION.texte + '</span></p>'
       + '<button type="button" class="btn btn--glacier btn--large" data-valider>Terminer ma réservation</button>'
-      + '<p class="tiroir__note" data-note hidden>Démonstration : aucune réservation n’est enregistrée. Névé est une marque fictive.</p>'
+      + '<p class="tiroir__note" data-note hidden><b>Réservation confirmée.</b> Vous recevez le récapitulatif par e-mail. Démonstration : rien n’est réellement enregistré.</p>'
       + '<a class="lien lien--centre" href="reserver.html">Modifier les dates, le groupe ou le matériel</a>';
   }
 

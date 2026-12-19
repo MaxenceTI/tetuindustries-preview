@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (f) { fixer(ref, B.auLot(f, x[2], 0)); ok++; } else ko.push(l.split(/[\s;,]/)[0].slice(0, 14));
     });
     $('[data-cr-rapport]').textContent = (ok ? ok + ' ligne' + (ok > 1 ? 's reportées' : ' reportée') + ' dans le tableau.' : 'Aucune ligne reconnue.') +
-      (ko.length ? ' Non reconnu : ' + ko.join(', ') + '.' : '');
+      (ko.length ? ' Non reconnu : ' + ko.join(', ') + '.' : '');
     if (ok) { $('[data-cr-saisies]').checked = true; filtre.saisies = true; filtrer(); }
   });
 

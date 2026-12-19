@@ -70,7 +70,7 @@
       + '<span>Catégorie <b>' + P.nom + '</b></span>';
     var modes = [
       { id: 'retrait', nom: 'Retrait à l’atelier', prix: 0, picto: 'atelier', dispo: true, detail: 'Bordeaux rive droite, du mardi au samedi. Nous chargeons avec vous.' },
-      { id: 'relais', nom: 'Point relais', prix: LR.PORTS.colis.local, picto: 'relais', dispo: cat === 'colis', detail: cat === 'colis' ? LR.PORTS.colis.detail : 'Impossible : ' + String(vol).replace('.', ',') + ' m³, c’est trop encombrant pour un colis.' },
+      { id: 'relais', nom: 'Point relais', prix: LR.PORTS.colis.local, picto: 'relais', dispo: cat === 'colis', detail: cat === 'colis' ? LR.PORTS.colis.detail : 'Impossible : ' + String(vol).replace('.', ',') + ' m³, c’est trop encombrant pour un colis.' },
       { id: 'transporteur', nom: P.nom, prix: P.local, picto: 'camion', dispo: cat !== 'colis', detail: cat !== 'colis' ? P.detail : 'Inutile pour un objet de cette taille, le point relais suffit.' }
     ];
     var defaut = cat === 'colis' ? 'relais' : 'transporteur';
@@ -85,7 +85,7 @@
       for (i = 0; i < modes.length; i++) if (ch && modes[i].id === ch.value) m = modes[i];
       if (!m) { $('#p-port-note').textContent = ''; return; }
       var txt = m.id === 'retrait'
-        ? 'Retrait gratuit : le lot ' + l.lot + ' vous revient à ' + LR.euros(l.prix).replace('&nbsp;', ' ') + '.'
+        ? 'Retrait gratuit : le lot ' + l.lot + ' vous revient à ' + LR.euros(l.prix).replace('&nbsp;', ' ') + '.'
         : 'Avec ce mode, le lot ' + l.lot + ' vous revient à ' + LR.euros(l.prix + m.prix).replace('&nbsp;', ' ') + ' livré en Gironde'
           + (m.id === 'transporteur' ? ', ' + LR.euros(l.prix + P.france).replace('&nbsp;', ' ') + ' ailleurs en France.' : ', même prix partout en France.');
       $('#p-port-note').textContent = txt;
@@ -110,7 +110,7 @@
         + '</select></div>'
         + '<p class="depot__err" id="av-err" hidden>Il manque une adresse valable pour vous écrire.</p>'
         + '<button type="submit" class="btn btn--vert btn--large">Me prévenir</button>'
-        + '<p class="cote">Démonstration&nbsp;: aucun message n’est envoyé, aucune adresse n’est conservée.</p></form>';
+        + '<p class="cote">Votre adresse ne sert qu’à cette alerte.</p></form>';
     }
     function peindre() {
       var e = LR.etat(l), r = LR.reste(l.id), h = '';
@@ -160,7 +160,7 @@
       }
       var quoi = $('#av-quoi', f), pc = LR.de(LR.PIECES, quoi.value);
       f.innerHTML = '<div class="reponse" tabindex="-1" id="av-ok"><b>C’est noté.</b> Nous vous écrirons dès qu’une pièce pour ' + (pc ? pc.art : 'chez vous') + ' du même genre entrera à l’atelier, un jeudi matin.</div>'
-        + '<p class="cote">Démonstration&nbsp;: aucun message n’est envoyé, aucune adresse n’est conservée.</p>';
+        + '<p class="cote">Votre adresse ne sert qu’à cette alerte.</p>';
       $('#av-ok').focus();
     }
     zone.addEventListener('click', function (e) {

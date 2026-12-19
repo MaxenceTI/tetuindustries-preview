@@ -107,9 +107,8 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); letter-spacing: -.03em; }
 h3 { font-size: 1.15rem; line-height: 1.25; letter-spacing: -.012em; }
 p { text-wrap: pretty; }
 
-/* Repère de planche : PL. 02 + intitulé */
+/* Repère de section : intitulé en capitales */
 .rep { display: flex; align-items: center; gap: 12px; font: 400 .78rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--encre); }
-.rep span { display: inline-block; padding: 5px 8px 4px; border: 1px solid currentColor; font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
 .tete { display: grid; gap: 20px; max-width: 880px; margin-bottom: clamp(36px, 4.5vw, 64px); }
 .tete__txt { max-width: 62ch; color: var(--encre-2); font-size: 1.06rem; }
 .surligne { background: linear-gradient(var(--jaune), var(--jaune)) 0 86% / 100% .34em no-repeat; }
@@ -605,8 +604,6 @@ circle.leg-trait { fill: var(--feuille); }
 .cfg__plan { position: sticky; top: var(--entete-h); align-self: start; display: flex; flex-direction: column; height: calc(100vh - var(--entete-h)); min-height: 480px; border-right: 1.5px solid var(--encre); background: var(--feuille); }
 .plan__barre { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--encre); background: var(--papier); }
 .plan__titre { display: flex; align-items: center; gap: 12px; font: 400 .72rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.plan__titre b { padding: 4px 7px 3px; border: 1px solid currentColor; font-weight: 600; white-space: nowrap; }
-@media (max-width: 1240px) { .plan__titre span { display: none; } }
 .plan__vues { display: flex; gap: 6px; }
 .coche { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 11px 4px 9px; border: 1px solid var(--trait-2); background: var(--feuille); font-size: .84rem; cursor: pointer; transition: border-color .15s; }
 .coche:hover { border-color: var(--encre); }

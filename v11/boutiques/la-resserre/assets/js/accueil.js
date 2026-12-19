@@ -21,7 +21,7 @@
       var l = LR.lot(c.id), df = l.defauts[c.d];
       h += '<div class="preuve" data-apparait style="--i:' + i + '">' + LR.defaut(df.d, c.t + ', vue rapprochée du défaut')
         + '<p class="etq etq--vert">Lot ' + l.lot + '</p><h3>' + c.t + '</h3><p>' + c.p + '</p>'
-        + '<a class="lien" href="piece.html?p=' + l.id + '">Voir la pièce<span class="sr"> : ' + l.nom + '</span></a></div>';
+        + '<a class="lien" href="piece.html?p=' + l.id + '">Voir la pièce<span class="sr"> : ' + l.nom + '</span></a></div>';
     });
     $('#preuves').innerHTML = h;
 

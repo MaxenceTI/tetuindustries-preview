@@ -252,7 +252,7 @@
       if ((b = e.target.closest('[data-commander]'))) {
         var fin = $('[data-fin]', tiroir);
         fin.hidden = false;
-        fin.textContent = 'Le parcours s’arrête ici. Travée est une marque fictive : aucune commande n’est enregistrée, aucun paiement n’est demandé.';
+        fin.textContent = 'Commande confirmée. Vous recevez le récapitulatif par e-mail, puis un message à chaque étape de la fabrication. Démonstration : rien n’est réellement enregistré.';
         b.disabled = true;
         return;
       }

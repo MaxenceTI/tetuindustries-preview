@@ -41,14 +41,14 @@
       '<div class="composer__panel composer__summary">' +
         '<div class="toggle" role="radiogroup" aria-label="Mode d’achat">' +
           '<input class="sr-only" type="radio" data-mode-input name="' + id + '-mode" id="' + id + '-once" value="once" checked><label for="' + id + '-once">Achat unique</label>' +
-          '<input class="sr-only" type="radio" data-mode-input name="' + id + '-mode" id="' + id + '-sub" value="sub"><label for="' + id + '-sub">Abonnement <b>–15 %</b></label>' +
+          '<input class="sr-only" type="radio" data-mode-input name="' + id + '-mode" id="' + id + '-sub" value="sub"><label for="' + id + '-sub">Abonnement <b>-15 %</b></label>' +
           '<span class="toggle__thumb" aria-hidden="true"></span></div>' +
         '<p class="composer__sub-note" data-sub-note hidden>Livrée toutes les 4 semaines. Tu changes le mix ou tu annules quand tu veux.</p>' +
         '<div class="composer__price"><p class="composer__total"><s data-full hidden></s><span data-total></span></p>' +
-        '<p class="composer__unit"><span data-unit></span> <span class="muted">au lieu de 2,50 € à l’unité</span></p></div>' +
+        '<p class="composer__unit"><span data-unit></span> <span class="muted">au lieu de 2,48 € la canette en pack de 6</span></p></div>' +
         '<button type="button" class="btn btn--lg btn--block btn--ink" data-box-add disabled><span data-btn-label>Ajouter la box</span></button>' +
         '<p class="composer__hint" data-hint></p>' +
-        '<ul class="composer__perks"><li>' + A.icon('truck') + 'Livrée après-demain, offerte dès 39 €</li><li>' + A.icon('repeat') + 'Abonnement sans engagement, pause en 2 clics</li><li>' + A.icon('return') + 'Premier pack remboursé s’il ne te plaît pas</li></ul>' +
+        '<ul class="composer__perks"><li>' + A.icon('truck') + 'Livrée après-demain, offerte dès 39 €</li><li>' + A.icon('repeat') + 'Abonnement sans engagement, pause en 2 clics</li><li>' + A.icon('return') + 'Premier pack remboursé s’il ne te plaît pas</li></ul>' +
       '</div></div>';
 
     var $ = function (s) { return el.querySelector(s); };
@@ -91,11 +91,11 @@
       $('[data-unit]').textContent = A.perCanLabel(u.perCan);
       $('[data-sub-note]').hidden = state.mode !== 'sub';
       var save = GZ.canPrice * size - u.price;
-      $('[data-stamp-save]').textContent = '–' + A.moneyFixed(save);
+      $('[data-stamp-save]').textContent = '-' + A.moneyFixed(save);
       var btn = $('[data-box-add]');
       btn.disabled = f < size;
       $('[data-btn-label]').textContent = f < size ? 'Ajouter la box' : 'Ajouter la box · ' + A.moneyFixed(u.price);
-      $('[data-hint]').textContent = f < size ? 'La box s’ajoute au panier quand elle est pleine.' : 'Tu économises ' + A.moneyFixed(save) + ' par rapport aux canettes à l’unité.';
+      $('[data-hint]').textContent = f < size ? 'La box s’ajoute au panier quand elle est pleine.' : 'Tu économises ' + A.moneyFixed(save) + ' par rapport au même nombre de canettes en pack de 6.';
       el.querySelector('.composer').style.setProperty('--fillpct', (f / size * 100) + '%');
       var isFull = f === size;
       if (isFull && !stampShown) { stampShown = true; stamp.classList.remove('is-on'); void stamp.offsetWidth; stamp.classList.add('is-on'); }

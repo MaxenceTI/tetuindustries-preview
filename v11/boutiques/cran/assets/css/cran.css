@@ -678,7 +678,7 @@ a.logo:hover b { color: var(--papier); }
 .acc__panel p + p { margin-top: 10px; }
 .acc__panel li { padding-left: 18px; position: relative; }
 .acc__panel li + li { margin-top: 6px; }
-.acc__panel li::before { content: '–'; position: absolute; left: 0; color: var(--beton); }
+.acc__panel li::before { content: '/'; position: absolute; left: 0; color: var(--beton); }
 .acc__panel strong { font-weight: 600; color: var(--signal); }
 .desc p { font-size: 15px; max-width: 52ch; }
 

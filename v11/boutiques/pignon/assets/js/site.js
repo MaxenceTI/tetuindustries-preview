@@ -38,7 +38,9 @@
   /* ---------- Carte de modèle ---------- */
   P.carteModele = function (m, o) {
     o = o || {};
-    var c = P.composition(m.id), ch = P.chiffrer(c);
+    var c = P.composition(m.id);
+    /* Les faits de la carte decrivent la version d'entree, celle du prix "a partir de". */
+    var base = P.composition(m.id, { tr: 'mono', g: 'droit', o: [] }), ch = P.chiffrer(base);
     var a = document.createElement('article');
     a.className = 'carte';
     a.setAttribute('data-modele', m.id);
@@ -47,8 +49,8 @@
       + '<svg role="img" aria-label="' + esc(P.decrire(c)) + '"></svg></div>'
       + '<div class="carte__corps"><h3 class="carte__nom">' + esc(m.nom) + '</h3>'
       + '<p class="carte__accroche">' + esc(m.accroche) + '</p></div>'
-      + '<div class="carte__bas"><p class="carte__faits"><span>' + esc(P.transmission(c.tr).court) + '</span><span>' + P.kg(ch.poids) + '</span></p>'
-      + '<p class="carte__prix"><small>à partir de</small><strong>' + P.euros(m.prix) + '</strong></p></div></a>'
+      + '<div class="carte__bas"><p class="carte__faits"><span>' + esc(P.transmission(base.tr).court) + '</span><span>' + P.kg(ch.poids) + '</span></p>'
+      + '<p class="carte__prix"><small>à partir de</small><strong>' + P.euros(ch.prix) + '</strong></p></div></a>'
       + (o.comparer ? '<button type="button" class="coche carte__comparer" data-comparer="' + m.id + '" aria-pressed="false">Comparer<span class="sr"> ' + esc(P.le(m)) + '</span></button>' : '');
     var svg = $('svg', a);
     P.dessiner(svg, c, {});
@@ -103,7 +105,7 @@
         + '<div><dt>Coût total</dt><dd>' + P.euros(e.total, e.total % 1 !== 0) + '</dd></div></dl>';
       $('[data-mention]', racine).innerHTML = e.frais
         ? 'Sur dix mois, les frais sont fixes et annoncés avant de payer. <strong>Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</strong>'
-        : 'Sans frais et sans dossier : une carte bancaire suffit. Le premier paiement part à la commande, les suivants à date fixe.';
+        : 'Sans frais et sans dossier : une carte bancaire suffit. Le premier paiement part à la commande, les suivants à date fixe.';
     }
     racine.addEventListener('input', function (ev) {
       if (ev.target.type === 'range') { montant = +ev.target.value; rendre(); }
@@ -254,7 +256,7 @@
       if (e.target.closest('[data-commander]')) {
         var fin = $('[data-fin]', tiroir);
         fin.hidden = false;
-        fin.textContent = 'Pignon est une marque fictive : aucune commande n’est enregistrée, aucun paiement n’est demandé.';
+        fin.textContent = 'Commande confirmée. Vous recevez le récapitulatif par e-mail, puis un message à chaque étape de l’assemblage. Démonstration : rien n’est réellement enregistré.';
         return;
       }
       /* un lien du tiroir vers la page courante : on ferme avant de suivre */

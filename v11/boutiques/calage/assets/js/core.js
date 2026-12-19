@@ -91,7 +91,7 @@
     var m = C.modele(f.modele), p = C.prix(f.ref, qte), s = p.suivant;
     if (!s) return { max: true, html: '<p><b>Vous êtes au meilleur prix.</b> À ' + C.euro(p.unit) + ' l’unité, vous économisez ' + C.euro(p.economie) + ' sur cette commande par rapport au prix de base.</p>' };
     var debut = m.paliers[p.index], v = Math.max(0, Math.min(1, (qte - debut) / (s.min - debut)));
-    return { max: false, html: '<p>Encore <b>' + C.nombre(s.manque) + ' ' + C.unite(m, s.manque) + '</b> pour passer à <b>' + C.euro(s.unit) + ' l’unité</b> : vous gagnez ' + C.euro(s.gainUnit) + ' par ' + m.unite[0] + ', soit ' + C.euro(s.economie) + ' sur une commande de ' + C.nombre(s.min) + '.</p>' +
+    return { max: false, html: '<p>Encore <b>' + C.nombre(s.manque) + ' ' + C.unite(m, s.manque) + '</b> pour passer à <b>' + C.euro(s.unit) + ' l’unité</b> : vous gagnez ' + C.euro(s.gainUnit) + ' par ' + m.unite[0] + ', soit ' + C.euro(s.economie) + ' sur une commande de ' + C.nombre(s.min) + '.</p>' +
       '<div class="pouce__b" style="--v:' + v.toFixed(3) + '" aria-hidden="true"><span></span></div>' };
   }
 
@@ -129,7 +129,7 @@
     $$('[data-panier-total]').forEach(function (n) { n.textContent = C.euro(t.sous); });
     $$('[data-panier-nb]').forEach(function (n) { n.textContent = t.nb; });
     $$('[data-panier-ouvrir]').forEach(function (b) {
-      b.setAttribute('aria-label', t.nb ? 'Ouvrir le panier : ' + t.nb + ' référence' + (t.nb > 1 ? 's' : '') + ', ' + C.euro(t.sous) : 'Ouvrir le panier, vide');
+      b.setAttribute('aria-label', t.nb ? 'Ouvrir le panier : ' + t.nb + ' référence' + (t.nb > 1 ? 's' : '') + ', ' + C.euro(t.sous) : 'Ouvrir le panier, vide');
       if (neuf) { b.classList.remove('a-bouge'); void b.offsetWidth; b.classList.add('a-bouge'); }
     });
     if (!tiroir) return;
@@ -167,9 +167,9 @@
     $('[data-franco]', tiroir).hidden = true; $('[data-pied]', tiroir).hidden = true;
     $('[data-lignes]', tiroir).innerHTML = '<div class="tiroir__ok confirme">' +
       '<p class="confirme__tampon">' + ico('coche') + 'Bon de commande prêt</p>' +
-      '<p>Votre sélection est complète : ' + t.nb + ' référence' + (t.nb > 1 ? 's' : '') + ' pour un total de <strong>' + C.euro(t.total) + '</strong>, livraison ' + (t.port ? 'de ' + C.euro(t.port) + ' comprise' : 'offerte') + '.</p>' +
+      '<p>Votre sélection est complète : ' + t.nb + ' référence' + (t.nb > 1 ? 's' : '') + ' pour un total de <strong>' + C.euro(t.total) + '</strong>, livraison ' + (t.port ? 'de ' + C.euro(t.port) + ' comprise' : 'offerte') + '.</p>' +
       recapHtml(l, 'Votre commande') +
-      '<p class="form__note">Calage est une marque fictive : aucune commande n’est enregistrée, aucun paiement n’est demandé, rien n’est expédié.</p>' +
+      '<p class="form__note">Calage est une marque fictive : aucune commande n’est enregistrée, aucun paiement n’est demandé, rien n’est expédié.</p>' +
       '<button type="button" class="btn btn--encre" data-retour-panier>Revenir au panier</button></div>';
     $('[data-retour-panier]', tiroir).focus();
   }
@@ -250,20 +250,19 @@
       '<div class="form__2">' + champ('societe', 'Société', { requis: true, auto: 'organization' }) + champ('nom', 'Nom et prénom', { requis: true, auto: 'name' }) + '</div>' +
       '<div class="form__2">' + champ('email', 'E-mail professionnel', { requis: true, type: 'email', auto: 'email', mode: 'email' }) + champ('tel', 'Téléphone', { type: 'tel', auto: 'tel', mode: 'tel' }) + '</div>' +
       '<div class="champ"><label for="rythme">Rythme de commande</label><select id="rythme" name="rythme"><option>Commande ponctuelle</option><option>Tous les mois</option><option>Tous les trimestres</option><option>Cadencée sur l’année</option></select></div>' +
-      champ('besoin', l.length ? 'Précisions' : 'Votre besoin : références, formats, quantités', { zone: true, requis: !l.length, valeur: besoin || '' }) +
+      champ('besoin', l.length ? 'Précisions' : 'Votre besoin : références, formats, quantités', { zone: true, requis: !l.length, valeur: besoin || '' }) +
       '<button type="submit" class="btn btn--plein">Préparer ma demande' + ico('fleche', 'ico--fl') + '</button>' +
-      '<p class="form__note">Marque fictive : le formulaire affiche un récapitulatif et n’envoie rien.</p></form>');
+      '</form>');
     $('form', f).addEventListener('submit', function (e) {
       e.preventDefault();
       if (!controler(e.target)) return;
       var v = valeurs(e.target);
-      $('.fenetre__corps', f).innerHTML = '<div class="confirme"><p class="confirme__tampon">' + ico('coche') + 'Demande prête</p>' +
-        '<p>Voici ce que nous aurions reçu. Un conseiller vous aurait répondu sous une demi-journée ouvrée.</p>' +
+      $('.fenetre__corps', f).innerHTML = '<div class="confirme"><p class="confirme__tampon">' + ico('coche') + 'Demande envoyée</p>' +
+        '<p>Votre demande est partie. Un conseiller vous répond sous une demi-journée ouvrée.</p>' +
         '<dl><dt>Société</dt><dd>' + esc(v.societe) + '</dd><dt>Contact</dt><dd>' + esc(v.nom) + '</dd><dt>E-mail</dt><dd>' + esc(v.email) + '</dd>' +
         (v.tel ? '<dt>Téléphone</dt><dd>' + esc(v.tel) + '</dd>' : '') + '<dt>Rythme</dt><dd>' + esc(v.rythme) + '</dd>' +
         (v.besoin ? '<dt>Précisions</dt><dd>' + esc(v.besoin) + '</dd>' : '') + '</dl>' +
         (l.length ? recapHtml(l, 'Références à chiffrer') : '') +
-        '<p class="form__note">Calage est une marque fictive : cette demande n’a été ni envoyée ni conservée.</p>' +
         '<button type="button" class="btn btn--encre" data-fermer data-focus>Fermer</button></div>';
       $('[data-focus]', f).focus(); $('.fenetre__corps', f).scrollTop = 0;
     });
@@ -286,7 +285,7 @@
       champ('adresse', 'Adresse de livraison', { requis: true, auto: 'street-address' }) +
       '<div class="form__2">' + champ('cp', 'Code postal', { requis: true, auto: 'postal-code', mode: 'numeric' }) + champ('ville', 'Ville', { requis: true, auto: 'address-level2' }) + '</div>' +
       '<button type="submit" class="btn btn--plein">Préparer ma demande' + ico('fleche', 'ico--fl') + '</button>' +
-      '<p class="form__note">Marque fictive : le formulaire affiche un récapitulatif et n’envoie rien.</p></form>');
+      '</form>');
     function limite() {
       var n = $$('input[name=ech]:checked', f).length;
       $$('input[name=ech]', f).forEach(function (i) { i.disabled = !i.checked && n >= 3; });
@@ -299,11 +298,10 @@
       if (!pris.length) { $('[data-ech-err]', f).textContent = 'Choisissez au moins un format.'; $('input[name=ech]', f).focus(); return; }
       if (!controler(e.target)) return;
       var v = valeurs(e.target);
-      $('.fenetre__corps', f).innerHTML = '<div class="confirme"><p class="confirme__tampon">' + ico('coche') + 'Demande prête</p>' +
-        '<p>Voici ce que nous aurions préparé. Les échantillons seraient partis sous 24 h ouvrées.</p>' +
+      $('.fenetre__corps', f).innerHTML = '<div class="confirme"><p class="confirme__tampon">' + ico('coche') + 'Demande envoyée</p>' +
+        '<p>Votre demande est partie. Les échantillons sont expédiés sous 24 h ouvrées.</p>' +
         '<dl><dt>Destinataire</dt><dd>' + esc(v.nom) + (v.societe ? ', ' + esc(v.societe) : '') + '</dd><dt>E-mail</dt><dd>' + esc(v.email) + '</dd><dt>Adresse</dt><dd>' + esc(v.adresse) + ', ' + esc(v.cp) + ' ' + esc(v.ville) + '</dd></dl>' +
         recapHtml(pris.map(function (r) { var x = C.format(r); return { ref: r, qte: 1, f: x, m: C.modele(x.modele) }; }), 'Échantillons') +
-        '<p class="form__note">Calage est une marque fictive : cette demande n’a été ni envoyée ni conservée.</p>' +
         '<button type="button" class="btn btn--encre" data-fermer data-focus>Fermer</button></div>';
       $('[data-focus]', f).focus(); $('.fenetre__corps', f).scrollTop = 0;
     });
@@ -315,7 +313,7 @@
     var f = D.vedette(m), n = m.formats.length, fam = C.famille(m.famille), meta, der = m.paliers[m.paliers.length - 1];
     function long(x) { return Math.max.apply(null, x.dims); }
     if (m.formats[0].dims) meta = n + ' formats, ' + long(m.formats[0]) + ' à ' + long(m.formats[n - 1]) + ' mm';
-    else if (n > 1) meta = n + ' formats : ' + m.formats.map(function (x) { return x.label.split(',')[0]; }).slice(0, 2).join(', ') + (n > 2 ? '…' : '');
+    else if (n > 1) meta = n + ' formats : ' + m.formats.map(function (x) { return x.label.split(',')[0]; }).slice(0, 2).join(', ') + (n > 2 ? '…' : '');
     else meta = m.formats[0].label;
     return '<a class="carte" href="produit.html?p=' + m.id + '">' +
       '<div class="carte__v trame"><span class="carte__f">' + esc(fam.nom) + '</span>' + D.produit(m, f, {}) + '</div>' +

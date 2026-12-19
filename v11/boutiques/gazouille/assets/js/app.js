@@ -156,7 +156,7 @@
     if (ex) { ex.qty += l.qty; cart.items = cart.items.filter(function (x) { return x !== l; }); }
     else { l.mode = 'sub'; l.key = nk; }
     saveCart(); renderCart(before);
-    toast('C’est noté : livraison toutes les 4 semaines, <span class="nowrap">–15 %</span> appliqué.', false);
+    toast('C’est noté : livraison toutes les 4 semaines, <span class="nowrap">-15 %</span> appliqué.', false);
   }
 
   /* compteur-bulle */
@@ -253,8 +253,8 @@
   function tubeHTML(total) {
     var max = GZ.mysteryTier, pct = Math.min(100, total / max * 100), shipPct = GZ.freeShipping / max * 100;
     var msg;
-    if (total < GZ.freeShipping) msg = 'Livraison offerte dès 39 € · plus que <strong>' + moneyFixed(GZ.freeShipping - total) + '</strong>';
-    else if (total < GZ.mysteryTier) msg = '<strong>Livraison offerte</strong> ✓ Canette mystère offerte dès 55 € · plus que <strong>' + moneyFixed(GZ.mysteryTier - total) + '</strong>';
+    if (total < GZ.freeShipping) msg = 'Livraison offerte dès 39 € · plus que <strong>' + moneyFixed(GZ.freeShipping - total) + '</strong>';
+    else if (total < GZ.mysteryTier) msg = '<strong>Livraison offerte</strong> ✓ Canette mystère offerte dès 55 € · plus que <strong>' + moneyFixed(GZ.mysteryTier - total) + '</strong>';
     else msg = '<strong>Livraison offerte + canette mystère</strong> : on s’occupe de la surprise.';
     var bub = ''; for (var i = 0; i < 9; i++) bub += '<i style="--x:' + (6 + i * 11) + '%;--d:' + (1.6 + (i % 4) * 0.45) + 's;--delay:' + (i * 0.37).toFixed(2) + 's;--s:' + (4 + (i % 3) * 2) + 'px"></i>';
     return '<p class="tube__msg" id="tube-msg">' + msg + '</p>' +
@@ -262,7 +262,7 @@
       '<div class="tube__liquid"><span class="tube__bubbles">' + bub + '</span></div>' +
       '<span class="tube__mark' + (total >= GZ.freeShipping ? ' is-done' : '') + '" style="left:' + shipPct + '%" aria-hidden="true">' + icon('truck') + '</span>' +
       '<span class="tube__mark tube__mark--end' + (total >= GZ.mysteryTier ? ' is-done' : '') + '" aria-hidden="true">' + icon('gift') + '</span></div>' +
-      '<div class="tube__legend" aria-hidden="true"><span style="left:' + shipPct + '%">39 €</span><span style="left:100%">55 €</span></div>';
+      '<div class="tube__legend" aria-hidden="true"><span style="left:' + shipPct + '%">39 €</span><span style="left:100%">55 €</span></div>';
   }
   function mixLabel(mix) {
     return Object.keys(mix).filter(function (h) { return mix[h] > 0; }).map(function (h) { return mix[h] + ' ' + GZ.get(h).short; }).join(' · ');
@@ -276,7 +276,7 @@
     return '<li class="line" data-key="' + esc(l.key) + '">' +
       '<a href="produit.html?p=' + p.handle + '" class="line__media" tabindex="-1" aria-hidden="true">' + thumb + '</a>' +
       '<div class="line__body"><a class="line__name" href="produit.html?p=' + p.handle + '">' + esc(p.name) + '</a>' +
-      '<p class="line__meta">' + esc(u.pack.label) + (l.mode === 'sub' ? ' · <span class="tag-sub">Abonnement –15 %</span>' : '') + '</p>' +
+      '<p class="line__meta">' + esc(u.pack.label) + (l.mode === 'sub' ? ' · <span class="tag-sub">Abonnement -15 %</span>' : '') + '</p>' +
       (l.mix ? '<p class="line__mix">' + esc(mixLabel(l.mix)) + '</p>' : '') +
       '<p class="line__unit">' + perCanLabel(u.perCan) + '</p>' +
       '<div class="line__row"><div class="stepper stepper--sm" role="group" aria-label="Quantité pour ' + esc(p.name) + '">' +
@@ -304,7 +304,7 @@
     if (!cart.items.some(function (l) { return l.handle === 'decouverte'; })) {
       var d = GZ.get('decouverte');
       return '<div class="upsell"><span class="upsell__media" style="--c:' + d.photoBg + '">' + picture(d.image, { sizes: '64px', alt: '' }) + '</span><div><p class="upsell__title">Pas sûr de tes goûts ?</p>' +
-        '<p class="upsell__text">Le pack découverte : 2 canettes de chaque, 24 €.</p></div>' +
+        '<p class="upsell__text">Le pack découverte : 2 canettes de chaque, 19 €.</p></div>' +
         '<button type="button" class="btn btn--sm" data-add data-handle="decouverte">Ajouter</button></div>';
     }
     return '';
@@ -427,7 +427,7 @@
   }
   function badge(p) {
     if (p.type === 'bundle') return '<span class="badge">8 canettes · 4 goûts</span>';
-    if (p.type === 'box') return '<span class="badge badge--new">–15 % en abo</span>';
+    if (p.type === 'box') return '<span class="badge badge--new">-15 % en abo</span>';
     if (p.isNew) return '<span class="badge badge--new">Nouveau</span>';
     if (p.caffeine) return '<span class="badge badge--caf">Avec caféine</span>';
     return '';
@@ -578,7 +578,7 @@
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         var msg = $('.form-msg', f) || $('.field__error', f);
-        if (msg) msg.textContent = 'C’est noté ! (Démo : rien n’est envoyé.)';
+        if (msg) msg.textContent = f.dataset.msg || 'C' + AP + 'est noté !';
         f.reset();
       });
     });

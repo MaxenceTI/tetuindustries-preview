@@ -295,7 +295,7 @@
   PL.schema = function () {
     var s = '<svg class="schema__svg" viewBox="0 0 320 430" role="img" aria-labelledby="schema-t schema-d">'
       + '<title id="schema-t">Où prendre les mesures</title>'
-      + '<desc id="schema-d">Silhouette d’enfant debout, de face. Repère 1 : stature, du sommet de la tête au sol. Repère 2 : tour de poitrine. Repère 3 : tour de taille. Repère 4 : tour de bassin. Repère 5 : entrejambe, du haut de la cuisse au sol.</desc>';
+      + '<desc id="schema-d">Silhouette d’enfant debout, de face. Repère 1 : stature, du sommet de la tête au sol. Repère 2 : tour de poitrine. Repère 3 : tour de taille. Repère 4 : tour de bassin. Repère 5 : entrejambe, du haut de la cuisse au sol.</desc>';
     /* Sol. */
     s += '<path class="sch-sol" d="M34 398H296"/>';
     /* Corps : formes simples. */

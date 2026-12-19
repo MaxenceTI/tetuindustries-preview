@@ -210,7 +210,7 @@
   function ligneHtml(l) {
     var k = esc(cle(l)), titre, sous, vignette, lien;
     if (l.type === 'coffret') {
-      var sep = 3 * CS.formats[l.format].prix, eco = sep - CS.coffret[l.format];
+      var sep = 3 * CS.formats[l.format].prix, eco = sep - CS.coffret[l.format] - CS.boites[l.boite].plus;
       titre = 'Coffret de trois'; lien = 'coffret.html';
       vignette = miniCoffret(l);
       sous = '<ul class="ligne__contenu">' + l.bougies.map(function (id) { var b = CS.parId[id]; return '<li><i style="background:' + b.couleur + '"></i>' + esc(b.nom) + '</li>'; }).join('') + '</ul>' +
@@ -237,14 +237,14 @@
     var n = P.nombre();
     $$('[data-panier-n]').forEach(function (el) { el.textContent = n; el.classList.toggle('est-plein', n > 0); });
     $$('[data-ouvrir-panier]').forEach(function (el) { el.setAttribute('aria-label', 'Panier, ' + CS.pluriel(n, 'article', 'articles')); });
-    $('#panier-titre').textContent = etape === 'fin' ? 'Merci de votre visite' : 'Votre panier';
+    $('#panier-titre').textContent = etape === 'fin' ? 'Commande confirmée' : 'Votre panier';
 
     if (etape === 'fin') {
       zCadeau.hidden = true;
       zLignes.innerHTML = '<div class="tiroir__fin"><div class="tiroir__fin-bougie">' + D.bougie(CS.bougies[6], { taille: 220, allumee: true, cadre: 'serre', detail: false }) + '</div>' +
-        '<p class="cote">Fin du parcours</p><h3>La commande s’arrête ici.</h3>' +
-        '<p>Cire et Sel est une marque fictive, imaginée par le studio TETU Industries pour montrer ce que peut être une boutique d’artisan : un coffret à composer, un cadeau à préparer, des senteurs à choisir sans les sentir.</p>' +
-        '<p>Aucun paiement n’est demandé, aucune bougie ne sera coulée ni expédiée.</p>' +
+        '<p class="cote">C’est confirmé</p><h3>Merci, votre commande est enregistrée.</h3>' +
+        '<p>Vous recevez le récapitulatif par e-mail. Les bougies sont coulées à la commande et partent sous 48 heures.</p>' +
+        '<p class="cote">Démonstration&nbsp;: rien n’est réellement enregistré. Cire et Sel est une marque fictive imaginée par le studio TETU Industries.</p>' +
         '<div class="tiroir__fin-liens"><button type="button" class="btn btn--trait" data-retour-panier>Revenir au panier</button><a class="btn btn--plein" href="../../index.html">Découvrir le studio' + D.ic('fleche') + '</a></div></div>';
       zPied.innerHTML = ''; zPied.hidden = true;
       return;

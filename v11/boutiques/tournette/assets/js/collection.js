@@ -54,12 +54,12 @@
     if (!nb) {
       grille.innerHTML = '<div class="rien">' + T.dessin('bol') +
         '<h2 class="titre" style="font-size:1.7rem">Aucun atelier ne coche toutes ces cases.</h2>' +
-        '<p>Retirez un critère, à commencer par le jour : la plupart des ateliers ont lieu deux fois par semaine.</p>' +
+        '<p>Retirez un critère, à commencer par le jour : la plupart des ateliers ont lieu deux fois par semaine.</p>' +
         '<button type="button" class="btn btn--clair" data-effacer-2>Effacer les filtres</button></div>';
     } else {
       grille.innerHTML = liste.map(function (x) { return T.carte(x.a, { jours: f.jour }); }).join('') +
         '<article class="carte carte--offrir"><div aria-hidden="true">' + bonVitrine + '</div>' +
-        '<div><h3><a href="bon-cadeau.html">Vous hésitez ? Offrez le choix.</a></h3>' +
+        '<div><h3><a href="bon-cadeau.html">Vous hésitez ? Offrez le choix.</a></h3>' +
         '<p>Un bon cadeau du montant que vous voulez, valable douze mois sur tous les ateliers.</p>' +
         '<span class="lien">Composer un bon' + T.picto('fleche') + '</span></div></article>';
       if (anime) $$('.carte', grille).forEach(function (c, i) { c.classList.add('entre'); c.style.setProperty('--retard', (i * 0.05) + 's'); });

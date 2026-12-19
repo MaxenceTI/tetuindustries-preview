@@ -65,11 +65,11 @@
     /* 1. texte */
     var champs = '<div class="champs">' + T.champs.map(champHtml).join('') + '</div>';
     if (etat.type === 'lieu') {
-      champs += '<p class="aide">Nord et est en positif, sud et ouest en négatif. Ou partez d’une ville :</p><div class="villes" role="group" aria-label="Remplir les coordonnées avec une ville">' +
+      champs += '<p class="aide">Nord et est en positif, sud et ouest en négatif. Ou partez d’une ville :</p><div class="villes" role="group" aria-label="Remplir les coordonnées avec une ville">' +
         PT.VILLES.map(function (v, i) { return '<button type="button" data-ville="' + i + '">' + esc(v[0]) + '</button>'; }).join('') + '</div>';
     }
     if (etat.type === 'naissance') champs += '<p class="aide" data-aide-echelle></p>';
-    if (etat.type === 'ciel') champs += '<p class="aide">Changez la date, l’heure ou le lieu : le ciel se recompose. La même saisie redonne toujours le même ciel.</p>';
+    if (etat.type === 'ciel') champs += '<p class="aide">Changez la date, l’heure ou le lieu : le ciel se recompose. La même saisie redonne toujours le même ciel.</p>';
     h += groupe('01', 'Votre texte', champs);
     /* 2. mise en page */
     h += groupe('02', 'Mise en page', '<div class="choix choix--3 mise">' + T.mises.map(function (m) {
@@ -105,10 +105,10 @@
   function messageLong(cle) {
     var mise = PT.TYPES[etat.type].mises.filter(function (m) { return m.id === etat.mise; })[0].nom;
     if (cle === 'prenom') return '« ' + val('prenom') + ' » est long pour la mise en page ' + mise + ' : il sera composé en plus petit corps.';
-    if (cle === 'titre') return 'Cette phrase est longue : elle sera composée en plus petit corps pour tenir sur une ligne.';
+    if (cle === 'titre') return 'Cette phrase est longue : elle sera composée en plus petit corps pour tenir sur une ligne.';
     if (cle === 'prenoms') return 'Ces prénoms sont nombreux ou longs pour la mise en page ' + mise + ' : le corps est réduit pour tenir dans la feuille.';
-    if (cle === 'nom') return 'Ce nom de lieu est long : il sera composé en plus petit corps.';
-    return 'Cette légende est longue : elle sera composée en petit corps.';
+    if (cle === 'nom') return 'Ce nom de lieu est long : il sera composé en plus petit corps.';
+    return 'Cette légende est longue : elle sera composée en petit corps.';
   }
   function manques() {
     var m = [], v = etat.v[etat.type], d = /^\d{4}-\d{2}-\d{2}$/;
@@ -118,7 +118,7 @@
       var t = parseFloat(String(v.taille).replace(',', '.'));
       if (etat.mise === 'toise' && !(t >= 25 && t <= 65)) m.push(['taille', 'Indiquez une taille entre 25 et 65 cm.']);
     } else if (etat.type === 'ciel') {
-      if (!d.test(v.date || '')) m.push(['date', 'Indiquez la date : c’est elle qui compose le ciel.']);
+      if (!d.test(v.date || '')) m.push(['date', 'Indiquez la date : c’est elle qui compose le ciel.']);
     } else if (etat.type === 'famille') {
       if (!String(v.prenoms || '').split('|').filter(function (s) { return s.trim(); }).length) m.push(['prenoms', 'Indiquez au moins un prénom.']);
     } else {
@@ -154,7 +154,7 @@
     $('[data-accroche]').textContent = m.accroche;
     var note = $('[data-note]');
     if (etat.type === 'ciel') { note.hidden = false; note.textContent = 'Le ciel est une composition décorative, tirée de votre date, de l’heure et du lieu. Ce n’est pas un relevé astronomique. La phase de la Lune, elle, est calculée' + (res.info.lune ? ' : ' + res.info.lune.toLowerCase() + '.' : '.'); }
-    else if (etat.type === 'lieu' && etat.mise === 'relief') { note.hidden = false; note.textContent = 'Le relief est une composition décorative, tirée de vos coordonnées : il ne reproduit pas la topographie du lieu.'; }
+    else if (etat.type === 'lieu' && etat.mise === 'relief') { note.hidden = false; note.textContent = 'Le relief est une composition décorative, tirée de vos coordonnées : il ne reproduit pas la topographie du lieu.'; }
     else note.hidden = true;
     var prix = PT.prix(etat);
     $('[data-prix]').textContent = PT.euro(prix);
@@ -189,7 +189,7 @@
     if (aideF) {
       if (res.info.echelle && res.info.echelle > 1) aideF.textContent = 'En ' + f.court + ', la toise est imprimée à l’échelle 1:' + res.info.echelle + '. Choisissez 50 × 70 ou 70 × 100 pour la voir à taille réelle.';
       else if (res.info.echelle === 1) aideF.textContent = 'À ce format, la toise est imprimée à taille réelle, échelle 1:1.';
-      else aideF.textContent = 'La composition s’adapte à chaque format : mêmes proportions, mêmes marges.';
+      else aideF.textContent = 'La composition s’adapte à chaque format : mêmes proportions, mêmes marges.';
     }
 
     /* devis */
@@ -197,7 +197,7 @@
     $('[data-devis]', form).innerHTML = '<div><dt>' + esc(m.nom) + ', ' + esc(f.nom) + '</dt><dd>' + PT.euro(f.prix + T.supplement) + '</dd></div>' +
       '<div><dt>' + esc(c.nom) + '</dt><dd>' + (c.larg ? PT.euro(c.prix[f.id]) : 'Inclus') + '</dd></div>';
     $('[data-total]', form).textContent = PT.euro(prix);
-    $('[data-delai]', form).innerHTML = '<span><b>Atelier : ' + jours + ' jours ouvrés.</b> ' + (c.larg ? 'Tirage puis montage du cadre à la main.' : 'Tirage, massicot, contrôle.') + '</span><span>Expédition estimée le <b>' + PT.expedition(jours) + '</b>.</span>';
+    $('[data-delai]', form).innerHTML = '<span><b>Atelier : ' + jours + ' jours ouvrés.</b> ' + (c.larg ? 'Tirage puis montage du cadre à la main.' : 'Tirage, massicot, contrôle.') + '</span><span>Expédition estimée le <b>' + PT.expedition(jours) + '</b>.</span>';
 
     /* miniatures des mises en page, un peu différées */
     clearTimeout(minuterieMini);

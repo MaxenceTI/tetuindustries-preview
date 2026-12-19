@@ -146,8 +146,8 @@
     if (!tiroir) return;
     var corps = $('[data-panier-corps]', tiroir), pied = $('[data-panier-pied]', tiroir);
     if (commande) {
-      corps.innerHTML = '<div class="vide" role="status"><p class="mono">Démonstration</p><p class="vide__titre">Aucune commande n’est enregistrée.</p>'
-        + '<p>Faufil est une marque fictive : aucun paiement n’est demandé, aucun fichier n’est envoyé. Pour montrer la suite, vos patrons ont été ajoutés à la bibliothèque de démonstration.</p>'
+      corps.innerHTML = '<div class="vide" role="status"><p class="mono">C’est confirmé</p><p class="vide__titre">Merci, votre commande est enregistrée.</p>'
+        + '<p>Vos patrons sont déjà dans votre bibliothèque, prêts à télécharger autant de fois que vous voulez. Démonstration : rien n’est réellement enregistré, aucun paiement n’est demandé.</p>'
         + '<a class="btn" href="mes-patrons.html">Ouvrir mes patrons</a></div>';
       pied.innerHTML = ''; pied.hidden = true; return;
     }
@@ -161,17 +161,16 @@
       var p = FF.patron(l.id), o = l.choix || {};
       h += '<li class="ligne"><a class="ligne__vis t-' + p.teinte + '" href="produit.html?p=' + p.id + '" aria-label="' + esc(p.genre + ' ' + p.nom) + '">' + FF.plat(p, o) + '</a>'
         + '<div class="ligne__txt"><p class="ligne__nom"><a href="produit.html?p=' + p.id + '">' + esc(p.genre + ' ' + p.nom) + '</a></p>'
-        + '<p class="ligne__var">Patron PDF, tailles 34 à 52<br>Format préféré : ' + esc(FF.format(l.format).nom) + '</p>'
+        + '<p class="ligne__var">Patron PDF, tailles 34 à 52<br>Format préféré : ' + esc(FF.format(l.format).nom) + '</p>'
         + '<button type="button" class="ligne__ret" data-retirer="' + i + '">Retirer</button></div>'
         + '<p class="ligne__prix">' + FF.euros(p.prix) + '</p></li>';
     });
     corps.innerHTML = h + '</ul>';
     pied.hidden = false;
     pied.innerHTML = '<dl class="comptes"><div><dt>Sous-total</dt><dd>' + FF.euros(total()) + '</dd></div>'
-      + '<div><dt>Livraison</dt><dd>Aucune : fichiers reçus tout de suite</dd></div>'
+      + '<div><dt>Livraison</dt><dd>Aucune : fichiers reçus tout de suite</dd></div>'
       + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + FF.euros(total()) + '</dd></div></dl>'
-      + '<button type="button" class="btn btn--large" data-commander>Commander</button>'
-      + '<p class="tiroir__note">Démonstration : aucune commande n’est enregistrée.</p>';
+      + '<button type="button" class="btn btn--large" data-commander>Commander</button>';
   }
   function surClic(e) {
     var b = e.target.closest ? e.target.closest('button') : null;

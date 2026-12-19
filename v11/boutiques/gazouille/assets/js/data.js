@@ -37,7 +37,7 @@
 
   var products = [
     {
-      handle: 'framboise', type: 'flavor', name: 'Framboise–Hibiscus', short: 'Framboise',
+      handle: 'framboise', type: 'flavor', name: 'Framboise-Hibiscus', short: 'Framboise',
       color: '#FF5C8D', accent: '#FFD6E3', photoBg: '#F13B76',
       tagline: 'Acidulé et floral, d’un rose profond 100 % naturel.',
       notes: ['Acidulé', 'Floral', 'Rose profond'],
@@ -51,7 +51,7 @@
       highlight: 'Le chouchou de la bande'
     },
     {
-      handle: 'yuzu', type: 'flavor', name: 'Yuzu–Gingembre', short: 'Yuzu',
+      handle: 'yuzu', type: 'flavor', name: 'Yuzu-Gingembre', short: 'Yuzu',
       color: '#FFD23F', accent: '#FFF3B8', photoBg: '#F8C20A',
       tagline: 'Zesté et piquant, avec une pointe de chaleur en fin de gorgée.',
       notes: ['Zesté', 'Piquant', 'Avec un trait de maté'],
@@ -65,7 +65,7 @@
       highlight: 'Le réveil en canette'
     },
     {
-      handle: 'concombre', type: 'flavor', name: 'Concombre–Menthe', short: 'Concombre',
+      handle: 'concombre', type: 'flavor', name: 'Concombre-Menthe', short: 'Concombre',
       color: '#3DDC97', accent: '#C9F7E2', photoBg: '#9ADBB3',
       tagline: 'Le plus désaltérant de la bande, frais comme un matin d’été.',
       notes: ['Frais', 'Herbacé', 'Ultra désaltérant'],
@@ -79,7 +79,7 @@
       highlight: 'Le plus désaltérant'
     },
     {
-      handle: 'myrtille', type: 'flavor', name: 'Myrtille–Lavande', short: 'Myrtille',
+      handle: 'myrtille', type: 'flavor', name: 'Myrtille-Lavande', short: 'Myrtille',
       color: '#8A7BFF', accent: '#D9D4FF', photoBg: '#7833CE',
       tagline: 'Fruité et doux, avec une touche de lavande de Provence.',
       notes: ['Fruité', 'Doux', 'Lavande de Provence'],
@@ -98,24 +98,24 @@
       color: '#FFD23F', accent: '#FFF3B8', photoBg: '#F9EAD5',
       tagline: 'Deux canettes de chaque goût pour trouver ton préféré, sans t’engager.',
       notes: ['8 canettes', '4 goûts', 'Idéal pour tester'],
-      description: 'Le meilleur moyen de rencontrer toute la bande : 2 Framboise–Hibiscus, 2 Yuzu–Gingembre, 2 Concombre–Menthe et 2 Myrtille–Lavande. Ensuite, tu sauras quoi mettre dans ta box.',
+      description: 'Le meilleur moyen de rencontrer toute la bande : 2 Framboise-Hibiscus, 2 Yuzu-Gingembre, 2 Concombre-Menthe et 2 Myrtille-Lavande. Ensuite, tu sauras quoi mettre dans ta box.',
       image: 'bundle',
       sugar: 4, kcal: 19, caffeine: 30, popularity: 95, added: '2025-03-01',
-      ingredients: 'Contient les 4 goûts de la gamme. Seule Yuzu–Gingembre contient de la caféine (maté, 30 mg par canette). Détail des ingrédients sur chaque fiche goût.',
+      ingredients: 'Contient les 4 goûts de la gamme. Seule Yuzu-Gingembre contient de la caféine (maté, 30 mg par canette). Détail des ingrédients sur chaque fiche goût.',
       nutrition: nutrition(18, 4, 4.2),
-      packs: [{ id: 'p8', label: '8 canettes', cans: 8, price: 2400 }],
+      packs: [{ id: 'p8', label: '8 canettes', cans: 8, price: 1900 }],
       subscription: false,
       highlight: 'Pas sûr ? Commence ici'
     },
     {
       handle: 'box', type: 'box', name: 'Box à composer', short: 'Box',
       color: '#3DDC97', accent: '#FFF6E9', photoBg: '#F9EAD5',
-      tagline: 'Ton mix, tes règles. 12 ou 24 canettes, –15 % en abonnement.',
-      notes: ['12 ou 24 canettes', 'Mix libre', '–15 % en abonnement'],
+      tagline: 'Ton mix, tes règles. 12 ou 24 canettes, -15 % en abonnement.',
+      notes: ['12 ou 24 canettes', 'Mix libre', '-15 % en abonnement'],
       description: 'Choisis canette par canette. Tout framboise ? Moitié yuzu, moitié concombre ? Personne ne juge. La box se ferme quand elle est pleine.',
       image: 'bundle',
       sugar: 4, kcal: 19, caffeine: 30, popularity: 93, added: '2025-09-01',
-      ingredients: 'Selon ton mix. Seule Yuzu–Gingembre contient de la caféine (maté, 30 mg par canette).',
+      ingredients: 'Selon ton mix. Seule Yuzu-Gingembre contient de la caféine (maté, 30 mg par canette).',
       nutrition: nutrition(18, 4, 4.2),
       packs: [
         { id: 'b12', label: 'Box 12', cans: 12, price: 2790 },
@@ -126,14 +126,11 @@
     }
   ];
 
-  var reviews = [];
-
   window.GZ = {
     products: products,
     flavors: products.filter(function (p) { return p.type === 'flavor'; }),
-    reviews: reviews,
     get: function (h) { for (var i = 0; i < products.length; i++) if (products[i].handle === h) return products[i]; return null; },
-    canPrice: 250,          // prix de référence à l'unité
+    canPrice: 1490 / 6,     // prix à la canette dans le plus petit pack vendu (pack 6, 14,90 €), sert de référence au comparatif
     subDiscount: 0.15,
     freeShipping: 3900,
     mysteryTier: 5500,

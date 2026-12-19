@@ -31,7 +31,7 @@ window.FF = (function () {
 
   var NIVEAUX = {
     debutant:      { nom: 'Débutant',      crans: 1, txt: 'Coutures droites, peu de pièces, aucun montage délicat.' },
-    intermediaire: { nom: 'Intermédiaire', crans: 2, txt: 'Un col, des manches ou une fermeture : une technique nouvelle par patron.' },
+    intermediaire: { nom: 'Intermédiaire', crans: 2, txt: 'Un col, des manches ou une fermeture : une technique nouvelle par patron.' },
     confirme:      { nom: 'Confirmé',      crans: 3, txt: 'Pièces nombreuses, entoilage, finitions tailleur.' }
   };
   var ORDRE_NIVEAUX = ['debutant', 'intermediaire', 'confirme'];
@@ -90,7 +90,7 @@ window.FF = (function () {
         { t: 'Monter l’empiècement', d: 'Prenez le dos en sandwich entre les deux empiècements, formez le pli creux au cran, piquez puis rabattez.', ill: 'fronces' },
         { t: 'Assembler les épaules', d: 'Piquez les devants sur l’empiècement extérieur, puis fermez l’intérieur à la méthode du rouleau.', ill: 'epaules' },
         { t: 'Poser le col', d: 'Assemblez le col, retournez, surpiquez. Glissez-le entre les deux pieds de col, puis montez l’ensemble sur l’encolure.', ill: 'col' },
-        { t: 'Monter les manches', d: 'Manches posées à plat, cran simple devant, cran double dos. Sans manches : posez le biais sur les emmanchures.', ill: 'manche', si: 'Selon la version' },
+        { t: 'Monter les manches', d: 'Manches posées à plat, cran simple devant, cran double dos. Sans manches : posez le biais sur les emmanchures.', ill: 'manche', si: 'Selon la version' },
         { t: 'Fermer les côtés', d: 'D’une seule couture, du poignet jusqu’à l’ourlet. Finissez en couture anglaise ou au point zigzag.', ill: 'cotes' },
         { t: 'Ourlet, boutons et boutonnières', d: 'Ourlet roulotté de 7 mm. Tracez les boutonnières avec le gabarit fourni, cousez les boutons en face.', ill: 'boutons' }
       ]
@@ -131,7 +131,7 @@ window.FF = (function () {
         { t: 'Couper et marquer les pinces', d: 'Reportez les pinces au fil de bâti ou à la craie, pointe comprise. Marquez le milieu devant d’un cran.', ill: 'couper' },
         { t: 'Piquer les pinces', d: 'Du bord vers la pointe, en finissant sur deux points dans le vide. Couchez-les vers le bas au fer.', ill: 'pinces' },
         { t: 'Épaules et parementure', d: 'Assemblez les épaules du corsage puis celles de la parementure. Posez-la sur l’encolure, crantez le V, sous-piquez.', ill: 'epaules' },
-        { t: 'Manches ou biais', d: 'Montez les manches à plat, embu réparti entre les crans. Sans manches : biais rabattu à l’intérieur.', ill: 'manche', si: 'Selon la version' },
+        { t: 'Manches ou biais', d: 'Montez les manches à plat, embu réparti entre les crans. Sans manches : biais rabattu à l’intérieur.', ill: 'manche', si: 'Selon la version' },
         { t: 'Poches et côtés de la jupe', d: 'Cousez un sac de poche sur chaque côté, au repère. Fermez les côtés en contournant les poches.', ill: 'poche' },
         { t: 'Froncer la jupe', d: 'Deux fils de fronces à 5 et 12 mm. Répartissez entre les crans, épinglez sur le corsage et piquez côté fronces.', ill: 'fronces' },
         { t: 'Poser la fermeture invisible', d: 'Au pied spécial, du haut vers le bas, de chaque côté. Fermez ensuite le milieu dos jusqu’à l’ourlet.', ill: 'zip' },
@@ -140,8 +140,8 @@ window.FF = (function () {
     },
     {
       id: 'traboule', nom: 'Traboule', genre: 'Top', type: 'hauts', niveau: 'debutant', prix: 9, teinte: 'paille',
-      accroche: 'Le premier haut à coudre : quatre pièces, une après-midi.',
-      txt: 'Un top droit à encolure ronde, fendu sur les côtés. Les parementures remplacent le biais : aucune finition délicate. Court ou en tunique, avec des manches courtes ou sans.',
+      accroche: 'Le premier haut à coudre : quatre pièces, une après-midi.',
+      txt: 'Un top droit à encolure ronde, fendu sur les côtés. Les parementures remplacent le biais : aucune finition délicate. Court ou en tunique, avec des manches courtes ou sans.',
       version: '1.4', maj: '9 septembre 2026', note: 'Livret refait, schémas plus grands.',
       pages: 18, planches: 1, poids: '3,2 Mo',
       axes: { long: ['Top', 'Tunique'], manches: ['Manches courtes', 'Sans manches'] },
@@ -170,7 +170,7 @@ window.FF = (function () {
         { t: 'Entoiler les parementures', d: 'Thermocollez puis surfilez le bord extérieur des deux parementures.', ill: 'thermo' },
         { t: 'Assembler les épaules', d: 'Endroit contre endroit, à 1 cm. Ouvrez les coutures au fer. Faites de même pour les parementures.', ill: 'epaules' },
         { t: 'Finir l’encolure', d: 'Posez la parementure sur l’encolure, piquez, crantez l’arrondi, retournez et sous-piquez.', ill: 'col' },
-        { t: 'Manches ou biais', d: 'Manches courtes posées à plat sur l’emmanchure ouverte. Sans manches : biais rabattu.', ill: 'manche', si: 'Selon la version' },
+        { t: 'Manches ou biais', d: 'Manches courtes posées à plat sur l’emmanchure ouverte. Sans manches : biais rabattu.', ill: 'manche', si: 'Selon la version' },
         { t: 'Fermer les côtés', d: 'Piquez jusqu’au repère de fente, ouvrez au fer, puis surpiquez le tour de la fente.', ill: 'cotes' },
         { t: 'Ourlets', d: 'Ourlet double de 1,5 cm en bas et aux manches. Un dernier coup de fer, c’est fini.', ill: 'ourlet' }
       ]
@@ -244,11 +244,11 @@ window.FF = (function () {
       },
       etapes: [
         { t: 'Couper dans le droit-fil', d: 'Sur un tissu fluide, coupez à plat et en une épaisseur si besoin. Marquez les crans de fronces.', ill: 'couper' },
-        { t: 'Entoiler les empiècements', d: 'Un seul jeu d’empiècements est thermocollé : celui qui sera à l’extérieur.', ill: 'thermo' },
+        { t: 'Entoiler les empiècements', d: 'Un seul jeu d’empiècements est thermocollé : celui qui sera à l’extérieur.', ill: 'thermo' },
         { t: 'Froncer devant et dos', d: 'Deux fils de fronces entre les crans. Tirez, répartissez, fixez autour d’une épingle.', ill: 'fronces' },
         { t: 'Monter les empiècements', d: 'Le corps froncé pris entre l’empiècement et sa doublure. Piquez côté fronces, retournez, surpiquez.', ill: 'epaules' },
         { t: 'Goutte et encolure', d: 'Formez la goutte du dos, puis posez le biais d’encolure en le prolongeant en bride.', ill: 'col' },
-        { t: 'Manches ou biais', d: 'Froncez la tête et le bas de manche, montez le poignet, puis la manche. Sans manches : biais.', ill: 'manche', si: 'Selon la version' },
+        { t: 'Manches ou biais', d: 'Froncez la tête et le bas de manche, montez le poignet, puis la manche. Sans manches : biais.', ill: 'manche', si: 'Selon la version' },
         { t: 'Côtés et ourlet', d: 'Coutures anglaises sur les côtés, ourlet roulotté de 7 mm.', ill: 'ourlet' },
         { t: 'Bouton', d: 'Cousez le bouton en face de la bride. Repassez les fronces à la vapeur, sans appuyer.', ill: 'boutons' }
       ]
@@ -291,7 +291,7 @@ window.FF = (function () {
     {
       id: 'fourviere', nom: 'Fourvière', genre: 'Veste', type: 'vestes', niveau: 'confirme', prix: 18, teinte: 'eau',
       accroche: 'La veste de travail non doublée, trois poches, coutures rabattues.',
-      txt: 'Un classique d’atelier : col rabattu, trois poches plaquées, coutures rabattues et propres à l’intérieur. La version longue devient surchemise, la version sans manches un gilet de travail.',
+      txt: 'Un classique d’atelier : col rabattu, trois poches plaquées, coutures rabattues et propres à l’intérieur. La version longue devient surchemise, la version sans manches un gilet de travail.',
       version: '1.1', maj: '12 novembre 2026', note: 'Parementure élargie, repères de poches corrigés.',
       pages: 52, planches: 3, poids: '8,6 Mo',
       axes: { long: ['Veste', 'Surchemise longue'], manches: ['Manches longues', 'Gilet sans manches'] },
@@ -325,7 +325,7 @@ window.FF = (function () {
         { t: 'Poser les trois poches', d: 'Avant tout assemblage, à plat. Triangles de renfort aux angles des poches basses.', ill: 'poche' },
         { t: 'Épaules en couture rabattue', d: 'Piquez envers contre envers, recoupez une marge, repliez l’autre par-dessus et surpiquez.', ill: 'epaules' },
         { t: 'Col et parementures', d: 'Le col pris entre le devant et la parementure. Crantez, retournez, roulez la couture vers le dessous.', ill: 'col' },
-        { t: 'Manches', d: 'Montées à plat en couture rabattue, puis côtés et dessous de manche d’une traite. Version gilet : biais.', ill: 'manche', si: 'Selon la version' },
+        { t: 'Manches', d: 'Montées à plat en couture rabattue, puis côtés et dessous de manche d’une traite. Version gilet : biais.', ill: 'manche', si: 'Selon la version' },
         { t: 'Côtés', d: 'Du bas de manche à l’ourlet, couture rabattue vers le dos.', ill: 'cotes' },
         { t: 'Ourlets', d: 'Ourlet de 3 cm pris dans la parementure, surpiqué à 2,5 cm.', ill: 'ourlet' },
         { t: 'Boutons et boutonnières', d: 'Boutonnières horizontales, renforcées. Boutons cousus avec une tige.', ill: 'boutons' }
@@ -459,7 +459,7 @@ window.FF = (function () {
 
   /* ---------- Formats de texte ---------- */
   function metres(m) { return m.toFixed(2).replace('.', ',') + ' m'; }
-  function euros(n) { return (n % 1 ? n.toFixed(2).replace('.', ',') : String(n)) + ' €'; }
+  function euros(n) { return (n % 1 ? n.toFixed(2).replace('.', ',') : String(n)) + ' €'; }
   function heures(h) { return h % 1 ? Math.floor(h) + ' h 30' : h + ' h'; }
   function nomVersion(p, o) {
     var s = p.axes.long[o.long ? 1 : 0];

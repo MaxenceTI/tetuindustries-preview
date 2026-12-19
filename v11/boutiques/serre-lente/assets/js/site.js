@@ -167,7 +167,7 @@
       + '<div><dt>Livraison protégée</dt><dd>' + (offert ? 'Offerte' : SL.euros(port)) + '</dd></div>'
       + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + SL.euros(st + port) + '</dd></div></dl>'
       + '<button type="button" class="btn btn--prune btn--large" data-commander>Commander</button>'
-      + '<p class="tiroir__note" data-note-commande hidden>Démonstration&nbsp;: aucune commande n’est enregistrée. Serre Lente est une marque fictive.</p>';
+      + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Vous recevez le récapitulatif par e-mail, puis le numéro de suivi au départ du colis. Démonstration&nbsp;: rien n’est réellement enregistré.</p>';
   }
   function surClic(e) {
     var b = e.target.closest ? e.target.closest('button') : null;

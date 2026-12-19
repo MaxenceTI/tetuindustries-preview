@@ -139,12 +139,12 @@
         '<button type="button" data-qte="' + i + '" data-pas="1" aria-label="Ajouter ' + (a.unite === 'personne' ? 'un participant' : 'un ' + a.unite) + ', ' + a.nom + '"' + (l.qte >= max ? ' disabled' : '') + '>' + T.picto('plus') + '</button>' +
       '</span><span class="mini-pas__u">' + (l.qte > 1 ? a.unites : a.unite) + '</span></span>' +
       '<span class="ligne__prix">' + T.euros(T.panier.prixLigne(l)) + '</span></div>' +
-      '<button type="button" class="ligne__retirer" data-retirer="' + i + '" aria-label="Retirer du panier : ' + a.nom + ', ' + T.quand(a, l.date, l.h) + '">Retirer</button>' +
+      '<button type="button" class="ligne__retirer" data-retirer="' + i + '" aria-label="Retirer du panier : ' + a.nom + ', ' + T.quand(a, l.date, l.h) + '">Retirer</button>' +
       '</div></li>';
   }
   function ligneBon(l, i) {
     var a = l.mode === 'atelier' ? T.atelier(l.atelier) : null;
-    var titre = a ? 'Bon cadeau : ' + a.nom : 'Bon cadeau de ' + T.euros(l.montant);
+    var titre = a ? 'Bon cadeau : ' + a.nom : 'Bon cadeau de ' + T.euros(l.montant);
     var envoi = l.canal === 'email'
       ? 'Envoi par e-mail le ' + T.dateSimple(T.date(l.envoi), true)
       : 'À imprimer chez vous, disponible tout de suite';
@@ -154,7 +154,7 @@
       '<p class="ligne__quand">Pour ' + T.propre(l.pour) + ', de la part de ' + T.propre(l.de) + '</p>' +
       '<p class="ligne__info">' + (a ? l.places + ' ' + (l.places > 1 ? a.unites : a.unite) + '. ' : '') + envoi + '. Motif ' + THEMES[l.theme] + '.</p>' +
       '<div class="ligne__bas"><span class="ligne__info">Valable 12 mois</span><span class="ligne__prix">' + T.euros(T.panier.prixLigne(l)) + '</span></div>' +
-      '<button type="button" class="ligne__retirer" data-retirer="' + i + '" aria-label="Retirer du panier : ' + titre + ' pour ' + T.propre(l.pour) + '">Retirer</button>' +
+      '<button type="button" class="ligne__retirer" data-retirer="' + i + '" aria-label="Retirer du panier : ' + titre + ' pour ' + T.propre(l.pour) + '">Retirer</button>' +
       '</div></li>';
   }
   function rendrePanier() {
@@ -192,7 +192,7 @@
     if (!e.target.closest('[data-valider]')) return;
     var fin = $('[data-fin]', pied);
     fin.hidden = false;
-    fin.textContent = 'Tournette est une marque fictive : aucune réservation n’est enregistrée, aucun paiement n’est demandé. Votre panier reste en place le temps de votre visite.';
+    fin.textContent = 'Réservation confirmée. Vous recevez le récapitulatif par e-mail, avec le jour, l’heure et l’adresse de l’atelier. Démonstration : rien n’est réellement enregistré.';
   });
   var premierRendu = true;
   doc.addEventListener('trn:panier', function () {

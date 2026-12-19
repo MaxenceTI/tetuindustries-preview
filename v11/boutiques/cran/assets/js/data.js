@@ -155,8 +155,8 @@ CRAN.products = [
     img: null, typo: true, units: 3, unitLabel: 'la paire',
     alt: '',
     colors: ['NOIR'], photoColor: null,
-    sizes: ['39–42', '43–46'],
-    stock: { '39–42': 88, '43–46': 0 },
+    sizes: ['39-42', '43-46'],
+    stock: { '39-42': 88, '43-46': 0 },
     short: 'Lot de 3 paires en coton peigné, côtes hautes, pied bouclette. Trois paires noires, zéro tri le dimanche.',
     model: 'Lot de 3 paires identiques',
     fit: 'normal', kind: 'socks',
@@ -167,7 +167,7 @@ CRAN.products = [
     acc: {
       details: '<ul><li>3 paires identiques, noir</li><li>Tige haute côtelée 1×1, 22 cm</li><li>Semelle bouclette renforcée talon et pointe</li></ul>',
       matiere: '<p>80 % coton peigné, 18 % polyamide, 2 % élasthanne. Tricoté à Barcelos (Portugal). Lavage 40 °C.</p>',
-      taille: '<p>39–42 ou 43–46. Entre deux pointures, prends la plus grande.</p>'
+      taille: '<p>39-42 ou 43-46. Entre deux pointures, prends la plus grande.</p>'
     },
     cross: ['bonnet-chantier', 'tee-cran-04']
   }
@@ -195,6 +195,6 @@ CRAN.sizeGuides = {
   top: { cols: ['TAILLE', 'POITRINE ½', 'LONGUEUR', 'ÉPAULE'], rows: [['XS', 54, 67, 54], ['S', 57, 69, 56], ['M', 60, 71, 58], ['L', 63, 73, 60], ['XL', 66, 75, 62], ['XXL', 69, 77, 64]] },
   jacket: { cols: ['TAILLE', 'POITRINE ½', 'LONGUEUR', 'MANCHE'], rows: [['S', 59, 66, 62], ['M', 62, 68, 63], ['L', 65, 70, 64], ['XL', 68, 72, 65]] },
   pants: { cols: ['TAILLE', 'TOUR DE TAILLE', 'ENTREJAMBE', 'LARGEUR BAS'], rows: [['28', 74, 79, 24], ['30', 79, 80, 25], ['32', 84, 81, 26], ['34', 89, 82, 27], ['36', 94, 83, 28]] },
-  beanie: { cols: ['TAILLE', 'TOUR DE TÊTE', 'HAUTEUR', 'REVERS'], rows: [['TU', '54–61', 24, 7]] },
-  socks: { cols: ['TAILLE', 'POINTURE', 'LONG. PIED', 'TIGE'], rows: [['39–42', '39 à 42', '24–27', 22], ['43–46', '43 à 46', '27–30', 22]] }
+  beanie: { cols: ['TAILLE', 'TOUR DE TÊTE', 'HAUTEUR', 'REVERS'], rows: [['TU', '54-61', 24, 7]] },
+  socks: { cols: ['TAILLE', 'POINTURE', 'LONG. PIED', 'TIGE'], rows: [['39-42', '39 à 42', '24-27', 22], ['43-46', '43 à 46', '27-30', 22]] }
 };

@@ -98,22 +98,22 @@
   var buyHTML =
     '<nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="collection.html">Tous nos goûts</a></li><li aria-current="page">' + esc(p.name) + '</li></ol></nav>' +
     '<span class="sticker sticker--tag">' + esc(p.highlight) + '</span>' +
-    '<h1 class="pdp__title">' + esc(p.name).replace('–', '<span class="dash">–</span>') + '</h1>' +
+    '<h1 class="pdp__title">' + esc(p.name) + '</h1>' +
     '<p class="pdp__tag">' + esc(p.tagline) + '</p>' +
     '<ul class="pdp__notes">' + p.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
     (isBox
-      ? '<p class="pdp__desc">' + esc(p.description) + '</p><p class="pdp__price-line"><span class="pdp__price">dès ' + A.moneyFixed(2790) + '</span><span class="pdp__unit">soit 2,33 €/canette · TVA incluse</span></p>' +
+      ? '<p class="pdp__desc">' + esc(p.description) + '</p><p class="pdp__price-line"><span class="pdp__price">dès ' + A.moneyFixed(2790) + '</span><span class="pdp__unit">soit 2,33 €/canette · TVA incluse</span></p>' +
         '<a class="btn btn--lg btn--block btn--ink" href="#composer-section">Composer ma box' + A.icon('arrow', 'ico--down') + '</a>'
       : '<div class="pdp__price-line" aria-live="polite"><s class="pdp__was" data-was hidden></s><span class="pdp__price" data-price></span><span class="pdp__unit" data-unit></span></div>' +
         (p.subscription ? '<div class="toggle toggle--pdp" role="radiogroup" aria-label="Mode d’achat"><input class="sr-only" type="radio" name="mode" id="m-once" value="once" checked><label for="m-once">Achat unique</label>' +
-          '<input class="sr-only" type="radio" name="mode" id="m-sub" value="sub"><label for="m-sub">Abonnement <b>–15 %</b></label><span class="toggle__thumb" aria-hidden="true"></span></div>' +
+          '<input class="sr-only" type="radio" name="mode" id="m-sub" value="sub"><label for="m-sub">Abonnement <b>-15 %</b></label><span class="toggle__thumb" aria-hidden="true"></span></div>' +
           '<p class="sub-note" data-sub-note hidden>' + A.icon('repeat') + 'Livré toutes les 4 semaines. Pause, changement de goût ou annulation en 2 clics, sans frais.</p>' : '') +
         packsHTML() +
         '<div class="buy-row" id="buy-row"><div class="stepper stepper--lg" role="group" aria-label="Quantité"><button type="button" data-qty="-1" aria-label="Diminuer la quantité" disabled>' + A.icon('minus') + '</button>' +
         '<output id="qty" aria-live="polite">1</output><button type="button" data-qty="1" aria-label="Augmenter la quantité">' + A.icon('plus') + '</button></div>' +
         '<button type="button" class="btn btn--lg btn--ink btn--grow" id="atc" data-pdp-add><span data-atc-label>Ajouter au panier</span></button></div>') +
     '<ul class="assure">' +
-      '<li>' + A.icon('truck') + '<p><span data-delivery></span><br><span class="muted">Livraison 4,90 € · offerte dès 39 €</span></p></li>' +
+      '<li>' + A.icon('truck') + '<p><span data-delivery></span><br><span class="muted">Livraison 4,90 € · offerte dès 39 €</span></p></li>' +
       '<li>' + A.icon('return') + '<p><strong>Pas convaincu ? On rembourse le 1er pack.</strong><br><a class="link" href="#acc-livraison" data-open-returns>Voir les conditions de retour</a></p></li>' +
     '</ul>' +
     '<div class="accs">' + [
@@ -129,7 +129,7 @@
     return '<p>À conserver au frais et à l’abri de la lumière. Meilleure entre 4 et 6 °C · compte 2 h au frigo, ou 15 min au congélateur si l’apéro a commencé sans toi.</p><p>À consommer de préférence avant la date imprimée sous la canette (12 mois). Une fois ouverte, elle se boit dans la journée : les bulles n’attendent personne.</p><p><strong>Consigne :</strong> nos canettes sont en aluminium recyclé à 70 % et recyclables à l’infini. Pas encore de consigne pour les canettes en France : direction le bac jaune, sans les écraser, le tri optique les reconnaît mieux entières.</p>';
   }
   function commonLivraison() {
-    return '<p><strong>Livraison :</strong> 4,90 € en point relais ou à domicile, offerte dès 39 €. Commande passée avant 13 h un jour ouvré = expédiée le jour même, livrée le surlendemain.</p><p id="retours"><strong>Retours :</strong> pas convaincu ? On te rembourse ton premier pack, même entamé, dans les 30 jours. Écris-nous, on t’envoie une étiquette de retour prépayée.</p><p><strong>Abonnement :</strong> sans engagement. Tu changes de goût, décales ou annules en deux clics depuis ton compte, jusqu’à 3 jours avant l’envoi.</p>';
+    return '<p><strong>Livraison :</strong> 4,90 € en point relais ou à domicile, offerte dès 39 €. Commande passée avant 13 h un jour ouvré = expédiée le jour même, livrée le surlendemain.</p><p id="retours"><strong>Retours :</strong> pas convaincu ? On te rembourse ton premier pack, même entamé, dans les 30 jours. Écris-nous, on t’envoie une étiquette de retour prépayée.</p><p><strong>Abonnement :</strong> sans engagement. Tu changes de goût, décales ou annules en deux clics depuis ton compte, jusqu’à 3 jours avant l’envoi.</p>';
   }
 
 
@@ -153,7 +153,7 @@
     [[p.sugar + ' g', 'de sucre par canette'], [p.nutrition.kcal + ' kcal', 'pour 33 cl'], [p.caffeine ? p.caffeine + ' mg' : '0 mg', 'de caféine'], ['0', 'édulcorant, colorant ou conservateur']].map(function (f, i) {
       return '<div class="fact" data-reveal style="--i:' + i + '"><span class="fact__v">' + f[0] + '</span><span class="fact__l">' + f[1] + '</span></div>';
     }).join('') + '</div></section>' +
-    bandHTML(isFlavor ? [p.notes[0], p.notes[1], p.sugar + ' g de sucre', 'Zéro édulcorant', 'Canette 33 cl', 'Livré après-demain'] : ['4 goûts', '4 g de sucre max', 'Zéro édulcorant', 'Livré après-demain', '–15 % en abonnement']) +
+    bandHTML(isFlavor ? [p.notes[0], p.notes[1], p.sugar + ' g de sucre', 'Zéro édulcorant', 'Canette 33 cl', 'Livré après-demain'] : ['4 goûts', '4 g de sucre max', 'Zéro édulcorant', 'Livré après-demain', '-15 % en abonnement']) +
     '<section class="story container"><div class="story__text" data-reveal><p class="eyebrow">Ce qu’il y a dedans</p><h2 class="h2">' + (isFlavor ? 'Du vrai fruit, des plantes, des bulles. C’est tout.' : isBox ? 'Ton mix, tes règles.' : 'Les quatre, sans te prendre la tête.') + '</h2><p class="lead">' + esc(p.description) + '</p></div>' +
     mosaicHTML() + '</section>';
 
@@ -165,14 +165,8 @@
       return '<article class="xcard" data-card="' + f.handle + '" data-reveal style="--c:' + f.color + ';--pb:' + f.photoBg + '">' +
         '<a class="xcard__media card__media" href="produit.html?p=' + f.handle + '" tabindex="-1" aria-hidden="true">' + A.picture(f.image, { sizes: '160px', alt: '' }) + '</a>' +
         '<div class="xcard__body"><h3 class="xcard__title"><a href="produit.html?p=' + f.handle + '">' + esc(f.name) + '</a></h3><p class="muted">' + esc(f.notes.slice(0, 2).join(' · ')) + '</p>' +
-        '<p class="xcard__price">Pack 12 · ' + A.moneyFixed(2790) + ' <span class="muted">(2,33 €/canette)</span></p>' +
+        '<p class="xcard__price">Pack 12 · ' + A.moneyFixed(2790) + ' <span class="muted">(2,33 €/canette)</span></p>' +
         '<button type="button" class="btn btn--sm" data-add data-handle="' + f.handle + '" data-pack="p12" aria-label="Ajouter ' + esc(f.name) + ', Pack 12, en un clic">' + A.icon('plus') + 'Ajouter</button></div></article>';
-    }).join('') + '</div></section>';
-  var revs = GZ.reviews.filter(function (r) { return r.flavor === p.handle; }).concat(GZ.reviews.filter(function (r) { return r.flavor !== p.handle; })).slice(0, 3);
-  var reviewsHTML = '<section class="pdp-reviews container" aria-labelledby="rev-t"><div class="sec-head"><h2 class="h2" id="rev-t">Avis, exemples fictifs</h2><p class="muted">Rédigés pour cette démo, ils ne proviennent pas de vrais clients.</p></div><div class="pdp-reviews__grid">' +
-    revs.map(function (r, i) {
-      var f = GZ.get(r.flavor);
-      return '<figure class="review review--static" data-reveal style="--rot:' + [-1.5, 1, -0.8][i] + 'deg;--c:' + f.color + ';--i:' + i + '"><div class="review__stars" aria-label="Note d’exemple : 5 sur 5">★★★★★</div><blockquote>« ' + esc(r.text) + ' »</blockquote><figcaption><span class="review__name">' + esc(r.name) + '</span><span class="review__fav"><span class="dot" aria-hidden="true"></span>Fan de ' + esc(f.short) + '</span></figcaption></figure>';
     }).join('') + '</div></section>';
 
   /* ---------- barre d'achat collante (mobile) ---------- */

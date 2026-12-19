@@ -69,7 +69,7 @@
         var id = b.getAttribute('data-comparer'), i = choix.indexOf(id);
         if (i > -1) choix.splice(i, 1); else if (choix.length < MAX) choix.push(id);
         rendreChoix();
-        if (choix.length === MAX && i === -1) P.dire('Trois modèles sélectionnés : c’est le maximum.');
+        if (choix.length === MAX && i === -1) P.dire('Trois modèles sélectionnés : c’est le maximum.');
         return;
       }
       var r = e.target.closest('[data-retirer-choix]');

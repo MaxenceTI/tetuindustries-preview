@@ -227,16 +227,16 @@
     if (!tiroir) return;
     var corps = $('[data-panier-corps]', tiroir), pied = $('[data-panier-pied]', tiroir);
     if (commande) {
-      corps.innerHTML = '<div class="panier-vide" style="padding-top:28px"><p class="etq etq--vert">Démonstration</p>'
-        + '<p class="vide__titre">Aucune commande n’est enregistrée.</p>'
-        + '<p>Dans une vraie boutique, ' + (commande.ids.length > 1 ? 'ces ' + commande.ids.length + ' pièces partiraient' : 'cette pièce partirait') + ' en préparation et '
-        + (commande.ids.length > 1 ? 'passeraient' : 'passerait') + ' en « vendue » pour tout le monde.</p></div>'
+      corps.innerHTML = '<div class="panier-vide" style="padding-top:28px"><p class="etq etq--vert">C’est confirmé</p>'
+        + '<p class="vide__titre">Merci, votre commande est enregistrée.</p>'
+        + '<p>Vous recevez le récapitulatif par e-mail. ' + (commande.ids.length > 1 ? 'Ces ' + commande.ids.length + ' pièces partent' : 'Cette pièce part') + ' en préparation et '
+        + (commande.ids.length > 1 ? 'passent' : 'passe') + ' en « vendue » pour tout le monde.</p></div>'
         + '<ul>' + commande.ids.map(function (id) {
           var l = LR.lot(id);
           return '<li class="ligne ligne--perdue"><a class="ligne__vis" href="piece.html?p=' + id + '" tabindex="-1" aria-hidden="true">' + LR.visuel(l) + '</a>'
             + '<div><p class="ligne__nom"><a href="piece.html?p=' + id + '">' + l.nom + '</a></p>'
             + '<p class="ligne__meta"><span>Lot ' + l.lot + '</span><b>' + LR.euros(l.prix) + '</b></p>'
-            + '<div class="ligne__etat"><p><b>Vendue.</b> Elle apparaît barrée dans l’inventaire, comme la verrait le visiteur suivant.</p></div></div></li>';
+            + '<div class="ligne__etat"><p><b>Vendue.</b> Elle apparaît désormais barrée dans l’inventaire.</p></div></div></li>';
         }).join('') + '</ul>';
       pied.hidden = false;
       pied.innerHTML = '<dl class="comptes"><div class="comptes__total"><dt>Réglé</dt><dd>' + LR.euros(commande.total) + '</dd></div></dl>'
@@ -292,7 +292,6 @@
         + '<button type="button" class="btn btn--vert btn--large" data-commander>Confirmer et payer</button>'
       : '<p class="tiroir__note">Plus aucune pièce ne vous est réservée. Celles de la liste sont reparties en vente.</p>'
         + '<a class="btn btn--trait btn--large" href="collection.html">Retourner à l’inventaire</a>')
-      + '<p class="tiroir__note" data-note-commande hidden>Démonstration&nbsp;: aucune commande n’est enregistrée.</p>'
       + '<p style="text-align:center"><button type="button" class="rejouer" data-remettre>Remettre toutes les pièces en vente</button></p>';
   }
 
@@ -327,7 +326,7 @@
       var tr = portPanier(vifs), frais = mode === 'retrait' ? 0 : tr.prix;
       commande = { ids: vifs, total: LR.panier.total() + frais };
       LR.panier.vendre();
-      annoncer('Démonstration : aucune commande n’est enregistrée. Les pièces retenues passent en vendues.');
+      annoncer('Commande enregistrée. Les pièces retenues passent en vendues.');
       tiroir.focus();
     }
   }

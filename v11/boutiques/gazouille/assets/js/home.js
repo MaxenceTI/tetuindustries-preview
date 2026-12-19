@@ -94,7 +94,7 @@
   var cmp = $('#compare');
   if (cmp) {
     var cube = '<svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 3 44 13v20L24 43 4 33V13z" fill="#fff" stroke="#1B1446" stroke-width="3" stroke-linejoin="round"/><path d="M4 13l20 10 20-10M24 23v20" fill="none" stroke="#1B1446" stroke-width="3" stroke-linejoin="round"/><path d="M24 23 44 13v20L24 43z" fill="#E9E4F5"/><path d="M4 13l20 10v20L4 33z" fill="#F5F1FF"/><path d="M4 13l20 10 20-10M24 23v20M24 3 44 13v20L24 43 4 33V13z" fill="none" stroke="#1B1446" stroke-width="3" stroke-linejoin="round"/></svg>';
-    var piles = { gz: [[0, 0]], soda: [[-1.5, 0], [-0.5, 0], [0.5, 0], [1.5, 0], [-1, 1], [0, 1], [1, 1]] };
+    var piles = { gz: [[0, 0]], soda: [[-1.5, 0], [-0.5, 0], [0.5, 0], [1.5, 0], [-0.5, 1], [0.5, 1]] };
     $$('[data-jar]', cmp).forEach(function (jar) {
       var pile = piles[jar.dataset.jar];
       jar.innerHTML = pile.map(function (p, i) {
@@ -123,19 +123,5 @@
       var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { drop(); o.disconnect(); } }, { threshold: 0.3 });
       o.observe(cmp.querySelector('.compare__grid'));
     } else drop();
-  }
-
-  /* ---------- avis (exemples fictifs) en marquee lent ---------- */
-  var rv = $('#reviews-track');
-  if (rv) {
-    var cards = GZ.reviews.map(function (r, i) {
-      var f = GZ.get(r.flavor);
-      return '<figure class="review" style="--rot:' + [-2.5, 1.8, -1.2, 2.6, -1.8, 1.2, -2.2, 2][i] + 'deg;--c:' + f.color + '">' +
-        '<div class="review__stars" aria-label="Note d’exemple : 5 sur 5">' + '★★★★★' + '</div>' +
-        '<blockquote>« ' + esc(r.text) + ' »</blockquote>' +
-        '<figcaption><span class="review__name">' + esc(r.name) + '</span><span class="review__fav"><span class="dot" aria-hidden="true"></span>Fan de ' + esc(f.short) + '</span></figcaption></figure>';
-    }).join('');
-    rv.innerHTML = '<div class="marquee__group">' + cards + '</div><div class="marquee__group" aria-hidden="true">' + cards + '</div>';
-    $$('.marquee__group[aria-hidden] a, .marquee__group[aria-hidden] button', rv).forEach(function (x) { x.tabIndex = -1; });
   }
 })();

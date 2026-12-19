@@ -28,7 +28,7 @@
     $('#boutiques').innerHTML = SC.BOUTIQUES.map(function (b) {
       return choix('boutique', b.id, b.id === e.b, '<b>' + esc(b.nom) + '</b><small>' + esc(b.adresse) + ', ' + esc(b.ville) + '</small><small>' + b.lignes.map(function (l) { return esc(l[0]) + ' : ' + esc(l[1]); }).join('<br>') + '</small>', 'choix--boutique');
     }).join('');
-    $('#delai').innerHTML = 'Nous sommes ' + esc(SC.jourLong(quand)) + ', ' + SC.heure(quand.getHours() * 60 + quand.getMinutes()) + '. Il nous faut ' + SC.DELAI_H + ' heures pour couper et préparer : aucun créneau n’est proposé avant.';
+    $('#delai').innerHTML = 'Nous sommes ' + esc(SC.jourLong(quand)) + ', ' + SC.heure(quand.getHours() * 60 + quand.getMinutes()) + '. Il nous faut ' + SC.DELAI_H + ' heures pour couper et préparer : aucun créneau n’est proposé avant.';
 
     /* ---------- Le plateau ---------- */
     function peindrePlateau() {
@@ -43,7 +43,7 @@
           + '<p class="rang__qte"><b>' + SC.poids(gr) + '</b><span class="mono">' + SC.euros(SC.prix(f, gr)) + '</span></p>'
           + '<button type="button" class="btn btn--petit btn--trait" data-remplacer="' + i + '" aria-expanded="' + ouvert + '" aria-controls="rempl-' + i + '">' + (ouvert ? 'Fermer' : 'Remplacer') + '<span class="sr"> ' + esc(f.nom) + '</span></button>';
         if (ouvert) {
-          h += '<div class="rempl" id="rempl-' + i + '"><p class="mono">Remplacer ' + esc(f.nom) + ' par :</p><ul>';
+          h += '<div class="rempl" id="rempl-' + i + '"><p class="mono">Remplacer ' + esc(f.nom) + ' par :</p><ul>';
           SC.FROMAGES.filter(function (x) { return e.ids.indexOf(x.id) < 0; }).forEach(function (x) {
             var d = SC.prix(x, gr) - SC.prix(f, gr);
             h += '<li><button type="button" data-prendre="' + x.id + '">' + SC.dessin(x.id) + '<span><b>' + esc(x.nom) + '</b><small>' + esc(SC.LAITS[x.lait].nom + ', ' + SC.CARACTERES[x.caractere].nom.toLowerCase()) + '</small></span><span class="mono">' + (d >= 0 ? '+ ' : '− ') + SC.euros(Math.abs(d)) + '</span></button></li>';
@@ -54,8 +54,8 @@
       });
       zPlat.innerHTML = h;
       var tot = gr * e.ids.length, pp = Math.round(tot / e.n);
-      zNote.innerHTML = '<b>' + e.ids.length + ' fromages, ' + SC.poids(gr) + ' de chaque</b> : ' + SC.poids(tot) + ' en tout, soit environ ' + pp + ' g par personne.'
-        + (gr === SC.PART_MIN && pp > SC.MOMENTS[e.moment].g + 10 ? ' Nous ne coupons pas en dessous de ' + SC.PART_MIN + ' g : le plateau est un peu plus généreux.' : '');
+      zNote.innerHTML = '<b>' + e.ids.length + ' fromages, ' + SC.poids(gr) + ' de chaque</b> : ' + SC.poids(tot) + ' en tout, soit environ ' + pp + ' g par personne.'
+        + (gr === SC.PART_MIN && pp > SC.MOMENTS[e.moment].g + 10 ? ' Nous ne coupons pas en dessous de ' + SC.PART_MIN + ' g : le plateau est un peu plus généreux.' : '');
     }
 
     /* ---------- Jours et créneaux ---------- */
@@ -95,8 +95,8 @@
         + '<div><dt>Jour</dt><dd>' + (d ? esc(SC.jourLong(d)) : '<em>À choisir</em>') + '</dd></div><div><dt>Heure</dt><dd>' + (e.m ? SC.heure(e.m) + ' à ' + SC.heure(e.m + 30) : '<em>À choisir</em>') + '</dd></div></dl>'
         + '<p class="recap__total"><span>Total TTC, à régler en boutique</span><b>' + SC.euros(t) + '</b></p>'
         + '<button type="button" class="btn btn--large" data-valider>Valider le retrait</button>';
-      if (msg === 'manque') h += '<p class="recap__msg recap__msg--err" role="alert">Il manque l’heure de retrait : choisissez un créneau libre à l’étape 4.</p>';
-      if (msg === 'ok') h += '<div class="recap__msg" role="status"><b>Démonstration : aucune commande n’est enregistrée.</b> Dans une vraie boutique, votre plateau serait prêt ' + esc(SC.jourLong(d)) + ' à ' + SC.heure(e.m) + ' ' + esc(b.aux) + ', et vous recevriez un rappel la veille.</div>';
+      if (msg === 'manque') h += '<p class="recap__msg recap__msg--err" role="alert">Il manque l’heure de retrait : choisissez un créneau libre à l’étape 4.</p>';
+      if (msg === 'ok') h += '<div class="recap__msg" role="status"><b>Retrait confirmé.</b> Votre plateau sera prêt ' + esc(SC.jourLong(d)) + ' à ' + SC.heure(e.m) + ' ' + esc(b.aux) + ', et vous recevez un rappel la veille.</div>';
       zRecap.innerHTML = h;
       zBarre.innerHTML = '<p><span class="mono">' + e.n + ' pers. · ' + (e.m ? SC.heure(e.m) : 'heure à choisir') + '</span><b>' + SC.euros(t) + '</b></p><a class="btn btn--petit" href="#recap">Voir le bon</a>';
     }

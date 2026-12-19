@@ -158,16 +158,16 @@
     var l = Panier.liste(), n = Panier.nombre();
     $('[data-panier-compte]', tiroir).textContent = n ? n + (n > 1 ? ' articles' : ' article') : '';
     if (etape === 'fin') {
-      corps.innerHTML = '<div class="tiroir__fin"><p class="cote">Fin du parcours</p><h3>La commande s’arrête ici.</h3>' +
-        '<p>Premier Tirage est une marque fictive, imaginée par le studio TETU Industries pour montrer ce que peut être une boutique de produits personnalisés. Aucun paiement n’est demandé, rien ne sera imprimé ni expédié.</p>' +
-        '<p>Votre panier reste en place tant que cet onglet est ouvert.</p>' +
+      corps.innerHTML = '<div class="tiroir__fin"><p class="cote">C’est confirmé</p><h3>Merci, votre commande est enregistrée.</h3>' +
+        '<p>Vous recevez le bon à tirer par e-mail&nbsp;: rien ne part à l’impression avant votre relecture.</p>' +
+        '<p class="cote">Démonstration&nbsp;: rien n’est réellement enregistré. Premier Tirage est une marque fictive imaginée par le studio TETU Industries.</p>' +
         '<a class="btn btn--encre btn--bloc" href="../../index.html">Découvrir TETU Industries' + IC_FLECHE + '</a>' +
         '<button type="button" class="btn btn--trait btn--bloc" data-retour-panier style="margin-top:10px">Revenir au panier</button></div>';
       pied.hidden = true;
       return;
     }
     if (!l.length) {
-      corps.innerHTML = '<div class="tiroir__vide"><p>Rien sous presse pour l’instant.</p><p>Composez une affiche dans l’atelier : elle apparaîtra ici avec sa vignette et son bon à tirer.</p><a class="btn btn--plein" href="collection.html">Voir les modèles' + IC_FLECHE + '</a></div>';
+      corps.innerHTML = '<div class="tiroir__vide"><p>Rien sous presse pour l’instant.</p><p>Composez une affiche dans l’atelier : elle apparaîtra ici avec sa vignette et son bon à tirer.</p><a class="btn btn--plein" href="collection.html">Voir les modèles' + IC_FLECHE + '</a></div>';
       pied.hidden = true;
       return;
     }

@@ -20,7 +20,7 @@
       profils: ['corse', 'gourmand'], cafetieres: ['expresso', 'italienne'], moments: ['matin', 'midi'],
       prix: 9.8, sac: '#211D1C', accent: '#B3261E', lien: '#F3E9D2',
       phrase: 'L’expresso de la maison, dense et franc.',
-      texte: 'Notre assemblage pour l’expresso : 70 % de brésil nature pour le corps et la noisette, 30 % de guatemala lavé pour la longueur. Il encaisse le lait sans disparaître et donne une crème épaisse, couleur brique.'
+      texte: 'Notre assemblage pour l’expresso : 70 % de brésil nature pour le corps et la noisette, 30 % de guatemala lavé pour la longueur. Il encaisse le lait sans disparaître et donne une crème épaisse, couleur brique.'
     },
     {
       id: 'beffroi', n: '02', nom: 'Beffroi', type: 'Origine unique',

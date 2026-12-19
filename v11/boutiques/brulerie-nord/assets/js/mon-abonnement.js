@@ -28,7 +28,7 @@
   var recu = BN.memoire.lire('bn-abo-nouveau', null);
   if (recu && BN.cafe(recu.cafe)) {
     etat = nouveau(recu);
-    etat.journal.push({ h: heure(), t: 'Abonnement créé : ' + nomCafe(BN.cafe(recu.cafe)) + ', ' + BN.taille(recu.taille).nom + ', ' + BN.rythmeTexte(recu.rythme) + '.' });
+    etat.journal.push({ h: heure(), t: 'Abonnement créé : ' + nomCafe(BN.cafe(recu.cafe)) + ', ' + BN.taille(recu.taille).nom + ', ' + BN.rythmeTexte(recu.rythme) + '.' });
     BN.memoire.oter('bn-abo-nouveau');
   } else {
     etat = BN.memoire.lire(CLE, null) || nouveau({ cafe: 'estaminet', mouture: 'filtre', taille: 500, rythme: 3, qte: 1 });
@@ -69,7 +69,7 @@
     if (etat.statut === 'actif') {
       corps += '<p class="prochain__sur">Prochain envoi</p>';
       corps += '<h2 class="prochain__date' + (anime ? ' bouge' : '') + '" id="prochain-t">' + BN.dateLongue(d) + '</h2>';
-      corps += '<ul class="prochain__contenu" aria-label="Contenu de l’envoi"><li>' + (c.id === 'selection' ? 'Sélection : ' : '') + 'N° ' + ce.n + ' ' + esc(ce.nom) + '</li><li>' + (etat.qte > 1 ? etat.qte + ' × ' : '') + BN.taille(etat.taille).nom + '</li><li>' + moutureTexte() + '</li><li>' + BN.euro(prix()) + '</li></ul>';
+      corps += '<ul class="prochain__contenu" aria-label="Contenu de l’envoi"><li>' + (c.id === 'selection' ? 'Sélection : ' : '') + 'N° ' + ce.n + ' ' + esc(ce.nom) + '</li><li>' + (etat.qte > 1 ? etat.qte + ' × ' : '') + BN.taille(etat.taille).nom + '</li><li>' + moutureTexte() + '</li><li>' + BN.euro(prix()) + '</li></ul>';
       corps += '<p class="prochain__detail">Torréfié le <strong>' + BN.dateLongue(BN.plus(d, -1)) + '</strong>, notes de ' + esc(ce.notes.join(', ')) + '. Tout reste modifiable jusqu’au ' + BN.dateLongue(BN.plus(d, -2)) + ', minuit.</p>';
       actions = bouton('decaler', 'decaler', 'Décaler d’une semaine') + bouton('sauter', 'sauter', 'Sauter cet envoi') + bouton('changer', 'echanger', 'Changer de café') + bouton('pause', 'pause', 'Mettre en pause') + bouton('arreter', 'arret', 'Arrêter');
     } else if (etat.statut === 'pause') {
@@ -137,7 +137,7 @@
       else if (!premierVu) { premierVu = true; tag = '<span class="tag tag--prochain">' + (etat.statut === 'pause' ? 'Reprise' : 'Prochain') + '</span>'; }
       h += '<li class="' + (x.saute ? 'saute' : '') + (anime ? ' entre' : '') + '">';
       h += '<p class="envois__d"><small>' + BN.jour(x.d) + '</small>' + BN.dateCourte(x.d) + '</p>';
-      h += '<p class="envois__c"><strong>' + (c.id === 'selection' ? 'Sélection : ' : 'N° ' + ce.n + ' ') + esc(ce.nom) + '</strong><span>' + BN.taille(etat.taille).nom + ', ' + moutureTexte().toLowerCase() + '</span></p>';
+      h += '<p class="envois__c"><strong>' + (c.id === 'selection' ? 'Sélection : ' : 'N° ' + ce.n + ' ') + esc(ce.nom) + '</strong><span>' + BN.taille(etat.taille).nom + ', ' + moutureTexte().toLowerCase() + '</span></p>';
       h += '<p class="envois__p">' + (x.saute ? '' : BN.euro(prix()) + ' ') + tag + '</p></li>';
     });
     h += '</ol>';
@@ -214,7 +214,7 @@
         if (!v || v.value === etat.cafe) return;
         etat.cafe = v.value;
         var c = BN.cafe(etat.cafe);
-        appliquer('Café changé : ' + nomCafe(c) + ' dès le prochain envoi, ' + BN.euro(prix()).replace(' ', ' ') + ' par envoi.', 'changer');
+        appliquer('Café changé : ' + nomCafe(c) + ' dès le prochain envoi, ' + BN.euro(prix()).replace(' ', ' ') + ' par envoi.', 'changer');
       });
     }
     var actuel = $('input[name="cafe"][value="' + etat.cafe + '"]', dlgCafe);

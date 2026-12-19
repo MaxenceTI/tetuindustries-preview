@@ -45,12 +45,12 @@
       d.tech.forEach(function (x) { t += '<li>' + esc(x) + '</li>'; });
       res.innerHTML = '<div class="res__m"><p class="mono">Il vous faut</p><p class="res__nb">' + FF.metres(c.metres) + '</p>'
         + '<p class="res__de">de tissu en ' + c.laize + ' cm de laize, pour la taille ' + c.taille.t + ', ' + esc(FF.nomVersion(p, c.o).toLowerCase()) + '.</p></div>'
-        + '<figure class="res__plan">' + FF.planDeCoupe(c) + '<figcaption>Plan de coupe : tissu plié en deux, ' + c.plan.poses.length + ' poses. Arrondi aux 5 cm, 3 % de retrait au lavage compris.</figcaption></figure>'
+        + '<figure class="res__plan">' + FF.planDeCoupe(c) + '<figcaption>Plan de coupe : tissu plié en deux, ' + c.plan.poses.length + ' poses. Arrondi aux 5 cm, 3 % de retrait au lavage compris.</figcaption></figure>'
         + '<div class="res__2"><div><h3>Mercerie</h3><dl class="merc">' + m + '</dl></div>'
         + '<div><h3>Difficulté</h3><p class="diff">' + FF.crans(d.crans, 5) + '<b>' + d.nom + '</b><span class="sr">, ' + d.crans + ' sur 5</span></p>'
         + '<p class="diff__h">Comptez environ ' + FF.heures(d.heures) + ' de couture.</p><ul class="tech">' + t + '</ul></div></div>';
       $('#format-txt').textContent = f.txt + ' ' + (f.id === 'a4' ? p.pages + ' pages, calques par taille.' : f.id === 'a0' ? p.planches + (p.planches > 1 ? ' planches A0.' : ' planche A0.') : 'Un fichier calibré, sans marges.');
-      $('#res-dit').textContent = 'Il vous faut ' + FF.metres(c.metres) + ' de tissu en ' + c.laize + ' cm de laize. Difficulté : ' + d.nom + ', environ ' + FF.heures(d.heures) + ' de couture.';
+      $('#res-dit').textContent = 'Il vous faut ' + FF.metres(c.metres) + ' de tissu en ' + c.laize + ' cm de laize. Difficulté : ' + d.nom + ', environ ' + FF.heures(d.heures) + ' de couture.';
       majBouton();
       var pc = '';
       c.pieces.forEach(function (x, i) { pc += '<li>' + FF.piece(x, i + 1) + '<p><b>' + esc(x.nom) + '</b><span class="mono">' + esc(x.q) + '</span></p></li>'; });
@@ -59,8 +59,8 @@
       $$('#mesures tbody tr').forEach(function (tr) { tr.classList.toggle('est-choisi', +tr.getAttribute('data-t') === c.taille.t); });
     }
     function majBouton() {
-      if (FF.biblio.a(p.id)) { btn.textContent = 'Déjà dans votre bibliothèque : l’ouvrir'; btn.className = 'btn btn--large btn--trait'; }
-      else if (FF.panier.a(p.id)) { btn.textContent = 'Dans le panier : le voir'; btn.className = 'btn btn--large btn--trait'; }
+      if (FF.biblio.a(p.id)) { btn.textContent = 'Déjà dans votre bibliothèque : l’ouvrir'; btn.className = 'btn btn--large btn--trait'; }
+      else if (FF.panier.a(p.id)) { btn.textContent = 'Dans le panier : le voir'; btn.className = 'btn btn--large btn--trait'; }
       else { btn.textContent = 'Ajouter le patron au panier · ' + FF.euros(p.prix); btn.className = 'btn btn--large'; }
     }
     $('#achat').addEventListener('change', function (e) {

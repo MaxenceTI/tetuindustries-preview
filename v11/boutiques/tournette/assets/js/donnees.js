@@ -129,7 +129,7 @@
       accroche: 'Un tour, 3 kg de grès et trois heures devant vous, en autonomie, parmi les habitués.',
       intro: 'Pour celles et ceux qui tournent déjà seuls\u00A0: un tour réservé pendant trois heures, 3 kg de grès, les outils de l’atelier et une étagère à votre nom pour le séchage.',
       suite: 'Maud reste dans les parages pour un conseil, mais la séance n’est pas un cours. Les cuissons se règlent au poids, à la sortie du four.',
-      repart: 'Tout ce que vous aurez tourné. Cuisson et émail facturés au poids\u00A0: 9 € le kilo.',
+      repart: 'Tout ce que vous aurez tourné. Cuisson et émail facturés au poids\u00A0: 9 € le kilo.',
       programme: [
         ['Installation', 'Votre tour, votre seau, vos outils. La terre est pesée et prête à pétrir.', 10],
         ['Pratique', 'Vous travaillez à votre rythme, sur vos propres projets.', 150],

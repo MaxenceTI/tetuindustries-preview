@@ -59,7 +59,7 @@
           return '<button type="button" class="photo-faux" data-photo="' + p.id + '" aria-pressed="' + (rep.photos.indexOf(p.id) >= 0) + '">'
             + LR.picto(rep.photos.indexOf(p.id) >= 0 ? 'coche' : 'photo') + '<span>' + p.nom + '</span><span style="text-transform:none;letter-spacing:0">' + p.detail + '</span></button>';
         }).join('') + '</div>'
-        + '<p class="cote">Démonstration&nbsp;: ces boutons simulent l’ajout d’une photo, aucun fichier n’est envoyé.</p>'
+        + '<p class="cote">Trois photos suffisent&nbsp;: la pièce entière, un angle, et le défaut s’il y en a un.</p>'
         + '<div class="reponse"><b>Ce que nous regardons en premier</b>Le dessous d’une chaise, l’arrière d’un buffet, l’intérieur d’un tiroir. C’est là qu’on voit si une pièce est saine, et c’est ce qui fait l’estimation.</div>'
         + '<p class="depot__err" id="err" hidden>Ajoutez au moins une photo pour continuer.</p>'
         + '</fieldset>';
@@ -121,7 +121,7 @@
         + (pas < 2
           ? '<button type="button" class="btn" id="suivant">Continuer<span>' + LR.picto('fleche') + '</span></button>'
           : '<button type="submit" class="btn btn--vert" id="envoyer">Envoyer ma proposition<span>' + LR.picto('fleche') + '</span></button>')
-        + '<p class="cote" style="flex-basis:100%">Démonstration&nbsp;: rien n’est envoyé, rien n’est enregistré.</p>';
+        + '<p class="cote" style="flex-basis:100%">Vos coordonnées ne servent qu’à vous répondre.</p>';
       recap();
       if (focus !== false) { var lg = $('legend', zone); if (lg) lg.focus(); }
     }
@@ -161,14 +161,13 @@
       var g = LR.de(GENRES, rep.genre);
       zone.innerHTML = '<div class="etape"><p class="etq etq--vert">Proposition reçue</p>'
         + '<h2 tabindex="-1" id="fin">Merci, nous regardons ça.</h2>'
-        + '<p class="etape__aide">Voici ce que nous avons noté. Dans la vraie vie, vous recevriez notre réponse sous 48 heures, avec une date d’enlèvement.</p>'
+        + '<p class="etape__aide">Voici ce que nous avons noté. Vous recevez notre réponse sous 48 heures, avec une date d’enlèvement.</p>'
         + '<dl class="recap-depot"><div><dt>Votre pièce</dt><dd>' + (g ? g.nom : 'Non précisé') + '</dd></div>'
         + '<div><dt>Photos jointes</dt><dd>' + rep.photos.length + ' sur 3</dd></div>'
         + '<div><dt>Prix visé</dt><dd>' + LR.euros(prix) + '</dd></div>'
         + '<div><dt>Commission</dt><dd>' + taux + ' %</dd></div>'
         + '<div><dt>Ce que vous toucheriez</dt><dd>' + LR.euros(net) + '</dd></div>'
         + '<div><dt>Mise en vente</dt><dd>Jeudi ' + LR.dateCourte(LR.jeudi(true)) + ' au plus tôt</dd></div></dl>'
-        + '<div class="reponse"><b>Démonstration&nbsp;: aucun dépôt n’est enregistré.</b>La Resserre est une marque fictive, ce formulaire n’envoie rien et ne conserve aucune information.</div>'
         + '<p><a class="lien" href="collection.html">Retourner à l’inventaire<span>' + LR.picto('fleche') + '</span></a></p></div>';
       nav.innerHTML = '';
       $$('li', avance).forEach(function (li) { li.className = 'est-fait'; });

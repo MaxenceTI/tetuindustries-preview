@@ -104,7 +104,7 @@
       '<div><dt>' + (n ? CS.pluriel(n, 'bougie', 'bougies') + ' de ' + e.format + ' g, à l’unité' : 'Trois bougies de ' + e.format + ' g, à l’unité') + '</dt><dd' + (complet ? ' class="est-barre"' : '') + '>' + euro((n || 3) * prixU) + '</dd></div>' +
       '<div><dt>Le coffret de trois</dt><dd>' + euro(prixC) + '</dd></div>' +
       (plus ? '<div><dt>Boîte ' + CS.boites[e.boite].nom.toLowerCase() + '</dt><dd>+ ' + euro(plus) + '</dd></div>' : '') +
-      '<div class="recap__eco' + (complet ? ' est-acquise' : '') + '"><dt>' + (complet ? 'Vous économisez' : 'Économie à la troisième bougie') + '</dt><dd>' + euro(3 * prixU - prixC) + '</dd></div>' +
+      '<div class="recap__eco' + (complet ? ' est-acquise' : '') + '"><dt>' + (complet ? 'Vous économisez' : 'Économie à la troisième bougie') + '</dt><dd>' + euro(3 * prixU - prixC - plus) + '</dd></div>' +
       '<div class="recap__total"><dt>Total</dt><dd>' + euro(prixC + plus) + '</dd></div>';
 
     btns.forEach(function (bt) {
@@ -158,7 +158,7 @@
     else if (t.name === 'soie') e.soie = t.value;
     else return;
     sauver(); peindre();
-    CS.dire('Total du coffret : ' + euro(CS.coffret[e.format] + CS.boites[e.boite].plus) + '.');
+    CS.dire('Total du coffret : ' + euro(CS.coffret[e.format] + CS.boites[e.boite].plus) + '.');
   });
   document.addEventListener('cs:cadeau', function () { if (nombre() === 3) zAide.textContent = CS.panier.etat.cadeau.actif ? 'Avec carte manuscrite, envoi direct et colis sans prix.' : 'Pour l’offrir, cochez «\u00a0C’est un cadeau\u00a0» à l’étape 3.'; });
 

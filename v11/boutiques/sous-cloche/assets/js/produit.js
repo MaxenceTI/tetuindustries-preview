@@ -16,7 +16,7 @@
     });
     $('#achat').innerHTML = '<p class="mono etq">' + esc(SC.LAITS[f.lait].nom + ' · ' + SC.CARACTERES[f.caractere].nom) + '</p>'
       + '<h1 id="fiche-titre">' + esc(f.nom) + '</h1><p class="fiche__type">' + esc(f.type) + '</p><p class="fiche__phrase">' + esc(f.phrase) + '</p>'
-      + '<fieldset class="poids"><legend>Quel poids ? <span>Coupé à la main, à 10 g près</span></legend><div class="poids__g">' + poids + '</div></fieldset>'
+      + '<fieldset class="poids"><legend>Quel poids ? <span>Coupé à la main, à 10 g près</span></legend><div class="poids__g">' + poids + '</div></fieldset>'
       + '<div class="fiche__prix"><p class="fiche__total" id="prix" aria-live="polite"></p><p class="mono">Soit ' + SC.euros(f.prixKg) + ' le kilo · Prix TTC</p></div>'
       + '<button type="button" class="btn btn--large" id="ajouter"></button>'
       + '<a class="lien" href="retrait.html?avec=' + f.id + '">L’ajouter à un plateau composé<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>';

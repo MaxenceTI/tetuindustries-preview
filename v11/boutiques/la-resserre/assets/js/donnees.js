@@ -25,10 +25,10 @@ window.LR = (function () {
     { id: 'atelier', nom: 'Mobilier d’atelier', court: 'Atelier' }
   ];
   var BUDGETS = [
-    { id: 'b1', nom: 'Moins de 100 €', min: 0,   max: 99.99 },
-    { id: 'b2', nom: '100 à 300 €',    min: 100, max: 300 },
-    { id: 'b3', nom: '300 à 600 €',    min: 300.01, max: 600 },
-    { id: 'b4', nom: 'Plus de 600 €',  min: 600.01, max: 100000 }
+    { id: 'b1', nom: 'Moins de 100 €', min: 0,   max: 99.99 },
+    { id: 'b2', nom: '100 à 300 €',    min: 100, max: 300 },
+    { id: 'b3', nom: '300 à 600 €',    min: 300.01, max: 600 },
+    { id: 'b4', nom: 'Plus de 600 €',  min: 600.01, max: 100000 }
   ];
   var ETATS = [
     { id: 'impeccable', nom: 'Comme neuve', court: 'Comme neuve', detail: 'Aucun défaut à signaler, juste la patine du temps.' },
@@ -53,12 +53,12 @@ window.LR = (function () {
       dim: { l: 72, p: 80, h: 76 }, assise: 42, poids: 19,
       accroche: 'Un crapaud bas et large, regarni, dans un velours de coton cognac.',
       provenance: 'Vide-maison à Langon, Gironde',
-      histoire: 'Il dormait sous une housse dans une chambre fermée depuis quinze ans. La carcasse en hêtre était saine, les ressorts tenaient encore : seule la garniture avait vécu.',
+      histoire: 'Il dormait sous une housse dans une chambre fermée depuis quinze ans. La carcasse en hêtre était saine, les ressorts tenaient encore : seule la garniture avait vécu.',
       histoire2: 'Nous avons fait refaire les sangles et la couverture chez un tapissier de la rive droite, en gardant le crin d’origine. Le velours est neuf, la forme n’a pas bougé.',
       repare: ['Sangles et ressorts repris, crin d’origine conservé', 'Velours de coton neuf, teinte cognac', 'Pieds décapés puis cirés à la cire d’abeille'],
       defauts: [
         { d: 'usure', ou: 'Accoudoir droit, sur le haut', txt: 'Le velours est légèrement lustré sur dix centimètres, là où se posait la main. Cela ne file pas, et cela ne se verra plus dans six mois d’usage.' },
-        { d: 'rayure', ou: 'Pied arrière gauche', txt: 'Deux entailles nettes dans le bois, laissées par un aspirateur. Cirées, pas rebouchées : nous préférons qu’elles se voient.' }
+        { d: 'rayure', ou: 'Pied arrière gauche', txt: 'Deux entailles nettes dans le bois, laissées par un aspirateur. Cirées, pas rebouchées : nous préférons qu’elles se voient.' }
       ],
       note: 'Assise basse, 42 cm. On s’y enfonce, c’est le principe.'
     },
@@ -72,7 +72,7 @@ window.LR = (function () {
       histoire2: 'Nous avons recollé un pied qui jouait, refait les taquets d’étagère, et poncé le plateau à la main avant de le huiler. Les poignées ont été nettoyées, pas repolies.',
       repare: ['Pied avant droit recollé et chevillé', 'Taquets d’étagère refaits en hêtre', 'Plateau poncé à la main puis huilé'],
       defauts: [
-        { d: 'aureole', ou: 'Plateau, à gauche, côté fenêtre', txt: 'Une auréole claire de douze centimètres, laissée par un vase. Le ponçage l’a atténuée sans l’effacer : le placage est trop fin pour insister. Elle est photographiée telle quelle.' },
+        { d: 'aureole', ou: 'Plateau, à gauche, côté fenêtre', txt: 'Une auréole claire de douze centimètres, laissée par un vase. Le ponçage l’a atténuée sans l’effacer : le placage est trop fin pour insister. Elle est photographiée telle quelle.' },
         { d: 'eclat', ou: 'Chant du plateau, angle avant droit', txt: 'Un éclat de placage de la taille d’un ongle. Nous l’avons stoppé à la cire dure, teintée au plus près.' }
       ],
       note: 'Une étagère réglable à l’intérieur, deux hauteurs possibles.'
@@ -83,7 +83,7 @@ window.LR = (function () {
       dim: { l: 40, p: 40, h: 88 }, poids: 4,
       accroche: 'Deux bras, trois ressorts, une tôle laquée noire qui a connu une table à dessin.',
       provenance: 'Cabinet de géomètre, Bègles',
-      histoire: 'Elle vient d’un cabinet qui a fermé l’an dernier. Trois lampes identiques étaient vissées sur les tables : nous en avons gardé une, les deux autres sont parties en pièces détachées.',
+      histoire: 'Elle vient d’un cabinet qui a fermé l’an dernier. Trois lampes identiques étaient vissées sur les tables : nous en avons gardé une, les deux autres sont parties en pièces détachées.',
       histoire2: 'Le câble en tissu a été remplacé par un électricien, la douille et la prise sont neuves. Les ressorts ont été remontés et tiennent la position sans céder.',
       repare: ['Câble textile, douille et prise refaits aux normes actuelles', 'Ressorts remontés, articulation retendue', 'Étau d’origine, filetage nettoyé'],
       defauts: [
@@ -102,7 +102,7 @@ window.LR = (function () {
       repare: ['Angle inférieur gauche consolidé à la colle de peau', 'Accroche refaite, deux points de fixation', 'Dos protégé par un carton neutre'],
       defauts: [
         { d: 'piqure', ou: 'Tain, bord inférieur et angle haut droit', txt: 'Le tain est piqué sur une bande de trois centimètres en bas, et par petites taches en haut à droite. C’est ce qui fait qu’il a cent vingt ans. Si vous voulez un miroir net, celui-ci n’est pas pour vous.' },
-        { d: 'manque', ou: 'Moulure, côté droit', txt: 'Un petit manque de stuc, long de deux centimètres, sur la moulure extérieure. Nous ne l’avons pas refait : un remplissage se verrait davantage.' }
+        { d: 'manque', ou: 'Moulure, côté droit', txt: 'Un petit manque de stuc, long de deux centimètres, sur la moulure extérieure. Nous ne l’avons pas refait : un remplissage se verrait davantage.' }
       ],
       note: 'Se pose aussi bien contre un mur, posé au sol, qu’accroché.'
     },
@@ -112,7 +112,7 @@ window.LR = (function () {
       dim: { l: 42, p: 32, h: 34 }, poids: 11,
       accroche: 'Douze assiettes plates, huit creuses, un plat long, une soupière à couvercle.',
       provenance: 'Succession, Cenon',
-      histoire: 'Un service de semaine, pas un service du dimanche : il a servi tous les jours, et c’est pour cela qu’il est dépareillé de deux assiettes.',
+      histoire: 'Un service de semaine, pas un service du dimanche : il a servi tous les jours, et c’est pour cela qu’il est dépareillé de deux assiettes.',
       histoire2: 'Tout a été lavé à la main, pièce par pièce. Nous avons écarté trois assiettes fêlées, elles ne sont pas dans le lot.',
       repare: ['Lavé et vérifié pièce par pièce', 'Trois assiettes fêlées retirées du lot', 'Emballage papier et calage mousse pour l’envoi'],
       defauts: [
@@ -127,7 +127,7 @@ window.LR = (function () {
       dim: { l: 42, p: 48, h: 88 }, assise: 46, poids: 8,
       accroche: 'Deux chaises assorties, hêtre courbé à la vapeur, assise en contreplaqué estampé.',
       provenance: 'Fin de bail d’un café, cours de la Marne, Bordeaux',
-      histoire: 'Elles viennent d’un café qui a fermé en début d’année. Nous en avons récupéré onze, toutes différentes en usure : voici la seule paire vraiment assortie.',
+      histoire: 'Elles viennent d’un café qui a fermé en début d’année. Nous en avons récupéré onze, toutes différentes en usure : voici la seule paire vraiment assortie.',
       histoire2: 'Les deux ont été démontées, recollées à la colle animale et remontées. Le vernis d’origine a été conservé, il est juste nourri à l’huile.',
       repare: ['Démontées, recollées, remontées une à une', 'Vis de siège remplacées', 'Patins feutre posés sous les pieds'],
       defauts: [
@@ -142,7 +142,7 @@ window.LR = (function () {
       dim: { l: 180, p: 85, h: 75 }, poids: 72,
       accroche: 'Un plateau de quatre planches de chêne, des pieds tournés, une entretoise usée par les chaussures.',
       provenance: 'Ferme, entre Sauveterre et La Réole',
-      histoire: 'Six générations ont mangé dessus, et le plateau le raconte : des traces de couteau, deux brûlures de casserole, une entretoise creusée au milieu par les pieds.',
+      histoire: 'Six générations ont mangé dessus, et le plateau le raconte : des traces de couteau, deux brûlures de casserole, une entretoise creusée au milieu par les pieds.',
       histoire2: 'Nous l’avons seulement nettoyée et huilée. Poncer aurait effacé son histoire, et ce n’est pas ce qu’on nous demande pour une table comme celle-ci.',
       repare: ['Nettoyée à la brosse douce, huilée à l’huile de lin', 'Deux chevilles de plateau refaites en chêne', 'Pieds mis de niveau, aucune cale nécessaire'],
       defauts: [
@@ -157,8 +157,8 @@ window.LR = (function () {
       dim: { l: 96, p: 48, h: 96 }, poids: 54,
       accroche: 'Quatre tiroirs à glissières bois, un placage de noyer en frise, une clé qui fonctionne.',
       provenance: 'Appartement des Chartrons, Bordeaux',
-      histoire: 'Une commode de chambre, très classique, montée par un ébéniste de la région : les assemblages sont à queues d’aronde, visibles quand on sort le tiroir.',
-      histoire2: 'Les glissières ont été reprises au rabot et paraffinées : les quatre tiroirs coulissent à nouveau d’une main. Le dessus a été ciré, pas vernis.',
+      histoire: 'Une commode de chambre, très classique, montée par un ébéniste de la région : les assemblages sont à queues d’aronde, visibles quand on sort le tiroir.',
+      histoire2: 'Les glissières ont été reprises au rabot et paraffinées : les quatre tiroirs coulissent à nouveau d’une main. Le dessus a été ciré, pas vernis.',
       repare: ['Glissières rabotées et paraffinées', 'Fond du deuxième tiroir refait en contreplaqué peuplier', 'Serrure dégrippée, clé d’origine fournie'],
       defauts: [
         { d: 'manque', ou: 'Placage, angle supérieur gauche', txt: 'Un éclat de placage de quatre centimètres, parti avant nous. Nous avons collé ce qui restait et laissé le manque visible.' },
@@ -172,14 +172,14 @@ window.LR = (function () {
       dim: { l: 52, p: 52, h: 72 }, poids: 16,
       accroche: 'Un plateau rond en marbre gris veiné, sur un piètement tripode en fonte.',
       provenance: 'Dépôt-vente fermé, Talence',
-      histoire: 'Le marbre et la fonte ne sont pas d’origine ensemble : le plateau vient d’un guéridon, le pied d’une table de café. Le mariage a été fait avant nous, et il tient très bien.',
+      histoire: 'Le marbre et la fonte ne sont pas d’origine ensemble : le plateau vient d’un guéridon, le pied d’une table de café. Le mariage a été fait avant nous, et il tient très bien.',
       histoire2: 'Nous avons dérouillé la fonte, passé une cire noire, et refait le joint entre le plateau et la platine. Le marbre a été nettoyé à la pierre douce.',
       repare: ['Fonte dérouillée et cirée au noir', 'Joint plateau et platine refait', 'Patins neufs sous les trois pieds'],
       defauts: [
         { d: 'eclat', ou: 'Marbre, sur le chant', txt: 'Deux petits éclats sur le bord, de la taille d’une tête d’allumette. Le marbre est tendre, cela arrive.' },
         { d: 'oxydation', ou: 'Pied, à la base', txt: 'Des piqûres de rouille anciennes sous la cire, surtout sur un des trois pieds. Stabilisées, elles ne tachent pas le sol.' }
       ],
-      note: 'Le plateau se dépose du pied : deux colis, pas un.'
+      note: 'Le plateau se dépose du pied : deux colis, pas un.'
     },
     {
       id: 'suspension-tole', lot: '103', nom: 'Suspension d’atelier, tôle émaillée blanche', type: 'suspension',
@@ -214,10 +214,10 @@ window.LR = (function () {
       accroche: 'Cinq tablettes de sapin sur une ossature d’acier boulonnée, montée dans les années cinquante.',
       provenance: 'Imprimerie, rue Lecocq, Bordeaux',
       histoire: 'Elle portait des rames de papier, ce qui explique les tablettes creusées au milieu. L’acier, lui, n’a pas bougé d’un millimètre.',
-      histoire2: 'Vendue en l’état : l’ossature est saine et dérouillée, mais deux tablettes demandent à être retournées ou remplacées. Nous fournissons les cotes de coupe.',
+      histoire2: 'Vendue en l’état : l’ossature est saine et dérouillée, mais deux tablettes demandent à être retournées ou remplacées. Nous fournissons les cotes de coupe.',
       repare: ['Ossature brossée, dérouillée, huilée', 'Boulonnerie complète, un jeu de rechange fourni'],
       defauts: [
-        { d: 'usure', ou: 'Tablettes 2 et 4', txt: 'Creusées au centre sur près d’un centimètre. Retournables une fois, sinon à refaire : trois planches de sapin de 27 mm suffisent.' },
+        { d: 'usure', ou: 'Tablettes 2 et 4', txt: 'Creusées au centre sur près d’un centimètre. Retournables une fois, sinon à refaire : trois planches de sapin de 27 mm suffisent.' },
         { d: 'oxydation', ou: 'Montants, en pied', txt: 'Rouille ancienne sur les quinze premiers centimètres. Brossée et huilée, stable, mais visible.' }
       ],
       note: 'Se démonte entièrement à la clé de 13.'
@@ -228,7 +228,7 @@ window.LR = (function () {
       dim: { l: 18, p: 18, h: 28 }, poids: 2,
       accroche: 'Un grès brun tacheté, tourné à la main, signé d’un cachet sous le pied.',
       provenance: 'Atelier de potier fermé, Landes',
-      histoire: 'Le cachet sous le pied n’est pas répertorié : un atelier de passage, comme il y en a eu beaucoup dans les Landes à cette époque.',
+      histoire: 'Le cachet sous le pied n’est pas répertorié : un atelier de passage, comme il y en a eu beaucoup dans les Landes à cette époque.',
       histoire2: 'Le grès est cuit à haute température et l’émail au sel le rend étanche. Il tient l’eau sans suinter, nous l’avons vérifié quarante-huit heures.',
       repare: ['Étanchéité vérifiée pendant deux jours', 'Lavé, pied poncé pour ne pas rayer un meuble'],
       defauts: [],
@@ -244,7 +244,7 @@ window.LR = (function () {
       histoire2: 'La vis a été nettoyée et graissée, elle tourne sans forcer. L’assise a été poncée légèrement puis huilée, sans chercher à effacer la patine.',
       repare: ['Vis nettoyée, dégrippée et graissée', 'Rivets de pied vérifiés un à un', 'Assise huilée, patine conservée'],
       defauts: [
-        { d: 'rayure', ou: 'Assise, sur le pourtour', txt: 'Des marques d’épingles et de ciseaux, fines et nombreuses. Nous les avons gardées : c’est la mémoire de l’atelier.' }
+        { d: 'rayure', ou: 'Assise, sur le pourtour', txt: 'Des marques d’épingles et de ciseaux, fines et nombreuses. Nous les avons gardées : c’est la mémoire de l’atelier.' }
       ],
       note: 'Se règle de 52 à 70 cm d’assise.'
     }

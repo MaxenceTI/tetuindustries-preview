@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if ((n = $('[data-familles]'))) {
     n.innerHTML = C.FAMILLES.map(function (fam, i) {
       var mods = C.MODELES.filter(function (m) { return m.famille === fam.id; }), refs = 0, mini = Infinity, m = C.modele(fam.modele);
-      mods.forEach(function (x) { refs += x.formats.length; mini = Math.min(mini, C.prixMini(x)); });
+      mods.forEach(function (x) { refs += x.formats.length; mini = Math.min(mini, C.prixDepart(x)); });
       return '<a class="famille" href="collection.html?famille=' + fam.id + '"><span class="famille__no" aria-hidden="true">0' + (i + 1) + '</span>' +
         '<div class="famille__v">' + D.produit(m, D.vedette(m), {}) + '</div>' +
         '<div class="famille__t"><h3>' + fam.nom + '</h3><p>' + fam.court + '</p>' +

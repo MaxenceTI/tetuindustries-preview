@@ -33,21 +33,21 @@
   }).join(''));
 
   var fourni = a.id === 'tour-libre'
-    ? 'Trois kilos de grès, les outils et le tablier sont compris. L’émail et les cuissons se règlent au poids, à la sortie du four : 9 € le kilo.'
+    ? 'Trois kilos de grès, les outils et le tablier sont compris. L’émail et les cuissons se règlent au poids, à la sortie du four : 9 € le kilo.'
     : 'La terre, les outils, le tablier, les émaux et les cuissons sont compris dans le prix. Vous n’avez rien à apporter.' +
-      (a.id === 'stage-week-end' ? ' Prévoyez seulement votre déjeuner pour les deux jours : café, thé et gâteau sont pour nous.' : '') +
+      (a.id === 'stage-week-end' ? ' Prévoyez seulement votre déjeuner pour les deux jours : café, thé et gâteau sont pour nous.' : '') +
       (a.id === 'petites-mains' ? ' Le goûter des enfants est offert.' : '');
   var pieces = !a.cuisson
     ? 'Vos pièces sèchent sur une étagère à votre nom. Elles sont cuites à la fournée suivante, puis vous attendent deux mois à l’atelier, le mercredi et le samedi de 14 h à 18 h.'
     : (a.cuisson <= 10
-      ? 'Comptez une dizaine de jours : vos pièces sont déjà biscuitées, il ne leur reste qu’une cuisson à passer.'
-      : 'Comptez ' + (a.cuisson >= 28 ? 'quatre' : 'trois') + ' semaines : séchage, première cuisson, émaillage, puis grand feu à 1 240 °C.') +
+      ? 'Comptez une dizaine de jours : vos pièces sont déjà biscuitées, il ne leur reste qu’une cuisson à passer.'
+      : 'Comptez ' + (a.cuisson >= 28 ? 'quatre' : 'trois') + ' semaines : séchage, première cuisson, émaillage, puis grand feu à 1 240 °C.') +
       ' Nous vous écrivons à la sortie du four. Le retrait se fait à l’atelier, le mercredi et le samedi de 14 h à 18 h, pendant deux mois.';
   var savoir = [
     ['Ce qui est fourni', fourni],
     ['La tenue conseillée', 'Des vêtements qui ne craignent rien et des manches qui se retroussent. ' + (a.illu === 'tour' || a.illu === 'pichet' || a.illu === 'etagere' || a.illu === 'duo' || a.illu === 'outils' ? 'Ongles courts pour le tour, cheveux attachés, bagues et bracelets au vestiaire. ' : 'Cheveux attachés, bagues et bracelets au vestiaire. ') + 'La terre part au lavage, sans laisser de trace.'],
     ['Vos pièces, après cuisson', pieces],
-    ['Report et annulation', 'Vous pouvez reporter gratuitement jusqu’à 48 h avant la séance, depuis le lien de votre e-mail de confirmation. Passé ce délai, la place reste due, mais vous pouvez la céder à la personne de votre choix. Une séance est maintenue à partir de trois inscrits : si nous devons l’annuler, vous choisissez entre une autre date et le remboursement.']
+    ['Report et annulation', 'Vous pouvez reporter gratuitement jusqu’à 48 h avant la séance, depuis le lien de votre e-mail de confirmation. Passé ce délai, la place reste due, mais vous pouvez la céder à la personne de votre choix. Une séance est maintenue à partir de trois inscrits : si nous devons l’annuler, vous choisissez entre une autre date et le remboursement.']
   ];
   poser('savoir', savoir.map(function (s, i) {
     return '<details class="question"' + (i === 0 ? ' open' : '') + '><summary>' + s[0] + '<span class="rond">' + T.picto('plus') + '</span></summary><p>' + s[1] + '</p></details>';
@@ -146,7 +146,7 @@
     });
     h += '</tr></tbody></table>';
     h += '<p class="cal__legende"><span><i></i>Places libres</span><span><i class="l-peu"></i>Dernières places</span><span><i class="l-complet"></i>Complet</span></p>';
-    if (fetes) h += '<p class="cal__note">L’atelier ferme du 24 décembre au 1er janvier : le temps d’une grande cuisson, et d’un peu de repos.</p>';
+    if (fetes) h += '<p class="cal__note">L’atelier ferme du 24 décembre au 1er janvier : le temps d’une grande cuisson, et d’un peu de repos.</p>';
     if (!jours.some(choisissable)) h += '<p class="cal__note">Pas de séance de cet atelier ce mois-ci.</p>';
     zoneCal.innerHTML = h;
     if (focusCle) { var b = $('[data-date="' + focusCle + '"]', zoneCal); if (b) b.focus(); }
@@ -213,7 +213,7 @@
     if (!etat.date) {
       var p = T.prochain(a);
       zoneCreneaux.innerHTML = '<div class="resa__vide">Les créneaux s’affichent dès qu’une date est choisie.' +
-        (p ? '<button type="button" data-aller="' + p.date + '">Prochaine date libre : ' + T.quand(a, p.date, p.h, true) + '</button>' : '') + '</div>';
+        (p ? '<button type="button" data-aller="' + p.date + '">Prochaine date libre : ' + T.quand(a, p.date, p.h, true) + '</button>' : '') + '</div>';
       return;
     }
     var cs = T.creneaux(a, etat.date);
@@ -235,7 +235,7 @@
             '<input id="attente-mail" type="email" autocomplete="email" inputmode="email" placeholder="prenom@courriel.fr" aria-describedby="attente-err" required>' +
             '<button type="submit" class="btn btn--petit">M’inscrire</button>' +
             '<p class="erreur" id="attente-err" role="alert"></p>' +
-            '<small>Marque fictive : votre adresse n’est ni envoyée ni conservée.</small></form>';
+            '<small>Votre adresse ne sert qu’à vous prévenir pour ce créneau.</small></form>';
         } else h += '<button type="button" class="attente__ouvrir" data-ouvrir-attente="' + c.cle + '">M’inscrire sur la liste d’attente</button>';
         h += '</div></div>';
       }

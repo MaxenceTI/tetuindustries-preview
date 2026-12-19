@@ -53,7 +53,7 @@
 
     /* ---------- Trio à comparer ---------- */
     $$('[data-trio]').forEach(function (fig) {
-      var m = P.modele(fig.getAttribute('data-trio')), c = P.composition(m.id);
+      var m = P.modele(fig.getAttribute('data-trio')), c = P.composition(m.id, { tr: 'mono', g: 'droit', o: [] });
       fig.innerHTML = '<svg role="img" aria-label="' + P.esc(P.decrire(c)) + '"></svg><figcaption><span>' + P.esc(m.nom) + '</span><span>' + P.euros(m.prix) + '</span></figcaption>';
       P.dessiner($('svg', fig), c, { mini: true });
     });
@@ -101,7 +101,6 @@
           + '<dl><div><dt>Quand</dt><dd>' + P.esc(selJ.value) + ', ' + P.esc(heure) + '</dd></div>'
           + '<div><dt>Où</dt><dd>Atelier Pignon, 31 rue du Vélodrome, Roubaix</dd></div>'
           + '<div><dt>À apporter</dt><dd>Les chaussures avec lesquelles vous roulez</dd></div></dl>'
-          + '<p class="essai__note">Pignon est une marque fictive : rien n’a été envoyé ni enregistré.</p>'
           + '<button type="button" class="btn btn--trait btn--petit" id="essai-autre">Choisir un autre créneau</button>';
         form.hidden = true; boite.hidden = false;
         $('h3', boite).focus();

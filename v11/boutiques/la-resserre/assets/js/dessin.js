@@ -731,7 +731,7 @@
     var basey = 200, x0 = 118;
     var k = Math.min(1, 168 / l.dim.l, 178 / l.dim.h);
     var hs = 170 * k, hp = l.dim.h * k, lp = l.dim.l * k;
-    var s = '<svg class="gabarit" viewBox="0 0 340 266" role="img" aria-label="Gabarit : la pièce mesure ' + l.dim.l + ' centimètres de large et ' + l.dim.h + ' centimètres de haut, dessinée à l’échelle à côté d’une silhouette d’un mètre soixante-dix." focusable="false">';
+    var s = '<svg class="gabarit" viewBox="0 0 340 266" role="img" aria-label="Gabarit : la pièce mesure ' + l.dim.l + ' centimètres de large et ' + l.dim.h + ' centimètres de haut, dessinée à l’échelle à côté d’une silhouette d’un mètre soixante-dix." focusable="false">';
     s += '<g fill="none" stroke="#9AA3A1" stroke-width="1.2" stroke-linecap="round">';
     s += '<path d="M8 ' + basey + 'H332"/>';
     s += '</g>';

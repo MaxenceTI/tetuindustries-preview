@@ -37,9 +37,9 @@
   function lire(v) { v = parseFloat(String(v).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; }
   function conseil(r) {
     var j = Math.max(r.jeu[0], r.jeu[1], r.jeu[2]);
-    if (j <= 12) return 'Ajustement serré : une feuille de <a href="produit.html?p=papier-soie">papier de soie</a> suffit à protéger les surfaces.';
+    if (j <= 12) return 'Ajustement serré : une feuille de <a href="produit.html?p=papier-soie">papier de soie</a> suffit à protéger les surfaces.';
     if (j <= 60) return 'Comblez le jeu avec du <a href="produit.html?p=papier-calage">papier kraft froissé</a> ou un nid de <a href="produit.html?p=frisure">frisure</a>.';
-    return 'Jeu important : calez sur toutes les faces avec du <a href="produit.html?p=papier-calage">papier kraft froissé</a>.';
+    return 'Jeu important : calez sur toutes les faces avec du <a href="produit.html?p=papier-calage">papier kraft froissé</a>.';
   }
 
   function taille(racine, opt) {

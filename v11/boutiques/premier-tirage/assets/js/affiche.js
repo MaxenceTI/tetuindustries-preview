@@ -121,7 +121,7 @@
     { id: 'coordonnees', type: 'lieu', mise: 'coordonnees', nom: 'Les Coordonnées', palette: 'encre', typo: 'geometrique', occasions: ['cremaillere', 'mariage'],
       accroche: 'Latitude et longitude en grand corps, rien d’autre.', v: { nom: 'Rue des Carmes', legende: 'Notre première adresse à deux', lat: '47.2184', lon: '-1.5536', ldate: 'Nantes, mai 2023' } },
     { id: 'mire', type: 'lieu', mise: 'mire', nom: 'La Mire', palette: 'brique', typo: 'etroite', occasions: ['mariage', 'anniversaire'],
-      accroche: 'Deux axes, sept cercles, un point : exactement là.', v: { nom: 'Cap Ferret', legende: 'Là où tu as dit oui', lat: '44.6208', lon: '-1.2472', ldate: '19 juillet 2025' } }
+      accroche: 'Deux axes, sept cercles, un point : exactement là.', v: { nom: 'Cap Ferret', legende: 'Là où tu as dit oui', lat: '44.6208', lon: '-1.2472', ldate: '19 juillet 2025' } }
   ];
   PT.OCCASIONS = [
     { id: 'naissance', nom: 'Naissance' }, { id: 'mariage', nom: 'Mariage' }, { id: 'anniversaire', nom: 'Anniversaire' },

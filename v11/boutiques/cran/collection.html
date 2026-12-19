@@ -48,14 +48,14 @@ if (location.protocol !== 'file:') ['archivo-var', 'plexmono-400'].forEach(funct
       <label class="check span-2 d-2"><input type="checkbox" id="f-stock"><span>EN STOCK<span class="m-hide"> SEULEMENT</span></span></label>
       <div class="tb-group span-2 d-2"><button type="button" class="tb-btn" id="f-sort" style="flex:1;justify-content:flex-start;border-right:0" aria-describedby="sort-help">TRI : ORDRE DU DROP</button><span class="sr-only" id="sort-help">Chaque clic change le mode de tri</span></div>
       <div class="tb-group span-2 d-2" role="group" aria-label="Affichage"><span class="tb-lbl">VUE</span><button type="button" class="tb-btn" data-view="grille" aria-pressed="true">GRILLE</button><button type="button" class="tb-btn" data-view="liste" aria-pressed="false">LISTE</button></div>
-      <p class="tb-count span-2 d-2 tnum" id="f-count" role="status" aria-live="polite">–</p>
+      <p class="tb-count span-2 d-2 tnum" id="f-count" role="status" aria-live="polite">00</p>
     </div>
   </div>
   <div id="coll-out">
     <div class="g cards"><div class="span-2 d-2 skel skel-card"></div><div class="span-2 d-2 skel skel-card"></div><div class="span-2 d-2 skel skel-card"></div><div class="span-2 d-2 skel skel-card"></div></div>
   </div>
 </div>
-<div class="cursor-thumb" id="cursor-thumb" hidden aria-hidden="true"><img src="assets/img/detail-480.webp" alt="" width="480" height="640" loading="lazy" decoding="async"></div>
+<div class="cursor-thumb" id="cursor-thumb" hidden aria-hidden="true"><img src="assets/img/detail-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></div>
 <div class="g no-top" style="margin-top:0">
   <p class="cell span-4 d-4 up">Livraison 48 h depuis Montreuil : 6,90 €, offerte dès 150 €. Échange de taille gratuit sous 14 jours.</p>
   <p class="cell span-4 d-4 meta" style="display:flex;align-items:center">LE STOCK AFFICHÉ EST FIXE : IL NE BAISSE QUE QUAND TOI TU AJOUTES AU PANIER.</p>
@@ -80,7 +80,7 @@ if (location.protocol !== 'file:') ['archivo-var', 'plexmono-400'].forEach(funct
         <div class="field-row"><input class="input" id="f-email" type="email" autocomplete="email" placeholder="toi@mail.fr" required><button class="btn btn--noir" type="submit">OK</button></div>
         <p class="form-msg" role="status" aria-live="polite"></p>
       </form>
-      <p class="meta">Un e-mail par drop. </p>
+      <p class="meta">Un e-mail par drop. Inscription simulée : aucune donnée n’est envoyée.</p>
     </div>
   </div>
   <p class="wide foot-giant" aria-hidden="true">CRAN<b>/</b></p>
@@ -141,11 +141,11 @@ if (location.protocol !== 'file:') ['archivo-var', 'plexmono-400'].forEach(funct
         <div class="row"><input class="input" id="nl-email" type="email" autocomplete="email" placeholder="toi@mail.fr" required aria-describedby="nl-msg nl-legal"><button type="submit" class="btn btn--noir">PRÉVIENS-MOI →</button></div>
         <p class="form-msg" id="nl-msg" role="alert"></p>
       </form>
-      <div class="nl__foot"><p id="nl-legal"></p><button type="button" class="nl__no" data-close>[ NON MERCI ]</button></div>
+      <div class="nl__foot"><p id="nl-legal">Inscription simulée : aucune donnée n’est envoyée. Un concept TETU Industries.</p><button type="button" class="nl__no" data-close>[ NON MERCI ]</button></div>
     </div>
     <div id="nl-step2" hidden style="flex:1;display:flex;flex-direction:column">
       <p class="wide nl__title" role="status">C’EST NOTÉ. T’ES SUR LA LISTE.</p>
-      <div class="nl__foot" style="border-top:2px solid var(--noir)"><p>Le lien du drop 05 t’arrivera 1 h avant tout le monde. (Démo : rien n’a été envoyé.)</p><button type="button" class="nl__no" id="nl-ok-btn" data-close>[ FERMER ]</button></div>
+      <div class="nl__foot" style="border-top:2px solid var(--noir)"><p>Le lien du drop 05 t’arrivera 1 h avant tout le monde, le jour J à 18:00.</p><button type="button" class="nl__no" id="nl-ok-btn" data-close>[ FERMER ]</button></div>
     </div>
   </div>
 </div>

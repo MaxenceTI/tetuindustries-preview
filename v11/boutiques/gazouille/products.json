@@ -2,7 +2,7 @@
  {
   "handle": "framboise",
   "type": "flavor",
-  "name": "Framboise–Hibiscus",
+  "name": "Framboise-Hibiscus",
   "short": "Framboise",
   "color": "#FF5C8D",
   "accent": "#FFD6E3",
@@ -87,7 +87,7 @@
  {
   "handle": "yuzu",
   "type": "flavor",
-  "name": "Yuzu–Gingembre",
+  "name": "Yuzu-Gingembre",
   "short": "Yuzu",
   "color": "#FFD23F",
   "accent": "#FFF3B8",
@@ -172,7 +172,7 @@
  {
   "handle": "concombre",
   "type": "flavor",
-  "name": "Concombre–Menthe",
+  "name": "Concombre-Menthe",
   "short": "Concombre",
   "color": "#3DDC97",
   "accent": "#C9F7E2",
@@ -257,7 +257,7 @@
  {
   "handle": "myrtille",
   "type": "flavor",
-  "name": "Myrtille–Lavande",
+  "name": "Myrtille-Lavande",
   "short": "Myrtille",
   "color": "#8A7BFF",
   "accent": "#D9D4FF",
@@ -354,14 +354,14 @@
    "4 goûts",
    "Idéal pour tester"
   ],
-  "description": "Le meilleur moyen de rencontrer toute la bande : 2 Framboise–Hibiscus, 2 Yuzu–Gingembre, 2 Concombre–Menthe et 2 Myrtille–Lavande. Ensuite, tu sauras quoi mettre dans ta box.",
+  "description": "Le meilleur moyen de rencontrer toute la bande : 2 Framboise-Hibiscus, 2 Yuzu-Gingembre, 2 Concombre-Menthe et 2 Myrtille-Lavande. Ensuite, tu sauras quoi mettre dans ta box.",
   "image": "bundle",
   "sugar": 4,
   "kcal": 19,
   "caffeine": 30,
   "popularity": 95,
   "added": "2025-03-01",
-  "ingredients": "Contient les 4 goûts de la gamme. Seule Yuzu–Gingembre contient de la caféine (maté, 30 mg par canette). Détail des ingrédients sur chaque fiche goût.",
+  "ingredients": "Contient les 4 goûts de la gamme. Seule Yuzu-Gingembre contient de la caféine (maté, 30 mg par canette). Détail des ingrédients sur chaque fiche goût.",
   "nutrition": {
    "kcal": 18,
    "sugar": 4,
@@ -417,11 +417,11 @@
   "color": "#3DDC97",
   "accent": "#FFF6E9",
   "photoBg": "#F9EAD5",
-  "tagline": "Ton mix, tes règles. 12 ou 24 canettes, –15 % en abonnement.",
+  "tagline": "Ton mix, tes règles. 12 ou 24 canettes, -15 % en abonnement.",
   "notes": [
    "12 ou 24 canettes",
    "Mix libre",
-   "–15 % en abonnement"
+   "-15 % en abonnement"
   ],
   "description": "Choisis canette par canette. Tout framboise ? Moitié yuzu, moitié concombre ? Personne ne juge. La box se ferme quand elle est pleine.",
   "image": "bundle",
@@ -430,7 +430,7 @@
   "caffeine": 30,
   "popularity": 93,
   "added": "2025-09-01",
-  "ingredients": "Selon ton mix. Seule Yuzu–Gingembre contient de la caféine (maté, 30 mg par canette).",
+  "ingredients": "Selon ton mix. Seule Yuzu-Gingembre contient de la caféine (maté, 30 mg par canette).",
   "nutrition": {
    "kcal": 18,
    "sugar": 4,

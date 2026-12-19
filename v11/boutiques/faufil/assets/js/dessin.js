@@ -164,7 +164,7 @@
   FF.planDeCoupe = function (c) {
     var W = c.laize / 2, L = c.cm, k = 560 / Math.max(L, 150), larg = W * k, lon = L * k, x0 = 20, y0 = 26, s;
     var noms = [];
-    s = '<svg class="plan" viewBox="0 0 600 ' + n(larg + 78) + '" role="img" aria-label="Plan de coupe : ' + c.plan.poses.length + ' pièces posées sur ' + FF.metres(c.metres) + ' de tissu en ' + c.laize + ' cm de laize, plié en deux.">';
+    s = '<svg class="plan" viewBox="0 0 600 ' + n(larg + 78) + '" role="img" aria-label="Plan de coupe : ' + c.plan.poses.length + ' pièces posées sur ' + FF.metres(c.metres) + ' de tissu en ' + c.laize + ' cm de laize, plié en deux.">';
     s += '<rect class="pl-t" x="' + x0 + '" y="' + y0 + '" width="' + n(lon) + '" height="' + n(larg) + '"/>';
     c.plan.poses.forEach(function (q, idx) {
       var d = tracer(q.p.f, function (u, v) { return [x0 + (q.x + v * q.h) * k, y0 + larg - (q.y + u * q.w) * k]; });

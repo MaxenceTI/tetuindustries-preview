@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Suivre une commande · CRAN/</title>
-<meta name="description" content="Suivi de commande : cette boutique est une maquette, aucune commande réelle n’existe.">
+<meta name="description" content="Suivre un colis CRAN/ : numéro de commande, Colissimo suivi 48 h, expédition depuis Montreuil.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -36,17 +36,17 @@ if (location.protocol !== 'file:') ['archivo-var', 'plexmono-400'].forEach(funct
 <section class="doc-page">
   <header class="doc-hero">
     <p class="meta">AIDE · SUIVI</p>
-    <h1 class="wide">PAS DE COLIS.</h1>
-    <p class="lead up">CRAN/ est une maquette. Aucune commande n’est enregistrée, donc aucun suivi n’est possible. Le champ ci-dessous le rappelle, il n’interroge aucun transporteur.</p>
+    <h1 class="wide">OÙ EST MON COLIS<span class="signal-txt">?</span></h1>
+    <p class="lead up">Ton numéro de commande est dans l’e-mail de confirmation, sous la forme CRAN-04-0000. Colissimo suivi, 48 h depuis Montreuil. Commande passée avant 14:00 un jour ouvré : elle part le jour même.</p>
   </header>
   <div class="doc-body">
     
     <div class="g no-top">
       <div class="cell span-4 d-6">
-        <form class="contact-form" data-demo-form novalidate>
-          <label for="s-id">Numéro de commande (démo)</label>
+        <form class="contact-form" data-demo-form data-msg="AUCUNE COMMANDE À CE NUMÉRO. VÉRIFIE L’E-MAIL DE CONFIRMATION." novalidate>
+          <label for="s-id">Numéro de commande</label>
           <input class="input" id="s-id" name="order" type="text" placeholder="CRAN-04-0000" required>
-          <button class="btn btn--signal" type="submit">CHERCHER (DÉMO) →</button>
+          <button class="btn btn--signal" type="submit">SUIVRE MON COLIS →</button>
           <p class="form-msg" role="status" aria-live="polite"></p>
         </form>
         <p class="doc-note">Simulation : aucune commande n’existe.</p>
@@ -74,7 +74,7 @@ if (location.protocol !== 'file:') ['archivo-var', 'plexmono-400'].forEach(funct
         <div class="field-row"><input class="input" id="f-email" type="email" autocomplete="email" placeholder="toi@mail.fr" required><button class="btn btn--noir" type="submit">OK</button></div>
         <p class="form-msg" role="status" aria-live="polite"></p>
       </form>
-      <p class="meta">Un e-mail par drop. </p>
+      <p class="meta">Un e-mail par drop. Inscription simulée : aucune donnée n’est envoyée.</p>
     </div>
   </div>
   <p class="wide foot-giant" aria-hidden="true">CRAN<b>/</b></p>
@@ -135,11 +135,11 @@ if (location.protocol !== 'file:') ['archivo-var', 'plexmono-400'].forEach(funct
         <div class="row"><input class="input" id="nl-email" type="email" autocomplete="email" placeholder="toi@mail.fr" required aria-describedby="nl-msg nl-legal"><button type="submit" class="btn btn--noir">PRÉVIENS-MOI →</button></div>
         <p class="form-msg" id="nl-msg" role="alert"></p>
       </form>
-      <div class="nl__foot"><p id="nl-legal"></p><button type="button" class="nl__no" data-close>[ NON MERCI ]</button></div>
+      <div class="nl__foot"><p id="nl-legal">Inscription simulée : aucune donnée n’est envoyée. Un concept TETU Industries.</p><button type="button" class="nl__no" data-close>[ NON MERCI ]</button></div>
     </div>
     <div id="nl-step2" hidden style="flex:1;display:flex;flex-direction:column">
       <p class="wide nl__title" role="status">C’EST NOTÉ. T’ES SUR LA LISTE.</p>
-      <div class="nl__foot" style="border-top:2px solid var(--noir)"><p>Le lien du drop 05 t’arrivera 1 h avant tout le monde. (Démo : rien n’a été envoyé.)</p><button type="button" class="nl__no" id="nl-ok-btn" data-close>[ FERMER ]</button></div>
+      <div class="nl__foot" style="border-top:2px solid var(--noir)"><p>Le lien du drop 05 t’arrivera 1 h avant tout le monde, le jour J à 18:00.</p><button type="button" class="nl__no" id="nl-ok-btn" data-close>[ FERMER ]</button></div>
     </div>
   </div>
 </div>

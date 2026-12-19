@@ -306,7 +306,7 @@
       + '<div><dt>Livraison</dt><dd>' + (offert ? 'Offerte' : PL.euros(port)) + '</dd></div>'
       + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + PL.euros(st + port) + '</dd></div></dl>'
       + '<button type="button" class="btn btn--large" data-commander>Commander</button>'
-      + '<p class="tiroir__note" data-note-commande hidden>La commande s’arrête ici : Petit Lundi est une marque fictive, aucun paiement n’est possible.</p>';
+      + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Vous recevez le récapitulatif par e-mail, puis le numéro de suivi au départ du colis. Démonstration : rien n’est réellement enregistré.</p>';
   }
   function surClic(e) {
     var b = e.target.closest ? e.target.closest('button') : null;

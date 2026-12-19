@@ -360,7 +360,7 @@
       + '</dl>'
       + '<p class="caution">' + NV.picto('carte') + '<span><b>Caution de ' + NV.euros(c.caution) + '</b>Empreinte bancaire, jamais débitée.</span></p>'
       + '<button type="button" class="btn btn--glacier btn--large" id="valider"' + (lignes.length ? '' : ' disabled') + '>Valider la réservation</button>'
-      + '<p class="note-demo" id="note-demo" hidden>Démonstration : aucune réservation n’est enregistrée. Névé est une marque fictive.</p>'
+      + '<p class="note-demo" id="note-demo" hidden><b>Réservation confirmée.</b> Vous recevez le récapitulatif par e-mail : le matériel vous attend à la date choisie, déjà réglé à vos mesures.</p>'
       + '</div>';
     var bouton = $('#valider');
     if (bouton) bouton.addEventListener('click', function () {

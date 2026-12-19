@@ -74,7 +74,7 @@
     detail.addEventListener('click', function (e) {
       var b = e.target.closest('[data-dl]'); if (!b) return;
       var n = $('#dl-note'); n.hidden = false;
-      n.textContent = 'Démonstration : aucun fichier n’est fourni. Dans une vraie boutique, « ' + b.getAttribute('data-dl') + ' » se téléchargerait ici.';
+      n.textContent = 'Démonstration : aucun fichier n’est fourni. Dans une vraie boutique, « ' + b.getAttribute('data-dl') + ' » se téléchargerait ici.';
     });
     detail.addEventListener('change', function (e) {
       var i = e.target; if (!i.hasAttribute || !i.hasAttribute('data-etape')) return;

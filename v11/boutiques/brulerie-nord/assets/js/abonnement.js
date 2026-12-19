@@ -105,7 +105,7 @@
 
     /* barre collante (petits écrans) */
     if (barre) {
-      barre.innerHTML = '<a href="#recap" aria-label="Voir le récapitulatif : ' + esc(nom) + ', ' + t.nom + ', toutes les ' + etat.rythme + ' semaines, ' + BN.euro(pa).replace(' ', ' ') + ' par envoi">' +
+      barre.innerHTML = '<a href="#recap" aria-label="Voir le récapitulatif : ' + esc(nom) + ', ' + t.nom + ', toutes les ' + etat.rythme + ' semaines, ' + BN.euro(pa).replace(' ', ' ') + ' par envoi">' +
         '<span class="compo-barre__h">' + esc(c.nomLong ? 'Sélection' : c.nom) + ' · ' + t.nom + ' · ' + etat.rythme + ' sem.</span>' +
         '<span class="compo-barre__p' + (anime ? ' bouge' : '') + '">' + BN.euro(pa) + ' <small>par envoi</small></span>' +
         '<span class="compo-barre__s">' + BN.euro(pt) + ' la tasse, ' + BN.euro(eco) + ' de moins</span></a>' +
@@ -143,7 +143,7 @@
     etat.taille = conseil.taille; etat.rythme = conseil.rythme;
     maj(true);
     assistant.rendre();
-    BN.annonce('Réglage appliqué : ' + BN.taille(etat.taille).nom + ', ' + BN.rythmeTexte(etat.rythme) + '.');
+    BN.annonce('Réglage appliqué : ' + BN.taille(etat.taille).nom + ', ' + BN.rythmeTexte(etat.rythme) + '.');
   });
   document.addEventListener('click', function (e) {
     if (!e.target.closest('[data-ajouter]')) return;

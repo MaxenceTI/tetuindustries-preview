@@ -203,7 +203,7 @@
       { cle: 'douceur', nom: 'Douceur', r: 48, classe: 'roue__a3' }
     ];
     var desc = anneaux.map(function (a) { return a.nom + ' ' + c[a.cle] + ' sur 5'; }).join(', ');
-    var s = '<svg class="roue" viewBox="0 0 240 240" role="img" aria-label="Profil de goût : ' + esc(desc) + '" focusable="false">';
+    var s = '<svg class="roue" viewBox="0 0 240 240" role="img" aria-label="Profil de goût : ' + esc(desc) + '" focusable="false">';
     anneaux.forEach(function (a) {
       var d = 'M' + cx + ' ' + (cy - a.r) + 'A' + a.r + ' ' + a.r + ' 0 1 1 ' + (cx - a.r) + ' ' + cy;
       var lon = 1.5 * Math.PI * a.r;
@@ -247,7 +247,7 @@
     s += '<p class="cafe__notes">' + esc(c.notes.join(', ')) + '</p>';
     s += D.jauges(c);
     s += '<div class="cafe__bas"><p class="cafe__prix"><strong>' + BN.euro(pu) + '</strong><span>les 250 g</span><em>' + BN.euro(pa) + ' en abonnement</em></p>';
-    s += '<button type="button" class="btn-rond" data-ajout-rapide="' + c.id + '" aria-label="Ajouter au panier : ' + esc(c.nom) + ', 250 g en grains">' + BN.ico('plus') + '</button></div>';
+    s += '<button type="button" class="btn-rond" data-ajout-rapide="' + c.id + '" aria-label="Ajouter au panier : ' + esc(c.nom) + ', 250 g en grains">' + BN.ico('plus') + '</button></div>';
     s += '</div></article>';
     return s;
   };

@@ -13,7 +13,7 @@
   var $ = function (s, c) { return (c || doc).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
   C.$ = $; C.$$ = $$;
-  var NNBSP = ' ', NBSP = ' ';
+  var NNBSP = ' ', NBSP = ' ', AP = '’';
   C.NNBSP = NNBSP;
 
   var fmtInt = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 });
@@ -86,7 +86,7 @@
     return t;
   };
 
-  /* Jours ouvrés (lun–ven, hors fériés fixes français) */
+  /* Jours ouvrés (lun-ven, hors fériés fixes français) */
   var HOLIDAYS = ['01-01', '05-01', '05-08', '07-14', '08-15', '11-01', '11-11', '12-25'];
   function isBusiness(dt) { // dt = Date UTC représentant une date civile
     var wd = dt.getUTCDay();
@@ -289,11 +289,11 @@
     var ratio = Math.min(1, sub / S.freeShipping);
     var srText;
     if (!free) {
-      srText = 'Livraison offerte dès 150 €. Plus que ' + C.price(S.freeShipping - sub) + '.';
+      srText = 'Livraison offerte dès 150 €. Plus que ' + C.price(S.freeShipping - sub) + '.';
       bar.innerHTML = '<p class="ship-bar__line"><span>LIVRAISON OFFERTE DÈS ' + C.price(S.freeShipping) + '</span>' + C.ascii(ratio, 10) + '</p>' +
         '<p class="ship-bar__line"><span>PLUS QUE <b class="signal-txt">' + C.price(S.freeShipping - sub) + '</b></span><span class="meta">' + Math.round(ratio * 100) + '' + NNBSP + '%</span></p>';
     } else if (!express) {
-      srText = 'Livraison offerte débloquée. Express 24 h offerte dès 250 €, plus que ' + C.price(S.expressTier - sub) + '.';
+      srText = 'Livraison offerte débloquée. Express 24 h offerte dès 250 €, plus que ' + C.price(S.expressTier - sub) + '.';
       bar.innerHTML = '<p class="ship-bar__line"><span class="ship-bar__ok">LIVRAISON OFFERTE ✓</span>' + C.ascii((sub - S.freeShipping) / (S.expressTier - S.freeShipping), 10, 'ascii--signal') + '</p>' +
         '<p class="ship-bar__line"><span>EXPRESS 24 H OFFERTE DÈS ' + C.price(S.expressTier) + '</span><span>PLUS QUE <b class="signal-txt">' + C.price(S.expressTier - sub) + '</b></span></p>';
     } else {
@@ -306,10 +306,10 @@
     foot.innerHTML =
       '<p class="sum"><span>Sous-total</span><span class="tnum">' + C.price(sub) + '</span></p>' +
       '<p class="sum"><span>Livraison</span><span>' + (express ? 'EXPRESS OFFERTE' : free ? 'OFFERTE' : C.price(S.shipping)) + '</span></p>' +
-      '<p class="sum sum--total"><span>Total TTC</span><span class="tnum">' + C.price(sub + (free ? 0 : S.shipping)) + '</span></p>' +
+      '<p class="sum sum--total"><span>Total, TVA incluse</span><span class="tnum">' + C.price(sub + (free ? 0 : S.shipping)) + '</span></p>' +
       '<p class="cutoff">' + (sh.sameDay ? 'COMMANDE AVANT <b>14:00</b> → EXPÉDIÉ AUJOURD’HUI' : 'EXPÉDIÉ ' + sh.shipLabel + ' → CHEZ TOI ' + sh.deliveryFull) + '</p>' +
       '<button type="button" class="btn btn--signal btn--block" data-checkout>COMMANDER · ' + C.price(sub + (free ? 0 : S.shipping)) + '</button>' +
-      '<p class="demo-note">Maquette, projet conceptuel, TETU Industries. Aucune commande n’est réelle.</p>';
+      '<p class="demo-note">Paiement sécurisé' + NNBSP + ': CB, Apple Pay, PayPal. Échange de taille gratuit sous 14 jours.</p>';
   }
   C.openCart = function (returnTo) {
     renderDrawer();
@@ -562,7 +562,7 @@
         if (msg) {
           msg.classList.remove('is-err');
           msg.classList.add('is-ok');
-          msg.textContent = 'C’EST NOTÉ. (DÉMO' + NNBSP + ': RIEN N’EST ENVOYÉ.)';
+          msg.textContent = f.dataset.msg || 'C' + AP + 'EST NOTÉ.';
         }
         f.reset();
       });
@@ -583,7 +583,7 @@
           input.focus(); return;
         }
         input.removeAttribute('aria-invalid');
-        msg.textContent = (allowPhone ? 'T’ES SUR LA LISTE. LE LIEN DU DROP 05 ARRIVE 1 H AVANT.' : 'C’EST NOTÉ.') + ' (DÉMO' + NNBSP + ': RIEN N’EST ENVOYÉ.)';
+        msg.textContent = allowPhone ? 'T' + AP + 'ES SUR LA LISTE. LE LIEN DU DROP 05 ARRIVE 1 H AVANT.' : 'C' + AP + 'EST NOTÉ. UN E-MAIL PAR DROP, PAS UN DE PLUS.';
         input.value = ''; input.blur();
         try { localStorage.setItem(S.nlKey, JSON.stringify({ t: Date.now(), s: 'inscrit' })); } catch (e2) {}
       });

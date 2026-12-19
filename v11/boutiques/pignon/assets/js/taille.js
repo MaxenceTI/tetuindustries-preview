@@ -28,21 +28,21 @@
     if (!ouvert && marge < 1) {
       var rc = P.conseiller(stature, ej, 'canal');
       r.alerte = 'canal'; r.canal = rc.taille;
-      r.phrase = 'Avec ' + P.cm(ej) + ' d’entrejambe, nos cadres fermés sont trop hauts pour vous : le plus petit s’enjambe à ' + P.cm(r.enj)
+      r.phrase = 'Avec ' + P.cm(ej) + ' d’entrejambe, nos cadres fermés sont trop hauts pour vous : le plus petit s’enjambe à ' + P.cm(r.enj)
         + '. Le Canal, à cadre ouvert, s’enjambe à ' + P.cm(rc.enj) + ' et vous ira en taille ' + rc.taille + '.';
       return r;
     }
     if (ouvert && ej < 64) {
       r.alerte = 'petit';
-      r.phrase = 'Notre plus petit cadre se règle à partir de 64' + NB + 'cm d’entrejambe. Le mieux est de venir l’essayer à l’atelier : nous vérifierons ensemble.';
+      r.phrase = 'Notre plus petit cadre se règle à partir de 64' + NB + 'cm d’entrejambe. Le mieux est de venir l’essayer à l’atelier : nous vérifierons ensemble.';
       return r;
     }
     r.phrase = 'Avec ' + P.cm(ej) + ' d’entrejambe, ' + nom + ' vous laisse ' + P.cm(marge) + ' de marge au-dessus du cadre, et votre selle se règle à '
       + P.cm(r.selle, true) + ' de l’axe du pédalier.';
     var iS = parStature(stature);
-    if (!ouvert && marge < MARGE_MIN) r.note = 'La marge est juste : essayez-le à l’atelier avant de commander, ou regardez le Canal, à cadre ouvert.';
-    else if (iS > i) r.note = 'Votre taille seule aurait donné un ' + P.TAILLES[iS].id + '. Vos jambes sont plutôt courtes pour votre stature, et c’est l’entrejambe qui décide : un cadre trop haut ne s’enjambe pas.';
-    else if (iS < i) r.note = 'Votre taille seule aurait donné un ' + P.TAILLES[iS].id + '. Vous avez de grandes jambes : le cadre ' + r.taille + ' vous évite une tige de selle trop sortie.';
+    if (!ouvert && marge < MARGE_MIN) r.note = 'La marge est juste : essayez-le à l’atelier avant de commander, ou regardez le Canal, à cadre ouvert.';
+    else if (iS > i) r.note = 'Votre taille seule aurait donné un ' + P.TAILLES[iS].id + '. Vos jambes sont plutôt courtes pour votre stature, et c’est l’entrejambe qui décide : un cadre trop haut ne s’enjambe pas.';
+    else if (iS < i) r.note = 'Votre taille seule aurait donné un ' + P.TAILLES[iS].id + '. Vous avez de grandes jambes : le cadre ' + r.taille + ' vous évite une tige de selle trop sortie.';
     return r;
   };
 
@@ -54,13 +54,13 @@
     var idModele = o.modele ? o.modele() : 'faubourg';
     racine.classList.add('guide');
     racine.innerHTML = '<form class="guide__saisie" novalidate>'
-      + (o.choixModele ? '<div class="champ"><label for="' + id + '-m">Pour quel modèle ?</label><select id="' + id + '-m" data-modele>'
+      + (o.choixModele ? '<div class="champ"><label for="' + id + '-m">Pour quel modèle ?</label><select id="' + id + '-m" data-modele>'
         + P.MODELES.map(function (m) { return '<option value="' + m.id + '">' + P.esc(m.nom) + ', ' + P.esc(m.usage.toLowerCase()) + '</option>'; }).join('') + '</select></div>' : '')
       + '<div class="guide__champs">'
       + '<div class="champ"><label for="' + id + '-s">Votre taille</label><div class="champ__unite"><input id="' + id + '-s" data-s type="number" inputmode="numeric" min="140" max="210" step="1" value="' + mes.s + '" aria-describedby="' + id + '-err"><span>cm</span></div></div>'
       + '<div class="champ"><label for="' + id + '-e">Votre entrejambe</label><div class="champ__unite"><input id="' + id + '-e" data-e type="number" inputmode="numeric" min="60" max="100" step="1" value="' + mes.ej + '" aria-describedby="' + id + '-err"><span>cm</span></div></div>'
       + '</div>'
-      + '<details class="guide__aide"><summary>Comment mesurer son entrejambe ?</summary>'
+      + '<details class="guide__aide"><summary>Comment mesurer son entrejambe ?</summary>'
       + '<p>Pieds nus, dos au mur, glissez un livre entre vos jambes, tranche vers le haut, et remontez-le sans forcer. Mesurez du sol jusqu’au dessus du livre.</p></details>'
       + '<p class="champ__erreur" id="' + id + '-err" role="alert" hidden></p>'
       + '<div data-resultat aria-live="polite"></div>'
@@ -94,7 +94,7 @@
       var s = parseFloat(champS.value), ej = parseFloat(champE.value), message = '';
       if (!(s >= 140 && s <= 210)) message = 'Indiquez votre taille en centimètres, entre 140 et 210.';
       else if (!(ej >= 60 && ej <= 100)) message = 'Indiquez votre entrejambe en centimètres, entre 60 et 100.';
-      else if (ej / s < 0.4 || ej / s > 0.54) message = 'Ces deux mesures ne vont pas ensemble : l’entrejambe fait d’habitude 44 à 50 % de la taille. Vérifiez-les.';
+      else if (ej / s < 0.4 || ej / s > 0.54) message = 'Ces deux mesures ne vont pas ensemble : l’entrejambe fait d’habitude 44 à 50 % de la taille. Vérifiez-les.';
       champS.setAttribute('aria-invalid', String(!(s >= 140 && s <= 210)));
       champE.setAttribute('aria-invalid', String(!!message && s >= 140 && s <= 210));
       err.hidden = !message; err.textContent = message;

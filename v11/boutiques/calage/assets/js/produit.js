@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<div class="achat__q">' + B.qteHtml(f, qte, { grand: true, id: 'qte', nom: m.court }) + '<p data-colis></p></div></div>' +
     '<dl class="achat__tot" aria-live="polite"><div><dt>Prix unitaire</dt><dd data-unit></dd></div><div><dt>Total</dt><dd data-total></dd></div></dl>' +
     '<div data-pouce aria-live="polite"></div>' +
-    '<div class="achat__devis" data-devis-bloc hidden><p><b data-devis-t></b>À ce volume, le prix se discute : nous vous répondons sous une demi-journée ouvrée.</p><button type="button" class="btn btn--clair btn--petit" data-dev>Demander un devis</button></div>' +
+    '<div class="achat__devis" data-devis-bloc hidden><p><b data-devis-t></b>À ce volume, le prix se discute : nous vous répondons sous une demi-journée ouvrée.</p><button type="button" class="btn btn--clair btn--petit" data-dev>Demander un devis</button></div>' +
     '<div class="achat__cta"><button type="button" class="btn btn--plein" data-ajouter></button>' +
     '<div class="achat__2"><button type="button" class="btn" data-ech>Recevoir un échantillon</button><button type="button" class="btn" data-dev>Demander un devis</button></div></div>' +
     '<ul class="achat__gar"><li>' + D.picto('camion') + '<span>Livraison offerte dès ' + C.euro(C.FRANCO) + ' d’achat, ' + C.euro(C.PORT) + ' en dessous</span></li>' +
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return '<table class="specs"><caption>Caractéristiques</caption><tbody>' + l.map(function (x) { return '<tr><th scope="row">' + x[0] + '</th><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>';
   }
   function detail() {
-    $('[data-detail]').innerHTML = '<div class="detail__texte"><p class="sur-titre"><span class="sur-titre__n">' + f.ref.split('-')[0] + '</span>Description</p>' +
+    $('[data-detail]').innerHTML = '<div class="detail__texte"><p class="sur-titre">Description</p>' +
       '<h2 class="t2">' + (m.boite ? 'Faite pour voyager.' : 'Fait pour l’expédition.') + '</h2>' +
       '<p class="chapo">' + m.description + '</p>' +
       '<ul class="detail__pts">' + m.points.map(function (p, i) { return '<li><span>0' + (i + 1) + '</span>' + p + '</li>'; }).join('') + '</ul></div>' +
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ? '<b>' + C.nombre(n) + ' paquet' + (n > 1 ? 's' : '') + ' de ' + f.lot + '</b><br>Vendu par paquets de ' + f.lot + ' ' + m.unite[1]
       : '<b>' + C.nombre(qte) + ' ' + C.unite(m, qte) + '</b><br>Vendu à l’unité';
     bd.hidden = !(qte >= seuil || p.total >= C.SEUIL_DEVIS);
-    $('[data-devis-t]', achat).textContent = qte >= seuil ? 'Plus de ' + C.nombre(seuil) + ' ' + m.unite[1] + ' ?' : 'Plus de ' + C.euro(C.SEUIL_DEVIS) + ' sur une référence ?';
+    $('[data-devis-t]', achat).textContent = qte >= seuil ? 'Plus de ' + C.nombre(seuil) + ' ' + m.unite[1] + ' ?' : 'Plus de ' + C.euro(C.SEUIL_DEVIS) + ' sur une référence ?';
     $('[data-ajouter]', achat).innerHTML = 'Ajouter au panier, ' + C.euro(p.total) + B.ico('fleche', 'ico--fl');
   }
   function choisir(ref, defile) {

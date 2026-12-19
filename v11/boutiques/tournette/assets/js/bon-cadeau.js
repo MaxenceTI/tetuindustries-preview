@@ -71,8 +71,8 @@
     if (b.mode === 'montant') {
       var possibles = T.ATELIERS.filter(function (x) { return x.prix <= b.montant; }).sort(function (x, y) { return y.prix - x.prix; });
       var qui = b.pour || 'la personne';
-      if (!b.montant) idee.textContent = 'Indiquez un montant entre 20 et 400 €.';
-      else if (!possibles.length) idee.textContent = 'Ce montant se complète au moment de réserver : le premier atelier est à 28 €.';
+      if (!b.montant) idee.textContent = 'Indiquez un montant entre 20 et 400 €.';
+      else if (!possibles.length) idee.textContent = 'Ce montant se complète au moment de réserver : le premier atelier est à 28 €.';
       else idee.innerHTML = 'Avec ' + T.euros(b.montant) + ', ' + T.propre(qui) + ' peut choisir parmi ' + (possibles.length === 1 ? 'un atelier' : possibles.length + ' ateliers') +
         ', dont <a href="produit.html?a=' + possibles[0].id + '">' + possibles[0].nom + '</a>. Le solde reste utilisable pendant douze mois.';
     }
@@ -83,13 +83,13 @@
       valeur = COURTS[a.id] || a.nom;
       sous = places + ' ' + (a.unite === 'personne' ? (places > 1 ? 'places' : 'place') : (places > 1 ? a.unites : a.unite)) + ', date au choix';
     } else {
-      valeur = b.montant ? T.euros(b.montant) : '… €';
+      valeur = b.montant ? T.euros(b.montant) : '… €';
       sous = 'sur tous les ateliers';
     }
     apercu.innerHTML = T.bonSVG({
       theme: b.theme, pour: b.pour, de: b.de, message: b.message, valeur: valeur, sous: sous, code: code,
       validite: 'Valable 12 mois, jusqu’au ' + T.dateSimple(validite, true),
-      alt: 'Aperçu du bon cadeau : ' + (b.mode === 'atelier' ? a.nom + ', ' + sous : valeur + ' ' + sous) + (b.pour ? ', pour ' + b.pour : '') + (b.de ? ', de la part de ' + b.de : '') + '.'
+      alt: 'Aperçu du bon cadeau : ' + (b.mode === 'atelier' ? a.nom + ', ' + sous : valeur + ' ' + sous) + (b.pour ? ', pour ' + b.pour : '') + (b.de ? ', de la part de ' + b.de : '') + '.'
     });
     if (dernierTheme && dernierTheme !== b.theme) {
       var svg = $('.bon', apercu); svg.classList.add('bouge');
@@ -106,7 +106,7 @@
     } else {
       legende.innerHTML = '<strong>Vous recevez ce bon en PDF dès la commande.</strong>À imprimer au format A5, ou à glisser dans une enveloppe à la main.';
     }
-    $$('[data-total]').forEach(function (el) { el.textContent = b.prix ? T.euros(b.prix) : '… €'; });
+    $$('[data-total]').forEach(function (el) { el.textContent = b.prix ? T.euros(b.prix) : '… €'; });
     $$('[data-total-lib]').forEach(function (el) {
       el.textContent = b.mode === 'atelier' ? places + ' × ' + (COURTS[a.id] || a.nom) : 'Bon cadeau';
     });
@@ -147,13 +147,13 @@
     var b = lire(), fautes = [];
     [form.libre, form.pour, form.de, form.mail, champDate].forEach(effacerErreur);
     if (b.mode === 'montant' && form.montant.value === 'autre' && (b.montant < 20 || b.montant > 400)) {
-      fautes.push(erreur(form.libre, 'err-montant', 'Choisissez un montant entre 20 et 400 €.'));
+      fautes.push(erreur(form.libre, 'err-montant', 'Choisissez un montant entre 20 et 400 €.'));
     }
     if (!b.pour) fautes.push(erreur(form.pour, 'err-pour', 'Indiquez le prénom de la personne qui recevra le bon.'));
     if (!b.de) fautes.push(erreur(form.de, 'err-de', 'Indiquez votre prénom, il figure sur le bon.'));
     if (b.canal === 'email') {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.mail)) {
-        fautes.push(erreur(form.mail, 'err-mail', b.mail ? 'Cette adresse semble incomplète : il faut un @ et un point.' : 'Indiquez l’e-mail du destinataire, ou choisissez « À imprimer ».'));
+        fautes.push(erreur(form.mail, 'err-mail', b.mail ? 'Cette adresse semble incomplète : il faut un @ et un point.' : 'Indiquez l’e-mail du destinataire, ou choisissez « À imprimer ».'));
       }
       if (!b.envoi || b.envoi < champDate.min || b.envoi > champDate.max) {
         fautes.push(erreur(champDate, 'err-date', 'Choisissez une date entre aujourd’hui et le ' + T.dateSimple(finEnvoi, true) + '.'));

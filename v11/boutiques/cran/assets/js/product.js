@@ -65,7 +65,7 @@
   var gal = p.gallery.map(function (g, i) {
     var n = '<span class="gal-item__n">' + C.pad(i + 1) + '/' + C.pad(total) + '</span>';
     if (g.svg) return '<figure class="gal-item gal-item--wide measure">' + n + measureSVG(g.svg) + '</figure>';
-    if (g.type === 'typo') return '<figure class="gal-item gal-item--typo gal-item--wide" role="img" aria-label="' + C.esc(g.alt) + '">' + n + '<span class="meta">LOT DE 3 PAIRES · 39–42 / 43–46</span><span class="typo-art">CHAUS&shy;SETTES<br><em>×3</em></span><span class="meta">COTON PEIGNÉ 80 % · CÔTES HAUTES 22 CM · BARCELOS (PT)</span></figure>';
+    if (g.type === 'typo') return '<figure class="gal-item gal-item--typo gal-item--wide" role="img" aria-label="' + C.esc(g.alt) + '">' + n + '<span class="meta">LOT DE 3 PAIRES · 39-42 / 43-46</span><span class="typo-art">CHAUS&shy;SETTES<br><em>×3</em></span><span class="meta">COTON PEIGNÉ 80 % · CÔTES HAUTES 22 CM · BARCELOS (PT)</span></figure>';
     return '<figure class="gal-item">' + n + C.imgTag(g.img, g.alt, { pos: g.pos, zoom: g.zoom, eager: i === 0, sizes: '(min-width:1024px) 31vw, 100vw' }) + '</figure>';
   }).join('');
 
@@ -74,7 +74,7 @@
   var stockTot = C.stockTotal(p);
   var unit = p.units ? ' <span class="meta">· soit ' + C.price(Math.round(p.price / p.units)) + ' ' + p.unitLabel + '</span>' : '';
   var colors = p.colors.length > 1
-    ? '<div><p class="opt-head"><span>COULEUR' + C.NNBSP + ': <b id="color-val">' + state.color + '</b></span><span class="meta">PHOTO' + C.NNBSP + ': ' + (p.photoColor || '–') + '</span></p><div class="colors" role="radiogroup" aria-label="Couleur">' +
+    ? '<div><p class="opt-head"><span>COULEUR' + C.NNBSP + ': <b id="color-val">' + state.color + '</b></span><span class="meta">PHOTO' + C.NNBSP + ': ' + (p.photoColor || '-') + '</span></p><div class="colors" role="radiogroup" aria-label="Couleur">' +
       p.colors.map(function (c, i) { return '<button type="button" class="size" role="radio" aria-checked="' + (i === 0) + '" data-color="' + c + '"' + (i ? ' tabindex="-1"' : '') + '>' + c + '</button>'; }).join('') + '</div>' +
       '<p class="meta" style="margin-top:8px">La couleur ne change pas la photo, toutes les vues montrent le coloris ' + (p.photoColor || '').toLowerCase() + '.</p></div>'
     : '<div><p class="opt-head"><span>COULEUR' + C.NNBSP + ': <b>' + p.colors[0] + '</b></span><span class="meta">COLORIS UNIQUE</span></p></div>';
@@ -98,7 +98,7 @@
     colors + sizesHTML +
     '<div><div class="buy-row"><div class="qty" role="group" aria-label="Quantité"><button type="button" data-pq="-1" aria-label="Diminuer la quantité">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="10" value="1" aria-label="Quantité"><button type="button" data-pq="1" aria-label="Augmenter la quantité">+</button></div>' +
     '<button type="button" class="btn btn--signal" id="atc">AJOUTER · ' + C.price(p.price) + '</button></div>' +
-    '<p class="meta" style="margin-top:10px">CB · Apple Pay · PayPal, démo' + C.NNBSP + ': aucun paiement réel</p></div>' +
+    '<p class="meta" style="margin-top:10px">CB · APPLE PAY · PAYPAL · PAIEMENT SÉCURISÉ</p></div>' +
     '<div class="ship">' +
     '<p class="ship__row"><span class="ico" aria-hidden="true">→</span><span>' + (sh.sameDay ? 'COMMANDE AVANT 14:00 → EXPÉDIÉ AUJOURD’HUI' : 'EXPÉDIÉ ' + sh.shipLabel + ' (' + sh.shipFull + ')') + '<br><b class="strong">CHEZ TOI ' + sh.deliveryFull + '</b> <span class="meta">· COLISSIMO 48 H</span></span></p>' +
     '<p class="ship__row"><span class="ico" aria-hidden="true">€</span><span>LIVRAISON ' + C.price(S.shipping) + ' · <b class="strong">OFFERTE DÈS ' + C.price(S.freeShipping) + '</b></span></p>' +

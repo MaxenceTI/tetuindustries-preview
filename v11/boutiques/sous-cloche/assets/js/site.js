@@ -129,7 +129,7 @@
     pied.innerHTML = '<p class="tiroir__retrait"><b>Retrait en boutique, gratuit.</b> Prêt ' + esc(b.aux) + ' dès ' + esc(SC.direCreneau(pr)) + ', ou à Chantenay.</p>'
       + '<dl class="comptes"><div><dt>Total TTC</dt><dd>' + SC.euros(total()) + '</dd></div></dl>'
       + '<button type="button" class="btn btn--large" data-commander>Commander pour un retrait</button>'
-      + '<p class="tiroir__note" data-note-commande hidden>Démonstration : aucune commande n’est enregistrée. Sous Cloche est une marque fictive.</p>';
+      + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Votre plateau vous attend au comptoir au créneau choisi, et vous recevez un rappel la veille. Démonstration&nbsp;: rien n’est réellement enregistré.</p>';
   }
   function surClic(e) {
     var b = e.target.closest ? e.target.closest('button') : null, i;

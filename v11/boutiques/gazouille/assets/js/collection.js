@@ -5,7 +5,7 @@
   var grid = $('#grid'); if (!grid) return;
 
   var FORMAT = { pack: 'Pack de canettes', decouverte: 'Pack découverte', box: 'Box à composer', abonnement: 'Dispo en abonnement' };
-  var PRICE = { lt20: 'Moins de 20 €', '20-30': '20 à 30 €', gt30: 'Plus de 30 €' };
+  var PRICE = { lt20: 'Moins de 20 €', '20-30': '20 à 30 €', gt30: 'Plus de 30 €' };
   var state = { gout: [], format: [], cafeine: '', prix: '', tri: 'aimes' };
 
   // lecture de l'URL (?gout=framboise,yuzu&format=pack&cafeine=non&prix=lt20&tri=prix)
@@ -98,9 +98,9 @@
     var d = GZ.get('decouverte');
     return '<article class="promo" data-reveal style="--pb:' + d.photoBg + '">' +
       '<div class="promo__media">' + A.picture(d.image, { sizes: '(min-width: 1024px) 30vw, 90vw', alt: 'Le pack découverte : une box en carton et quatre canettes colorées' }) + '</div>' +
-      '<div class="promo__body"><p class="eyebrow">Tu hésites ?</p><h3 class="promo__title">Pas sûr ? Le pack découverte.</h3>' +
+      '<div class="promo__body"><p class="eyebrow">Pour commencer</p><h3 class="promo__title">Pas sûr ? Le pack découverte.</h3>' +
       '<p>2 canettes de chaque goût, 8 au total. Le meilleur moyen de trouver ta préférée.</p>' +
-      '<p class="promo__price">24 € <span class="muted">· 3,00 €/canette</span></p>' +
+      '<p class="promo__price">19 € <span class="muted">· 2,38 €/canette</span></p>' +
       '<div class="promo__cta"><button type="button" class="btn btn--sm btn--ink" data-add data-handle="decouverte">' + A.icon('plus') + 'Ajouter</button><a class="link" href="produit.html?p=decouverte">Voir le détail</a></div></div></article>';
   }
   function render(push) {

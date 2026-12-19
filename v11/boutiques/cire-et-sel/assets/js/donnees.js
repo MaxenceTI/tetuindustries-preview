@@ -23,8 +23,8 @@
     entree: { nom: 'L’entrée', mot: 'Ce qui accueille, sans s’imposer à ceux qui passent.' },
     salon: { nom: 'Le salon', mot: 'Une grande pièce demande une senteur qui tient la distance.' },
     cuisine: { nom: 'La cuisine', mot: 'Des notes franches, qui s’accordent avec ce qui mijote.' },
-    chambre: { nom: 'La chambre', mot: 'Rien de capiteux : une senteur qui se fait oublier.' },
-    bain: { nom: 'La salle de bain', mot: 'Petite pièce, vapeur chaude : une bougie légère suffit.' },
+    chambre: { nom: 'La chambre', mot: 'Rien de capiteux : une senteur qui se fait oublier.' },
+    bain: { nom: 'La salle de bain', mot: 'Petite pièce, vapeur chaude : une bougie légère suffit.' },
     bureau: { nom: 'Le bureau', mot: 'De quoi tenir compagnie sans distraire.' }
   };
 
@@ -76,14 +76,14 @@
       id: 'figuier-du-mur', n: 3, nom: 'Figuier du mur', lignes: ['Figuier', 'du mur'], couleur: '#84933F',
       famille: 'vert', ambiances: ['matin', 'cuisine'], pieces: ['entree', 'cuisine', 'bureau'], intensite: 3,
       accroche: 'La feuille froissée entre les doigts, le fruit encore tiède.',
-      texte: 'Tout l’arbre et pas seulement la figue : la feuille verte et râpeuse, la sève laiteuse, le bois chauffé par le mur. Une senteur de fin d’été qui reste nette, jamais confiturée.',
+      texte: 'Tout l’arbre et pas seulement la figue : la feuille verte et râpeuse, la sève laiteuse, le bois chauffé par le mur. Une senteur de fin d’été qui reste nette, jamais confiturée.',
       tete: ['Feuille de figuier', 'Bourgeon de cassis'], coeur: ['Lait de figue', 'Feuille de tomate'], fond: ['Bois de cèdre', 'Mousse']
     },
     {
       id: 'midi-au-jardin', n: 4, nom: 'Midi au jardin', lignes: ['Midi', 'au jardin'], couleur: '#D7A02B',
       famille: 'vert', ambiances: ['matin', 'cuisine'], pieces: ['cuisine'], intensite: 3,
       accroche: 'Un citron coupé sur la planche, du romarin plein les mains.',
-      texte: 'Pensée pour la cuisine : elle chasse les odeurs de cuisson sans rien masquer. Le citron et le pamplemousse partent vite, les herbes du jardin s’installent, le vétiver tient le tout au sec.',
+      texte: 'Pensée pour la cuisine : elle chasse les odeurs de cuisson sans rien masquer. Le citron et le pamplemousse partent vite, les herbes du jardin s’installent, le vétiver tient le tout au sec.',
       tete: ['Citron', 'Pamplemousse'], coeur: ['Romarin', 'Basilic'], fond: ['Vétiver', 'Thym']
     },
     {
@@ -118,7 +118,7 @@
       id: 'pain-d-epices', n: 9, nom: 'Pain d’épices', lignes: ['Pain', 'd’épices'], couleur: '#A23548',
       famille: 'boise', ambiances: ['soir', 'cuisine'], pieces: ['cuisine', 'salon'], intensite: 4,
       accroche: 'La cuisine en décembre, quand le four est encore chaud.',
-      texte: 'L’orange amère, la cannelle et le gingembre, liés par un miel de sarrasin presque grillé. Gourmande, mais tenue par le clou de girofle : on pense au gâteau, pas à la confiserie.',
+      texte: 'L’orange amère, la cannelle et le gingembre, liés par un miel de sarrasin presque grillé. Gourmande, mais tenue par le clou de girofle : on pense au gâteau, pas à la confiserie.',
       tete: ['Orange amère', 'Gingembre'], coeur: ['Cannelle', 'Miel de sarrasin'], fond: ['Clou de girofle', 'Vanille']
     }
   ];
