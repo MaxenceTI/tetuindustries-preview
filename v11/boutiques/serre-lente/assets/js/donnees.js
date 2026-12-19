@@ -60,7 +60,7 @@ window.SL = (function () {
       lum: [2, 3], ideal: 3, eau: 2, diff: 2, sure: true, adulte: 35, places: ['etagere', 'meuble'],
       eauTxt: 'Tous les 8 à 10 jours. Les feuilles qui s’affaissent vous préviennent.',
       lumTxt: 'Lumière vive sans soleil direct. Tournez le pot d’un quart de tour chaque semaine pour un port régulier.',
-      toxTxt: 'Toxique si on la mâche : à tenir hors de portée des chats, des chiens et des enfants.',
+      toxTxt: 'Sans danger pour les chats, les chiens et les enfants.',
       pots: [{ d: 10, h: 15, prix: 12 }, { d: 13, h: 25, prix: 19 }, { d: 17, h: 35, prix: 32 }],
       signes: [
         ['Elle penche toute d’un côté', 'Elle cherche la lumière. Un quart de tour par semaine suffit.'],
@@ -195,7 +195,7 @@ window.SL = (function () {
       lum: [1, 2], ideal: 1, eau: 1, diff: 1, sure: false, adulte: 70, places: ['meuble', 'sol'],
       eauTxt: 'Toutes les 3 semaines. Elle préfère manquer d’eau qu’en avoir trop.',
       lumTxt: 'L’ombre lui convient. C’est la seule de la serre à se plaire vraiment dans une entrée sans fenêtre proche.',
-      toxTxt: 'Sans danger pour les chats, les chiens et les enfants.',
+      toxTxt: 'Toxique si on la mâche : à tenir hors de portée des chats, des chiens et des enfants.',
       pots: [{ d: 14, h: 40, prix: 29 }, { d: 19, h: 55, prix: 52 }, { d: 24, h: 70, prix: 86 }],
       signes: [
         ['Les feuilles se décolorent', 'Trop de soleil. Elle veut de l’ombre, vraiment.'],

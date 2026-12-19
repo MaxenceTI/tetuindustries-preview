@@ -86,9 +86,6 @@
   }
 
   w.Ouvree = w.Ouvree || {};
-  /* Passe VISUELS_GENERES à true quand les visuels IA Milo remplacent
-     les photos Pexels/Unsplash (prévu vers 21h30). Cela affiche la 3e phrase
-     sous le titre du hero : « Les visuels sont générés et ne représentent pas de produits réels. » */
   w.Ouvree.DATA = { IMAGES: IMAGES, ARTISANS: ARTISANS, PRODUCTS: PRODUCTS, SHIP: SHIP, NN: NN, NB: NB, VISUELS_GENERES: false };
   w.Ouvree.money = money;
   w.Ouvree.esc = esc;

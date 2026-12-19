@@ -241,9 +241,6 @@
 
   function boot() {
     bump(); renderCart(); initMega(); initMotion(); initVideo(); initForms(); initSearch();
-    if (O.DATA.VISUELS_GENERES) {
-      $$('.demo-line__ia').forEach(function (el) { el.removeAttribute('hidden'); });
-    }
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 

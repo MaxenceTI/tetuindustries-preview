@@ -111,10 +111,9 @@ window.YSAURE_DATA = (function () {
       added: '2026-03-12', rank: 5, lead: 'made',
       tagline: 'Un plateau ovale, des initiales, et rien de plus.',
       short: 'Chevalière plateau ovale, gravure d’initiales offerte.',
-      img: { placeholder: true, phLabel: 'Packshot à venir', phNote: 'Visuel demandé, pas de packshot dédié pour cette pièce.', alt: 'Chevalière Héritage, packshot à venir' },
+      img: { base: 'p-chevaliere', w: [504], ratio: [504, 672], alt: 'Chevalière Héritage en or jaune, plateau ovale gravé, posée sur un établi d’atelier' },
       hover: '50% 50%',
       gallery: [
-        { kind: 'placeholder', label: 'Packshot à venir', note: 'Aucun packshot dédié n’a encore été produit pour cette pièce.' },
         { kind: 'image', src: 'p-chevaliere', w: [504], ratio: [504, 672], label: 'À l’atelier', alt: 'Chevalière en cours de limage sur l’établi, vue d’atelier, non contractuelle' },
         { kind: 'image', src: 'p-chevaliere-flat', w: [270], ratio: [270, 360], label: 'Composition', alt: 'Recadrage d’une composition d’atelier, visuel non contractuel' }
       ],
@@ -135,10 +134,10 @@ window.YSAURE_DATA = (function () {
       added: '2026-08-28', rank: 6, lead: 'made',
       tagline: 'Onze palmes ciselées, articulées une à une.',
       short: 'Maille palmier souple, fermoir mousqueton poinçonné.',
-      img: { placeholder: true, phLabel: 'Packshot à venir', phNote: 'Visuel demandé, pas de packshot dédié pour cette pièce.', alt: 'Bracelet Maille fine, packshot à venir' },
+      img: { base: 'p-bracelet', w: [360], ratio: [360, 480], alt: 'Bracelet Maille fine en or jaune, maille palmier souple et fermoir mousqueton' },
       hover: '50% 50%',
       gallery: [
-        { kind: 'placeholder', label: 'Packshot à venir', note: 'Aucun packshot dédié n’a encore été produit pour cette pièce.' },
+        { kind: 'image', src: 'p-bracelet', w: [360], ratio: [360, 480], label: 'La pièce', alt: 'Bracelet Maille fine en or jaune' },
         { kind: 'flat', src: 'flatlay', pos: '76% 66%', zoom: 1.9, label: 'Composition atelier' }
       ],
       options: [

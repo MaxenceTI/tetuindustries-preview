@@ -1532,7 +1532,7 @@ a.tile:hover .tile__link .ico { transform: translateX(4px); }
 @media (max-width: 960px) { .gal::after { right: -6px; bottom: 90px; } }
 
 
-/* Texture papier + moins de « wellness IA » (sans nouvelles photos) */
+/* Texture papier, et un rendu moins lisse (sans nouvelles photos) */
 .hero__blob,
 .hero__pebble2,
 .hero__pebble3,
