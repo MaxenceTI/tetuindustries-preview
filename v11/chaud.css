@@ -1,0 +1,37 @@
+/* ESSAI DE COMPARAISON, chargé seulement par essai-chaud.html.
+   Remet la palette ivoire d'avant le 12 décembre, la matière papier,
+   et le trait d'atelier. index.html n'est pas touché. */
+
+:root{
+  --paper:#F5EDDF;
+  --paper-2:#EEE3CF;
+  --paper-3:#E3D3B5;
+  --ink:#1B1410;
+  --ink-2:#4B3B30;
+  --ink-3:#66534A;
+  --verm-light:#FF6B3E;
+  --verm:#E5481F;
+  --verm-ink:#B12E0D;
+  --line:rgba(27,20,16,.16);
+  --edge:rgba(27,20,16,.24);
+}
+
+/* le ton sombre, réchauffé lui aussi, sinon la bascule tombe sur du gris */
+html[data-theme="dark"],.ft{
+  --paper:#1B1410;
+  --paper-2:#241A15;
+  --paper-3:#33251C;
+  --ink:#F5EDDF;
+  --ink-2:#D8C8B2;
+  --ink-3:#AD9A86;
+  --verm:#FF6B3E;
+  --verm-light:#E5481F;
+  --verm-ink:#FF6B3E;
+  --on-verm:#1B1410;
+  --line:rgba(245,237,223,.16);
+  --edge:rgba(245,237,223,.24);
+}
+
+/* la matière : les fibres dessous, le grain par-dessus */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:var(--fibers);opacity:.6}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background-image:var(--grain);opacity:.14}
