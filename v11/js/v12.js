@@ -416,51 +416,67 @@
       if (!prog && !barre) return;
 
       /* le bouton qui se remplit pendant qu on lit, puis change de phrase */
-      var cta = $('[data-hd-cta]'), ctaT = $('[data-hd-cta-t]'), ctaPlein = false;
+      var cta = $('[data-hd-cta]'), ctaT = $('[data-hd-cta-t]'), ctaC = $('[data-hd-cta-c]'), ctaPlein = false;
       var doux = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function ctaPhrase(plein) {
         if (!cta || !ctaT || plein === ctaPlein) return;
         ctaPlein = plein;
         var txt = cta.getAttribute(plein ? 'data-t2' : 'data-t1') || '';
+        if (ctaC) ctaC.innerHTML = txt;
         if (doux) { ctaT.innerHTML = txt; cta.classList.toggle('est-plein', plein); if (barre) barre.classList.toggle('est-fin', plein); return; }
-        /* on mesure avant et apres, pour que le bouton s agrandisse au lieu de sauter */
+        /* on mesure avant et apres (classes de fin comprises, elles changent le corps
+           sur petit ecran), pour que le bouton s agrandisse au lieu de sauter */
         var avant = cta.offsetWidth;
         cta.style.width = 'auto';
         ctaT.innerHTML = txt;
+        cta.classList.toggle('est-plein', plein);
+        if (barre) barre.classList.toggle('est-fin', plein);
         var apres = cta.offsetWidth;
         cta.style.width = avant + 'px';
         void cta.offsetWidth;
         cta.style.width = apres + 'px';
-        cta.classList.toggle('est-plein', plein);
-        if (barre) barre.classList.toggle('est-fin', plein);
       }
-      if (cta) w.addEventListener('resize', function () { cta.style.width = ''; }, { passive: true });
+      if (cta) {
+        /* la largeur fixee le temps de l animation est rendue au navigateur une fois finie */
+        cta.addEventListener('transitionend', function (e) { if (e.target === cta && e.propertyName === 'width') cta.style.width = ''; });
+        w.addEventListener('resize', function () { cta.style.width = ''; }, { passive: true });
+      }
 
-      /* les faits qui alternent, seulement quand la barre est repliee */
+      /* les faits qui alternent, seulement quand la barre est repliee.
+         On se place par la position reelle de chaque fait : sur telephone ils
+         tiennent sur deux lignes, sur ordinateur sur une seule. Un fait vide
+         (la partie lue, en haut de page) est saute. */
+      var fait = function () { };
       (function () {
-        var tick = $('[data-hd-tick]'), liste = $('[data-hd-tick-l]');
-        if (!tick || !liste || doux) return;
-        var i = 0;
-        function visibles() {
-          return [].slice.call(liste.children).filter(function (li) {
-            var b = li.querySelector('b');
-            return b && b.textContent.trim() !== '';
-          });
+        var liste = $('[data-hd-tick-l]');
+        if (!liste || !liste.children.length) return;
+        var rang = 0, n = liste.children.length;
+        function plein(li) { var b = li.querySelector('b'); return !!(b && b.textContent.trim()); }
+        function suivant() {
+          for (var k = 1; k <= n; k++) { var r = (rang + k) % n; if (plein(liste.children[r])) return r; }
+          return rang;
         }
+        function poser(r) {
+          rang = r;
+          var dy = liste.children[r].offsetTop - liste.children[0].offsetTop;
+          liste.style.transform = dy ? 'translateY(-' + dy + 'px)' : '';
+        }
+        fait = function () { if (!plein(liste.children[rang])) poser(suivant()); };
+        w.addEventListener('resize', function () { poser(rang); }, { passive: true });
+        fait();
+        if (doux) return;
         w.setInterval(function () {
-          if (!barre || !barre.classList.contains('is-compact')) return;
-          if (barre.classList.contains('est-fin')) return;
-          var v = visibles();
-          if (v.length < 2) { liste.style.transform = ''; return; }
-          i = (i + 1) % v.length;
-          var rang = [].indexOf.call(liste.children, v[i]);
-          liste.style.transform = 'translateY(-' + (rang * 1.5) + 'rem)';
+          if (!barre || !barre.classList.contains('is-compact') || barre.classList.contains('est-fin')) return;
+          var r = suivant();
+          if (r !== rang) poser(r);
         }, 4500);
       })();
 
       /* les parties de la page : on lit le titre que la section designe deja */
       var parts = [];
       $$('main section[aria-labelledby]').forEach(function (s) {
+        /* l ouverture de page n est pas une partie : son titre est une phrase entiere */
+        if ($('h1', s)) return;
         /* le surtitre porte le nom de la partie ; le titre n'est qu'une phrase */
         var k = $('.kicker, .mq-l, .demo-tag', s);
         var nom = k ? (k.textContent || '') : '';
@@ -475,13 +491,19 @@
       });
       var dernier = '';
 
+      /* la lecture s arrete ou commence le pied de page : quand il est entre dans
+         le dernier cinquieme de l ecran, le dernier bloc du contenu est lu en entier.
+         L anneau, le bouton et sa phrase arrivent au bout ensemble. */
+      var pied = $('.foot, .ft');
       var upd = raf(function () {
         var max = h.scrollHeight - w.innerHeight;
-        var part = max > 0 ? Math.min(1, w.scrollY / max) : 0;
+        var fin = pied ? pied.getBoundingClientRect().top + w.scrollY - w.innerHeight * .8 : max;
+        fin = Math.min(max, fin);
+        var part = fin > 0 ? Math.min(1, w.scrollY / fin) : 0;
         var v = part.toFixed(4);
         if (prog) prog.style.setProperty('--read', v);
         if (barre) barre.style.setProperty('--read', v);
-        ctaPhrase(part > .985);
+        ctaPhrase(part > .999);
         if (!ou || !parts.length) return;
         var seuil = 110, vue = null;
         parts.forEach(function (p) { if (p.el.getBoundingClientRect().top <= seuil) vue = p; });
@@ -489,6 +511,7 @@
         if (nom === dernier) return;
         dernier = nom;
         ou.textContent = nom;
+        fait();
       });
       w.addEventListener('scroll', upd, { passive: true });
       w.addEventListener('resize', upd);

@@ -283,18 +283,15 @@
   var burger = d.querySelector('.menu-btn') || d.querySelector('.burger');
   var nav = d.getElementById('menu') || d.getElementById('nav');
   var menuOpen = false;
-  var lastY = 0;
 
+  /* La barre se replie en capsule des qu on descend, et reste a l ecran :
+     l anneau, les faits qui alternent et le bouton qui se remplit n ont de sens
+     que si on les voit pendant la lecture. */
   function onHeaderScroll(y) {
     if (!hd) return;
     hd.classList.toggle('is-compact', y > 24);
-    var focusInside = hd.contains(d.activeElement);
-    if (y > 320 && y > lastY + 6 && !menuOpen && !focusInside) hd.classList.add('is-hidden');
-    else if (y < lastY - 6 || y <= 320 || focusInside) hd.classList.remove('is-hidden');
-    lastY = y;
   }
   TI.onScroll(onHeaderScroll);
-  if (hd) hd.addEventListener('focusin', function () { hd.classList.remove('is-hidden'); });
 
   function setMenu(open) {
     if (!burger || !nav) return;

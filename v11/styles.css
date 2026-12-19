@@ -1465,7 +1465,6 @@ html:has(.nav.is-open) .mbar,html.at-foot .mbar{transform:translateY(160%)}
 .menu.is-open{visibility:visible;clip-path:inset(0);transition:clip-path .75s var(--ease-io)}
 html.menu-open .hd{transform:none}
 html.menu-open .hd .hd-in{background:transparent;border-color:transparent;box-shadow:none}
-html.menu-open .hd2 nav,html.menu-open .hd-client{visibility:hidden}
 .menu-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:start;min-height:100%;max-width:calc(var(--maxw) + var(--gut) * 2);margin:0 auto;padding:calc(var(--hd-h) + clamp(24px,6svh,64px)) var(--gut) clamp(28px,5svh,56px)}
 .menu-links{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .menu-links a{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;align-items:baseline;gap:.4rem 1rem;padding:clamp(.7rem,2svh,1.25rem) 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
@@ -1600,7 +1599,6 @@ html.menu-open .hd2 nav,html.menu-open .hd-client{visibility:hidden}
 .pf-open:hover{color:var(--verm)}
 .pf-open{position:relative}
 .pf-open::before{content:"";position:absolute;inset:-.7rem -.5rem}   /* cible tactile ≥ 44 px sans changer la mise en page */
-.hd2 .brand{min-height:44px}
 /* Rendez-vous : solution de secours si la messagerie ne s'ouvre pas */
 .rdv-copy{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;margin:0}
 .rdv-copy button{min-height:44px;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:600 var(--fs-2)/1 var(--f-body);cursor:pointer;transition:border-color .25s,background .25s,color .25s}
@@ -1917,7 +1915,7 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
   body { font-size: 11pt; line-height: 1.45; }
 
   /* tout ce qui ne sert qu'à l'écran */
-  .hd, .menu, .read-prog, .mbar, .pfn, .suite, .foot-cta, .foot-word, .foot-top,
+  .hd, .menu, .mbar, .pfn, .suite, .foot-cta, .foot-word, .foot-top,
   .vw, .cursor, .demo-band, .hs, .hero2-figs, .br-cart, .scene-cta, .est-go, .pt,
   [data-magnetic] .btn-ico, .evite, .sr-only { display: none !important; }
   .foot { background: #fff !important; color: #000 !important; border-top: 1px solid #000; }
@@ -2265,49 +2263,6 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
 }
 
 /* ======================================================================
-   La pastille vivante : la marque, l'avancement de lecture et la partie
-   lue, dans un seul objet rond. La couleur va de l'encre au vermillon a
-   mesure qu'on descend : on voit qu'on approche de la fin.
-   ====================================================================== */
-.hd{--read-c:var(--ink)}
-@supports (color:color-mix(in oklab,red,blue)){
-  .hd{--read-c:color-mix(in oklab,var(--verm) calc(var(--read,0) * 100%),var(--ink))}
-}
-.brand-rond{
-  position:relative;display:grid;place-items:center;flex:none;
-  width:40px;height:40px;border-radius:50%;
-  background:conic-gradient(var(--read-c) calc(var(--read,0) * 360deg),rgba(10,10,11,.10) 0);
-}
-.brand-rond::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--paper);transition:background .4s}
-.brand-rond img{position:relative;z-index:1;width:23px;height:auto}
-.hd.is-compact .brand-rond::after{background:var(--paper)}
-
-.hd-ou{
-  display:flex;align-items:baseline;gap:.45rem;margin:0;
-  max-width:0;overflow:hidden;white-space:nowrap;opacity:0;
-  transition:max-width .55s var(--ease-io),opacity .3s
-}
-.hd.is-compact .hd-ou{max-width:16rem;opacity:1}
-.hd-ou span{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.hd-ou b{font-size:var(--fs-2);font-weight:500;color:var(--read-c);transition:color .6s var(--ease-out)}
-.hd-ou:empty,.hd-ou b:empty{display:none}
-.hd2 .brand{margin-right:0}
-.hd2 nav{margin-left:auto}
-@media (max-width:1280px){.hd-ou{display:none}.hd2 .brand{margin-right:auto}}
-
-/* le verre depoli, pour que la barre se detache vraiment du contenu */
-.hd.is-compact .hd-in{
-  background:color-mix(in srgb,var(--paper) 72%,transparent);
-  -webkit-backdrop-filter:blur(16px) saturate(1.6);
-  backdrop-filter:blur(16px) saturate(1.6);
-  border-color:rgba(10,10,11,.08);
-  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 36px -22px rgba(10,10,11,.5)
-}
-@supports not (backdrop-filter:blur(2px)){
-  .hd.is-compact .hd-in{background:color-mix(in srgb,var(--paper) 97%,transparent)}
-}
-
-/* ======================================================================
    Le nom grave dans le pied de page : meme couleur que le fond, avec un
    fil de lumiere sur l'arete du bas. On ne le lit pas, on le devine.
    ====================================================================== */
@@ -2631,36 +2586,98 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
 .ac-lanc{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .6rem;margin:.7rem 0 0;max-width:46ch;font-size:var(--fs-2);line-height:1.6;color:inherit;opacity:.82}
 .ac-lanc span{padding:.16rem .55rem;border-radius:999px;background:var(--verm);color:#fff;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.07em;text-transform:uppercase}
 
-/* ---------- Deuxieme ligne de navigation, telephone et tablette ---------- */
-/* la barre fait deux lignes : on reserve la hauteur pour ne pas passer sous le contenu */
-@media (max-width:1280px){:root{--hd-h:120px}}
-@media (max-width:899px){:root{--hd-h:112px}}
-/* en descendant, seule la deuxieme ligne se range : le logo et le menu restent */
-@media (max-width:1280px){
-  .hd.is-hidden{transform:none}
-  .hd.is-hidden .hd-r2{max-height:0;opacity:0;margin-top:0;border-width:0}
+/* ======================================================================
+   En-tête vivante : trois maquettes réunies (v11/maquettes/nav.html)
+   P  l anneau du logo se remplit à mesure qu on lit, de l encre au vermillon ;
+   H  barre repliée : le nom s efface et deux faits alternent à sa place,
+      la partie lue et le délai de réponse (v12.js, toutes les 4,5 s) ;
+   Q  le bouton d appel se remplit de rouge, puis s élargit sur
+      « Vous avez tout lu. On en parle ? » en bas de page.
+   La barre repliée reste à l écran : c est là que tout se passe.
+   L état de départ est dans critical.css ; --read (0 à 1) est posé par v12.js.
+   ====================================================================== */
+.hd{--read-c:var(--ink)}
+@supports (color:color-mix(in oklab,red,blue)){
+  .hd{--read-c:color-mix(in oklab,var(--verm) calc(var(--read,0) * 100%),var(--ink))}
 }
 
-/* ---- Le bouton de l en-tete : il se remplit pendant qu on lit ---- */
-.hd2 .hd-cta{flex:0 0 auto;background:transparent;color:var(--ink);border-color:var(--ink);transition:color .35s var(--ease-out),border-color .35s var(--ease-out),width .5s var(--ease-io),box-shadow .35s var(--ease-out)}
+/* la capsule repliée, en verre dépoli */
+.hd2 .hd-in{transition:background .4s,border-color .4s,box-shadow .4s,padding .45s var(--ease-out)}
+.hd2.is-compact .hd-in{
+  padding:5px 5px 5px 7px;
+  background:color-mix(in srgb,var(--paper) 90%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
+  border-color:rgba(10,10,11,.09);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 36px -22px rgba(10,10,11,.5)
+}
+@supports not (backdrop-filter:blur(2px)){
+  .hd2.is-compact .hd-in{background:color-mix(in srgb,var(--paper) 97%,transparent)}
+}
+/* la capsule garde ses couleurs claires au-dessus des parties sombres : un objet
+   stable, toujours au même endroit, qui ne clignote pas du blanc au noir.
+   Ce sont les valeurs claires de :root, redites ici parce que html[data-theme="dark"] les remplace. */
+html[data-theme="dark"] .hd2.is-compact{--paper:#FFFFFF;--ink:#0A0A0B;--ink-2:#3B3B40;--ink-3:#606068;--verm:#B8402B;--on-verm:#FFFFFF;--line:rgba(10,10,11,.14);--edge:rgba(10,10,11,.16)}
+html[data-theme="dark"] .hd2.is-compact img[src*="logo-ti-noir"]{filter:none}
+/* sur téléphone, le flou coûte cher au défilement : un fond presque plein suffit */
+@media (max-width:899px){
+  .hd2.is-compact .hd-in{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--paper) 95%,transparent)}
+}
+
+/* P : le nom laisse la place, l anneau reste */
+.hd2 .brand{transition:gap .5s var(--ease-io)}
+.hd2 .brand-nom{transition:max-width .5s var(--ease-io),opacity .3s}
+.hd2.is-compact .brand{gap:0}
+.hd2.is-compact .brand-nom{max-width:0;opacity:0}
+
+/* H : les deux faits, à la place du nom */
+.hd-tick{--tick-h:1.5rem;height:var(--tick-h);transition:max-width .5s var(--ease-io),margin .5s var(--ease-io),opacity .3s}
+.hd2.is-compact .hd-tick{max-width:19rem;margin-left:0;opacity:1}
+.hd-tick ul{margin:0;padding:0;list-style:none;transition:transform .55s var(--ease-out)}
+.hd-fait{display:flex;align-items:baseline;gap:.5rem;height:var(--tick-h);line-height:var(--tick-h);white-space:nowrap}
+.hd-fait span{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.hd-fait b{overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-2);font-weight:500;color:var(--ink)}
+.hd-fait[data-hd-ou] b{color:var(--read-c);transition:color .6s var(--ease-out)}
+.hd-fait b:empty{display:none}
+@media (max-width:640px){
+  /* sur téléphone, les deux faits s empilent : l étiquette au-dessus, le fait en dessous */
+  .hd-tick{--tick-h:2.5rem;flex:1 1 auto}
+  .hd2.is-compact .hd-tick{max-width:14rem}
+  .hd-fait{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;line-height:1.1}
+  .hd-fait span{font-size:.625rem;letter-spacing:.1em}
+  .hd-fait b{max-width:100%;font-size:.875rem}
+}
+
+/* Q : le bouton qui se remplit, puis change de phrase.
+   Deux couches : le libellé noir, et par-dessus un voile rouge qui porte le même
+   libellé en blanc, découpé (clip-path) à la largeur lue. La partie remplie se lit
+   blanc sur rouge, le reste noir sur blanc. Le voile reprend le calage du bouton
+   (--px, critical.css), donc les deux libellés tombent lettre sur lettre.
+   .hd-cta-fond reste SOUS le libellé : si une page en cache n a pas encore le voile,
+   le bouton se remplit quand même et reste lisible. */
+.hd2 .hd-cta{transition:color .35s var(--ease-out),border-color .35s var(--ease-out),width .5s var(--ease-io)}
 .hd2 .hd-cta::before{background:var(--ink)}
 .hd2 .hd-cta:hover,.hd2 .hd-cta:focus-visible{color:var(--paper)}
 .hd-cta-fond{position:absolute;left:0;top:0;bottom:0;z-index:-2;width:calc(var(--read,0) * 100%);background:var(--verm);transition:width .14s linear;pointer-events:none}
+.hd-cta-voile{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding-inline:var(--px);background:var(--verm);color:var(--on-verm);white-space:nowrap;line-height:1.2;clip-path:inset(0 calc(100% - var(--read,0) * 100%) 0 0);transition:clip-path .14s linear,opacity .3s;pointer-events:none}
+.hd2 .hd-cta:hover .hd-cta-voile,.hd2 .hd-cta:focus-visible .hd-cta-voile{opacity:0}
 .hd2 .hd-cta.est-plein{color:var(--on-verm);border-color:var(--verm);animation:hd-cta-bat .7s var(--ease-out)}
+.hd2 .hd-cta.est-plein .hd-cta-fond{width:100%}
+.hd2 .hd-cta.est-plein .hd-cta-voile{clip-path:none}
 @keyframes hd-cta-bat{0%,100%{transform:none}42%{transform:scale(1.045)}}
-@media (prefers-reduced-motion:reduce){.hd-cta-fond{transition:none}.hd2 .hd-cta{transition:color .35s,border-color .35s}.hd2 .hd-cta.est-plein{animation:none}}
+/* en bas de page, les faits se rangent : la phrase longue prend leur place */
+.hd2.est-fin .hd-tick{max-width:0;margin-left:calc(var(--gap) * -1);opacity:0}
+/* sur les plus petits téléphones (360 px), la phrase longue prend un corps plus petit pour tenir */
+@media (max-width:374px){.hd2.est-fin .hd-cta{font-size:.8rem}}
 
-/* en bas de page, la phrase longue prend la place du Vous lisez */
-.hd2.est-fin .hd-ou{opacity:0;visibility:hidden;transition:opacity .3s ease}
-@media (max-width:1360px){.hd2.est-fin nav .hd-links{gap:0}}
+/* menu ouvert : le nom revient, le reste s efface derrière le menu */
+html.menu-open .hd2 .brand{gap:.65rem}
+html.menu-open .hd2 .brand-nom{max-width:12em;opacity:1}
+html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd-cta{visibility:hidden}
 
-/* ---- La barre H : les faits qui alternent, dans l emplacement du Vous lisez ---- */
-.hd-tick{--tick-h:1.5rem;max-width:0;height:var(--tick-h);overflow:hidden;opacity:0;transition:max-width .55s var(--ease-io),opacity .3s}
-.hd.is-compact .hd-tick{max-width:19rem;opacity:1}
-.hd-tick ul{margin:0;padding:0;list-style:none;transition:transform .55s var(--ease-out)}
-.hd-tick li{display:flex;align-items:baseline;gap:.45rem;height:var(--tick-h);white-space:nowrap}
-.hd2.est-fin .hd-tick{opacity:0;visibility:hidden;max-width:0}
-@media (max-width:1280px){.hd-tick{display:none}}
-@media (prefers-reduced-motion:reduce){.hd-tick ul{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  .hd2 .brand,.hd2 .brand-nom,.hd-tick,.hd-tick ul,.hd-cta-fond,.hd-cta-voile{transition:none}
+  .hd2 .hd-cta{transition:color .35s,border-color .35s}
+  .hd2 .hd-cta.est-plein{animation:none}
+}
 
 /* === /v12 === */

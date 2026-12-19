@@ -75,19 +75,24 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .btn-verm .btn-ico{background:var(--on-verm);color:var(--verm)}
 .hero-soft{margin-top:1.1rem;font-size:var(--fs-2);color:var(--ink-2)}
 /* v12 critique : en-tête, menu fermé, premier écran */
-.read-prog{position:fixed;left:0;top:0;z-index:95;width:100%;height:2px;background:var(--verm);transform:scaleX(var(--read,0));transform-origin:left;pointer-events:none}
-.hd2 .hd-in{gap:clamp(.5rem,1.4vw,1.2rem);padding:10px 8px}
-.hd2.is-compact .hd-in{padding:6px 6px 6px 16px}
-.hd2 .brand{margin-right:0}
-.hd2 nav{margin:0 auto 0 clamp(.4rem,2vw,2rem)}
+/* ---------- En-tête, état de départ ----------
+   Ici seulement ce qui s affiche avant le moindre défilement. La barre repliée,
+   la lecture (anneau, bouton qui se remplit) et la fin de page sont dans main.css.
+   Les sélecteurs commencent par .hd2 pour passer devant les anciennes règles de styles.css. */
+.hd2 .hd-in{--gap:12px;gap:var(--gap);padding:6px 6px 6px 8px}
+.hd2 .brand{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:.65rem;min-height:44px;margin-right:0;color:var(--ink)}
+.hd2 .brand-rond{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--read-c,var(--ink)) calc(var(--read,0) * 360deg),color-mix(in srgb,var(--ink) 16%,transparent) 0)}
+.hd2 .brand-rond::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--paper)}
+.hd2 .brand-rond img{position:relative;z-index:1;width:22px;height:auto}
+.hd2 .brand-nom{display:block;min-width:0;max-width:12em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hd-tick{flex:none;min-width:0;max-width:0;margin-left:calc(var(--gap) * -1);overflow:hidden;opacity:0}
+.hd-nav{margin-left:auto}
 .hd-links{display:flex;gap:.1rem;margin:0;padding:0;list-style:none}
 .hd-links a{position:relative;display:block;padding:.55rem .8rem;font-weight:500;font-size:var(--fs-2);text-decoration:none;white-space:nowrap;color:var(--ink)}
 .hd-links a::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.32rem;height:1.5px;background:var(--verm);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
 .hd-links a:hover::after,.hd-links a.is-here::after,.hd-links a[aria-current="page"]::after{transform:scaleX(1)}
-.hd-client{font-size:var(--fs-2);font-weight:500;color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:.55rem .3rem}
-.hd-client:hover{color:var(--ink)}
-.hd2 .hd-cta{display:inline-flex}
-.menu-btn{position:relative;z-index:3;display:inline-flex;align-items:center;gap:.65rem;height:44px;padding:0 1rem 0 1.1rem;border-radius:999px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:600 var(--fs-2)/1 var(--f-body);cursor:pointer}
+.hd2 .hd-cta{--px:1.1rem;display:inline-flex;justify-content:flex-start;flex:none;margin:0;padding-inline:var(--px);background:transparent;color:var(--ink);border-color:var(--ink);white-space:nowrap}
+.menu-btn{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;flex:none;height:44px;padding:0 1rem 0 1.1rem;border-radius:999px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:600 var(--fs-2)/1 var(--f-body);cursor:pointer}
 .menu-btn-ico{position:relative;display:block;width:18px;height:10px}
 .menu-btn-ico i{position:absolute;left:0;right:0;height:1.5px;border-radius:2px;background:currentColor;transition:transform .45s var(--ease-out),top .45s var(--ease-out)}
 .menu-btn-ico i:first-child{top:1px}
@@ -98,17 +103,18 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .menu-btn .t-close,.menu-btn[aria-expanded="true"] .t-open{display:none}
 .menu-btn[aria-expanded="true"] .t-close{display:inline}
 .menu{position:fixed;inset:0;z-index:79;visibility:hidden;clip-path:inset(0 0 100% 0);background:var(--paper)}
-@media (max-width:1280px){.hd2 nav,.hd-client{display:none}.hd2 .brand{margin-right:auto}}
-/* Au-dessus de 1120 px, les liens sont tous la : un bouton Menu en plus ferait une seconde navigation pour les memes pages. */
-@media (min-width:1281px){.hd2 .menu-btn{display:none}}
-.hd-r2{display:none}
-@media (max-width:1280px){
-  .hd2 nav.hd-r2{display:flex;gap:0;align-items:stretch;margin-top:6px;max-height:40px;overflow:hidden;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--paper) 97%,transparent);transition:max-height .26s var(--ease-io),opacity .2s ease,margin-top .26s var(--ease-io)}
-  .hd2 .hd-r2 a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:.1rem .35rem;font-size:.82rem;font-weight:500;line-height:1.1;text-align:center;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--line)}
-  .hd2 .hd-r2 a:last-child{border-right:0}
-  .hd2 .hd-r2 a[aria-current="page"]{color:var(--verm);font-weight:600}
+/* Ordinateur : cinq liens et le bouton d appel, pas de bouton Menu. En dessous, le menu remplace les liens. */
+@media (min-width:1024px){.hd2 .menu-btn{display:none}}
+@media (max-width:1023px){.hd-nav{display:none}.hd2 .hd-cta{margin-left:auto}}
+/* Téléphone : « Réserver » seul, et le menu dans un rond, pour que tout tienne sur une ligne. */
+@media (max-width:640px){
+  .hd2 .hd-in{--gap:8px;padding:5px}
+  .hd-cta-plus{display:none}
+  .hd2 .hd-cta{--px:.95rem;min-height:42px;padding-block:.5rem;font-size:.875rem}
+  .hd2 .menu-btn{width:44px;padding:0}
+  .hd2 .menu-btn .t-open,.hd2 .menu-btn .t-close{display:none}
 }
-@media (max-width:620px){.hd2 .hd-cta{display:none}.hd2 .hd-in{padding-inline:0}}
+@media (max-width:374px){.hd2 .brand{gap:.5rem}.hd2 .brand-rond{width:36px;height:36px}.hd2 .brand-nom{font-size:.8125rem}.hd2 .hd-cta{--px:.8rem}}
 
 .hero2{--peek:clamp(170px,29svh,290px);position:relative;z-index:2;background:var(--paper)}
 .hero2-pin{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center}
@@ -239,38 +245,28 @@ html.lenis,html.lenis body{height:auto}
 <a class="skip" href="#main">Aller au contenu</a>
 <div class="pt" aria-hidden="true"><i></i><i></i><i></i><span class="pt-logo"><img src="assets/logo/logo-ti-noir.svg" width="44" height="47" alt=""></span></div>
 
-<i class="read-prog" aria-hidden="true"></i>
 <header class="hd hd2" data-hd>
   <div class="hd-in">
-    <a class="brand" href="index.html" aria-label="TETU Industries, accueil"><span class="brand-rond" aria-hidden="true"><img src="assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""></span><span>TETU Industries</span></a>
+    <a class="brand" href="index.html" aria-label="TETU Industries, accueil"><span class="brand-rond" aria-hidden="true"><img src="assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""></span><span class="brand-nom">TETU Industries</span></a>
     <div class="hd-tick" data-hd-tick aria-hidden="true">
       <ul data-hd-tick-l>
-        <li class="hd-ou" data-hd-ou><span>Vous lisez</span><b></b></li>
-        <li class="hd-ou"><span>Réponse</span><b>sous 48&nbsp;h ouvrées</b></li>
+        <li class="hd-fait" data-hd-ou><span>Vous lisez</span><b></b></li>
+        <li class="hd-fait"><span>Réponse</span><b>sous 48&nbsp;h ouvrées</b></li>
       </ul>
     </div>
-    <nav aria-label="Principal">
+    <nav class="hd-nav" aria-label="Principal">
       <ul class="hd-links">
         <li><a href="offre.html">Offre</a></li>
-        <li><a href="estimation.html">Estimation</a></li>
-        <li><a href="test.html">Diagnostic</a></li>
         <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
         <li><a href="index.html#methode">Méthode</a></li>
-        <li><a href="accompagnement.html">Accompagnement</a></li>
+        <li><a href="estimation.html">Estimation</a></li>
         <li><a href="a-propos.html">À propos</a></li>
       </ul>
     </nav>
-    <a class="hd-client" href="espace-client/login.html" aria-label="Connexion à l’espace client">Connexion</a>
-    <a class="btn btn-sm hd-cta" href="rendez-vous.html" data-magnetic data-hd-cta data-t1="Réserver un appel" data-t2="Vous avez tout lu. On en parle&nbsp;?"><i class="hd-cta-fond" aria-hidden="true"></i><span class="btn-txt"><span data-hd-cta-t>Réserver un appel</span></span></a>
+    <a class="btn btn-sm hd-cta" href="rendez-vous.html" data-hd-cta data-t1="Réserver<span class=&quot;hd-cta-plus&quot;> un appel</span>" data-t2="Vous avez tout lu. On en parle&nbsp;?"><i class="hd-cta-fond" aria-hidden="true"></i><span class="btn-txt"><span data-hd-cta-t>Réserver<span class="hd-cta-plus"> un appel</span></span></span><span class="hd-cta-voile" aria-hidden="true"><span data-hd-cta-c>Réserver<span class="hd-cta-plus"> un appel</span></span></span></a>
     <noscript><a class="hd-plan" href="plan-du-site.html">Plan du site</a></noscript>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="t-open" aria-hidden="true">Menu</span><span class="t-close" aria-hidden="true">Fermer</span><span class="menu-btn-ico" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Ouvrir le menu</span></button>
   </div>
-  <nav class="hd-r2" aria-label="Sections du site">
-    <a href="offre.html">Offre</a>
-    <a href="portfolio.html" aria-current="page">Portfolio</a>
-    <a href="index.html#methode">Méthode</a>
-    <a href="accompagnement.html">Suivi</a>
-  </nav>
 </header>
 <div class="menu" id="menu">
   <div class="menu-in">

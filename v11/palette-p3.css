@@ -1,0 +1,7 @@
+/* Essai de palette P3 : Atelier vert. Charge seulement par essai-p3.html. */
+html:root{--paper:#F6F7F3;--paper-2:#ECEEE7;--paper-3:#DCE1D6;--ink:#13261F;--ink-2:#3D4E47;--ink-3:#54635C;--verm:#C9381A;--verm-light:#F0694A;--verm-ink:#A02D13;--line:rgba(19,38,31,.10);--edge:rgba(19,38,31,.18);--on-verm:#FFFFFF}
+html:root[data-theme="dark"],html:root .ft{--paper:#F6F7F3;--paper-2:#ECEEE7;--paper-3:#DCE1D6;--ink:#13261F;--ink-2:#3D4E47;--ink-3:#54635C;--verm:#C9381A;--verm-light:#F0694A;--verm-ink:#A02D13;--line:rgba(19,38,31,.10);--edge:rgba(19,38,31,.18);--on-verm:#FFFFFF}
+html:root .foot{background:#DCE1D6;color:#13261F;--f-dim:#54635C;--f-line:rgba(19,38,31,.18);--f-acc:#C9381A}
+html:root .foot a{color:inherit}
+html:root .cu-sec{background:#ECEEE7;color:#13261F;--cq-verm:#C9381A;--cq-gris:#54635C}
+html:root .foot-plaque{background:#F6F7F3;color:#13261F}

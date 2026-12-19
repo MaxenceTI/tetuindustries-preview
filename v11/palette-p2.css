@@ -1,0 +1,6 @@
+/* Essai de palette P2 : Encre marine. Charge seulement par essai-p2.html. */
+html:root{--paper:#F8F8F6;--paper-2:#EEEFEF;--paper-3:#DFE2E6;--ink:#0F1B2D;--ink-2:#3A4557;--ink-3:#56606F;--verm:#CC3D0F;--verm-light:#FF8160;--verm-ink:#A5310C;--line:rgba(15,27,45,.10);--edge:rgba(15,27,45,.18);--on-verm:#FFFFFF}
+html:root[data-theme="dark"],html:root .ft{--paper:#0F1B2D;--paper-2:#15243A;--paper-3:#1E3049;--ink:#F3F4F6;--ink-2:#C5CCD7;--ink-3:#97A2B2;--verm:#CC3D0F;--verm-light:#FF8160;--verm-ink:#A5310C;--line:rgba(243,244,246,.10);--edge:rgba(243,244,246,.20);--on-verm:#FFFFFF}
+html:root .foot{background:#0F1B2D;--f-dim:#97A2B2;--f-line:rgba(243,244,246,.10);--f-acc:#FF8160}
+html:root .cu-sec{background:#0F1B2D;color:#F3F4F6;--cq-verm:#FF8160;--cq-gris:#97A2B2}
+html:root .foot-plaque{background:#F8F8F6;color:#0F1B2D}

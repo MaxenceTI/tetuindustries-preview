@@ -1,0 +1,6 @@
+/* Essai de palette P1 : Porcelaine et graphite. Charge seulement par essai-p1.html. */
+html:root{--paper:#FAF9F7;--paper-2:#F2F0EC;--paper-3:#E6E3DD;--ink:#171513;--ink-2:#47433F;--ink-3:#65605B;--verm:#C93C10;--verm-light:#FF7F5C;--verm-ink:#A3300D;--line:rgba(23,21,19,.10);--edge:rgba(23,21,19,.18);--on-verm:#FFFFFF}
+html:root[data-theme="dark"],html:root .ft{--paper:#161412;--paper-2:#1F1C1A;--paper-3:#2B2724;--ink:#F4F1EC;--ink-2:#CBC5BD;--ink-3:#9C958D;--verm:#C93C10;--verm-light:#FF7F5C;--verm-ink:#A3300D;--line:rgba(244,241,236,.10);--edge:rgba(244,241,236,.20);--on-verm:#FFFFFF}
+html:root .foot{background:#161412;--f-dim:#9C958D;--f-line:rgba(244,241,236,.10);--f-acc:#FF7F5C}
+html:root .cu-sec{background:#161412;color:#F4F1EC;--cq-verm:#FF7F5C;--cq-gris:#9C958D}
+html:root .foot-plaque{background:#FAF9F7;color:#171513}
