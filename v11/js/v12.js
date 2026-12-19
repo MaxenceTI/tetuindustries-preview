@@ -245,6 +245,9 @@
       var out = $('[data-aud-out]'), live = $('[data-aud-live]');
       var qs = $$('[data-aud-q]', audForm);
       var TOTAL = qs.length * 2;
+      /* « Aller au fond » : les quatorze questions repliees. Tant qu elles sont fermees
+         et sans reponse, le compte se fait sur les six affichees. */
+      var plus = $('details.aud-plus', audForm);
 
       var PALIERS = [
         [88, 'Votre boutique tient la route.', 'Il reste des détails, pas des trous. Les trois ci-dessous sont les plus rentables.'],
@@ -254,17 +257,18 @@
       ];
 
       function etat() {
-        var pts = 0, repondu = 0, manques = [];
+        var pts = 0, repondu = 0, auFond = 0, manques = [];
         qs.forEach(function (q, i) {
           var c = $('input:checked', q);
           if (!c) return;
           repondu++;
+          if (plus && plus.contains(q)) auFond++;
           var p = +c.getAttribute('data-p') || 0;
           pts += p;
           var reco = c.getAttribute('data-reco');
           if (reco) manques.push({ perte: 2 - p, reco: reco, no: i + 1 });
         });
-        return { pts: pts, repondu: repondu, manques: manques };
+        return { pts: pts, repondu: repondu, auFond: auFond, manques: manques };
       }
 
       function rendre() {
@@ -290,8 +294,9 @@
           + '<p class="aud-verdict">' + pal[1] + '</p>'
           + '<p class="aud-dit">' + pal[2] + '</p>';
 
-        if (e.repondu < qs.length) {
-          h += '<p class="aud-reste">' + e.repondu + ' réponse' + (e.repondu > 1 ? 's' : '') + ' sur ' + qs.length
+        var surQ = plus && !plus.open && !e.auFond ? qs.length - $$('[data-aud-q]', plus).length : qs.length;
+        if (e.repondu < surQ) {
+          h += '<p class="aud-reste">' + e.repondu + ' réponse' + (e.repondu > 1 ? 's' : '') + ' sur ' + surQ
             + '. La note porte sur celles-là, et se précise à chaque réponse.</p>';
         }
 
@@ -319,6 +324,7 @@
       }
 
       audForm.addEventListener('change', function (ev) { if (ev.target.type === 'radio') rendre(); });
+      if (plus) plus.addEventListener('toggle', function () { if (etat().repondu) rendre(); });
       rendre();
     })();
 
@@ -384,7 +390,7 @@
             ? 'Une migration : reprise des produits et des clients, redirections, et votre boutique actuelle reste en ligne jusqu’à la bascule.'
             : 'Une refonte : votre boutique actuelle reste en ligne pendant le travail, et bascule le jour de la mise en ligne.';
         } else {
-          offre = 'Audit de boutique, puis refonte'; base = PRIX.sig; baseHaut = PRIX.sigp; delai = '30 min d’audit, puis 3 à 4 semaines';
+          offre = 'Audit de boutique, puis refonte'; base = PRIX.sig; baseHaut = PRIX.sigp; delai = 'l’audit (rapport et 30 min de restitution), puis 3 à 4 semaines';
           pourquoi = 'On commence par 390 €, un rapport écrit et 30 minutes ensemble. Les 390 € sont déduits si vous signez dans les 30 jours.';
         }
         lignes.push(ligne(offre === 'Signature' ? 'Signature' : offre === 'Signature+' ? 'Signature+' : 'Refonte, selon ce que dit l’audit',

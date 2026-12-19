@@ -50,6 +50,23 @@
     for (; h < end; h++) { out.push(h + ' h'); out.push(h + ' h 30'); }
     return out;
   }
+  /* Jours fériés en France (métropole) : dates fixes, et dates mobiles calculées depuis Pâques
+     (algorithme grégorien anonyme). Aucun créneau n'est proposé ces jours-là. */
+  var feries = {};
+  function ferie(day) {
+    var y = day.getFullYear();
+    if (!feries[y]) {
+      var a = y % 19, b = Math.floor(y / 100), c = y % 100, dd = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+        g = Math.floor((b - f + 1) / 3), h = (19 * a + b - dd - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+        l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+        mo = Math.floor((h + l - 7 * m + 114) / 31) - 1, da = ((h + l - 7 * m + 114) % 31) + 1;
+      var set = {}, add = function (mm, jj) { set[mm + '-' + jj] = 1; };
+      [[0, 1], [4, 1], [4, 8], [6, 14], [7, 15], [10, 1], [10, 11], [11, 25]].forEach(function (x) { add(x[0], x[1]); });
+      [1, 39, 50].forEach(function (off) { var p = new Date(y, mo, da + off, 12); add(p.getMonth(), p.getDate()); }); /* lundi de Pâques, Ascension, lundi de Pentecôte */
+      feries[y] = set;
+    }
+    return !!feries[y][day.getMonth() + '-' + day.getDate()];
+  }
   function longDate(day) { var n = day.getDate(); return JOURS[day.getDay()] + ' ' + (n === 1 ? '1er' : n) + ' ' + MOIS[day.getMonth()]; }
   function update() {
     var subject = 'Rendez-vous 30 minutes' + (state.objet ? ' : ' + state.objet : '');
@@ -96,7 +113,7 @@
     var n = 0;
     while (n < 12) {
       day = new Date(day.getTime() + 864e5);
-      if (day.getDay() === 0) continue;
+      if (day.getDay() === 0 || ferie(day)) continue;
       (function (cur, first) {
         var b = d.createElement('button'); b.type = 'button'; b.className = 'cren-d'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.tabIndex = first ? 0 : -1;
         b.setAttribute('aria-label', longDate(cur));
