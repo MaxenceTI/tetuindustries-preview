@@ -2680,4 +2680,40 @@ html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd
   .hd2 .hd-cta.est-plein{animation:none}
 }
 
+/* --- Page Estimation et diagnostic --- */
+/* Le premier choix : deux cartes. Seul le parcours choisi s'affiche ensuite (js/v12.js).
+   Sans JavaScript, les deux parcours restent visibles et les cartes sont des ancres. */
+.parc-choix{padding-top:0}
+.parc-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin:0;padding:0;list-style:none}
+.parc-l li{display:flex}
+.parc-o{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k a" "t a" "d a";align-items:start;gap:.4rem 1.2rem;width:100%;padding:clamp(20px,2.4vw,32px);border:1px solid var(--edge);border-radius:var(--r-l);background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color .25s,background-color .3s,color .3s,transform .3s var(--ease-out)}
+.parc-k{grid-area:k;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.parc-t{grid-area:t;margin-top:.35rem;font-family:var(--f-display);font-weight:600;font-size:clamp(1.35rem,1rem + 1.2vw,1.9rem);letter-spacing:-.025em;line-height:1.1}
+.parc-d{grid-area:d;color:var(--ink-2);font-size:var(--fs-2);line-height:1.5}
+.parc-a{grid-area:a;align-self:center;display:grid;place-items:center;width:52px;height:52px;border:1px solid var(--edge);border-radius:50%;transition:background-color .3s,border-color .3s,color .3s}
+.parc-a svg{transform:rotate(90deg)}
+.parc-o:focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+@media (hover:hover){
+  .parc-o:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .parc-o:hover .parc-a{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+}
+.parc-o[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.parc-o[aria-current] .parc-k,.parc-o[aria-current] .parc-d{color:inherit;opacity:.78}
+.parc-o[aria-current] .parc-a,.parc-o[aria-current]:hover .parc-a{background:var(--verm);border-color:var(--verm);color:var(--on-verm)}
+.parc-plus{margin:1rem 0 0;color:var(--ink-2);font-size:var(--fs-2)}
+.parc-plus a{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+/* Chaque parcours : un en-tete, puis les questions et le panneau de resultat */
+.parc{padding-top:clamp(28px,4vw,56px)}
+.parc-h{max-width:46rem;margin-bottom:clamp(24px,3.5vw,44px);padding-top:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
+.parc-h .h2{margin:0}
+.parc-lead{margin:.8rem 0 0;color:var(--ink-2);font-size:var(--fs-3);line-height:1.55}
+.js .parc:not(.is-on){display:none}
+.parc.is-on .parc-h{animation:parc-in .5s var(--ease-out) both}
+@keyframes parc-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:899px){.parc-l{grid-template-columns:1fr}}
+@media (max-width:599px){.parc-a{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.parc-o,.parc-a{transition:none}.parc.is-on .parc-h{animation:none}}
+@media print{.parc-choix{display:none}}
+/* --- fin Estimation et diagnostic --- */
+
 /* === /v12 === */

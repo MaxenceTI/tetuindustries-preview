@@ -192,6 +192,50 @@
     });
 
 
+    /* ---------- Estimation et diagnostic : une page, deux parcours ----------
+       Le visiteur dit d'abord ou il en est ; seul le parcours choisi s'affiche.
+       Les cartes sont de vraies ancres : sans JavaScript, les deux parcours restent
+       visibles l'un sous l'autre et la carte descend jusqu'au bon. L'adresse garde
+       le choix (#estimer, #diagnostic) ; test.html renvoie vers #diagnostic.
+       Rien ici ne touche au calcul : la carte « pas encore de boutique » coche
+       seulement la premiere reponse, sans lancer l'estimation. */
+    var parcs = $$('[data-parc]');
+    if (parcs.length) (function () {
+      var zone = $('main') || d.body, cartes = $$('.parc-o');
+      /* la carte « pas encore de boutique » ne s allume que si c est elle qu on a choisie :
+         on arrive aussi a l estimation par « refonte ou migration », ou on a deja une boutique */
+      function montrer(id, etat, carte) {
+        var cible = null;
+        parcs.forEach(function (s) { var on = s.id === id; s.classList.toggle('is-on', on); if (on) cible = s; });
+        if (!cible) return;
+        cartes.forEach(function (a) {
+          if (a.getAttribute('data-parcours') === id && (id === 'diagnostic' || a === carte)) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+        if (etat && !$('[name="etat"]:checked', cible)) {
+          var r = $('[name="etat"][value="' + etat + '"]', cible);
+          if (r) r.checked = true;
+        }
+        /* la page vient de grandir : le defilement doux et les scenes recalculent leurs reperes */
+        if (TI.lenis && TI.lenis.resize) TI.lenis.resize();
+        if (w.ScrollTrigger && w.ScrollTrigger.refresh) w.ScrollTrigger.refresh();
+      }
+      /* ecoute sur <main> : passe avant l'ecouteur des ancres (main.js, sur le document),
+         qui trouve donc le parcours deja affiche et descend jusqu'a lui */
+      zone.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-parcours]');
+        if (a) montrer(a.getAttribute('data-parcours'), a.getAttribute('data-etat'), a);
+      });
+      function depuisAdresse() {
+        var h = (w.location.hash || '').slice(1);
+        if (h === 'estimer' || h === 'diagnostic') montrer(h);
+        else if (/[?&][etdb]=/.test(w.location.search)) montrer('estimer');
+      }
+      depuisAdresse();
+      w.addEventListener('popstate', depuisAdresse);
+      w.addEventListener('hashchange', depuisAdresse);
+    })();
+
     /* ---------- Le test en vingt points ----------
        Tout se calcule dans la page : aucune reponse ne part, aucune adresse
        n'est demandee. Chaque reponse porte ses points et, quand ce n'est pas
@@ -265,7 +309,8 @@
         }
 
         h += '<div class="aud-suite">'
-          + '<p class="btn-row"><a class="btn btn-ink" href="rendez-vous.html?objet=audit"><span class="btn-txt"><span>En parler 30 minutes</span></span></a></p>'
+          + '<p class="btn-row"><a class="btn btn-ink" href="rendez-vous.html?objet=audit"><span class="btn-txt"><span>En parler 30 minutes</span></span></a>'
+          + (d.getElementById('estimer') ? '<a class="btn btn-line" href="#estimer" data-parcours="estimer"><span class="btn-txt"><span>Estimer une refonte</span></span></a>' : '') + '</p>'
           + '<p class="est-fine">Ce test regarde ce qui se voit. L’<a href="offre.html">audit de boutique</a> à 390 € regarde aussi ce qui ne se voit pas : le code, la vitesse mesurée, le parcours de paiement, le référencement. Il est déduit si vous signez une refonte dans les 30 jours.</p>'
           + '</div>';
 
@@ -394,7 +439,7 @@
           + '</ul></div>'
           + '<p class="est-go"><a class="btn btn-verm btn-lg" href="rendez-vous.html?objet=' + encodeURIComponent(objetRdv) + '&est=' + encodeURIComponent(resume) + '" data-magnetic><span class="btn-txt"><span>En parler 30 minutes</span></span></a></p>'
           + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur : rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est montrée en image sur la <a href="offre.html#options">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
-          var q = etatQuery(); w.history.replaceState(null, "", q ? "?" + q : w.location.pathname);
+          var q = etatQuery(); w.history.replaceState(null, "", (q ? "?" + q : w.location.pathname) + w.location.hash);
         }
         if (txt === dernier) return;
         dernier = txt;
@@ -506,7 +551,8 @@
         ctaPhrase(part > .999);
         if (!ou || !parts.length) return;
         var seuil = 110, vue = null;
-        parts.forEach(function (p) { if (p.el.getBoundingClientRect().top <= seuil) vue = p; });
+        /* une partie masquee (parcours non choisi, bloc replie) n a pas de hauteur : on la saute */
+        parts.forEach(function (p) { var r = p.el.getBoundingClientRect(); if (r.height && r.top <= seuil) vue = p; });
         var nom = vue ? vue.nom : '';
         if (nom === dernier) return;
         dernier = nom;
