@@ -4,14 +4,14 @@
    Règle : le CSS par défaut = état final lisible (sans JS).
    ========================================================= */
 
-@font-face{font-family:"Unbounded";src:url("assets/fonts/Unbounded-Variable-latin.woff2") format("woff2");font-weight:200 900;font-display:optional}
+@font-face{font-family:"Unbounded";src:url("assets/fonts/Unbounded-Variable-latin.woff2") format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"DM Sans";src:url("assets/fonts/DMSans-Variable-latin.woff2") format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:"DM Sans Fb";src:local("Arial"),local("Liberation Sans"),local("Arimo"),local("Helvetica");size-adjust:102.2%;ascent-override:97.06%;descent-override:30.33%;line-gap-override:0%}
 @font-face{font-family:"Unbounded Fb";src:local("Arial"),local("Liberation Sans"),local("Arimo"),local("Helvetica");size-adjust:134.8%;ascent-override:73.8%;descent-override:18.2%;line-gap-override:0%}
 @font-face{font-family:"Newsreader Fb";font-style:italic;src:local("Times New Roman Italic"),local("Liberation Serif Italic"),local("Tinos Italic"),local("Times New Roman"),local("Liberation Serif");size-adjust:96.1%;ascent-override:76.5%;descent-override:27.6%;line-gap-override:0%}
 @font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader-Variable-latin.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
-@font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader-Italic-Variable-latin.woff2") format("woff2");font-weight:400 500;font-style:italic;font-display:optional}
-@font-face{font-family:"Plex Mono";src:url("assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");font-weight:400;font-display:optional}
+@font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader-Italic-Variable-latin.woff2") format("woff2");font-weight:400 500;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 
 :root{
   --paper:#FFFFFF;
