@@ -275,7 +275,7 @@
         var e = etat();
         if (!e.repondu) {
           out.innerHTML = '<p class="est-k">Votre note</p>'
-            + '<p class="est-attente">Répondez aux six questions.</p>'
+            + '<p class="est-attente">La note s’affiche dès la première réponse.</p>'
             + '<p class="est-fine">La note et les trois corrections prioritaires s’affichent ici, et se mettent à jour à chaque réponse. Rien n’est envoyé : tout est calculé dans votre navigateur.</p>';
           if (live) live.textContent = '';
           return;
@@ -371,8 +371,8 @@
            un montant que personne n'a demande. */
         if (!lu('etat').length && !lu('taille').length && !lu('deja').length && !lu('besoin').length) {
           out.innerHTML = '<p class="est-k">Ce que ça donne</p>'
-            + '<p class="est-attente">Répondez aux quatre questions, à gauche.</p>'
-            + '<p class="est-fine">Le montant s’affiche ici et se met à jour à chaque réponse. Rien n’est envoyé : tout est calculé dans votre navigateur.</p>';
+            + '<p class="est-attente">Répondez aux quatre questions\u00a0: l’estimation se met à jour à chaque réponse.</p>'
+            + '<p class="est-fine">Rien n’est envoyé\u00a0: tout est calculé dans votre navigateur.</p>';
           dernier = '';
           return;
         }
@@ -387,8 +387,8 @@
         } else if (etat === 'refonte' || etat === 'migration') {
           offre = 'Signature+'; base = baseHaut = PRIX.sigp; delai = '4 semaines';
           pourquoi = etat === 'migration'
-            ? 'Une migration : reprise des produits et des clients, redirections, et votre boutique actuelle reste en ligne jusqu’à la bascule.'
-            : 'Une refonte : votre boutique actuelle reste en ligne pendant le travail, et bascule le jour de la mise en ligne.';
+            ? 'Une migration\u00a0: reprise des produits et des clients, redirections, et votre boutique actuelle reste en ligne jusqu’à la bascule.'
+            : 'Une refonte\u00a0: votre boutique actuelle reste en ligne pendant le travail, et bascule le jour de la mise en ligne.';
         } else {
           offre = 'Audit de boutique, puis refonte'; base = PRIX.sig; baseHaut = PRIX.sigp; delai = 'l’audit (rapport et 30 min de restitution), puis 3 à 4 semaines';
           pourquoi = 'On commence par 390 €, un rapport écrit et 30 minutes ensemble. Les 390 € sont déduits si vous signez dans les 30 jours.';
@@ -415,7 +415,7 @@
         /* La façon de vendre */
         var spec = b.filter(function (x) { return x !== 'simple'; });
         if (spec.length) {
-          notes.push('Votre façon de vendre est déjà comprise dans la Signature : le configurateur, l’abonnement, la réservation de créneaux, la location, la pièce unique, le diagnostic guidé et le méga-menu rangé n’entraînent aucun supplément.');
+          notes.push('Votre façon de vendre est déjà comprise dans la Signature\u00a0: le configurateur, l’abonnement, la réservation de créneaux, la location, la pièce unique, le diagnostic guidé et le méga-menu rangé n’entraînent aucun supplément.');
           spec.forEach(function (k) {
             (CONCEPTS[k] || []).forEach(function (c) { if (!vus[c[0]]) { vus[c[0]] = 1; voir.push(c); } });
           });
@@ -444,7 +444,7 @@
           + voir.map(function (c) { return '<li><a href="portfolio.html#' + c[0] + '">' + c[1] + ' <span aria-hidden="true">→</span></a></li>'; }).join('')
           + '</ul></div>'
           + '<p class="est-go"><a class="btn btn-verm btn-lg" href="rendez-vous.html?objet=' + encodeURIComponent(objetRdv) + '&est=' + encodeURIComponent(resume) + '" data-magnetic><span class="btn-txt"><span>En parler 30 minutes</span></span></a></p>'
-          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur : rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est montrée en image sur la <a href="offre.html#ajouts">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
+          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur\u00a0: rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est montrée en image sur la <a href="offre.html#ajouts">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
           var q = etatQuery(); w.history.replaceState(null, "", (q ? "?" + q : w.location.pathname) + w.location.hash);
         }
         if (txt === dernier) return;
@@ -531,6 +531,9 @@
         /* le surtitre porte le nom de la partie ; le titre n'est qu'une phrase */
         var k = $('.kicker, .mq-l, .demo-tag', s);
         var nom = k ? (k.textContent || '') : '';
+        /* un numero en .kn (01, 404) est colle au texte dans le HTML : on le separe */
+        var kn = k ? $('.kn', k) : null;
+        if (kn && kn.textContent) nom = nom.replace(kn.textContent, kn.textContent + ' \u00b7 ');
         if (!nom) {
           var ti = d.getElementById(s.getAttribute('aria-labelledby'));
           nom = ti ? (ti.textContent || '') : '';

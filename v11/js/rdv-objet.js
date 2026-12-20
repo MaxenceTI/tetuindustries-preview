@@ -16,7 +16,7 @@
     fr.loading = 'lazy';
     box.appendChild(fr); box.hidden = false;
     if (form) form.hidden = true;
-    if (intro) intro.textContent = 'Choisissez un créneau dans l’agenda : la confirmation arrive par e-mail. Gratuit et sans engagement.';
+    if (intro) intro.textContent = 'Choisissez un créneau dans l’agenda\u00a0: la confirmation arrive par e-mail. Gratuit et sans engagement.';
     return;
   }
 
@@ -38,8 +38,8 @@
       venuDe = est;
       var note = d.createElement('p');
       note.className = 'rdv-est'; note.setAttribute('data-rdv-est', '');
-      note.textContent = 'Votre estimation : ' + est + '. Elle part avec votre demande.';
-      var cible = card.querySelector('fieldset');
+      note.textContent = 'Votre estimation\u00a0: ' + est + '. Elle part avec votre demande.';
+      var cible = card.querySelector('.rdv-objet');
       if (cible && cible.parentNode) cible.parentNode.insertBefore(note, cible);
     }
   })();
@@ -69,19 +69,19 @@
   }
   function longDate(day) { var n = day.getDate(); return JOURS[day.getDay()] + ' ' + (n === 1 ? '1er' : n) + ' ' + MOIS[day.getMonth()]; }
   function update() {
-    var subject = 'Rendez-vous 30 minutes' + (state.objet ? ' : ' + state.objet : '');
+    var subject = 'Rendez-vous 30 minutes' + (state.objet ? '\u00a0: ' + state.objet : '');
     var lines = ['Bonjour Maxence,', ''];
     if (state.day && state.time) lines.push('Je vous propose un appel le ' + longDate(state.day) + ' à ' + state.time + ' (heure de Paris).');
     else lines.push('Je souhaite réserver un appel de 30 minutes.');
-    if (state.objet) lines.push('Objet : ' + state.objet + '.');
-    if (venuDe) lines.push('Estimation faite sur votre site : ' + venuDe + '.');
-    lines.push('', 'Ce que je vends : ', 'Ce que je cherche : ', '', 'Bonne journée,');
+    if (state.objet) lines.push('Objet\u00a0: ' + state.objet + '.');
+    if (venuDe) lines.push('Estimation faite sur votre site\u00a0: ' + venuDe + '.');
+    lines.push('', 'Ce que je vends\u00a0: ', 'Ce que je cherche\u00a0: ', '', 'Bonne journée,');
     link.setAttribute('href', 'mailto:contact@tetuindustries.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n')));
-    message = 'À : contact@tetuindustries.com\nObjet : ' + subject + '\n\n' + lines.join('\n');
+    message = 'À\u00a0: contact@tetuindustries.com\nObjet\u00a0: ' + subject + '\n\n' + lines.join('\n');
     var parts = [];
     if (state.objet) parts.push(state.objet);
     if (state.day && state.time) parts.push(longDate(state.day) + ' à ' + state.time);
-    if (status) status.textContent = parts.length ? 'Votre demande : ' + parts.join(', ') + '.' : '';
+    if (status) status.textContent = parts.length ? 'Votre demande\u00a0: ' + parts.join(', ') + '.' : '';
     if (btn) btn.textContent = state.day && state.time ? 'Envoyer ma demande' : 'Demander un créneau';
   }
   function group(el, sel) {

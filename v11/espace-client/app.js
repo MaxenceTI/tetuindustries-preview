@@ -190,10 +190,10 @@
     texte('[data-etape-lib]', 'Étape' + NB + (valide ? 4 : 3) + NB + 'sur' + NB + '6');
     texte('[data-etape-nom]', valide ? 'Intégration Shopify' : 'Design');
     texte('[data-resume]', valide
-      ? 'Toutes les maquettes ont votre accord. J\'intègre la fiche produit cette semaine, et nous testons ensemble à partir du lundi' + NB + '14.'
+      ? 'Toutes les maquettes ont votre accord. J’intègre la fiche produit cette semaine, et nous testons ensemble à partir du lundi' + NB + '14.'
       : envoyee
-        ? 'L\'accueil est validé et déjà intégré. J\'ai bien reçu vos remarques sur la fiche produit' + NB + ': je vous rends la version' + NB + '2 sous 48' + NB + 'h ouvrées.'
-        : 'L\'accueil est validé et déjà intégré. Il reste la maquette de la fiche produit' + NB + ': je la code dès que j\'ai votre accord.');
+        ? 'L’accueil est validé et déjà intégré. J’ai bien reçu vos remarques sur la fiche produit' + NB + ': je vous rends la version' + NB + '2 sous 48' + NB + 'h ouvrées.'
+        : 'L’accueil est validé et déjà intégré. Il reste la maquette de la fiche produit' + NB + ': je la code dès que j’ai votre accord.');
 
     var f3 = $('[data-frise="3"]'), f4 = $('[data-frise="4"]');
     if (f3 && f4) {
@@ -228,11 +228,11 @@
         if (avant) {
           texte('[data-rdv-j]', JOURS_C[x.getDay()]); texte('[data-rdv-n]', String(x.getDate())); texte('[data-rdv-m]', MOIS_C[x.getMonth()]);
           texte('[data-rdv-t]', 'Appel avec Maxence'); texte('[data-rdv-h]', phrase); texte('[data-rdv-s]', 'Sujet' + NB + ': ' + r.sujet.toLowerCase() + '.');
-          var apresLui = el('p', 'note', 'Puis le point d\'étape, jeudi 10' + NB + 'décembre à 9' + NB + 'h' + NB + '30.');
+          var apresLui = el('p', 'note', 'Puis le point d’étape, jeudi 10' + NB + 'décembre à 9' + NB + 'h' + NB + '30.');
           apresLui.setAttribute('data-rdv-autre', '');
           bloc.parentNode.insertBefore(apresLui, bloc.nextSibling);
         } else {
-          var aussi = el('p', 'note', 'Et aussi' + NB + ': ' + jourLong(r.d) + ' à ' + heure(r.h) + ', l\'appel que vous avez réservé.');
+          var aussi = el('p', 'note', 'Et aussi' + NB + ': ' + jourLong(r.d) + ' à ' + heure(r.h) + ', l’appel que vous avez réservé.');
           aussi.setAttribute('data-rdv-autre', '');
           bloc.parentNode.insertBefore(aussi, bloc.nextSibling);
         }
@@ -331,7 +331,7 @@
         var bloc = el('div');
         bloc.appendChild(el('p', 't', p.t));
         var meta = el('p', 'meta');
-        meta.appendChild(el('span', '', 'Vous · aujourd\'hui' + (p.x == null ? ' · remarque générale' : '')));
+        meta.appendChild(el('span', '', 'Vous · aujourd’hui' + (p.x == null ? ' · remarque générale' : '')));
         if (p.etat === 'brouillon') {
           meta.appendChild(el('span', 'chip action', 'À envoyer'));
           if (m.etat === 'a-valider') {
@@ -370,7 +370,7 @@
         bilan.setAttribute('data-dyn', '');
         bilan.appendChild(icone(m.etat === 'validee' ? 'check' : 'clock'));
         var txt = el('span');
-        txt.appendChild(el('b', '', m.etat === 'validee' ? 'Validée par vous aujourd\'hui, lundi 7' + NB + 'décembre.' : 'Remarques envoyées aujourd\'hui.'));
+        txt.appendChild(el('b', '', m.etat === 'validee' ? 'Validée par vous aujourd’hui, lundi 7' + NB + 'décembre.' : 'Remarques envoyées aujourd’hui.'));
         txt.appendChild(d.createTextNode(m.etat === 'validee'
           ? 'Je commence à coder la fiche produit. Elle sera visible sur le lien de prévisualisation jeudi. '
           : 'Je vous rends la version' + NB + '2 sous 48' + NB + 'h ouvrées. Vous pourrez alors la valider ici. '));
@@ -394,7 +394,7 @@
       if (histo && m.etat !== 'a-valider') {
         var h = el('li', 'entre');
         h.setAttribute('data-dyn', '');
-        var t = el('time', '', 'aujourd\'hui'); t.setAttribute('datetime', '2026-12-07');
+        var t = el('time', '', 'aujourd’hui'); t.setAttribute('datetime', '2026-12-07');
         h.appendChild(t);
         h.appendChild(el('span', '', m.etat === 'validee'
           ? 'Vous validez la fiche produit. Toutes les maquettes ont votre accord.'
@@ -455,7 +455,7 @@
       m.pins.forEach(function (p) { p.etat = 'envoyee'; });
       m.etat = 'envoyee';
       garder(); rendre();
-      toast('Remarques envoyées. Démonstration : rien n\'est réellement transmis.');
+      toast('Remarques envoyées. Démonstration\u00a0: rien n’est réellement transmis.');
     }
     bValider.addEventListener('click', function () {
       var n = aEnvoyer();
@@ -463,7 +463,7 @@
       retirerAlerte();
       var a = el('div', 'alerte');
       a.setAttribute('data-alerte', ''); a.setAttribute('role', 'alert');
-      a.appendChild(el('p', '', 'Vous avez ' + n + NB + (n > 1 ? 'remarques' : 'remarque') + ' en attente. Valider maintenant, c\'est accepter la maquette telle quelle.'));
+      a.appendChild(el('p', '', 'Vous avez ' + n + NB + (n > 1 ? 'remarques' : 'remarque') + ' en attente. Valider maintenant, c’est accepter la maquette telle quelle.'));
       var choix = el('div');
       var b1 = el('button', 'btn btn-ink btn-s', 'Envoyer mes remarques'); b1.type = 'button'; b1.addEventListener('click', envoyer);
       var b2 = el('button', 'btn btn-s', 'Valider telle quelle'); b2.type = 'button';
@@ -485,7 +485,7 @@
     function ligne(dm, neuve) {
       var li = el('li', 'demande' + (neuve ? ' entre' : ''));
       li.appendChild(el('h3', '', dm.t));
-      li.appendChild(el('p', '', (neuve ? 'Reçue à l\'instant' : 'Reçue aujourd\'hui') + ' · ' + dm.page + ' · ' + (dm.type === 'Support' ? 'Support, sans décompte' : 'Accompagnement, je vous donne le temps avant de commencer')));
+      li.appendChild(el('p', '', (neuve ? 'Reçue à l’instant' : 'Reçue aujourd’hui') + ' · ' + dm.page + ' · ' + (dm.type === 'Support' ? 'Support, sans décompte' : 'Accompagnement, je vous donne le temps avant de commencer')));
       li.appendChild(el('span', 'chip action', 'Reçue'));
       liste.insertBefore(li, liste.firstChild);
     }
@@ -499,7 +499,7 @@
       etat.demandes.push(dm); garder();
       ligne(dm, true);
       champ.value = '';
-      toast('Demande ajoutée. Démonstration : rien n\'est réellement envoyé.');
+      toast('Demande ajoutée. Démonstration\u00a0: rien n’est réellement envoyé.');
     });
   })();
 
@@ -520,7 +520,7 @@
           var li = el('li', 'fichier' + (neufs[k + i] ? ' entre' : ''));
           li.appendChild(icone('file'));
           li.appendChild(el('b', '', f.n));
-          li.appendChild(el('span', '', taille(f.s) + ' · déposé aujourd\'hui'));
+          li.appendChild(el('span', '', taille(f.s) + ' · déposé aujourd’hui'));
           var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Retirer ' + f.n); b.appendChild(icone('close', 'ic-s'));
           b.addEventListener('click', function () { L.splice(i, 1); if (k === 'coffrets' && !L.length) etat.taches.photos = false; garder(); rendre(); });
           li.appendChild(b);
@@ -530,7 +530,7 @@
         if (chip) {
           if (!chip.hasAttribute('data-depart')) chip.setAttribute('data-depart', chip.textContent);
           chip.className = 'chip ' + (L.length ? 'fait' : 'action');
-          chip.textContent = L.length ? 'Déposé aujourd\'hui' : chip.getAttribute('data-depart');
+          chip.textContent = L.length ? 'Déposé aujourd’hui' : chip.getAttribute('data-depart');
           z.classList.toggle('attendu', !L.length);
         }
       });
@@ -540,7 +540,7 @@
       texte('[data-recus]', String(recus));
       texte('[data-recus-txt]', manque.length === 2 ? 'contenus reçus. Il manque les photos des coffrets et les mentions légales.'
         : manque.length === 1 ? 'contenus reçus. Il manque encore ' + (manque[0] === 'coffrets' ? 'les photos des coffrets.' : 'les mentions légales.')
-          : 'contenus reçus. J\'ai tout ce qu\'il me faut, merci.');
+          : 'contenus reçus. J’ai tout ce qu’il me faut, merci.');
       var barre = $('[data-recus-barre]');
       if (barre) barre.className = recus === 6 ? 'w-100' : recus === 5 ? 'w-83' : 'w-67';
       majNavigation();
@@ -553,7 +553,7 @@
       if (!n) return;
       if (k === 'coffrets') etat.taches.photos = true;
       garder(); rendre();
-      toast((n > 1 ? n + ' fichiers ajoutés' : 'Fichier ajouté') + '. Démonstration : rien ne quitte votre appareil.');
+      toast((n > 1 ? n + ' fichiers ajoutés' : 'Fichier ajouté') + '. Démonstration\u00a0: rien ne quitte votre appareil.');
     }
     ['dragover', 'drop'].forEach(function (ev) { window.addEventListener(ev, function (e) { e.preventDefault(); }); });
     zones.forEach(function (z) {
@@ -588,7 +588,7 @@
       b.appendChild(el('p', 'bulle', msg.t));
       var meta = el('p', 'msg-meta');
       meta.appendChild(el('b', '', 'Vous'));
-      meta.appendChild(el('span', '', neuf ? 'à l\'instant' : 'aujourd\'hui'));
+      meta.appendChild(el('span', '', neuf ? 'à l’instant' : 'aujourd’hui'));
       meta.appendChild(el('span', '', '· Maxence répond sous 48' + NB + 'h ouvrées'));
       b.appendChild(meta); m.appendChild(b); fil.appendChild(m);
       if (neuf) m.scrollIntoView({ block: 'nearest', behavior: calme ? 'auto' : 'smooth' });
@@ -622,7 +622,7 @@
     var apres = phase === 'apres';
     var lundis = apres ? ['2026-12-28', '2027-01-04'] : ['2026-12-07', '2026-12-14'];
     var aujourdhui = apres ? '2026-12-28' : '2026-12-07';
-    var feries = { '2027-01-01': 'Jour de l\'an' };
+    var feries = { '2027-01-01': 'Jour de l’an' };
     var mien = apres ? null : { d: '2026-12-10', h: '09:30' };
     var si = 0, ji = 1, choix = null;
     var PIED = pied.innerHTML;
@@ -659,14 +659,14 @@
         var col = el('div', 'cr-col' + (i === ji ? ' choisi' : '')); col.id = 'cr-c-' + i;
         var h3 = el('h3'); h3.appendChild(d.createTextNode(nom + ' ')); h3.appendChild(el('b', '', quantieme(x) + (i === 0 || x.getDate() === 1 ? NB + MOIS_C[x.getMonth()] : '')));
         col.appendChild(h3);
-        if (feries[iso]) { col.appendChild(el('p', 'cr-info', feries[iso] + ' : pas d\'appel.')); grille.appendChild(col); return; }
-        if (iso === aujourdhui) col.appendChild(el('p', 'cr-info', 'Aujourd\'hui : complet.'));
+        if (feries[iso]) { col.appendChild(el('p', 'cr-info', feries[iso] + '\u00a0: pas d’appel.')); grille.appendChild(col); return; }
+        if (iso === aujourdhui) col.appendChild(el('p', 'cr-info', 'Aujourd’hui\u00a0: complet.'));
         var ul = el('ul');
         heures(x.getDay()).forEach(function (h) {
           var li = el('li'), b = el('button', 'slot', heure(h));
           b.type = 'button';
           var estMien = mien && mien.d === iso && mien.h === h;
-          if (estMien) { b.classList.add('mien'); b.disabled = true; b.setAttribute('aria-label', heure(h) + ', votre point d\'étape'); }
+          if (estMien) { b.classList.add('mien'); b.disabled = true; b.setAttribute('aria-label', heure(h) + ', votre point d’étape'); }
           else if (iso === aujourdhui || pris(iso, h)) { b.disabled = true; b.setAttribute('aria-label', heure(h) + ', déjà pris'); }
           else {
             b.setAttribute('aria-label', majuscule(jourLong(iso)) + ' à ' + heure(h));
@@ -723,8 +723,8 @@
       function fait() { libelle.textContent = b.getAttribute('data-copie-ok'); setTimeout(function () { libelle.textContent = depart; }, 2000); }
       function repli() {
         source.focus(); source.select();
-        try { if (d.execCommand('copy')) fait(); else toast('Le texte est sélectionné : copiez-le avec votre clavier.'); }
-        catch (e) { toast('Le texte est sélectionné : copiez-le avec votre clavier.'); }
+        try { if (d.execCommand('copy')) fait(); else toast('Le texte est sélectionné\u00a0: copiez-le avec votre clavier.'); }
+        catch (e) { toast('Le texte est sélectionné\u00a0: copiez-le avec votre clavier.'); }
       }
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(source.value).then(fait, repli);
       else repli();
@@ -753,11 +753,11 @@
     function composer() {
       var q1 = reponses(0)[0], q2 = reponses(1).map(function (x) { return x.value; }), q3 = reponses(2)[0];
       var refonte = questions[0].querySelectorAll('input')[2] === q1;
-      return q1.value + ' J\'ai confié ' + (refonte ? 'sa refonte' : 'la création de ma boutique Shopify') + ' à Maxence, de TETU Industries. '
-        + 'Ce que j\'ai le plus apprécié' + NB + ': ' + q2.join(', et ') + '. ' + q3.value;
+      return q1.value + ' J’ai confié ' + (refonte ? 'sa refonte' : 'la création de ma boutique Shopify') + ' à Maxence, de TETU Industries. '
+        + 'Ce que j’ai le plus apprécié' + NB + ': ' + q2.join(', et ') + '. ' + q3.value;
     }
     form.addEventListener('change', function (e) {
-      if (e.target.name === 'q2' && reponses(1).length > 2) { e.target.checked = false; toast('Deux réponses au plus : gardez ce qui a le plus compté.'); }
+      if (e.target.name === 'q2' && reponses(1).length > 2) { e.target.checked = false; toast('Deux réponses au plus\u00a0: gardez ce qui a le plus compté.'); }
       rendre();
     });
     bSuite.addEventListener('click', function () {

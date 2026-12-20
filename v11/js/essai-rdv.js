@@ -35,10 +35,10 @@
   var objet = (p.get('objet') || '').slice(0, 60), est = (p.get('est') || '').slice(0, 120);
   if (!objet && !est) return;
   var mailto = d.querySelector('[data-er-mailto]'), cal = d.querySelector('[data-er-cal]');
-  var resume = (objet ? 'Objet : ' + objet + '.' : '') + (est ? (objet ? ' ' : '') + 'Estimation faite sur votre site : ' + est + '.' : '');
+  var resume = (objet ? 'Objet\u00a0: ' + objet + '.' : '') + (est ? (objet ? ' ' : '') + 'Estimation faite sur votre site\u00a0: ' + est + '.' : '');
   if (mailto) {
-    var sujet = 'Rendez-vous 30 minutes' + (objet ? ' : ' + objet : '');
-    var corps = ['Bonjour Maxence,', '', 'Je souhaite réserver un appel de 30 minutes.', 'Le jour et l’heure qui m’arrangent : ', resume, '', 'Ce que je vends : ', 'Ce que je cherche : ', '', 'Bonne journée,'].join('\n');
+    var sujet = 'Rendez-vous 30 minutes' + (objet ? '\u00a0: ' + objet : '');
+    var corps = ['Bonjour Maxence,', '', 'Je souhaite réserver un appel de 30 minutes.', 'Le jour et l’heure qui m’arrangent\u00a0: ', resume, '', 'Ce que je vends\u00a0: ', 'Ce que je cherche\u00a0: ', '', 'Bonne journée,'].join('\n');
     mailto.setAttribute('href', 'mailto:' + MAIL + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps));
   }
   /* Calendly préremplit la première question du formulaire de réservation avec a1 (ignoré si elle n'existe pas). */
@@ -48,7 +48,7 @@
   if (est) {
     var note = d.createElement('p');
     note.className = 'er-est';
-    note.textContent = 'Votre estimation : ' + est + '. Citez-la en début d’appel, elle part aussi avec l’e-mail prérempli.';
+    note.textContent = 'Votre estimation\u00a0: ' + est + '. Citez-la en début d’appel, elle part aussi avec l’e-mail prérempli.';
     var bloc = d.querySelector('.er-go-bloc');
     if (bloc) bloc.insertBefore(note, bloc.firstChild);
   }
