@@ -589,7 +589,7 @@
       var meta = el('p', 'msg-meta');
       meta.appendChild(el('b', '', 'Vous'));
       meta.appendChild(el('span', '', neuf ? 'à l\'instant' : 'aujourd\'hui'));
-      meta.appendChild(el('span', '', '· Maxence répond sous 24' + NB + 'h ouvrées'));
+      meta.appendChild(el('span', '', '· Maxence répond sous 48' + NB + 'h ouvrées'));
       b.appendChild(meta); m.appendChild(b); fil.appendChild(m);
       if (neuf) m.scrollIntoView({ block: 'nearest', behavior: calme ? 'auto' : 'smooth' });
     }

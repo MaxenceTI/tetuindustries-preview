@@ -444,7 +444,7 @@
           + voir.map(function (c) { return '<li><a href="portfolio.html#' + c[0] + '">' + c[1] + ' <span aria-hidden="true">→</span></a></li>'; }).join('')
           + '</ul></div>'
           + '<p class="est-go"><a class="btn btn-verm btn-lg" href="rendez-vous.html?objet=' + encodeURIComponent(objetRdv) + '&est=' + encodeURIComponent(resume) + '" data-magnetic><span class="btn-txt"><span>En parler 30 minutes</span></span></a></p>'
-          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur : rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est montrée en image sur la <a href="offre.html#options">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
+          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur : rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est montrée en image sur la <a href="offre.html#ajouts">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
           var q = etatQuery(); w.history.replaceState(null, "", (q ? "?" + q : w.location.pathname) + w.location.hash);
         }
         if (txt === dernier) return;
