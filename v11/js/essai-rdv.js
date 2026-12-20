@@ -1,6 +1,6 @@
 /* Essai rendez-vous (19/12). Sans JS, tout fonctionne : lien Calendly, adresse en clair, lien mailto.
    Avec JS : bouton « Copier l'adresse » (le copier-coller marche partout, le mailto non),
-   et l'estimation apportée depuis la page Estimation (?objet=…&est=…) suit la demande. */
+   et le résumé de l'estimation ou du diagnostic (TI.resume, v12.js) suit dans la réservation et l'e-mail. */
 (function () {
   var d = document, MAIL = 'contact@tetuindustries.com';
   var btn = d.querySelector('[data-er-copy]'), etat = d.querySelector('[data-er-copy-etat]');
@@ -30,26 +30,44 @@
     });
   }
 
-  /* Estimation venue de la page Estimation */
-  var p; try { p = new URLSearchParams(window.location.search); } catch (e) { return; }
-  var objet = (p.get('objet') || '').slice(0, 60), est = (p.get('est') || '').slice(0, 120);
-  if (!objet && !est) return;
+  /* Objet demandé par le lien (?objet=audit), et résumé laissé par l'estimation ou le diagnostic
+     (TI.resume, v12.js, gardé dans l'onglet) : ils suivent dans l'e-mail prérempli et dans la
+     réservation Calendly, qui préremplit la première question du formulaire avec a1. */
+  var OBJ = (window.TI && TI.objets) || {}, resume = window.TI && TI.resume ? TI.resume.lire() : null;
+  var lien = ''; try { lien = OBJ[new URLSearchParams(window.location.search).get('objet') || ''] || ''; } catch (e) { }
+  var objet = lien || (resume ? OBJ[resume.objet] : '');
   var mailto = d.querySelector('[data-er-mailto]'), cal = d.querySelector('[data-er-cal]');
-  var resume = (objet ? 'Objet\u00a0: ' + objet + '.' : '') + (est ? (objet ? ' ' : '') + 'Estimation faite sur votre site\u00a0: ' + est + '.' : '');
-  if (mailto) {
-    var sujet = 'Rendez-vous 30 minutes' + (objet ? '\u00a0: ' + objet : '');
-    var corps = ['Bonjour Maxence,', '', 'Je souhaite réserver un appel de 30 minutes.', 'Le jour et l’heure qui m’arrangent\u00a0: ', resume, '', 'Ce que je vends\u00a0: ', 'Ce que je cherche\u00a0: ', '', 'Bonne journée,'].join('\n');
-    mailto.setAttribute('href', 'mailto:' + MAIL + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps));
+  var CAL = cal ? cal.getAttribute('href').split('?')[0] : '';
+  function poser() {
+    var r = resume ? resume.lignes : [];
+    if (mailto) {
+      var sujet = 'Rendez-vous 30 minutes' + (objet ? '\u00a0: ' + objet : '');
+      var corps = ['Bonjour Maxence,', '', 'Je souhaite réserver un appel de 30 minutes.', 'Le jour et l’heure qui m’arrangent\u00a0: ']
+        .concat(objet ? ['Objet\u00a0: ' + objet + '.'] : [], r, ['', 'Ce que je vends\u00a0: ', 'Ce que je cherche\u00a0: ', '', 'Bonne journée,']).join('\n');
+      mailto.setAttribute('href', 'mailto:' + MAIL + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps));
+    }
+    /* a1 : réponse à la première question personnalisée de l'événement, encodée en %20 comme
+       dans l'aide Calendly (« Pre-fill invitee information »). Sans résumé ni objet, lien nu. */
+    if (cal) {
+      var a1 = (objet ? 'Objet\u00a0: ' + objet + '. ' : '') + r.join(' ');
+      cal.setAttribute('href', a1.trim() ? CAL + '?a1=' + encodeURIComponent(a1.trim()) : CAL);
+    }
   }
-  /* Calendly préremplit la première question du formulaire de réservation avec a1 (ignoré si elle n'existe pas). */
-  if (cal) {
-    try { var u = new URL(cal.getAttribute('href')); u.searchParams.set('a1', resume); cal.setAttribute('href', u.toString()); } catch (e) { /* lien laissé tel quel */ }
-  }
-  if (est) {
-    var note = d.createElement('p');
-    note.className = 'er-est';
-    note.textContent = 'Votre estimation\u00a0: ' + est + '. Citez-la en début d’appel, elle part aussi avec l’e-mail prérempli.';
+  if (resume) {
+    var note = d.createElement('p'), txt = d.createElement('span'), b = d.createElement('b'), x = d.createElement('button');
+    note.className = 'rdv-est';
+    b.textContent = resume.titre;
+    txt.appendChild(b); txt.appendChild(d.createTextNode(resume.de === 'est' ? ' Reprise dans votre réservation.' : ' Repris dans votre réservation.'));
+    x.type = 'button'; x.className = 'rdv-est-x'; x.textContent = 'Effacer';
+    x.setAttribute('aria-label', 'Effacer ' + (resume.de === 'est' ? 'l’estimation' : 'le diagnostic') + ' de la réservation');
+    x.addEventListener('click', function () {
+      TI.resume.effacer(); resume = null; objet = lien;
+      note.parentNode.removeChild(note); if (cal) cal.focus();
+      poser();
+    });
+    note.appendChild(txt); note.appendChild(x);
     var bloc = d.querySelector('.er-go-bloc');
     if (bloc) bloc.insertBefore(note, bloc.firstChild);
   }
+  if (objet || resume) poser();
 })();

@@ -51,7 +51,7 @@
 .page-er .er-mailto{margin-top:.6rem;font-size:var(--fs-2);color:var(--ink-3)}
 .page-er .er-mailto a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:.2em;display:inline-block;padding:.35rem 0}
 .page-er .er-mailto a:hover{color:var(--verm-ink)}
-.page-er .er-est{margin:0 0 .9rem;padding:.75rem 1rem;border-radius:var(--r-s);background:var(--paper-2);border-left:3px solid var(--verm);font-size:var(--fs-2);max-width:34rem}
+.page-er .rdv-est{max-width:34rem}
 
 /* Colonne : après l'appel */
 .page-er .er-side{position:sticky;top:calc(var(--hd-h) + 24px);margin-top:clamp(40px,7vh,90px);padding:clamp(22px,2.6vw,36px);border-radius:var(--r-l);background:var(--paper-2);border:1px solid var(--line)}

@@ -10,6 +10,24 @@
   var d = document, w = window, h = d.documentElement;
   var TI = (w.TI = w.TI || {});
   TI.scenes = TI.scenes || [];
+
+  /* ---------- Résumé pour le rendez-vous ----------
+     L'estimation et le diagnostic laissent leur résumé dans la session de l'onglet
+     (sessionStorage, jamais envoyé) : les pages Rendez-vous le reprennent dans l'objet,
+     le message et le lien de réservation. Il disparaît à la fermeture de l'onglet,
+     ou avec « Effacer ». Le dernier fait (estimation ou diagnostic) remplace l'autre.
+     Forme : { de: 'est' | 'diag', objet: code de TI.objets, titre, lignes: [...] }. */
+  TI.objets = { creation: 'Création de boutique', refonte: 'Refonte ou migration', audit: 'Audit de boutique', accompagnement: 'Accompagnement' };
+  TI.resume = {
+    lire: function () {
+      try {
+        var o = JSON.parse(w.sessionStorage.getItem('ti-rdv') || 'null');
+        return o && typeof o.titre === 'string' && Array.isArray(o.lignes) && TI.objets[o.objet] ? o : null;
+      } catch (e) { return null; }
+    },
+    garder: function (o) { try { w.sessionStorage.setItem('ti-rdv', JSON.stringify(o)); } catch (e) { } },
+    effacer: function () { try { w.sessionStorage.removeItem('ti-rdv'); } catch (e) { } }
+  };
   function $(s, r) { return (r || d).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
   var reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -316,6 +334,8 @@
         [45, 'Plusieurs points coûtent cher.', 'Ce ne sont pas des détails : ce sont des raisons de partir sans acheter.'],
         [0, 'La boutique travaille contre vous.', 'Le fond est peut-être bon, mais le parcours perd les visiteurs avant le panier.']
       ];
+      /* Note basse : sous le palier « Des fuites, pas des trous », l'audit est propose avant l'appel. */
+      var BASSE = PALIERS[1][0];
 
       function etat() {
         var pts = 0, repondu = 0, auFond = 0, manques = [];
@@ -374,14 +394,28 @@
           h += '<p class="aud-sous">Rien à corriger dans ces vingt points.</p>';
         }
 
+        /* La suite depend de la note : sous 68 (les deux paliers bas, « Plusieurs points coutent cher »
+           et en dessous), l'audit passe devant l'appel ; au-dessus, l'appel d'abord. */
+        /* l'audit sur la page Offre : sa carte sous 1024 px, sinon le tableau comparatif (les cartes y sont masquees) */
+        var audit = w.matchMedia('(max-width: 1023px)').matches ? 'offre.html#cc-audit' : 'offre.html#cmp-title';
+        var appel = '<a class="btn ' + (note < BASSE ? 'btn-line' : 'btn-ink') + '" href="rendez-vous.html?objet=audit"><span class="btn-txt"><span>Parler de mon diagnostic</span></span></a>';
         h += '<div class="aud-suite">'
-          + '<p class="btn-row"><a class="btn btn-ink" href="rendez-vous.html?objet=audit"><span class="btn-txt"><span>En parler 30 minutes</span></span></a>'
-          + (d.getElementById('estimer') ? '<a class="btn btn-line" href="#estimer" data-parcours="estimer"><span class="btn-txt"><span>Estimer une refonte</span></span></a>' : '') + '</p>'
-          + '<p class="est-fine">Ce test regarde ce qui se voit. L’<a href="offre.html">audit de boutique</a> à 390 € regarde aussi ce qui ne se voit pas : le code, la vitesse mesurée, le parcours de paiement, le référencement. Il est déduit si vous signez une refonte dans les 30 jours.</p>'
+          + '<p class="btn-row">'
+          + (note < BASSE
+            ? '<a class="btn btn-ink" href="' + audit + '"><span class="btn-txt"><span>Voir l’audit à 390&nbsp;€</span></span></a>' + appel
+            : appel + (d.getElementById('estimer') ? '<a class="btn btn-line" href="#estimer" data-parcours="estimer"><span class="btn-txt"><span>Estimer une refonte</span></span></a>' : ''))
+          + '</p>'
+          + '<p class="est-fine">Ce test regarde ce qui se voit. L’<a href="' + audit + '">audit de boutique</a> à 390 € regarde aussi ce qui ne se voit pas : le code, la vitesse mesurée, le parcours de paiement, le référencement. Il est déduit si vous signez une refonte dans les 30 jours.</p>'
           + '</div>';
 
         out.innerHTML = h;
         if (live) live.textContent = 'Note : ' + note + ' sur 100. ' + pal[1];
+        /* Le resume suit vers le rendez-vous : la note et les corrections prioritaires. */
+        TI.resume.garder({
+          de: 'diag', objet: 'audit', titre: 'Votre diagnostic\u00a0: ' + note + '/100',
+          lignes: ['Diagnostic fait sur votre site\u00a0: ' + note + '/100, sur ' + e.repondu + ' réponse' + (e.repondu > 1 ? 's' : '') + '.']
+            .concat(trois.length ? ['Les corrections prioritaires\u00a0:'].concat(trois.map(function (m, i) { return (i + 1) + '. ' + m.reco; })) : [])
+        });
       }
 
       audForm.addEventListener('change', function (ev) { if (ev.target.type === 'radio') rendre(); });
@@ -404,6 +438,16 @@
         unique: [['la-resserre', 'La Resserre'], ['cran', 'CRAN/']],
         location: [['neve', 'Névé'], ['calage', 'Calage']]
       };
+      /* Les reponses, telles que le visiteur les dirait, pour le message du rendez-vous */
+      var REP = {
+        etat: { neuve: 'pas encore de boutique', refonte: 'une boutique Shopify à refaire', migration: 'une boutique sur une autre plateforme', doute: 'je ne sais pas encore ce qu’il me faut' },
+        taille: { petit: 'moins de 20 produits', moyen: 'de 20 à 100 produits', grand: 'plus de 100 produits' },
+        deja: { logo: 'un logo', photos: 'des photos de mes produits', textes: 'les textes des fiches' },
+        besoin: { catalogue: 'un grand catalogue', surmesure: 'du sur-mesure', abo: 'des abonnements ou des lots', retrait: 'du retrait ou des créneaux', unique: 'des pièces uniques', location: 'de la location', conseil: 'du conseil avant achat', simple: 'rien de particulier' }
+      };
+      /* montants et durees insecables dans le resume (euros() rend des espaces simples) */
+      function insec(t) { return t.replace(/(\d) (?=\d{3}(?!\d)|€|min|semaines)/g, '$1\u00a0'); }
+      function liste(t) { t = t.filter(Boolean); return t.length > 1 ? t.slice(0, -1).join(', ') + ' et ' + t[t.length - 1] : t.join(''); }
       /* Les reponses tiennent dans l adresse : le visiteur peut la garder, la renvoyer, ou revenir dessus. */
       var CLES = { e: "etat", t: "taille", d: "deja", b: "besoin" };
       function restaurer() {
@@ -500,8 +544,8 @@
 
         /* Le panneau */
         var prix0 = total === haut ? euros(total) : euros(total) + ' à ' + euros(haut);
-        var objetRdv = etat === 'neuve' ? 'Création de boutique' : (etat === 'doute' ? 'Audit de boutique' : 'Refonte ou migration');
-        var resume = offre + ', ' + prix0 + ', ' + delai;
+        var objetRdv = etat === 'neuve' ? 'creation' : (etat === 'doute' ? 'audit' : 'refonte');
+        var hrefRdv = 'rendez-vous.html?objet=' + objetRdv;
         var prix = prix0;
         var txt = '<h2>Ce que ça donne</h2>'
           + '<p class="est-offre">' + offre + '</p>'
@@ -518,11 +562,22 @@
           + '<div class="est-voir"><p>À regarder avant l’appel</p><ul>'
           + voir.map(function (c) { return '<li><a href="portfolio.html#' + c[0] + '">' + c[1] + ' <span aria-hidden="true">→</span></a></li>'; }).join('')
           + '</ul></div>'
-          + '<p class="est-go"><a class="btn btn-verm btn-lg" href="rendez-vous.html?objet=' + encodeURIComponent(objetRdv) + '&est=' + encodeURIComponent(resume) + '" data-magnetic><span class="btn-txt"><span>En parler 30 minutes</span></span></a></p>'
+          + '<p class="est-go"><a class="btn btn-verm btn-lg" href="' + hrefRdv + '" data-magnetic><span class="btn-txt"><span>Parler de mon estimation</span></span></a></p>'
           + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur\u00a0: rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est montrée en image sur la <a href="offre.html#ajouts">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
           var q = etatQuery(); w.history.replaceState(null, "", (q ? "?" + q : w.location.pathname) + w.location.hash);
         }
-        enCours = { prix: prix.replace(/ /g, ' '), href: 'rendez-vous.html?objet=' + encodeURIComponent(objetRdv) + '&est=' + encodeURIComponent(resume) };
+        enCours = { prix: prix.replace(/ /g, ' '), href: hrefRdv };
+        /* Le resume suit vers le rendez-vous : l'offre, le montant, et les reponses dites avec les mots du visiteur. */
+        /* seulement ce qui a ete repondu : le calcul, lui, suppose une boutique neuve et moins de 20 produits par defaut */
+        var dit = [];
+        if (lu('etat').length) dit.push(REP.etat[etat]);
+        if (lu('taille').length) dit.push(REP.taille[taille]);
+        if (a.length) dit.push('j’ai déjà ' + liste(a.map(function (k) { return REP.deja[k]; })));
+        if (b.length) dit.push('ma façon de vendre\u00a0: ' + liste(b.map(function (k) { return REP.besoin[k]; })));
+        TI.resume.garder({
+          de: 'est', objet: objetRdv, titre: insec('Votre estimation\u00a0: ' + offre + ', ' + prix0),
+          lignes: [insec('Estimation faite sur votre site\u00a0: ' + offre + ', ' + prix0 + ', ' + delai + '.')].concat(dit.length ? ['Mes réponses\u00a0: ' + dit.join('\u00a0; ') + '.'] : [])
+        });
         estBarre();
         if (txt === dernier) return;
         dernier = txt;

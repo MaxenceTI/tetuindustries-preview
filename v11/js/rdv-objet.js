@@ -1,4 +1,5 @@
 /* Rendez-vous (v12, 12/12) : le visiteur choisit l'objet, un jour et une heure parmi les plages d'appel.
+   L'estimation ou le diagnostic faits avant suivent : objet présélectionné, résumé dans le message (TI.resume, v12.js).
    Le bouton ouvre sa messagerie avec la demande déjà rédigée ; le créneau est confirmé par e-mail.
    Réservation directe : renseigner data-cal-url sur .rdv-card (adresse https://cal.com/...) et l'agenda
    s'affiche à la place du choix de créneau. Sans JS, le bouton reste un lien e-mail simple. */
@@ -28,20 +29,31 @@
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var MOISC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var state = { objet: '', day: null, time: '' };
-  /* Estimation apportée depuis la page Estimation : elle part avec la demande. */
-  var venuDe = '';
+  /* Objet demandé par le lien (?objet=audit, ou le libellé complet), sinon celui du résumé
+     laissé par l'estimation ou le diagnostic (TI.resume, v12.js) : il est présélectionné, et le
+     résumé part dans le message. Rien n'est envoyé tant que le visiteur n'envoie pas son e-mail. */
+  var OBJ = (window.TI && TI.objets) || {}, resume = window.TI && TI.resume ? TI.resume.lire() : null;
+  function cocher(v) { Array.prototype.forEach.call(radios, function (x) { if (x.value === v) { x.checked = true; state.objet = v; } }); }
   (function () {
-    var p; try { p = new URLSearchParams(d.location ? d.location.search : window.location.search); } catch (e) { return; }
-    var o = p.get('objet'), est = (p.get('est') || '').slice(0, 120);
-    if (o) Array.prototype.forEach.call(radios, function (x) { if (x.value === o) { x.checked = true; state.objet = o; } });
-    if (est) {
-      venuDe = est;
-      var note = d.createElement('p');
-      note.className = 'rdv-est'; note.setAttribute('data-rdv-est', '');
-      note.textContent = 'Votre estimation\u00a0: ' + est + '. Elle part avec votre demande.';
-      var cible = card.querySelector('.rdv-objet');
-      if (cible && cible.parentNode) cible.parentNode.insertBefore(note, cible);
-    }
+    var o = ''; try { o = new URLSearchParams(window.location.search).get('objet') || ''; } catch (e) { }
+    cocher(OBJ[o] || o);
+    if (!state.objet && resume) cocher(OBJ[resume.objet]);
+    if (!resume) return;
+    var note = d.createElement('p'), txt = d.createElement('span'), b = d.createElement('b'), x = d.createElement('button');
+    note.className = 'rdv-est'; note.setAttribute('data-rdv-est', '');
+    b.textContent = resume.titre;
+    txt.appendChild(b); txt.appendChild(d.createTextNode(resume.de === 'est' ? ' Reprise dans votre message.' : ' Repris dans votre message.'));
+    x.type = 'button'; x.className = 'rdv-est-x'; x.textContent = 'Effacer';
+    x.setAttribute('aria-label', 'Effacer ' + (resume.de === 'est' ? 'l’estimation' : 'le diagnostic') + ' du message');
+    x.addEventListener('click', function () {
+      TI.resume.effacer(); resume = null;
+      var r = card.querySelector('input[name="objet"]:checked') || radios[0];
+      note.parentNode.removeChild(note); if (r) r.focus();
+      update();
+    });
+    note.appendChild(txt); note.appendChild(x);
+    var cible = card.querySelector('.rdv-objet');
+    if (cible && cible.parentNode) cible.parentNode.insertBefore(note, cible);
   })();
   var message = '';
 
@@ -74,7 +86,7 @@
     if (state.day && state.time) lines.push('Je vous propose un appel le ' + longDate(state.day) + ' à ' + state.time + ' (heure de Paris).');
     else lines.push('Je souhaite réserver un appel de 30 minutes.');
     if (state.objet) lines.push('Objet\u00a0: ' + state.objet + '.');
-    if (venuDe) lines.push('Estimation faite sur votre site\u00a0: ' + venuDe + '.');
+    if (resume) lines = lines.concat(resume.lignes);
     lines.push('', 'Ce que je vends\u00a0: ', 'Ce que je cherche\u00a0: ', '', 'Bonne journée,');
     link.setAttribute('href', 'mailto:contact@tetuindustries.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n')));
     message = 'À\u00a0: contact@tetuindustries.com\nObjet\u00a0: ' + subject + '\n\n' + lines.join('\n');

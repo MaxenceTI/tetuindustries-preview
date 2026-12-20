@@ -1281,6 +1281,11 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
 /* Estimation apportee depuis la page Estimation */
 .rdv-est{display:flex;gap:.6rem;margin:0 0 1.1rem;padding:.75rem .95rem;border-radius:var(--r-m);background:var(--paper-2);color:var(--ink-2);font-size:var(--fs-2);line-height:1.45}
 .rdv-est::before{content:"";flex:none;width:3px;border-radius:3px;background:var(--verm)}
+.rdv-est>span{flex:1;min-width:0}
+.rdv-est b{display:block;color:var(--ink);font-weight:600}
+.rdv-est-x{flex:none;align-self:flex-start;min-height:44px;margin:-.75rem -.5rem -.75rem 0;padding:0 .5rem;border:0;background:none;color:var(--ink-2);font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.rdv-est-x:hover{color:var(--verm-ink)}
+.rdv-est-x:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:var(--r-s)}
 
 /* ---------- Filtres repliables sur telephone ---------- */
 /* Une carte filtree reste pleine largeur sur telephone, et demi-largeur sur tablette */
