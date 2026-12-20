@@ -77,10 +77,13 @@ html .eb-t .eb-tfoot .eb-suite{margin:0}
 html .eb-t .eb-count{visibility:hidden}
 html .eb-t.is-scrub .eb-count{visibility:visible}
 
-/* mouvement : la section colle */
-html .eb.is-scrub{padding:0}
-html .eb.is-scrub .eb-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:var(--hd-h);overflow:clip}
-html .eb.is-scrub .eb-pin > .wrap{width:min(100% - 2*var(--gut),var(--maxw))}
+/* mouvement : la section colle, seulement si la fenêtre est assez haute pour tout montrer
+   (mêmes seuils que js/essai-sections.js ; en dessous, la scène n'est pas créée, la page reste assemblée) */
+@media (min-width:900px) and (min-height:700px),(max-width:899px) and (min-height:750px) and (max-aspect-ratio:10/19){
+  html .eb.is-scrub{padding:0}
+  html .eb.is-scrub .eb-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:var(--hd-h);overflow:clip}
+  html .eb.is-scrub .eb-pin > .wrap{width:min(100% - 2*var(--gut),var(--maxw))}
+}
 html .eb-t.is-scrub .eb-tbr{width:min(100%,1040px,calc((100svh - var(--hd-h) - 330px) * 1.52))}
 html .eb-t.is-scrub .eb-tfoot{margin-top:clamp(36px,6vh,64px)}
 html .eb-t.is-scrub .eb-phone{right:calc(50% - min(100%,1040px,calc((100svh - var(--hd-h) - 330px) * 1.52)) / 2 - 10px)}

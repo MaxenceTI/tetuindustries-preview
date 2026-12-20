@@ -25,8 +25,11 @@ html .ea-w .ea-stage{display:grid;gap:clamp(24px,3vw,40px)}
 html .ea-w .ea-pair{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 50px 100px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);--x:50%;transform-origin:50% 0}
 html .ea-w .ea-view{position:relative;aspect-ratio:1440/900;overflow:hidden;container-type:inline-size;--u:calc(100cqw / 1440)}
 html .ea-w .ea-after{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 var(--x))}
-html .ea-w .ea-line{position:absolute;z-index:2;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(10,10,11,.08),0 0 24px rgba(0,0,0,.25);pointer-events:none}
-html .ea-w .ea-knob{position:absolute;left:50%;bottom:7%;display:flex;align-items:center;gap:10px;transform:translateX(-50%);white-space:nowrap}
+/* la ligne suit --x par transform, pas par left : elle bouge sans décaler la mise en page (aucun CLS).
+   Le calque couvre la vue, le trait est son bord gauche, la poignée y est centrée. */
+html .ea-w .ea-line{position:absolute;z-index:2;inset:0;transform:translateX(var(--x));pointer-events:none}
+html .ea-w .ea-line::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(10,10,11,.08),0 0 24px rgba(0,0,0,.25)}
+html .ea-w .ea-knob{position:absolute;left:0;bottom:7%;display:flex;align-items:center;gap:10px;transform:translateX(-50%);white-space:nowrap}
 html .ea-w .ea-knob i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#0A0A0B;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 html .ea-w .ea-knob em{font-style:normal;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:rgba(10,10,11,.82);color:#fff;backdrop-filter:blur(6px)}
 html .ea-w .ea-knob em:last-child{background:var(--verm);color:#fff}
@@ -36,7 +39,7 @@ html .ea-w .ea-pair:has(.ea-range:focus-visible){outline:2px solid var(--cq-verm
 html .ea-w .ea-steps{display:flex;flex-direction:column;gap:.35rem;margin-top:var(--sp-3)}
 html .ea-w .ea-steps li{display:flex;align-items:center;gap:.8rem;font-weight:500;color:#F6F6F7;transition:color .4s}
 html .ea-w .ea-steps span{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;border:1.5px solid currentColor;font-family:var(--f-mono);font-size:var(--fs-1);transition:background .4s,border-color .4s,color .4s}
-html .ea-w.is-scrub .ea-steps li{color:rgba(246,246,247,.4)}
+html .ea-w.is-scrub .ea-steps li{color:rgba(246,246,247,.6)}                /* 6,2:1 sur le marine, 6,8:1 sur le noir */
 html .ea-w.is-scrub .ea-steps li.is-on{color:#F6F6F7}
 html .ea-w.is-scrub .ea-steps li.is-on span{background:var(--verm);border-color:var(--verm);color:#fff}
 
@@ -80,13 +83,17 @@ html .ea .b-add,html .ea .b-buy{display:block;margin-top:calc(var(--u)*26);paddi
 html .ea .b-buy{margin-top:calc(var(--u)*10);background:#121212;color:#fff}
 html .ea .b-mock .b-desc{margin-top:calc(var(--u)*26);font-size:calc(var(--u)*15);line-height:1.7;color:#5C5C5C}
 
-/* mouvement : la section colle, les deux écrans se superposent */
-html .ea.is-scrub{padding:0}
-html .ea.is-scrub .ea-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding-top:var(--hd-h);overflow:clip}
-html .ea.is-scrub .ea-pin > .wrap{width:min(100% - 2*var(--gut),var(--maxw))}
-html .ea-w.is-scrub .ea-stage{grid-template-areas:"s"}
-html .ea-w.is-scrub .ea-pair{grid-area:s}
-html .ea-w.is-scrub .ea-range{display:none}
+/* mouvement : la section colle, les deux écrans se superposent.
+   Seulement si la fenêtre est assez haute pour tout montrer (mêmes seuils que js/essai-sections.js) :
+   en dessous (petite fenêtre, zoom à 200 %), la scène n'est pas créée et la section reste à plat. */
+@media (min-width:900px) and (min-height:700px),(max-width:899px) and (min-height:680px) and (max-aspect-ratio:4/5){
+  html .ea.is-scrub{padding:0}
+  html .ea.is-scrub .ea-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding-top:var(--hd-h);overflow:clip}
+  html .ea.is-scrub .ea-pin > .wrap{width:min(100% - 2*var(--gut),var(--maxw))}
+  html .ea-w.is-scrub .ea-stage{grid-template-areas:"s"}
+  html .ea-w.is-scrub .ea-pair{grid-area:s}
+  html .ea-w.is-scrub .ea-range{display:none}
+}
 
 /* ================= B : deux fichiers, une page ================= */
 html .ea-f .ea-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}

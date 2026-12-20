@@ -209,6 +209,8 @@
      ACCUEIL — Scène 3 : méthode en rail horizontal (essai-methode.html)
      Ordinateur : la section colle 220 vh, les six cartes défilent latéralement, le filet se remplit,
      le point glisse et chaque carte s'allume quand il atteint son bord ; l'étape courante est nommée en tête.
+     Le point glisse par transform (et non par left) : aucun recalcul de mise en page à chaque image, aucun
+     décalage compté dans le CLS ; les mesures du filet sont prises une fois, puis à chaque rafraîchissement.
      Téléphone : liste verticale, le filet descend le long des cartes et les allume une à une.
      Mouvement réduit ou sans JS : liste lisible, toutes les cartes allumées (état final écrit en CSS).
      --------------------------------------------------------- */
@@ -236,14 +238,19 @@
     function reset() {
       stepEls.forEach(function (s) { s.classList.remove('is-on', 'is-cur'); });
       if (rail) rail.style.transform = '';
-      if (dot) { dot.style.opacity = ''; dot.style.left = ''; }
+      if (dot) { dot.style.opacity = ''; dot.style.transform = ''; }
       cur = -1; setCur(0);
     }
 
     mm.add({ desk: MQ.desk }, function () {
       sec.classList.add('is-scrubbed');
-      var lefts = [];
-      function cache() { lefts = stepEls.map(function (s) { return s.offsetLeft; }); }
+      var lefts = [], railX = 0, railW = 0, span = 0;
+      function cache() {
+        lefts = stepEls.map(function (s) { return s.offsetLeft; });
+        var r = rail ? rail.parentNode : null;
+        railX = r ? r.offsetLeft : 0; railW = r ? r.offsetWidth : 0;
+        span = dist();
+      }
       function dist() { return Math.max(0, track.scrollWidth - vp.clientWidth); }
       cache();
 
@@ -256,10 +263,10 @@
         },
         onUpdate: function () {
           var x = gsap.getProperty(track, 'x');
-          var p = dist() ? -x / dist() : 0;
-          var dotX = rail ? rail.parentNode.offsetLeft + p * rail.parentNode.offsetWidth : vp.clientWidth * 0.62;
+          var p = span ? -x / span : 0;
+          var dotX = rail ? railX + p * railW : vp.clientWidth * 0.62;
           var last = 0;
-          if (dot) { dot.style.opacity = 1; dot.style.left = (p * 100).toFixed(2) + '%'; }
+          if (dot) { dot.style.opacity = 1; dot.style.transform = 'translateX(' + (p * railW).toFixed(1) + 'px)'; }
           // une carte s'allume quand le point atteint son bord gauche
           stepEls.forEach(function (s, i) {
             var on = lefts[i] + x <= dotX + 1;

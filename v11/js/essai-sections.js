@@ -7,9 +7,18 @@
   var d = document, w = window;
   var TI = (w.TI = w.TI || {});
   TI.scenes = TI.scenes || [];
-  var MQ = {
-    desk: '(min-width: 900px) and (prefers-reduced-motion: no-preference)',
-    mob: '(max-width: 899px) and (prefers-reduced-motion: no-preference)'
+  /* scènes épinglées (collées 100 vh) : seulement si la fenêtre est assez haute pour en montrer tout le contenu.
+     Petite fenêtre, téléphone couché, tablette pour la construction, zoom à 200 % : pas de scène, la section
+     reste à plat et lisible. Mêmes seuils dans essai-avap.css et essai-build.css (mesurés le 20 décembre :
+     avant/après 670 px sur ordinateur, 650 px sur téléphone ; construction 742 px à 390 de large, 1204 px à 768). */
+  var M = '(prefers-reduced-motion: no-preference)';
+  var PIN_EA = {
+    desk: '(min-width: 900px) and (min-height: 700px) and ' + M,
+    mob: '(max-width: 899px) and (min-height: 680px) and (max-aspect-ratio: 4/5) and ' + M
+  };
+  var PIN_EB = {
+    desk: '(min-width: 900px) and (min-height: 700px) and ' + M,
+    mob: '(max-width: 899px) and (min-height: 750px) and (max-aspect-ratio: 10/19) and ' + M
   };
   function $(s, r) { return (r || d).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
@@ -44,7 +53,7 @@
     var sec = $('[data-ea-w]');
     if (!sec) return;
     var pairs = $$('[data-ea-pair]', sec), stage = $('.ea-stage', sec), steps = $$('[data-ea-step]', sec);
-    mm.add(MQ, function (ctx) {
+    mm.add(PIN_EA, function (ctx) {
       var desk = ctx.conditions.desk;
       pin(sec, desk ? 2.6 : 2.2);
       var T = 10.2;
@@ -106,7 +115,7 @@
       var ox = p.x + p.w / 2 - fcx, oy = p.y + p.h / 2 - fcy;
       return { x: t.x + t.w / 2 - (fcx + s * ox), y: t.y + t.h / 2 - (fcy + s * oy), s: s };
     }
-    mm.add(MQ, function (ctx) {
+    mm.add(PIN_EA, function (ctx) {
       var desk = ctx.conditions.desk;
       pin(sec, desk ? 2.4 : 2.1);
       outs.forEach(function (o, k) { o.classList.toggle('is-cur', k === 0); });
@@ -148,7 +157,7 @@
     var hd = P('p-hd'), c1 = P('p-c1'), c2 = P('p-c2');
     var ctop = P('p-ctop'), ks = [P('p-k1'), P('p-k2'), P('p-k3')];
     var labels = steps.map(function (s) { return s.textContent.replace(/^(\d+)/, '$1 · '); });
-    mm.add(MQ, function (ctx) {
+    mm.add(PIN_EB, function (ctx) {
       var desk = ctx.conditions.desk;
       pin(sec, desk ? 3 : 2.4);
       sec.classList.add('is-x');
@@ -209,7 +218,7 @@
         'p-s1': [0.3, -0.08, 0.95, -3], 'p-s2': [0.12, -0.92, 1.5, -8], 'p-s3': [0.5, -0.86, 1.35, 4],
         'p-s4': [0.74, -0.16, 1.05, 5], 'p-s5': [0.62, 1.14, 1.35, -4] }
     };
-    mm.add(MQ, function (ctx) {
+    mm.add(PIN_EB, function (ctx) {
       var desk = ctx.conditions.desk, tb = TABLE[desk ? 'desk' : 'mob'];
       pin(sec, desk ? 2.6 : 2.2);
       var T = 10, marks = [0, 1.2, 3.8, 6.4], cur = -1;

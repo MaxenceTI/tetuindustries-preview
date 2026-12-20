@@ -8,6 +8,8 @@
       elles démarrent plus tard, une fois les polices prêtes).
    3. Portfolio en galerie (.prl) : le visiteur la fait glisser (doigt, souris, trackpad, flèches).
    4. Méthode en grille (.mrl) : les étapes apparaissent une fois, à l'entrée dans l'écran.
+   5. Arrivée par un saut (ancre, retour arrière, défilement très rapide) : ce qui est déjà à l'écran
+      ou au-dessus apparaît tout de suite, sans attendre son entrée animée (sinon un écran blanc).
    Aucun script inline (CSP). Rien ne bouge si l'utilisateur demande moins de mouvement.
    ========================================================= */
 (function () {
@@ -136,5 +138,30 @@
       sec.classList.add('is-vu'); io.disconnect();
     }, { threshold: 0.15 });
     io.observe($('.mr-track', sec) || sec);
+  })();
+
+  /* 5. arrivée par un saut --------------------------------------------------------------
+     Les entrées (data-reveal, data-split : main.js ; data-stagger : v12.js) partent quand l'élément
+     entre dans l'écran. Après un saut de plus de 60 % de la hauteur d'écran en une image, celles qui
+     sont déjà à l'écran ou au-dessus sont menées à leur fin d'un coup. */
+  (function () {
+    if (reduce) return;
+    var last = w.scrollY, q = false;
+    function fin(el) { if (w.gsap) w.gsap.getTweensOf(el).forEach(function (t) { t.progress(1); }); }
+    function net() {
+      q = false;
+      var y = w.scrollY, h = w.innerHeight, saut = Math.abs(y - last) > h * 0.6;
+      last = y;
+      if (!saut) return;
+      $$('[data-reveal], [data-split]').forEach(function (el) {
+        if (el.getBoundingClientRect().top > h) return;
+        fin(el);
+        $$('*', el).forEach(fin);
+      });
+      $$('[data-stagger].has-stagger:not(.is-in)').forEach(function (el) {
+        if (el.getBoundingClientRect().top < h) el.classList.add('v2-net', 'is-in');
+      });
+    }
+    w.addEventListener('scroll', function () { if (!q) { q = true; w.requestAnimationFrame(net); } }, { passive: true });
   })();
 })();

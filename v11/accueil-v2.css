@@ -85,6 +85,9 @@ html:root .hx-browser{transform:rotateX(5deg)}
   html.js .mrl[data-v2-anim].is-vu .mr-ico path{stroke-dashoffset:0;transition-delay:calc(.2s + var(--k,0) * 80ms)}
 }
 
+/* 6b. Arrivée par un saut (js/accueil-v2.js, 5) : la cascade révélée d'un coup, sans transition */
+html:root [data-stagger].has-stagger.is-in.v2-net>*{transition:none}
+
 /* 7. Pour qui : les deux cartes commencent à la même hauteur (centrées, la plus courte descendait) */
 html:root .gar{justify-content:flex-start}
 
