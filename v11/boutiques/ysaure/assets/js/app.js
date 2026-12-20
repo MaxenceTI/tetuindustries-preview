@@ -20,7 +20,7 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   var nf = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 });
-  function money(cents) { return nf.format(cents / 100).replace(/ /g, ' '); }
+  function money(cents) { return nf.format(cents / 100).replace(/[\u202f\u00a0]/g, '\u00a0'); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function metalClass(v) { return 'dot--' + v.toLowerCase().replace('or ', '').normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   var ICON = {
@@ -430,14 +430,26 @@
       if (max > 0 && window.scrollY / max >= 0.6 && Date.now() - t0 > 12000) openNl(false);
     };
     var nlExit = function (e) { if (!e.relatedTarget && e.clientY <= 0 && Date.now() - t0 > 12000) openNl(false); };
+    /* La page a déjà son bloc d'inscription (accueil) : pas de fenêtre automatique,
+       et les liens « Lettre de saison » mènent au bloc au lieu d'ouvrir un doublon. */
+    var inlineForm = $$('form[data-email]').filter(function (f) { return !f.closest('.nl'); })[0];
     if (force) setTimeout(function () { openNl(false); }, 400);
-    else if (!recent && !(mobile && pv <= 2)) {
+    else if (!recent && !inlineForm && !(mobile && pv <= 2)) {
       nlTimer = setTimeout(function () { openNl(false); }, 45000);
       window.addEventListener('scroll', nlScroll, { passive: true });
       if (!mobile) doc.addEventListener('mouseout', nlExit);
     }
     $('.nl__scrim', nl).addEventListener('click', function () { closeLayer(nl); });
-    $$('[data-open-nl]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openNl(true, b); }); });
+    $$('[data-open-nl]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!inlineForm || force) { openNl(true, b); return; }
+        var box = inlineForm.closest('.rdv__card') || inlineForm;
+        box.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+        var field = $('input[type="email"]', inlineForm);
+        if (field) field.focus({ preventScroll: true });
+      });
+    });
     bindEmailForm($('form', nl), function () {
       store.set(KEY_NL, Date.now());
       setTimeout(function () {

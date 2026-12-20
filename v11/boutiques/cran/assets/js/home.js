@@ -58,7 +58,7 @@
   /* ---------- Grille du drop (rendu client depuis le catalogue) ---------- */
   var grid = $('#drop-grid');
   if (grid) {
-    var picks = ['hoodie-lourd-480', 'cargo-periph', 'tee-cran-04', 'bonnet-chantier'].map(C.byHandle);
+    var picks = ['hoodie-lourd-480', 'cargo-periph', 'tee-cran-04', 'veste-nuit'].map(C.byHandle);
     grid.innerHTML = picks.map(function (p) { return C.cardHTML(p, { cls: 'span-2 d-2' }); }).join('');
   }
 

@@ -289,7 +289,7 @@
     var corps = $('[data-panier-corps]', tiroir), pied = $('[data-panier-pied]', tiroir);
     if (!lignes.length) {
       corps.innerHTML = '<div class="vide"><svg class="vide__cintre" viewBox="0 0 120 70" aria-hidden="true"><path d="M60 22c0-5 7-5 7-11a7 7 0 0 0-14 0M60 22L10 52c-4 3-2 8 3 8h94c5 0 7-5 3-8z"/></svg>'
-        + '<p class="vide__titre">Votre panier est vide.</p><p>Le vestiaire compte douze pièces, du 3 mois au 10 ans.</p>'
+        + '<p class="vide__titre">Votre panier est vide.</p><p>Le vestiaire compte douze pièces, de 3 mois à 10 ans.</p>'
         + '<a class="btn" href="collection.html">Voir le vestiaire</a></div>';
       pied.innerHTML = ''; pied.hidden = true;
       return;

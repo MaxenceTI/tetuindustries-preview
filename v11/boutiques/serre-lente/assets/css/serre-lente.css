@@ -7,6 +7,10 @@
 
 @font-face { font-family: 'Instrument Serif'; src: url('../fonts/InstrumentSerif-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Instrument Serif'; src: url('../fonts/InstrumentSerif-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+/* Le trait d'union d'Instrument Serif est très large et paraît détaché (« voyagent - elles ») :
+   pour ce seul caractère, on emprunte celui d'Instrument Sans, de chasse normale. */
+@font-face { font-family: 'Instrument Serif'; src: url('../fonts/InstrumentSans-Variable-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+002D, U+2010, U+2011; }
+@font-face { font-family: 'Instrument Serif'; src: url('../fonts/InstrumentSans-Variable-latin.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+002D, U+2010, U+2011; }
 @font-face { font-family: 'Instrument Sans'; src: url('../fonts/InstrumentSans-Variable-latin.woff2') format('woff2'); font-weight: 400 600; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Plex Mono'; src: url('../fonts/IBMPlexMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Plex Mono'; src: url('../fonts/IBMPlexMono-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
@@ -229,8 +233,8 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
 .fiche__vis { position: sticky; top: calc(var(--entete-h) + 20px); padding: 56px 12% 70px; }
 .fiche__legende { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 1.24rem; }
 .fiche__dessin { position: relative; }
-.toise { position: absolute; left: -9%; top: 0; bottom: 8%; width: 34px; border-left: 1px solid var(--filet-2); background: repeating-linear-gradient(to top, var(--filet-2) 0 1px, transparent 1px 10%) left / 7px 100% no-repeat; }
-.toise span { position: absolute; left: 12px; bottom: calc(var(--h, 50) * 1%); transform: translateY(50%); font: 500 .68rem var(--mono); color: var(--prune); white-space: nowrap; transition: bottom .6s var(--ease); }
+.toise { position: absolute; z-index: 2; left: -9%; top: 0; bottom: 8%; width: 34px; border-left: 1px solid var(--filet-2); background: repeating-linear-gradient(to top, var(--filet-2) 0 1px, transparent 1px 10%) left / 7px 100% no-repeat; }
+.toise span { position: absolute; left: 12px; bottom: calc(var(--h, 50) * 1%); transform: translateY(50%); padding: 2px 6px; background: var(--papier); border: 1px solid var(--filet-2); font: 500 .68rem var(--mono); color: var(--prune); white-space: nowrap; transition: bottom .6s var(--ease); }
 .toise span::before { content: ""; position: absolute; left: -12px; top: 50%; width: 9px; border-top: 1px solid var(--prune); }
 .fiche__txt { display: grid; gap: 22px; justify-items: start; }
 .fiche__txt h1 { font-size: clamp(2.8rem, 5.4vw, 4.8rem); }

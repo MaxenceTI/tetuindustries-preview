@@ -59,8 +59,8 @@
     return '<article class="cart-line" data-key="' + O.esc(i.key) + '">' +
       O.picture(p.img, { w: 480, sizes: '72px', alt: p.name, cls: '' }) +
       '<div><p><a href="produit.html?p=' + p.handle + '">' + O.esc(p.name) + '</a></p>' + opt +
-      '<div class="qty" role="group" aria-label="Quantité"><button type="button" data-q="-1" aria-label="Diminuer">−</button><output>' + i.qty + '</output><button type="button" data-q="1" aria-label="Augmenter">+</button></div>' +
-      '<button type="button" class="link" data-remove>Retirer</button></div>' +
+      '<div class="cart-line__ctl"><div class="qty" role="group" aria-label="Quantité"><button type="button" data-q="-1" aria-label="Diminuer">−</button><output>' + i.qty + '</output><button type="button" data-q="1" aria-label="Augmenter">+</button></div>' +
+      '<button type="button" class="link" data-remove>Retirer</button></div></div>' +
       '<p class="price">' + O.money(p.price * i.qty) + '</p></article>';
   }
 
@@ -163,10 +163,40 @@
       els.forEach(function (el) { el.classList.add('is-in'); });
       return;
     }
+    /* Chrome applique le clip-path de la cible elle-même au calcul d'intersection :
+       un élément masqué par inset(0 0 100% 0) a une surface visible nulle et ne
+       déclenche jamais. On observe donc son parent (non masqué), et un rattrapage
+       révèle tout ce qui est déjà visible ou dépassé (ancre, retour arrière, saut). */
+    var pending = els.slice();
+    function show(el) {
+      el.classList.add('is-in');
+      pending = pending.filter(function (x) { return x !== el; });
+    }
+    function catchUp() {
+      var limit = w.innerHeight * 0.92;
+      pending.slice().forEach(function (el) {
+        var box = (el.parentElement || el).getBoundingClientRect();
+        if (box.top < limit) show(el);
+      });
+    }
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-    }, { threshold: 0.18 });
-    els.forEach(function (el) { io.observe(el); });
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        pending.slice().forEach(function (el) {
+          if ((el.parentElement || el) === en.target) show(el);
+        });
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    els.forEach(function (el) { io.observe(el.parentElement || el); });
+    catchUp();
+    var catching = false;
+    w.addEventListener('scroll', function () {
+      if (catching || !pending.length) return;
+      catching = true;
+      requestAnimationFrame(function () { catching = false; catchUp(); });
+    }, { passive: true });
+    w.addEventListener('pageshow', catchUp);
     var pars = $$('[data-parallax]');
     if (!pars.length) return;
     var ticking = false;

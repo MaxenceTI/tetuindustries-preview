@@ -118,7 +118,7 @@
     '</ul>' +
     '<div class="accs">' + [
       ['ingredients', 'Ingrédients', '<p>' + esc(p.ingredients) + '</p><p class="muted">Allergènes : aucun des 14 allergènes majeurs. Fabriqué dans un atelier qui ne traite pas de fruits à coque.</p>'],
-      ['nutrition', 'Nutrition', '<p>' + p.sugar + ' g de sucres et ' + p.nutrition.kcal + ' kcal par canette de 33 cl' + (p.caffeine ? ', ' + p.caffeine + ' mg de caféine (maté). Déconseillé aux enfants et aux femmes enceintes' : ', sans caféine') + '. Les sucres viennent uniquement des fruits : ni sucre ajouté au-delà de 1 g, ni édulcorant.</p>' + nutriTable()],
+      ['nutrition', 'Nutrition', '<p>' + p.sugar + ' g de sucres et ' + p.nutrition.kcal + ' kcal par canette de 33 cl' + (p.caffeine ? (isFlavor ? ', ' + p.caffeine + ' mg de caféine (maté). Déconseillé aux enfants et aux femmes enceintes' : ' en moyenne. Seule Yuzu-Gingembre contient de la caféine (maté, ' + p.caffeine + ' mg), déconseillée aux enfants et aux femmes enceintes') : ', sans caféine') + '. Les sucres viennent uniquement des fruits : ni sucre ajouté au-delà de 1 g, ni édulcorant.</p>' + nutriTable()],
       ['conservation', 'Conservation & consigne', commonConservation()],
       ['livraison', 'Livraison & retours', commonLivraison()]
     ].map(function (a) {
@@ -150,7 +150,9 @@
   }
   /* ---------- faits clés + description ---------- */
   var factsHTML = '<section class="facts" aria-label="L’essentiel"><div class="container facts__grid">' +
-    [[p.sugar + ' g', 'de sucre par canette'], [p.nutrition.kcal + ' kcal', 'pour 33 cl'], [p.caffeine ? p.caffeine + ' mg' : '0 mg', 'de caféine'], ['0', 'édulcorant, colorant ou conservateur']].map(function (f, i) {
+    (isFlavor
+      ? [[p.sugar + ' g', 'de sucre par canette'], [p.nutrition.kcal + ' kcal', 'pour 33 cl'], [p.caffeine ? p.caffeine + ' mg' : '0 mg', 'de caféine'], ['0', 'édulcorant, colorant ou conservateur']]
+      : [[p.sugar + ' g', 'de sucre max par canette'], [p.nutrition.kcal + ' kcal', 'en moyenne pour 33 cl'], [p.caffeine + ' mg', 'de caféine, dans Yuzu seulement'], ['0', 'édulcorant, colorant ou conservateur']]).map(function (f, i) {
       return '<div class="fact" data-reveal style="--i:' + i + '"><span class="fact__v">' + f[0] + '</span><span class="fact__l">' + f[1] + '</span></div>';
     }).join('') + '</div></section>' +
     bandHTML(isFlavor ? [p.notes[0], p.notes[1], p.sugar + ' g de sucre', 'Zéro édulcorant', 'Canette 33 cl', 'Livré après-demain'] : ['4 goûts', '4 g de sucre max', 'Zéro édulcorant', 'Livré après-demain', '-15 % en abonnement']) +

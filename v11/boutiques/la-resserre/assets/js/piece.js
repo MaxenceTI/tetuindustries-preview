@@ -71,23 +71,25 @@
     var modes = [
       { id: 'retrait', nom: 'Retrait à l’atelier', prix: 0, picto: 'atelier', dispo: true, detail: 'Bordeaux rive droite, du mardi au samedi. Nous chargeons avec vous.' },
       { id: 'relais', nom: 'Point relais', prix: LR.PORTS.colis.local, picto: 'relais', dispo: cat === 'colis', detail: cat === 'colis' ? LR.PORTS.colis.detail : 'Impossible : ' + String(vol).replace('.', ',') + ' m³, c’est trop encombrant pour un colis.' },
-      { id: 'transporteur', nom: P.nom, prix: P.local, picto: 'camion', dispo: cat !== 'colis', detail: cat !== 'colis' ? P.detail : 'Inutile pour un objet de cette taille, le point relais suffit.' }
+      { id: 'transporteur', nom: P.nom, prix: P.local, france: P.france, picto: 'camion', dispo: cat !== 'colis', detail: cat !== 'colis' ? P.detail : 'Inutile pour un objet de cette taille, le point relais suffit.' }
     ];
     var defaut = cat === 'colis' ? 'relais' : 'transporteur';
     $('#p-ports').innerHTML = modes.map(function (m) {
       return '<div class="port-choix"><input type="radio" name="port" id="port-' + m.id + '" value="' + m.id + '"'
         + (m.id === defaut ? ' checked' : '') + (m.dispo ? '' : ' disabled') + '>'
         + '<label for="port-' + m.id + '">' + LR.picto(m.picto) + '<b>' + m.nom + '</b><small>' + m.detail + '</small>'
-        + '<span class="pr">' + (m.prix ? LR.euros(m.prix) : 'Gratuit') + '</span></label></div>';
+        + '<span class="pr">' + (!m.prix ? 'Gratuit' : m.france && m.france !== m.prix ? LR.euros(m.prix) + ' en Gironde<br>' + LR.euros(m.france) + ' ailleurs en France' : LR.euros(m.prix)) + '</span></label></div>';
     }).join('');
     function noteTransport() {
       var ch = $('#p-ports input:checked'), m = null, i;
       for (i = 0; i < modes.length; i++) if (ch && modes[i].id === ch.value) m = modes[i];
       if (!m) { $('#p-port-note').textContent = ''; return; }
+      var eur = function (v) { return LR.euros(v).replace('&nbsp;', '\u00a0'); };
       var txt = m.id === 'retrait'
-        ? 'Retrait gratuit : le lot ' + l.lot + ' vous revient à ' + LR.euros(l.prix).replace('&nbsp;', ' ') + '.'
-        : 'Avec ce mode, le lot ' + l.lot + ' vous revient à ' + LR.euros(l.prix + m.prix).replace('&nbsp;', ' ') + ' livré en Gironde'
-          + (m.id === 'transporteur' ? ', ' + LR.euros(l.prix + P.france).replace('&nbsp;', ' ') + ' ailleurs en France.' : ', même prix partout en France.');
+        ? 'Retrait gratuit\u00a0: le lot ' + l.lot + ' vous revient à ' + eur(l.prix) + '.'
+        : m.id === 'transporteur'
+          ? 'Avec ce mode, le lot ' + l.lot + ' vous revient à ' + eur(l.prix + m.prix) + ' livré en Gironde (transport ' + eur(m.prix) + '), ' + eur(l.prix + m.france) + ' ailleurs en France (transport ' + eur(m.france) + ').'
+          : 'Avec ce mode, le lot ' + l.lot + ' vous revient à ' + eur(l.prix + m.prix) + ' livré, même prix partout en France.';
       $('#p-port-note').textContent = txt;
     }
     $('#p-ports').addEventListener('change', noteTransport);

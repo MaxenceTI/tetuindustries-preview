@@ -100,7 +100,7 @@
       notes: ['8 canettes', '4 goûts', 'Idéal pour tester'],
       description: 'Le meilleur moyen de rencontrer toute la bande : 2 Framboise-Hibiscus, 2 Yuzu-Gingembre, 2 Concombre-Menthe et 2 Myrtille-Lavande. Ensuite, tu sauras quoi mettre dans ta box.',
       image: 'bundle',
-      sugar: 4, kcal: 19, caffeine: 30, popularity: 95, added: '2025-03-01',
+      sugar: 4, kcal: 18, caffeine: 30, popularity: 95, added: '2025-03-01',
       ingredients: 'Contient les 4 goûts de la gamme. Seule Yuzu-Gingembre contient de la caféine (maté, 30 mg par canette). Détail des ingrédients sur chaque fiche goût.',
       nutrition: nutrition(18, 4, 4.2),
       packs: [{ id: 'p8', label: '8 canettes', cans: 8, price: 1900 }],
@@ -114,7 +114,7 @@
       notes: ['12 ou 24 canettes', 'Mix libre', '-15 % en abonnement'],
       description: 'Choisis canette par canette. Tout framboise ? Moitié yuzu, moitié concombre ? Personne ne juge. La box se ferme quand elle est pleine.',
       image: 'bundle',
-      sugar: 4, kcal: 19, caffeine: 30, popularity: 93, added: '2025-09-01',
+      sugar: 4, kcal: 18, caffeine: 30, popularity: 93, added: '2025-09-01',
       ingredients: 'Selon ton mix. Seule Yuzu-Gingembre contient de la caféine (maté, 30 mg par canette).',
       nutrition: nutrition(18, 4, 4.2),
       packs: [

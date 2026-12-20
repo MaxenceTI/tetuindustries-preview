@@ -82,7 +82,7 @@ em { font-style: normal; color: var(--vert); }
 .btn:active { transform: translateY(1px); }
 .btn .picto { width: 19px; height: 19px; transition: transform .3s var(--ease); }
 .btn:hover .picto { transform: translateX(4px); }
-.btn > span { display: inline-flex; flex: none; }
+.btn > span:has(> svg) { display: inline-flex; flex: none; }
 .btn--vert { background: var(--vert); border-color: var(--vert); }
 .btn--vert:hover { background: var(--vert-f); border-color: var(--vert-f); }
 .btn--trait { background: transparent; color: var(--encre); }
@@ -161,7 +161,7 @@ em { font-style: normal; color: var(--vert); }
 .carte__visuel .piece-svg { transition: transform .6s var(--ease); transform-origin: 50% 88%; }
 .carte:hover .carte__visuel { border-color: var(--encre); }
 .carte:hover .piece-svg { transform: scale(1.035); }
-.carte__etat { position: absolute; top: 12px; right: 13px; z-index: 2; }
+@media (min-width: 640.02px) { .carte__etat { position: absolute; top: 12px; right: 13px; z-index: 2; } }
 .carte__tete { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .carte__nom { font-size: 1.14rem; letter-spacing: -.02em; min-height: 2.5em; }
 .carte__nom a { text-decoration: none; }

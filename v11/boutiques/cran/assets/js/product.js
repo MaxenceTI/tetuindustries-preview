@@ -284,9 +284,11 @@
     // Visible dès que le bouton principal est passé au-dessus de l'écran (vérifié au scroll :
     // un IntersectionObserver rate les sauts d'ancre qui « enjambent » le bouton)
     var ticking = false;
+    // Masqué dès que le pied de page entre à l'écran : la barre ne couvre jamais les liens légaux
+    var foot = $('.site-footer');
     var check = function () {
       ticking = false;
-      var show = atc.getBoundingClientRect().bottom < 0;
+      var show = atc.getBoundingClientRect().bottom < 0 && !(foot && foot.getBoundingClientRect().top < window.innerHeight);
       if (sticky.hidden === show) { sticky.hidden = !show; document.body.classList.toggle('has-sticky', show); }
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });

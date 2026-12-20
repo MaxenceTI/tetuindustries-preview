@@ -137,7 +137,7 @@ window.LR = (function () {
       note: 'Vendues par deux, pas à l’unité.'
     },
     {
-      id: 'table-ferme', lot: '101', nom: 'Table de ferme, chêne, plateau de 180', type: 'table',
+      id: 'table-ferme', lot: '101', nom: 'Table de ferme, chêne, plateau de 180\u00a0cm', type: 'table',
       piece: 'table', epoque: '1900', prix: 780, etat: 'bon', statut: 'vendue', neuf: false,
       dim: { l: 180, p: 85, h: 75 }, poids: 72,
       accroche: 'Un plateau de quatre planches de chêne, des pieds tournés, une entretoise usée par les chaussures.',

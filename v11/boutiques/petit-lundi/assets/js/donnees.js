@@ -173,8 +173,8 @@ window.PL = (function () {
   }
   function etendue(p) {
     var a = p.tailles[0], b = p.tailles[p.tailles.length - 1];
-    if (p.bonnet) return 'Du 3 mois au 10 ans';
-    return 'Du ' + a.nom + ' au ' + b.nom;
+    if (p.bonnet) return 'De 3 mois à 10 ans';
+    return 'De ' + a.nom + ' à ' + b.nom;
   }
 
   /* ---------- Stock : tiré au sort une fois pour toutes, à partir des identifiants ---------- */
