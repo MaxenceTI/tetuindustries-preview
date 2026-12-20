@@ -488,6 +488,7 @@
   vertical-align: -.08em;
 }
 .es-jour { margin: .55rem 0 .8rem; font-weight: 600; }
+.es-jour-base { margin: .6rem 0 0; font-size: .8rem; color: var(--ink-2); }
 
 .es-frise {
   grid-column: 1 / -1;
