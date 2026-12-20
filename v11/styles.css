@@ -122,8 +122,11 @@ em{font-style:italic}
 .hero-chip{margin-bottom:clamp(18px,3vh,30px)}
 
 /* ---------- Scène 1 : construction ---------- */
-.build-pin{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:calc(var(--hd-h) + 10px) 0 40px}
-.build-grid{display:grid;grid-template-columns:minmax(240px,330px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+/* Le cadre collant a la hauteur de son contenu, pas celle de l écran : sinon le blanc qui le centrait
+   restait sous la légende une fois la scène lâchée (140 à 190 px). Pendant l épinglage, js/scroll.js
+   le centre dans l écran par --build-pad. */
+.build-pin{display:flex;align-items:center;padding:calc(var(--hd-h) + 10px) 0 40px}
+.build-grid{margin-top:var(--build-pad,0px);display:grid;grid-template-columns:minmax(240px,330px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .build-copy .h2{font-size:var(--fs-5)}
 .build-sub{margin-top:var(--sp-2);color:var(--ink-2);font-size:var(--fs-2)}
 .build-steps{display:grid;gap:.15rem;margin-top:1.6rem;counter-reset:s}
@@ -401,13 +404,13 @@ em{font-style:italic}
 /* Méthode : cartes variées par matière */
 .space-copy{min-width:0}
 /* Barre CTA mobile */
-.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:999px;background:var(--ink);color:var(--paper);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);transform:translateY(140%);transition:transform .45s var(--ease-out)}
-.mbar.is-on{transform:none}
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:999px;background:var(--ink);color:var(--paper);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);transform:translateY(140%);visibility:hidden;transition:transform .45s var(--ease-out),visibility 0s .45s}
+.mbar.is-on{transform:none;visibility:visible;transition:transform .45s var(--ease-out)}
 .mbar p{font-size:var(--fs-1);line-height:1.25}
 .mbar p b{display:block;font-family:var(--f-display);font-weight:600;color:var(--verm-light)}
 .mbar a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--verm);color:var(--on-verm);font-weight:700;text-decoration:none;font-size:var(--fs-2)}
 @media (max-width:767px){.mbar:not([hidden]){display:flex}}
-@media (prefers-reduced-motion:reduce){.mbar{transition:none}.cote{transition:none}}
+@media (prefers-reduced-motion:reduce){.mbar,.mbar.is-on{transition:none}.cote{transition:none}}
 
 .site-link[hidden]{display:none!important}
 p.site-link{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.4rem 0}
@@ -779,7 +782,7 @@ main::after{height:clamp(120px,18vh,220px);pointer-events:none;background:linear
 /* Portfolio : pas de carte « résultats à venir » */
 .note.is-na{border-style:dashed;display:none}
 /* Barre d'appel mobile : cachée menu ouvert et sur le pied de page */
-html:has(.nav.is-open) .mbar,html.at-foot .mbar{transform:translateY(160%)}
+html.menu-open .mbar{transform:translateY(160%);visibility:hidden}
 
 /* 9. Carte blanche (12/12) : prix et preuve remontés, bouton principal vermillon, nouvelles sections */
 /* Le hero ne passe plus sous la scène de construction (déplacée après le portfolio) */
@@ -848,11 +851,6 @@ html.menu-open .hd .hd-in{background:transparent;border-color:transparent;box-sh
 @media (max-width:520px){.menu-links a{grid-template-columns:2.2rem minmax(0,1fr)}.menu-a{display:none}.menu-t{font-size:1.4rem}}
 
 /* ---------- Hero en scène ---------- */
-/* La bulle se pose sous le cadre (dans les 48 px que la scène lui garde), jamais sur la boutique. Ordinateur seulement. */
-.hs-tag{display:none}
-@media (min-width:900px){.hs-tag{position:absolute;z-index:4;left:0;right:0;top:calc(var(--top) + var(--w) * .625 + 34px + 6px);width:max-content;max-width:calc(100% - 2 * var(--gut));margin:0 auto;display:flex;align-items:center;gap:.6rem;padding:.42rem .95rem;border-radius:999px;background:var(--ink);color:#fff;font-size:var(--fs-2);font-weight:500;white-space:nowrap;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}}
-.hs-tag i{width:7px;height:7px;border-radius:50%;background:var(--verm-light)}
-.hs-tag b{font-weight:600}
 .hs-cursor{position:absolute;z-index:5;left:0;top:0;width:26px;height:26px;margin:-3px 0 0 -3px;pointer-events:none}
 .hs-cursor svg{display:block;width:26px;height:26px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .hs-cursor::after{content:"";position:absolute;left:-14px;top:-14px;width:34px;height:34px;border-radius:50%;border:2px solid var(--verm-light);opacity:var(--rip-o,0);transform:scale(var(--rip-s,.4))}
@@ -1782,11 +1780,12 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
   .hd{--read-c:color-mix(in oklab,var(--verm) calc(var(--read,0) * 100%),var(--ink))}
 }
 
-/* la capsule repliée, en verre dépoli */
+/* la capsule repliée, en verre dépoli : presque pleine, pour que le texte qui passe dessous
+   ne se lise pas à travers les faits de la barre */
 .hd2 .hd-in{transition:background .4s,border-color .4s,box-shadow .4s,padding .45s var(--ease-out)}
 .hd2.is-compact .hd-in{
   padding:5px 5px 5px 7px;
-  background:color-mix(in srgb,var(--paper) 90%,transparent);
+  background:color-mix(in srgb,var(--paper) 96%,transparent);
   -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
   border-color:rgba(10,10,11,.09);
   box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 36px -22px rgba(10,10,11,.5)
@@ -1799,9 +1798,10 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
    Ce sont les valeurs claires de :root, redites ici parce que html[data-theme="dark"] les remplace. */
 html[data-theme="dark"] .hd2.is-compact{--paper:#FFFFFF;--ink:#0A0A0B;--ink-2:#3B3B40;--ink-3:#606068;--verm:#B8402B;--on-verm:#FFFFFF;--line:rgba(10,10,11,.14);--edge:rgba(10,10,11,.16)}
 html[data-theme="dark"] .hd2.is-compact img[src*="logo-ti-noir"]{filter:none}
-/* sur téléphone, le flou coûte cher au défilement : un fond presque plein suffit */
+/* sur téléphone, le flou coûte cher au défilement : un fond plein (à 95 %, sans flou, le texte
+   de la page se lisait encore à travers les faits de la barre) */
 @media (max-width:899px){
-  .hd2.is-compact .hd-in{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--paper) 95%,transparent)}
+  .hd2.is-compact .hd-in{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--paper)}
 }
 
 /* P : le nom laisse la place, l anneau reste */
@@ -1813,8 +1813,11 @@ html[data-theme="dark"] .hd2.is-compact img[src*="logo-ti-noir"]{filter:none}
 /* H : les deux faits, à la place du nom */
 .hd-tick{--tick-h:1.5rem;height:var(--tick-h);transition:max-width .5s var(--ease-io),margin .5s var(--ease-io),opacity .3s}
 .hd2.is-compact .hd-tick{max-width:19rem;margin-left:0;opacity:1}
-.hd-tick ul{margin:0;padding:0;list-style:none;transition:transform .55s var(--ease-out)}
-.hd-fait{display:flex;align-items:baseline;gap:.5rem;height:var(--tick-h);line-height:var(--tick-h);white-space:nowrap}
+/* les faits sont empilés dans la même case : un seul visible à la fois. Le sortant s efface,
+   l entrant n arrive qu après (délai = durée de sortie), jamais deux libellés l un sur l autre. */
+.hd-tick ul{display:grid;grid-template-columns:minmax(0,1fr)}
+.hd-fait{grid-area:1/1;display:flex;align-items:baseline;gap:.5rem;height:var(--tick-h);line-height:var(--tick-h);white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(.35rem);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),visibility 0s .2s}
+.hd-fait.is-on{opacity:1;visibility:inherit;transform:none;transition:opacity .35s var(--ease-out) .2s,transform .35s var(--ease-out) .2s,visibility 0s .2s}
 .hd-fait span{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .hd-fait b{overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-2);font-weight:500;color:var(--ink)}
 .hd-fait[data-hd-ou] b{color:var(--read-c);transition:color .6s var(--ease-out)}
@@ -1846,7 +1849,7 @@ html[data-theme="dark"] .hd2.is-compact img[src*="logo-ti-noir"]{filter:none}
 .hd2 .hd-cta.est-plein .hd-cta-voile{clip-path:none}
 @keyframes hd-cta-bat{0%,100%{transform:none}42%{transform:scale(1.045)}}
 /* en bas de page, les faits se rangent : la phrase longue prend leur place */
-.hd2.est-fin .hd-tick{max-width:0;margin-left:calc(var(--gap) * -1);opacity:0}
+.hd2.est-fin .hd-tick,html.menu-open .hd2 .hd-tick{max-width:0;margin-left:calc(var(--gap) * -1);opacity:0}
 /* sur les plus petits téléphones (360 px), la phrase longue prend un corps plus petit pour tenir */
 @media (max-width:374px){.hd2.est-fin .hd-cta{font-size:.8rem}}
 
@@ -1856,7 +1859,7 @@ html.menu-open .hd2 .brand-nom{max-width:12em;opacity:1}
 html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd-cta{visibility:hidden}
 
 @media (prefers-reduced-motion:reduce){
-  .hd2 .brand,.hd2 .brand-nom,.hd-tick,.hd-tick ul,.hd-cta-fond,.hd-cta-voile{transition:none}
+  .hd2 .brand,.hd2 .brand-nom,.hd-tick,.hd-fait,.hd-fait.is-on,.hd-cta-fond,.hd-cta-voile{transition:none}
   .hd2 .hd-cta{transition:color .35s,border-color .35s}
   .hd2 .hd-cta.est-plein{animation:none}
 }
@@ -1896,5 +1899,16 @@ html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd
 @media (prefers-reduced-motion:reduce){.parc-o,.parc-a{transition:none}.parc.is-on .parc-h{animation:none}}
 @media print{.parc-choix{display:none}}
 /* --- fin Estimation et diagnostic --- */
+
+/* --- Titres découpés en lignes (js/main.js, splitLines) ---
+   Les lignes .ln (motion.css) compensent leur marge de découpe par des marges négatives. En bloc
+   ordinaire ces marges fusionnaient (entre lignes et avec le titre) : le titre découpé gagnait 3 à 4 px
+   par ligne, rendus d un coup à la fin de l entrée, et toute la page remontait (CLS). En colonne
+   flexible, aucune marge ne fusionne : le titre garde sa hauteur avant, pendant et après l entrée.
+   La classe n arrive qu une fois les lignes posées : pendant la mesure, les mots restent en ligne. */
+.split-v.en-lignes{display:flex;flex-direction:column}
+/* Espace client : l italique du titre passe à la ligne en bloc (.space .h2 em, styles.css), avec la ligne
+   de l italique (.h2 em). Sa ligne découpée prend la même police et la même ligne, sinon elle gagne 6 à 11 px. */
+.space .h2 .ln-i:has(em){font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:0;line-height:.9}
 
 /* === /v12 === */

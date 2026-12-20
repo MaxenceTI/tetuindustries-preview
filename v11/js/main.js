@@ -123,6 +123,8 @@
       visual.appendChild(ln);
       inners.push(inner);
     });
+    // les lignes posées, le conteneur passe en colonne (main.css) : la hauteur du titre ne bouge plus
+    visual.classList.add('en-lignes');
 
     var api = {
       lines: inners,
@@ -698,11 +700,31 @@
   else init();
 })();
 
-/* Barre CTA mobile (passe 2, 27/11) : apparaît après le premier écran, se cache sur la section finale */
-(function(){var b=document.querySelector('[data-mbar]');if(!b)return;var fin=document.querySelector('.final, #rdv, .foot');var past=false,atEnd=false;
-function upd(){b.classList.toggle('is-on',past&&!atEnd)}
-window.addEventListener('scroll',function(){var p=window.scrollY>window.innerHeight*0.8;if(p!==past){past=p;upd()}},{passive:true});
-if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){atEnd=e[0].isIntersecting;upd()},{threshold:0.2}).observe(fin)}})();
+/* Barre d'appel mobile : elle apparaît après le premier écran et s'efface dès qu'un autre bouton
+   « Réserver un appel » est à l'écran (elle le recouvrirait, et il dit déjà la même chose), ainsi
+   qu'au pied de page, qui porte le bandeau final. Le bouton de l'en-tête et celui du menu ne comptent pas. */
+(function () {
+  var b = document.querySelector('[data-mbar]');
+  if (!b) return;
+  var past = false, vus = [];
+  function upd() { b.classList.toggle('is-on', past && !vus.length); }
+  window.addEventListener('scroll', function () {
+    var p = window.scrollY > window.innerHeight * 0.8;
+    if (p !== past) { past = p; upd(); }
+  }, { passive: true });
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var k = vus.indexOf(e.target);
+      if (e.isIntersecting && k < 0) vus.push(e.target);
+      else if (!e.isIntersecting && k >= 0) vus.splice(k, 1);
+    });
+    upd();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('a.btn[href^="rendez-vous.html"], .foot, .ft'), function (el) {
+    if (!el.closest('[data-hd], .menu, [data-mbar]')) io.observe(el);
+  });
+})();
 
 /* « Voir la boutique » : liens en dur vers les copies locales boutiques/{slug}/index.html (v11, 12/12). */
 
@@ -822,9 +844,3 @@ if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){a
   screens.forEach(function (s) { io.observe(s); });
 })();
 
-/* Barre d'appel mobile : masquée dès que le pied de page entre à l'écran (v11b) */
-(function () {
-  var ft = document.querySelector('.foot, .ft');
-  if (!ft || !('IntersectionObserver' in window) || !document.querySelector('[data-mbar]')) return;
-  new IntersectionObserver(function (e) { document.documentElement.classList.toggle('at-foot', e[0].isIntersecting); }, { threshold: 0.05 }).observe(ft);
-})();

@@ -573,9 +573,7 @@
       }
 
       /* les faits qui alternent, seulement quand la barre est repliee.
-         On se place par la position reelle de chaque fait : sur telephone ils
-         tiennent sur deux lignes, sur ordinateur sur une seule. Un fait vide
-         (la partie lue, en haut de page) est saute. */
+         Un fait vide (la partie lue, en haut de page) est saute. */
       var fait = function () { };
       (function () {
         var liste = $('[data-hd-tick-l]');
@@ -586,14 +584,14 @@
           for (var k = 1; k <= n; k++) { var r = (rang + k) % n; if (plein(liste.children[r])) return r; }
           return rang;
         }
+        /* les faits sont empiles dans la meme case (main.css) : on allume le fait choisi,
+           le precedent s efface avant que le suivant n apparaisse */
         function poser(r) {
           rang = r;
-          var dy = liste.children[r].offsetTop - liste.children[0].offsetTop;
-          liste.style.transform = dy ? 'translateY(-' + dy + 'px)' : '';
+          for (var k = 0; k < n; k++) liste.children[k].classList.toggle('is-on', k === r);
         }
         fait = function () { if (!plein(liste.children[rang])) poser(suivant()); };
-        w.addEventListener('resize', function () { poser(rang); }, { passive: true });
-        fait();
+        poser(suivant());
         if (doux) return;
         w.setInterval(function () {
           if (!barre || !barre.classList.contains('is-compact') || barre.classList.contains('est-fin')) return;
@@ -1067,7 +1065,7 @@
     var gsap = w.gsap;
     var pin = $('.hero2-pin', sec), copy = $('.hero2-copy', sec);
     var c = $('[data-hs-c]', sec), l = $('[data-hs-l]', sec), r = $('[data-hs-r]', sec);
-    var next = $('[data-hs-next]', sec), cursor = $('[data-hs-cursor]', sec), tag = $('[data-hs-tag]', sec);
+    var next = $('[data-hs-next]', sec), cursor = $('[data-hs-cursor]', sec);
     if (!pin || !copy || !c) return;
 
     /* Téléphone et tablette : pas d'épinglage, les boutiques des côtés s'écartent pendant qu'on quitte le premier écran */
@@ -1090,7 +1088,6 @@
         .fromTo(l, { xPercent: 0, rotation: -5, autoAlpha: 1 }, { xPercent: -135, rotation: -16, autoAlpha: 0, duration: 0.28, ease: 'power2.in' }, 0)
         .fromTo(r, { xPercent: 0, rotation: 5, autoAlpha: 1 }, { xPercent: 135, rotation: 16, autoAlpha: 0, duration: 0.28, ease: 'power2.in' }, 0)
         .fromTo(c, { y: y0, scale: 0.44 }, { y: 0, scale: 1, duration: 0.36, ease: 'power2.inOut' }, 0)
-        .fromTo(tag, { autoAlpha: 0, yPercent: 60 }, { autoAlpha: 1, yPercent: 0, duration: 0.06, ease: 'power2.out' }, 0.36)
         .fromTo(cursor, { autoAlpha: 0, left: '64%', top: '36%' }, { autoAlpha: 1, left: '13.6%', top: '88.6%', duration: 0.17, ease: 'power2.inOut' }, 0.38)
         .fromTo(cursor, { '--rip-o': 0, '--rip-s': 0.4, scale: 1 }, { '--rip-o': 1, '--rip-s': 1, scale: 0.86, duration: 0.03 }, 0.56)
         .to(cursor, { '--rip-o': 0, '--rip-s': 1.7, scale: 1, duration: 0.05 }, 0.59)
@@ -1100,7 +1097,7 @@
       return function () {
         sec.classList.remove('is-live');
         TI.unstick(pin);
-        gsap.set([copy, l, r, c, next, cursor, tag], { clearProps: 'all' });
+        gsap.set([copy, l, r, c, next, cursor], { clearProps: 'all' });
       };
     });
   });

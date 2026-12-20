@@ -89,6 +89,16 @@
       build.classList.add('is-scrubbed');
       var current = -1;
 
+      /* le cadre collant a la hauteur de son contenu (styles.css) : on le centre dans l écran
+         en ajoutant la moitié du blanc au-dessus. Une fois lâché, la suite vient juste sous la légende. */
+      function centre() {
+        pinEl.style.removeProperty('--build-pad');
+        var libre = w.innerHeight - pinEl.offsetHeight;
+        if (libre > 1) pinEl.style.setProperty('--build-pad', Math.round(libre / 2) + 'px');
+      }
+      centre();
+      if (w.ScrollTrigger) w.ScrollTrigger.addEventListener('refreshInit', centre);
+
       function setStep(i) {
         if (i === current) return;
         current = i;
@@ -161,6 +171,8 @@
 
       return function () {
         build.classList.remove('is-scrubbed');
+        if (w.ScrollTrigger) w.ScrollTrigger.removeEventListener('refreshInit', centre);
+        pinEl.style.removeProperty('--build-pad');
         urlTxt.textContent = full;
         steps.forEach(function (s) { s.classList.remove('is-on', 'is-cur'); });
         cotes.forEach(function (c) { c.classList.remove('is-on'); });
