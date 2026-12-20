@@ -607,24 +607,6 @@
   });
 
   /* ---------------------------------------------------------
-     PAGES LÉGALES — sommaire actif
-     --------------------------------------------------------- */
-  TI.scenes.push(function () {
-    var toc = $('[data-toc]');
-    if (!toc) return;
-    var links = $$('a', toc);
-    links.forEach(function (a) {
-      var id = (a.getAttribute('href') || '').replace('#', '');
-      var sec = id && d.getElementById(id);
-      if (!sec) return;
-      ScrollTrigger.create({
-        trigger: sec, start: 'top 45%', end: 'bottom 45%',
-        onToggle: function (self) { if (self.isActive) { links.forEach(function (l) { l.classList.remove('is-on'); }); a.classList.add('is-on'); } }
-      });
-    });
-  });
-
-  /* ---------------------------------------------------------
      404 — navigateur qui flotte
      --------------------------------------------------------- */
   TI.scenes.push(function (mm) {

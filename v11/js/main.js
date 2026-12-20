@@ -90,14 +90,17 @@
     el.appendChild(sr);
     el.appendChild(visual);
 
-    // regroupe par ligne visuelle
+    // regroupe par ligne visuelle. Seuil : un tiers du corps du titre. Un mot en italique (autre police,
+    // autre hauteur de boîte) commence quelques pixels plus haut que ses voisins sur la même ligne ;
+    // avec un seuil fixe de 4 px, « Vos » se retrouvait seul sur une ligne pendant l'entrée.
+    var seuil = Math.max(4, (parseFloat(w.getComputedStyle(el).fontSize) || 16) / 3);
     var lines = [];
     var current = null;
     var lastTop = null;
     units.forEach(function (u) {
       if (u.br) { current = null; lastTop = null; return; }
       var top = Math.round(u.el.offsetTop);
-      if (current === null || lastTop === null || Math.abs(top - lastTop) > 4) {
+      if (current === null || lastTop === null || Math.abs(top - lastTop) > seuil) {
         current = [];
         lines.push(current);
         lastTop = top;
@@ -511,6 +514,19 @@
     return el.getBoundingClientRect().top < (w.innerHeight || d.documentElement.clientHeight);
   }
 
+  /* Après un saut (ancre, retour arrière, défilement rapide), un bloc déjà dépassé
+     n'a pas croisé sa ligne de départ : v12.js (TI.rattrape) le signale, l'entrée est jouée. */
+  function rattrape(el, tw) {
+    if (TI.rattrape) TI.rattrape(el, function () { joue(el, tw); });
+  }
+  /* Bloc déjà bien entré (haut au-dessus de la mi-écran) ou dépassé quand son entrée se déclenche :
+     c'est un saut, il est montré tout de suite au lieu de partir d'une opacité nulle pendant 1,1 s. */
+  function joue(el, tw) {
+    if (TI.lache) TI.lache(el);
+    if (el.getBoundingClientRect().top < (w.innerHeight || d.documentElement.clientHeight) * 0.5) tw.progress(1);
+    else tw.play();
+  }
+
   function setupReveals(mm) {
     mm.add('(prefers-reduced-motion: no-preference)', function () {
       var splits = [];
@@ -519,19 +535,24 @@
         var s = splitLines(el);
         if (!s) return;
         splits.push(s);
-        gsap.fromTo(s.lines, { yPercent: 112, rotate: 2.5 }, {
-          yPercent: 0, rotate: 0, duration: 1.15, ease: 'expo.out', stagger: 0.08,
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        var tw = gsap.fromTo(s.lines, { yPercent: 112, rotate: 2.5 }, {
+          yPercent: 0, rotate: 0, duration: 1.15, ease: 'expo.out', stagger: 0.08, paused: true,
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true, onEnter: function () { joue(el, tw); } },
           onComplete: function () { s.revert(); }
         });
+        rattrape(el, tw);
       });
 
+      // Un enfant direct de [data-stagger] entre déjà par la cascade CSS (v12.js) : une seconde entrée
+      // GSAP sur la même opacité relançait la transition CSS à chaque image, et le bloc restait
+      // presque invisible plusieurs secondes (« Trois pièces », pièce 03, 390 px).
       d.querySelectorAll('[data-reveal]').forEach(function (el) {
-        if (inFirstScreen(el)) return;
-        gsap.fromTo(el, { y: 40, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 1.1, ease: 'expo.out',
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+        if (inFirstScreen(el) || el.parentElement.hasAttribute('data-stagger')) return;
+        var tw = gsap.fromTo(el, { y: 40, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', paused: true,
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true, onEnter: function () { joue(el, tw); } }
         });
+        rattrape(el, tw);
       });
 
       d.querySelectorAll('[data-count]').forEach(function (el) {

@@ -26,6 +26,8 @@
 <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
 <style id="critical-css">:root{--paper:#FFFFFF;--ink:#0A0A0B;--ink-2:#3B3B40;--verm-ink:#B8402B;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
 *,*::before,*::after{box-sizing:border-box}
@@ -79,19 +81,27 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
    Ici seulement ce qui s affiche avant le moindre défilement. La barre repliée,
    la lecture (anneau, bouton qui se remplit) et la fin de page sont dans main.css.
    Les sélecteurs commencent par .hd2 pour passer devant les anciennes règles de styles.css. */
-.hd2 .hd-in{--gap:12px;gap:var(--gap);padding:6px 6px 6px 8px}
+.hd2 .hd-in{--gap:12px;gap:var(--gap);padding:6px 6px 6px 8px;border:1px solid transparent;border-radius:999px}
 .hd2 .brand{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:.65rem;min-height:44px;margin-right:0;color:var(--ink)}
 .hd2 .brand-rond{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--read-c,var(--ink)) calc(var(--read,0) * 360deg),color-mix(in srgb,var(--ink) 16%,transparent) 0)}
 .hd2 .brand-rond::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--paper)}
 .hd2 .brand-rond img{position:relative;z-index:1;width:22px;height:auto}
 .hd2 .brand-nom{display:block;min-width:0;max-width:12em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.hd-tick{flex:none;min-width:0;max-width:0;margin-left:calc(var(--gap) * -1);overflow:hidden;opacity:0}
+/* Avant l arrivée de styles.css, la barre a déjà sa hauteur finale : les faits tiennent dans leur ligne,
+   le bouton d appel a sa taille de bouton et son voile est posé par-dessus (sans cela : 196 px, puis 58).
+   Les faits prennent la place libre (flex 1 1 0) au lieu de la largeur de leur texte : l arrivée de
+   la police mono ne pousse plus la navigation. */
+.hd-tick{--tick-h:1.5rem;flex:1 1 0;min-width:0;max-width:0;height:var(--tick-h);margin-left:calc(var(--gap) * -1);overflow:hidden;opacity:0}
+.hd-tick ul{margin:0;padding:0;list-style:none}
 .hd-nav{margin-left:auto}
 .hd-links{display:flex;gap:.1rem;margin:0;padding:0;list-style:none}
 .hd-links a{position:relative;display:block;padding:.55rem .8rem;font-weight:500;font-size:var(--fs-2);text-decoration:none;white-space:nowrap;color:var(--ink)}
 .hd-links a::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.32rem;height:1.5px;background:var(--verm);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
 .hd-links a:hover::after,.hd-links a.is-here::after,.hd-links a[aria-current="page"]::after{transform:scaleX(1)}
-.hd2 .hd-cta{--px:1.1rem;display:inline-flex;justify-content:flex-start;flex:none;margin:0;padding-inline:var(--px);background:transparent;color:var(--ink);border-color:var(--ink);white-space:nowrap}
+.hd2 .hd-cta{--px:1.1rem;position:relative;display:inline-flex;align-items:center;justify-content:flex-start;flex:none;min-height:44px;margin:0;padding-block:.6rem;padding-inline:var(--px);border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:600;font-size:var(--fs-2);line-height:1.2;text-decoration:none;white-space:nowrap;overflow:hidden;isolation:isolate}
+.hd-cta .btn-txt{display:block;overflow:hidden;height:1.2em;line-height:1.2}
+.hd-cta-fond{position:absolute;left:0;top:0;bottom:0;z-index:-2;width:calc(var(--read,0) * 100%);background:var(--verm);pointer-events:none}
+.hd-cta-voile{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding-inline:var(--px);background:var(--verm);color:var(--on-verm);white-space:nowrap;line-height:1.2;clip-path:inset(0 calc(100% - var(--read,0) * 100%) 0 0);pointer-events:none}
 .menu-btn{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;flex:none;height:44px;padding:0 1rem 0 1.1rem;border-radius:999px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:600 var(--fs-2)/1 var(--f-body);cursor:pointer}
 .menu-btn-ico{position:relative;display:block;width:18px;height:10px}
 .menu-btn-ico i{position:absolute;left:0;right:0;height:1.5px;border-radius:2px;background:currentColor;transition:transform .45s var(--ease-out),top .45s var(--ease-out)}
@@ -109,6 +119,7 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 /* Téléphone : « Réserver » seul, et le menu dans un rond, pour que tout tienne sur une ligne. */
 @media (max-width:640px){
   .hd2 .hd-in{--gap:8px;padding:5px}
+  .hd-tick{--tick-h:2.5rem;flex:1 1 auto}
   .hd-cta-plus{display:none}
   .hd2 .hd-cta{--px:.95rem;min-height:42px;padding-block:.5rem;font-size:.875rem}
   .hd2 .menu-btn{width:44px;padding:0}
@@ -128,8 +139,6 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hero2-facts li{display:flex;align-items:center;gap:.55rem}
 .hero2-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--verm)}
 .hero2-facts b{font-weight:400;color:var(--ink)}
-.hero2-soft{font-size:var(--fs-2);color:var(--ink-3)}
-.hero2-soft a{color:var(--ink);text-underline-offset:.2em}
 .hero2-stage{position:relative;width:100%;pointer-events:none}
 .hs{position:absolute;margin:0;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 40px 70px -40px rgba(0,0,0,.45);will-change:transform}
 .hs-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:var(--paper-2);border-bottom:1px solid var(--line)}
@@ -147,8 +156,8 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 @media (min-width:900px){
   .hero2-pin{height:100svh;min-height:560px}
   .hero2-copy{flex:none;height:calc(100% - var(--peek));padding-bottom:22px}
-  .hero2-stage{position:absolute;inset:0}
-  .hs-c{--w:min(92vw,1480px,calc((100svh - var(--hd-h) - 96px) * 1.6));--top:max(calc(var(--hd-h) + 14px),calc((100svh - var(--w) * .625 - 34px) / 2));z-index:3;left:50%;top:var(--top);width:var(--w);margin-left:calc(var(--w) / -2);transform-origin:50% 0;transform:translateY(calc(100svh - var(--peek) - var(--top))) scale(.44)}
+  .hero2-stage{--w:min(92vw,1480px,calc((100svh - var(--hd-h) - 96px) * 1.6));--top:max(calc(var(--hd-h) + 14px),calc((100svh - var(--w) * .625 - 34px) / 2));position:absolute;inset:0}
+  .hs-c{z-index:3;left:50%;top:var(--top);width:var(--w);margin-left:calc(var(--w) / -2);transform-origin:50% 0;transform:translateY(calc(100svh - var(--peek) - var(--top))) scale(.44)}
   .hs-l,.hs-r{top:calc(100% - var(--peek) + 30px);width:clamp(260px,30vw,430px)}
   .hs-l{left:max(-30px,calc(50% - 690px));transform:rotate(-5deg)}
   .hs-r{right:max(-30px,calc(50% - 690px));transform:rotate(5deg)}
@@ -264,7 +273,7 @@ html.lenis,html.lenis body{height:auto}
         <li><a href="a-propos.html">À propos</a></li>
       </ul>
     </nav>
-    <a class="btn btn-sm hd-cta" href="rendez-vous.html" data-hd-cta data-t1="Réserver<span class=&quot;hd-cta-plus&quot;> un appel</span>" data-t2="Vous avez tout lu. On en parle&nbsp;?" aria-current="page"><i class="hd-cta-fond" aria-hidden="true"></i><span class="btn-txt"><span data-hd-cta-t>Réserver<span class="hd-cta-plus"> un appel</span></span></span><span class="hd-cta-voile" aria-hidden="true"><span data-hd-cta-c>Réserver<span class="hd-cta-plus"> un appel</span></span></span></a>
+    <a class="btn btn-sm hd-cta" href="rendez-vous.html" data-hd-cta data-t1="Réserver<span class=&quot;hd-cta-plus&quot;> un appel</span>" aria-current="page"><i class="hd-cta-fond" aria-hidden="true"></i><span class="btn-txt"><span data-hd-cta-t>Réserver<span class="hd-cta-plus"> un appel</span></span></span><span class="hd-cta-voile" aria-hidden="true"><span data-hd-cta-c>Réserver<span class="hd-cta-plus"> un appel</span></span></span></a>
     <noscript><a class="hd-plan" href="plan-du-site.html">Plan du site</a></noscript>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="t-open" aria-hidden="true">Menu</span><span class="t-close" aria-hidden="true">Fermer</span><span class="menu-btn-ico" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Ouvrir le menu</span></button>
   </div>

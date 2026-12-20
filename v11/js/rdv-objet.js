@@ -80,7 +80,8 @@
     message = 'À\u00a0: contact@tetuindustries.com\nObjet\u00a0: ' + subject + '\n\n' + lines.join('\n');
     var parts = [];
     if (state.objet) parts.push(state.objet);
-    if (state.day && state.time) parts.push(longDate(state.day) + ' à ' + state.time);
+    /* « à 9 h » ne quitte jamais la date : insécables dans le résumé affiché */
+    if (state.day && state.time) parts.push(longDate(state.day).replace(/ (\S+)$/, ' $1') + ' à ' + state.time.replace(/ /g, ' '));
     if (status) status.textContent = parts.length ? 'Votre demande\u00a0: ' + parts.join(', ') + '.' : '';
     if (btn) btn.textContent = state.day && state.time ? 'Envoyer ma demande' : 'Demander un créneau';
   }

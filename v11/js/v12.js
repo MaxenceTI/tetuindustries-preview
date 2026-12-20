@@ -16,6 +16,30 @@
   var hasIO = 'IntersectionObserver' in w;
   function raf(fn) { var q = false; return function () { if (!q) { q = true; w.requestAnimationFrame(function () { q = false; fn(); }); } }; }
 
+  /* ---------- Rattrapage des apparitions ----------
+     Une apparition attend que son bloc entre à l'écran. Après un saut (ancre, retour
+     arrière, défilement très rapide), le bloc peut passer de « sous l'écran » à « au-dessus »
+     sans jamais être vu : il resterait invisible. Ici, tout bloc dont le haut a passé
+     le bas de l'écran est montré, qu'on l'ait vu entrer ou non. main.js s'en sert aussi. */
+  var attente = [], minuteRattrape = 0;
+  function rattraper() {
+    minuteRattrape = 0;
+    var bas = (w.innerHeight || h.clientHeight) * 0.94;
+    attente = attente.filter(function (a) {
+      if (!a.el.isConnected) return false;
+      if (a.el.getBoundingClientRect().top >= bas) return true;
+      a.fn(a.el);
+      return false;
+    });
+  }
+  function verifier() { if (attente.length && !minuteRattrape) minuteRattrape = w.setTimeout(rattraper, 120); }
+  TI.rattrape = function (el, fn) {
+    if (!attente.length) { w.addEventListener('scroll', verifier, { passive: true }); w.addEventListener('resize', verifier); }
+    attente.push({ el: el, fn: fn });
+    verifier();
+  };
+  TI.lache = function (el) { attente = attente.filter(function (a) { return a.el !== el; }); };
+
   /* ---------- Replier et deplier a vue ----------
      Un bloc qui disparait d'un coup donne l'impression d'un bug. Il se plie et se
      deplie donc a sa hauteur reelle. En mouvement reduit, le pli reste instantane. */
@@ -86,10 +110,15 @@
         bar.style.setProperty('--p', (i + 1) / secs.length);
         links.forEach(function (a) { if (a.getAttribute('href') === '#' + s.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       }
+      /* La pastille n'existe que sur ordinateur (main.css). Un projet devient celui qu'on lit
+         quand son haut passe les deux tiers de l'écran ; la pastille s'en va quand le dernier
+         projet remonte au-dessus de cette même ligne. */
+      var petit = w.matchMedia('(max-width: 899px)');
       var tick = raf(function () {
+        if (petit.matches) { pfn.classList.remove('is-on'); close(false); return; }
         var vh = w.innerHeight, i = -1, k;
-        for (k = 0; k < secs.length; k++) if (secs[k].getBoundingClientRect().top < vh * 0.5) i = k;
-        var on = i >= 0 && secs[secs.length - 1].getBoundingClientRect().bottom > vh * 0.4;
+        for (k = 0; k < secs.length; k++) if (secs[k].getBoundingClientRect().top < vh * 0.66) i = k;
+        var on = i >= 0 && secs[secs.length - 1].getBoundingClientRect().bottom > vh * 0.66;
         pfn.classList.toggle('is-on', on);
         if (!on) close(false);
         if (i >= 0) set(i);
@@ -101,13 +130,43 @@
       d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(true); });
     })();
 
+    /* ---------- Pages légales : la rubrique du sommaire suit la lecture ----------
+       Est active la dernière rubrique dont le titre a passé 45 % de la hauteur d'écran.
+       L'observateur ne réveille le calcul qu'au passage d'un titre sur cette ligne. */
+    var toc = $('[data-toc]');
+    if (toc && hasIO) (function () {
+      var titres = [];
+      $$('a[href^="#"]', toc).forEach(function (a) {
+        var t = d.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+        if (t) titres.push({ a: a, t: t });
+      });
+      if (!titres.length) return;
+      var actif = null;
+      function poser() {
+        var ligne = (w.innerHeight || h.clientHeight) * 0.45, vu = titres[0];
+        titres.forEach(function (x) { if (x.t.getBoundingClientRect().top < ligne) vu = x; });
+        if (vu === actif) return;
+        actif = vu;
+        titres.forEach(function (x) {
+          x.a.classList.toggle('is-on', x === vu);
+          if (x === vu) x.a.setAttribute('aria-current', 'location'); else x.a.removeAttribute('aria-current');
+        });
+      }
+      var io = new IntersectionObserver(poser, { rootMargin: '0px 0px -55% 0px' });
+      titres.forEach(function (x) { io.observe(x.t); });
+      w.addEventListener('resize', raf(poser));
+      poser();
+    })();
+
     /* ---------- Apparition en cascade ---------- */
     if (!reduce && hasIO) $$('[data-stagger]').forEach(function (el) {
       Array.prototype.forEach.call(el.children, function (k, i) { k.style.setProperty('--i', i); });
       el.classList.add('has-stagger');
-      new IntersectionObserver(function (e, o) {
-        if (e[0].isIntersecting) { el.classList.add('is-in'); o.disconnect(); }
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }).observe(el);
+      var vu = new IntersectionObserver(function (e, o) {
+        if (e[0].isIntersecting) { el.classList.add('is-in'); o.disconnect(); TI.lache(el); }
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      vu.observe(el);
+      TI.rattrape(el, function () { el.classList.add('is-in'); vu.disconnect(); });
     });
 
     /* ---------- Cartes du portfolio : celles qui ont un film le jouent ----------
@@ -200,6 +259,7 @@
        Rien ici ne touche au calcul : la carte « pas encore de boutique » coche
        seulement la premiere reponse, sans lancer l'estimation. */
     var parcs = $$('[data-parc]');
+    var estBarre = function () { };
     if (parcs.length) (function () {
       var zone = $('main') || d.body, cartes = $$('.parc-o');
       /* la carte « pas encore de boutique » ne s allume que si c est elle qu on a choisie :
@@ -216,6 +276,7 @@
           var r = $('[name="etat"][value="' + etat + '"]', cible);
           if (r) r.checked = true;
         }
+        estBarre();
         /* la page vient de grandir : le defilement doux et les scenes recalculent leurs reperes */
         if (TI.lenis && TI.lenis.resize) TI.lenis.resize();
         if (w.ScrollTrigger && w.ScrollTrigger.refresh) w.ScrollTrigger.refresh();
@@ -366,10 +427,24 @@
         return '<p class="est-line"><span>' + t + (d ? '<small>' + d + '</small>' : '') + '</span><span>' + (typeof p === 'number' ? euros(p) : p) + '</span></p>';
       }
       var dernier = '';
+      /* Sur telephone, le panneau est sous les questions : la barre du bas reprend
+         l'estimation en cours, elle change sous le pouce a chaque reponse. Sans
+         estimation (aucune reponse, ou parcours diagnostic), elle se retire. */
+      var mbar = $('[data-mbar]'), mbarP = mbar && $('p', mbar), mbarA = mbar && $('a', mbar), estSec = $('#estimer'), enCours = null;
+      estBarre = function () {
+        if (!mbarP || !mbarA) return;
+        var ok = !!enCours && (!estSec || estSec.classList.contains('is-on'));
+        mbar.hidden = !ok;
+        if (!ok) return;
+        mbarP.innerHTML = '<b>' + enCours.prix + '</b>Votre estimation';
+        mbarA.setAttribute('href', enCours.href);
+      };
       function calcul() {
         /* Tant qu'aucune reponse n'est donnee, le panneau invite au lieu d'annoncer
            un montant que personne n'a demande. */
         if (!lu('etat').length && !lu('taille').length && !lu('deja').length && !lu('besoin').length) {
+          enCours = null;
+          estBarre();
           out.innerHTML = '<p class="est-k">Ce que ça donne</p>'
             + '<p class="est-attente">Répondez aux quatre questions\u00a0: l’estimation se met à jour à chaque réponse.</p>'
             + '<p class="est-fine">Rien n’est envoyé\u00a0: tout est calculé dans votre navigateur.</p>';
@@ -447,6 +522,8 @@
           + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur\u00a0: rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est montrée en image sur la <a href="offre.html#ajouts">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
           var q = etatQuery(); w.history.replaceState(null, "", (q ? "?" + q : w.location.pathname) + w.location.hash);
         }
+        enCours = { prix: prix.replace(/ /g, ' '), href: 'rendez-vous.html?objet=' + encodeURIComponent(objetRdv) + '&est=' + encodeURIComponent(resume) };
+        estBarre();
         if (txt === dernier) return;
         dernier = txt;
         out.innerHTML = txt;
@@ -471,6 +548,8 @@
       var doux = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function ctaPhrase(plein) {
         if (!cta || !ctaT || plein === ctaPlein) return;
+        /* pas de seconde phrase (404, mentions legales, rendez-vous) : le bouton garde la sienne */
+        if (plein && !cta.getAttribute('data-t2')) return;
         ctaPlein = plein;
         var txt = cta.getAttribute(plein ? 'data-t2' : 'data-t1') || '';
         if (ctaC) ctaC.innerHTML = txt;
@@ -919,9 +998,10 @@
         Array.prototype.slice.call(node.childNodes).forEach(function (n) {
           if (n.nodeType === 3) {
             var frag = d.createDocumentFragment();
-            n.textContent.split(/(\s+)/).forEach(function (part) {
+            // on ne coupe pas sur les espaces insécables (devant : ; ! ?), qui restent dans le mot
+            n.textContent.split(/([ \t\n\r]+)/).forEach(function (part) {
               if (!part) return;
-              if (/^\s+$/.test(part)) { frag.appendChild(d.createTextNode(' ')); return; }
+              if (/^[ \t\n\r]+$/.test(part)) { frag.appendChild(d.createTextNode(' ')); return; }
               var s = d.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s); words.push(s);
             });
             node.replaceChild(frag, n);

@@ -30,6 +30,7 @@
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
 <style id="critical-css">/* CSS critique de l’accueil (LCP 03/12) : premier écran 390 et 1440 px, copie exacte des valeurs finales de styles.css. Le reste arrive par js/css-defer.js. */
 @font-face{font-family:"Unbounded";src:url("assets/fonts/Unbounded-Variable-latin.woff2") format("woff2");font-weight:200 900;font-display:swap}
@@ -183,19 +184,27 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
    Ici seulement ce qui s affiche avant le moindre défilement. La barre repliée,
    la lecture (anneau, bouton qui se remplit) et la fin de page sont dans main.css.
    Les sélecteurs commencent par .hd2 pour passer devant les anciennes règles de styles.css. */
-.hd2 .hd-in{--gap:12px;gap:var(--gap);padding:6px 6px 6px 8px}
+.hd2 .hd-in{--gap:12px;gap:var(--gap);padding:6px 6px 6px 8px;border:1px solid transparent;border-radius:999px}
 .hd2 .brand{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:.65rem;min-height:44px;margin-right:0;color:var(--ink)}
 .hd2 .brand-rond{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--read-c,var(--ink)) calc(var(--read,0) * 360deg),color-mix(in srgb,var(--ink) 16%,transparent) 0)}
 .hd2 .brand-rond::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--paper)}
 .hd2 .brand-rond img{position:relative;z-index:1;width:22px;height:auto}
 .hd2 .brand-nom{display:block;min-width:0;max-width:12em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.hd-tick{flex:none;min-width:0;max-width:0;margin-left:calc(var(--gap) * -1);overflow:hidden;opacity:0}
+/* Avant l arrivée de styles.css, la barre a déjà sa hauteur finale : les faits tiennent dans leur ligne,
+   le bouton d appel a sa taille de bouton et son voile est posé par-dessus (sans cela : 196 px, puis 58).
+   Les faits prennent la place libre (flex 1 1 0) au lieu de la largeur de leur texte : l arrivée de
+   la police mono ne pousse plus la navigation. */
+.hd-tick{--tick-h:1.5rem;flex:1 1 0;min-width:0;max-width:0;height:var(--tick-h);margin-left:calc(var(--gap) * -1);overflow:hidden;opacity:0}
+.hd-tick ul{margin:0;padding:0;list-style:none}
 .hd-nav{margin-left:auto}
 .hd-links{display:flex;gap:.1rem;margin:0;padding:0;list-style:none}
 .hd-links a{position:relative;display:block;padding:.55rem .8rem;font-weight:500;font-size:var(--fs-2);text-decoration:none;white-space:nowrap;color:var(--ink)}
 .hd-links a::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.32rem;height:1.5px;background:var(--verm);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
 .hd-links a:hover::after,.hd-links a.is-here::after,.hd-links a[aria-current="page"]::after{transform:scaleX(1)}
-.hd2 .hd-cta{--px:1.1rem;display:inline-flex;justify-content:flex-start;flex:none;margin:0;padding-inline:var(--px);background:transparent;color:var(--ink);border-color:var(--ink);white-space:nowrap}
+.hd2 .hd-cta{--px:1.1rem;position:relative;display:inline-flex;align-items:center;justify-content:flex-start;flex:none;min-height:44px;margin:0;padding-block:.6rem;padding-inline:var(--px);border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:600;font-size:var(--fs-2);line-height:1.2;text-decoration:none;white-space:nowrap;overflow:hidden;isolation:isolate}
+.hd-cta .btn-txt{display:block;overflow:hidden;height:1.2em;line-height:1.2}
+.hd-cta-fond{position:absolute;left:0;top:0;bottom:0;z-index:-2;width:calc(var(--read,0) * 100%);background:var(--verm);pointer-events:none}
+.hd-cta-voile{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding-inline:var(--px);background:var(--verm);color:var(--on-verm);white-space:nowrap;line-height:1.2;clip-path:inset(0 calc(100% - var(--read,0) * 100%) 0 0);pointer-events:none}
 .menu-btn{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;flex:none;height:44px;padding:0 1rem 0 1.1rem;border-radius:999px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:600 var(--fs-2)/1 var(--f-body);cursor:pointer}
 .menu-btn-ico{position:relative;display:block;width:18px;height:10px}
 .menu-btn-ico i{position:absolute;left:0;right:0;height:1.5px;border-radius:2px;background:currentColor;transition:transform .45s var(--ease-out),top .45s var(--ease-out)}
@@ -213,6 +222,7 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 /* Téléphone : « Réserver » seul, et le menu dans un rond, pour que tout tienne sur une ligne. */
 @media (max-width:640px){
   .hd2 .hd-in{--gap:8px;padding:5px}
+  .hd-tick{--tick-h:2.5rem;flex:1 1 auto}
   .hd-cta-plus{display:none}
   .hd2 .hd-cta{--px:.95rem;min-height:42px;padding-block:.5rem;font-size:.875rem}
   .hd2 .menu-btn{width:44px;padding:0}
@@ -232,8 +242,6 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hero2-facts li{display:flex;align-items:center;gap:.55rem}
 .hero2-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--verm)}
 .hero2-facts b{font-weight:400;color:var(--ink)}
-.hero2-soft{font-size:var(--fs-2);color:var(--ink-3)}
-.hero2-soft a{color:var(--ink);text-underline-offset:.2em}
 .hero2-stage{position:relative;width:100%;pointer-events:none}
 .hs{position:absolute;margin:0;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 40px 70px -40px rgba(0,0,0,.45);will-change:transform}
 .hs-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:var(--paper-2);border-bottom:1px solid var(--line)}
@@ -251,8 +259,8 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 @media (min-width:900px){
   .hero2-pin{height:100svh;min-height:560px}
   .hero2-copy{flex:none;height:calc(100% - var(--peek));padding-bottom:22px}
-  .hero2-stage{position:absolute;inset:0}
-  .hs-c{--w:min(92vw,1480px,calc((100svh - var(--hd-h) - 96px) * 1.6));--top:max(calc(var(--hd-h) + 14px),calc((100svh - var(--w) * .625 - 34px) / 2));z-index:3;left:50%;top:var(--top);width:var(--w);margin-left:calc(var(--w) / -2);transform-origin:50% 0;transform:translateY(calc(100svh - var(--peek) - var(--top))) scale(.44)}
+  .hero2-stage{--w:min(92vw,1480px,calc((100svh - var(--hd-h) - 96px) * 1.6));--top:max(calc(var(--hd-h) + 14px),calc((100svh - var(--w) * .625 - 34px) / 2));position:absolute;inset:0}
+  .hs-c{z-index:3;left:50%;top:var(--top);width:var(--w);margin-left:calc(var(--w) / -2);transform-origin:50% 0;transform:translateY(calc(100svh - var(--peek) - var(--top))) scale(.44)}
   .hs-l,.hs-r{top:calc(100% - var(--peek) + 30px);width:clamp(260px,30vw,430px)}
   .hs-l{left:max(-30px,calc(50% - 690px));transform:rotate(-5deg)}
   .hs-r{right:max(-30px,calc(50% - 690px));transform:rotate(5deg)}
@@ -273,8 +281,8 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 </style>
 <link rel="preload" href="styles.css" as="style">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
-<script src="js/css-defer.js?v=864974" defer></script>
-<link rel="stylesheet" href="essai-animations.css?v=864974">
+<script src="js/css-defer.js?v=958335" defer></script>
+<link rel="stylesheet" href="essai-animations.css?v=958335">
 <style id="motion-css">/* =========================================================
    v7a — motion : transitions de page, curseur, split, reduced-motion
    ========================================================= */
@@ -344,10 +352,10 @@ html.lenis,html.lenis body{height:auto}
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="js/v12.js?v=864974" defer></script>
-<script src="js/main.js?v=864974" defer></script>
-<script src="js/scroll.js?v=864974" defer></script>
-<script src="js/essai-animations.js?v=864974" defer></script>
+<script src="js/v12.js?v=958335" defer></script>
+<script src="js/main.js?v=958335" defer></script>
+<script src="js/scroll.js?v=958335" defer></script>
+<script src="js/essai-animations.js?v=958335" defer></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -421,7 +429,8 @@ html.lenis,html.lenis body{height:auto}
     </div>
     <div class="hero2-stage" aria-hidden="true">
       <figure class="hs hs-l" data-hs-l><div class="hs-bar"><i></i><i></i><i></i><span class="hs-url">cran</span></div><div class="hs-view"><img src="assets/portfolio/cran-accueil-desktop-720.webp" width="720" height="450" alt="" decoding="async"></div></figure>
-      <figure class="hs hs-c" data-hs-c><div class="hs-bar"><i></i><i></i><i></i><span class="hs-url" data-hs-url>perché.fr</span></div><div class="hs-view"><img src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:900px) 60vw, 86vw" width="1440" height="900" alt="" decoding="async" fetchpriority="high"><img class="hs-next" data-hs-next src="assets/perche/collection-desktop.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"><span class="hs-cursor" data-hs-cursor><svg viewBox="0 0 26 26"><path d="M4 3l6.2 18 2.7-7.4L20.5 11z" fill="#0A0A0B" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div><span class="hs-tag" data-hs-tag><i></i><span><b>Perché</b>, une boutique en ligne que je gère au quotidien</span></span></figure>
+      <figure class="hs hs-c" data-hs-c><div class="hs-bar"><i></i><i></i><i></i><span class="hs-url" data-hs-url>perché.fr</span></div><div class="hs-view"><img src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:900px) 60vw, 86vw" width="1440" height="900" alt="" decoding="async" fetchpriority="high"><img class="hs-next" data-hs-next src="assets/perche/collection-desktop-fondu.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"><span class="hs-cursor" data-hs-cursor><svg viewBox="0 0 26 26"><path d="M4 3l6.2 18 2.7-7.4L20.5 11z" fill="#0A0A0B" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div></figure>
+      <span class="hs-tag" data-hs-tag><i></i><span><b>Perché</b>, une boutique en ligne que je gère au quotidien</span></span>
       <figure class="hs hs-r" data-hs-r><div class="hs-bar"><i></i><i></i><i></i><span class="hs-url">gazouille</span></div><div class="hs-view"><img src="assets/portfolio/gazouille-accueil-desktop-720.webp" width="720" height="450" alt="" decoding="async"></div></figure>
     </div>
   </div>
@@ -508,7 +517,7 @@ html.lenis,html.lenis body{height:auto}
     </div>
     <ul class="pf-grid" id="pf-grid" data-pf-grid>
       <li class="pf-card is-xl" data-pf-card data-types="realisation catalogue" style="view-transition-name:pf-perche">
-        <a class="pf-shot" href="portfolio.html#perche" data-cursor="Lire" aria-label="Perché&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>perché.fr</em></span><span class="pf-view"><img class="cover" src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:1000px) 56vw, 92vw" width="1440" height="900" alt="Accueil de perché.fr&nbsp;: deux entrées, Côté chat et Côté chien." loading="lazy" decoding="async"><img class="alt" src="assets/perche/collection-desktop.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#perche" data-cursor="Lire" aria-label="perché.fr, le détail de Perché"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>perché.fr</em></span> <span class="pf-view"><img class="cover" src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:1000px) 56vw, 92vw" width="1440" height="900" alt="Accueil de perché.fr&nbsp;: deux entrées, Côté chat et Côté chien." loading="lazy" decoding="async"><img class="alt" src="assets/perche/collection-desktop.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag is-real"><b>Réalisation · en ligne</b><span>Animalerie</span></p>
           <h3>Perché</h3>
@@ -517,7 +526,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-types="abonnement" style="view-transition-name:pf-gazouille">
-        <a class="pf-shot" href="portfolio.html#gazouille" data-cursor="Voir" aria-label="Gazouille&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>gazouille</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/gazouille-long-900.webp" width="900" height="3375" alt="Boutique Gazouille&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#gazouille" data-cursor="Voir" aria-label="gazouille, le détail de Gazouille"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>gazouille</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/gazouille-long-900.webp" width="900" height="3375" alt="Boutique Gazouille&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Boissons</b><span>Box à composer</span></p>
           <h3>Gazouille</h3>
@@ -526,7 +535,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-types="surmesure" style="view-transition-name:pf-travee">
-        <a class="pf-shot" href="portfolio.html#travee" data-cursor="Voir" aria-label="Travée&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>travee</em></span><span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/travee.jpg" muted loop playsinline preload="none" aria-label="Le configurateur coté, filme sur le concept Travée"><source src="assets/films/travee.mp4" type="video/mp4"></video></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#travee" data-cursor="Voir" aria-label="travee, le détail de Travée"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>travee</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/travee.jpg" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/travee.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Menuiserie</b><span>Configurateur coté</span></p>
           <h3>Travée</h3>
@@ -535,7 +544,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-types="edition" style="view-transition-name:pf-cran">
-        <a class="pf-shot" href="portfolio.html#cran" data-cursor="Voir" aria-label="CRAN/&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>cran</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/cran-long-900.webp" width="900" height="3375" alt="Boutique CRAN/&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#cran" data-cursor="Voir" aria-label="cran, le détail de CRAN/"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>cran</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/cran-long-900.webp" width="900" height="3375" alt="Boutique CRAN/&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Mode</b><span>Drops numérotés</span></p>
           <h3>CRAN/</h3>
@@ -544,7 +553,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-types="abonnement" style="view-transition-name:pf-ondee">
-        <a class="pf-shot" href="portfolio.html#ondee" data-cursor="Voir" aria-label="Ondée&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ondee</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/ondee-long-900.webp" width="900" height="3375" alt="Boutique Ondée&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#ondee" data-cursor="Voir" aria-label="ondee, le détail de Ondée"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ondee</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/ondee-long-900.webp" width="900" height="3375" alt="Boutique Ondée&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Cosmétique</b><span>Quiz de rituel</span></p>
           <h3>Ondée</h3>
@@ -553,7 +562,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-types="personnalisation cadeau" style="view-transition-name:pf-premier-tirage">
-        <a class="pf-shot" href="portfolio.html#premier-tirage" data-cursor="Voir" aria-label="Premier Tirage&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>premier-tirage</em></span><span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/premier-tirage.jpg" muted loop playsinline preload="none" aria-label="L’éditeur d’affiche, filme sur le concept Premier Tirage"><source src="assets/films/premier-tirage.mp4" type="video/mp4"></video></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#premier-tirage" data-cursor="Voir" aria-label="premier-tirage, le détail de Premier Tirage"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>premier-tirage</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/premier-tirage.jpg" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/premier-tirage.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Atelier d’impression</b><span>Aperçu en direct</span></p>
           <h3>Premier Tirage</h3>
@@ -562,7 +571,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-types="conseil" style="view-transition-name:pf-serre-lente">
-        <a class="pf-shot" href="portfolio.html#serre-lente" data-cursor="Voir" aria-label="Serre Lente&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>serre-lente</em></span><span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/serre-lente.jpg" muted loop playsinline preload="none" aria-label="Le diagnostic en cinq questions, filme sur le concept Serre Lente"><source src="assets/films/serre-lente.mp4" type="video/mp4"></video></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#serre-lente" data-cursor="Voir" aria-label="serre-lente, le détail de Serre Lente"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>serre-lente</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/serre-lente.jpg" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/serre-lente.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Plantes</b><span>Diagnostic en cinq questions</span></p>
           <h3>Serre Lente</h3>
@@ -571,7 +580,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="personnalisation" style="view-transition-name:pf-ysaure">
-        <a class="pf-shot" href="portfolio.html#ysaure" data-cursor="Voir" aria-label="Ysaure&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ysaure</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/ysaure-long-900.webp" width="900" height="3375" alt="Boutique Ysaure&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#ysaure" data-cursor="Voir" aria-label="ysaure, le détail de Ysaure"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ysaure</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/ysaure-long-900.webp" width="900" height="3375" alt="Boutique Ysaure&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Joaillerie</b><span>Gravure avec aperçu</span></p>
           <h3>Ysaure</h3>
@@ -580,7 +589,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="catalogue" style="view-transition-name:pf-ouvree">
-        <a class="pf-shot" href="portfolio.html#ouvree" data-cursor="Voir" aria-label="Ouvrée&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ouvree</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/ouvree-long-900.webp" width="900" height="3375" alt="Boutique Ouvrée&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#ouvree" data-cursor="Voir" aria-label="ouvree, le détail de Ouvrée"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>ouvree</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/ouvree-long-900.webp" width="900" height="3375" alt="Boutique Ouvrée&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Maison</b><span>Méga-menu par pièce</span></p>
           <h3>Ouvrée</h3>
@@ -589,7 +598,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="pro" style="view-transition-name:pf-calage">
-        <a class="pf-shot" href="portfolio.html#calage" data-cursor="Voir" aria-label="Calage&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>calage</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/calage-long-900.webp" width="900" height="3375" alt="Boutique Calage&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#calage" data-cursor="Voir" aria-label="calage, le détail de Calage"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>calage</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/calage-long-900.webp" width="900" height="3375" alt="Boutique Calage&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Fournisseur pro</b><span>Prix par quantité</span></p>
           <h3>Calage</h3>
@@ -598,7 +607,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="reservation" style="view-transition-name:pf-tournette">
-        <a class="pf-shot" href="portfolio.html#tournette" data-cursor="Voir" aria-label="Tournette&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>tournette</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/tournette-long-900.webp" width="900" height="3375" alt="Boutique Tournette&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#tournette" data-cursor="Voir" aria-label="tournette, le détail de Tournette"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>tournette</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/tournette-long-900.webp" width="900" height="3375" alt="Boutique Tournette&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Ateliers</b><span>Réservation de créneaux</span></p>
           <h3>Tournette</h3>
@@ -607,7 +616,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="surmesure" style="view-transition-name:pf-pignon">
-        <a class="pf-shot" href="portfolio.html#pignon" data-cursor="Voir" aria-label="Pignon&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>pignon</em></span><span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/pignon.jpg" muted loop playsinline preload="none" aria-label="Le vélo composé pas à pas, filme sur le concept Pignon"><source src="assets/films/pignon.mp4" type="video/mp4"></video></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#pignon" data-cursor="Voir" aria-label="pignon, le détail de Pignon"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>pignon</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/pignon.jpg" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/pignon.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Cycles</b><span>Vélo à composer</span></p>
           <h3>Pignon</h3>
@@ -616,7 +625,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="abonnement" style="view-transition-name:pf-brulerie-nord">
-        <a class="pf-shot" href="portfolio.html#brulerie-nord" data-cursor="Voir" aria-label="Brûlerie Nord&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>brulerie-nord</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/brulerie-nord-long-900.webp" width="900" height="3375" alt="Boutique Brûlerie Nord&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#brulerie-nord" data-cursor="Voir" aria-label="brulerie-nord, le détail de Brûlerie Nord"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>brulerie-nord</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/brulerie-nord-long-900.webp" width="900" height="3375" alt="Boutique Brûlerie Nord&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Torréfacteur</b><span>Abonnement à composer</span></p>
           <h3>Brûlerie Nord</h3>
@@ -625,7 +634,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="cadeau" style="view-transition-name:pf-cire-et-sel">
-        <a class="pf-shot" href="portfolio.html#cire-et-sel" data-cursor="Voir" aria-label="Cire et Sel&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>cire-et-sel</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/cire-et-sel-long-900.webp" width="900" height="3375" alt="Boutique Cire et Sel&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#cire-et-sel" data-cursor="Voir" aria-label="cire-et-sel, le détail de Cire et Sel"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>cire-et-sel</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/cire-et-sel-long-900.webp" width="900" height="3375" alt="Boutique Cire et Sel&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Bougies</b><span>Coffret à composer</span></p>
           <h3>Cire et Sel</h3>
@@ -634,7 +643,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="catalogue" style="view-transition-name:pf-petit-lundi">
-        <a class="pf-shot" href="portfolio.html#petit-lundi" data-cursor="Voir" aria-label="Petit Lundi&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>petit-lundi</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/petit-lundi-long-900.webp" width="900" height="3375" alt="Boutique Petit Lundi&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#petit-lundi" data-cursor="Voir" aria-label="petit-lundi, le détail de Petit Lundi"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>petit-lundi</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/petit-lundi-long-900.webp" width="900" height="3375" alt="Boutique Petit Lundi&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Mode enfant</b><span>Guide de taille par âge</span></p>
           <h3>Petit Lundi</h3>
@@ -643,7 +652,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="retrait" style="view-transition-name:pf-sous-cloche">
-        <a class="pf-shot" href="portfolio.html#sous-cloche" data-cursor="Voir" aria-label="Sous Cloche&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>sous-cloche</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/sous-cloche-long-900.webp" width="900" height="3375" alt="Boutique Sous Cloche&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#sous-cloche" data-cursor="Voir" aria-label="sous-cloche, le détail de Sous Cloche"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>sous-cloche</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/sous-cloche-long-900.webp" width="900" height="3375" alt="Boutique Sous Cloche&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Fromagerie</b><span>Plateau et créneau</span></p>
           <h3>Sous Cloche</h3>
@@ -652,7 +661,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="numerique" style="view-transition-name:pf-faufil">
-        <a class="pf-shot" href="portfolio.html#faufil" data-cursor="Voir" aria-label="Faufil&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>faufil</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/faufil-long-900.webp" width="900" height="3375" alt="Boutique Faufil&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#faufil" data-cursor="Voir" aria-label="faufil, le détail de Faufil"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>faufil</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/faufil-long-900.webp" width="900" height="3375" alt="Boutique Faufil&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Couture</b><span>Métrage et bibliothèque</span></p>
           <h3>Faufil</h3>
@@ -661,7 +670,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="location" style="view-transition-name:pf-neve">
-        <a class="pf-shot" href="portfolio.html#neve" data-cursor="Voir" aria-label="Névé&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>neve</em></span><span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/neve.jpg" muted loop playsinline preload="none" aria-label="Les dates et le tarif, filme sur le concept Névé"><source src="assets/films/neve.mp4" type="video/mp4"></video></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#neve" data-cursor="Voir" aria-label="neve, le détail de Névé"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>neve</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/neve.jpg" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/neve.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Montagne</b><span>Dates et tarif dégressif</span></p>
           <h3>Névé</h3>
@@ -670,7 +679,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="unique" style="view-transition-name:pf-la-resserre">
-        <a class="pf-shot" href="portfolio.html#la-resserre" data-cursor="Voir" aria-label="La Resserre&nbsp;: le détail"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>la-resserre</em></span><span class="pf-view"><img class="pf-long" src="assets/portfolio/la-resserre-long-900.webp" width="900" height="3375" alt="Boutique La Resserre&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span><span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#la-resserre" data-cursor="Voir" aria-label="la-resserre, le détail de La Resserre"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>la-resserre</em></span> <span class="pf-view"><img class="pf-long" src="assets/portfolio/la-resserre-long-900.webp" width="900" height="3375" alt="Boutique La Resserre&nbsp;: la page d’accueil, de haut en bas." loading="lazy" decoding="async"></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Brocante</b><span>Réservation au panier</span></p>
           <h3>La Resserre</h3>
@@ -754,10 +763,9 @@ html.lenis,html.lenis body{height:auto}
       </div>
     </div>
   </div>
-  <div class="wrap"><p class="sec-suite" data-reveal><a class="link-arrow" href="portfolio.html">Voir les dix-neuf projets, page par page</a></p></div>
 </section>
 
-<div class="scene-cta"><div class="wrap scene-cta-in"><p><b>Vous voulez voir ça sur votre boutique&nbsp;?</b> 30&nbsp;minutes, gratuit, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
+<div class="scene-cta"><div class="wrap sec-suite-hors"><p class="sec-suite" data-reveal><a class="link-arrow" href="portfolio.html">Voir les dix-neuf projets, page par page</a></p></div><div class="wrap scene-cta-in"><p><b>Vous voulez voir ça sur votre boutique&nbsp;?</b> 30&nbsp;minutes, gratuit, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
 
 <!-- ============ OFFRE ============ -->
 <section class="offer" data-tone="light" id="offre" aria-labelledby="offer-title">
@@ -1017,7 +1025,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap space-grid">
     <div class="space-copy">
       <p class="kicker">Espace client</p>
-      <h2 class="h2" id="space-title" data-split>Vous suivez chaque étape. <em>Vos accès restent les vôtres.</em></h2>
+      <h2 class="h2" id="space-title" data-split>Vous suivez chaque étape. <em>Vos&nbsp;accès restent les vôtres.</em></h2>
       <p class="sec-lead" data-reveal>Dès la signature, vous avez un <b>espace client</b> privé. Vous y suivez l’avancement, vous annotez les maquettes, vous retrouvez devis et factures, et vous réservez un appel.</p>
       <ul class="ticks" data-reveal>
         <li>Votre boutique actuelle reste en ligne pendant une refonte.</li>
@@ -1027,7 +1035,7 @@ html.lenis,html.lenis body{height:auto}
       <p class="btn-row" data-reveal><a class="btn btn-line" href="espace-client.html" data-magnetic><span class="btn-txt"><span>Voir l’espace en détail</span></span></a> <a class="btn btn-ink" href="espace-client/login.html" data-magnetic><span class="btn-txt"><span>Essayer l’espace</span></span></a></p>
     </div>
     <div class="space-demo space-shot" data-reveal>
-      <a class="esp-frame" href="espace-client/login.html" data-cursor="Essayer" aria-label="Essayer l’espace client, démonstration">
+      <a class="esp-frame" href="espace-client/login.html" data-cursor="Essayer" aria-label="Espace client privé&nbsp;: essayer la démonstration">
         <span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>espace client · privé</em></span>
         <span class="esp-view"><img class="is-on" src="assets/espace/avancement.webp" width="1280" height="800" alt="L’espace client&nbsp;: étape en cours, date de mise en ligne et actions à faire." loading="lazy" decoding="async"></span>
       </a>
@@ -1103,7 +1111,7 @@ html.lenis,html.lenis body{height:auto}
 
 <footer class="foot">
   <div class="wrap foot-cta" id="rdv">
-    <h2>Une boutique à lancer&nbsp;? <em>Parlons-en 30&nbsp;minutes.</em></h2>
+    <h2>Une boutique à lancer&nbsp;? <em>Parlons-&#8288;en 30&nbsp;minutes.</em></h2>
     <div class="foot-cta-side">
       <a class="btn btn-verm btn-lg" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <p>Gratuit, sans engagement. Avec moi, la personne qui fera le travail.</p>
