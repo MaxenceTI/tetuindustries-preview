@@ -20,6 +20,87 @@
     return e;
   }
 
+  /* ------------------------------------------------------------- DATES ---- */
+  /* La démo suit le jour de la visite : chaque date porte son écart en jours
+     ouvrés (data-j) par rapport à « aujourd'hui » dans l'histoire du projet.
+     Aujourd'hui = le jour de la visite, ou le dernier jour ouvré si l'on est un
+     week-end ou un jour férié. Week-ends et jours fériés français exclus.
+     Même logique que gen-espace.js, qui écrit le calendrier de référence. */
+  var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  var MOIS_C = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  var MOIS_L = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var NB = '\u00a0';
+  function paques(an) {
+    var a = an % 19, b = Math.floor(an / 100), c = an % 100, d = Math.floor(b / 4), e = b % 4,
+      f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30,
+      i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+      mo = Math.floor((h + l - 7 * m + 114) / 31), jr = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(an, mo - 1, jr);
+  }
+  function ferie(d) {
+    var md = (d.getMonth() + 1) + '-' + d.getDate();
+    if (['1-1', '5-1', '5-8', '7-14', '8-15', '11-1', '11-11', '12-25'].indexOf(md) !== -1) { return true; }
+    var p = paques(d.getFullYear());
+    return [1, 39, 50].some(function (n) {
+      var x = new Date(p.getFullYear(), p.getMonth(), p.getDate() + n);
+      return x.getMonth() === d.getMonth() && x.getDate() === d.getDate();
+    });
+  }
+  function ouvre(d) { var j = d.getDay(); return j !== 0 && j !== 6 && !ferie(d); }
+  var maintenant = new Date();
+  var AUJ = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate());
+  var ANCRE = new Date(AUJ);
+  while (!ouvre(ANCRE)) { ANCRE.setDate(ANCRE.getDate() - 1); }
+  function decale(n) {
+    var d = new Date(ANCRE), pas = n < 0 ? -1 : 1, r = Math.abs(n);
+    while (r > 0) { d.setDate(d.getDate() + pas); if (ouvre(d)) { r--; } }
+    return d;
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function num(d) { return d.getDate() === 1 ? '1er' : String(d.getDate()); }
+  function ecartJours(d) { return Math.round((d - AUJ) / 86400000); }
+  function fmt(d, f) {
+    switch (f) {
+      case 'j': return num(d) + NB + MOIS_C[d.getMonth()];
+      case 'jj': return JOURS[d.getDay()] + ' ' + num(d) + NB + MOIS_C[d.getMonth()];
+      case 'JJ': return cap(fmt(d, 'jj'));
+      case 'jl': return JOURS[d.getDay()] + ' ' + num(d) + NB + MOIS_L[d.getMonth()];
+      case 'JL': return cap(fmt(d, 'jl'));
+      case 'l': return num(d) + NB + MOIS_L[d.getMonth()];
+      case 'jour': return JOURS[d.getDay()];
+      case 'cj': return JOURS[d.getDay()].slice(0, 3) + '.';
+      case 'cn': return String(d.getDate());
+      case 'cm': return MOIS_C[d.getMonth()];
+      case 'auj': return ecartJours(d) === 0 ? 'Aujourd’hui' : fmt(d, 'JJ');
+      case 'dans':
+        var n = ecartJours(d);
+        return n <= 0 ? 'aujourd’hui' : (n === 1 ? 'demain' : 'dans ' + n + ' jours');
+      case 'nb': return String(Math.max(0, ecartJours(d)));
+      default: return '';
+    }
+  }
+  function iso(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  $$('[data-j]').forEach(function (e) {
+    var d = decale(+e.getAttribute('data-j'));
+    var f = e.getAttribute('data-f');
+    if (f === 'plage') {
+      var d2 = decale(+e.getAttribute('data-j2'));
+      e.textContent = d.getMonth() === d2.getMonth()
+        ? num(d) + ' au ' + num(d2) + NB + MOIS_C[d2.getMonth()]
+        : fmt(d, 'j') + ' au ' + fmt(d2, 'j');
+      return;
+    }
+    e.textContent = fmt(d, f);
+    /* le <time> qui contient la date (ou la date elle-même) garde un datetime juste */
+    var t = e.tagName === 'TIME' ? e : (e.parentNode && e.parentNode.tagName === 'TIME' ? e.parentNode : null);
+    if (t) {
+      var h = (t.getAttribute('datetime') || '').split('T')[1];
+      t.setAttribute('datetime', iso(d) + (h ? 'T' + h : ''));
+    }
+  });
+
   /* ------------------------------------------------------------ MESSAGE ---- */
   var toastEl = null, toastT = null;
   function message(txt) {
@@ -220,8 +301,8 @@
        x et y vides : remarque générale, sans épingle sur l'image. */
     var remarques = [
       { x: 74, y: 67, t: 'Le format 50 ml pourrait-il être choisi par défaut ?', etat: 'question',
-        quand: 'Vous · samedi 5 déc.',
-        rep: 'C’est possible. Je vous conseille de garder 30 ml, le prix d’entrée le plus bas. On en parle jeudi.' }
+        quand: 'Vous · ' + fmt(decale(-1), 'jj'),
+        rep: 'C’est possible. Je vous conseille de garder 30 ml, le prix d’entrée le plus bas. On en parle ' + fmt(decale(3), 'jour') + ', à notre rendez-vous.' }
     ];
     var neuf = null;
     var fini = false;
