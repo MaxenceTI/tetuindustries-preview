@@ -42,9 +42,9 @@
     var note = d.createElement('p'), txt = d.createElement('span'), b = d.createElement('b'), x = d.createElement('button');
     note.className = 'rdv-est'; note.setAttribute('data-rdv-est', '');
     b.textContent = resume.titre;
-    txt.appendChild(b); txt.appendChild(d.createTextNode(resume.de === 'est' ? ' Reprise dans votre message.' : ' Repris dans votre message.'));
+    txt.appendChild(b); txt.appendChild(d.createTextNode((resume.de === 'diag' ? ' Repris' : ' Reprise') + ' dans votre message.'));
     x.type = 'button'; x.className = 'rdv-est-x'; x.textContent = 'Effacer';
-    x.setAttribute('aria-label', 'Effacer ' + (resume.de === 'est' ? 'l’estimation' : 'le diagnostic') + ' du message');
+    x.setAttribute('aria-label', 'Effacer ' + ({ est: 'l’estimation', diag: 'le diagnostic', compo: 'la sélection' }[resume.de] || 'le résumé') + ' du message');
     x.addEventListener('click', function () {
       TI.resume.effacer(); resume = null;
       var r = card.querySelector('input[name="objet"]:checked') || radios[0];

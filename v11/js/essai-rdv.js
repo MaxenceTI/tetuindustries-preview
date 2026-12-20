@@ -57,9 +57,9 @@
     var note = d.createElement('p'), txt = d.createElement('span'), b = d.createElement('b'), x = d.createElement('button');
     note.className = 'rdv-est';
     b.textContent = resume.titre;
-    txt.appendChild(b); txt.appendChild(d.createTextNode(resume.de === 'est' ? ' Reprise dans votre réservation.' : ' Repris dans votre réservation.'));
+    txt.appendChild(b); txt.appendChild(d.createTextNode((resume.de === 'diag' ? ' Repris' : ' Reprise') + ' dans votre réservation.'));
     x.type = 'button'; x.className = 'rdv-est-x'; x.textContent = 'Effacer';
-    x.setAttribute('aria-label', 'Effacer ' + (resume.de === 'est' ? 'l’estimation' : 'le diagnostic') + ' de la réservation');
+    x.setAttribute('aria-label', 'Effacer ' + ({ est: 'l’estimation', diag: 'le diagnostic', compo: 'la sélection' }[resume.de] || 'le résumé') + ' de la réservation');
     x.addEventListener('click', function () {
       TI.resume.effacer(); resume = null; objet = lien;
       note.parentNode.removeChild(note); if (cal) cal.focus();

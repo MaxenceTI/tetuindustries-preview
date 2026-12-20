@@ -729,6 +729,19 @@
     var jouerT = $('[data-jouer-t]');
     var lignes = ($$('[data-li]'));
 
+    /* Le devis composé suit vers le rendez-vous, comme l'estimation : les lignes cochées et le total. */
+    var devisGo = $('.cq-devis-go');
+    if (devisGo) {
+      devisGo.addEventListener('click', function () {
+        var noms = $$('.cq-devis-li.est-fixe .cq-devis-nom, .cq-devis-li.est-on .cq-devis-nom').map(function (el) { return el.textContent; });
+        var tot = total ? total.textContent : '';
+        TI.resume.garder({
+          de: 'compo', objet: 'creation', titre: 'Votre sélection\u00a0: ' + tot,
+          lignes: ['Sélection faite sur la page Offre\u00a0: ' + noms.join(', ') + ', soit ' + tot + '.']
+        });
+      });
+    }
+
     var ordre = ['produits', 'photos', 'textes', 'visuels', 'logo', 'surmesure'];
     var cible = { produits: 'produits', textes: 'produits', photos: 'produits', visuels: 'visuels', logo: '', surmesure: 'surmesure' };
     var minuteur = null;
