@@ -3,6 +3,8 @@
    Connexion par lien, dépôt de fichiers, remarques sur la maquette, vidéos.
    Aucun script inline dans les pages (CSP) : tout le comportement est ici.
    Rien n'est envoyé : c'est une démonstration.
+   Règle d'écriture : aucun innerHTML. Tout texte (et surtout tout texte saisi
+   par un client : remarque, nom de fichier) passe par textContent.
    ========================================================================== */
 (function () {
   'use strict';
@@ -10,12 +12,19 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
+  /* Crée un élément, avec sa classe et son texte (jamais interprété comme du HTML). */
+  function el(tag, cl, txt) {
+    var e = document.createElement(tag);
+    if (cl) { e.className = cl; }
+    if (txt !== undefined && txt !== null) { e.textContent = txt; }
+    return e;
+  }
+
   /* ------------------------------------------------------------ MESSAGE ---- */
   var toastEl = null, toastT = null;
   function message(txt) {
     if (!toastEl) {
-      toastEl = document.createElement('p');
-      toastEl.className = 'es-toast';
+      toastEl = el('p', 'es-toast');
       toastEl.setAttribute('role', 'status');
       toastEl.setAttribute('aria-live', 'polite');
       document.body.appendChild(toastEl);
@@ -115,14 +124,15 @@
     }
     function ligne(f) {
       var g = genre(f.name);
-      var li = document.createElement('li');
-      li.className = 'fx-f est-neuf';
-      li.innerHTML =
-        '<span class="fx-t fx-t-' + g + '" aria-hidden="true">' + g.toUpperCase() + '</span>' +
-        '<span class="fx-f-n"><b></b><i></i></span>' +
-        '<span class="fx-etat est-ok">Reçu</span>';
-      li.querySelector('b').textContent = f.name;
-      li.querySelector('i').textContent = date() + ' · ' + poids(f.size);
+      var li = el('li', 'fx-f est-neuf');
+      var t = el('span', 'fx-t fx-t-' + g, g.toUpperCase());
+      t.setAttribute('aria-hidden', 'true');
+      var n = el('span', 'fx-f-n');
+      n.appendChild(el('b', '', f.name));                 /* nom choisi par le client */
+      n.appendChild(el('i', '', date() + ' · ' + poids(f.size)));
+      li.appendChild(t);
+      li.appendChild(n);
+      li.appendChild(el('span', 'fx-etat est-ok', 'Reçu'));
       return li;
     }
     function majCompte() {
@@ -145,11 +155,8 @@
         if (!l.length) { return; }
         l.forEach(function (f) {
           liste.appendChild(ligne(f));
-          if (general && !attendu) {
-            if (totalG) {
-              var n = general.children.length + liste.children.length;
-              totalG.textContent = n + ' fichiers';
-            }
+          if (general && !attendu && totalG) {
+            totalG.textContent = (general.children.length + liste.children.length) + ' fichiers';
           }
         });
         if (attendu && !attendu.classList.contains('est-recu')) {
@@ -201,8 +208,16 @@
     var merci = $('[data-rq-merci]');
     var bValider = $('[data-rq-valider]');
     var bEnvoyer = $('[data-rq-envoyer]');
+    var bGen = $('[data-rq-gen]');
+    var conf = $('[data-rq-conf]');
+    var confT = $('#rq-conf-t');
+    var confX = $('[data-rq-conf-x]');
+    var bOui = $('[data-rq-oui]');
+    var bNon = $('[data-rq-non]');
+    var MAX = 2000;
 
-    /* etat : 'question' (déjà posée, j'ai répondu), 'brouillon' (pas encore envoyée), 'envoyee' */
+    /* etat : 'question' (déjà posée, j'ai répondu), 'brouillon' (pas encore envoyée), 'envoyee'.
+       x et y vides : remarque générale, sans épingle sur l'image. */
     var remarques = [
       { x: 74, y: 67, t: 'Le format 50 ml pourrait-il être choisi par défaut ?', etat: 'question',
         quand: 'Vous · samedi 5 déc.',
@@ -212,23 +227,34 @@
     var fini = false;
 
     function brouillons() { return remarques.filter(function (r) { return r.etat === 'brouillon'; }).length; }
+    function placee(r) { return r.x !== null && r.y !== null; }
 
     function epingle(n, r, cl) {
-      var p = document.createElement('button');
+      var p = el('button', 'rq-ep ' + cl, String(n));
       p.type = 'button';
-      p.className = 'rq-ep ' + cl;
       p.style.left = r.x + '%';
       p.style.top = r.y + '%';
-      p.textContent = n;
       return p;
+    }
+
+    function bouton(txt, cl) {
+      var b = el('button', cl, txt);
+      b.type = 'button';
+      return b;
+    }
+
+    function fermerConf() {
+      if (conf) { conf.hidden = true; }
+      if (!fini) { fin.hidden = false; }
     }
 
     function dessiner() {
       $$('.rq-ep', ecran).forEach(function (e) { e.remove(); });
 
       remarques.forEach(function (r, i) {
+        if (!placee(r)) { return; }
         var p = epingle(i + 1, r, 'rq-ep-' + r.etat);
-        p.setAttribute('aria-label', 'Remarque ' + (i + 1));
+        p.setAttribute('aria-label', 'Remarque ' + (i + 1) + ', voir le texte');
         p.addEventListener('click', function (ev) {
           ev.stopPropagation();
           var c = liste.children[i];
@@ -241,66 +267,87 @@
         ecran.appendChild(p);
       });
 
-      liste.innerHTML = '';
+      liste.textContent = '';
       remarques.forEach(function (r, i) {
-        var li = document.createElement('li');
-        li.className = 'rq-r rq-r-' + r.etat;
+        var li = el('li', 'rq-r rq-r-' + r.etat);
         var mot = r.etat === 'question' ? 'Répondue' : (r.etat === 'brouillon' ? 'Pas encore envoyée' : 'Envoyée');
-        var h = '<p class="rq-r-h"><span class="rq-r-n">' + (i + 1) + '</span><span class="rq-r-e">' + mot + '</span></p>' +
-          '<p class="rq-r-t"></p>';
-        if (r.quand) { h += '<p class="rq-r-q"></p>'; }
-        if (r.rep) { h += '<p class="rq-r-rep"><b>Maxence</b><span></span></p>'; }
-        if (r.etat === 'brouillon' && !fini) {
-          h += '<p class="rq-r-a"><button type="button" class="rq-b" data-sup="' + i + '">Retirer</button></p>';
+        var h = el('p', 'rq-r-h');
+        h.appendChild(el('span', 'rq-r-n', String(i + 1)));
+        h.appendChild(el('span', 'rq-r-e', mot));
+        if (!placee(r)) { h.appendChild(el('span', 'rq-r-g', 'Remarque générale')); }
+        li.appendChild(h);
+        li.appendChild(el('p', 'rq-r-t', r.t));            /* texte saisi par le client */
+        if (r.quand) { li.appendChild(el('p', 'rq-r-q', r.quand)); }
+        if (r.rep) {
+          var rep = el('p', 'rq-r-rep');
+          rep.appendChild(el('b', '', 'Maxence'));
+          rep.appendChild(el('span', '', r.rep));
+          li.appendChild(rep);
         }
-        li.innerHTML = h;
-        li.querySelector('.rq-r-t').textContent = r.t;
-        if (r.quand) { li.querySelector('.rq-r-q').textContent = r.quand; }
-        if (r.rep) { li.querySelector('.rq-r-rep span').textContent = r.rep; }
+        if (r.etat === 'brouillon' && !fini) {
+          var a = el('p', 'rq-r-a');
+          var sup = bouton('Retirer', 'rq-b');
+          sup.setAttribute('aria-label', 'Retirer la remarque ' + (i + 1));
+          sup.addEventListener('click', function () {
+            remarques.splice(i, 1);
+            dessiner();
+            (bGen || bEnvoyer).focus();
+          });
+          a.appendChild(sup);
+          li.appendChild(a);
+        }
         liste.appendChild(li);
       });
 
       if (neuf) {
-        var li2 = document.createElement('li');
-        li2.className = 'rq-r rq-r-ecrit';
-        li2.innerHTML =
-          '<p class="rq-r-h"><span class="rq-r-n">' + (remarques.length + 1) + '</span><span class="rq-r-e">Nouvelle remarque</span></p>' +
-          '<label class="es-sr" for="rq-txt">Votre remarque</label>' +
-          '<textarea id="rq-txt" rows="3" placeholder="Qu’est-ce que vous voudriez changer ici ?"></textarea>' +
-          '<p class="rq-r-a"><button type="button" class="rq-b rq-b-ok" data-ajout>Ajouter</button>' +
-          '<button type="button" class="rq-b" data-ann>Annuler</button></p>';
+        var li2 = el('li', 'rq-r rq-r-ecrit');
+        var h2 = el('p', 'rq-r-h');
+        h2.appendChild(el('span', 'rq-r-n', String(remarques.length + 1)));
+        h2.appendChild(el('span', 'rq-r-e', placee(neuf) ? 'Nouvelle remarque' : 'Nouvelle remarque générale'));
+        li2.appendChild(h2);
+        var lab = el('label', 'es-sr', 'Votre remarque');
+        lab.htmlFor = 'rq-txt';
+        var ta = el('textarea');
+        ta.id = 'rq-txt';
+        ta.rows = 3;
+        ta.maxLength = MAX;
+        ta.placeholder = placee(neuf) ? 'Qu’est-ce que vous voudriez changer ici ?' : 'Qu’est-ce que vous voudriez changer sur cette page ?';
+        var act = el('p', 'rq-r-a');
+        var ok = bouton('Ajouter', 'rq-b rq-b-ok');
+        var ann = bouton('Annuler', 'rq-b');
+        act.appendChild(ok);
+        act.appendChild(ann);
+        li2.appendChild(lab);
+        li2.appendChild(ta);
+        li2.appendChild(act);
         liste.appendChild(li2);
-        var ta = li2.querySelector('textarea');
         ta.focus({ preventScroll: true });
         li2.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        li2.querySelector('[data-ajout]').addEventListener('click', function () {
-          var v = ta.value.trim();
+
+        var annuler = function () { neuf = null; dessiner(); (bGen || bEnvoyer).focus(); };
+        ok.addEventListener('click', function () {
+          var v = ta.value.trim().slice(0, MAX);
           if (!v) { ta.focus(); return; }
           remarques.push({ x: neuf.x, y: neuf.y, t: v, etat: 'brouillon' });
           neuf = null;
           dessiner();
+          bEnvoyer.focus();
         });
-        li2.querySelector('[data-ann]').addEventListener('click', function () { neuf = null; dessiner(); });
-        ta.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') { neuf = null; dessiner(); }
-        });
+        ann.addEventListener('click', annuler);
+        ta.addEventListener('keydown', function (e) { if (e.key === 'Escape') { annuler(); } });
 
-        var tmp = epingle(remarques.length + 1, neuf, 'rq-ep-brouillon est-vive');
-        tmp.tabIndex = -1;
-        tmp.setAttribute('aria-hidden', 'true');
-        ecran.appendChild(tmp);
+        if (placee(neuf)) {
+          var tmp = epingle(remarques.length + 1, neuf, 'rq-ep-brouillon est-vive');
+          tmp.tabIndex = -1;
+          tmp.setAttribute('aria-hidden', 'true');
+          ecran.appendChild(tmp);
+        }
       }
-
-      $$('[data-sup]', liste).forEach(function (b) {
-        b.addEventListener('click', function () {
-          remarques.splice(+b.getAttribute('data-sup'), 1);
-          dessiner();
-        });
-      });
 
       var nb = brouillons();
       compte.textContent = nb ? nb + ' à envoyer' : '';
       bEnvoyer.textContent = nb === 1 ? 'Envoyer ma remarque' : (nb ? 'Envoyer mes ' + nb + ' remarques' : 'Envoyer mes remarques');
+      if (bGen) { bGen.hidden = fini || !!neuf; }
       if (aide) { aide.hidden = fini || remarques.length > 1 || !!neuf; }
     }
 
@@ -311,36 +358,63 @@
         x: Math.max(3, Math.min(97, Math.round((e.clientX - r.left) / r.width * 1000) / 10)),
         y: Math.max(4, Math.min(96, Math.round((e.clientY - r.top) / r.height * 1000) / 10))
       };
+      fermerConf();
       dessiner();
     });
 
-    function terminer(html) {
+    if (bGen) {
+      bGen.addEventListener('click', function () {
+        neuf = { x: null, y: null };
+        fermerConf();
+        dessiner();
+      });
+    }
+
+    function terminer(titre, texte) {
       fini = true;
       neuf = null;
       ecran.classList.add('est-fini');
       dessiner();
       fin.hidden = true;
-      merci.innerHTML = html;
+      if (conf) { conf.hidden = true; }
+      merci.textContent = '';
+      merci.appendChild(el('p', 'rq-merci-t', titre));
+      merci.appendChild(el('p', '', texte));
       merci.hidden = false;
       merci.focus();
       $$('[data-badge="maq"]').forEach(function (b) { b.remove(); });
     }
 
-    bValider.addEventListener('click', function () {
+    function valider() {
       remarques.forEach(function (r) { if (r.etat === 'brouillon') { r.etat = 'envoyee'; } });
-      terminer('<p class="rq-merci-t">C’est validé, merci.</p>' +
-        '<p>Je commence à coder la fiche produit. Vous la verrez sur votre lien de prévisualisation dès qu’elle est prête.</p>');
+      terminer('C’est validé, merci.',
+        'Je commence à coder la fiche produit. Vous la verrez sur votre lien de prévisualisation dès qu’elle est prête.');
+    }
+
+    /* Valider engage : on le fait en deux temps, et on dit ce que deviennent les brouillons. */
+    bValider.addEventListener('click', function () {
+      if (!conf) { valider(); return; }
+      var nb = brouillons();
+      confX.textContent = 'Je commencerai à la coder à partir de cette version.' +
+        (nb ? (nb > 1 ? ' Vos ' + nb + ' remarques non envoyées partiront avec votre validation.' : ' Votre remarque non envoyée partira avec votre validation.') : '');
+      neuf = null;
+      dessiner();
+      fin.hidden = true;
+      conf.hidden = false;
+      confT.focus();
     });
+    if (bOui) { bOui.addEventListener('click', valider); }
+    if (bNon) { bNon.addEventListener('click', function () { fermerConf(); bValider.focus(); }); }
 
     bEnvoyer.addEventListener('click', function () {
       var nb = brouillons();
       if (!nb) {
-        message('Cliquez d’abord sur la maquette, à l’endroit à changer.');
+        message('Touchez d’abord la maquette à l’endroit à changer, ou écrivez une remarque générale.');
         return;
       }
       remarques.forEach(function (r) { if (r.etat === 'brouillon') { r.etat = 'envoyee'; } });
-      terminer('<p class="rq-merci-t">' + (nb > 1 ? 'Vos ' + nb + ' remarques sont envoyées.' : 'Votre remarque est envoyée.') + '</p>' +
-        '<p>Je vous réponds sous 48 h ouvrées, avec la version 2 de la maquette.</p>');
+      terminer(nb > 1 ? 'Vos ' + nb + ' remarques sont envoyées.' : 'Votre remarque est envoyée.',
+        'Je vous réponds sous 48 h ouvrées, avec la version 2 de la maquette.');
     });
 
     dessiner();
@@ -357,40 +431,253 @@
 
   /* ============================================================== VIDEOS ==== */
   (function () {
-    var lecteur = $('[data-vd-lecteur]');
+    var lecteur = $('[data-vl]');
     if (!lecteur) { return; }
 
-    var poster = $('[data-vd-poster]', lecteur);
-    var titre = $('[data-vd-titre]', lecteur);
-    var duree = $('[data-vd-duree]', lecteur);
-    var num = $('[data-vd-num]', lecteur);
-    var msg = $('[data-vd-msg]', lecteur);
-    var play = $('[data-vd-play]', lecteur);
-    var boutons = $$('[data-vd]');
-    var t = null;
+    var CLE = 'ti-espace-videos-vues';
+    var poster = $('[data-vl-poster]', lecteur);
+    var lk = $('[data-vl-k]', lecteur);
+    var lt = $('[data-vl-t]', lecteur);
+    var lx = $('[data-vl-x]', lecteur);
+    var msg = $('[data-vl-msg]', lecteur);
+    var play = $('[data-vl-play]', lecteur);
+    var verrou = $('[data-vl-verrou]', lecteur);
+    var bVu = $('[data-vl-vu]');
+    var bVuT = $('[data-vl-vu-t]');
+    var bSuite = $('[data-vl-suite]');
+    var cartes = $$('[data-vb]');
+    var inclus = cartes.filter(function (c) { return c.getAttribute('data-acces') === 'inclus'; });
+    var parId = {};
+    cartes.forEach(function (c) { parId[c.getAttribute('data-id')] = c; });
 
-    boutons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        boutons.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-        poster.src = b.getAttribute('data-i');
-        titre.textContent = b.getAttribute('data-t');
-        duree.textContent = b.getAttribute('data-d');
-        num.textContent = +b.getAttribute('data-vd') + 1;
-        msg.hidden = true;
-        lecteur.classList.remove('est-change');
-        void lecteur.offsetWidth;
-        lecteur.classList.add('est-change');
-        if (window.matchMedia('(max-width: 899px)').matches) {
+    /* Progression : gardée dans ce navigateur. Dans la démonstration, Camille
+       a déjà vu deux vidéos ; tant que rien n'est enregistré, on part de là. */
+    var vues = (function () {
+      try {
+        var s = localStorage.getItem(CLE);
+        if (s !== null) {
+          var l = JSON.parse(s);
+          if (Array.isArray(l)) { return l.filter(function (id) { return parId[id]; }); }
+        }
+      } catch (e) { /* stockage indisponible : on reste en mémoire */ }
+      return ['tour', 'produit'];
+    })();
+    function garder() {
+      try { localStorage.setItem(CLE, JSON.stringify(vues)); } catch (e) { /* rien */ }
+    }
+    function estVue(id) { return vues.indexOf(id) !== -1; }
+
+    var courant = null;
+    var tMsg = null;
+
+    /* ---- progression de la prise en main ---- */
+    var vpN = $('[data-vp-n]');
+    var vpJ = $('[data-vp-jauge]');
+    var vpFin = $('[data-vp-fin]');
+    var vpBoutons = $$('[data-vp]');
+
+    function majProgression() {
+      var n = inclus.filter(function (c) { return estVue(c.getAttribute('data-id')); }).length;
+      if (vpN) {
+        vpN.textContent = '';
+        vpN.appendChild(el('b', '', String(n)));
+        vpN.appendChild(document.createTextNode(' sur ' + inclus.length + (n > 1 ? ' vues' : ' vue')));
+      }
+      if (vpJ) { vpJ.style.width = Math.round(n / inclus.length * 100) + '%'; }
+      if (vpFin) {
+        vpFin.textContent = n === inclus.length
+          ? 'Prise en main terminée. Pour aller plus loin, les ' + (cartes.length - inclus.length) + ' autres vidéos viennent avec l’Accompagnement.'
+          : 'Comprises avec votre boutique. Votre progression reste sur cet appareil.';
+      }
+      vpBoutons.forEach(function (b) {
+        var id = b.getAttribute('data-vp');
+        var v = estVue(id);
+        b.classList.toggle('est-vue', v);
+        b.classList.toggle('est-la', courant && courant.getAttribute('data-id') === id);
+        var sr = $('[data-vp-sr]', b);
+        if (sr) { sr.textContent = v ? ', vue' : ', à voir'; }
+      });
+      cartes.forEach(function (c) {
+        var vu = $('[data-vb-vu]', c);
+        if (vu) { vu.hidden = !estVue(c.getAttribute('data-id')); }
+        c.classList.toggle('est-vue', estVue(c.getAttribute('data-id')));
+      });
+    }
+
+    function marquer(id, oui) {
+      var i = vues.indexOf(id);
+      if (oui && i === -1) { vues.push(id); }
+      if (!oui && i !== -1) { vues.splice(i, 1); }
+      garder();
+      majProgression();
+      majBarre();
+    }
+
+    /* ---- lecteur ---- */
+    function majBarre() {
+      if (!courant) { return; }
+      var ferme = courant.getAttribute('data-acces') !== 'inclus';
+      var v = estVue(courant.getAttribute('data-id'));
+      bVu.hidden = ferme;
+      bVu.setAttribute('aria-pressed', v ? 'true' : 'false');
+      bVuT.textContent = v ? 'Vue' : 'Marquer comme vue';
+    }
+
+    function choisir(c, defiler) {
+      courant = c;
+      var b = $('[data-vb-o]', c);
+      var ferme = c.getAttribute('data-acces') !== 'inclus';
+      poster.src = b.getAttribute('data-i');
+      lt.textContent = b.getAttribute('data-t');
+      lx.textContent = b.getAttribute('data-x');
+      if (ferme) {
+        lk.textContent = b.getAttribute('data-thn') + ' · avec l’Accompagnement';
+      } else {
+        lk.textContent = 'Prise en main · ' + (inclus.indexOf(c) + 1) + ' sur ' + inclus.length;
+      }
+      play.hidden = ferme;
+      play.setAttribute('aria-label', 'Lire la vidéo : ' + b.getAttribute('data-t'));
+      verrou.hidden = !ferme;
+      lecteur.classList.toggle('est-ferme', ferme);
+      msg.hidden = true;
+      cartes.forEach(function (o) { o.classList.toggle('est-choisie', o === c); });
+      lecteur.classList.remove('est-change');
+      void lecteur.offsetWidth;
+      lecteur.classList.add('est-change');
+      majBarre();
+      majProgression();
+      if (defiler) {
+        var r = lecteur.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) {
           lecteur.scrollIntoView({ block: 'start', behavior: 'smooth' });
         }
-      });
-    });
+      }
+    }
 
     play.addEventListener('click', function () {
       msg.hidden = false;
-      clearTimeout(t);
-      t = setTimeout(function () { msg.hidden = true; }, 3600);
+      clearTimeout(tMsg);
+      tMsg = setTimeout(function () { msg.hidden = true; }, 3600);
+      if (courant) { marquer(courant.getAttribute('data-id'), true); }
     });
+
+    bVu.addEventListener('click', function () {
+      if (!courant) { return; }
+      var id = courant.getAttribute('data-id');
+      marquer(id, !estVue(id));
+    });
+
+    /* Suivante : la prochaine vidéo comprise pas encore vue, sinon la suivante de la bibliothèque. */
+    bSuite.addEventListener('click', function () {
+      var aVoir = inclus.filter(function (c) { return c !== courant && !estVue(c.getAttribute('data-id')); });
+      var c = aVoir.length ? aVoir[0] : cartes[(cartes.indexOf(courant) + 1) % cartes.length];
+      choisir(c, true);
+      lt.setAttribute('tabindex', '-1');
+      lt.focus({ preventScroll: true });
+    });
+
+    cartes.forEach(function (c) {
+      $('[data-vb-o]', c).addEventListener('click', function () { choisir(c, true); });
+    });
+    vpBoutons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var c = parId[b.getAttribute('data-vp')];
+        if (c) { choisir(c, window.matchMedia('(max-width: 1100px)').matches); }
+      });
+    });
+
+    /* ---- recherche et filtres ---- */
+    var q = $('[data-vb-q]');
+    var nbEl = $('[data-vb-n]');
+    var vide = $('[data-vb-vide]');
+    var groupes = $$('[data-vb-g]');
+    var puces = $$('[data-vb-th]');
+    var acces = $$('[data-vb-a]');
+    var raz = $('[data-vb-raz]');
+    var theme = 'tout';
+    var acc = 'tout';
+    var tq = null;
+
+    function norm(s) {
+      return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’]/g, '\'').toLowerCase();
+    }
+
+    function filtrer() {
+      var mots = norm(q.value).split(/\s+/).filter(Boolean);
+      var n = 0;
+      cartes.forEach(function (c) {
+        var k = c.getAttribute('data-k');
+        var ok = (theme === 'tout' || c.getAttribute('data-th') === theme) &&
+          (acc === 'tout' || c.getAttribute('data-acces') === acc) &&
+          mots.every(function (m) { return k.indexOf(m) !== -1; });
+        c.hidden = !ok;
+        if (ok) { n++; }
+      });
+      groupes.forEach(function (g) {
+        var v = $$('[data-vb]', g).filter(function (c) { return !c.hidden; }).length;
+        g.hidden = v === 0;
+        var gn = $('[data-vb-gn]', g);
+        if (gn) { gn.textContent = v; }
+      });
+      vide.hidden = n > 0;
+      var t = n + (n > 1 ? ' vidéos' : ' vidéo');
+      if (mots.length) { t += ' pour « ' + q.value.trim() + ' »'; }
+      if (theme !== 'tout') {
+        var p = puces.filter(function (b) { return b.getAttribute('data-vb-th') === theme; })[0];
+        if (p) { t += ' · ' + p.firstChild.nodeValue; }
+      }
+      if (acc === 'inclus') { t += ' · comprises'; }
+      if (acc === 'plus') { t += ' · avec l’Accompagnement'; }
+      nbEl.textContent = n ? t : 'Aucune vidéo';
+    }
+
+    function presser(liste, attr, val) {
+      liste.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false'); });
+    }
+
+    q.addEventListener('input', function () {
+      clearTimeout(tq);
+      tq = setTimeout(filtrer, 120);
+    });
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; filtrer(); }
+    });
+    puces.forEach(function (b) {
+      b.addEventListener('click', function () {
+        theme = b.getAttribute('data-vb-th');
+        presser(puces, 'data-vb-th', theme);
+        filtrer();
+      });
+    });
+    acces.forEach(function (b) {
+      b.addEventListener('click', function () {
+        acc = b.getAttribute('data-vb-a');
+        presser(acces, 'data-vb-a', acc);
+        filtrer();
+      });
+    });
+    raz.addEventListener('click', function () {
+      q.value = '';
+      theme = 'tout';
+      acc = 'tout';
+      presser(puces, 'data-vb-th', theme);
+      presser(acces, 'data-vb-a', acc);
+      filtrer();
+      q.focus();
+    });
+
+    /* Au départ : la première vidéo comprise pas encore vue. */
+    var depart = inclus.filter(function (c) { return !estVue(c.getAttribute('data-id')); })[0] || inclus[0];
+    choisir(depart, false);
+    filtrer();
+
+    window.__vd = function () {
+      return {
+        vues: vues.slice(),
+        visibles: cartes.filter(function (c) { return !c.hidden; }).length,
+        courant: courant && courant.getAttribute('data-id')
+      };
+    };
   })();
 
 })();

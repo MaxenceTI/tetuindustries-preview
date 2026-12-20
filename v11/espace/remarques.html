@@ -20,7 +20,10 @@
 
 <header class="es-top">
   <a class="es-top-m" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="24" height="26" alt=""><span><b>Ondée</b><i>Étape 3 sur 6 · Design</i></span></a>
-  <a class="es-top-s" href="connexion.html" aria-label="Se déconnecter"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg></a>
+  <div class="es-top-a">
+    <a class="es-top-q" href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20une%20question&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%C3%89tape%20%3A%20Design%0A%0AMa%20question%20%3A%0A"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>M’écrire</span></a>
+    <a class="es-top-s" href="connexion.html" aria-label="Se déconnecter"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg></a>
+  </div>
 </header>
 
 <div class="es-app">
@@ -76,11 +79,18 @@
           <p class="rq-c" data-rq-compte></p>
         </div>
         <ol class="rq-l" data-rq-liste></ol>
+        <button class="rq-gen" type="button" data-rq-gen>+ Écrire une remarque générale</button>
 
         <div class="rq-fin" data-rq-fin>
           <button class="es-btn es-btn-vert es-btn-bloc" type="button" data-rq-valider><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Je valide cette maquette</button>
           <button class="es-btn es-btn-ligne es-btn-bloc" type="button" data-rq-envoyer>Envoyer mes remarques</button>
           <p class="rq-fin-x">Valider lance le code de la page. Envoyer vos remarques utilise votre second aller-retour&nbsp;: je vous dépose alors une version&nbsp;2.</p>
+        </div>
+        <div class="rq-conf" data-rq-conf role="group" aria-labelledby="rq-conf-t" hidden>
+          <p class="rq-conf-t" id="rq-conf-t" tabindex="-1">Vous validez la fiche produit, version&nbsp;1&nbsp;?</p>
+          <p class="rq-conf-x" data-rq-conf-x>Je commencerai à la coder à partir de cette version.</p>
+          <button class="es-btn es-btn-vert es-btn-bloc" type="button" data-rq-oui><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Oui, je valide</button>
+          <button class="es-btn es-btn-ligne es-btn-bloc" type="button" data-rq-non>Pas encore</button>
         </div>
         <div class="rq-merci" data-rq-merci role="status" tabindex="-1" hidden></div>
       </aside>
