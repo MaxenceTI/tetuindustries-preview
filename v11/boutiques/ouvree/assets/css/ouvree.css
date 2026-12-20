@@ -185,7 +185,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   max-width: 42ch; margin: 12px 0 0; color: var(--encre-2);
 }
 .reassurance {
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(3, 1fr);
   gap: 1px; background: var(--filet);
   border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet);
 }
@@ -456,8 +456,7 @@ body:has(.overlay.is-open) .toast-wrap, body:has(.modal.is-open) .toast-wrap { d
   .hero__media img { aspect-ratio: 4 / 5; max-height: 36svh; object-fit: cover; object-position: 50% 88%; }
   .hero__copy { padding-bottom: 0; }
   .demo-line { margin-bottom: 4px; }
-  .reassurance { grid-template-columns: 1fr 1fr; }
-  .reassurance li { padding: 12px 16px; }
+  .reassurance li { padding: 12px var(--pad); }
   .mag, .mag--rev, .atelier, .pdp, .cart-page, .footer__grid, .feature-grid, .rooms, .set-list, .coll-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -470,6 +469,8 @@ body:has(.overlay.is-open) .toast-wrap, body:has(.modal.is-open) .toast-wrap { d
 }
 @media (max-width: 599.98px) {
   .feature-grid, .rooms, .coll-grid, .set-list { grid-template-columns: 1fr; }
+  .reassurance { grid-template-columns: 1fr 1fr; }
+  .reassurance li:first-child { grid-column: 1 / -1; }
   .room-card { min-height: 62vw; }
   .display { font-size: clamp(36px, 11vw, 56px); }
   .buy__actions { flex-direction: column; align-items: stretch; }

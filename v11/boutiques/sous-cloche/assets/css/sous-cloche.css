@@ -538,11 +538,19 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 }
 
 /* ====== Jusqu'a 320 px ====== */
+/* L'en-tete tient sur une ligne : logo, panier avec son compteur, menu. */
 @media (max-width:400px){
-  .entete__in{flex-wrap:wrap;row-gap:.5rem}
-  .entete__in>*{min-width:0}
-  .logo,.logo__txt{font-size:1.1rem;white-space:normal}
+  .entete__in{gap:8px}
+  .entete__droite{gap:6px}
+  .logo{gap:8px}
+  .logo__signe{width:26px;height:23px}
+  .logo__txt{font-size:1rem}
+  .panier-btn{padding:6px 6px 6px 11px;gap:6px}
+  .menu-btn{width:44px;height:44px}
   h1,h2,h3{overflow-wrap:break-word}
+}
+@media (max-width:359.98px){
+  .logo__signe{display:none}
 }
 
 /* ====== Le focus fait paraitre ====== */
