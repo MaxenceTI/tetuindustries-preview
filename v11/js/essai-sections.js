@@ -221,14 +221,16 @@
     mm.add(PIN_EB, function (ctx) {
       var desk = ctx.conditions.desk, tb = TABLE[desk ? 'desk' : 'mob'];
       pin(sec, desk ? 2.6 : 2.2);
-      var T = 10, marks = [0, 1.2, 3.8, 6.4], cur = -1;
-      var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: st(sec, function (self) {
-        var t = self.progress * T, i = 0;
+      /* le compteur suit l heure de la timeline, pas la progression du défilement : avec le lissage scrub,
+         l animation a un temps de retard et le numéro changeait avant que la pièce ne bouge */
+      var marks = [0, 1.2, 3.8, 6.4], cur = -1;
+      var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: st(sec), onUpdate: function () {
+        var t = tl.time(), i = 0;
         for (var k = 0; k < marks.length; k++) if (t >= marks[k]) i = k;
         if (i === cur) return; cur = i;
         if (nEl) nEl.textContent = '0' + (i + 1);
         if (lbl) lbl.textContent = names[i];
-      }) });
+      } });
       var hd = P('p-hd');
       tl.fromTo(hd, { y: function () { return -view.offsetHeight * 0.12; }, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, 0.3);
       var order = [['p-s1', 1.2], ['p-s4', 1.5], ['p-s2', 1.85], ['p-s5', 2.15], ['p-s3', 2.45], ['p-c1', 3.8], ['p-c2', 4.3]];

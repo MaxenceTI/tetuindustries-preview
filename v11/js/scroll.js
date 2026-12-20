@@ -82,7 +82,6 @@
     var full = urlTxt.getAttribute('data-url') || urlTxt.textContent;
     var cotes = $$('[data-cote]', build);
     var labels = ['Barre d’adresse', 'En-tête', 'Titres', 'Photos', 'Grille de produits', 'Panier : prête à vendre'];
-    var marks = [0, 0, 0.08, 0.22, 0.48, 0.68];
 
     mm.add(MQ, function (ctx) {
       var desk = ctx.conditions.desk;
@@ -99,6 +98,21 @@
       centre();
       if (w.ScrollTrigger) w.ScrollTrigger.addEventListener('refreshInit', centre);
 
+      /* une étape s'allume quand son élément commence à apparaître dans la maquette. On lit l'heure des
+         deux timelines (pas la progression du défilement) : avec le lissage scrub, l'animation suit le
+         défilement avec un temps de retard, et l'étape s'allumait avant que son élément ne soit là.
+         Barre d'adresse et en-tête : timeline d'approche (pre) ; titres, photos, fiche, panier : tl. */
+      var pre, preMarks = [], marks = [];
+      function sync() {
+        if (!pre || !marks.length) return;
+        var i = -1, a = pre.time(), b = tl.time();
+        for (var k = 0; k < preMarks.length; k++) if (a > preMarks[k]) i = k;
+        for (k = 0; k < marks.length; k++) if (b > marks[k]) i = preMarks.length + k;
+        setStep(i);
+        if (bar) bar.style.transform = 'scaleX(' + tl.progress().toFixed(3) + ')';
+      }
+      function debut(t, el) { return t.getTweensOf(el)[0].startTime(); }
+
       function setStep(i) {
         if (i === current) return;
         current = i;
@@ -112,16 +126,11 @@
 
       var tl = gsap.timeline({
         defaults: { ease: 'power3.out' },
+        onUpdate: sync,
         scrollTrigger: {
           trigger: TI.stick(pinEl, desk ? BUILD_PIN.desk : BUILD_PIN.mob), pin: false, start: 'top top',
           end: '+=' + Math.round((desk ? BUILD_PIN.desk : BUILD_PIN.mob) * 100) + '%',
-          scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
-          onUpdate: function (self) {
-            var p = self.progress, i = 0;
-            for (var k = 0; k < marks.length; k++) if (p >= marks[k]) i = k;
-            setStep(i);
-            if (bar) bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
-          }
+          scrub: 1, anticipatePin: 1, invalidateOnRefresh: true
         }
       });
 
@@ -132,7 +141,7 @@
       tl.fromTo(tag, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 0.1);
 
       // 1 — en-tête : joué à l'approche de la scène (le cadre n'est jamais vide quand il colle)
-      var pre = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: build, start: 'top 85%', end: 'top 5%', scrub: 1 } });
+      pre = gsap.timeline({ defaults: { ease: 'power3.out' }, onUpdate: sync, scrollTrigger: { trigger: build, start: 'top 85%', end: 'top 5%', scrub: 1 } });
       pre.fromTo(L('top'), { yPercent: -8, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7 }, 0.2);
       pre.fromTo(L('head'), { yPercent: -14, opacity: 0, scale: 1.04 }, { yPercent: 0, opacity: 1, scale: 1, duration: 0.8 }, 0.4);
       pre.fromTo(L('tag'), { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.7);
@@ -168,6 +177,12 @@
       tl.to(pointer, { x: function () { return view.clientWidth * 0.8; }, y: function () { return view.clientHeight * 0.66; }, duration: 0.8, ease: 'power2.inOut' }, 8.4);
       tl.to(pointer, { opacity: 0, duration: 0.3 }, 9.3);
       tl.to({}, { duration: 0.5 }, 9.6);
+
+      // 01 barre d'adresse (frappe), 02 en-tête ; 03 titres, 04 photos, 05 fiche (haut de la page produits), 06 panier
+      // (la barre d adresse s allume avec la première lettre frappée, pas au départ de la frappe)
+      preMarks = [debut(pre, typing) + pre.getTweensOf(typing)[0].duration() * 0.5 / full.length, debut(pre, L('head'))];
+      marks = [debut(tl, L('title1')), debut(tl, L('photo1')), debut(tl, L('ctop')), debut(tl, cart)];
+      sync();
 
       return function () {
         build.classList.remove('is-scrubbed');
@@ -256,6 +271,16 @@
 
     mm.add({ desk: MQ.desk }, function () {
       sec.classList.add('is-scrubbed');
+      /* comme la Construction : le cadre collant a la hauteur de son contenu (essai-animations.css),
+         la moitié du blanc de l écran passe au-dessus de l en-tête (--mr-pad). Une fois lâché,
+         la suite vient juste sous les cartes au lieu de 100 svh moins le contenu plus bas. */
+      function centre() {
+        pinEl.style.removeProperty('--mr-pad');
+        var libre = w.innerHeight - pinEl.offsetHeight;
+        if (libre > 1) pinEl.style.setProperty('--mr-pad', Math.round(libre / 2) + 'px');
+      }
+      centre();
+      if (w.ScrollTrigger) w.ScrollTrigger.addEventListener('refreshInit', centre);
       var lefts = [], railX = 0, railW = 0, span = 0;
       function cache() {
         lefts = stepEls.map(function (s) { return s.offsetLeft; });
@@ -291,6 +316,8 @@
 
       return function () {
         sec.classList.remove('is-scrubbed');
+        if (w.ScrollTrigger) w.ScrollTrigger.removeEventListener('refreshInit', centre);
+        pinEl.style.removeProperty('--mr-pad');
         TI.unstick(pinEl);
         gsap.set(track, { clearProps: 'transform' });
         reset();

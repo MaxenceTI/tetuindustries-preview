@@ -200,8 +200,10 @@
 
 /* la version animée : la section colle, les étapes défilent latéralement sous le filet */
 @media (min-width:900px) and (prefers-reduced-motion:no-preference){
-  html.js .mr .mr-pin{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hd-h) + 12px) 0 clamp(20px,4vh,48px);overflow:clip}
-  html.js .mr .mr-head{margin-bottom:clamp(20px,4.5vh,56px)}
+  /* le cadre a la hauteur de son contenu, centré dans l écran par --mr-pad (scroll.js) : pas de min-height,
+     sinon 100 svh moins le contenu restaient en blanc sous les cartes après l épinglage */
+  html.js .mr .mr-pin{display:flex;flex-direction:column;padding:calc(var(--hd-h) + 12px) 0 clamp(20px,4vh,48px);overflow:clip}
+  html.js .mr .mr-head{margin-top:var(--mr-pad,0px);margin-bottom:clamp(20px,4.5vh,56px)}
   html.js .mr .mr-head .h2{font-size:clamp(1.6rem,min(1.1rem + 2.2vw,5.4vh),3rem)}
   /* compteur d'étape posé en bas à droite de l'en-tête, hors du flux, sur une ligne : quel que soit le nom
      de l'étape (« Échange » ou « Mise en ligne et transfert »), l'en-tête garde sa hauteur et les cartes
