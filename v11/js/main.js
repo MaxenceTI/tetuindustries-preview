@@ -355,11 +355,15 @@
   }
   TI.softRefresh = softRefresh;
 
+  /* FAQ : quand le navigateur sait animer vers height:auto (interpolate-size, ::details-content),
+     l'ouverture et la fermeture sont en CSS (main.css) ; GSAP ne sert plus que de repli. */
+  var faqNatif = !!(w.CSS && CSS.supports && CSS.supports('interpolate-size: allow-keywords') && CSS.supports('selector(::details-content)'));
   function setupFaq() {
     d.querySelectorAll('[data-faq] details').forEach(function (det) {
       var sum = det.querySelector('summary');
       var body = det.querySelector('.faq-a');
       if (!sum || !body) return;
+      if (faqNatif) { det.addEventListener('toggle', function () { setTimeout(softRefresh, 650); }); return; }
       sum.addEventListener('click', function (e) {
         if (TI.reduce || !hasGsap) return;
         e.preventDefault();
@@ -421,7 +425,7 @@
 
       /* 1. lectures : ce qui est déjà à l'écran (ou au-dessus) n'a pas d'entrée animée */
       var hT = titres.map(function (el) { return el.getBoundingClientRect().top; });
-      var hB = blocs.map(function (el) { return el.getBoundingClientRect().top; });
+      var hB = TI.natif ? [] : blocs.map(function (el) { return el.getBoundingClientRect().top; });
 
       /* 2. écritures */
       titres.forEach(function (el, i) {
@@ -442,7 +446,8 @@
         ST.create({ trigger: el, start: 'top 88%', once: true, onEnter: entre });
         if (TI.rattrape) TI.rattrape(el, entre);
       });
-      blocs.forEach(function (el, i) {
+      /* blocs : apparition native au défilement (main.css) quand le navigateur la connaît ; ici, le repli */
+      if (!TI.natif) blocs.forEach(function (el, i) {
         if (hB[i] < vh) return;
         var tw = gsap.fromTo(el, { y: 16, opacity: 0 }, {
           y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', paused: true,

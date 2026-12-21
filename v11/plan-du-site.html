@@ -338,6 +338,11 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 .hd-cta-voile { position: absolute; inset: 0px; z-index: 1; display: flex; align-items: center; padding-inline: var(--px); background: var(--verm); color: var(--on-verm); white-space: nowrap; line-height: 1.2; clip-path: inset(0 calc(100% - var(--read,0) * 100%) 0 0); transition: clip-path 0.14s linear, opacity 0.3s; pointer-events: none; }
 .hd2 .hd-cta:hover .hd-cta-voile, .hd2 .hd-cta:focus-visible .hd-cta-voile { opacity: 0; }
 @media (prefers-reduced-motion: reduce){.hd2 .brand, .hd2 .brand-nom, .hd-tick, .hd-fait, .hd-fait.is-on, .hd-cta-fond, .hd-cta-voile { transition: none; }.hd2 .hd-cta { transition: color 0.35s, border-color 0.35s; }}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion: no-preference){[data-reveal].ti-pres:not(.ti-vu) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: ti-in; animation-timeline: view(); animation-range: entry entry 180px; }}}
+@keyframes ti-in { 0% { opacity: 0; translate: 0px 16px; } }
+@media print{[data-reveal], .mani-t .w { animation: auto ease 0s 1 normal none running none !important; }}
+:root { --ouvre-x: 4%; --ouvre-r: 28px; }
+@media (max-width: 899px){:root { --ouvre-x: 2.5%; --ouvre-r: 18px; }}
 /* fin critique plan-du-site */
 </style>
 <link rel="preload" href="styles.css" as="style">

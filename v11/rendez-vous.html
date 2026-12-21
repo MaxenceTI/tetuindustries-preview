@@ -348,6 +348,8 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 .hd-cta-voile { position: absolute; inset: 0px; z-index: 1; display: flex; align-items: center; padding-inline: var(--px); background: var(--verm); color: var(--on-verm); white-space: nowrap; line-height: 1.2; clip-path: inset(0 calc(100% - var(--read,0) * 100%) 0 0); transition: clip-path 0.14s linear, opacity 0.3s; pointer-events: none; }
 .hd2 .hd-cta:hover .hd-cta-voile, .hd2 .hd-cta:focus-visible .hd-cta-voile { opacity: 0; }
 @media (prefers-reduced-motion: reduce){.hd2 .brand, .hd2 .brand-nom, .hd-tick, .hd-fait, .hd-fait.is-on, .hd-cta-fond, .hd-cta-voile { transition: none; }.hd2 .hd-cta { transition: color 0.35s, border-color 0.35s; }}
+:root { --ouvre-x: 4%; --ouvre-r: 28px; }
+@media (max-width: 899px){:root { --ouvre-x: 2.5%; --ouvre-r: 18px; }}
 /* fin critique rendez-vous */
 </style>
 <link rel="preload" href="styles.css" as="style">

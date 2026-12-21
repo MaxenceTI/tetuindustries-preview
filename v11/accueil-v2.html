@@ -149,8 +149,8 @@ em{font-style:italic}
 .js .build .lyr-h,.js .build .lyr-c,.js .build .bc-thumb{background-image:none}
 .js .build.is-near .lyr-h{background-image:url("assets/perche/accueil-desktop.webp")}
 .js .build.is-near .lyr-c,.js .build.is-near .bc-thumb{background-image:url("assets/perche/collection-desktop.webp")}
-@media (prefers-reduced-motion:no-preference){.js .build{height:calc(100svh + 170vh)}}
-@media (prefers-reduced-motion:no-preference) and (max-width:899px){.js .build{height:calc(100svh + 115vh)}}
+@media (prefers-reduced-motion:no-preference) and (min-width:900px){.js .build{height:calc(100svh + 170vh)}}
+
 /* v11b : thème noir / blanc / vermillon. Le ton est posé sur html[data-theme] (js/main.js, module « ton ») :
    la bascule est instantanée, sans fondu des jetons (il repeignait toute la page à chaque image). */
 @property --paper{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
@@ -291,12 +291,12 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-i
 </style>
 <link rel="preload" href="styles.css" as="style">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
-<script src="js/css-defer.js?v=546365" defer></script>
-<link rel="stylesheet" href="palette-p2.css?v=546365">
-<link rel="stylesheet" href="essai-animations.css?v=546365">
-<link rel="stylesheet" href="essai-avap.css?v=546365">
-<link rel="stylesheet" href="essai-build.css?v=546365">
-<link rel="stylesheet" href="accueil-v2.css?v=546365">
+<script src="js/css-defer.js?v=976357" defer></script>
+<link rel="stylesheet" href="palette-p2.css?v=976357">
+<link rel="stylesheet" href="essai-animations.css?v=976357">
+<link rel="stylesheet" href="essai-avap.css?v=976357">
+<link rel="stylesheet" href="essai-build.css?v=976357">
+<link rel="stylesheet" href="accueil-v2.css?v=976357">
 <style id="motion-css">/* =========================================================
    motion : découpage des titres, mouvement réduit, Lenis. Le passage d’une page
    à l’autre est la transition du navigateur (@view-transition, CSS critique).
@@ -325,12 +325,12 @@ html.lenis,html.lenis body{height:auto}
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="js/v12.js?v=546365" defer></script>
-<script src="js/main.js?v=546365" defer></script>
-<script src="js/scroll.js?v=546365" defer></script>
-<script src="js/essai-animations.js?v=546365" defer></script>
-<script src="js/essai-sections.js?v=546365" defer></script>
-<script src="js/accueil-v2.js?v=546365" defer></script>
+<script src="js/v12.js?v=976357" defer></script>
+<script src="js/main.js?v=976357" defer></script>
+<script src="js/scroll.js?v=976357" defer></script>
+<script src="js/essai-animations.js?v=976357" defer></script>
+<script src="js/essai-sections.js?v=976357" defer></script>
+<script src="js/accueil-v2.js?v=976357" defer></script>
 </head>
 <body class="page-home" data-v2="spectacle">
 <a class="skip" href="#main">Aller au contenu</a>

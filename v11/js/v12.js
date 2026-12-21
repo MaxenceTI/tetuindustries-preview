@@ -10,6 +10,10 @@
   var d = document, w = window, h = d.documentElement;
   var TI = (w.TI = w.TI || {});
   TI.scenes = TI.scenes || [];
+  /* Le navigateur sait animer au rythme du défilement (animation-timeline: view(), main.css) :
+     les apparitions et le manifeste sont alors calculés par lui, hors du fil principal, et les
+     déclencheurs JS ne sont plus créés. Sinon, ils servent de repli. */
+  TI.natif = !!(w.CSS && w.CSS.supports && w.CSS.supports('animation-timeline: view()'));
 
   /* ---------- Résumé pour le rendez-vous ----------
      L'estimation et le diagnostic laissent leur résumé dans la session de l'onglet
@@ -100,6 +104,28 @@
   };
   TI.lache = function (el) { attente = attente.filter(function (a) { return a.el !== el; }); };
 
+  /* ---------- Apparitions natives : seulement à l'approche ----------
+     Une animation au défilement (main.css, .ti-pres) fait de son bloc un calque à part tant
+     qu'elle existe : posée sur toute la page d'un coup, elle alourdissait chaque image. Elle n'est
+     donc posée qu'à un écran du bas de l'écran (le bloc est encore caché), et ôtée dès que son
+     entrée est finie (ti-vu : il reste montré, sans rejouer son entrée en remontant).
+     fin : marge du bas de l'écran au-delà de laquelle l'entrée est finie ; entier : le bloc doit
+     y tenir en entier (manifeste), sinon il suffit que son haut l'ait passée. */
+  TI.approche = function (els, fin, entier) {
+    if (!TI.natif || reduce || !hasIO || !els.length) return;
+    function finir(el) { el.classList.add('ti-vu'); pres.unobserve(el); vu.unobserve(el); }
+    var pres = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) e.target.classList.add('ti-pres');
+        else if (e.boundingClientRect.bottom < 0) finir(e.target);
+      });
+    }, { rootMargin: '0px 0px 100% 0px' });
+    var vu = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && (!entier || e.intersectionRatio > 0.99)) finir(e.target); });
+    }, { rootMargin: '0px 0px -' + fin + ' 0px', threshold: entier ? [0, 1] : 0 });
+    els.forEach(function (el) { pres.observe(el); vu.observe(el); });
+  };
+
   /* ---------- Replier et deplier a vue ----------
      Un bloc qui disparait d'un coup donne l'impression d'un bug. Il se plie et se
      deplie donc a sa hauteur reelle. En mouvement reduit, le pli reste instantane. */
@@ -124,12 +150,15 @@
 
   /* Un fondu entre deux etats de grille, quand le navigateur sait le faire.
      Si l'onglet passe en arriere-plan pendant le fondu, le navigateur refuse :
-     on absorbe le refus au lieu de laisser une erreur dans la console. */
-  function transition(fn) {
+     on absorbe le refus au lieu de laisser une erreur dans la console.
+     Les cartes nommées (noms) ne portent leur nom que pendant le fondu : écrit en dur, il faisait
+     capturer chaque carte à chaque départ de la page. */
+  function transition(fn, noms) {
     if (!d.startViewTransition || reduce || d.hidden) { fn(); return; }
-    var t;
-    try { t = d.startViewTransition(fn); } catch (e) { fn(); return; }
-    if (t && t.finished && t.finished.catch) t.finished.catch(function () { });
+    var t, nommer = function (on) { (noms || []).forEach(function (el, i) { el.style.viewTransitionName = on ? 'pf-c' + i : ''; }); };
+    nommer(true);
+    try { t = d.startViewTransition(fn); } catch (e) { nommer(false); fn(); return; }
+    if (t && t.finished) t.finished.then(function () { nommer(false); }, function () { nommer(false); });
     if (t && t.ready && t.ready.catch) t.ready.catch(function () { });
     if (t && t.updateCallbackDone && t.updateCallbackDone.catch) t.updateCallbackDone.catch(function () { });
   }
@@ -224,6 +253,47 @@
       w.addEventListener('resize', raf(poser));
       poser();
     })();
+
+    /* apparitions natives des blocs (les enfants de [data-stagger] gardent la cascade ci-dessous) */
+    TI.approche($$('[data-reveal]').filter(function (el) { return !el.parentElement.hasAttribute('data-stagger'); }), '300px');
+    /* la section sombre qui s'ouvre, le pied qui monte (main.css, I8 et I9) : ouverts quand leur haut
+       a passé 26 % (sections sombres) ou 38 % (pied) du haut de l'écran */
+    TI.approche($$('.cu-sec, .cq-sec'), '74%');
+    TI.approche($$('.foot'), '62%');
+
+    /* ---------- Vignettes de projets : la pastille « Le détail » suit la souris ----------
+       Une seule pastille par carte (.pf-more, déjà là), déplacée en transform à la souris, au plus une
+       fois par image ; rien ne tourne quand la souris ne bouge pas. Tactile et mouvement réduit : rien. */
+    if (!reduce && w.matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.pf-shot').forEach(function (a) {
+      var tag = $('.pf-more', a);
+      if (!tag) return;
+      a.setAttribute('data-suit', '');
+      var r = null, tw = 0, th = 0, ev = null, q = 0;
+      var oublie = function () { r = null; };
+      var pose = function () {
+        q = 0;
+        if (!ev) return;
+        if (!r) { r = a.getBoundingClientRect(); tw = tag.offsetWidth; th = tag.offsetHeight; }
+        var x = Math.max(10, Math.min(r.width - tw - 10, ev.clientX - r.left + 16));
+        var y = Math.max(10, Math.min(r.height - th - 10, ev.clientY - r.top + 18));
+        /* décalage depuis la place de repos de la pastille (en bas à droite, 12 px du bord) */
+        a.style.setProperty('--px', Math.round(x - (r.width - 12 - tw)) + 'px');
+        a.style.setProperty('--py', Math.round(y - (r.height - 12 - th)) + 'px');
+      };
+      a.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        r = null; w.addEventListener('scroll', oublie, { passive: true });
+      });
+      a.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        ev = e;
+        if (!q) q = w.requestAnimationFrame(pose);
+      });
+      a.addEventListener('pointerleave', function () {
+        ev = null; w.removeEventListener('scroll', oublie);
+        a.style.removeProperty('--px'); a.style.removeProperty('--py');
+      });
+    });
 
     /* ---------- Apparition en cascade ---------- */
     if (!reduce && hasIO) $$('[data-stagger]').forEach(function (el) {
@@ -947,16 +1017,76 @@
   /* =====================================================================
      Version 2 : le curseur avant / apres
      ===================================================================== */
+  /* La poignée glisse seule une fois à l'arrivée (50, 30, 68 puis 50 %, 1,4 s) pour montrer qu'elle
+     bouge. Ensuite on tire l'image n'importe où : à la souris dès l'appui, au doigt dès que le geste
+     part de côté (un geste vertical reste un défilement de la page : touch-action pan-y), et un appui
+     bref sans bouger pose la poignée. Le curseur natif reste la commande du clavier et des lecteurs
+     d'écran ; il ne capte plus le pointeur (main.css). */
   var cu = $('[data-cu]');
-  if (cu) {
-    var rg = cu.querySelector('[data-cu-range]');
-    var bouge = function () {
-      cu.style.setProperty('--x', rg.value + '%');
+  var rg = cu && cu.querySelector('[data-cu-range]');
+  if (cu && rg) {
+    var anim = 0, guet = null, tire = null;
+    var poser = function (v) {
+      v = Math.max(0, Math.min(100, v));
+      cu.style.setProperty('--x', v + '%');
+      cu.style.setProperty('--xn', v);
     };
-    if (rg) {
-      rg.addEventListener('input', bouge);
-      rg.addEventListener('change', bouge);
-      bouge();
+    var arret = function () {
+      if (anim) { w.cancelAnimationFrame(anim); anim = 0; poser(+rg.value); }
+      if (guet) { guet.disconnect(); guet = null; }
+    };
+    var bouge = function () { arret(); poser(+rg.value); };
+    rg.addEventListener('input', bouge);
+    rg.addEventListener('change', bouge);
+    rg.addEventListener('keydown', arret);
+    poser(+rg.value);
+
+    var regler = function (e) {
+      var r = cu.getBoundingClientRect(), v = (e.clientX - r.left) / r.width * 100;
+      rg.value = Math.round(v);
+      poser(v);
+    };
+    cu.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      arret();
+      tire = { id: e.pointerId, x: e.clientX, y: e.clientY, actif: e.pointerType === 'mouse' };
+      if (tire.actif) { e.preventDefault(); cu.setPointerCapture(e.pointerId); cu.classList.add('is-tire'); regler(e); }
+    });
+    cu.addEventListener('pointermove', function (e) {
+      if (!tire || e.pointerId !== tire.id) return;
+      if (!tire.actif) {
+        var dx = Math.abs(e.clientX - tire.x), dy = Math.abs(e.clientY - tire.y);
+        if (dx < 6 || dx <= dy) return;
+        tire.actif = true;
+        try { cu.setPointerCapture(e.pointerId); } catch (er) { }
+      }
+      regler(e);
+    });
+    var lacher = function (e) {
+      if (!tire || e.pointerId !== tire.id) return;
+      if (e.type === 'pointerup' && !tire.actif && Math.abs(e.clientX - tire.x) < 6 && Math.abs(e.clientY - tire.y) < 6) regler(e);
+      tire = null;
+      cu.classList.remove('is-tire');
+    };
+    cu.addEventListener('pointerup', lacher);
+    cu.addEventListener('pointercancel', lacher);
+
+    if (!reduce && hasIO) {
+      var glisse = function () {
+        var t0 = w.performance.now(), pts = [50, 30, 68, 50];
+        (function pas(t) {
+          var p = Math.min(1, (t - t0) / 1400), s = p * 3, i = Math.min(2, Math.floor(s)), f = s - i;
+          f = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+          poser(pts[i] + (pts[i + 1] - pts[i]) * f);
+          anim = p < 1 ? w.requestAnimationFrame(pas) : 0;
+        })(t0);
+      };
+      guet = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        guet.disconnect(); guet = null;
+        glisse();
+      }, { threshold: 0.6 });
+      guet.observe(cu);
     }
   }
 
@@ -1063,7 +1193,7 @@
         b.addEventListener('click', function () {
           var t = b.getAttribute('data-pf-f');
           btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-          transition(function () { apply(t); });
+          transition(function () { apply(t); }, cards);
           if (compte) compte.textContent = b.textContent.replace(/\s*\d+\s*$/, '').trim();
           if (bascule && replie()) { plier($('[data-pf-filters]', sec), false); bascule.setAttribute('aria-expanded', 'false'); bascule.focus(); }
           w.setTimeout(function () { if (w.ScrollTrigger) w.ScrollTrigger.refresh(); }, 700);
@@ -1163,7 +1293,8 @@
         });
       })(t);
       if (!words.length) return;
-      /* L'allumage commence quand le haut du texte passe 95 % de l'écran et se termine quand son bas
+      if (TI.natif) { TI.approche([t], '38%', true); return; } /* allumage natif : main.css, .mani-t.ti-pres .w */
+      /* Repli. L'allumage commence quand le haut du texte passe 95 % de l'écran et se termine quand son bas
          passe 74 % : la dernière phrase est allumée pendant qu'on la lit, au-dessus de la barre d'appel
          du téléphone, et non plus quand elle sort par le haut. */
       var near = !hasIO, haut = 0, haute = 0, dernierP = -1;

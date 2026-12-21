@@ -359,6 +359,10 @@ body:has(.mbar) .foot-bas { padding-bottom: calc(0px + clamp(22px, 3.5svh, 34px)
 @media (max-width: 599px){.parc-a { width: 44px; height: 44px; }}
 @media (prefers-reduced-motion: reduce){.parc-o, .parc-a { transition: none; }}
 @media print{.parc-choix { display: none; }}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion: no-preference){.foot.ti-pres:not(.ti-vu) { animation-duration: 1s; animation-timing-function: linear; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: ti-feuille; animation-timeline: view(); animation-range: entry entry 45vh; }}}
+:root { --ouvre-x: 4%; --ouvre-r: 28px; }
+@media (max-width: 899px){:root { --ouvre-x: 2.5%; --ouvre-r: 18px; }}
+@keyframes ti-feuille { 0% { clip-path: inset(min(7%,64px) 0 0 0 round var(--ouvre-r) var(--ouvre-r) 0 0); } 100% { clip-path: inset(0px); } }
 /* fin critique estimation */
 </style>
 <link rel="preload" href="styles.css" as="style">

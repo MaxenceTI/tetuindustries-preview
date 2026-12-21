@@ -62,9 +62,13 @@
   /* ---------------------------------------------------------
      ACCUEIL — Scène 1 : la boutique s'assemble
      0712 (retour Max, Perché moins dominant) : épinglage réduit d'environ 40 %
-     (desktop 280 → 170 vh, mobile 190 → 115 vh). Copie des hauteurs dans #critical-css (index.html).
+     (desktop 280 → 170 vh). Copie de la hauteur dans #critical-css (index.html).
+     21/12 : sous 900 px, plus d'épinglage (il retenait le visiteur 115 vh sous trois barres fixes) :
+     le montage se joue seul, une fois, quand la maquette est entière à l'écran, en 3,5 s, et
+     « Revoir le montage » le rejoue. Sur ordinateur, rien ne change.
      --------------------------------------------------------- */
-  var BUILD_PIN = { desk: 1.7, mob: 1.15 };
+  var BUILD_PIN = 1.7; /* ordinateur */
+  var BUILD_JEU = 3.5; /* téléphone et tablette : durée du montage joué, en secondes */
   TI.scenes.push(function (mm) {
     var build = $('[data-build]');
     if (!build) return;
@@ -95,8 +99,10 @@
         var libre = w.innerHeight - pinEl.offsetHeight;
         if (libre > 1) pinEl.style.setProperty('--build-pad', Math.round(libre / 2) + 'px');
       }
-      centre();
-      if (w.ScrollTrigger) w.ScrollTrigger.addEventListener('refreshInit', centre);
+      if (desk) {
+        centre();
+        if (w.ScrollTrigger) w.ScrollTrigger.addEventListener('refreshInit', centre);
+      }
 
       /* une étape s'allume quand son élément commence à apparaître dans la maquette. On lit l'heure des
          deux timelines (pas la progression du défilement) : avec le lissage scrub, l'animation suit le
@@ -127,11 +133,11 @@
       var tl = gsap.timeline({
         defaults: { ease: 'power3.out' },
         onUpdate: sync,
-        scrollTrigger: {
-          trigger: TI.stick(pinEl, desk ? BUILD_PIN.desk : BUILD_PIN.mob), pin: false, start: 'top top',
-          end: '+=' + Math.round((desk ? BUILD_PIN.desk : BUILD_PIN.mob) * 100) + '%',
+        scrollTrigger: desk ? {
+          trigger: TI.stick(pinEl, BUILD_PIN), pin: false, start: 'top top',
+          end: '+=' + Math.round(BUILD_PIN * 100) + '%',
           scrub: 1, anticipatePin: 1, invalidateOnRefresh: true
-        }
+        } : undefined
       });
 
       // 0 — plan + barre d'adresse tapée
@@ -141,7 +147,7 @@
       tl.fromTo(tag, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 0.1);
 
       // 1 — en-tête : joué à l'approche de la scène (le cadre n'est jamais vide quand il colle)
-      pre = gsap.timeline({ defaults: { ease: 'power3.out' }, onUpdate: sync, scrollTrigger: { trigger: build, start: 'top 85%', end: 'top 5%', scrub: 1 } });
+      pre = gsap.timeline({ defaults: { ease: 'power3.out' }, onUpdate: sync, scrollTrigger: desk ? { trigger: build, start: 'top 85%', end: 'top 5%', scrub: 1 } : undefined });
       pre.fromTo(L('top'), { yPercent: -8, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7 }, 0.2);
       pre.fromTo(L('head'), { yPercent: -14, opacity: 0, scale: 1.04 }, { yPercent: 0, opacity: 1, scale: 1, duration: 0.8 }, 0.4);
       pre.fromTo(L('tag'), { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.7);
@@ -184,7 +190,29 @@
       marks = [debut(tl, L('title1')), debut(tl, L('photo1')), debut(tl, L('ctop')), debut(tl, cart)];
       sync();
 
+      /* téléphone et tablette : les deux timelines bout à bout, jouées une fois quand le bas de la
+         maquette passe 86 % de l'écran (au-dessus de la barre d'appel). Arrivé plus bas d'un saut
+         (ancre), le montage est montré fini. Le bouton garde sa place dès le départ, caché. */
+      var revoir = null;
+      if (!desk) {
+        var jeu = gsap.timeline({ paused: true, onComplete: function () { revoir.classList.add('is-on'); } });
+        jeu.add(pre, 0).add(tl, pre.duration() - 0.2);
+        jeu.timeScale(jeu.duration() / BUILD_JEU);
+        revoir = d.createElement('button');
+        revoir.type = 'button';
+        revoir.className = 'build-revoir';
+        revoir.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Revoir le montage';
+        revoir.addEventListener('click', function () { revoir.classList.remove('is-on'); jeu.restart(); });
+        $('.build-stage', build).appendChild(revoir);
+        var fig = $('[data-browser]', build);
+        ScrollTrigger.create({
+          trigger: fig, start: 'bottom 86%', end: 'max', once: true,
+          onEnter: function () { if (fig.getBoundingClientRect().bottom < 0) jeu.progress(1); else jeu.play(); }
+        });
+      }
+
       return function () {
+        if (revoir && revoir.parentNode) revoir.parentNode.removeChild(revoir);
         build.classList.remove('is-scrubbed');
         if (w.ScrollTrigger) w.ScrollTrigger.removeEventListener('refreshInit', centre);
         pinEl.style.removeProperty('--build-pad');
