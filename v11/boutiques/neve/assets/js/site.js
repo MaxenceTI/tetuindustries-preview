@@ -327,11 +327,18 @@
       + '<a class="lien lien--centre" href="reserver.html">Modifier les dates, le groupe ou le matériel</a>';
   }
 
-  /* Jour d'un créneau : l'atelier ferme le dimanche, la veille d'un lundi devient le samedi. */
-  NV.jourCreneau = function (debut, quand) { return NV.plus(debut, quand < 0 && debut.getDay() === 1 ? quand - 1 : quand); };
+  /* Jours fériés de la saison : ni retrait ni livraison. */
+  NV.FERIES = ['12-25', '01-01'];
+  NV.ferie = function (d) { var m = d.getMonth() + 1, j = d.getDate(); return NV.FERIES.indexOf((m < 10 ? '0' : '') + m + '-' + (j < 10 ? '0' : '') + j) >= 0; };
+  /* Jour d'un créneau : l'atelier ferme le dimanche (la veille d'un lundi devient le samedi), et personne ne sort un jour férié : on recule au jour ouvert précédent. */
+  NV.jourCreneau = function (debut, quand) {
+    var d = NV.plus(debut, quand);
+    while (NV.ferie(d) || (quand < 0 && d.getDay() === 0)) d = NV.plus(d, -1);
+    return d;
+  };
   /* Le jour où le matériel est prêt : la veille au soir, sans journée en plus. */
   function pret(s) {
-    var veille = NV.jourCreneau(s.debut, -1), soir = NV.ecart(NV.aujourdhui(), veille) >= 0, j = soir ? veille : s.debut;
+    var veille = NV.jourCreneau(s.debut, -1), soir = NV.ecart(NV.aujourdhui(), veille) >= 0, j = soir ? veille : NV.jourCreneau(s.debut, 0);
     if (options.mode === 'livraison') return 'Livré à votre hébergement <b>' + NV.dateLongue(j) + '</b>' + (soir ? ', entre 17' + NV.ESP + 'h et 21' + NV.ESP + 'h.' : ', entre 7' + NV.ESP + 'h et 9' + NV.ESP + 'h.');
     return 'Prêt à l’atelier <b>' + NV.dateLongue(j) + '</b>' + (soir ? ' dès 17' + NV.ESP + 'h, sans journée en plus.' : ' dès 7' + NV.ESP + 'h.');
   }

@@ -91,7 +91,7 @@ window.ONDEE_PRODUCTS = [
       'La camomille romaine de la Drôme calme les sensations d’inconfort.',
       'Fond au contact de la peau, sans effet gras au réveil.'
     ],
-    inci: '<strong>Butyrospermum Parkii Butter</strong>, Caprylic/Capric Triglyceride, <strong>Chamaemelum Nobile Flower Extract</strong>, Simmondsia Chinensis Seed Oil, Cera Alba, <strong>Avena Sativa Kernel Oil</strong>, Tocopherol, Bisabolol.',
+    inci: '<strong>Butyrospermum Parkii Butter</strong>, Caprylic/Capric Triglyceride, <strong>Chamaemelum Nobile Flower Extract</strong>, Simmondsia Chinensis Seed Oil, Cera Alba, <strong>Avena Sativa Kernel Oil</strong>, <strong>Kaolin</strong>, <strong>Illite</strong>, Tocopherol, Bisabolol.',
     usage: 'Le soir, prélever une noisette, la fondre entre les paumes puis l’appliquer par pressions sur le visage. Insister sur les zones qui tiraillent.',
     natural: '100 %',
     next: 'brume-ondee'
@@ -163,7 +163,7 @@ window.ONDEE_PRODUCTS = [
   },
   {
     handle: 'carte-rituel',
-    keys: [{ n: '30\u202f€', pc: '1 soin', r: 'Une brume, un sérum', c: '#E79AA0' }, { n: '50\u202f€', pc: '2 soins', r: 'Deux soins complices', c: '#8DB6B6' }, { n: '80\u202f€', pc: 'le coffret', r: 'Le matin complet', c: '#D98A70' }],
+    keys: [{ n: '30\u202f€', pc: 'la brume', r: 'Brume Ondée, 24\u202f€', c: '#E79AA0' }, { n: '50\u202f€', pc: '1 soin', r: 'Un soin en 50 ml, au choix', c: '#8DB6B6' }, { n: '80\u202f€', pc: 'le coffret', r: 'Le matin complet, à 1\u202f€ près', c: '#D98A70' }],
     name: 'Carte rituel',
     kind: 'Carte cadeau',
     tagline: 'Offrez un rituel, laissez-lui choisir les gestes.',

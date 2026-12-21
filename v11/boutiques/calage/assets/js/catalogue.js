@@ -107,9 +107,9 @@
     {
       id: 'boite-extra-plate', prefixe: 'BL', famille: 'boites', boite: true,
       nom: 'Boîte extra-plate', court: 'Boîte extra-plate',
-      accroche: 'Moins de 3 cm d’épaisseur : elle passe par la fente de la boîte aux lettres.',
+      accroche: 'Moins de 3,5 cm d’épaisseur : elle passe par la fente de la boîte aux lettres.',
       description: 'Pensée pour les envois suivis au format lettre. Micro-cannelure E, fermeture par rabat à languette, bande d’arrachage pour une ouverture nette.',
-      points: ['Épaisseur extérieure inférieure à 3 cm', 'Bande d’arrachage intégrée', 'Aucun adhésif nécessaire', 'Idéale pour bijoux, papeterie, accessoires'],
+      points: ['Épaisseur extérieure inférieure à 3,5 cm', 'Bande d’arrachage intégrée', 'Aucun adhésif nécessaire', 'Idéale pour bijoux, papeterie, accessoires'],
       couleur: 'Kraft brun', usages: ['lettre', 'papier'], unite: ['pièce', 'pièces'], lot: 25,
       paliers: P5, remises: [0, 0.12, 0.22, 0.3, 0.36],
       specs: [['Matière', 'Carton micro-cannelure E'], ['Épaisseur', '1,5 mm'], ['Charge conseillée', 'Jusqu’à 2 kg'], ['Fermeture', 'Languette et bande d’arrachage'], ['Livraison', 'À plat, par paquets de 25']],

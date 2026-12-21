@@ -81,7 +81,7 @@
       '<div class="delivery">' +
       '<div class="delivery__row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 5h11v9H1zM12 8h4l3 3v3h-7"/><circle cx="5" cy="15.5" r="1.6"/><circle cx="15" cy="15.5" r="1.6"/></svg><p id="b-eta"></p></div>' +
       '<div class="delivery__row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 3 4v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V4z"/><path d="M6.8 10l2.3 2.3 4.3-4.6"/></svg><p><strong>Livraison assurée offerte</strong> · <button type="button" data-open-drawer="returns-drawer">Retours 30&nbsp;jours</button><br><span class="muted">Express offerte dès 800&nbsp;€ · paiement en 3 fois sans frais dès 300&nbsp;€</span></p></div>' +
-      '<div class="delivery__row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 10 10 18 2 10z"/><path d="M10 6 14 10 10 14 6 10z"/></svg><p>Poinçonnée à Paris, livrée dans un écrin en lin avec son certificat. <span class="muted">Réparation à vie.</span></p></div>' +
+      (p.type === 'ecrin' ? '' : '<div class="delivery__row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 10 10 18 2 10z"/><path d="M10 6 14 10 10 14 6 10z"/></svg><p>Poinçonnée à Paris, livrée dans un écrin en lin avec son certificat. <span class="muted">Réparation à vie.</span></p></div>') +
       '</div>' +
       accHTML() +
       '</div></div></div>' +

@@ -264,7 +264,11 @@
   });
 
   /* ======================= 04 RETRAIT ======================= */
-  function creneaux() { return NV.options().mode === 'livraison' ? NV.CRENEAUX_LIVRAISON : NV.CRENEAUX_RETRAIT; }
+  /* Un séjour qui commence un jour férié : seulement les créneaux de la veille. */
+  function creneaux() {
+    var cs = NV.options().mode === 'livraison' ? NV.CRENEAUX_LIVRAISON : NV.CRENEAUX_RETRAIT, debut = NV.sejour().debut;
+    return cs.filter(function (c) { return c.quand < 0 || !NV.ferie(debut); });
+  }
   function peindreRetrait() {
     var o = NV.options(), s = NV.sejour();
     var liv = NV.comptes().livraison;
@@ -343,7 +347,7 @@
           }).join('') + '</ul></div>';
       }
       corps += '<div class="recap__qui"><h3>' + NV.picto(o.mode === 'livraison' ? 'camion' : 'atelier') + (o.mode === 'livraison' ? 'Livraison' : 'Retrait') + '</h3><ul>'
-        + '<li><span>' + NV.dateCourte(NV.plus(s.debut, cre.quand)) + ', ' + cre.nom + '</span><b>' + (o.mode === 'livraison' ? (c.livraison ? NV.euros(c.livraison) : 'Offerte') : 'Gratuit') + '</b></li>'
+        + '<li><span>' + NV.dateCourte(NV.jourCreneau(s.debut, cre.quand)) + ', ' + cre.nom + '</span><b>' + (o.mode === 'livraison' ? (c.livraison ? NV.euros(c.livraison) : 'Offerte') : 'Gratuit') + '</b></li>'
         + (o.mode === 'livraison' && o.adresse ? '<li><span>' + o.adresse.replace(/</g, '&lt;') + '</span><b></b></li>' : '')
         + '</ul></div>';
     }
