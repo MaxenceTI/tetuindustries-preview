@@ -660,9 +660,10 @@
       $$('main section[aria-labelledby]').forEach(function (s) {
         /* l ouverture de page n est pas une partie : son titre est une phrase entiere */
         if ($('h1', s)) return;
-        /* le surtitre porte le nom de la partie ; le titre n'est qu'une phrase */
+        /* le surtitre porte le nom de la partie ; le titre n'est qu'une phrase.
+           data-hd-nom donne un nom court quand la section n a pas de surtitre (rendez-vous) */
         var k = $('.kicker, .mq-l, .demo-tag', s);
-        var nom = k ? (k.textContent || '') : '';
+        var nom = s.getAttribute('data-hd-nom') || (k ? (k.textContent || '') : '');
         /* un numero en .kn (01, 404) est colle au texte dans le HTML : on le separe */
         var kn = k ? $('.kn', k) : null;
         if (kn && kn.textContent) nom = nom.replace(kn.textContent, kn.textContent + ' \u00b7 ');

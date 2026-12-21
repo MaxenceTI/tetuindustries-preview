@@ -204,12 +204,20 @@
     return mqDesktop.matches ? 90 : 76;
   }
 
+  /* une section compte sur son padding haut pour passer sous l en-tête ; quand ce padding est plus petit
+     que l en-tête (composeur de l offre à 390 px), on ajoute la différence */
+  function anchorOffset(el) {
+    if (el.id === 'main') return 0;
+    if (!el.matches('section')) return headerOffset();
+    return Math.max(0, headerOffset() - parseFloat(w.getComputedStyle(el).paddingTop) + 8);
+  }
+
   function scrollToEl(el, immediate) {
     if (!el) return;
     if (TI.lenis) {
-      TI.lenis.scrollTo(el, { offset: el.id === 'main' ? 0 : -headerOffset() + (el.matches('section') ? headerOffset() : 0), duration: immediate ? 0 : 1.4, immediate: !!immediate, force: true });
+      TI.lenis.scrollTo(el, { offset: -anchorOffset(el), duration: immediate ? 0 : 1.4, immediate: !!immediate, force: true });
     } else {
-      var y = el.getBoundingClientRect().top + (w.scrollY || w.pageYOffset) - (el.matches('section') ? 0 : headerOffset());
+      var y = el.getBoundingClientRect().top + (w.scrollY || w.pageYOffset) - anchorOffset(el);
       w.scrollTo({ top: y, behavior: immediate || TI.reduce ? 'auto' : 'smooth' });
     }
     if (!el.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName)) {
