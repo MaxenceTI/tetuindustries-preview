@@ -12,7 +12,7 @@
     return;
   }
   document.title = p.name + ' · ' + p.kind + ' | Ondée';
-  var md = $('meta[name="description"]'); if (md) md.setAttribute('content', p.name + ' : ' + p.tagline);
+  var md = $('meta[name="description"]'); if (md) md.setAttribute('content', p.name + '\u00a0: ' + p.tagline.charAt(0).toLowerCase() + p.tagline.slice(1));
 
   var state = { variant: p.variants[0].id, sub: false, qty: 1 };
 
@@ -63,11 +63,11 @@
         '<section class="gal" aria-label="Galerie d’images">' +
           '<div class="gal__blob" aria-hidden="true"><svg viewBox="0 0 200 200"><path class="blob-path" d="M40 110c-12-46 22-82 64-84s76 24 72 66-36 76-76 76-48-12-60-58z"/></svg></div>' +
           '<div class="gal__frame"><div class="gal__track" tabindex="0" aria-label="Images du produit, faire défiler horizontalement">' +
-            sl.map(function (s, i) { return '<div class="gal__slide" role="group" aria-roledescription="image" aria-label="' + (i + 1) + ' sur ' + sl.length + ' : ' + s.label + '">' + s.html + '</div>'; }).join('') +
+            sl.map(function (s, i) { return '<div class="gal__slide" role="group" aria-roledescription="image" aria-label="' + (i + 1) + ' sur ' + sl.length + '\u00a0: ' + s.label + '">' + s.html + '</div>'; }).join('') +
           '</div><span class="gal__count" aria-hidden="true"><span data-gal-i>1</span> / ' + sl.length + '</span></div>' +
           '<div class="gal__thumbs" role="tablist" aria-label="Choisir une image">' +
             sl.map(function (s, i) {
-              return '<button type="button" class="gal__thumb" role="tab" aria-selected="' + (i === 0) + '" aria-label="Image ' + (i + 1) + ' : ' + s.label + '" data-gal="' + i + '"><span class="gal__thumb-img">' + thumbInner(i) + '</span><span class="gal__thumb-l">' + s.label + '</span></button>';
+              return '<button type="button" class="gal__thumb" role="tab" aria-selected="' + (i === 0) + '" aria-label="Image ' + (i + 1) + '\u00a0: ' + s.label + '" data-gal="' + i + '"><span class="gal__thumb-img">' + thumbInner(i) + '</span><span class="gal__thumb-l">' + s.label + '</span></button>';
             }).join('') +
           '</div>' +
         '</section>' +
@@ -88,7 +88,7 @@
             (p.subscribable ?
               '<fieldset class="pgroup"><legend class="sr-only">Mode d’achat</legend>' +
                 '<label class="pcard"><input type="radio" name="mode" value="one" checked><span class="pcard__box"><span class="pcard__radio" aria-hidden="true"></span><span class="pcard__txt"><strong>Achat unique</strong><span>Livré une fois, sans engagement.</span></span><span class="pcard__price" data-one></span></span></label>' +
-                '<label class="pcard"><input type="radio" name="mode" value="sub"><span class="pcard__box"><span class="pcard__radio" aria-hidden="true"></span><span class="pcard__txt"><strong>Tous les 2 mois <span class="tag tag--sage">−10' + NN + '%</span></strong><span>Pause ou arrêt en un clic. Renvoyez le flacon vide avec la suivante.</span></span><span class="pcard__price" data-sub></span></span></label>' +
+                '<label class="pcard"><input type="radio" name="mode" value="sub"><span class="pcard__box"><span class="pcard__radio" aria-hidden="true"></span><span class="pcard__txt"><strong>Tous les 2 mois <span class="tag tag--sage">−10' + NN + '%</span></strong><span>Pause ou arrêt en un clic. Renvoyez le flacon vide avec la livraison suivante.</span></span><span class="pcard__price" data-sub></span></span></label>' +
               '</fieldset>' : '') +
             '<div class="buy__row">' +
               '<div class="qty" role="group" aria-label="Quantité"><button type="button" data-step="-1" aria-label="Diminuer la quantité">' + I.minus + '</button><input type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Quantité" data-qty-input><button type="button" data-step="1" aria-label="Augmenter la quantité">' + I.plus + '</button></div>' +
@@ -105,7 +105,7 @@
             accordion('bienfaits', 'Bienfaits', '<ul class="ticks">' + p.benefits.map(function (b) { return '<li>' + I.check + '<span>' + b + '</span></li>'; }).join('') + '</ul>', true) +
             accordion('ingredients', 'Ingrédients', '<p class="inci">' + p.inci + '</p><p class="muted small">Ingrédients clés en gras. ' + (p.natural !== '' ? p.natural + ' du total est d’origine naturelle. ' : '') + 'Liste susceptible d’évoluer\u202f: référez-vous à l’emballage.</p>') +
             accordion('utilisation', 'Utilisation', '<p>' + p.usage + '</p>') +
-            accordion('livraison', 'Livraison & retours', '<p><strong>Livraison</strong> : expédié depuis Crest (Drôme) sous 24 h ouvrées. Colissimo 4,90' + NN + '€, offert dès 60' + NN + '€.</p><p><strong>Retours</strong> : 30 jours pour changer d’avis, même si le flacon est entamé. Étiquette retour fournie.</p><p><strong>Consigne</strong> : 2' + NN + '€ remboursés par flacon renvoyé vide, lavé et rempli à nouveau à l’atelier.</p>') +
+            accordion('livraison', 'Livraison & retours', '<p><strong>Livraison</strong>\u00a0: expédié depuis Crest (Drôme) sous 24 h ouvrées. Colissimo 4,90' + NN + '€, offert dès 60' + NN + '€.</p><p><strong>Retours</strong>\u00a0: 30 jours pour changer d’avis, même si le flacon est entamé. Étiquette retour fournie.</p><p><strong>Consigne</strong>\u00a0: 2' + NN + '€ remboursés par flacon renvoyé vide, lavé et rempli à nouveau à l’atelier.</p>') +
           '</div>' +
         '</section>' +
       '</div>' +
@@ -177,11 +177,11 @@
   });
   function addToCart(btn) {
     btn.classList.add('is-loading'); btn.setAttribute('aria-busy', 'true');
-    setTimeout(function () {
+    O.envol($('.gal__slide img'), function () {
       btn.classList.remove('is-loading'); btn.removeAttribute('aria-busy');
       O.Cart.add(p.handle, state.variant, state.qty, { sub: state.sub });
       O.Drawer.open(btn);
-    }, O.reduceMotion.matches ? 0 : 420);
+    });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); addToCart($('[data-atc]')); });
   stickyBtn.addEventListener('click', function () { addToCart(stickyBtn); });

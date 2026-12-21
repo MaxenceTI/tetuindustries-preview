@@ -12,6 +12,23 @@
     Y.initQuick(feat); Y.observeReveals(feat);
   }
 
+  /* Gravure : l'exemple s'écrit lettre à lettre à l'arrivée, puis l'anneau suit la saisie */
+  var bIn = $('#burin-in'), bT = $('#burin-t');
+  if (bIn && bT) {
+    var EX = bT.textContent, ecrit = null;
+    bIn.addEventListener('input', function () { clearInterval(ecrit); bT.textContent = bIn.value || EX; });
+    if (!Y.reduce.matches && 'IntersectionObserver' in window) {
+      var ioB = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        ioB.disconnect();
+        if (bIn.value) return;
+        var n = 0; bT.textContent = '';
+        ecrit = setInterval(function () { n++; bT.textContent = EX.slice(0, n); if (n >= EX.length) clearInterval(ecrit); }, 80);
+      }, { threshold: .6 });
+      ioB.observe(bT.closest('svg'));
+    }
+  }
+
   /* Shop the look : hotspots */
   var look = $('.look');
   if (look) {

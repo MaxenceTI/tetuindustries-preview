@@ -98,7 +98,7 @@ window.NV = (function () {
       id: 'aplomb', code: 'CH-070', nom: 'Aplomb 70', famille: 'chaussures', cats: ['ski'], niveaux: [1, 2],
       prixJ: 14, caution: 150, stock: 18, tendu: .9, tailles: pointures(35, 47),
       accroche: 'Une coque large et un flex souple : on tient la journée sans y penser.',
-      texte: 'Le chausson est thermoformé et le collier s’ouvre en grand, ce qui change tout quand on enfile des chaussures de ski pour la troisième fois de sa vie. Flex 70 : assez ferme pour transmettre, assez souple pour fléchir les genoux.',
+      texte: 'Le chausson est thermoformable et le collier s’ouvre en grand, ce qui change tout quand on enfile des chaussures de ski pour la troisième fois de sa vie. Flex 70 : assez ferme pour transmettre, assez souple pour fléchir les genoux.',
       detail: [['Flex', '70'], ['Largeur de coque', '102 mm'], ['Boucles', '4 micrométriques'], ['Chausson', 'Thermoformable']],
       fourni: ['Chaussons séchés et désinfectés après chaque retour', 'Réglage du serrage au comptoir', 'Échange de pointure gratuit pendant le séjour'],
       saisons: 1, usure: 'Deuxième hiver, semelles et crochets vérifiés.',
@@ -128,8 +128,8 @@ window.NV = (function () {
       id: 'dome', code: 'CA-001', nom: 'Dôme', famille: 'casque', cats: ['ski', 'rando'], niveaux: [1, 3],
       prixJ: 7, caution: 60, stock: 20, tendu: .85, tailles: [{ v: 54, l: 'S, 54 à 56 cm' }, { v: 57, l: 'M, 56 à 59 cm' }, { v: 60, l: 'L, 59 à 62 cm' }],
       accroche: 'Coque ventilée, molette à l’arrière, masque fourni avec.',
-      texte: 'Un casque se règle en deux secondes et se prête mal : nous le désinfectons entre chaque location et nous changeons la mousse chaque saison. Le masque à écran photochromique part avec, sans supplément.',
-      detail: [['Coque', 'Injectée, ventilation réglable'], ['Réglage', 'Molette occipitale'], ['Masque fourni', 'Écran photochromique'], ['Norme', 'Contrôlé à chaque retour']],
+      texte: 'Un casque se règle en deux secondes et se prête mal : nous le désinfectons après chaque location et nous changeons la mousse chaque saison. Le masque à écran photochromique part avec, sans supplément.',
+      detail: [['Coque', 'Injectée, ventilation réglable'], ['Réglage', 'Molette occipitale'], ['Masque fourni', 'Écran photochromique'], ['Contrôle', 'À chaque retour']],
       fourni: ['Masque à écran photochromique', 'Mousses désinfectées après chaque retour', 'Mousses intérieures changées chaque saison'],
       saisons: 0, usure: 'Premier hiver, coque sans impact.',
       conseil: { tete: true }
@@ -180,7 +180,7 @@ window.NV = (function () {
       tailles: [{ v: 22, l: 'Modèle 22, jusqu’à 1,65 m' }, { v: 25, l: 'Modèle 25, de 1,65 à 1,85 m' }, { v: 28, l: 'Modèle 28, au-delà de 1,85 m' }],
       accroche: 'Cale de montée, fixation à une sangle, crampon acier.',
       texte: 'On entre dedans avec des chaussures de randonnée et on serre une seule sangle, même avec des moufles. La cale de montée se relève du bout du bâton : dans une pente raide, elle économise les mollets.',
-      detail: [['Tamis', 'Composite, 25 pouces'], ['Fixation', 'Sangle unique à cliquet'], ['Crampon', 'Acier inoxydable, 8 dents'], ['Cale de montée', 'Deux hauteurs']],
+      detail: [['Tamis', 'Composite, 22, 25 ou 28 pouces'], ['Fixation', 'Sangle unique à cliquet'], ['Crampon', 'Acier inoxydable, 8 dents'], ['Cale de montée', 'Deux hauteurs']],
       fourni: ['Housse de transport', 'Réglage de la fixation à votre chaussure'],
       saisons: 1, usure: 'Deuxième hiver, sangles et crampons contrôlés.',
       conseil: { stature: true }
@@ -189,7 +189,7 @@ window.NV = (function () {
       id: 'sente', code: 'BM-130', nom: 'Sente', famille: 'batons', cats: ['raquettes', 'rando'], niveaux: [1, 3],
       prixJ: 5, caution: 40, stock: 20, tendu: .82, tailles: cm([105, 110, 115, 120, 125, 130]),
       accroche: 'Télescopiques, grande rondelle, poignée longue pour les traversées.',
-      texte: 'Deux brins qui se rallongent de vingt centimètres : court en montée, long en descente, et on change au milieu du sentier sans enlever les gants. La grande rondelle empêche le bâton de s’enfoncer jusqu’au coude.',
+      texte: 'Deux brins qui se rallongent de vingt-cinq centimètres : court en montée, long en descente, et on change au milieu du sentier sans enlever les gants. La grande rondelle empêche le bâton de s’enfoncer jusqu’au coude.',
       detail: [['Tube', 'Aluminium, 2 brins'], ['Réglage', 'De 105 à 130 cm'], ['Rondelle', 'Neige profonde, 100 mm'], ['Poignée', 'Liège, prolongée en mousse']],
       fourni: ['Rondelles neige profonde montées', 'Serrages vérifiés au comptoir'],
       saisons: 2, usure: 'Troisième hiver, serrages et pointes remplacés.',
@@ -248,7 +248,7 @@ window.NV = (function () {
     return [
       { id: 'we', nom: 'Ce week-end', debut: sam, fin: plus(sam, 1), aide: 'Samedi et dimanche' },
       { id: 'semaine', nom: 'Une semaine', debut: sam, fin: plus(sam, 6), aide: 'Du samedi au vendredi' },
-      { id: 'fevrier', nom: 'Vacances de février', debut: samFev, fin: plus(samFev, 7), aide: 'Samedi au samedi, 8 jours' }
+      { id: 'fevrier', nom: 'Vacances de février', debut: samFev, fin: plus(samFev, 7), aide: 'Du samedi au samedi, 8 jours' }
     ];
   }
   function sejourParDefaut() { var r = raccourcis()[0]; return { debut: iso(r.debut), fin: iso(r.fin) }; }

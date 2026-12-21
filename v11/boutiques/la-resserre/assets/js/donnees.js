@@ -104,7 +104,7 @@ window.LR = (function () {
         { d: 'piqure', ou: 'Tain, bord inférieur et angle haut droit', txt: 'Le tain est piqué sur une bande de trois centimètres en bas, et par petites taches en haut à droite. C’est ce qui fait qu’il a cent vingt ans. Si vous voulez un miroir net, celui-ci n’est pas pour vous.' },
         { d: 'manque', ou: 'Moulure, côté droit', txt: 'Un petit manque de stuc, long de deux centimètres, sur la moulure extérieure. Nous ne l’avons pas refait : un remplissage se verrait davantage.' }
       ],
-      note: 'Se pose aussi bien contre un mur, posé au sol, qu’accroché.'
+      note: 'Aussi beau posé au sol contre un mur qu’accroché.'
     },
     {
       id: 'service-faience', lot: '118', nom: 'Service de table en faïence, filet vert, 22 pièces', type: 'vaisselle',
@@ -146,7 +146,7 @@ window.LR = (function () {
       histoire2: 'Nous l’avons seulement nettoyée et huilée. Poncer aurait effacé son histoire, et ce n’est pas ce qu’on nous demande pour une table comme celle-ci.',
       repare: ['Nettoyée à la brosse douce, huilée à l’huile de lin', 'Deux chevilles de plateau refaites en chêne', 'Pieds mis de niveau, aucune cale nécessaire'],
       defauts: [
-        { d: 'aureole', ou: 'Plateau, au tiers droit', txt: 'Deux marques sombres de casserole posée brûlante, de la taille d’une soucoupe. Conservées telles quelles.' },
+        { d: 'aureole', ou: 'Plateau, au tiers droit', txt: 'Deux auréoles sombres laissées par une casserole posée brûlante, de la taille d’une soucoupe. Conservées telles quelles.' },
         { d: 'usure', ou: 'Entretoise basse', txt: 'Creusée d’un bon centimètre au milieu, par les semelles. C’est le plus beau défaut de la table.' }
       ],
       note: 'Huit convives, dix en serrant.'
@@ -281,12 +281,15 @@ window.LR = (function () {
     return d;
   }
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-  function dateCourte(d) { return d.getDate() + ' ' + MOIS[d.getMonth()]; }
+  var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  function num(d) { return d.getDate() === 1 ? '1er' : String(d.getDate()); }
+  function dateCourte(d) { return num(d) + ' ' + MOIS[d.getMonth()]; }
+  function dateLongue(d) { return JOURS[d.getDay()] + ' ' + dateCourte(d); }
   function arrivees() { var n = 0; LOTS.forEach(function (l) { if (l.neuf) n++; }); return n; }
 
   return {
     RESERVE: RESERVE, PIECES: PIECES, EPOQUES: EPOQUES, BUDGETS: BUDGETS, ETATS: ETATS, PORTS: PORTS, LOTS: LOTS,
     lot: lot, de: de, euros: euros, cm: cm, numero: numero, volume: volume, port: port, budget: budget, liste: liste,
-    jeudi: jeudi, dateCourte: dateCourte, arrivees: arrivees
+    jeudi: jeudi, dateCourte: dateCourte, dateLongue: dateLongue, arrivees: arrivees
   };
 })();

@@ -55,6 +55,42 @@
     var port = (sous === 0 || sous >= C.FRANCO) ? 0 : C.PORT;
     return { sous: sous, economie: C.arrondi(base - sous), port: port, total: C.arrondi(sous + port), nb: l.length };
   }
+  /* Départ de l'entrepôt : sous 24 h ouvrées, donc au plus tard le prochain jour ouvré. */
+  var FERIES = ['1-1', '5-1', '5-8', '7-14', '8-15', '11-1', '11-11', '12-25'];
+  function ouvre(d) { return d.getDay() > 0 && d.getDay() < 6 && FERIES.indexOf((d.getMonth() + 1) + '-' + d.getDate()) < 0; }
+  function departHtml() {
+    var d = new Date(); d.setHours(12, 0, 0, 0);
+    do { d.setDate(d.getDate() + 1); } while (!ouvre(d));
+    var j = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er ');
+    return '<p class="tiroir__depart">' + D.picto('camion') + '<span>Départ de l’entrepôt au plus tard le <b>' + j + '</b>, sous 24 h ouvrées.</span></p>';
+  }
+  /* Une seule suggestion : le premier complément du dernier article ajouté qui n'est pas déjà au panier. */
+  function suggestionHtml(l) {
+    var pris = l.map(function (x) { return x.m.id; }), dernier = l[l.length - 1].m, m = null;
+    (dernier.complements || []).some(function (id) { if (pris.indexOf(id) < 0) { m = C.modele(id); return true; } return false; });
+    if (!m) return '';
+    var f = D.vedette(m), q = m.paliers[0];
+    return '<div class="propose"><p class="propose__t">Souvent commandé avec</p><div class="propose__l">' +
+      '<div class="ligne__v">' + D.produit(m, f, { w: 152, h: 124, px: 8, py: 8 }) + '</div>' +
+      '<p><a href="' + C.lien(f) + '">' + esc(m.court) + '</a><small>' + f.ref + ' · ' + esc(f.label) + '</small></p>' +
+      '<button type="button" class="btn btn--petit" data-monter="' + f.ref + '" data-q="' + q + '">Ajouter ' + C.nombre(q) + '<span class="sr"> ' + esc(m.court) + '</span></button></div></div>';
+  }
+  /* Le dessin file vers le panier avant l'ouverture du tiroir (rien ne bouge en mouvement réduit). */
+  var calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function envol(source, fin) {
+    var cible = $$('[data-panier-ouvrir]').filter(function (b) { return b.offsetParent !== null; })[0];
+    if (calme || !source || !cible || !source.animate) { fin(); return; }
+    var a = source.getBoundingClientRect(), b = cible.getBoundingClientRect();
+    if (!a.width || a.bottom < 0 || a.top > window.innerHeight) { fin(); return; }
+    var v = source.cloneNode(true);
+    v.setAttribute('aria-hidden', 'true'); v.removeAttribute('role'); v.removeAttribute('aria-label');
+    v.setAttribute('class', 'dessin envol');
+    v.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
+    document.body.appendChild(v);
+    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    v.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + Math.min(.3, 60 / a.width) + ')', opacity: .4 }],
+      { duration: 460, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = function () { document.body.removeChild(v); fin(); };
+  }
   function ajouter(ref, qte, silencieux) {
     var f = C.format(ref); if (!f || qte <= 0) return;
     panier[ref] = auLot(f, (panier[ref] || 0) + qte);
@@ -146,7 +182,7 @@
       fr.hidden = false; pi.hidden = false;
       fr.className = 'franco' + (t.sous >= C.FRANCO ? ' est-atteint' : '');
       fr.innerHTML = francoHtml(t.sous);
-      li.innerHTML = l.map(ligneHtml).join('');
+      li.innerHTML = l.map(ligneHtml).join('') + departHtml() + suggestionHtml(l);
       pi.innerHTML = '<dl class="totaux">' +
         '<div><dt>Sous-total, prix pro</dt><dd>' + C.euro(t.sous) + '</dd></div>' +
         (t.economie > 0 ? '<div class="est-gain"><dt>Dont économie par quantité</dt><dd>-' + C.euro(t.economie) + '</dd></div>' : '') +
@@ -388,7 +424,7 @@
 
   window.Boutique = {
     $: $, $$: $$, esc: esc, ico: ico, auLot: auLot, qteHtml: qteHtml, colisage: colisage, carte: carte,
-    paliersHtml: paliersHtml, pouce: pouce, ajouter: ajouter, lignes: lignes, totaux: totaux, francoHtml: francoHtml, ouvrirPanier: ouvrirPanier, recommander: recommander,
+    paliersHtml: paliersHtml, pouce: pouce, ajouter: ajouter, envol: envol, lignes: lignes, totaux: totaux, francoHtml: francoHtml, ouvrirPanier: ouvrirPanier, recommander: recommander,
     ouvrirDevis: ouvrirDevis, ouvrirEchantillons: ouvrirEchantillons, annoncer: annoncer, surChangement: surChangement,
     panier: function () { return panier; }
   };

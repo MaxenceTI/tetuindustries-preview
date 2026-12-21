@@ -287,7 +287,8 @@
     lignes.forEach(function (l, i) { (par[l.qui] = par[l.qui] || []).push({ l: l, i: i }); });
     h = '<p class="tiroir__periode">' + NV.picto('calendrier') + '<span><b>' + NV.plage(s.debut, s.fin) + '</b>'
       + NV.jours(s.n) + ', ' + NV.palier(s.n).nom.toLowerCase() + '</span>'
-      + '<a class="lien lien--petit" href="reserver.html">Changer</a></p>';
+      + '<a class="lien lien--petit" href="reserver.html">Changer</a></p>'
+      + '<p class="tiroir__pret">' + NV.picto(options.mode === 'livraison' ? 'camion' : 'atelier') + '<span>' + pret(s) + '</span></p>';
     Object.keys(par).sort().forEach(function (k) {
       var qui = +k;
       h += '<section class="tiroir__qui">';
@@ -306,10 +307,15 @@
       });
       h += '</ul></section>';
     });
-    corps.innerHTML = h;
+    corps.innerHTML = h + suggestion(s);
     pied.hidden = false;
     var eco = c.plein - c.sous;
-    pied.innerHTML = (eco > 0.5 ? '<p class="gain">' + NV.picto('coche') + 'Le barème dégressif vous fait gagner ' + NV.euros(eco) + ' sur le tarif journée.</p>' : '')
+    var seuil = NV.LIVRAISON.seuil, manque = Math.round((seuil - c.sous) * 100) / 100;
+    pied.innerHTML = '<div class="seuil"><p>' + (manque > 0
+        ? '<span>Plus que <b>' + NV.euros(manque) + '</b> pour la livraison offerte à votre hébergement.</span>'
+        : NV.picto('coche') + '<span>Livraison à l’hébergement offerte.</span>') + '</p>'
+      + '<span class="seuil__j" aria-hidden="true"><span style="transform:scaleX(' + Math.min(1, c.sous / seuil).toFixed(3) + ')"></span></span></div>'
+      + (eco > 0.5 ? '<p class="gain">' + NV.picto('coche') + 'Le barème dégressif vous fait gagner ' + NV.euros(eco) + ' sur le tarif journée.</p>' : '')
       + '<dl class="comptes"><div><dt>Location, ' + NV.jours(s.n) + '</dt><dd>' + NV.euros(c.sous) + '</dd></div>'
       + (c.assurance ? '<div><dt>' + NV.ASSURANCE.nom + '</dt><dd>' + NV.euros(c.assurance) + '</dd></div>' : '')
       + '<div><dt>' + (options.mode === 'livraison' ? 'Livraison à l’hébergement' : 'Retrait à l’atelier') + '</dt><dd>'
@@ -321,10 +327,59 @@
       + '<a class="lien lien--centre" href="reserver.html">Modifier les dates, le groupe ou le matériel</a>';
   }
 
+  /* Jour d'un créneau : l'atelier ferme le dimanche, la veille d'un lundi devient le samedi. */
+  NV.jourCreneau = function (debut, quand) { return NV.plus(debut, quand < 0 && debut.getDay() === 1 ? quand - 1 : quand); };
+  /* Le jour où le matériel est prêt : la veille au soir, sans journée en plus. */
+  function pret(s) {
+    var veille = NV.jourCreneau(s.debut, -1), soir = NV.ecart(NV.aujourdhui(), veille) >= 0, j = soir ? veille : s.debut;
+    if (options.mode === 'livraison') return 'Livré à votre hébergement <b>' + NV.dateLongue(j) + '</b>' + (soir ? ', entre 17' + NV.ESP + 'h et 21' + NV.ESP + 'h.' : ', entre 7' + NV.ESP + 'h et 9' + NV.ESP + 'h.');
+    return 'Prêt à l’atelier <b>' + NV.dateLongue(j) + '</b>' + (soir ? ' dès 17' + NV.ESP + 'h, sans journée en plus.' : ' dès 7' + NV.ESP + 'h.');
+  }
+
+  /* Une seule suggestion : ce qui manque au pack de l'activité réservée. */
+  var COMPLETE = { ski: ['aplomb', 'aiguille', 'dome', 'arolle'], rando: ['trilogie', 'cheminee', 'sente', 'vire'], raquettes: ['sente', 'combe', 'empreinte'] };
+  function suggestion(s) {
+    var pris = {}, act = 'ski', i, c, a = null, liste;
+    lignes.forEach(function (l) { var x = NV.art(l.id); pris[x.famille] = 1; act = x.cats[0]; });
+    liste = COMPLETE[act] || COMPLETE.ski;
+    for (i = 0; i < liste.length && !a; i++) { c = NV.art(liste[i]); if (!pris[c.famille] && NV.etatDispo(c, s).rang !== 'complet') a = c; }
+    if (!a) return '';
+    return '<section class="propose" aria-labelledby="propose-t"><h3 id="propose-t">' + NV.picto('plus') + 'Ce qui part avec</h3>'
+      + '<div class="propose__l"><span class="ligne__vis" aria-hidden="true">' + NV.dessin(a.id) + '</span>'
+      + '<p><a class="ligne__nom" href="produit.html?a=' + a.id + '">' + a.nom + '</a><span class="ligne__var">' + NV.famille(a.famille).nom + ', ' + NV.euros(NV.prixArt(a, s.n)) + ' pour ' + NV.jours(s.n) + '</span></p>'
+      + '<button type="button" class="btn btn--trait btn--petit" data-proposer="' + a.id + '">Ajouter<span class="sr"> ' + a.nom + '</span></button></div></section>';
+  }
+
+  /* L'ajout se voit : le dessin file vers le bouton Réservation, le compteur saute, puis le tiroir s'ouvre. */
+  NV.envol = function (source, fin) {
+    var cible = $$('[data-ouvrir-fiche]').filter(function (b) { return b.offsetParent !== null; })[0];
+    fin = fin || function () {};
+    if (calme || !source || !cible || !source.animate) { fin(); return; }
+    var a = source.getBoundingClientRect(), b = cible.getBoundingClientRect();
+    if (!a.width || a.bottom < 0 || a.top > window.innerHeight) { fin(); return; }
+    var v = source.cloneNode(true), k = Math.min(.5, 64 / a.width);
+    v.removeAttribute('id'); v.setAttribute('aria-hidden', 'true');
+    v.setAttribute('class', 'envol');
+    v.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
+    document.body.appendChild(v);
+    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    v.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + (k * .4) + ')', opacity: .35 }],
+      { duration: 440, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = function () {
+      document.body.removeChild(v);
+      $$('[data-fiche-nombre]').forEach(function (n) { n.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); });
+      fin();
+    };
+  };
+
   function surClic(e) {
     var b = e.target.closest ? e.target.closest('button') : null;
     if (!b) return;
     if (b.hasAttribute('data-fermer-fiche')) { fermer(); return; }
+    if (b.hasAttribute('data-proposer')) {
+      var pa = NV.art(b.getAttribute('data-proposer')), qui = lignes.length ? lignes[0].qui : -1, ct = NV.conseilTaille(pa, groupe[qui >= 0 ? qui : 0]);
+      NV.panier.ajouter(pa.id, ct.taille ? ct.taille.v : 0, qui);
+      tiroir.focus(); NV.dire(pa.nom + ' ajouté à la réservation.'); return;
+    }
     if (b.hasAttribute('data-retirer')) { NV.panier.retirer(+b.getAttribute('data-retirer')); tiroir.focus(); NV.dire('Retiré de la réservation.'); return; }
     if (b.hasAttribute('data-valider')) { var no = $('[data-note]', tiroir); no.hidden = false; no.setAttribute('role', 'status'); }
   }

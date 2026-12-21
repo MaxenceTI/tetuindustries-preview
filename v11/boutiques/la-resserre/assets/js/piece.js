@@ -14,7 +14,6 @@
     $('#fil-nom').textContent = 'Lot ' + l.lot;
     $('#p-lot').innerHTML = 'Lot <b>' + l.lot + '</b>';
     $('#p-coin').textContent = ep.nom;
-    $('#p-dessin').innerHTML = LR.visuel(l, { titre: l.nom + ', photographié dans l’atelier', sizes: '(max-width: 900px) 92vw, 46vw', urgent: true });
     $('#p-nom').textContent = l.nom;
     $('#p-accroche').textContent = l.accroche;
     $('#p-prix').innerHTML = LR.euros(l.prix);
@@ -53,6 +52,31 @@
         + '<div><h3>Aucun défaut à signaler</h3><p>C’est rare, et nous ne l’écrivons que lorsque c’est vrai. La pièce a sa patine, rien de plus.</p></div></div>';
       $('#p-vignettes').innerHTML = '<p class="cote">' + LR.picto('coche') + ' Aucun défaut relevé sur ce lot.</p>';
     }
+
+    /* ---------- Les vues : la photo, un détail, l'échelle, le défaut dessiné ----------
+       Une seule photo par pièce : le détail est la même photo agrandie, l'échelle et le défaut sont des dessins. */
+    var photo = function (cl) { return LR.visuel(l, { titre: l.nom + ', photo prise à l’atelier', sizes: '(max-width: 900px) 92vw, 46vw', urgent: true }).replace('class="piece-photo"', 'class="piece-photo' + (cl ? ' ' + cl : '') + '"'); };
+    var d0 = l.defauts[0];
+    var VUES = [
+      { id: 'photo', n: 'Photo', h: function () { return photo(); }, leg: 'Photo de la pièce, prise à l’atelier.' },
+      { id: 'detail', n: 'Détail', h: function () { return '<div class="vue__zoom">' + photo() + '</div>'; }, leg: 'Vue de détail : la même photo, agrandie deux fois.' },
+      { id: 'echelle', n: 'À l’échelle', h: function () { return '<div class="vue__dessin">' + LR.gabarit(l) + '</div>'; }, leg: 'À l’échelle : gabarit dessiné à côté d’une silhouette de 1,70 m.' }
+    ];
+    if (d0) VUES.push({ id: 'defaut', n: NOMS[d0.d] || 'Défaut', h: function () { return '<div class="vue__dessin vue__dessin--loupe">' + LR.defaut(d0.d) + '</div>'; }, leg: 'Défaut dessiné de près : ' + d0.ou.charAt(0).toLowerCase() + d0.ou.slice(1) + '.' });
+    function vueChoisie(id) {
+      var v = VUES.filter(function (x) { return x.id === id; })[0];
+      $('#p-dessin').innerHTML = v.h();
+      $('#p-vue-leg').textContent = v.leg;
+      $$('#p-vues button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-vue') === id ? 'true' : 'false'); });
+    }
+    $('#p-vues').innerHTML = VUES.map(function (v) {
+      var ico = v.id === 'photo' ? '<span class="vues__ico vues__ico--photo" style="background-image:url(assets/img/' + l.id + '-480.webp)"></span>'
+        : v.id === 'detail' ? '<span class="vues__ico vues__ico--photo vues__ico--zoom" style="background-image:url(assets/img/' + l.id + '-480.webp)"></span>'
+        : '<span class="vues__ico">' + LR.picto(v.id === 'echelle' ? 'regle' : 'loupe') + '</span>';
+      return '<button type="button" data-vue="' + v.id + '" aria-pressed="false">' + ico + '<span>' + v.n + '</span></button>';
+    }).join('');
+    $('#p-vues').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) vueChoisie(b.getAttribute('data-vue')); });
+    vueChoisie('photo');
 
     /* ---------- Le gabarit et les cotes ---------- */
     $('#p-gabarit').innerHTML = LR.gabarit(l);
@@ -168,7 +192,7 @@
     zone.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || b.type === 'submit') return;
       if (b.hasAttribute('data-reserver')) {
-        if (LR.panier.reserver(l.id)) { LR.dire('Le lot ' + l.lot + ' est à vous pendant ' + LR.RESERVE.minutes + ' minutes.'); LR.panier.ouvrir(); }
+        if (LR.panier.reserver(l.id)) { LR.dire('Le lot ' + l.lot + ' est à vous pendant ' + LR.RESERVE.minutes + ' minutes.'); LR.envol($('#p-dessin img') || $('#p-dessin svg'), LR.panier.ouvrir); }
         return;
       }
       if (b.hasAttribute('data-prolonger')) { LR.panier.prolonger(l.id); LR.dire('Réservation prolongée de ' + LR.RESERVE.prolonge + ' minutes. C’est la seule fois.'); return; }

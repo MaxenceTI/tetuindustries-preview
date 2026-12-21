@@ -42,11 +42,36 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var champ = $('#qte'), vUnit = $('[data-unit]', achat), vTotal = $('[data-total]', achat), dernier = null;
 
-  function dessiner() {
-    $('[data-dessin]').innerHTML = D.produit(m, f, {
-      w: 560, h: 420, commun: true, fondu: true, detail: true, cotes: m.boite, px: m.boite ? 84 : 44, py: m.boite ? 46 : 40,
-      titre: m.nom + ', ' + f.label
+  /* Trois vues du même dessin : le format coté, un détail agrandi, et, pour les boîtes,
+     le plus grand objet de référence qui y entre (dessins, légendés comme tels). */
+  var vue = 'format', vuesZ = document.createElement('div');
+  vuesZ.className = 'vues'; vuesZ.setAttribute('role', 'group'); vuesZ.setAttribute('aria-label', 'Vues du dessin');
+  $('.fiche__planche').insertAdjacentElement('afterend', vuesZ);
+  function objetPour() {
+    var ok = (B.OBJETS || []).filter(function (o) {
+      var a = o.d.map(function (v) { return v * 10 + 2 * +o.c; }).sort(function (x, y) { return y - x; }), b = f.dims.slice().sort(function (x, y) { return y - x; });
+      return a[0] <= b[0] && a[1] <= b[1] && a[2] <= b[2];
     });
+    return ok.sort(function (x, y) { return y.d[0] * y.d[1] * y.d[2] - x.d[0] * x.d[1] * x.d[2]; })[0];
+  }
+  function dessiner() {
+    var obj = m.boite && f.dims && f.dims.length === 3 ? objetPour() : null, h;
+    if (vue === 'objet' && !obj) vue = 'format';
+    var VUES = [['format', 'Le format'], ['detail', 'Détail']].concat(obj ? [['objet', 'Avec un objet']] : []);
+    if (vue === 'objet') {
+      var od = obj.d.map(function (v) { return v * 10; }).sort(function (x, y) { return y - x; }), bd = f.dims.map(function (v, i) { return { v: v, i: i }; }).sort(function (x, y) { return y.v - x.v; }), pos = [0, 0, 0];
+      bd.forEach(function (x, k) { pos[x.i] = od[k]; });
+      h = D.schema(f.dims, pos, { titre: obj.nom + ' dans une boîte de ' + f.dims.join(' × ') + ' mm' });
+    } else {
+      h = D.produit(m, f, {
+        w: 560, h: 420, commun: true, fondu: true, detail: true, cotes: m.boite, px: m.boite ? 84 : 44, py: m.boite ? 46 : 40,
+        titre: m.nom + ', ' + f.label
+      });
+      if (vue === 'detail') h = h.replace('viewBox="0 0 560 420"', 'viewBox="140 70 280 210"').replace('class="dessin', 'class="dessin dessin--zoom');
+    }
+    $('[data-dessin]').innerHTML = h;
+    vuesZ.innerHTML = VUES.map(function (v) { return '<button type="button" class="puce" data-vue="' + v[0] + '" aria-pressed="' + (v[0] === vue) + '">' + v[1] + '</button>'; }).join('')
+      + '<p class="vues__leg">' + (vue === 'detail' ? 'Vue de détail : le même dessin, agrandi deux fois.' : vue === 'objet' ? 'À l’échelle : ' + obj.nom.toLowerCase() + ' (' + obj.d.map(function (v) { return v * 10; }).join(' × ') + ' mm) dans ce format.' : 'Dessin coté du format choisi.') + '</p>';
     $('[data-coin]').textContent = f.ref;
     $('[data-coin-d]').textContent = m.boite ? 'Proportions réelles, cotes intérieures en mm' : 'Proportions réelles';
     $('[data-cartouche]').innerHTML = '<b>' + m.court + '</b> · ' + f.label + (f.note ? ' · ' + f.note : '');
@@ -82,7 +107,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ? '<b>' + C.nombre(n) + ' paquet' + (n > 1 ? 's' : '') + ' de ' + f.lot + '</b><br>Vendu par paquets de ' + f.lot + ' ' + m.unite[1]
       : '<b>' + C.nombre(qte) + ' ' + C.unite(m, qte) + '</b><br>Vendu à l’unité';
     bd.hidden = !(qte >= seuil || p.total >= C.SEUIL_DEVIS);
-    $('[data-devis-t]', achat).textContent = qte >= seuil ? 'Plus de ' + C.nombre(seuil) + ' ' + m.unite[1] + ' ?' : 'Plus de ' + C.euro(C.SEUIL_DEVIS) + ' sur une référence ?';
+    $('[data-devis-t]', achat).textContent = qte >= seuil ? 'Plus de ' + C.nombre(seuil) + ' ' + m.unite[1] + '\u00a0?' : 'Plus de ' + C.euro(C.SEUIL_DEVIS) + ' sur une référence ?';
     $('[data-ajouter]', achat).innerHTML = 'Ajouter au panier, ' + C.euro(p.total) + B.ico('fleche', 'ico--fl');
   }
   function choisir(ref, defile) {
@@ -95,6 +120,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (defile) { $('.fiche').scrollIntoView({ block: 'start' }); B.annoncer('Format ' + f.label + ' sélectionné.'); }
   }
 
+  vuesZ.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vue]');
+    if (!b) return;
+    vue = b.getAttribute('data-vue'); dessiner();
+    var n = $('[data-vue="' + vue + '"]', vuesZ); if (n) n.focus();
+  });
   achat.addEventListener('change', function (e) {
     if (e.target.name === 'format') { choisir(e.target.value); return; }
     if (e.target === champ) { qte = B.auLot(f, champ.value, f.lot); maj(true); }
@@ -108,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var b;
     if ((b = e.target.closest('[data-pas]'))) { qte = Math.max(f.lot, B.auLot(f, champ.value, f.lot) + (+b.getAttribute('data-pas')) * f.lot); maj(true); return; }
     if ((b = e.target.closest('[data-palier]'))) { qte = +b.getAttribute('data-palier'); maj(true); $('[data-palier="' + qte + '"]', achat).focus(); return; }
-    if (e.target.closest('[data-ajouter]')) { B.ajouter(f.ref, qte); return; }
+    if (e.target.closest('[data-ajouter]')) { B.ajouter(f.ref, qte, true); B.envol($('[data-dessin] svg'), function () { B.ouvrirPanier(); }); return; }
     if ((b = e.target.closest('[data-ech]'))) { B.ouvrirEchantillons(m.formats.map(function (x) { return x.ref; }), f.ref, b); return; }
     if ((b = e.target.closest('[data-dev]'))) { B.ouvrirDevis([{ ref: f.ref, qte: Math.max(qte, C.seuilDevis(f.ref)) }], b); }
   });

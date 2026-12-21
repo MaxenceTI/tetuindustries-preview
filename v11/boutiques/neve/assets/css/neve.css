@@ -35,7 +35,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --marge: clamp(18px, 4.2vw, 60px);
   --max: 1280px;
-  --bloc: clamp(68px, 8.4vw, 128px);
+  --bloc: clamp(64px, 7vw, 104px);
   --entete-h: 70px;
 }
 
@@ -199,7 +199,7 @@ b, strong { font-weight: 600; }
 .hero__carte { position: absolute; inset: -10% 0 -16% 10%; z-index: 0; pointer-events: none;
   background: url("../img/montagne-1280.webp") 50% 58% / cover no-repeat; }
 @media (min-width: 1100px) { .hero__carte { background-image: url("../img/montagne-1920.webp"); } }
-.hero__carte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, var(--neige) 10%, rgba(231, 237, 238, .9) 34%, rgba(231, 237, 238, .52) 64%, rgba(231, 237, 238, .36) 100%); }
+.hero__carte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, var(--neige) 10%, rgba(231, 237, 238, .88) 34%, rgba(231, 237, 238, .3) 62%, rgba(231, 237, 238, .1) 100%); }
 .hero__in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
 .hero__txt { display: grid; gap: 20px; justify-items: start; }
 .hero__chapo { font-size: clamp(1.04rem, 1.3vw, 1.22rem); max-width: 48ch; color: var(--ardoise-2); }
@@ -209,6 +209,15 @@ b, strong { font-weight: 600; }
 .hero__alt b { font: 500 1.2rem var(--titre); color: var(--ardoise); letter-spacing: -.02em; }
 
 /* Le simulateur court de l'accueil */
+/* La colonne de droite : le pack dessiné, puis le simulateur. */
+.hero__droite { display: grid; gap: 14px; width: 100%; max-width: 560px; }
+.hero__pack { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 5%; padding: 20px 7% 40px; border: 1px solid var(--filet-2);
+  background: linear-gradient(180deg, rgba(250, 252, 253, 0) 46%, rgba(250, 252, 253, .94) 82%), url("../img/montagne-800.webp") 50% 30% / cover no-repeat; }
+.hero__pack > span { display: block; aspect-ratio: 320 / 400; }
+.hero__pack figcaption { position: absolute; left: 14px; right: 14px; bottom: 11px; color: var(--ardoise-2); font-size: .66rem; }
+.js .hero__pack > span { opacity: 0; transform: translateY(14px); animation: pose .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
+.hero__pack > span:nth-child(2) { --i: 1; } .hero__pack > span:nth-child(3) { --i: 2; } .hero__pack > span:nth-child(4) { --i: 3; }
+@keyframes pose { to { opacity: 1; transform: none; } }
 .amorce { width: 100%; max-width: 560px; background: var(--page); border: 1px solid var(--filet-2); padding: 20px; display: grid; gap: 14px; }
 .amorce__t { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .amorce__t h2 { font-size: 1.3rem; }
@@ -223,6 +232,18 @@ b, strong { font-weight: 600; }
 .amorce__prix b { font: 500 2.1rem/1 var(--titre); letter-spacing: -.03em; }
 .amorce__prix span { font: 400 .82rem var(--mono); color: var(--ardoise-3); }
 .amorce__note { font-size: .9rem; color: var(--ardoise-2); min-height: 2.8em; }
+/* La piste du prix par jour */
+.piste svg { width: 100%; height: auto; overflow: visible; }
+.piste__neige { fill: var(--glacier-p); opacity: .7; }
+.piste__l { fill: none; stroke: var(--glacier); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.piste__j { font: 500 10px var(--mono); fill: var(--ardoise-3); text-anchor: middle; }
+.piste__pt { transition: transform .62s var(--ease); }
+.piste__pt circle { fill: var(--page); stroke: var(--glacier-2); stroke-width: 3; }
+.piste__leg { display: flex; justify-content: space-between; gap: 10px; margin-top: 2px; font: 400 .7rem var(--mono); color: var(--ardoise-3); }
+.js .piste__l { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .piste.est-vu .piste__l { animation: tracer .8s var(--ease) both; }
+.js .piste__pt { opacity: 0; }
+.js .piste.est-vu .piste__pt { opacity: 1; transition: transform .62s var(--ease), opacity .3s; }
 .amorce__note b { color: var(--glacier); }
 
 /* Le barème, en tableau */
@@ -312,6 +333,23 @@ b, strong { font-weight: 600; }
 .fiche__vis { position: sticky; top: calc(var(--entete-h) + 18px); padding: 26px 11% 18px; background: linear-gradient(180deg, var(--glacier-p) 0%, var(--page) 70%); border: 1px solid var(--filet-2); }
 .fiche__vis .ref { position: absolute; left: 16px; top: 13px; }
 .fiche__etat { position: absolute; left: auto; right: 16px; top: 13px; text-align: right; }
+/* Les quatre vues du dessin */
+.vues { aspect-ratio: 320 / 400; display: grid; overflow: hidden; }
+.vues > * { grid-area: 1 / 1; width: 100%; height: 100%; }
+.js .vues > * { animation: parait .35s var(--ease) both; }
+.vue__echelle .vue__sol { stroke: var(--filet-2); stroke-width: 1.4; }
+.vue__silh { fill: var(--gris-2); }
+.vue__cote { font: 500 11px var(--mono); fill: var(--ardoise-3); text-anchor: middle; }
+.vue__situ { display: grid; place-items: end center; padding: 18% 12% 4%; background: linear-gradient(180deg, rgba(250, 252, 253, 0) 60%, rgba(250, 252, 253, .9) 100%), url("../img/montagne-800.webp") 40% 50% / cover no-repeat; }
+.vue__situ .objet { width: 74%; height: auto; filter: drop-shadow(0 10px 14px rgba(18, 30, 34, .18)); }
+.vues__leg { margin-top: 8px; font: 400 .74rem/1.4 var(--mono); color: var(--ardoise-3); text-align: center; min-height: 2.8em; }
+.vues__choix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.vues__choix button { display: grid; gap: 4px; justify-items: center; padding: 6px 4px 7px; border: 1px solid var(--filet); background: var(--page); font: 400 .68rem/1.2 var(--mono); color: var(--ardoise-2); text-align: center; transition: border-color .2s; }
+.vues__choix button:hover { border-color: var(--ardoise); }
+.vues__choix button[aria-pressed="true"] { border-color: var(--glacier); box-shadow: inset 0 0 0 1px var(--glacier); color: var(--glacier-2); }
+.vues__choix .objet, .vues__ico { width: 34px; height: 42px; }
+.vues__ico { display: grid; place-items: center; color: var(--glacier); }
+.vues__ico--situ { background: url("../img/montagne-480.webp") 50% 50% / cover; border: 1px solid var(--filet); }
 .fiche__txt { display: grid; gap: 18px; justify-items: start; }
 .fiche__txt h1 { font-size: clamp(2.4rem, 4.6vw, 3.9rem); }
 .fiche__acc { font-size: 1.1rem; color: var(--ardoise-2); max-width: 50ch; }
@@ -558,6 +596,23 @@ b, strong { font-weight: 600; }
 .ligne__prix { font: 400 .88rem var(--mono); white-space: nowrap; }
 .ligne__ret { min-height: 40px; font-size: .84rem; text-decoration: underline; text-underline-offset: .3em; color: var(--ardoise-3); }
 .ligne__ret:hover { color: var(--alerte); }
+.tiroir__pret { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; color: var(--ardoise-2); margin-top: -6px; padding-inline: 13px; }
+.tiroir__pret .picto { width: 17px; height: 17px; color: var(--glacier); margin-top: 2px; }
+.tiroir__pret b { color: var(--ardoise); font-weight: 600; }
+.propose { padding: 12px 13px; border: 1px dashed var(--filet-2); background: var(--page); }
+.propose h3 { font: 500 .76rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ardoise-3); display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+.propose h3 .picto { width: 15px; height: 15px; color: var(--glacier); }
+.propose__l { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.propose__l p { display: grid; gap: 1px; }
+.propose .ligne__nom { text-decoration: none; }
+.propose .btn--petit { min-height: 40px; padding: 6px 14px; }
+.seuil { display: grid; gap: 7px; font-size: .86rem; color: var(--ardoise-2); }
+.seuil p { display: flex; align-items: center; gap: 7px; }
+.seuil b { color: var(--glacier-2); font-weight: 600; }
+.seuil .picto { width: 16px; height: 16px; color: var(--glacier); stroke-width: 2; }
+.seuil__j { display: block; height: 4px; background: var(--gris-2); overflow: hidden; }
+.seuil__j span { display: block; height: 100%; background: var(--glacier); transform-origin: left; transition: transform .5s var(--ease); }
+.envol { position: fixed; z-index: 260; pointer-events: none; margin: 0; transform-origin: 50% 50%; }
 .tiroir__note { font-size: .88rem; padding: 11px 13px; background: var(--gris); border-left: 2px solid var(--glacier); }
 .vide-f { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 40px 10px; }
 .vide-f .objet { width: 120px; opacity: .85; }
@@ -565,6 +620,12 @@ b, strong { font-weight: 600; }
 .vide-f__t { font: 500 1.34rem/1.15 var(--titre); color: var(--ardoise); letter-spacing: -.02em; }
 .bulle { position: fixed; left: 50%; bottom: 22px; z-index: 250; transform: translate(-50%, 18px); padding: 13px 20px; background: var(--ardoise); color: var(--page); font-size: .93rem; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s var(--ease); max-width: calc(100vw - 32px); text-align: center; }
 .bulle.est-la { opacity: 1; transform: translate(-50%, 0); }
+
+/* En paysage sur téléphone, le tiroir défile d'un bloc : l'article, puis les totaux. */
+@media (max-height: 500px) {
+  .tiroir { grid-template-rows: auto; overflow-y: auto; overscroll-behavior: contain; }
+  .tiroir__corps { overflow: visible; }
+}
 
 /* =========================== ADAPTATIONS =========================== */
 @media (max-width: 1180px) {
@@ -589,6 +650,12 @@ b, strong { font-weight: 600; }
   .hero__in, .atelier, .fiche-art { grid-template-columns: minmax(0, 1fr); }
   .fiche__vis { position: relative; top: auto; max-width: 520px; width: 100%; }
   .hero__carte::after { background: linear-gradient(180deg, rgba(231, 237, 238, .72) 0%, rgba(231, 237, 238, .9) 60%); }
+  .hero__in { row-gap: 18px; }
+  .hero__txt, .hero__droite { display: contents; }
+  .hero__txt > *, .hero__droite > * { justify-self: start; }
+  .hero__txt > h1, .hero__chapo, .hero__alt, .hero__pack, .amorce { justify-self: stretch; }
+  .hero__chapo { order: 1; } .hero__actes { order: 2; } .hero__alt { order: 3; } .amorce { order: 4; }
+  .hero__pack { max-width: 560px; padding: 14px 5% 36px; }
   .pied__haut { grid-template-columns: 1fr 1fr; }
   .pied__marque { grid-column: 1 / -1; }
   .pas { grid-template-columns: 1fr; }
@@ -638,6 +705,8 @@ b, strong { font-weight: 600; }
   .js [data-apparait] { opacity: 1; transform: none; }
   .js .topo__c, .js .courbes__l { stroke-dasharray: none; stroke-dashoffset: 0; }
   .js .topo__tard { opacity: 1; }
+  .js .hero__pack > span, .js .piste__pt { opacity: 1; transform: none; }
+  .js .piste__l { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
 
 /* ====== Jusqu'a 320 px ====== */

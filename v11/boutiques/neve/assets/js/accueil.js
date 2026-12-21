@@ -13,10 +13,49 @@
   }
   function parJourPack() { var t = 0; PACK.forEach(function (id) { t += NV.art(id).prixJ; }); return t; }
 
+  /* ---------- La piste : le prix par jour, du 1er au 7e jour ----------
+     La courbe descend palier par palier ; le point se pose sur la durée choisie.
+     Au premier affichage, la courbe se trace puis le point glisse du 1er au 7e jour. */
+  var piste = $('#amorce-piste'), pistePts = [];
+  function monterPiste() {
+    if (!piste) return;
+    var W = 300, H = 86, g = 14, d = 26, i, pj = [], max, min, x, y, trace = '', h = '';
+    for (i = 1; i <= 7; i++) pj.push(prixPack(i) / i);
+    max = pj[0]; min = pj[6];
+    for (i = 0; i < 7; i++) {
+      x = g + i * (W - 2 * g) / 6; y = 10 + (max - pj[i]) / (max - min) * (H - d - 10);
+      pistePts.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
+      trace += (i ? 'L' : 'M') + pistePts[i][0] + ' ' + pistePts[i][1];
+    }
+    for (i = 0; i < 7; i++) h += '<text class="piste__j" x="' + pistePts[i][0] + '" y="' + (H - 4) + '">' + (i + 1) + '</text>';
+    piste.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" focusable="false">'
+      + '<path class="piste__neige" d="' + trace + 'L' + (W - g) + ' ' + (H - d + 6) + 'L' + g + ' ' + (H - d + 6) + 'Z"/>'
+      + '<path class="piste__l" pathLength="1" d="' + trace + '"/>' + h
+      + '<g class="piste__pt"><circle r="6"/></g></svg>'
+      + '<p class="piste__leg"><span>' + NV.euros(Math.round(max * 100) / 100) + ' par jour</span><span>' + NV.euros(Math.round(min * 100) / 100) + ' par jour</span></p>';
+  }
+  function poser(j) {
+    var pt = piste && piste.querySelector('.piste__pt');
+    if (pt) pt.style.transform = 'translate(' + pistePts[j - 1][0] + 'px,' + pistePts[j - 1][1] + 'px)';
+  }
+  function lancerPiste() {
+    if (!piste) return;
+    if (NV.calme || !('IntersectionObserver' in window)) { piste.classList.add('est-vu'); poser(actuel); return; }
+    poser(1);
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      piste.classList.add('est-vu');
+      setTimeout(function () { poser(actuel); }, 820);
+    }, { threshold: .6 });
+    io.observe(piste);
+  }
+
   /* ---------- Le simulateur ---------- */
   var zone = $('#amorce-jours'), total = $('#amorce-total'), parJour = $('#amorce-jour'), note = $('#amorce-note');
+  var actuel = 7;
   if (zone) {
-    var choix = [1, 3, 6, 7], actuel = 7;
+    var choix = [1, 3, 6, 7];
     choix.forEach(function (j) {
       zone.insertAdjacentHTML('beforeend', '<button type="button" data-j="' + j + '" aria-pressed="false">' + j + '<span>' + (j === 1 ? 'jour' : 'jours') + '</span></button>');
     });
@@ -33,6 +72,7 @@
       } else txt = 'Palier <b>tarif semaine</b> : la journée revient à ' + NV.euros(Math.round(pj * 100) / 100) + ' au lieu de ' + NV.euros(plein) + '.';
       note.innerHTML = txt;
       NV.$$('button', zone).forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-j') === actuel ? 'true' : 'false'); });
+      if (piste && piste.classList.contains('est-vu')) poser(actuel);
       peindreTable();
     }
     zone.addEventListener('click', function (e) {
@@ -65,7 +105,9 @@
   /* premier rendu */
   (function () {
     if (!zone) { peindreTable(); return; }
+    monterPiste();
     var b = zone.querySelector('[data-j="7"]');
     if (b) b.click();
+    lancerPiste();
   })();
 })();

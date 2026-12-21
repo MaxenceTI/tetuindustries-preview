@@ -230,7 +230,7 @@
       corps.innerHTML = '<div class="panier-vide" style="padding-top:28px"><p class="etq etq--vert">C’est confirmé</p>'
         + '<p class="vide__titre">Merci, votre commande est enregistrée.</p>'
         + '<p>Vous recevez le récapitulatif par e-mail. ' + (commande.ids.length > 1 ? 'Ces ' + commande.ids.length + ' pièces partent' : 'Cette pièce part') + ' en préparation et '
-        + (commande.ids.length > 1 ? 'passent' : 'passe') + ' en « vendue » pour tout le monde.</p></div>'
+        + (commande.ids.length > 1 ? 'passent' : 'passe') + ' en «\u00a0vendue\u00a0» pour tout le monde.</p></div>'
         + '<ul>' + commande.ids.map(function (id) {
           var l = LR.lot(id);
           return '<li class="ligne ligne--perdue"><a class="ligne__vis" href="piece.html?p=' + id + '" tabindex="-1" aria-hidden="true">' + LR.visuel(l) + '</a>'
@@ -279,8 +279,8 @@
       }
       h += '</div></li>';
     });
-    corps.innerHTML = h + '</ul>';
     var st = LR.panier.total(), tr = portPanier(vifs), frais = mode === 'retrait' ? 0 : tr.prix;
+    corps.innerHTML = h + '</ul>' + (nb ? '<p class="tiroir__quand">' + LR.picto(mode === 'retrait' ? 'atelier' : 'camion') + '<span>' + quand(tr) + '</span></p>' + suggestion() : '');
     pied.hidden = false;
     pied.innerHTML = (nb
       ? '<div class="puces" role="group" aria-label="Comment récupérer vos pièces">'
@@ -294,6 +294,47 @@
         + '<a class="btn btn--trait btn--large" href="collection.html">Retourner à l’inventaire</a>')
       + '<p style="text-align:center"><button type="button" class="rejouer" data-remettre>Remettre toutes les pièces en vente</button></p>';
   }
+
+  /* Le premier jour où l'on peut avoir la pièce. L'atelier ouvre du mardi au samedi. */
+  function ouvre(d) { while (d.getDay() === 0 || d.getDay() === 1 || (d.getMonth() === 11 && d.getDate() === 25) || (d.getMonth() === 0 && d.getDate() === 1)) d.setDate(d.getDate() + 1); return d; }
+  function dans(n) { var d = new Date(LR.maintenant()); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; }
+  function quand(tr) {
+    if (mode === 'retrait') return 'À retirer à l’atelier dès <b>' + LR.dateLongue(ouvre(dans(1))) + '</b>, rive droite.';
+    if (tr.cle === 'colis') return 'Remise en point relais d’ici <b>' + LR.dateLongue(dans(2)) + '</b>.';
+    return 'Livraison sur rendez-vous, à partir du <b>' + LR.dateLongue(ouvre(dans(3))) + '</b>.';
+  }
+
+  /* Une seule suggestion : une pièce en vente pour la même pièce de la maison, sinon la plus récente. */
+  function suggestion() {
+    var ids = LR.panier.ids(), l0 = LR.lot(ids[0]), libres = LR.LOTS.filter(function (x) { return etat(x) === 'libre' && ids.indexOf(x.id) < 0; });
+    var l = libres.filter(function (x) { return x.piece === l0.piece; })[0] || libres.filter(function (x) { return x.neuf; })[0];
+    if (!l) return '';
+    return '<section class="propose" aria-labelledby="propose-t"><h3 id="propose-t" class="etq">Pour ' + LR.de(LR.PIECES, l.piece).art + ', aussi en vente</h3>'
+      + '<div class="propose__l"><a class="ligne__vis" href="piece.html?p=' + l.id + '" tabindex="-1" aria-hidden="true">' + LR.visuel(l, { sizes: '60px' }) + '</a>'
+      + '<p><a class="ligne__nom" href="piece.html?p=' + l.id + '">' + l.nom + '</a><span class="ligne__meta"><span>Lot ' + l.lot + '</span><b>' + LR.euros(l.prix) + '</b></span></p>'
+      + '<button type="button" class="btn btn--trait btn--petit" data-reserver="' + l.id + '">Retenir<span class="sr"> ' + l.nom + '</span></button></div></section>';
+  }
+
+  /* La pièce file vers le bouton Retenues, le compteur saute, puis le tiroir s'ouvre. */
+  LR.envol = function (source, fin) {
+    var cible = $$('[data-ouvrir-panier]').filter(function (b) { return b.offsetParent !== null; })[0];
+    fin = fin || function () {};
+    if (calme || !source || !cible || !source.animate) { fin(); return; }
+    var a = source.getBoundingClientRect(), b = cible.getBoundingClientRect();
+    if (!a.width || a.bottom < 0 || a.top > window.innerHeight) { fin(); return; }
+    var v = source.cloneNode(true), k = Math.min(.4, 60 / a.width);
+    v.removeAttribute('id'); v.removeAttribute('loading'); v.setAttribute('alt', ''); v.setAttribute('aria-hidden', 'true');
+    v.setAttribute('class', 'envol');
+    v.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
+    document.body.appendChild(v);
+    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    v.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')', opacity: .4 }],
+      { duration: 460, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = function () {
+      document.body.removeChild(v);
+      $$('[data-panier-nombre]').forEach(function (n) { n.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); });
+      fin();
+    };
+  };
 
   function surClic(e) {
     var b = e.target.closest ? e.target.closest('button') : null;
@@ -389,7 +430,7 @@
     $$('[data-picto]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', LR.picto(el.getAttribute('data-picto'))); });
     $$('[data-piece]').forEach(function (el) {
       var l = LR.lot(el.getAttribute('data-piece'));
-      if (l) el.insertAdjacentHTML('beforeend', LR.visuel(l, { titre: l.nom + ', photographié dans l’atelier', sizes: '(max-width: 900px) 92vw, 40vw', urgent: true }));
+      if (l) el.insertAdjacentHTML('beforeend', LR.visuel(l, { titre: l.nom + ', photo prise à l’atelier', sizes: '(max-width: 900px) 92vw, 40vw', urgent: true }));
     });
     $$('[data-remettre-pied]').forEach(function (b) {
       b.addEventListener('click', function () { LR.panier.remettre(); LR.dire('Toutes les pièces sont de nouveau en vente.'); });

@@ -33,7 +33,7 @@
   --ease: cubic-bezier(.2, .72, .2, 1);
   --marge: clamp(18px, 4.2vw, 60px);
   --max: 1260px;
-  --bloc: clamp(68px, 8.4vw, 128px);
+  --bloc: clamp(64px, 7vw, 104px);
   --entete-h: 72px;
 }
 
@@ -210,9 +210,25 @@ em { font-style: normal; color: var(--vert); }
 .hero__chiffres { display: grid; grid-template-columns: repeat(3, auto); gap: 10px clamp(22px, 3.4vw, 46px); padding-top: 22px; margin-top: 4px; border-top: 1px solid var(--filet-2); }
 .hero__chiffres dt { font: 500 clamp(1.7rem, 2.6vw, 2.3rem)/1 var(--titre); letter-spacing: -.03em; color: var(--vert); }
 .hero__chiffres dd { font: 400 .8rem/1.4 var(--mono); color: var(--gris-t); text-transform: uppercase; letter-spacing: .06em; max-width: 15ch; margin-top: 7px; }
-.hero__feuille { padding: 48px 8% 20px; }
-.hero__feuille [data-piece] { display: block; aspect-ratio: 4 / 5; }
-.hero__feuille .piece-svg { animation: entre-visuel 1s var(--ease) both; }
+/* Le mur d'inventaire : la pièce du jour, une pièce en vente, un exemple de pièce retenue. */
+.hero__mur { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px; }
+.mur__grand { grid-row: span 2; padding: 46px 7% 14px; }
+.mur__grand [data-piece] { display: block; aspect-ratio: 4 / 5; }
+@media (max-width: 520px) { .mur__grand .feuille__coin { display: none; } }
+.mur__grand .piece-photo, .mur__grand .piece-svg { animation: entre-visuel 1s var(--ease) both; }
+.mur__petit { display: block; position: relative; overflow: hidden; color: inherit; text-decoration: none; min-height: 150px; }
+.mur__petit .feuille__num { left: 10px; top: 10px; padding: 5px 9px 5px 7px; font-size: .64rem; }
+.mur__vis { position: absolute; inset: 40px 8% 36px; display: block; }
+.mur__vis img, .mur__vis .piece-svg { width: 100%; height: 100%; object-fit: contain; }
+.mur__leg { position: absolute; left: 10px; right: 10px; bottom: 9px; font: 500 .8rem var(--mono); text-align: right; }
+a.mur__petit { transition: border-color .25s; }
+a.mur__petit:hover { border-color: var(--encre); }
+.mur__exemple .mur__vis { inset: 40px 8% 72px; opacity: .78; }
+.mur__ex { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 4px; padding: 8px 10px 10px; background: var(--craie); border-top: 1px solid var(--filet-2); }
+.mur__ex .etq { font-size: .6rem; }
+.mur__ex .compte b { font-size: 1.02rem; }
+.mur__ex .jauge span { width: 100%; transition: transform 1s linear; }
+.hero__mur .hero__essai { grid-column: 1 / -1; border: 1px solid var(--filet-2); }
 @keyframes entre-visuel { from { opacity: 0; transform: translateY(14px) scale(.98); } }
 .hero__essai { display: grid; gap: 12px; padding: 16px 18px; border-top: 1px solid var(--filet-2); background: var(--craie); }
 .hero__essai .etiquette { align-self: start; }
@@ -448,6 +464,15 @@ h1.est-barre { text-decoration: line-through; text-decoration-thickness: 3px; co
 .comptes dt { color: var(--encre-2); }
 .comptes__total { padding-top: 9px; margin-top: 3px; border-top: 1px solid var(--filet-2); font: 600 1.22rem var(--titre); letter-spacing: -.02em; }
 .comptes__total dt { color: var(--encre); }
+.tiroir__quand { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: .88rem; color: var(--encre-2); }
+.tiroir__quand .picto { width: 18px; height: 18px; color: var(--vert); margin-top: 2px; flex: none; }
+.tiroir__quand b { color: var(--encre); font-weight: 600; }
+.propose { margin-top: 16px; padding: 12px 13px; border: 1px dashed var(--filet-2); background: var(--feuille); display: grid; gap: 8px; }
+.propose__l { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.propose__l p { display: grid; gap: 2px; }
+.propose .ligne__nom { text-decoration: none; font-size: .95rem; }
+.propose .btn--petit { min-height: 40px; padding: 6px 14px; }
+.envol { position: fixed; z-index: 260; pointer-events: none; margin: 0; object-fit: contain; }
 .tiroir__note { font-size: .9rem; padding: 12px 14px; background: var(--vert-p); border-left: 3px solid var(--vert); }
 .panier-vide { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 44px 10px; }
 .panier-vide .piece-svg { width: 150px; opacity: .8; }
@@ -475,7 +500,12 @@ h1.est-barre { text-decoration: line-through; text-decoration-thickness: 3px; co
   .entete__in { gap: 12px; justify-content: space-between; }
   .hero__in, .fiche, .histoire, .mesures, .depot, .depot-appel { grid-template-columns: minmax(0, 1fr); }
   .fiche__col, .depot__aside { position: relative; top: auto; }
-  .hero__feuille { max-width: 540px; width: 100%; margin-inline: auto; }
+  .hero__in { row-gap: 20px; }
+  .hero__txt { display: contents; }
+  .hero__txt > * { justify-self: start; }
+  .hero h1, .hero__chapo, .hero__chiffres { justify-self: stretch; }
+  .hero__chapo { order: 1; } .hero__actions { order: 2; } .hero__chiffres { order: 3; }
+  .hero__mur { max-width: 560px; width: 100%; }
   .pied__haut { grid-template-columns: 1fr 1fr; }
   .pied__marque { grid-column: 1 / -1; }
   .pas { grid-template-columns: 1fr; }
@@ -508,6 +538,11 @@ h1.est-barre { text-decoration: line-through; text-decoration-thickness: 3px; co
   .reserve-bloc__actions .btn { flex: 1 1 100%; }
   .faq summary { font-size: 1.02rem; }
   .tete--large { display: grid; }
+}
+/* En paysage sur téléphone, le tiroir défile d'un bloc : la pièce, puis les totaux. */
+@media (max-height: 500px) {
+  .tiroir { grid-template-rows: auto; overflow-y: auto; overscroll-behavior: contain; }
+  .tiroir__corps { overflow: visible; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -543,4 +578,20 @@ h1.est-barre { text-decoration: line-through; text-decoration-thickness: 3px; co
 .carte__visuel { position: relative; }
 .fiche__vis { padding: 0; overflow: hidden; }
 .fiche__vis .piece-photo { animation: entre-visuel .9s var(--ease) both; }
+/* Les vues de la fiche : même cadre, même place */
+.vues { aspect-ratio: 4 / 5; display: grid; overflow: hidden; }
+.vues > * { grid-area: 1 / 1; min-width: 0; }
+.vue__zoom { overflow: hidden; }
+.vue__zoom .piece-photo { transform: scale(2); transform-origin: 50% 58%; animation: none; }
+.vue__dessin { display: grid; place-items: center; padding: 18% 8% 10%; background: var(--feuille); }
+.vue__dessin .gabarit { width: 100%; height: auto; }
+.vue__dessin--loupe .loupe { width: 72%; height: auto; }
+.vues__leg { font: 400 .74rem/1.4 var(--mono); color: var(--gris-t); min-height: 1.4em; }
+.vues__choix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.vues__choix button { display: grid; gap: 5px; justify-items: center; padding: 6px 4px 7px; border: 1px solid var(--filet-2); background: var(--feuille); font: 400 .68rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--encre-2); transition: border-color .2s; }
+.vues__choix button:hover { border-color: var(--encre); }
+.vues__choix button[aria-pressed="true"] { border-color: var(--vert); box-shadow: inset 0 0 0 1px var(--vert); color: var(--vert); }
+.vues__ico { display: grid; place-items: center; width: 40px; height: 48px; color: var(--vert); }
+.vues__ico--photo { background: var(--gris) 50% 50% / cover no-repeat; }
+.vues__ico--zoom { background-size: 220%; background-position: 50% 58%; }
 @media (prefers-reduced-motion: reduce) { .piece-photo, .carte:hover .carte__visuel .piece-photo { transition: none; transform: none; } }

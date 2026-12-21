@@ -62,7 +62,7 @@
 
     txt = '<div class="tarif-b__h"><b>' + p.nom + '</b><span>' + NV.jours(s.n) + ', ' + NV.plage(s.debut, s.fin) + '</span></div>';
     if (s.n === 1) txt += '<p>Une journée se paie plein tarif. Dès deux jours, la remise s’applique sans rien demander.</p>';
-    else txt += '<p>Chaque journée est facturée ' + Math.round(NV.coef(s.n) / s.n * 100) + ' % du tarif journée.</p>';
+    else txt += '<p>Chaque journée est facturée à ' + Math.round(NV.coef(s.n) / s.n * 100) + ' % du tarif journée.</p>';
     if (lignes.length) {
       txt += '<p>Votre sélection : <b>' + NV.euros(pSel) + '</b>'
         + (pleinSel - pSel > .5 ? ' au lieu de ' + NV.euros(pleinSel) + ', soit ' + NV.euros(Math.round((pleinSel - pSel) * 100) / 100) + ' économisés' : '')
@@ -282,7 +282,7 @@
     if (!NV.de(cs, o.creneau)) { o.creneau = cs[0].id; NV.majOptions(o); }
     $('#cre-legend').textContent = o.mode === 'livraison' ? 'Quand vous livrer' : 'Quand passer le prendre';
     zCre.innerHTML = cs.map(function (c) {
-      var d = NV.plus(s.debut, c.quand);
+      var d = NV.jourCreneau(s.debut, c.quand);
       return '<span class="segment"><input type="radio" name="creneau" id="cre-' + c.id + '" value="' + c.id + '"' + (o.creneau === c.id ? ' checked' : '') + '>'
         + '<label for="cre-' + c.id + '"><b>' + NV.picto('horloge') + NV.dateCourte(d) + ', ' + c.nom + '</b><small>' + c.detail + '</small></label></span>';
     }).join('');

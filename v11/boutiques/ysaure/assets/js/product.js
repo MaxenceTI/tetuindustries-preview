@@ -80,7 +80,7 @@
       '<button type="button" class="btn" id="atc">Ajouter<span class="btn__rest"> au panier</span><span class="btn__price price" id="atc-price">' + Y.money(price) + '</span></button></div>' +
       '<div class="delivery">' +
       '<div class="delivery__row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 5h11v9H1zM12 8h4l3 3v3h-7"/><circle cx="5" cy="15.5" r="1.6"/><circle cx="15" cy="15.5" r="1.6"/></svg><p id="b-eta"></p></div>' +
-      '<div class="delivery__row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 3 4v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V4z"/><path d="M6.8 10l2.3 2.3 4.3-4.6"/></svg><p><strong>Livraison assurée offerte</strong> · <button type="button" data-open-drawer="returns-drawer">Retours 30&nbsp;jours</button><br><span class="muted">Express offerte dès 800&nbsp;€ · paiement en 3 fois sans frais</span></p></div>' +
+      '<div class="delivery__row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 3 4v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V4z"/><path d="M6.8 10l2.3 2.3 4.3-4.6"/></svg><p><strong>Livraison assurée offerte</strong> · <button type="button" data-open-drawer="returns-drawer">Retours 30&nbsp;jours</button><br><span class="muted">Express offerte dès 800&nbsp;€ · paiement en 3 fois sans frais dès 300&nbsp;€</span></p></div>' +
       '<div class="delivery__row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 10 10 18 2 10z"/><path d="M10 6 14 10 10 14 6 10z"/></svg><p>Poinçonnée à Paris, livrée dans un écrin en lin avec son certificat. <span class="muted">Réparation à vie.</span></p></div>' +
       '</div>' +
       accHTML() +
@@ -89,7 +89,7 @@
     rootEl.innerHTML = html;
     rootEl.setAttribute('aria-busy', 'false');
     document.title = p.name + ' · ' + Y.money(Y.minPrice(p)).replace(/\s/g, ' ') + ' · Ysaure, joaillerie fine';
-    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', p.name + ' en or 18 carats recyclé, fabriqué à Paris. ' + p.short.replace(/&nbsp;/g, '\u00A0').replace(/&#8239;/g, '\u202F').replace(/<[^>]+>/g, ''));
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', p.name + (p.css ? ' en cuir tanné végétal, cousu main. ' : ' en or 18 carats recyclé, atelier du Marais. ') + p.short.replace(/&nbsp;/g, '\u00A0').replace(/&#8239;/g, '\u202F').replace(/<[^>]+>/g, ''));
     update();
     bind();
     Y.initQuick(rootEl); Y.observeReveals(rootEl);
@@ -119,7 +119,7 @@
     if (p.css) return '';
     return '<section class="savoir on-emerald section" aria-labelledby="sv-t"><div class="wrap grid savoir__in">' +
       '<div class="savoir__text"><p class="eyebrow label">Derrière la pièce</p><h2 class="h2 lines" id="sv-t"><span class="ln"><span>Trois semaines,</span></span><span class="ln"><span><em>huit</em> mains.</span></span></h2>' +
-      '<p class="muted fade">Votre ' + p.name + ' n’existe pas encore&nbsp;: elle sera fondue pour vous, à votre taille, dans notre atelier du Marais.</p></div>' +
+      '<p class="muted fade">' + (p.lead === 'stock' ? 'Cette pièce est fondue et façonnée dans notre atelier du Marais.' : 'Cette pièce n’existe pas encore&nbsp;: elle sera fondue pour vous, à votre taille, dans notre atelier du Marais.') + '</p></div>' +
       '<ol class="savoir__steps">' +
       '<li class="fade"><span class="savoir__n">01</span><strong>Fonte</strong><p>L’or recyclé 18&nbsp;k est coulé en lingot, puis laminé à l’épaisseur voulue.</p><span class="label">Jours 1 à 5</span></li>' +
       '<li class="fade d1"><span class="savoir__n">02</span><strong>Façonnage</strong><p>Mise en forme, martelage ou sertissage à l’établi, à la main.</p><span class="label">Jours 6 à 16</span></li>' +
@@ -138,11 +138,7 @@
   /* ---------- mises à jour ---------- */
   function sizeOpt() { return p.options.filter(function (o) { return o.type === 'size'; })[0]; }
   function isSoldout() { var so = sizeOpt(); return so && so.soldout && sel.taille && so.soldout.indexOf(sel.taille) > -1; }
-  function lead() {
-    if (p.lead === 'stock') return 'stock';
-    if (p.instock) { var k = Object.keys(p.instock)[0]; if (sel[k] === p.instock[k]) return 'stock'; }
-    return 'made';
-  }
+  function lead() { return Y.leadOf(p, sel); }
   function update() {
     var price = Y.priceFor(p, sel), total = price * qty;
     $('#b-price').textContent = Y.money(price);
@@ -190,8 +186,8 @@
     if (engrave.on && !engrave.text.trim()) { var t = $('#eng-text'); t.focus(); t.setAttribute('aria-invalid', 'true'); $('#eng-help span').textContent = 'Indiquez le texte à graver, ou décochez la gravure.'; return; }
     var btn = $('#atc');
     btn.setAttribute('aria-busy', 'true');
-    Y.addToCart(p.handle, Object.assign({}, sel), qty, engrave.on ? engrave.text.trim() : '');
-    setTimeout(function () { btn.removeAttribute('aria-busy'); }, 400);
+    Y.addToCart(p.handle, Object.assign({}, sel), qty, engrave.on ? engrave.text.trim() : '', true);
+    Y.envol($('.gallery__item img'), function () { btn.removeAttribute('aria-busy'); Y.openDrawer('cart-drawer', btn); });
   }
 
   /* ---------- liaisons ---------- */

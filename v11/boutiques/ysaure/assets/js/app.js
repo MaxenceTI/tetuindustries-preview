@@ -90,7 +90,7 @@
     var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var dispatch = before ? start : addBusiness(start, 1);
     if (lead === 'made') dispatch = addBusiness(dispatch, 15);
-    var from = addBusiness(dispatch, 1), to = addBusiness(dispatch, 2);
+    var from = addBusiness(dispatch, 2), to = addBusiness(dispatch, 3); /* 2 à 3 jours ouvrés après expédition */
     return { before: before, from: from, to: to };
   }
   var fDay = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric' });
@@ -100,6 +100,13 @@
     var e = estimate(lead), sameMonth = e.from.getMonth() === e.to.getMonth();
     var range = 'entre le ' + (sameMonth ? dayTxt(e.from) : dayTxt(e.from, true)) + ' et le ' + dayTxt(e.to, true);
     return { lead: e.before ? 'Commandez avant 14 h' : 'Commandez aujourd’hui', range: range };
+  }
+
+  /* en stock ou fabriquée à la commande, selon la pièce et l'option choisie */
+  function leadOf(p, opts) {
+    if (p.lead === 'stock') return 'stock';
+    if (p.instock) { var k = Object.keys(p.instock)[0]; if (opts[k] === p.instock[k]) return 'stock'; }
+    return 'made';
   }
 
   /* ---------- panier ---------- */
@@ -146,6 +153,20 @@
     if (p.css) return caseTag(l && l.opts.coloris, false);
     return imgTag({ base: p.img.base, widths: [p.img.w[0]], ratio: p.img.ratio, alt: '', sizes: '88px' });
   }
+  /* La photo file vers le panier avant l'ouverture du tiroir (rien ne bouge en mouvement réduit). */
+  function envol(source, fin) {
+    var cible = $$('.cart-btn').filter(function (b) { return b.offsetParent !== null; })[0];
+    if (reduce.matches || !source || !cible || !source.animate) { fin(); return; }
+    var a = source.getBoundingClientRect(), b = cible.getBoundingClientRect();
+    if (!a.width || a.bottom < 0 || a.top > window.innerHeight) { fin(); return; }
+    var v = source.cloneNode(true);
+    v.removeAttribute('loading'); v.removeAttribute('id'); v.setAttribute('alt', ''); v.setAttribute('aria-hidden', 'true'); v.className = 'envol';
+    v.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
+    doc.body.appendChild(v);
+    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    v.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + Math.min(.3, 56 / a.width) + ')', opacity: .4 }],
+      { duration: 460, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = function () { doc.body.removeChild(v); fin(); };
+  }
   function renderCart() {
     var body = $('#cart-body'), foot = $('#cart-foot'); if (!body) return;
     var n = cartCount(), total = cartTotal();
@@ -185,6 +206,8 @@
         '<button type="button" class="text-btn" data-remove>Retirer<span class="sr-only"> ' + p.name + '</span></button></div></div></li>';
     });
     html += '</ul>';
+    var eta = estimateText(cart.lines.some(function (l) { return leadOf(D.get(l.handle), l.opts) === 'made'; }) ? 'made' : 'stock');
+    html += '<p class="cart-eta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h13v10H2zM15 9h4l3 3v4h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="18" cy="17.5" r="1.8"/></svg><span>Livraison estimée <strong>' + eta.range + '</strong>.</span></p>';
     // upsell: écrin (si absent) + 1 pièce « se porte avec »
     var inCart = cart.lines.map(function (l) { return l.handle; }), ups = [];
     if (inCart.indexOf(D.upsellHandle) === -1) ups.push(D.get(D.upsellHandle));
@@ -565,6 +588,6 @@
     $: $, $$: $$, D: D, money: money, esc: esc, ICON: ICON, imgTag: imgTag, caseTag: caseTag, productImg: productImg, srcset: srcset,
     cardHTML: cardHTML, initQuick: initQuick, observeReveals: observeReveals, revealAll: revealAll, addToCart: addToCart, openDrawer: openDrawer, closeLayer: closeLayer, openLayer: openLayer,
     priceFor: priceFor, minPrice: minPrice, hasVarPrice: hasVarPrice, primaryOpt: primaryOpt, optLabel: optLabel, metalClass: metalClass,
-    estimateText: estimateText, estimate: estimate, reduce: reduce, finePointer: finePointer, toastPlain: toastPlain, store: store, isKeyboard: function () { return e_isKeyboard; }
+    estimateText: estimateText, estimate: estimate, leadOf: leadOf, envol: envol, reduce: reduce, finePointer: finePointer, toastPlain: toastPlain, store: store, isKeyboard: function () { return e_isKeyboard; }
   };
 })();

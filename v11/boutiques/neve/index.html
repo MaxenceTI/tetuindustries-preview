@@ -53,17 +53,24 @@
         <li><b>0 €</b>débité sur la caution</li>
       </ul>
     </div>
-    <div class="amorce" id="amorce" aria-labelledby="amorce-t">
-      <div class="amorce__t">
-        <h2 id="amorce-t">Combien de jours&nbsp;?</h2>
-        <span class="etq">Pack toutes pistes</span>
+    <div class="hero__droite">
+      <figure class="hero__pack" aria-labelledby="pack-l">
+        <span data-objet="arolle"></span><span data-objet="aplomb"></span><span data-objet="aiguille"></span><span data-objet="dome"></span>
+        <figcaption class="etq" id="pack-l">Le pack toutes pistes&nbsp;: skis, chaussures, bâtons, casque</figcaption>
+      </figure>
+      <div class="amorce" id="amorce" aria-labelledby="amorce-t">
+        <div class="amorce__t">
+          <h2 id="amorce-t">Combien de jours&nbsp;?</h2>
+          <span class="etq">Pack toutes pistes</span>
+        </div>
+        <div class="amorce__jours" role="group" aria-label="Durée de la location" id="amorce-jours"></div>
+        <div class="piste" id="amorce-piste" aria-hidden="true"></div>
+        <div class="amorce__res">
+          <p class="amorce__prix"><b id="amorce-total">0 €</b><span id="amorce-jour"></span></p>
+          <p class="amorce__note" id="amorce-note" role="status" aria-live="polite"></p>
+        </div>
+        <a class="lien" href="reserver.html">Composer ma réservation<span data-picto="fleche"></span></a>
       </div>
-      <div class="amorce__jours" role="group" aria-label="Durée de la location" id="amorce-jours"></div>
-      <div class="amorce__res">
-        <p class="amorce__prix"><b id="amorce-total">0 €</b><span id="amorce-jour"></span></p>
-        <p class="amorce__note" id="amorce-note" role="status" aria-live="polite"></p>
-      </div>
-      <a class="lien" href="reserver.html">Composer ma réservation<span data-picto="fleche"></span></a>
     </div>
   </div>
 </section>
@@ -125,7 +132,7 @@
     <figure class="atelier__vis panneau" data-apparait><span class="ref" style="position:absolute;left:16px;top:13px">RA-088</span><span data-objet="vire" data-titre></span></figure>
     <div class="atelier__txt">
       <p class="etq">L’atelier</p>
-      <h2 id="t-atelier">Du matériel récent, <em>révisé entre chaque client.</em></h2>
+      <h2 id="t-atelier">Du matériel récent, <em>révisé entre deux clients.</em></h2>
       <p>Nous gardons chaque paire trois hivers, pas davantage. Entre deux locations, les semelles passent à la machine, les carres sont reprises à la main et les chaussons sont séchés puis désinfectés.</p>
       <p>Les fixations sont réglées à votre poids et à votre pointure avant votre arrivée, à partir de ce que vous nous indiquez en réservant. Vous n’attendez pas au comptoir le samedi matin.</p>
       <dl class="chiffres">

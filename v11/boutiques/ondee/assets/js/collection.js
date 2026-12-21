@@ -45,6 +45,7 @@
   function promoCard() {
     return '<article class="card card--promo" data-reveal>' +
       '<svg class="promo__blob" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 104c-10-40 18-74 58-76s72 22 70 60-30 70-70 70-48-14-58-54z"/></svg>' +
+      '<div class="promo__vis" aria-hidden="true">' + ['p-huile', 'p-serum', 'p-brume'].map(function (n) { return '<span>' + O.img(n, { sizes: '120px' }) + '</span>'; }).join('') + '</div>' +
       '<div class="promo__in">' +
         '<p class="eyebrow"><span class="eyebrow__dot"></span>À offrir</p>' +
         '<h3 class="promo__title">Composer <em>mon coffret</em></h3>' +

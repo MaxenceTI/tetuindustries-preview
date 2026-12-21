@@ -84,7 +84,7 @@
       actions = bouton('relancer', 'lecture', 'Relancer l’abonnement', 'btn--plein') + '<a class="btn" href="collection.html">' + BN.ico('tasse') + 'Acheter à l’unité</a>';
     }
     h += '<div class="prochain__corps">' + corps + '<div class="actions" role="group" aria-label="Gérer l’abonnement">' + actions + '</div>';
-    if (etat.statut === 'actif') h += '<p class="actions__note">Sans engagement. « Arrêter » prend effet tout de suite, sans étape supplémentaire.</p>';
+    if (etat.statut === 'actif') h += '<p class="actions__note">Sans engagement. «\u00a0Arrêter\u00a0» prend effet tout de suite, sans étape supplémentaire.</p>';
     h += '</div>';
     zProchain.innerHTML = h;
   }

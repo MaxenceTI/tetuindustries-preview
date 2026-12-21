@@ -15,7 +15,6 @@
   $('#fil-nom').textContent = a.nom;
   $('#a-ref').textContent = a.code;
   $('#a-saison').textContent = 'Saison ' + NV.saisonDe(a.saisons);
-  $('#a-dessin').innerHTML = NV.dessin(a.id, { titre: a.nom + ', ' + fam.nom });
   $('#a-sur').innerHTML = a.cats.map(function (c) { return NV.de(NV.ACTIVITES, c).nom; }).join(' · ') + ' · ' + fam.nom;
   $('#a-nom').textContent = a.nom;
   $('#a-acc').textContent = a.accroche;
@@ -29,7 +28,55 @@
   $('#a-detail').innerHTML = a.detail.map(function (d) { return '<tr><th scope="row">' + d[0] + '</th><td>' + d[1] + '</td></tr>'; }).join('')
     + '<tr><th scope="row">Niveau</th><td>' + (a.niveaux[0] === a.niveaux[1] ? NV.NIVEAUX[a.niveaux[0] - 1].nom : NV.NIVEAUX[a.niveaux[0] - 1].nom + ' à ' + NV.NIVEAUX[a.niveaux[1] - 1].nom.toLowerCase()) + '</td></tr>'
     + '<tr><th scope="row">État</th><td>' + NV.hivers(a.saisons) + '</td></tr>'
-    + '<tr><th scope="row">Révision</th><td>Entre chaque location</td></tr>';
+    + '<tr><th scope="row">Révision</th><td>Après chaque location</td></tr>';
+
+  /* ---------- Quatre vues du même dessin ----------
+     Le dessin est défini une fois (symbole) et repris par chaque vue : entière, détail,
+     à l'échelle d'une personne, posé sur la photo de montagne. Ce sont des dessins, légendés comme tels. */
+  var DETAIL = { skis: '82 180 156 156', chaussures: '60 100 200 200', batons: '86 8 148 148', casque: '50 80 220 220', raquettes: '70 40 180 180', securite: '50 70 220 220', sac: '60 60 200 200' };
+  var LONG = { chaussures: 32, casque: 24, raquettes: 62, securite: 45, sac: 52 };
+  var vue = 'entiere';
+  (function () {
+    var sym = NV.dessin(a.id).replace(/^<svg[^>]*>/, '<symbol id="v-obj" viewBox="0 0 320 400">').replace(/<\/svg>$/, '</symbol>');
+    document.body.insertAdjacentHTML('beforeend', '<svg class="sr" aria-hidden="true" focusable="false"><defs>' + sym + '</defs></svg>');
+  })();
+  function use(vb, cls) { return '<svg class="objet' + (cls ? ' ' + cls : '') + '" viewBox="' + vb + '" aria-hidden="true" focusable="false"><use href="#v-obj" width="320" height="400"/></svg>'; }
+  function longueur() { return a.famille === 'skis' || a.famille === 'batons' ? (tailleChoisie || a.tailles[0].v) : (LONG[a.famille] || 40); }
+  function echelle() {
+    var st = moi.taille, L = longueur(), k = 372 / 210, sol = 388, hS = st * k, hO = L * k, wO = hO * .8;
+    var tete = hS * .066, x = 96;
+    var silh = '<g class="vue__silh"><circle cx="' + x + '" cy="' + (sol - hS + tete) + '" r="' + tete + '"/>'
+      + '<path d="M' + (x - hS * .1) + ' ' + sol + 'L' + (x - hS * .07) + ' ' + (sol - hS * .5) + 'L' + (x - hS * .12) + ' ' + (sol - hS * .8) + 'Q' + x + ' ' + (sol - hS * .86) + ' ' + (x + hS * .12) + ' ' + (sol - hS * .8)
+      + 'L' + (x + hS * .07) + ' ' + (sol - hS * .5) + 'L' + (x + hS * .1) + ' ' + sol + 'Z"/></g>';
+    return '<svg class="objet vue__echelle" viewBox="0 0 320 400" aria-hidden="true" focusable="false">'
+      + '<path class="vue__sol" d="M14 ' + sol + 'H306"/>' + silh
+      + '<use href="#v-obj" x="' + (214 - wO / 2) + '" y="' + (sol - hO) + '" width="' + wO + '" height="' + hO + '"/>'
+      + '<text class="vue__cote" x="' + x + '" y="' + (sol - hS - 8) + '">' + st + NV.ESP + 'cm</text>'
+      + '<text class="vue__cote" x="214" y="' + Math.max(16, sol - hO - 8) + '">' + L + NV.ESP + 'cm</text></svg>';
+  }
+  var VUES = {
+    entiere: { n: 'Vue entière', h: function () { return use('0 0 320 400'); }, leg: function () { return 'Dessin de la référence ' + a.code + ', vue entière.'; } },
+    detail: { n: 'Détail', h: function () { return use(DETAIL[a.famille] || '60 60 200 200', 'vue__zoom'); }, leg: function () { return 'Vue de détail : le même dessin, agrandi.'; } },
+    echelle: { n: 'À l’échelle', h: echelle, leg: function () { return 'À l’échelle : ' + longueur() + NV.ESP + 'cm à côté d’une personne de ' + moi.taille + NV.ESP + 'cm.'; } },
+    situation: { n: 'En situation', h: function () { return '<div class="vue__situ">' + use('0 0 320 400') + '</div>'; }, leg: function () { return 'Mise en situation : le dessin posé sur une photo de montagne.'; } }
+  };
+  function peindreVue() {
+    var z = $('#a-dessin');
+    z.innerHTML = VUES[vue].h();
+    z.setAttribute('role', 'img');
+    z.setAttribute('aria-label', a.nom + ', ' + fam.nom + '. ' + VUES[vue].leg());
+    $('#a-vue-leg').textContent = VUES[vue].leg();
+    NV.$$('button', $('#a-vues')).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-vue') === vue ? 'true' : 'false'); });
+  }
+  $('#a-vues').innerHTML = Object.keys(VUES).map(function (k) {
+    var v = k === 'echelle' ? '<span class="vues__ico">' + NV.picto('regle') + '</span>' : k === 'situation' ? '<span class="vues__ico vues__ico--situ"></span>' : use(k === 'detail' ? (DETAIL[a.famille] || '60 60 200 200') : '0 0 320 400');
+    return '<button type="button" data-vue="' + k + '" aria-pressed="false">' + v + '<span>' + VUES[k].n + '</span></button>';
+  }).join('');
+  $('#a-vues').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    vue = b.getAttribute('data-vue'); peindreVue();
+  });
 
   /* ---------- Prix sur la durée ---------- */
   function peindrePrix() {
@@ -71,6 +118,7 @@
       $('#a-conseil-t').textContent = 'Taille conseillée';
       p.textContent = c.pourquoi;
     }
+    if (vue === 'echelle') peindreVue();
     if (a.tailles.length < 2) {
       $('#a-tailles-b').hidden = true;
       $('#a-stature').closest('span').hidden = true;
@@ -91,7 +139,7 @@
     tailleChoisie = 0; peindreTailles();
   });
   $('#a-tailles').addEventListener('change', function (e) {
-    if (e.target.name === 'taille') tailleChoisie = +e.target.value;
+    if (e.target.name === 'taille') { tailleChoisie = +e.target.value; if (vue === 'echelle') peindreVue(); }
   });
 
   /* ---------- Ajouter ---------- */
@@ -100,7 +148,7 @@
     var qui = NV.groupe().length ? 0 : -1;
     if (NV.panier.a(a.id, qui)) { NV.panier.taille(a.id, qui, tailleChoisie); NV.dire('Déjà dans la réservation, taille mise à jour.'); return; }
     NV.panier.ajouter(a.id, tailleChoisie, qui);
-    NV.panier.ouvrir();
+    NV.envol($('#a-dessin svg'), NV.panier.ouvrir);
   });
 
   /* ---------- Souvent pris ensemble ---------- */
@@ -117,5 +165,6 @@
   peindrePrix();
   peindreDispo();
   peindreTailles();
+  peindreVue();
   NV.observer(g);
 })();

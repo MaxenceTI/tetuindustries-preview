@@ -82,7 +82,7 @@
   };
   var LEAF = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5C2.5 7 6.5 3 13.5 2.5 13 9.5 9 13.5 2.5 13.5z"/></svg>';
   function leaves(n) {
-    var s = '<span class="leaves" role="img" aria-label="Note : ' + n + ' sur 5">';
+    var s = '<span class="leaves" role="img" aria-label="Note\u00a0: ' + n + ' sur 5">';
     for (var i = 1; i <= 5; i++) s += '<span class="' + (i <= n ? 'on' : '') + '">' + LEAF + '</span>';
     return s + '</span>';
   }
@@ -272,7 +272,7 @@
   function gauge(sub) {
     var pct = Math.min(100, sub / GIFT_TIER * 100);
     var msg;
-    if (sub >= GIFT_TIER) msg = '<strong>Tout est offert</strong> : la livraison et une Brume Ondée format voyage (30 ml).';
+    if (sub >= GIFT_TIER) msg = '<strong>Tout est offert</strong>\u00a0: la livraison et une Brume Ondée format voyage (30 ml).';
     else if (sub >= FREE_SHIP) msg = '<strong>Livraison offerte.</strong> Plus que ' + money(GIFT_TIER - sub) + ' pour une brume format voyage.';
     else msg = 'Livraison offerte dès 60' + NNBSP + '€ · plus que <strong>' + money(FREE_SHIP - sub) + '</strong>.';
     return '<div class="gauge" data-reached="' + (sub >= FREE_SHIP ? (sub >= GIFT_TIER ? 2 : 1) : 0) + '">' +
@@ -350,7 +350,9 @@
         '<button type="button" class="btn btn--sm btn--ghost" data-add="' + up_p.handle + '" data-variant="' + uv.id + '">Ajouter<span class="sr-only"> ' + esc(up_p.name) + '</span></button></div></div>';
     }
 
-    body.innerHTML = gauge(sub) + '<ul class="lines">' + lines + '</ul>' + samples + up;
+    var dl = delivery();
+    var quand = '<p class="cart-when">' + I.truck + '<span>' + (dl.before ? 'Commandé avant 14' + NNBSP + 'h, livré ' : 'Expédié ' + frDate(dl.ship).split(' ')[0] + ', livré ') + '<strong>' + frDate(dl.deliver) + '</strong>.</span></p>';
+    body.innerHTML = gauge(sub) + '<ul class="lines">' + lines + '</ul>' + quand + samples + up;
     foot.innerHTML =
       '<div class="foot__row"><span>Sous-total</span><strong>' + money(sub) + '</strong></div>' +
       '<div class="foot__row foot__row--muted"><span>Livraison</span><span>' + (sub >= FREE_SHIP ? 'Offerte' : money(SHIPPING) + ' · offerte dès 60' + NNBSP + '€') + '</span></div>' +
@@ -487,6 +489,21 @@
     return { before: before, ship: ship, deliver: deliver, deliverMax: addBusiness(deliver, 1), minutes: mins, cutoff: cutoff };
   }
 
+  /* ---------- Ajout : la photo file vers le panier (rien ne bouge en mouvement réduit) ---------- */
+  function envol(source, fin) {
+    var cible = $$('[data-open-cart]').filter(function (b) { return b.offsetParent !== null; })[0];
+    if (reduceMotion.matches || !source || !cible || !source.animate) { fin(); return; }
+    var a = source.getBoundingClientRect(), b = cible.getBoundingClientRect();
+    if (!a.width || a.bottom < 0 || a.top > window.innerHeight) { fin(); return; }
+    var v = source.cloneNode(true);
+    v.removeAttribute('loading'); v.setAttribute('alt', ''); v.setAttribute('aria-hidden', 'true'); v.className = 'envol';
+    v.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
+    document.body.appendChild(v);
+    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    v.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + Math.min(.3, 56 / a.width) + ')', opacity: .4 }],
+      { duration: 460, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = function () { document.body.removeChild(v); fin(); };
+  }
+
   /* ---------- Pop-up newsletter ---------- */
   var nlEl;
   function buildNewsletter() {
@@ -522,7 +539,7 @@
       e.preventDefault();
       var input = $('input[type="email"]', form), err = $('.field__err', form), val = input.value.trim();
       if (!val) { err.textContent = 'Indiquez votre adresse e-mail pour recevoir le guide.'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
-      if (!EMAIL_RE.test(val)) { err.textContent = 'Cette adresse semble incomplète : vérifiez le « @ » et le domaine (ex. : prenom@domaine.fr).'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      if (!EMAIL_RE.test(val)) { err.textContent = 'Cette adresse semble incomplète\u00a0: vérifiez le «\u00a0@\u00a0» et le domaine (ex.\u00a0: prenom@domaine.fr).'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
       input.removeAttribute('aria-invalid'); err.textContent = '';
       store(KEY_NL, { at: Date.now(), status: 'subscribed' });
       var success = '<div class="nl-success" tabindex="-1">' +
@@ -599,7 +616,7 @@
   window.Ondee = {
     $: $, $$: $$, money: money, perLitre: perLitre, esc: esc, img: img, I: I, leaves: leaves, giftcard: giftcard,
     byHandle: byHandle, variantOf: variantOf, Cart: Cart, Drawer: Drawer, toast: toast, Overlay: Overlay,
-    delivery: delivery, frDate: frDate, reveal: initReveal, addRitual: addRitual, waveSvg: waveSvg,
+    delivery: delivery, frDate: frDate, envol: envol, reveal: initReveal, addRitual: addRitual, waveSvg: waveSvg,
     openNewsletter: openNewsletter, PRODUCTS: PRODUCTS, RITUALS: RITUALS, reduceMotion: reduceMotion, NNBSP: NNBSP
   };
 

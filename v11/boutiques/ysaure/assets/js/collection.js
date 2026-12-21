@@ -105,7 +105,7 @@
     });
     var trailing = n > 6 ? (n - 6) % cols : n % cols;
     if (n && trailing) html += filler(cols - trailing);
-    if (!n) html = '<div class="empty-state"><p class="h3">Aucune pièce ne correspond.</p><p>Élargissez la fourchette de prix ou retirez un filtre&#8239;: la collection ne compte que sept pièces, toutes fabriquées à la demande.</p><button type="button" class="btn btn--ghost" data-clear>Effacer les filtres</button></div>';
+    if (!n) html = '<div class="empty-state"><p class="h3">Aucune pièce ne correspond.</p><p>Élargissez la fourchette de prix ou retirez un filtre&#8239;: la collection ne compte que sept pièces, toutes faites à l’atelier.</p><button type="button" class="btn btn--ghost" data-clear>Effacer les filtres</button></div>';
     grid.innerHTML = html;
     grid.setAttribute('aria-busy', 'false');
     Y.initQuick(grid); Y.observeReveals(grid);

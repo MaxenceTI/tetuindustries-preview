@@ -811,7 +811,7 @@
     o = o || {};
     if (AVEC_PHOTO.indexOf(l.id) < 0) return LR.dessin(l.type, o);
     var b = 'assets/img/' + l.id;
-    var alt = o.titre || (l.nom + ', photographi\u00e9 dans l\u2019atelier');
+    var alt = o.titre || (l.nom + ', photo prise \u00e0 l\u2019atelier');
     return '<img class="piece-photo" src="' + b + '-800.webp"'
       + ' srcset="' + b + '-480.webp 480w, ' + b + '-800.webp 800w, ' + b + '-1280.webp 1280w"'
       + ' sizes="' + (o.sizes || '(max-width: 700px) 92vw, 30vw') + '"'

@@ -12,7 +12,7 @@
     /* ---------- Quatre défauts, de près ---------- */
     var choix = [
       { id: 'buffet-compas', d: 0, t: 'L’auréole du vase', p: 'Sur le plateau du buffet, à gauche. Le ponçage l’a atténuée sans l’effacer&nbsp;: le placage est trop fin pour insister.' },
-      { id: 'fauteuil-cognac', d: 0, t: 'Le velours lustré', p: 'Dix centimètres sur l’accoudoir droit, là où se posait la main. Cela ne file pas, et cela s’estompe à l’usage.' },
+      { id: 'fauteuil-cognac', d: 0, t: 'Le vernis usé', p: 'Dix centimètres sur l’accoudoir droit, là où se posait la main. Ciré, pas reverni\u00a0: la patine reste.' },
       { id: 'miroir-pareclose', d: 0, t: 'Le tain piqué', p: 'Une bande de trois centimètres en bas du miroir. C’est ce qui fait qu’il a cent vingt ans.' },
       { id: 'gueridon-marbre', d: 1, t: 'La rouille ancienne', p: 'Sous la cire, au pied du guéridon. Stabilisée, elle ne tache pas le sol et ne progresse plus.' }
     ];
@@ -30,6 +30,34 @@
     ['chaises-bistrot', 'commode-noyer', 'table-ferme', 'lampe-architecte', 'miroir-pareclose', 'service-faience'].forEach(function (id, i) {
       zI.appendChild(LR.carte(LR.lot(id), i));
     });
+
+    /* ---------- Le mur d'inventaire du hero ----------
+       Une pièce en vente, et un exemple de pièce retenue dont le compte à rebours tourne :
+       c'est une démonstration du mécanisme, libellée comme telle. */
+    LR.$$('[data-mur]').forEach(function (el) {
+      var l = LR.lot(el.getAttribute('data-mur')), ex = el.classList.contains('mur__exemple');
+      var h3 = '<span class="etiquette feuille__num">Lot <b>' + l.lot + '</b></span><span class="mur__vis">' + LR.visuel(l, { sizes: '(max-width: 900px) 36vw, 16vw' }) + '</span>';
+      if (ex) {
+        el.innerHTML = h3 + '<p class="mur__ex"><span class="etq">Exemple&nbsp;: une pièce retenue</span>'
+          + '<span class="compte"><b data-exemple>19 min 42</b></span><span class="jauge" aria-hidden="true"><span data-exemple-j></span></span></p>';
+        el.setAttribute('role', 'img');
+        el.setAttribute('aria-label', 'Exemple de pièce retenue\u00a0: ' + l.nom + ', lot ' + l.lot + ', avec son compte à rebours de vingt minutes.');
+      } else {
+        el.href = 'piece.html?p=' + l.id;
+        el.innerHTML = h3 + '<span class="mur__leg"><span class="sr">' + l.nom + ', </span>' + LR.euros(l.prix) + '</span>';
+      }
+    });
+    (function () {
+      var t = 19 * 60 + 42, b = $('[data-exemple]'), j = $('[data-exemple-j]');
+      if (!b) return;
+      function tic() {
+        t = t > 0 ? t - 1 : LR.RESERVE.minutes * 60;
+        b.textContent = LR.texteCompte(t * 1000);
+        j.style.transform = 'scaleX(' + (t / (LR.RESERVE.minutes * 60)).toFixed(3) + ')';
+      }
+      tic();
+      setInterval(tic, 1000);
+    })();
 
     /* ---------- L'essai de réservation, dans le hero ---------- */
     var essai = $('#hero-essai'), lot = LR.lot('fauteuil-cognac');
@@ -59,7 +87,7 @@
       if (b.hasAttribute('data-reserver')) {
         if (LR.panier.reserver(lot.id)) {
           LR.dire('Le lot ' + lot.lot + ' est à vous pendant ' + LR.RESERVE.minutes + ' minutes.');
-          LR.panier.ouvrir();
+          LR.envol($('.mur__grand img, .mur__grand svg'), LR.panier.ouvrir);
         }
         return;
       }

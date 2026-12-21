@@ -17,6 +17,7 @@
     { nom: 'Mug', d: [12, 9, 10], c: '30' }, { nom: 'Chaussures', d: [33, 20, 12], c: '0' },
     { nom: 'Bouteille 75 cl', d: [31, 8, 8], c: '10' }
   ];
+  B.OBJETS = OBJETS;
   var BOITES = C.LISTE.filter(function (f) { return C.modele(f.modele).boite; });
 
   /* Renvoie les boîtes qui contiennent l'objet (mm) avec la marge par côté, de la plus ajustée à la plus large. */

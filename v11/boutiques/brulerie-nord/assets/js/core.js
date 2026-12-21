@@ -197,7 +197,7 @@
       var h = ligneHtml(l, i, cleNeuve && P.cle(l) === cleNeuve);
       if (l.type === 'abo') abos += h; else unite += h;
     });
-    corps.innerHTML = (abos ? '<p class="tiroir__groupe">Abonnement</p>' + abos : '') + (unite ? '<p class="tiroir__groupe">Achat à l’unité</p>' + unite : '');
+    corps.innerHTML = (abos ? '<p class="tiroir__groupe">Abonnement</p>' + abos : '') + (unite ? '<p class="tiroir__groupe">Achat à l’unité</p>' + unite : '') + quand() + suggestion(lignes);
 
     var p = '';
     if (!t.aAbo && t.sous < BN.FRANCO) {
@@ -214,6 +214,38 @@
     p += '<button type="button" class="btn btn--plein btn--large" data-valider>Valider la commande' + BN.ico('fleche', 'ico--fl') + '</button>';
     pied.innerHTML = p; pied.hidden = false;
   }
+
+  /* Le calendrier de la maison : torréfié le lundi, expédié le mardi, chez vous sous 48 h. */
+  function quand() {
+    var t = BN.prochaineTorref(), e = BN.prochainEnvoi();
+    return '<p class="tiroir__quand">' + BN.ico('colis') + '<span>Torréfié le <b>' + BN.dateLongue(t) + '</b>, expédié le lendemain, chez vous vers le <b>' + BN.dateLongue(BN.plus(e, 2)) + '</b>.</span></p>';
+  }
+  /* Un café de la carte qui n'est pas encore dans le panier, en sachet de 250 g. */
+  function suggestion(lignes) {
+    var pris = lignes.map(function (l) { return l.cafe; }), c = null;
+    ['estaminet', 'beffroi', 'pave', 'ducasse'].concat(BN.CAFES.map(function (x) { return x.id; })).some(function (id) { if (pris.indexOf(id) < 0) { c = BN.cafe(id); return true; } return false; });
+    if (!c) return '';
+    return '<div class="propose"><p class="tiroir__groupe">Pour la semaine, aussi</p><div class="propose__l" style="--c:' + c.sac + '"><div class="ligne__vis">' + D.sachet(c, { mini: true, deco: true }) + '</div>'
+      + '<div><h3 class="ligne__nom"><a href="produit.html?cafe=' + c.id + '">' + esc(c.nom) + '</a></h3><p class="ligne__det">' + esc(c.notes.join(', ')) + '</p></div>'
+      + '<button type="button" class="btn btn--petit" data-ajout-rapide="' + c.id + '">Ajouter<span class="sr"> ' + esc(c.nom) + ', 250 g en grains,</span> ' + BN.euro(BN.prixUnite(c, 250)) + '</button></div></div>';
+  }
+
+  /* Le sachet file vers le panier avant l'ouverture du tiroir (sauf mouvement réduit). */
+  var calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  BN.envol = function (source, fin) {
+    var cible = $$('[data-panier-ouvrir]').filter(function (b) { return b.offsetParent !== null; })[0];
+    if (calme || !source || !cible || !source.animate) { fin(); return; }
+    var a = source.getBoundingClientRect(), b = cible.getBoundingClientRect();
+    if (!a.width || a.bottom < 0 || a.top > window.innerHeight) { fin(); return; }
+    var v = source.cloneNode(true);
+    v.setAttribute('aria-hidden', 'true'); v.removeAttribute('role'); v.removeAttribute('aria-label');
+    v.setAttribute('class', 'sachet envol');
+    v.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
+    document.body.appendChild(v);
+    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    v.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + Math.min(.3, 50 / a.width) + ')', opacity: .4 }],
+      { duration: 460, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = function () { document.body.removeChild(v); fin(); };
+  };
 
   function creerTiroir() {
     tiroir = document.createElement('dialog');

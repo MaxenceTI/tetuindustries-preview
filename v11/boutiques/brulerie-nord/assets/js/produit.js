@@ -42,10 +42,31 @@
   cadre.style.setProperty('--c', cafe.sac);
   $('[data-fiche]').style.setProperty('--c', cafe.sac);
 
+  /* Trois vues du même dessin : le sachet, l'étiquette de près, les trois formats côte à côte. */
+  var vue = 'sachet', vuesZ = document.createElement('div');
+  vuesZ.className = 'vues'; vuesZ.setAttribute('role', 'group'); vuesZ.setAttribute('aria-label', 'Vues du sachet');
+  cadre.insertAdjacentElement('afterend', vuesZ);
+  var VUES = [['sachet', 'Le sachet', 'Dessin du sachet choisi.'], ['etiquette', 'L’étiquette', 'Vue de détail\u00a0: l’étiquette et la pastille de torréfaction, agrandies.'], ['formats', 'Les formats', 'Les trois formats dessinés côte à côte\u00a0: 250\u00a0g, 500\u00a0g, 1\u00a0kg.'], ['situation', 'En situation', 'Mise en situation\u00a0: le dessin du sachet posé sur une photo de sacs de café vert.']];
   function dessinerSachet() {
     cadre.setAttribute('data-g', etat.taille);
-    cadre.innerHTML = D.sachet(cafe, { taille: etat.taille, mouture: etat.mouture, torref: torref });
+    cadre.setAttribute('data-vue', vue);
+    if (vue === 'formats') {
+      cadre.innerHTML = '<div class="pc__formats">' + BN.TAILLES.map(function (t) {
+        return '<span data-t="' + t.g + '"' + (t.g === etat.taille ? ' class="est-choisi"' : '') + '>' + D.sachet(cafe, { taille: t.g, mouture: etat.mouture, torref: torref }) + '<small>' + t.nom + '</small></span>';
+      }).join('') + '</div>';
+    } else {
+      cadre.innerHTML = D.sachet(cafe, { taille: etat.taille, mouture: etat.mouture, torref: torref });
+      if (vue === 'etiquette') $('svg', cadre).setAttribute('viewBox', '60 90 200 200');
+    }
+    vuesZ.innerHTML = VUES.map(function (v) { return '<button type="button" data-vue="' + v[0] + '" aria-pressed="' + (v[0] === vue) + '">' + v[1] + '</button>'; }).join('')
+      + '<p class="vues__leg">' + VUES.filter(function (v) { return v[0] === vue; })[0][2] + '</p>';
   }
+  vuesZ.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vue]');
+    if (!b) return;
+    vue = b.getAttribute('data-vue'); dessinerSachet();
+    $('[data-vue="' + vue + '"]', vuesZ).focus();
+  });
 
   /* ---------- Formulaire d'achat ---------- */
   var form = $('[data-achat]');
@@ -184,6 +205,7 @@
     e.preventDefault();
     var l = { type: etat.mode, cafe: cafe.id, mouture: etat.mouture, taille: etat.taille, qte: etat.qte };
     if (etat.mode === 'abo') l.rythme = etat.rythme;
-    BN.panier.ajouter(l);
+    BN.panier.ajouter(l, { ouvrir: false });
+    BN.envol($('.sachet', cadre), function () { BN.ouvrir($('#panier')); });
   });
 })();

@@ -122,14 +122,14 @@
     s += '<text x="222" y="350.5" text-anchor="end">' + esc(lot) + '</text></g>';
 
     /* pastille de torréfaction, datée */
-    s += '<g transform="translate(224 121) rotate(13)">';
+    s += '<g transform="translate(224 121) rotate(13)"><g class="sachet__tampon">';
     s += '<circle r="29" fill="#000" opacity=".2" cx="1.5" cy="2"/>';
     s += '<circle r="29" fill="' + PAPIER + '"/>';
     s += '<circle r="26.5" fill="none" stroke="' + c.accent + '" stroke-width="1.2"/>';
     s += '<circle r="14.5" fill="none" stroke="' + c.accent + '" stroke-width=".7"/>';
     s += '<text font-family="\'IBM Plex Mono\',monospace" font-weight="500" font-size="5.6" fill="' + c.accent + '"><textPath href="#' + k + 'c" textLength="124" lengthAdjust="spacing">TORRÉFIÉ LE LUNDI · ROUBAIX ·</textPath></text>';
     s += '<text y="3.2" text-anchor="middle" font-family="\'IBM Plex Mono\',monospace" font-weight="500" font-size="8.4" fill="' + c.accent + '">' + BN.dateTampon(torref) + '</text>';
-    s += '</g>';
+    s += '</g></g>';
     s += '</svg>';
     return s;
   };

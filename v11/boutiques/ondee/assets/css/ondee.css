@@ -558,6 +558,25 @@ main:focus { outline: none; }
 .promo__title em { color: var(--terre); }
 .promo__in > p:not(.eyebrow):not(.promo__small) { margin-bottom: 22px; max-width: 30ch; }
 .promo__small { font-size: .8125rem; margin-top: 14px; }
+.card--promo { justify-content: space-between; gap: 24px; }
+.promo__vis { display: grid; grid-template-columns: repeat(3, minmax(0, 92px)); gap: 10px; }
+.promo__vis span { aspect-ratio: 3 / 4; border-radius: 999px 999px 10px 10px; overflow: hidden; background: var(--lait); }
+.promo__vis span:nth-child(2) { transform: translateY(-10px); }
+.promo__vis img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Le geste de la maison : une goutte tombe sur « pluie » et s'étale en onde, une fois. */
+.pluie { position: relative; display: inline-block; }
+.pluie__g { position: absolute; left: -10%; width: 120%; top: -.95em; height: 2.25em; overflow: visible; pointer-events: none; }
+.pluie__goutte { fill: var(--eau-m, #8DB6B6); opacity: 0; animation: goutte .5s cubic-bezier(.55, 0, .9, .45) 1s both; }
+.pluie__onde { fill: none; stroke: var(--eau-m, #8DB6B6); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: onde .9s var(--ease) 1.45s both; }
+.pluie__onde--2 { animation-delay: 1.6s; }
+@keyframes goutte { 0% { opacity: 0; transform: translateY(-20px); } 15% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(74px); } }
+@keyframes onde { 0% { opacity: .9; transform: scale(.08, .3); } 100% { opacity: 0; transform: none; } }
+
+.cart-when { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border-radius: 16px; background: var(--lait); font-size: .875rem; line-height: 1.45; }
+.cart-when .ico { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.cart-when strong { font-weight: 600; }
+.envol { position: fixed; z-index: 400; margin: 0; object-fit: cover; border-radius: 12px; pointer-events: none; }
 
 /* =========================================================================
    ACCUEIL
@@ -851,6 +870,11 @@ main:focus { outline: none; }
 .fgroup legend { font-weight: 600; margin-bottom: 14px; float: left; width: 100%; }
 .fgroup__opts { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
 .fdrawer__foot { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 18px 28px 22px; border-top: 1px solid var(--line); }
+/* hauteur ≤ 500 px (téléphone en paysage) : le pied du tiroir masquait l'article, le tiroir défile d'un bloc */
+@media (max-height: 500px) {
+  .drawer, .fdrawer { overflow-y: auto; overscroll-behavior: contain; }
+  .drawer__body, .fdrawer__body { flex: none; overflow: visible; }
+}
 
 /* =========================================================================
    PRODUIT
@@ -1399,6 +1423,14 @@ a.tile:hover .tile__link .ico { transform: translateX(4px); }
   .hero__facts strong { font-size: 26px; }
   .hero__facts span { font-size: .8125rem; line-height: 1.35; display: block; }
   .hero__arch { aspect-ratio: 1 / 1.08; }
+  /* La photo des flacons passe sous le titre : le produit se voit dès le premier écran. */
+  .hero__text { display: contents; }
+  .hero__title { order: 1; margin-bottom: 20px; }
+  .hero__visual { order: 2; margin: 0 0 52px; }
+  .hero__visual .hero__arch { aspect-ratio: 5 / 4; }
+  .hero__lead { order: 3; margin-bottom: 28px; }
+  .hero__ctas { order: 4; }
+  .hero__facts { order: 5; }
   .rpill { padding: 12px 20px 12px 14px; font-size: .875rem; }
   .reviews, .pdp-reviews .reviews { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) 8px; scroll-padding-inline: var(--pad); scrollbar-width: none; }
   .reviews::-webkit-scrollbar { display: none; }

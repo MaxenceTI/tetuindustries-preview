@@ -163,7 +163,7 @@ window.ONDEE_PRODUCTS = [
   },
   {
     handle: 'carte-rituel',
-    keys: [{ n: '30\u202f€', pc: '1 soin', r: 'Une brume, un sérum', c: '#E79AA0' }, { n: '50\u202f€', pc: '1 rituel', r: 'Deux soins complices', c: '#8DB6B6' }, { n: '80\u202f€', pc: 'le coffret', r: 'Le matin complet', c: '#D98A70' }],
+    keys: [{ n: '30\u202f€', pc: '1 soin', r: 'Une brume, un sérum', c: '#E79AA0' }, { n: '50\u202f€', pc: '2 soins', r: 'Deux soins complices', c: '#8DB6B6' }, { n: '80\u202f€', pc: 'le coffret', r: 'Le matin complet', c: '#D98A70' }],
     name: 'Carte rituel',
     kind: 'Carte cadeau',
     tagline: 'Offrez un rituel, laissez-lui choisir les gestes.',

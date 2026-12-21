@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* filtres actifs */
     var h = '';
     GROUPES.forEach(function (g) { etat[g.id].forEach(function (v) { var o = g.options.filter(function (x) { return x.id === v; })[0]; h += '<button type="button" class="puce est-actif" data-retirer="' + g.id + ':' + v + '" aria-label="Retirer le filtre ' + o.nom + '">' + o.nom + B.ico('croix') + '</button>'; }); });
-    if (etat.q) h += '<button type="button" class="puce est-actif" data-retirer="q" aria-label="Retirer la recherche">« ' + B.esc(etat.q) + ' »' + B.ico('croix') + '</button>';
+    if (etat.q) h += '<button type="button" class="puce est-actif" data-retirer="q" aria-label="Retirer la recherche">«\u00a0' + B.esc(etat.q) + '\u00a0»' + B.ico('croix') + '</button>';
     actifs.innerHTML = h;
     bouton.lastChild.textContent = 'Filtres' + (nbActifs() ? ' (' + nbActifs() + ')' : '');
     majCompteurs();

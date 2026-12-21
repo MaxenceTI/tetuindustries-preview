@@ -42,7 +42,9 @@ document.addEventListener('DOMContentLoaded', function () {
       r.setAttribute('aria-valuetext', C.nombre(q) + ' pièces, ' + C.euro(p.unit) + ' l’unité');
       $('[data-s-q]', s).textContent = C.nombre(q) + ' pièces';
       $('[data-s-p]', s).innerHTML = B.paliersHtml(f, q);
-      $('[data-s-u]', s).textContent = C.euro(p.unit);
+      var u = $('[data-s-u]', s), nu = C.euro(p.unit);
+      if (u.textContent && u.textContent !== nu) { u.classList.remove('est-tombe'); void u.offsetWidth; u.classList.add('est-tombe'); }
+      u.textContent = nu;
       $('[data-s-t]', s).textContent = C.euro(p.total);
       $('[data-s-e]', s).textContent = p.economie ? '-' + C.euro(p.economie) : C.euro(0);
       z.className = 'pouce' + (po.max ? ' pouce--max' : ''); z.innerHTML = po.html;
