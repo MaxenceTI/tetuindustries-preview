@@ -69,7 +69,7 @@ window.SC = (function () {
       sortir: '30 minutes avant de servir', garde: '10 jours au frais', dispo: { hp: 'vitrine', ch: 'vitrine' } },
     { id: 'tout-frais', nom: 'Le Tout Frais', type: 'Chèvre frais moulé à la louche', lait: 'chevre', traitement: 'Lait cru', caractere: 'doux', force: 1,
       affinage: '4 jours d’égouttage', origine: 'Pays nantais', prixKg: 30,
-      phrase: 'Démoulé du matin, à peine égoutté, frais comme un yaourt.',
+      phrase: 'Égoutté quatre jours seulement, frais comme un yaourt.',
       texte: 'Il arrive de la ferme le mardi et le vendredi, posé sur sa feuille. Nature, avec de la ciboulette, ou sous un filet de miel : c’est le plus simple de la vitrine, et celui qui part le plus vite.',
       accord: { pain: 'Pain grillé encore tiède', fruit: 'Tomates cerises ou radis', douceur: 'Miel de printemps', verre: 'Citronnade maison' },
       sortir: 'À servir frais', garde: '5 jours au frais', dispo: { hp: 'vitrine', ch: 'peu' } },

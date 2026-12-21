@@ -139,7 +139,7 @@
       '<li><a href="index.html#deroule"><span>03</span>Comment ça se passe</a></li>' +
       '<li><a href="index.html#papier"><span>04</span>Papier et cadres</a></li>' +
       '<li><a href="index.html#cadeaux"><span>05</span>Idées cadeaux</a></li>' +
-      '</ul></nav><p class="menu__pied">Atelier d’impression à Angers. Tirage sous deux jours ouvrés, livraison offerte dès 60 €.</p>';
+      '</ul></nav><p class="menu__pied">Atelier d’impression à Angers. Tirage dès deux jours ouvrés, livraison offerte dès 60 €.</p>';
     document.body.appendChild(menu);
 
     document.addEventListener('click', function (ev) {
