@@ -244,7 +244,8 @@
     groupe: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.7a3.2 3.2 0 0 1 0 5.6M17.5 14.3c2.1.7 3.5 2.6 3.5 5.2"/>',
     filtre: '<path d="M4 7h16M7 12h10M10 17h4"/>',
     cadeau: '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-4-6-3.5-5-1 .6 1.4 3 1 5 1zM12 7c1.5-4 6-3.5 5-1-.6 1.4-3 1-5 1z"/>',
-    lieu: '<path d="M12 21c4.5-4.8 7-8.2 7-11.2a7 7 0 0 0-14 0c0 3 2.5 6.4 7 11.2z"/><circle cx="12" cy="9.8" r="2.5"/>'
+    lieu: '<path d="M12 21c4.5-4.8 7-8.2 7-11.2a7 7 0 0 0-14 0c0 3 2.5 6.4 7 11.2z"/><circle cx="12" cy="9.8" r="2.5"/>',
+    cadenas: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'
   };
   T.picto = function (nom) {
     return '<svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (P[nom] || '') + '</svg>';

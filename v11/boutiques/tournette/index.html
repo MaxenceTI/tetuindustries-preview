@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tournette, atelier de céramique à Lyon : cours de tour, stages et bons cadeaux</title>
+<title>Tournette, atelier de céramique à Lyon&nbsp;: cours de tour, stages et bons cadeaux</title>
 <meta name="description" content="Cours de tour de potier, modelage, émaillage et stages week-end en petit groupe à Lyon Croix-Rousse. Terre, outils et cuissons compris. Réservez votre créneau en ligne.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FBF1E0">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/tournette.css">
+<link rel="preload" href="assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="accueil">
 <p data-retour-ti style="margin:0;padding:9px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;background:#0d0d0d;color:#f4f1ea;font:500 13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><span>Concept réalisé par TETU Industries</span><a data-essai-ti href="produit.html" style="color:#f4f1ea;text-decoration:underline;text-underline-offset:3px;padding:6px 0">À essayer&nbsp;: réserver une séance sur le calendrier</a><a href="../../portfolio.html#tournette" target="_top" style="color:#f4f1ea;text-decoration:underline;text-underline-offset:3px;padding:6px 0"><span aria-hidden="true">← </span>Retour au portfolio</a></p>
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<div class="annonce"><p><span data-annonce>De nouveaux créneaux ouvrent chaque mois.</span> <a href="collection.html">Voir les dates</a></p></div>
+<div class="annonce"><p><span data-annonce>De nouveaux créneaux chaque mois.</span> <a href="collection.html">Voir les dates</a></p></div>
 <header class="entete">
   <div class="entete__in conteneur">
     <a class="logo" href="index.html" aria-label="Tournette, retour à l’accueil">
@@ -78,11 +80,13 @@
             <path class="l f-creme" d="M84 452 V486 C84 538 476 538 476 486 V452Z"/>
             <ellipse class="l f-creme" cx="280" cy="452" rx="196" ry="38"/>
             <ellipse class="l f-ocre" cx="280" cy="448" rx="126" ry="21"/>
-            <!-- pièce en cours -->
+            <!-- pièce en cours : la paroi monte une fois, à l'arrivée -->
+            <g class="hero__piece">
             <path class="l f-terre" d="M222 444 C194 392 206 330 232 284 H328 C354 330 366 392 338 444 C320 457 240 457 222 444Z"/>
             <ellipse class="l f-fonce" cx="280" cy="284" rx="48" ry="13"/>
             <path class="l fin tourne" d="M211 384 C246 402 314 402 349 384"/>
             <path class="l fin tourne" d="M216 340 C250 355 310 355 344 340"/>
+            </g>
             <!-- mains -->
             <g transform="translate(218 376) rotate(-22)"><g class="main-g">
               <rect class="l f-cobalt" x="-330" y="-42" width="226" height="84" rx="42"/>
@@ -102,7 +106,7 @@
             <circle class="p goutte" cx="186" cy="262" r="6"/><circle class="p goutte" cx="380" cy="250" r="5"/><circle class="p goutte" cx="402" cy="296" r="4"/><circle class="p goutte" cx="160" cy="300" r="4"/><circle class="p goutte" cx="280" cy="236" r="5"/>
           </svg>
         </div>
-        <p class="hero__pastille"><span><b>10</b>personnes au plus par séance</span></p>
+        <p class="hero__pastille"><span><b data-compteur="10">10</b>personnes au plus par séance</span></p>
       </div>
     </div>
   </section>
@@ -326,7 +330,7 @@
       </div>
     </div>
     <div class="pied__bas">
-      <p>© <span data-annee>2026</span> Tournette. Prix TTC, terre et cuissons comprises.</p>
+      <p>© <span data-annee>2026</span> Tournette. Prix TTC. Terre et cuissons comprises, sauf au tour libre.</p>
       <p>Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
     </div>
   </div>

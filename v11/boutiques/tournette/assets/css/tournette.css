@@ -243,6 +243,25 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 .total span:first-child { font-weight: 600; }
 .total strong { font-family: var(--titre); font-weight: 900; font-variation-settings: 'SOFT' 100; font-size: 1.9rem; }
 .tiroir__note { font-size: .9rem; color: var(--gris); margin-bottom: 14px; }
+.ligne--billet { position: relative; grid-template-columns: 76px 1fr; margin: 14px 0; padding: 16px 16px 14px; border: var(--trait); border-radius: var(--r-s); background: var(--faience); border-bottom: var(--trait); }
+.ligne--billet::before, .ligne--billet::after { content: ''; position: absolute; left: 92px; width: 18px; height: 18px; border: var(--trait); border-radius: 50%; background: var(--creme); }
+.ligne--billet::before { top: -10px; clip-path: inset(50% 0 0 0); }
+.ligne--billet::after { bottom: -10px; clip-path: inset(0 0 50% 0); }
+.ligne--billet > div + div { padding-left: 18px; border-left: 2px dashed var(--filet); }
+.ligne__fourni { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: .875rem; font-weight: 500; }
+.ligne__fourni .picto { width: 18px; height: 18px; padding: 2px; flex: none; border-radius: 50%; background: var(--ocre); stroke-width: 2.6; }
+.ligne.est-neuf { animation: neuf .7s var(--doux) .15s both; }
+@keyframes neuf { from { opacity: 0; transform: translateY(-12px) rotate(-1.5deg); } }
+.sugg { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; margin: 6px 0 4px; padding: 14px 16px; border: 2px dashed var(--filet); border-radius: var(--r-s); }
+.sugg__ico { display: grid; place-items: center; width: 44px; height: 44px; border: var(--trait); border-radius: 50%; background: var(--terre-vif); }
+.sugg__ico .picto { width: 24px; height: 24px; }
+.sugg p { font-size: .9rem; color: var(--gris); }
+.sugg b { display: block; color: var(--nuit); }
+.sugg .btn { grid-column: 1 / -1; }
+.tiroir__gages { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; font-size: .85rem; color: var(--gris); }
+.tiroir__gages .picto { width: 17px; height: 17px; }
+.vol { position: fixed; z-index: 120; pointer-events: none; }
+.vol .seance__date { width: 76px; height: 84px; background-clip: padding-box; box-shadow: 4px 5px 0 var(--nuit); }
 .tiroir__fin { padding: 14px 16px; border: var(--trait); border-radius: var(--r-s); background: var(--ocre-pale); font-size: .9375rem; margin-top: 12px; }
 
 .menu__liens { padding-top: 12px; }
@@ -272,6 +291,9 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 .hero__arche .dessin { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero__soleil { fill: var(--ocre); }
 .hero .tourne { stroke-dasharray: 26 14; animation: file 1.1s linear infinite; }
+/* Geste signature : à l'arrivée, la paroi monte sur le tour (une fois) pendant que la pastille compte jusqu'à dix */
+.hero__piece { transform-box: view-box; transform-origin: 280px 450px; animation: monte 1.1s cubic-bezier(.3, 1.3, .5, 1) .2s both; }
+@keyframes monte { from { transform: scale(1.18, .3); } 60% { transform: scale(.97, 1.04); } }
 @keyframes file { to { stroke-dashoffset: -40; } }
 .hero .main-g { animation: appui 2.6s ease-in-out infinite; transform-origin: 140px 420px; }
 .hero .main-d { animation: appui 2.6s ease-in-out infinite reverse; transform-origin: 420px 420px; }
@@ -295,6 +317,15 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
   .hero__image { max-width: 460px; width: 100%; margin-inline: auto; }
   .hero__pastille { left: auto; right: -6px; bottom: auto; top: -4px; width: 106px; height: 106px; padding: 8px; font-size: .8rem; transform: rotate(9deg); animation: none; }
   .hero__pastille b { font-size: 1.5rem; }
+}
+@media (max-width: 600px) {
+  /* Premier écran : l'arche passe entre le titre et le texte */
+  .hero__texte { display: contents; }
+  .hero__grille { gap: 0; }
+  .hero__image { order: 1; width: 74%; margin: 22px auto 6px; }
+  .hero .chapo, .hero__actions, .hero__points { order: 2; }
+  .hero__pastille { left: -12px; bottom: 18px; width: 96px; height: 96px; font-size: .7rem; }
+  .hero__pastille b { font-size: 1.3rem; }
 }
 @media (max-width: 520px) {
   .hero__actions .btn { width: 100%; }
@@ -563,7 +594,17 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 .fiche__tete h1 { font-size: clamp(2.3rem, 4.6vw, 4rem); margin: 14px 0 16px; }
 .fiche__prix { display: flex; align-items: baseline; gap: 10px; margin: 18px 0 4px; }
 .fiche__prix b { font-family: var(--titre); font-weight: 900; font-variation-settings: 'SOFT' 100; font-size: 2.4rem; line-height: 1; color: var(--terre); }
-.fiche__image { position: relative; margin-top: 8px; border: var(--trait); border-radius: 999px 999px var(--r-l) var(--r-l); padding: 5% 29% 2%; }
+.fiche__image { position: relative; margin-top: 8px; border: var(--trait); border-radius: 999px 999px var(--r-l) var(--r-l); padding: 8% 17% 3%; overflow: hidden; aspect-ratio: 1 / .78; display: grid; align-items: end; }
+.fiche__image--photo { padding: 0; }
+.fiche__photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.fiche__image--pieces { padding: 12% 12% 6%; }
+.fiche__legende { margin-top: 10px; font-size: .875rem; color: var(--gris); text-align: center; }
+.vues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.vues button { display: grid; gap: 6px; justify-items: center; font-size: .875rem; font-weight: 600; color: var(--nuit); }
+.vues__vis { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; padding: 8px 22%; border: 2px solid var(--filet); border-radius: var(--r-s); transition: border-color .2s; }
+.vues__vis img { width: 100%; height: 100%; object-fit: cover; }
+.vues button:has(img) .vues__vis { padding: 0; }
+.vues button[aria-pressed="true"] .vues__vis { border-color: var(--nuit); box-shadow: 3px 3px 0 var(--nuit); }
 .fiche__image .dessin { animation: balance 6s ease-in-out infinite; transform-origin: 50% 92%; }
 @keyframes balance { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 .fiche__texte { margin-top: 36px; }
@@ -686,7 +727,8 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 @media (max-width: 1000px) {
   .fiche { grid-template-columns: 1fr; }
   .fiche__tete { order: 1; } .fiche__resa { order: 2; } .fiche__suite { order: 3; }
-  .fiche__image { max-width: 420px; padding: 7% 24% 4%; }
+  .fiche__image { max-width: 420px; }
+  .fiche__legende, .vues { max-width: 420px; }
   .resa { position: static; }
 }
 @media (min-width: 1001px) {
@@ -697,7 +739,7 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 @media (max-width: 480px) {
   .resa { padding: 20px 16px 20px; border-radius: 28px; margin-inline: -6px; }
   .creneau { padding: 12px 14px; }
-  .fiche__image { max-width: 300px; }
+  .fiche__image, .fiche__legende, .vues { max-width: none; }
 }
 
 /* ---------- Bon cadeau ---------- */
@@ -795,3 +837,10 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 /* Bande photo pleine largeur, entre deux sections. */
 .bande-photo { position: relative; height: clamp(150px, 19vw, 250px); overflow: hidden; background: #1B2A5E; }
 .bande-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+
+/* ====== Téléphone en paysage (hauteur ≤ 500 px) ====== */
+/* le pied du tiroir masquait la séance ajoutée : le tiroir défile d'un bloc */
+@media (max-height: 500px) {
+  .tiroir { overflow-y: auto; overscroll-behavior: contain; }
+  .tiroir__corps { flex: none; overflow: visible; }
+}

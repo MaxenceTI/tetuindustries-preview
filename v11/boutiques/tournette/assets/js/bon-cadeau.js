@@ -153,7 +153,7 @@
     if (!b.de) fautes.push(erreur(form.de, 'err-de', 'Indiquez votre prénom, il figure sur le bon.'));
     if (b.canal === 'email') {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.mail)) {
-        fautes.push(erreur(form.mail, 'err-mail', b.mail ? 'Cette adresse semble incomplète : il faut un @ et un point.' : 'Indiquez l’e-mail du destinataire, ou choisissez « À imprimer ».'));
+        fautes.push(erreur(form.mail, 'err-mail', b.mail ? 'Cette adresse semble incomplète : il faut un @ et un point.' : 'Indiquez l’e-mail du destinataire, ou choisissez «\u00a0À imprimer\u00a0».'));
       }
       if (!b.envoi || b.envoi < champDate.min || b.envoi > champDate.max) {
         fautes.push(erreur(champDate, 'err-date', 'Choisissez une date entre aujourd’hui et le ' + T.dateSimple(finEnvoi, true) + '.'));

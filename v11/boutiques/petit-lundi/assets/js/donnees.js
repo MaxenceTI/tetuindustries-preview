@@ -102,7 +102,7 @@ window.PL = (function () {
     { id: 'pantalon-genou', nom: 'Le Genou', genre: 'Pantalon', type: 'bas', dessin: 'pantalon', opts: { genoux: true }, forme: 'arche', prix: 32,
       tailles: gamme(4, 10), couleurs: ['bleu', 'marine', 'moutarde', 'sapin'],
       accroche: 'Le pantalon de toile aux genoux doublés, pour ceux qui vivent par terre.',
-      texte: 'Une toile de coton serrée, une taille élastique qui s’enfile seul, et deux pièces de renfort piquées aux genoux, là où tous les pantalons finissent par céder. L’ourlet à revers se déplie quand les jambes poussent.',
+      texte: 'Une toile de coton serrée, une taille élastique qu’on enfile seul, et deux pièces de renfort piquées aux genoux, là où tous les pantalons finissent par céder. L’ourlet à revers se déplie quand les jambes poussent.',
       points: ['Genoux doublés, piqûre double', 'Taille élastique et cordon', 'Ourlet à revers : 4 cm de réserve'],
       matiere: '100 % coton, toile sergée 260 g/m²', soin: 'franc', lot: true },
     { id: 'jogging-mou', nom: 'Le Mou', genre: 'Jogging', type: 'bas', dessin: 'pantalon', opts: { jogging: true }, forme: 'rond', prix: 26,

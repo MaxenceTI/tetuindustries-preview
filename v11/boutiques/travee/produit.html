@@ -38,7 +38,8 @@
 <div class="cfg">
   <section class="cfg__plan" aria-label="Plan du meuble">
     <div class="plan__barre">
-      <p class="plan__titre"><span>Face et profil, cotes en cm</span></p>
+      <p class="plan__titre"><span id="plan-titre">Face et profil, cotes en cm</span></p>
+      <div class="plan__mode" role="group" aria-label="Vue du meuble"><button type="button" data-mode="plan" aria-pressed="true">Plan</button><button type="button" data-mode="rendu" aria-pressed="false">Mise en situation</button></div>
       <div class="plan__vues" role="group" aria-label="Affichage du plan">
         <label class="coche"><input type="checkbox" id="v-cotes" checked><i aria-hidden="true"></i>Cotes</label>
         <label class="coche"><input type="checkbox" id="v-sil" checked><i aria-hidden="true"></i>Silhouette</label>
@@ -47,6 +48,7 @@
     </div>
     <div class="plan__feuille" id="plan-feuille">
       <svg id="plan" role="img" aria-label="Plan coté du meuble"></svg>
+      <p class="plan__legende" id="plan-legende" hidden>Rendu indicatif, teintes à confirmer sur échantillon</p>
       <div class="annot" id="annot" role="status" aria-live="polite">
         <svg class="annot__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 17.5v.5"/></svg>
         <p id="annot-txt"></p>

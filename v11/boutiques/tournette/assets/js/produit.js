@@ -12,7 +12,7 @@
 
   /* ---------- Contenu de la fiche ---------- */
   function poser(cle, html) { $$('[data-f="' + cle + '"]').forEach(function (el) { el.innerHTML = html; }); }
-  document.title = a.nom + ' : réserver une séance, Tournette';
+  document.title = a.nom + '\u00a0: réserver une séance, Tournette';
   var meta = $('meta[name="description"]'); if (meta) meta.setAttribute('content', a.accroche + ' ' + T.dureeTxt(a) + ', ' + T.euros(a.prix) + ' ' + a.parUnite + '. Réservez votre créneau en ligne.');
   poser('nom', T.nomHTML(a)); poser('nom-court', a.nom);
   poser('accroche', a.accroche);
@@ -22,7 +22,30 @@
     '<span class="etiquette">' + T.picto('horloge') + T.dureeTxt(a) + '</span>' +
     '<span class="etiquette">' + T.picto('groupe') + a.places + ' ' + a.unites + ' au plus</span>' +
     '<span class="etiquette">' + a.age + '</span>');
-  var image = $('[data-f="image"]'); image.classList.add('teinte-' + a.teinte); image.innerHTML = T.dessin(a.illu);
+  /* Galerie : l'illustration de l'atelier, la photo du tour, des pièces d'exemple. Chaque vue dit ce qu'elle est. */
+  var illuPieces = a.illu === 'etagere' ? 'bol' : 'etagere';
+  var image = $('[data-f="image"]'), VUES = [
+    ['illu', 'L’atelier', 'Illustration de l’atelier ' + a.nom.toLowerCase()],
+    ['photo', 'Le tour', 'Photo de l’atelier, un tour en marche'],
+    ['pieces', 'Vos pièces', 'Exemple de pièces à la sortie du four']
+  ];
+  function vueHTML(v) {
+    if (v === 'photo') return '<img class="fiche__photo" src="assets/img/tour-1280.webp" alt="Un tour de potier en marche, la terre qui tourne" width="1280" height="427" decoding="async">';
+    return T.dessin(v === 'pieces' ? illuPieces : a.illu);
+  }
+  function montrer(v) {
+    image.className = 'fiche__image teinte-' + (v === 'pieces' ? 'ocre' : a.teinte) + ' fiche__image--' + v;
+    image.innerHTML = vueHTML(v);
+    $('[data-f="legende"]').textContent = VUES.filter(function (x) { return x[0] === v; })[0][2];
+    $$('[data-vue]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vue') === v)); });
+  }
+  image.insertAdjacentHTML('afterend', '<p class="fiche__legende" data-f="legende"></p><div class="vues" role="group" aria-label="Vues de l’atelier">'
+    + VUES.map(function (x) {
+      return '<button type="button" data-vue="' + x[0] + '" aria-pressed="false"><span class="vues__vis teinte-' + (x[0] === 'pieces' ? 'ocre' : a.teinte) + '">'
+        + (x[0] === 'photo' ? '<img src="assets/img/tour-480.webp" alt="" width="480" height="160" loading="lazy" decoding="async">' : T.dessin(x[0] === 'pieces' ? illuPieces : a.illu)) + '</span>' + x[1] + '</button>';
+    }).join('') + '</div>');
+  $('.vues').addEventListener('click', function (e) { var b = e.target.closest('[data-vue]'); if (b) montrer(b.getAttribute('data-vue')); });
+  montrer('illu');
   poser('intro', a.intro); poser('suite', a.suite); poser('repart', a.repart);
   poser('offrir', 'Vous préférez l’offrir\u00A0? <a href="bon-cadeau.html?a=' + a.id + '">Composer un bon cadeau pour cet atelier</a>');
   poser('combien', personne ? 'Combien serez-vous\u00A0?' : 'Combien de ' + a.unites + '\u00A0?');
@@ -134,10 +157,10 @@
       var ok = choisissable(j), cls = 'jour', dit = T.dateLongue(j.d);
       if (j.etat === 'dispo') { cls += ' jour--dispo'; dit += ' : ' + j.reste + ' ' + unites(j.reste) + (j.reste > 1 ? ' restantes' : ' restante'); }
       else if (j.etat === 'peu') { cls += ' jour--dispo jour--peu'; dit += ' : ' + (j.reste > 1 ? 'plus que ' + j.reste + ' ' + unites(j.reste) : 'dernière ' + unites(1)); }
-      else if (j.etat === 'complet') { cls += ' jour--complet'; dit += ' : complet, liste d’attente ouverte'; }
-      else if (j.etat === 'ferme') { cls += ' jour--ferme'; dit += ' : atelier fermé'; }
-      else if (j.etat === 'passe') dit += ' : date passée';
-      else dit += ' : pas de séance';
+      else if (j.etat === 'complet') { cls += ' jour--complet'; dit += '\u00a0: complet, liste d’attente ouverte'; }
+      else if (j.etat === 'ferme') { cls += ' jour--ferme'; dit += '\u00a0: atelier fermé'; }
+      else if (j.etat === 'passe') dit += '\u00a0: date passée';
+      else dit += '\u00a0: pas de séance';
       if (j.cle === T.cle(T.AUJ)) cls += ' jour--auj';
       if (j.cle === suite) cls += ' jour--suite';
       h += '<td><button type="button" class="' + cls + '" data-date="' + j.cle + '" tabindex="' + (j.cle === actif ? '0' : '-1') + '"' +
@@ -319,10 +342,13 @@
       if (cible) cible.focus();
       return;
     }
-    var q = etat.qte;
+    var q = etat.qte, d = T.date(c.date);
     etat.qte = 1;
+    T.marquerAjout();
     T.panier.ajouterSeance(c, q);          /* déclenche trn:panier, donc un nouveau rendu */
-    T.ouvrirPanier($('[data-ajouter]', zoneCombien));
+    var bouton = $('[data-ajouter]', zoneCombien);
+    T.voler(bouton, '<div class="seance__date teinte-' + a.teinte + '"><span>' + T.JOURS_C[d.getDay()] + '</span><b>' + d.getDate() + '</b><span>' + T.MOIS_C[d.getMonth()] + '</span></div>',
+      function () { T.ouvrirPanier(bouton); });
   });
 
   /* Le panier change (ici ou dans le tiroir) : les places restantes aussi. */

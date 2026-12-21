@@ -182,13 +182,14 @@
       { x: 168, y: 256, L: 96,  rot: 12,  sx: 1,   f: F5, tr: 1, c: V.a, px: 160 },
       { x: 118, y: 268, L: 44,  rot: -30, sx: .9,  f: [],  tr: 0, c: '#5C9166', px: 158 }
     ];
-    feuilles.forEach(function (q) {
+    /* chaque feuille et son pétiole dans un groupe, pivot au collet : l'accueil les fait se déplier une à une */
+    feuilles.forEach(function (q, i) {
       var pet = 'M' + q.px + ' ' + haut + 'Q' + n(q.px + (q.x - q.px) * .25) + ' ' + n(q.y + (haut - q.y) * .28) + ' ' + q.x + ' ' + q.y;
-      s += tige(pet, V.p, 2.4);
+      s += '<g class="plante__f" style="--k:' + i + ';transform-origin:' + q.px + 'px ' + haut + 'px">' + tige(pet, V.p, 2.4);
       var m = monsteraFeuille(repere(q.x, q.y, q.rot, q.sx, 1), q.L, { fentes: q.f, trous: q.tr, decal: 3 });
       s += trait(m.plein, q.c, ENCRE, 1.25, 'fill-rule="evenodd"');
       s += trait(m.ombre, '#1F3B2C', null, 0, 'opacity=".16"');
-      s += trait(m.veines, 'none', V.n, .9, 'opacity=".8"');
+      s += trait(m.veines, 'none', V.n, .9, 'opacity=".8"') + '</g>';
     });
     return s;
   };

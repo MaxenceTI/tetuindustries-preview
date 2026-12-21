@@ -25,9 +25,27 @@
     + '<a href="collection.html?type=' + prod.type + '">' + typeNom + '</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(prod.nom) + '</span>';
 
   /* ---------- Colonne du dessin ---------- */
-  zVis.innerHTML = '<div class="visuel" id="vis"><span class="forme forme--' + prod.forme + '"></span>'
-    + PL.vetement(prod, { titre: prod.genre + ' ' + prod.nom + ' dessiné à plat' })
+  /* Quatre vues, toutes tirées du même dessin, chacune légendée pour ce qu'elle est */
+  var CADRE = { tee: '45 0 150 140', sweat: '45 0 150 140', salopette: '50 0 140 130', pantalon: '45 0 150 130', pyjama: '45 0 150 140',
+    dorsbien: '45 0 150 140', veste: '45 0 150 140', gilet: '45 0 150 140', bonnet: '40 30 160 160' };
+  var VUES = [
+    { id: 'plat', nom: 'À plat', leg: 'Dessin à plat, de face' },
+    { id: 'detail', nom: 'Détail', leg: 'Vue de détail, dessin agrandi' },
+    { id: 'etendoir', nom: 'Étendoir', leg: 'Mise en situation\u00a0: sur l’étendoir' },
+    { id: 'couleurs', nom: 'Couleurs', leg: 'Les ' + prod.couleurs.length + ' couleurs de la pièce' }
+  ];
+  function scene(v) {
+    if (v === 'detail') return PL.vetement(prod, { cls: 'vet--detail' }).replace('viewBox="0 0 240 260"', 'viewBox="' + (CADRE[prod.dessin] || '40 0 160 150') + '"');
+    if (v === 'etendoir') return '<svg class="corde__fil" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q300 58 600 10" vector-effect="non-scaling-stroke"/></svg><div class="pendu">' + PL.vetement(prod) + '</div>';
+    if (v === 'couleurs') return '<ul class="nuancier">' + prod.couleurs.map(function (c) { return '<li style="' + PL.styleCouleur(c) + '">' + PL.vetement(prod) + '<span>' + esc(PL.couleur(c).nom) + '</span></li>'; }).join('') + '</ul>';
+    return '<span class="forme forme--' + prod.forme + '"></span>' + PL.vetement(prod);
+  }
+  zVis.innerHTML = '<div class="visuel" id="vis" role="img" aria-label="' + esc(prod.genre + ' ' + prod.nom) + ', dessin à plat"><div class="visuel__scene" id="vis-scene">' + scene('plat') + '</div>'
     + '<p class="etq" id="vis-etq"></p><p class="visuel__ref">' + esc(prod.genre) + '</p></div>'
+    + '<p class="visuel__leg" id="vis-leg">' + VUES[0].leg + '</p>'
+    + '<div class="vues" role="group" aria-label="Vues de la pièce">' + VUES.map(function (v) {
+      return '<button type="button" class="vues__btn" data-vue="' + v.id + '" aria-pressed="' + (v.id === 'plat') + '"><span class="vues__vis vues__vis--' + v.id + '" aria-hidden="true">' + scene(v.id === 'couleurs' ? 'plat' : v.id) + '</span>' + v.nom + '</button>';
+    }).join('') + '</div>'
     + '<ul class="points">' + prod.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
 
   /* ---------- Colonne d'achat ---------- */
@@ -69,6 +87,15 @@
   zAchat.innerHTML = h;
 
   var vis = $('#vis'), zStock = $('#stock'), bAjout = $('#ajouter'), fPrev = $('#prevenir');
+  zVis.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vue]'); if (!b) return;
+    var v = b.getAttribute('data-vue'), d = VUES.filter(function (x) { return x.id === v; })[0];
+    $('#vis-scene').innerHTML = scene(v);
+    vis.className = 'visuel visuel--' + v;
+    $('#vis-leg').textContent = d.leg;
+    vis.setAttribute('aria-label', prod.genre + ' ' + prod.nom + ', ' + d.leg.charAt(0).toLowerCase() + d.leg.slice(1));
+    $$('[data-vue]', zVis).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  });
   function taille() { return etat.t ? PL.tailleDe(prod, etat.t) : null; }
   function le(t) { return prod.bonnet ? 'la taille ' + t.nom : 'le ' + t.nom; }
   function Le(t) { return prod.bonnet ? 'La taille ' + t.nom : 'Le ' + t.nom; }
@@ -154,7 +181,7 @@
       return;
     }
     PL.panier.ajouterPiece(prod.id, etat.c, t.id);
-    PL.panier.ouvrir();
+    PL.panier.voler($('#vis-scene .vet', zVis) || $('#vis-scene', zVis));
   });
   fPrev.addEventListener('submit', function (e) {
     e.preventDefault();

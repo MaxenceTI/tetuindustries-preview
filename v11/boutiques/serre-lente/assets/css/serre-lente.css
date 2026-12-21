@@ -35,7 +35,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --marge: clamp(20px, 4.4vw, 64px);
   --max: 1280px;
-  --bloc: clamp(72px, 9vw, 136px);
+  --bloc: clamp(64px, 7.5vw, 112px);
   --entete-h: 72px;
 }
 
@@ -167,7 +167,11 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
 .amorce__choix a:hover { background: var(--encre); color: var(--planche); border-color: var(--encre); transform: translateY(-3px); }
 .amorce__note { font-size: .9rem; color: var(--encre-2); }
 .hero__planche { padding: 54px 9% 64px; }
+.hero__planche [data-plante] { display: block; aspect-ratio: 320 / 400; }
 .hero__planche .plante { animation: pousse 1.2s var(--ease) both; transform-origin: 50% 92%; }
+/* Geste signature : les feuilles de la monstera se déplient une à une depuis le collet */
+.hero__planche .plante__f { animation: deplie .7s var(--ease) both; animation-delay: calc(var(--k) * 70ms + .25s); }
+@keyframes deplie { from { opacity: 0; transform: rotate(-18deg) scale(.15); } 70% { opacity: 1; } }
 @keyframes pousse { from { opacity: 0; transform: scale(.94) translateY(10px); } }
 .hero__legende { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 1.24rem; }
 .note-b { position: absolute; z-index: 2; display: grid; gap: 2px; padding-left: 12px; border-left: 1px solid var(--prune); font: 400 .7rem/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--encre-2); max-width: 150px; }
@@ -231,7 +235,24 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
 /* =========================== FICHE =========================== */
 .fiche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 88px); align-items: start; padding-bottom: var(--bloc); }
 .fiche__vis { position: sticky; top: calc(var(--entete-h) + 20px); padding: 56px 12% 70px; }
-.fiche__legende { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 1.24rem; }
+.fiche__legende { margin-top: 16px; text-align: center; font-size: 1.24rem; }
+/* Galerie de la fiche : photo, à l'échelle, planche dessinée, détail */
+.fiche__dessin .vue { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; overflow: hidden; background: var(--planche); animation: pousse .4s var(--ease) both; }
+.fiche__dessin:not([data-vue="photo"]) .toise { visibility: hidden; }
+.vue .plante, .vue .echelle { width: 100%; height: 100%; }
+.vue__detail { width: 100%; height: 100%; object-fit: cover; transform: scale(1.9); transform-origin: 50% 28%; }
+.echelle__sol { stroke: var(--encre); stroke-width: 1; fill: none; }
+.echelle__sil ellipse, .echelle__sil path { fill: var(--bis); stroke: var(--encre-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.echelle__cote { fill: none; stroke: var(--prune); stroke-width: 1; }
+.echelle text { font: 500 7px var(--mono); fill: var(--prune); letter-spacing: .04em; }
+.vues { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.vues button { display: grid; gap: 6px; justify-items: center; font-size: .8rem; color: var(--encre-2); }
+.vues__vis { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--papier); border: 1px solid var(--filet); transition: border-color .2s; }
+.vues__vis img { width: 100%; height: 100%; object-fit: cover; }
+.vues__vis .plante { width: 92%; }
+.vues__vis svg:not(.plante) { width: 64%; fill: none; stroke: var(--encre); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.vues button[aria-pressed="true"] { color: var(--encre); font-weight: 500; }
+.vues button[aria-pressed="true"] .vues__vis { border-color: var(--prune); box-shadow: inset 0 0 0 1px var(--prune); }
 .fiche__dessin { position: relative; }
 .toise { position: absolute; z-index: 2; left: -9%; top: 0; bottom: 8%; width: 34px; border-left: 1px solid var(--filet-2); background: repeating-linear-gradient(to top, var(--filet-2) 0 1px, transparent 1px 10%) left / 7px 100% no-repeat; }
 .toise span { position: absolute; left: 12px; bottom: calc(var(--h, 50) * 1%); transform: translateY(50%); padding: 2px 6px; background: var(--papier); border: 1px solid var(--filet-2); font: 500 .68rem var(--mono); color: var(--prune); white-space: nowrap; transition: bottom .6s var(--ease); }
@@ -399,6 +420,23 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
 .comptes div { display: flex; justify-content: space-between; gap: 16px; }
 .comptes__total { padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--filet-2); font: 400 1.5rem/1.2 var(--serif); }
 .tiroir__note { font-size: .9rem; padding: 12px 14px; background: var(--bis); border-left: 2px solid var(--prune); }
+.port__jauge { height: 6px; border-radius: 3px; overflow: hidden; }
+.port--ok .port__jauge span { background: #3F7352; }
+.ligne.est-neuf { animation: neuf .7s var(--ease) .15s both; }
+@keyframes neuf { from { opacity: 0; transform: translateY(-10px); background: var(--bis); } 60% { opacity: 1; transform: none; background: var(--bis); } }
+.sugg { display: grid; gap: 8px; margin: 18px 0 8px; }
+.sugg__carte { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px; background: var(--planche); border: 1px solid var(--filet); }
+.sugg__vis { display: block; overflow: hidden; border: 1px solid var(--filet); }
+.sugg__nom { font: 400 1.18rem/1.1 var(--serif); }
+.sugg__nom a { text-decoration: none; }
+.sugg__info { font-size: .8rem; line-height: 1.35; color: var(--encre-2); margin-top: 2px; }
+.tiroir__date, .tiroir__gages { display: flex; align-items: center; gap: 8px; font-size: .86rem; color: var(--encre-2); }
+.tiroir__gages { justify-content: center; flex-wrap: wrap; font-size: .8rem; }
+.tiroir__date .picto, .tiroir__gages .picto { width: 18px; height: 18px; flex: none; color: var(--prune); }
+.vol { position: fixed; z-index: 260; pointer-events: none; overflow: hidden; }
+.vol img { width: 100%; height: 100%; object-fit: cover; }
+.panier-btn__n.est-rebond { animation: rebond .45s var(--ease); }
+@keyframes rebond { 40% { transform: scale(1.4); } }
 .panier-vide { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 48px 10px; }
 .panier-vide .plante { width: 120px; opacity: .9; }
 .panier-vide p { color: var(--encre-2); }
@@ -462,7 +500,16 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
   .option label { min-height: 76px; }
   .pots__liste { gap: 6px; }
   .pied__haut { grid-template-columns: 1fr; }
-  .fiche__vis { padding: 48px 14% 64px; }
+  .fiche__vis { padding: 48px 10% 22px; }
+  /* Premier écran : la planche passe entre le titre et le texte */
+  .hero__in { gap: 18px; }
+  .hero__txt { display: contents; }
+  .hero__txt > .etq { order: 1; }
+  .hero__txt > h1 { order: 2; }
+  .hero__planche { order: 3; width: 68%; margin: 4px auto 10px; padding: 34px 6% 44px; }
+  .hero__legende { bottom: 10px; font-size: 1.02rem; }
+  .hero__chapo { order: 4; }
+  .amorce { order: 5; }
   .herbier { padding: 20px 16px; }
   .diag__nav .btn { flex: 1; }
   .faq summary { font-size: 1.24rem; }
@@ -482,3 +529,10 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
 .carte:hover .carte__visuel .plante-photo { transform: scale(1.035); }
 .carte__visuel, .reco__visuel { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .plante-photo { transition: none; transform: none; } }
+
+/* ====== Téléphone en paysage (hauteur ≤ 500 px) ====== */
+/* le pied du tiroir masquait la plante ajoutée : le tiroir défile d'un bloc */
+@media (max-height: 500px) {
+  .tiroir { grid-template-rows: auto; overflow-y: auto; overscroll-behavior: contain; }
+  .tiroir__corps { overflow: visible; }
+}

@@ -38,8 +38,56 @@
     t.style.setProperty('--h', Math.round((368 - haut) * [.7, .85, 1][pot] / 368 * 100));
     try { history.replaceState(null, '', location.pathname + '?p=' + p.id + '&pot=' + pot); } catch (e) { /* ouvert en fichier local */ }
   }
-  zp.addEventListener('change', function (e) { pot = +e.target.value; poser(); });
-  btn.addEventListener('click', function () { SL.panier.ajouter(p.id, pot); SL.dire(p.nom + ' ajoutée au panier.'); SL.panier.ouvrir(); });
+  zp.addEventListener('change', function (e) { pot = +e.target.value; poser(); if (vue === 'echelle') montrer('echelle'); });
+  btn.addEventListener('click', function () {
+    SL.panier.ajouter(p.id, pot); SL.dire(p.nom + ' ajoutée au panier.');
+    SL.voler(vue === 'photo' ? g : $('.vue.est-active'), SL.panier.ouvrir);
+  });
+
+  /* ---------- Galerie : la photo, puis trois vues qui n'en sont pas, et le disent ---------- */
+  var dessinBox = $('.fiche__dessin'), legende = $('#f-legende'), vue = 'photo';
+  var SIL = 'M25.4 21.8C25.4 25 22.5 26.4 17 27.5C12 28.5 9.5 32 9 38L6.5 70C6 78 5.5 86 5 93C4.8 97 6.5 100 8.5 99.5C10.5 99 11 95 11.2 91L13.5 68L15.6 47C17 60 17.5 72 16.5 84C15.5 96 15.8 104 16.5 112L19 150L20 166C19 169 14.5 171 14 173.5L14 175L26.5 175L26.5 168L27.2 140L28 99L28.8 140L29.5 168L29.5 175L42 175L42 173.5C41.5 171 37 169 36 166L37 150L39.5 112C40.2 104 40.5 96 39.5 84C38.5 72 39 60 40.4 47L42.5 68L44.8 91C45 95 45.5 99 47.5 99.5C49.5 100 51.2 97 51 93C50.5 86 50 78 49.5 70L47 38C46.5 32 44 28.5 39 27.5C33.5 26.4 30.6 25 30.6 21.8Z';
+  var photoSrc = 'assets/img/' + p.id + '-1280.webp';
+  var VUES = {
+    photo: ['Photo', p.latin],
+    echelle: ['À l’échelle', 'À l’échelle, à côté d’une silhouette de 1,70\u00a0m'],
+    planche: ['Planche', 'Planche dessinée, ' + p.latin],
+    detail: ['Détail', 'Détail du feuillage, photo agrandie']
+  };
+  function echelle() {
+    var po = p.pots[pot], k = po.h / 328, w = 320 * k, x = 205 - w / 2;
+    return '<svg class="echelle" viewBox="0 0 300 205" role="img" aria-label="Silhouette de 1,70 mètre à côté de la plante, ' + SL.hauteur(po.h) + ' environ">'
+      + '<path class="echelle__sol" d="M6 196H294"/>'
+      + '<g class="echelle__sil" transform="translate(42 ' + (196 - 170) + ') scale(' + (170 / 175).toFixed(3) + ')"><ellipse cx="28" cy="10.6" rx="7.3" ry="10"/><path d="' + SIL + '"/></g>'
+      + '<text x="69" y="' + (196 - 174) + '" text-anchor="middle">1,70 m</text>'
+      + SL.dessin(p.id).replace('<svg class="plante"', '<svg x="' + x.toFixed(1) + '" y="' + (196 - 368 * k).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (400 * k).toFixed(1) + '"')
+      + '<path class="echelle__cote" d="M' + (x + w + 6).toFixed(1) + ' 196V' + (196 - po.h).toFixed(1) + 'M' + (x + w + 2).toFixed(1) + ' ' + (196 - po.h).toFixed(1) + 'h8"/>'
+      + '<text x="' + (x + w + 12).toFixed(1) + '" y="' + (199 - po.h / 2).toFixed(1) + '">' + SL.hauteur(po.h) + '</text></svg>';
+  }
+  function contenu(v) {
+    if (v === 'echelle') return echelle();
+    if (v === 'planche') return SL.dessin(p.id, { titre: 'Planche dessinée, ' + p.nom });
+    return '<img class="vue__detail" src="' + photoSrc + '" alt="' + p.nom + ', détail du feuillage" width="800" height="1000" decoding="async">';
+  }
+  function montrer(v) {
+    vue = v;
+    dessinBox.setAttribute('data-vue', v);
+    $$('.vue', dessinBox).forEach(function (e) { e.remove(); });
+    if (v !== 'photo') dessinBox.insertAdjacentHTML('beforeend', '<div class="vue est-active">' + contenu(v) + '</div>');
+    legende.textContent = VUES[v][1];
+    $$('.vues button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vue') === v)); });
+  }
+  var mini = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 36h34"/><circle cx="11" cy="9" r="3"/><path d="M11 12v12M11 24l-4 12M11 24l4 12M6 17h10"/><path d="M24 36l1.5-8h8L35 36zM29.5 28c0-6-3-9-6-11M29.5 28c0-5 2-9 6-10"/></svg>';
+  var vh = '<div class="vues" role="group" aria-label="Vues de la plante">';
+  Object.keys(VUES).forEach(function (k) {
+    var vis = k === 'photo' ? '<img src="assets/img/' + p.id + '-480.webp" alt="" width="480" height="600" loading="lazy" decoding="async">'
+      : k === 'detail' ? '<img class="vue__detail" src="assets/img/' + p.id + '-480.webp" alt="" width="480" height="600" loading="lazy" decoding="async">'
+      : k === 'echelle' ? mini : SL.dessin(p.id);
+    vh += '<button type="button" data-vue="' + k + '" aria-pressed="' + (k === 'photo') + '"><span class="vues__vis">' + vis + '</span>' + VUES[k][0] + '</button>';
+  });
+  legende.insertAdjacentHTML('afterend', vh + '</div>');
+  $('.vues').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) montrer(b.getAttribute('data-vue')); });
+  dessinBox.setAttribute('data-vue', 'photo');
   poser();
 
   /* ---------- Les cinq jauges ---------- */

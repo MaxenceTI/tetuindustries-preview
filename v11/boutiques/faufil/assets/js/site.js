@@ -93,13 +93,48 @@
     ajouter: function (id, format, choix) {
       lignes = lignes.filter(function (l) { return l.id !== id; });
       lignes.push({ id: id, format: format, choix: choix || null });
-      commande = false; garder();
+      neuf = id; commande = false; garder();
     },
     ouvrir: function () { ouvrir(); },
     nombre: function () { return lignes.length; }
   };
 
-  var tiroir, voile, dernierFocus, commande = false;
+  var tiroir, voile, dernierFocus, commande = false, neuf = null;
+
+  /* Retour d'ajout : le dessin vole jusqu'au panier, puis le compteur rebondit. fin() est appelé dans tous les cas. */
+  FF.voler = function (source, fin) {
+    var cible = $('.panier-btn'), r1 = source && source.getBoundingClientRect(), r2 = cible && cible.getBoundingClientRect();
+    function rebond() { $$('[data-panier-nombre]').forEach(function (e) { e.classList.remove('est-rebond'); void e.offsetWidth; e.classList.add('est-rebond'); }); }
+    if (calme || !r1 || !r2 || !document.body.animate) { fin(); return; }
+    if (!r1.width || r1.bottom < 0 || r1.top > window.innerHeight) { rebond(); setTimeout(fin, 260); return; }
+    var v = document.createElement('div');
+    v.className = 'vol'; v.setAttribute('aria-hidden', 'true');
+    v.style.cssText = 'left:' + r1.left + 'px;top:' + r1.top + 'px;width:' + r1.width + 'px;height:' + r1.height + 'px';
+    v.appendChild(source.cloneNode(true));
+    document.body.appendChild(v);
+    var dx = r2.left + r2.width / 2 - (r1.left + r1.width / 2), dy = r2.top + r2.height / 2 - (r1.top + r1.height / 2), k = Math.max(.08, 36 / r1.width);
+    v.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')', opacity: .5 }],
+      { duration: 420, easing: 'cubic-bezier(.55, 0, .75, .3)' }).onfinish = function () {
+      v.remove(); rebond(); setTimeout(fin, 180);
+    };
+  };
+
+  /* Une seule suggestion : un patron absent du panier et de la bibliothèque, d'un autre type que le dernier ajouté, le moins cher d'abord. */
+  function suggestion() {
+    var der = FF.patron(lignes[lignes.length - 1].id), achats = FF.biblio.achats();
+    var c = FF.PATRONS.filter(function (p) { return !FF.panier.a(p.id) && !achats.some(function (a) { return a.id === p.id; }); })
+      .sort(function (a, b) { return ((a.type === der.type) - (b.type === der.type)) || (a.prix - b.prix); })[0];
+    if (!c) return '';
+    return '<div class="sugg"><p class="mono">À coudre avec</p><div class="sugg__carte">'
+      + '<a class="sugg__vis t-' + c.teinte + '" href="produit.html?p=' + c.id + '" tabindex="-1" aria-hidden="true">' + FF.plat(c, {}) + '</a>'
+      + '<div class="sugg__txt"><p class="sugg__nom"><a href="produit.html?p=' + c.id + '">' + esc(c.genre + ' ' + c.nom) + '</a></p><p class="sugg__info">' + esc(FF.NIVEAUX[c.niveau].nom) + ' · ' + FF.euros(c.prix) + '</p></div>'
+      + '<button type="button" class="btn btn--petit btn--trait" data-suggerer="' + c.id + '" aria-label="Ajouter le patron ' + esc(c.genre + ' ' + c.nom) + ' au panier">Ajouter</button></div></div>';
+  }
+  function aujourdhui() {
+    var d = new Date(), j = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][d.getDay()];
+    var m = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][d.getMonth()];
+    return j + ' ' + d.getDate() + (d.getDate() === 1 ? 'er ' : ' ') + m;
+  }
   function monter() {
     voile = document.createElement('div'); voile.className = 'voile'; voile.hidden = true;
     tiroir = document.createElement('aside');
@@ -159,23 +194,27 @@
     var h = '<ul class="lignes">';
     lignes.forEach(function (l, i) {
       var p = FF.patron(l.id), o = l.choix || {};
-      h += '<li class="ligne"><a class="ligne__vis t-' + p.teinte + '" href="produit.html?p=' + p.id + '" aria-label="' + esc(p.genre + ' ' + p.nom) + '">' + FF.plat(p, o) + '</a>'
+      h += '<li class="ligne' + (l.id === neuf ? ' est-neuf' : '') + '"><a class="ligne__vis t-' + p.teinte + '" href="produit.html?p=' + p.id + '" aria-label="' + esc(p.genre + ' ' + p.nom) + '">' + FF.plat(p, o) + '</a>'
         + '<div class="ligne__txt"><p class="ligne__nom"><a href="produit.html?p=' + p.id + '">' + esc(p.genre + ' ' + p.nom) + '</a></p>'
         + '<p class="ligne__var">Patron PDF, tailles 34 à 52<br>Format préféré : ' + esc(FF.format(l.format).nom) + '</p>'
         + '<button type="button" class="ligne__ret" data-retirer="' + i + '">Retirer</button></div>'
         + '<p class="ligne__prix">' + FF.euros(p.prix) + '</p></li>';
     });
-    corps.innerHTML = h + '</ul>';
+    corps.innerHTML = h + '</ul>' + suggestion();
+    neuf = null;
     pied.hidden = false;
-    pied.innerHTML = '<dl class="comptes"><div><dt>Sous-total</dt><dd>' + FF.euros(total()) + '</dd></div>'
+    pied.innerHTML = '<p class="tiroir__date"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 6l8 6 8-6"/></svg>Dans votre bibliothèque dès le paiement, aujourd’hui ' + aujourdhui() + '.</p>'
+      + '<dl class="comptes"><div><dt>Sous-total</dt><dd>' + FF.euros(total()) + '</dd></div>'
       + '<div><dt>Livraison</dt><dd>Aucune : fichiers reçus tout de suite</dd></div>'
       + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + FF.euros(total()) + '</dd></div></dl>'
-      + '<button type="button" class="btn btn--large" data-commander>Commander</button>';
+      + '<button type="button" class="btn btn--large" data-commander>Commander · ' + FF.euros(total()) + '</button>'
+      + '<p class="tiroir__gages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></svg>Paiement sécurisé<span aria-hidden="true">·</span>Mises à jour gratuites</p>';
   }
   function surClic(e) {
     var b = e.target.closest ? e.target.closest('button') : null;
     if (!b) return;
     if (b.hasAttribute('data-fermer-panier')) { fermer(); return; }
+    if (b.hasAttribute('data-suggerer')) { FF.panier.ajouter(b.getAttribute('data-suggerer'), 'a4'); tiroir.focus(); FF.dire('Ajouté au panier.'); document.dispatchEvent(new CustomEvent('ff:panier')); return; }
     if (b.hasAttribute('data-retirer')) { lignes.splice(+b.getAttribute('data-retirer'), 1); garder(); tiroir.focus(); FF.dire('Retiré du panier.'); return; }
     if (b.hasAttribute('data-commander')) {
       FF.biblio.ajouter(lignes);

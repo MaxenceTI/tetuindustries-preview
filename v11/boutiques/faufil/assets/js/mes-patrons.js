@@ -47,7 +47,7 @@
       }
       detail.innerHTML = '<header class="detail__tete"><div><p class="mono">Commande ' + esc(a.commande) + ' · acheté le ' + esc(a.date) + '</p>'
         + '<h2>' + esc(p.genre + ' ' + p.nom) + '</h2></div>'
-        + '<p class="ajour"><span class="ajour__pt" aria-hidden="true"></span><span><b>Version ' + p.version + ', à jour</b><small>' + (a.ancienne ? 'Vous aviez la ' + a.ancienne + ' : la mise à jour est gratuite. ' : '') + esc(p.note) + '</small></span></p></header>'
+        + '<p class="ajour"><span class="ajour__pt" aria-hidden="true"></span><span><b>Version ' + p.version + ', à jour</b><small>' + (a.ancienne ? 'Vous aviez la ' + a.ancienne + '\u00a0: la mise à jour est gratuite. ' : '') + esc(p.note) + '</small></span></p></header>'
         + choix
         + '<section aria-labelledby="t-fich"><h3 id="t-fich">Vos fichiers</h3><ul class="fichiers">' + fich + '</ul>'
         + '<p class="dl-note" id="dl-note" role="status" aria-live="polite" hidden></p></section>'
@@ -74,7 +74,7 @@
     detail.addEventListener('click', function (e) {
       var b = e.target.closest('[data-dl]'); if (!b) return;
       var n = $('#dl-note'); n.hidden = false;
-      n.textContent = 'Démonstration : aucun fichier n’est fourni. Dans une vraie boutique, « ' + b.getAttribute('data-dl') + ' » se téléchargerait ici.';
+      n.textContent = 'Démonstration : aucun fichier n’est fourni. Dans une vraie boutique, «\u00a0' + b.getAttribute('data-dl') + '\u00a0» se téléchargerait ici.';
     });
     detail.addEventListener('change', function (e) {
       var i = e.target; if (!i.hasAttribute || !i.hasAttribute('data-etape')) return;

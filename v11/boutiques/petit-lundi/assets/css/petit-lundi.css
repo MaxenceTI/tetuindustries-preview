@@ -37,7 +37,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --marge: clamp(18px, 4vw, 56px);
   --max: 1320px;
-  --bloc: clamp(68px, 8.5vw, 128px);
+  --bloc: clamp(64px, 7.5vw, 112px);
   --entete-h: 68px;
 }
 
@@ -205,6 +205,11 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
 .essai__res p.essai__taille { font-size: 1.5rem; line-height: 1; }
 .essai__res .lien { min-height: 32px; }
 @keyframes pose { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+/* Geste signature : à l'arrivée, les trois pièces se posent sur le fil, l'une après l'autre (une fois) */
+.tuile { transform-origin: 50% 0; animation: accroche .9s cubic-bezier(.3, 1.4, .5, 1) both; }
+.tuile--2 { animation-delay: .12s; }
+.tuile--3 { animation-delay: .24s; }
+@keyframes accroche { from { transform: translateY(-22px) rotate(-5deg); } 55% { transform: translateY(3px) rotate(2deg); } }
 
 .collage { position: relative; display: grid; grid-template-columns: 1.22fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(12px, 1.6vw, 22px); }
 .tuile { position: relative; display: block; text-decoration: none; aspect-ratio: 1; }
@@ -402,7 +407,33 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
 .fiche { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: clamp(26px, 4.4vw, 72px); align-items: start; padding-top: 6px; }
 .fiche__visuel { position: sticky; top: calc(var(--entete-h) + 20px); display: grid; gap: 16px; }
 .visuel { position: relative; aspect-ratio: 1 / .98; background: var(--carte); border-radius: 34px; overflow: hidden; }
+.visuel__scene { position: absolute; inset: 0; }
 .visuel .vet { position: absolute; inset: 0; margin: auto; width: 76%; max-height: 96%; }
+/* Vues de la fiche, toutes tirées du même dessin */
+.visuel--detail { background: var(--p); }
+.visuel .vet--detail { width: 100%; height: 100%; max-height: none; }
+.visuel--etendoir { background: var(--sapin); }
+.visuel--etendoir .corde__fil { position: absolute; left: 0; top: 10%; width: 100%; height: 90px; fill: none; stroke: var(--carte); stroke-width: 2.4; }
+.visuel--etendoir .pendu { position: absolute; left: 21%; right: 21%; top: calc(10% + 26px); }
+.visuel--etendoir .pendu .vet { position: static; width: 100%; margin-top: -11%; }
+.visuel--couleurs .visuel__ref, .visuel--couleurs .etq { display: none; }
+.nuancier { position: absolute; inset: 7%; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 14px 4%; }
+.nuancier li { width: 28%; display: grid; justify-items: center; gap: 4px; font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.nuancier .vet { position: static; width: 100%; }
+.visuel__leg { margin-top: -6px; font-size: .86rem; color: var(--encre-2); text-align: center; }
+.vues { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.vues__btn { display: grid; gap: 6px; justify-items: center; font: 600 .86rem var(--rond); }
+.vues__vis { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--carte); border: 2px solid transparent; border-radius: 16px; transition: border-color .2s; }
+.vues__vis .vet, .vues__vis .forme { position: absolute; inset: 0; margin: auto; width: 76%; }
+.vues__vis--detail { background: var(--p); }
+.vues__vis--detail .vet { width: 100%; height: 100%; }
+.vues__vis--etendoir { background: var(--sapin); }
+.vues__vis--etendoir .corde__fil { position: absolute; left: 0; top: 8%; width: 100%; height: 24px; fill: none; stroke: var(--carte); stroke-width: 1.6; }
+.vues__vis--etendoir .pendu { position: absolute; left: 21%; right: 21%; top: 18%; }
+.vues__vis--etendoir .pendu .vet { position: static; width: 100%; margin-top: -11%; }
+.vues__vis--etendoir .pendu::before, .vues__vis--etendoir .pendu::after { top: -4px; width: 5px; height: 12px; border-width: 1px; }
+.vues__btn:hover .vues__vis { border-color: var(--filet-2); }
+.vues__btn[aria-pressed="true"] .vues__vis { border-color: var(--encre); }
 .visuel.est-change .vet { animation: change .45s var(--ease); }
 @keyframes change { 0% { transform: scale(.955) rotate(-1.5deg); } 100% { transform: none; } }
 .visuel .etq { position: absolute; left: 22px; bottom: 22px; background: var(--carte); border: 1.6px solid var(--encre); }
@@ -677,7 +708,24 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
 .port { font: 500 .92rem/1.3 var(--rond); display: grid; gap: 7px; }
 .port--ok { color: var(--sapin); font-weight: 600; }
 .port__jauge { display: block; height: 8px; border-radius: 999px; background: var(--papier); box-shadow: inset 0 0 0 1.5px var(--encre); overflow: hidden; }
-.port__jauge span { display: block; height: 100%; background: var(--sapin); border-radius: 999px; transition: width .4s var(--ease); }
+.port__jauge span { display: block; height: 100%; background: var(--sapin); border-radius: 999px; transition: width .7s var(--ease) .15s; }
+.tiroir__date { font-size: .92rem; }
+.tiroir__date::first-letter { text-transform: uppercase; }
+.tiroir__gages { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: .84rem; color: var(--encre-2); text-align: center; }
+.tiroir__gages svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+.sugg { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-top: 18px; padding: 12px 14px; background: var(--carte); border: 1.5px dashed var(--filet-2); border-radius: 18px; }
+.sugg__vis { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: var(--p); }
+.sugg__vis .vet { width: 82%; }
+.sugg p { font-size: .9rem; line-height: 1.35; }
+.sugg b { display: block; font: 700 1rem var(--rond); }
+.sugg__etq { display: block; font: 500 .68rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--encre-2); }
+.sugg__btn { min-height: 44px; padding: 8px 16px; border: 2px solid var(--encre); border-radius: 999px; background: var(--moutarde); font: 600 .92rem var(--rond); }
+.sugg__btn:hover { background: var(--moutarde-2); }
+.ligne.est-neuf { animation: neuf 1.1s var(--ease); }
+@keyframes neuf { 0% { opacity: 0; transform: translateX(24px); background: var(--moutarde-2); } 30% { opacity: 1; transform: none; } }
+.vol { position: fixed; z-index: 300; margin: 0; pointer-events: none; }
+.panier-btn__n.est-rebond { animation: rebond .45s var(--ease); }
+@keyframes rebond { 40% { transform: scale(1.35); } }
 .ligne { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 14px; padding-block: 16px; border-bottom: 1.5px solid var(--filet-2); align-items: start; }
 .ligne__vis { display: block; aspect-ratio: 1; background: var(--carte); border-radius: 16px; padding: 5px; }
 .ligne__vis .v-p { display: none; }
@@ -833,6 +881,16 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
   .rayon__fl { width: 36px; height: 36px; }
   .tuile .etq { font-size: .62rem; padding: 5px 13px; }
 }
+@media (max-width: 600px) {
+  /* Premier écran : les trois pièces passent entre le titre et le texte */
+  .hero { padding-top: 26px; }
+  .hero__in { gap: 20px; }
+  .hero__txt { display: contents; }
+  .collage { order: 1; width: 84%; margin-left: 4%; }
+  .hero__chapo, .essai { order: 2; }
+  .vues { gap: 8px; }
+  .vues__btn { font-size: .8rem; }
+}
 @media (max-width: 420px) {
   .logo__txt { font-size: 1.36rem; }
   .panier-btn { padding-left: 13px; gap: 7px; }
@@ -845,6 +903,7 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js [data-apparait] { opacity: 1; transform: none; }
+  .tuile { animation: none; }
 }
 
 /* ====== Le focus fait paraitre ====== */
@@ -854,3 +913,10 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
 /* Bande photo pleine largeur, entre deux sections. */
 .bande-photo { position: relative; height: clamp(150px, 19vw, 250px); overflow: hidden; background: #16233F; }
 .bande-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+
+/* ====== Téléphone en paysage (hauteur ≤ 500 px) ====== */
+/* le pied du tiroir masquait l'article ajouté : le tiroir défile d'un bloc */
+@media (max-height: 500px) {
+  .tiroir { grid-template-rows: auto; overflow-y: auto; overscroll-behavior: contain; }
+  .tiroir__corps { overflow: visible; }
+}

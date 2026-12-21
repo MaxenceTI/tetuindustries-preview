@@ -80,15 +80,28 @@
 
     h.push('<defs>' + motif(id + 'v', m, Math.max(.55, Math.min(1.2, s / 2))) + '</defs>');
 
-    /* Sol */
-    var sg = f(Math.max(0, x0 - 4)), sd = f(Math.min(W, x0 + pris + 4));
-    h.push('<g class="pl-sol"><path d="M' + sg + ' ' + f(yS) + 'H' + sd + '"/>');
-    if (o.sol !== false) {
-      var ha = '';
-      for (i = sg + 6; i < sd - 2; i += 9) ha += 'M' + f(i) + ' ' + f(yS + 1) + 'l-5 5';
-      h.push('<path class="pl-hach" d="' + ha + '"/>');
+    /* Mise en situation (rendu) : mur, plinthe murale, parquet et ombres, sous le même meuble */
+    if (o.rendu) {
+      var lames = '';
+      for (i = yS + 7; i < H; i += 7 + (i - yS) * .12) lames += 'M0 ' + f(i) + 'H' + W;
+      h.push('<g class="pl-scene"><rect class="pl-mur" width="' + W + '" height="' + f(yS) + '"/>'
+        + '<rect class="pl-parquet" y="' + f(yS) + '" width="' + W + '" height="' + f(H - yS) + '"/><path class="pl-lames" d="' + lames + '"/>'
+        + '<rect class="pl-plinthe-mur" y="' + f(yS - 9 * s) + '" width="' + W + '" height="' + f(9 * s) + '"/>'
+        + '<rect class="pl-ombre" x="' + X(5) + '" y="' + f(Y(c.h) + 3 * s) + '" width="' + f(Lpx + 2 * s) + '" height="' + f(c.h * s - 3 * s) + '"/>'
+        + '<ellipse class="pl-ombre pl-ombre--sol" cx="' + X(c.l / 2) + '" cy="' + f(yS + 2) + '" rx="' + f(Lpx / 2 + 14 * s) + '" ry="' + f(Math.max(3, 5 * s)) + '"/></g>');
     }
-    h.push('</g>');
+
+    /* Sol (en rendu, le parquet le remplace) */
+    var sg = f(Math.max(0, x0 - 4)), sd = f(Math.min(W, x0 + pris + 4));
+    if (!o.rendu) {
+      h.push('<g class="pl-sol"><path d="M' + sg + ' ' + f(yS) + 'H' + sd + '"/>');
+      if (o.sol !== false) {
+        var ha = '';
+        for (i = sg + 6; i < sd - 2; i += 9) ha += 'M' + f(i) + ' ' + f(yS + 1) + 'l-5 5';
+        h.push('<path class="pl-hach" d="' + ha + '"/>');
+      }
+      h.push('</g>');
+    }
 
     /* Silhouette */
     if (o.silhouette) {
@@ -167,7 +180,7 @@
     /* Montants */
     for (i = 0; i <= c.t; i++) {
       var mx = i * (g.w + g.ep);
-      h.push('<rect class="pl-piece pl-p"' + ent() + ' x="' + X(mx) + '" y="' + Y(c.h) + '" width="' + f(g.ep * s) + '" height="' + f(g.corps * s)
+      h.push('<rect class="pl-piece pl-montant pl-p"' + ent() + ' x="' + X(mx) + '" y="' + Y(c.h) + '" width="' + f(g.ep * s) + '" height="' + f(g.corps * s)
         + '" fill="' + m.chant + '"/>');
       if (plis) lp += 'M' + X(mx + g.ep / 2) + ' ' + Y(c.h) + 'v' + f(g.corps * s);
     }

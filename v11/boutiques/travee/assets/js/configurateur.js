@@ -17,7 +17,7 @@
   var cfg = etat.cfg;
   var vue = { l: cfg.l, h: cfg.h, p: cfg.p, bas: 0 };   /* ce que le plan montre, en cours de glissement */
   var cible = { bas: 0 };
-  var aff = { cotes: true, sil: true, livres: true };
+  var aff = { cotes: true, sil: true, livres: true, rendu: false };
   var taille = { w: 0, h: 0 }, premier = true, image = 0, dernier = 0;
 
   /* ---------- Éléments ---------- */
@@ -54,9 +54,9 @@
     var etroit = taille.w < 640;
     T.dessiner(svg, c, {
       w: taille.w, h: taille.h,
-      cotes: aff.cotes ? 'completes' : 'aucune',
-      silhouette: aff.sil, livres: aff.livres,
-      profil: !etroit, etiquettes: !etroit && aff.cotes,
+      cotes: aff.cotes && !aff.rendu ? 'completes' : 'aucune',
+      silhouette: aff.sil && !aff.rendu, livres: aff.livres || aff.rendu, rendu: aff.rendu,
+      profil: !etroit && !aff.rendu, etiquettes: !etroit && aff.cotes && !aff.rendu,
       echelleMax: etroit ? 2.2 : 2.6, bord: etroit ? 6 : 22, bas: vue.bas, ancrage: etroit ? .5 : .42, entree: premier
     });
     premier = false;
@@ -243,9 +243,23 @@
     $(a[0]).addEventListener('change', function () { aff[a[1]] = this.checked; tracer(); });
   });
 
+  /* Plan coté ou mise en situation : même dessin, même échelle */
+  var modes = document.querySelectorAll('.plan__mode button');
+  Array.prototype.forEach.call(modes, function (b) {
+    b.addEventListener('click', function () {
+      aff.rendu = b.getAttribute('data-mode') === 'rendu';
+      Array.prototype.forEach.call(modes, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('.cfg__plan').classList.toggle('est-rendu', aff.rendu);
+      feuille.classList.toggle('est-rendu', aff.rendu);
+      $('#plan-legende').hidden = !aff.rendu;
+      $('#plan-titre').textContent = aff.rendu ? 'Mise en situation, contre un mur' : 'Face et profil, cotes en cm';
+      tracer();
+    });
+  });
+
   function ajouter(bouton) {
     T.Panier.ajouter({ type: 'meuble', cfg: T.copie(cfg), base: base });
-    T.Panier.ouvrir(bouton);
+    T.voler(svg, function () { T.Panier.ouvrir(bouton); });
   }
   $('#ajouter').addEventListener('click', function () { ajouter(this); });
   $('#barre-ajouter').addEventListener('click', function () { ajouter(this); });

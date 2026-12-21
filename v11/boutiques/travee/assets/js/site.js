@@ -90,7 +90,7 @@
       var cle = this.cle(ligne), deja = null, self = this;
       this.lignes.forEach(function (l) { if (self.cle(l) === cle) deja = l; });
       if (deja) deja.qte = Math.min(9, deja.qte + 1); else { ligne.qte = 1; this.lignes.push(ligne); }
-      this.ecrire(); this.rendre();
+      this.neuf = cle; this.ecrire(); this.rendre(); this.neuf = null;
     },
     quantite: function (i, delta) {
       var l = this.lignes[i]; if (!l) return;
@@ -151,7 +151,7 @@
     corps.innerHTML = '';
     this.lignes.forEach(function (l, i) {
       var art = document.createElement('article');
-      art.className = 'ligne';
+      art.className = 'ligne' + (self.cle(l) === self.neuf ? ' est-neuf' : '');
       var qte = '<div class="pas pas--petit" role="group" aria-label="Quantité">'
         + '<button type="button" data-qte="-1" data-i="' + i + '" aria-label="Diminuer la quantité"' + (l.qte <= 1 ? ' disabled' : '') + '>' + ICO_MOINS + '</button>'
         + '<output aria-live="polite">' + l.qte + '</output>'
@@ -178,19 +178,45 @@
       corps.appendChild(art);
     });
     var t = self.total();
-    pied.innerHTML = '<dl class="compte">'
+    /* Une seule suggestion, vraie : le coffret d'échantillons, déduit quand il accompagne un meuble. */
+    if (t.meuble && !this.lignes.some(function (l) { return l.type === 'echantillons'; })) {
+      corps.insertAdjacentHTML('beforeend', '<div class="sugg"><div class="ligne__plan ligne__plan--ech" aria-hidden="true">'
+        + T.MATIERES.map(function (m) { return '<span style="background:' + m.teinte + '"></span>'; }).join('') + '</div>'
+        + '<div><p class="sugg__titre">Toucher les matières d’abord</p><p class="sugg__txt">' + T.ECHANTILLONS.titre + ', offert avec votre meuble.</p></div>'
+        + '<button type="button" class="btn btn--trait btn--petit" data-ajouter-echantillons>Ajouter</button></div>');
+    }
+    pied.innerHTML = (t.meuble ? '<ol class="jalons" aria-label="Après la commande"><li><b>Sous 2 jours ouvrés</b>Un menuisier relit votre plan</li>'
+      + '<li><b>' + T.pluriel(t.semaines, 'semaine', 'semaines') + '</b>Fabrication à l’atelier</li>'
+      + '<li><b>' + T.livraison(t.semaines).replace('semaine du ', '') + '</b>Livraison estimée, à l’étage</li></ol>' : '')
+      + '<dl class="compte">'
       + '<div><dt>Sous-total</dt><dd>' + T.euros(t.sous) + '</dd></div>'
       + (t.remise ? '<div><dt>Échantillons déduits</dt><dd>− ' + T.euros(t.remise) + '</dd></div>' : '')
       + '<div><dt>Livraison ' + (t.meuble ? 'à l’étage, sur rendez-vous' : 'en lettre suivie') + '</dt><dd>Comprise</dd></div>'
       + '<div class="compte__total"><dt>Total TTC</dt><dd>' + T.euros(t.total) + '</dd></div></dl>'
-      + (t.meuble ? '<p class="compte__delai">Fabrication en ' + T.pluriel(t.semaines, 'semaine', 'semaines') + ', livraison estimée ' + T.livraison(t.semaines) + '.</p>' : '')
-      + '<button type="button" class="btn btn--plein" data-commander>Valider la commande</button>'
+      + '<button type="button" class="btn btn--plein" data-commander>Valider la commande · ' + T.euros(t.total) + '</button>'
+      + '<p class="compte__gages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></svg>Paiement sécurisé<span aria-hidden="true">·</span>Livraison comprise</p>'
       + '<p class="compte__note" data-fin hidden></p>';
   };
 
   function focalisables() {
     return $$('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])', tiroir).filter(function (e) { return e.offsetParent !== null; });
   }
+  /* Retour d'ajout : le plan vole jusqu'au panier, puis le compteur rebondit. fin() est appelé dans tous les cas. */
+  T.voler = function (source, fin) {
+    var cible = $('.panier-btn'), r1 = source && source.getBoundingClientRect(), r2 = cible && cible.getBoundingClientRect();
+    function rebond() { $$('[data-panier-nombre]').forEach(function (e) { e.classList.remove('est-rebond'); void e.offsetWidth; e.classList.add('est-rebond'); }); }
+    if (calme || !r1 || !r2 || !document.body.animate) { fin(); return; }
+    if (!r1.width || r1.bottom < 0 || r1.top > window.innerHeight) { rebond(); setTimeout(fin, 260); return; }
+    var v = document.createElement('div');
+    v.className = 'vol'; v.setAttribute('aria-hidden', 'true');
+    v.style.cssText = 'left:' + r1.left + 'px;top:' + r1.top + 'px;width:' + r1.width + 'px;height:' + r1.height + 'px';
+    v.appendChild(source.cloneNode(true));
+    document.body.appendChild(v);
+    var dx = r2.left + r2.width / 2 - (r1.left + r1.width / 2), dy = r2.top + r2.height / 2 - (r1.top + r1.height / 2), k = Math.max(.06, 40 / r1.width);
+    v.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')', opacity: .4 }],
+      { duration: 440, easing: 'cubic-bezier(.55, 0, .75, .3)' }).onfinish = function () { v.remove(); rebond(); setTimeout(fin, 180); };
+  };
+
   Panier.ouvrir = function (depuis) {
     if (!tiroir) return;
     retour = depuis || document.activeElement;

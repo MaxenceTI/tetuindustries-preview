@@ -235,6 +235,7 @@
     fermer: '<path d="M5 5l14 14M19 5L5 19"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     moins: '<path d="M5 12h14"/>',
+    cadenas: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
     coche: '<path d="M4.5 12.5l5 5 10-11"/>',
     cadeau: '<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-4-6-3.5-5-1 .6 1.4 3 1 5 1zM12 7c1.5-4 6-3.5 5-1-.6 1.4-3 1-5 1z"/>',
     panier: '<path d="M5 8h14l-1.2 11.5H6.2zM9 8V6.5a3 3 0 0 1 6 0V8"/>',

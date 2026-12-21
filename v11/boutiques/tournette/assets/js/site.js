@@ -91,6 +91,7 @@
     setTimeout(function () { var f = $('[data-fermer]', p); if (f) f.focus(); }, 60);
   }
   function fermer(sansFocus) {
+    neuf = -1;   /* la ligne ajoutée ne brille qu’à la première ouverture */
     if (!ouvert) return;
     ouvert.classList.remove('est-ouvert'); ouvert.setAttribute('inert', ''); voile.classList.remove('est-ouvert');
     doc.documentElement.classList.remove('est-bloque');
@@ -128,11 +129,12 @@
     var a = T.atelier(l.id);
     var c = T.creneaux(a, l.date).filter(function (x) { return x.cle === l.cle; })[0];
     var max = c ? l.qte + T.reste(c) : l.qte;
-    return '<li class="ligne">' +
+    return '<li class="ligne ligne--billet' + (i === neuf ? ' est-neuf' : '') + '">' +
       '<div class="ligne__img teinte-' + a.teinte + '">' + T.dessin(a.illu) + '</div>' +
       '<div><h3>' + a.nom + '</h3>' +
       '<p class="ligne__quand">' + T.quand(a, l.date, l.h) + '</p>' +
       '<p class="ligne__info">' + (a.jours === 2 ? 'Les deux jours, de ' : 'De ') + T.horaire(a, l.h) + ', avec ' + a.avec + '</p>' +
+      '<p class="ligne__fourni">' + T.picto('coche') + (a.cuisson ? 'Terre, outils, tablier et cuissons compris' : 'Grès et outils fournis, cuisson au poids') + '</p>' +
       '<div class="ligne__bas"><span><span class="mini-pas">' +
         '<button type="button" data-qte="' + i + '" data-pas="-1" aria-label="Retirer ' + (a.unite === 'personne' ? 'un participant' : 'un ' + a.unite) + ', ' + a.nom + '"' + (l.qte <= 1 ? ' disabled' : '') + '>' + T.picto('moins') + '</button>' +
         '<output aria-live="polite">' + l.qte + '</output>' +
@@ -148,7 +150,7 @@
     var envoi = l.canal === 'email'
       ? 'Envoi par e-mail le ' + T.dateSimple(T.date(l.envoi), true)
       : 'À imprimer chez vous, disponible tout de suite';
-    return '<li class="ligne">' +
+    return '<li class="ligne' + (i === neuf ? ' est-neuf' : '') + '">' +
       '<div class="ligne__img ligne__img--bon">' + T.picto('cadeau') + '</div>' +
       '<div><h3>' + titre + '</h3>' +
       '<p class="ligne__quand">Pour ' + T.propre(l.pour) + ', de la part de ' + T.propre(l.de) + '</p>' +
@@ -157,18 +159,41 @@
       '<button type="button" class="ligne__retirer" data-retirer="' + i + '" aria-label="Retirer du panier : ' + titre + ' pour ' + T.propre(l.pour) + '">Retirer</button>' +
       '</div></li>';
   }
+  /* Ligne tout juste ajoutée (dernière de la liste) : elle entre avec un léger éclat */
+  var neuf = -1;
+  T.marquerAjout = function () { neuf = T.panier.lignes().length; };   /* appelé juste avant l'ajout */
+
+  /* Retour d'ajout : un billet (html) part du bouton jusqu'au panier. fin() est appelé dans tous les cas. */
+  T.voler = function (depuis, html, fin) {
+    var cible = $('.panier-btn'), r1 = depuis && depuis.getBoundingClientRect(), r2 = cible && cible.getBoundingClientRect();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !r1 || !r2 || !r1.width || !doc.body.animate) { fin(); return; }
+    var v = doc.createElement('div');
+    v.className = 'vol'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = html;
+    doc.body.appendChild(v);
+    var w = v.offsetWidth, h = v.offsetHeight, x = r1.left + r1.width / 2 - w / 2, y = r1.top + r1.height / 2 - h / 2;
+    v.style.left = x + 'px'; v.style.top = y + 'px';
+    var dx = r2.left + r2.width / 2 - (x + w / 2), dy = r2.top + r2.height / 2 - (y + h / 2);
+    v.animate([{ transform: 'scale(.6) rotate(-8deg)', opacity: 0 }, { transform: 'scale(1) rotate(-8deg)', opacity: 1, offset: .25 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(6deg) scale(.3)', opacity: .5 }],
+      { duration: 620, easing: 'cubic-bezier(.5, 0, .75, .3)' }).onfinish = function () { v.remove(); fin(); };
+  };
+
   function rendrePanier() {
     var lignes = T.panier.lignes();
     if (!lignes.length) {
       corps.innerHTML = '<div class="panier-vide">' + T.dessin('bol') + '<p>Votre panier est vide, comme un bol qui sort du four.</p><a class="btn" href="collection.html">Voir les ateliers</a></div>';
       pied.hidden = true;
     } else {
-      corps.innerHTML = '<ul>' + lignes.map(function (l, i) { return l.type === 'seance' ? ligneSeance(l, i) : ligneBon(l, i); }).join('') + '</ul>';
-      pied.hidden = false;
       var seances = lignes.some(function (l) { return l.type === 'seance'; });
+      var der = lignes[lignes.length - 1], aOffrir = der.type === 'seance' ? T.atelier(der.id) : null;
+      /* Une seule suggestion : offrir la séance qu'on vient de réserver */
+      corps.innerHTML = '<ul>' + lignes.map(function (l, i) { return l.type === 'seance' ? ligneSeance(l, i) : ligneBon(l, i); }).join('') + '</ul>'
+        + (aOffrir ? '<div class="sugg"><span class="sugg__ico">' + T.picto('cadeau') + '</span><p><b>Quelqu’un que ça tenterait&nbsp;?</b>Offrez-lui la même séance, valable 12 mois.</p>'
+          + '<a class="btn btn--petit btn--clair" href="bon-cadeau.html?a=' + aOffrir.id + '">Composer un bon</a></div>' : '');
+      pied.hidden = false;
       pied.innerHTML = '<p class="total"><span>Total</span><strong>' + T.euros(T.panier.total()) + '</strong></p>' +
         '<p class="tiroir__note">' + (seances ? 'Report gratuit jusqu’à 48 h avant chaque séance. Terre, outils et cuissons compris.' : 'Bon valable douze mois sur tous les ateliers, utilisable en plusieurs fois.') + '</p>' +
-        '<button type="button" class="btn btn--plein" data-valider>' + (seances ? 'Valider ma réservation' : 'Valider ma commande') + '</button>' +
+        '<button type="button" class="btn btn--plein" data-valider>' + (seances ? 'Valider ma réservation' : 'Valider ma commande') + ' · ' + T.euros(T.panier.total()) + '</button>' +
+        '<p class="tiroir__gages">' + T.picto('cadenas') + 'Paiement sécurisé par carte</p>' +
         '<p class="tiroir__fin" data-fin role="status" hidden></p>';
     }
     var n = T.panier.compte();

@@ -24,6 +24,20 @@
     T.observer($$('[data-apparait]', zone));
   }
 
+  /* ---------- Geste d'arrivée : la paroi monte, puis la pastille compte jusqu'à dix ---------- */
+  var compteur = $('[data-compteur]');
+  if (compteur && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var dix = +compteur.getAttribute('data-compteur'), t0 = 0;
+    compteur.textContent = '1';
+    var pas = function (t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0 - 500) / 700);
+      if (k > 0) compteur.textContent = Math.max(1, Math.round(dix * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(pas);
+    };
+    requestAnimationFrame(pas);
+  }
+
   /* ---------- Quatre ateliers pour commencer ---------- */
   var phares = $('[data-phares]');
   if (phares) {
@@ -79,7 +93,7 @@
     var fin = new Date(T.AUJ.getFullYear() + 1, T.AUJ.getMonth(), T.AUJ.getDate());
     vitrine.innerHTML = T.bonSVG({
       theme: 'faience', pour: 'Camille', de: 'Léa',
-      message: 'Depuis le temps que tu dis « un jour, je m’y mets ». Ce jour est arrivé, et le tablier est fourni.',
+      message: 'Depuis le temps que tu dis «\u00a0un jour, je m’y mets\u00a0». Ce jour est arrivé, et le tablier est fourni.',
       valeur: T.euros(80), sous: 'sur tous les ateliers', code: 'TRN-7KQ2-M4XD',
       validite: 'Valable 12 mois, jusqu’au ' + T.dateSimple(fin, true),
       alt: 'Un bon cadeau Tournette de 80 euros, pour Camille, de la part de Léa.'

@@ -176,6 +176,7 @@
   var lignes = lire('sessionStorage', 'pl-panier', []);
   if (!Array.isArray(lignes)) lignes = [];
   function garder() { ecrire('sessionStorage', 'pl-panier', lignes); peindre(); }
+  var neuf = -1, jaugeAvant = 0;   /* ligne tout juste ajoutée ; remplissage précédent de la jauge */
   function tauxLot(n) { var t = 0; PL.REMISES.forEach(function (r) { if (n >= r.n) t = r.taux; }); return t; }
   PL.tauxLot = tauxLot;
   function brutLot(l) { var s = 0; l.pieces.forEach(function (x) { var pr = PL.produit(x.id); if (pr) s += pr.prix; }); return s; }
@@ -190,11 +191,32 @@
     ajouterPiece: function (id, c, t) {
       for (var i = 0; i < lignes.length; i++) {
         var l = lignes[i];
-        if (l.k === 'piece' && l.id === id && l.c === c && l.t === t) { l.q = Math.min(9, l.q + 1); garder(); return; }
+        if (l.k === 'piece' && l.id === id && l.c === c && l.t === t) { neuf = i; l.q = Math.min(9, l.q + 1); garder(); return; }
       }
+      neuf = lignes.length;
       lignes.push({ k: 'piece', id: id, c: c, t: t, q: 1 }); garder();
     },
-    ajouterLot: function (pieces, enfants) { lignes.push({ k: 'lot', pieces: pieces, enfants: enfants, q: 1 }); garder(); },
+    /* Retour d'ajout : le vêtement s'envole vers le bouton Panier, le compteur rebondit, puis le tiroir s'ouvre.
+       Sous mouvement réduit, ou si le dessin n'est pas à l'écran, le tiroir s'ouvre aussitôt. */
+    voler: function (source) {
+      var cible = $('.panier-btn'), r1 = source && source.getBoundingClientRect(), r2 = cible && cible.getBoundingClientRect();
+      var visible = r1 && r1.width && r1.bottom > 0 && r1.top < window.innerHeight;
+      if (calme || !visible || !r2 || !document.body.animate) { ouvrir(); return; }
+      var v = source.cloneNode(true);
+      v.classList.add('vol'); v.setAttribute('aria-hidden', 'true'); v.removeAttribute('role'); v.removeAttribute('aria-label');
+      var cs = getComputedStyle(source);   /* les couleurs du vêtement viennent de la fiche : on les emporte */
+      ['--c', '--o', '--d', '--p', '--b', '--e', '--f'].forEach(function (p) { v.style.setProperty(p, cs.getPropertyValue(p)); });
+      v.style.left = r1.left + 'px'; v.style.top = r1.top + 'px'; v.style.width = r1.width + 'px'; v.style.height = r1.height + 'px';
+      document.body.appendChild(v);
+      var dx = r2.left + r2.width / 2 - (r1.left + r1.width / 2), dy = r2.top + r2.height / 2 - (r1.top + r1.height / 2), k = 40 / r1.width;
+      v.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(-12deg) scale(' + k + ')', opacity: .7 }],
+        { duration: 440, easing: 'cubic-bezier(.5, 0, .75, .25)' }).onfinish = function () {
+        v.remove();
+        document.querySelectorAll('[data-panier-nombre]').forEach(function (n) { n.classList.remove('est-rebond'); void n.offsetWidth; n.classList.add('est-rebond'); });
+        setTimeout(ouvrir, 180);
+      };
+    },
+    ajouterLot: function (pieces, enfants) { neuf = lignes.length; lignes.push({ k: 'lot', pieces: pieces, enfants: enfants, q: 1 }); garder(); },
     ouvrir: function () { ouvrir(); },
     nombre: nombre
   };
@@ -256,7 +278,7 @@
   function peindreLigne(l, i) {
     if (l.k === 'lot') {
       var brut = brutLot(l), taux = tauxLot(l.pieces.length), net = brut * (1 - taux);
-      var h = '<li class="ligne ligne--lot"><div class="ligne__tete"><div><p class="ligne__nom">Lot frères et sœurs</p>'
+      var h = '<li class="ligne ligne--lot' + (i === neuf ? ' est-neuf' : '') + '"><div class="ligne__tete"><div><p class="ligne__nom">Lot frères et sœurs</p>'
         + '<p class="ligne__var">' + l.pieces.length + ' pièces<span class="remise">−' + Math.round(taux * 100) + ' %</span></p></div>'
         + '<p class="ligne__prix"><s>' + PL.euros(brut * l.q) + '</s>' + PL.euros(net * l.q) + '</p></div>';
       (l.enfants || []).forEach(function (en, k) {
@@ -275,12 +297,42 @@
     var pr = PL.produit(l.id), ta = pr && PL.tailleDe(pr, l.t);
     if (!pr || !ta) return '';
     var href = 'produit.html?p=' + pr.id + '&c=' + l.c + '&t=' + l.t;
-    return '<li class="ligne"><a class="ligne__vis" href="' + href + '" style="' + PL.styleCouleur(l.c) + '" aria-label="' + esc(pr.genre + ' ' + pr.nom) + '">' + PL.vetement(pr) + '</a>'
+    return '<li class="ligne' + (i === neuf ? ' est-neuf' : '') + '"><a class="ligne__vis" href="' + href + '" style="' + PL.styleCouleur(l.c) + '" aria-label="' + esc(pr.genre + ' ' + pr.nom) + '">' + PL.vetement(pr) + '</a>'
       + '<div class="ligne__txt"><p class="ligne__nom"><a href="' + href + '">' + esc(pr.nom) + '</a></p>'
       + '<p class="ligne__var">' + esc(pr.genre) + '<br>' + esc(PL.couleur(l.c).nom) + ', ' + esc(ta.nom) + '</p>'
       + '<div class="ligne__bas">' + qte(i, l.q, 'exemplaire') + '<button type="button" class="ligne__ret" data-retirer="' + i + '">Retirer</button></div></div>'
       + '<p class="ligne__prix">' + PL.euros(pr.prix * l.q) + '</p></li>';
   }
+  /* Une seule suggestion : le bonnet assorti, à la taille de la dernière pièce ajoutée, dans une couleur en stock.
+     S'il est déjà au panier, le tee-shirt Le Lundi à la même taille. */
+  function suggestion() {
+    var der = null;
+    for (var i = lignes.length - 1; i >= 0 && !der; i--) if (lignes[i].k === 'piece') der = lignes[i];
+    var pr0 = der && PL.produit(der.id), t0 = pr0 && PL.tailleDe(pr0, der.t);
+    if (!t0) return '';
+    var pris = {}; lignes.forEach(function (l) { if (l.k === 'piece') pris[l.id] = 1; });
+    var mi = (t0.min + t0.max) / 2, choix = null;
+    ['bonnet-givre', 'tee-lundi'].some(function (id) {
+      var pr = PL.produit(id); if (pris[id] || !pr) return false;
+      var ta = pr.tailles.filter(function (t) { return mi >= t.min && mi <= t.max; })[0]; if (!ta) return false;
+      var c = pr.couleurs.filter(function (x) { return x !== der.c && PL.stock(id, x, ta.id) > 0; })[0]; if (!c) return false;
+      choix = { pr: pr, t: ta, c: c }; return true;
+    });
+    if (!choix) return '';
+    var pr = choix.pr;
+    return '<div class="sugg"><span class="sugg__vis" style="' + PL.styleCouleur(choix.c) + '">' + PL.vetement(pr) + '</span>'
+      + '<p><span class="sugg__etq">' + (pr.bonnet ? 'Pour aller avec' : 'Même taille') + '</span><b>' + esc(pr.genre + ' ' + pr.nom) + '</b>'
+      + esc(PL.couleur(choix.c).nom) + ', ' + esc(choix.t.nom) + ' · ' + PL.euros(pr.prix) + '</p>'
+      + '<button type="button" class="sugg__btn" data-suggerer="' + pr.id + '|' + choix.c + '|' + choix.t.id + '" aria-label="Ajouter ' + esc(pr.genre + ' ' + pr.nom) + ' au panier">Ajouter</button></div>';
+  }
+  /* « Livraison sous 2 à 4 jours ouvrés », écrite en dates */
+  function ouvres(n) {
+    var d = new Date();
+    while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; }
+    return d;
+  }
+  function jour(d) { return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); }
+
   function peindre() {
     var n = nombre();
     $$('[data-panier-nombre]').forEach(function (e) { e.textContent = n; e.classList.toggle('est-plein', n > 0); });
@@ -291,22 +343,29 @@
       corps.innerHTML = '<div class="vide"><svg class="vide__cintre" viewBox="0 0 120 70" aria-hidden="true"><path d="M60 22c0-5 7-5 7-11a7 7 0 0 0-14 0M60 22L10 52c-4 3-2 8 3 8h94c5 0 7-5 3-8z"/></svg>'
         + '<p class="vide__titre">Votre panier est vide.</p><p>Le vestiaire compte douze pièces, de 3 mois à 10 ans.</p>'
         + '<a class="btn" href="collection.html">Voir le vestiaire</a></div>';
-      pied.innerHTML = ''; pied.hidden = true;
+      pied.innerHTML = ''; pied.hidden = true; jaugeAvant = 0;
       return;
     }
     var h = '<ul class="lignes">';
     lignes.forEach(function (l, i) { h += peindreLigne(l, i); });
-    corps.innerHTML = h + '</ul>';
+    corps.innerHTML = h + '</ul>' + suggestion();
+    neuf = -1;
     var st = sousTotal(), offert = st >= PL.PORT.seuil, port = offert ? 0 : PL.PORT.prix;
-    var reste = PL.PORT.seuil - st;
+    var reste = PL.PORT.seuil - st, jauge = Math.min(100, Math.round(st / PL.PORT.seuil * 100));
     pied.hidden = false;
     pied.innerHTML = '<p class="port' + (offert ? ' port--ok' : '') + '">' + (offert ? 'La livraison vous est offerte.' : 'Encore ' + PL.euros(reste) + ' pour la livraison offerte.')
-      + '<span class="port__jauge" aria-hidden="true"><span style="width:' + Math.min(100, Math.round(st / PL.PORT.seuil * 100)) + '%"></span></span></p>'
+      + '<span class="port__jauge" aria-hidden="true"><span style="width:' + jaugeAvant + '%"></span></span></p>'
+      + '<p class="tiroir__date">Chez vous entre le ' + jour(ouvres(2)) + ' et le ' + jour(ouvres(4)) + '.</p>'
       + '<dl class="comptes"><div><dt>Sous-total</dt><dd>' + PL.euros(st) + '</dd></div>'
       + '<div><dt>Livraison</dt><dd>' + (offert ? 'Offerte' : PL.euros(port)) + '</dd></div>'
       + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + PL.euros(st + port) + '</dd></div></dl>'
-      + '<button type="button" class="btn btn--large" data-commander>Commander</button>'
+      + '<button type="button" class="btn btn--large" data-commander>Commander · ' + PL.euros(st + port) + '</button>'
+      + '<p class="tiroir__gages"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Paiement sécurisé · Échange de taille gratuit 30 jours</p>'
       + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Vous recevez le récapitulatif par e-mail, puis le numéro de suivi au départ du colis. Démonstration : rien n’est réellement enregistré.</p>';
+    /* la jauge part de son remplissage précédent */
+    var barre = $('.port__jauge span', pied);
+    void barre.offsetWidth; barre.style.width = jauge + '%';
+    jaugeAvant = jauge;
   }
   function surClic(e) {
     var b = e.target.closest ? e.target.closest('button') : null;
@@ -316,6 +375,7 @@
     if (b.hasAttribute('data-plus')) { i = +b.getAttribute('data-plus'); lignes[i].q = Math.min(9, lignes[i].q + 1); garder(); refocus('[data-plus="' + i + '"]'); return; }
     if (b.hasAttribute('data-moins')) { i = +b.getAttribute('data-moins'); lignes[i].q = Math.max(1, lignes[i].q - 1); garder(); refocus('[data-moins="' + i + '"]', '[data-plus="' + i + '"]'); return; }
     if (b.hasAttribute('data-retirer')) { lignes.splice(+b.getAttribute('data-retirer'), 1); garder(); tiroir.focus(); PL.dire('Retiré du panier.'); return; }
+    if (b.hasAttribute('data-suggerer')) { var s = b.getAttribute('data-suggerer').split('|'); PL.panier.ajouterPiece(s[0], s[1], s[2]); PL.dire('Ajouté au panier.'); tiroir.focus(); return; }
     if (b.hasAttribute('data-commander')) { var n = $('[data-note-commande]', tiroir); n.hidden = false; n.setAttribute('role', 'status'); }
   }
   function refocus(a, b) {

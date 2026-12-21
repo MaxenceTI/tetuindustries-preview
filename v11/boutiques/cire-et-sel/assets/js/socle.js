@@ -67,6 +67,7 @@
     var f = CS.formats[l.taille]; return l.recharge ? f.recharge : f.prix;
   }
   function emettre(nom) { document.dispatchEvent(new CustomEvent(nom)); }
+  var neuf = null, francoAvant = 0;   /* ligne tout juste ajoutée ; remplissage précédent de la barre */
 
   var P = CS.panier = {
     etat: etat, cle: cle, prix: prix,
@@ -77,14 +78,17 @@
       l.q = l.q || 1;
       var k = cle(l), deja = etat.lignes.filter(function (x) { return cle(x) === k; })[0];
       if (deja) deja.q = Math.min(12, deja.q + l.q); else etat.lignes.push(l);
+      neuf = k;
       sauver(); emettre('cs:panier');
       if (!silencieux) ouvrir();
     },
     changer: function (k, delta) {
+      neuf = null;
       etat.lignes.forEach(function (l) { if (cle(l) === k) l.q = Math.max(1, Math.min(12, l.q + delta)); });
       sauver(); emettre('cs:panier');
     },
     retirer: function (k) {
+      neuf = null;
       etat.lignes = etat.lignes.filter(function (l) { return cle(l) !== k; });
       P.etat.lignes = etat.lignes;
       sauver(); emettre('cs:panier');
@@ -222,7 +226,7 @@
       vignette = D.bougie(b, { taille: l.taille, cadre: 'pot', detail: false, recharge: l.recharge });
       sous = '<p class="ligne__detail">' + (l.recharge ? 'Recharge de ' + l.taille + ' g, sans le pot' : 'Pot en grès garni, ' + l.taille + ' g') + '. ' + CS.formats[l.taille].heures + ' heures.</p>';
     }
-    return '<li class="ligne' + (l.type === 'coffret' ? ' ligne--coffret' : '') + '">' +
+    return '<li class="ligne' + (l.type === 'coffret' ? ' ligne--coffret' : '') + (cle(l) === neuf ? ' est-neuf' : '') + '">' +
       '<div class="ligne__vignette">' + vignette + '</div>' +
       '<div class="ligne__corps">' +
         '<div class="ligne__haut"><h3><a href="' + lien + '">' + esc(titre) + '</a></h3><span class="ligne__prix">' + euro(prix(l) * l.q) + '</span></div>' + sous +
@@ -243,7 +247,7 @@
       zCadeau.hidden = true;
       zLignes.innerHTML = '<div class="tiroir__fin"><div class="tiroir__fin-bougie">' + D.bougie(CS.bougies[6], { taille: 220, allumee: true, cadre: 'serre', detail: false }) + '</div>' +
         '<p class="cote">C’est confirmé</p><h3>Merci, votre commande est enregistrée.</h3>' +
-        '<p>Vous recevez le récapitulatif par e-mail. Les bougies sont coulées à la commande et partent sous 48 heures.</p>' +
+        '<p>Vous recevez le récapitulatif par e-mail. Les bougies partent de l’atelier sous 48 heures.</p>' +
         '<p class="cote">Démonstration&nbsp;: rien n’est réellement enregistré. Cire et Sel est une marque fictive imaginée par le studio TETU Industries.</p>' +
         '<div class="tiroir__fin-liens"><button type="button" class="btn btn--trait" data-retour-panier>Revenir au panier</button><a class="btn btn--plein" href="../../index.html">Découvrir le studio' + D.ic('fleche') + '</a></div></div>';
       zPied.innerHTML = ''; zPied.hidden = true;
@@ -255,27 +259,43 @@
       zLignes.innerHTML = '<div class="tiroir__vide"><div class="tiroir__vide-bougie">' + D.bougie(CS.bougies[4], { taille: 220, cadre: 'serre', detail: false }) + '</div>' +
         '<h3>Rien d’allumé pour l’instant.</h3><p>Choisissez une bougie dans la gamme, ou composez un coffret de trois.</p>' +
         '<div class="tiroir__vide-liens"><a class="btn btn--plein" href="coffret.html">Composer un coffret' + D.ic('fleche') + '</a><a class="btn btn--trait" href="collection.html">Voir la gamme</a></div></div>';
-      zPied.innerHTML = ''; zPied.hidden = true;
+      zPied.innerHTML = ''; zPied.hidden = true; francoAvant = 0;
       return;
     }
     zCadeau.hidden = false;
-    zLignes.innerHTML = '<ul class="lignes">' + etat.lignes.map(ligneHtml).join('') + '</ul>';
+    zLignes.innerHTML = '<ul class="lignes">' + etat.lignes.map(ligneHtml).join('') + '</ul>' + suggestion();
     dessinerPied();
+  }
+  /* Une seule suggestion : un petit pot de la même famille que la dernière bougie, pas encore au panier */
+  function suggestion() {
+    var der = etat.lignes.filter(function (l) { return l.type === 'bougie'; }).pop();
+    if (!der) return '';
+    var pris = {}; etat.lignes.forEach(function (l) { if (l.type === 'bougie') pris[l.id] = 1; });
+    var fam = CS.parId[der.id].famille;
+    var s = CS.bougies.filter(function (x) { return x.famille === fam && !pris[x.id]; })[0];
+    if (!s) return '';
+    return '<div class="sugg"><span class="sugg__vis">' + D.bougie(s, { taille: 120, cadre: 'pot', detail: false }) + '</span>'
+      + '<p><span class="sugg__etq">Même famille</span><strong>' + esc(s.nom) + '</strong>120 g · ' + euro(CS.formats[120].prix) + '</p>'
+      + '<button type="button" class="btn btn--trait sugg__btn" data-suggerer="' + s.id + '" aria-label="Ajouter ' + esc(s.nom) + ', 120 g, au panier">Ajouter</button></div>';
   }
   function dessinerPied() {
     if (etape === 'fin' || !P.nombre()) return;
-    var st = P.sousTotal(), port = P.port(), reste = CS.FRANCO - st, c = etat.cadeau;
+    var st = P.sousTotal(), port = P.port(), reste = CS.FRANCO - st, c = etat.cadeau, franco = Math.min(100, Math.round(st / CS.FRANCO * 100));
     zPied.innerHTML =
       '<div class="franco"><p>' + (reste > 0 ? 'Plus que <strong>' + euro(reste) + '</strong> pour la livraison offerte.' : 'La livraison vous est offerte.') + '</p>' +
-        '<span class="franco__barre"><i style="width:' + Math.min(100, Math.round(st / CS.FRANCO * 100)) + '%"></i></span></div>' +
+        '<span class="franco__barre"><i style="width:' + francoAvant + '%"></i></span></div>' +
       '<dl class="totaux">' +
         '<div><dt>Sous-total</dt><dd>' + euro(st) + '</dd></div>' +
         (c.actif ? '<div><dt>Carte manuscrite, colis sans prix</dt><dd>Offert</dd></div>' : '') +
         '<div><dt>Livraison' + (c.actif && CS.dateLongue(c.date) ? ', le ' + CS.dateLongue(c.date) : '') + '</dt><dd>' + (port ? euro(port) : 'Offerte') + '</dd></div>' +
         '<div class="totaux__total"><dt>Total</dt><dd>' + euro(st + port) + '</dd></div>' +
       '</dl>' +
-      '<button type="button" class="btn btn--plein btn--bloc" data-commander>' + (c.actif ? 'Commander ce cadeau' : 'Commander') + D.ic('fleche') + '</button>' +
-      '<p class="tiroir__note">Prix en euros, TVA incluse. Expédition sous 48 heures.</p>';
+      '<p class="tiroir__date">' + (c.actif && CS.dateLongue(c.date) ? 'Livraison prévue le ' + CS.dateLongue(c.date) + '.' : 'Expédiée de l’atelier au plus tard le ' + CS.dateLongue(CS.isoDans(2)) + '.') + '</p>' +
+      '<button type="button" class="btn btn--plein btn--bloc" data-commander>' + (c.actif ? 'Commander ce cadeau' : 'Commander') + ' · ' + euro(st + port) + D.ic('fleche') + '</button>' +
+      '<p class="tiroir__note">' + D.ic('cadenas') + 'Paiement sécurisé · Prix TVA incluse</p>';
+    var barre = $('.franco__barre i', zPied);
+    void barre.offsetWidth; barre.style.width = franco + '%';
+    francoAvant = franco;
   }
 
   function focusables() { return $$('a[href], button:not([disabled]), input:not([disabled]), textarea, select, [tabindex="0"]', tiroir).filter(function (el) { return el.offsetParent !== null; }); }
@@ -289,12 +309,32 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { voile.classList.add('est-ouvert'); tiroir.classList.add('est-ouvert'); tiroir.focus({ preventScroll: true }); }); });
   }
   function fermer() {
+    neuf = null;
     voile.classList.remove('est-ouvert'); tiroir.classList.remove('est-ouvert');
     document.documentElement.classList.remove('est-fige');
     minuterie = setTimeout(function () { voile.hidden = true; tiroir.hidden = true; }, 420);
     if (retour && retour.focus) retour.focus({ preventScroll: true });
   }
   CS.ouvrirPanier = ouvrir;
+
+  /* Retour d'ajout : la bougie file vers le bouton Panier, le compteur rebondit, puis le tiroir s'ouvre.
+     Sous mouvement réduit, ou si la source n'est pas à l'écran, le tiroir s'ouvre aussitôt. */
+  P.voler = function (source) {
+    var cible = $('.panier-btn'), r1 = source && source.getBoundingClientRect(), r2 = cible && cible.getBoundingClientRect();
+    var visible = r1 && r1.width && r1.bottom > 0 && r1.top < window.innerHeight;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !visible || !r2 || !document.body.animate) { ouvrir(); return; }
+    var v = source.cloneNode(true);
+    v.classList.add('vol'); v.setAttribute('aria-hidden', 'true');
+    v.style.left = r1.left + 'px'; v.style.top = r1.top + 'px'; v.style.width = r1.width + 'px';
+    document.body.appendChild(v);
+    var dx = r2.left + r2.width / 2 - (r1.left + r1.width / 2), dy = r2.top + r2.height / 2 - (r1.top + r1.height / 2);
+    v.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + (36 / r1.width) + ')', opacity: .6 }],
+      { duration: 440, easing: 'cubic-bezier(.5, 0, .75, .25)' }).onfinish = function () {
+      v.remove();
+      $$('[data-panier-n]').forEach(function (n) { n.classList.remove('est-rebond'); void n.offsetWidth; n.classList.add('est-rebond'); });
+      setTimeout(ouvrir, 180);
+    };
+  };
 
   document.addEventListener('click', function (ev) {
     var t = ev.target;
@@ -303,6 +343,7 @@
     var b;
     if ((b = t.closest('[data-plus]'))) { P.changer(b.getAttribute('data-plus'), 1); refocus('data-plus', b.getAttribute('data-plus'), 'data-moins'); return; }
     if ((b = t.closest('[data-moins]'))) { P.changer(b.getAttribute('data-moins'), -1); refocus('data-moins', b.getAttribute('data-moins'), 'data-plus'); return; }
+    if ((b = t.closest('[data-suggerer]'))) { P.ajouter({ type: 'bougie', id: b.getAttribute('data-suggerer'), taille: 120, recharge: false, q: 1 }, true); CS.dire('Ajoutée au panier.'); tiroir.focus({ preventScroll: true }); return; }
     if ((b = t.closest('[data-retirer]'))) { P.retirer(b.getAttribute('data-retirer')); CS.dire('Article retiré du panier.'); tiroir.focus({ preventScroll: true }); return; }
     if (t.closest('[data-commander]')) { etape = 'fin'; dessinerPanier(); $('.tiroir__corps').scrollTop = 0; tiroir.focus({ preventScroll: true }); return; }
     if (t.closest('[data-retour-panier]')) { etape = 'panier'; dessinerPanier(); tiroir.focus({ preventScroll: true }); return; }

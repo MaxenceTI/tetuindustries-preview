@@ -10,7 +10,7 @@
   var b = CS.parId[params.get('bougie')] || CS.bougies[0];
   var etat = { taille: CS.formats[params.get('taille')] ? +params.get('taille') : 220, recharge: params.get('recharge') === '1', q: 1, allumee: true };
 
-  document.title = b.nom + ' : bougie parfumée ' + CS.familles[b.famille].toLowerCase() + ' | Cire et Sel';
+  document.title = b.nom + '\u00a0: bougie parfumée ' + CS.familles[b.famille].toLowerCase() + ' | Cire et Sel';
   document.body.style.setProperty('--c', b.couleur);
 
   function prix() { var f = CS.formats[etat.taille]; return etat.recharge ? f.recharge : f.prix; }
@@ -18,8 +18,13 @@
   zone.style.setProperty('--c', b.couleur);
   zone.innerHTML =
     '<div class="fiche__visuel">' +
-      '<div class="fiche__niche"><div class="fiche__bougie" data-f-bougie></div>' +
+      '<div class="fiche__niche" data-f-niche><div class="fiche__bougie" data-f-bougie></div><div class="fiche__autre" data-f-autre hidden></div>' +
         '<button type="button" class="fiche__souffle" data-f-souffle aria-pressed="true"><span data-f-souffle-mot>Souffler la flamme</span></button></div>' +
+      '<div class="vues" role="group" aria-label="Vues de la bougie">' +
+        '<button type="button" class="vues__btn" data-f-vue="bougie" aria-pressed="true"><span class="vues__vis" aria-hidden="true">' + D.bougie(b, { taille: 220, cadre: 'serre', allumee: true }) + '</span>La bougie</button>' +
+        '<button type="button" class="vues__btn" data-f-vue="formats" aria-pressed="false"><span class="vues__vis vues__vis--formats" aria-hidden="true">' + [120, 220, 400].map(function (t) { return D.bougie(b, { taille: t, cadre: 'pot' }); }).join('') + '</span>Les formats</button>' +
+        '<button type="button" class="vues__btn" data-f-vue="atelier" aria-pressed="false"><span class="vues__vis vues__vis--photo" aria-hidden="true"><img src="assets/img/coulee-480.webp" alt="" width="480" height="160" loading="lazy" decoding="async"></span>L’atelier</button>' +
+      '</div>' +
       '<p class="fiche__legende" data-f-legende></p>' +
     '</div>' +
     '<div class="fiche__infos">' +
@@ -51,7 +56,33 @@
       '<ul class="fiche__gages"><li>Expédiée sous 48 heures</li><li>Livraison offerte dès ' + euro(CS.FRANCO) + '</li><li>Carte manuscrite si c’est un cadeau</li></ul>' +
     '</div>';
 
-  var zBougie = $('[data-f-bougie]'), form = $('[data-f-form]');
+  var zBougie = $('[data-f-bougie]'), form = $('[data-f-form]'), zAutre = $('[data-f-autre]'), vue = 'bougie';
+  /* Les autres vues : les trois formats côte à côte (même dessin, même échelle), puis la photo de l'atelier */
+  function dessinerAutre() {
+    zAutre.innerHTML = vue === 'formats'
+      ? '<div class="formats">' + [120, 220, 400].map(function (t) {
+          return '<figure class="formats__pot' + (t === etat.taille ? ' est-choisi' : '') + '">' + D.bougie(b, { taille: t, recharge: etat.recharge, allumee: t === etat.taille })
+            + '<figcaption>' + t + ' g</figcaption></figure>';
+        }).join('') + '</div>'
+      : '<img class="fiche__photo" src="assets/img/coulee-800.webp" srcset="assets/img/coulee-480.webp 480w, assets/img/coulee-800.webp 800w, assets/img/coulee-1280.webp 1280w" sizes="(max-width: 900px) 90vw, 560px" alt="Deux mains tiennent une mèche pendant que la cire est coulée dans un pot." width="800" height="267" decoding="async">';
+  }
+  function legende() {
+    var f = CS.formats[etat.taille];
+    return vue === 'formats' ? 'Les trois formats côte à côte, dessinés à la même échelle. Le vôtre est allumé.'
+      : vue === 'atelier' ? 'Photo d’atelier\u00a0: la cire coulée dans le pot, autour de la mèche.'
+      : (etat.recharge ? 'La recharge, ' : f.nom + ', ') + etat.taille + ' g. ' + f.heures + ' heures de combustion.';
+  }
+  $$('[data-f-vue]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      vue = btn.getAttribute('data-f-vue');
+      $$('[data-f-vue]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === btn)); });
+      $('[data-f-niche]').setAttribute('data-vue', vue);
+      zBougie.hidden = $('[data-f-souffle]').hidden = vue !== 'bougie';
+      zAutre.hidden = vue === 'bougie';
+      if (vue !== 'bougie') dessinerAutre();
+      $('[data-f-legende]').textContent = legende();
+    });
+  });
   function dessinerBougie(anime) {
     zBougie.innerHTML = D.bougie(b, { taille: etat.taille, recharge: etat.recharge, allumee: etat.allumee, titre: b.nom + ', ' + (etat.recharge ? 'recharge de ' : 'pot de ') + etat.taille + ' g' });
     if (anime) { zBougie.classList.remove('est-change'); void zBougie.offsetWidth; zBougie.classList.add('est-change'); }
@@ -66,18 +97,19 @@
     $('[data-f-q]').textContent = etat.q;
     $('[data-f-moins]').disabled = etat.q <= 1; $('[data-f-plus]').disabled = etat.q >= 12;
     $('[data-f-total]').textContent = euro(prix() * etat.q);
-    $('[data-f-legende]').textContent = (etat.recharge ? 'La recharge, ' : f.nom + ', ') + etat.taille + ' g. ' + f.heures + ' heures de combustion.';
+    $('[data-f-legende]').textContent = legende();
   }
   form.addEventListener('change', function (ev) {
     if (ev.target.name === 'taille') etat.taille = +ev.target.value;
     if (ev.target.name === 'type') etat.recharge = ev.target.value === 'recharge';
-    dessinerBougie(true); peindre();
+    dessinerBougie(true); if (vue === 'formats') dessinerAutre(); peindre();
   });
   $('[data-f-moins]').addEventListener('click', function () { etat.q = Math.max(1, etat.q - 1); peindre(); });
   $('[data-f-plus]').addEventListener('click', function () { etat.q = Math.min(12, etat.q + 1); peindre(); });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    CS.panier.ajouter({ type: 'bougie', id: b.id, taille: etat.taille, recharge: etat.recharge, q: etat.q });
+    CS.panier.ajouter({ type: 'bougie', id: b.id, taille: etat.taille, recharge: etat.recharge, q: etat.q }, true);
+    CS.panier.voler(vue === 'bougie' ? zBougie : $('[data-f-niche]'));
     CS.dire(b.nom + ', ' + etat.taille + ' g, ajoutée au panier.');
   });
   $('[data-f-souffle]').addEventListener('click', function () {

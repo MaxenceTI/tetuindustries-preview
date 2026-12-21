@@ -81,6 +81,7 @@
 
   SL.panier = {
     ajouter: function (id, pot) {
+      neuf = id + '/' + pot;
       for (var i = 0; i < lignes.length; i++) if (lignes[i].id === id && lignes[i].pot === pot) { lignes[i].q = Math.min(9, lignes[i].q + 1); garder(); return; }
       lignes.push({ id: id, pot: pot, q: 1 }); garder();
     },
@@ -88,7 +89,45 @@
     nombre: nombre
   };
 
-  var tiroir, voile, dernierFocus;
+  var tiroir, voile, dernierFocus, neuf = null, jauge = 0;
+
+  /* Retour d'ajout : la photo vole jusqu'au panier, puis le compteur rebondit. fin() est appelé dans tous les cas. */
+  SL.voler = function (source, fin) {
+    var cible = $('.panier-btn'), r1 = source && source.getBoundingClientRect(), r2 = cible && cible.getBoundingClientRect();
+    function rebond() { $$('[data-panier-nombre]').forEach(function (e) { e.classList.remove('est-rebond'); void e.offsetWidth; e.classList.add('est-rebond'); }); }
+    if (calme || !r1 || !r2 || !document.body.animate) { fin(); return; }
+    if (!r1.width || r1.bottom < 0 || r1.top > window.innerHeight) { rebond(); setTimeout(fin, 260); return; }
+    var v = document.createElement('div');
+    v.className = 'vol'; v.setAttribute('aria-hidden', 'true');
+    v.style.cssText = 'left:' + r1.left + 'px;top:' + r1.top + 'px;width:' + r1.width + 'px;height:' + r1.height + 'px';
+    var c = source.cloneNode(true); c.removeAttribute('style'); v.appendChild(c);
+    document.body.appendChild(v);
+    var dx = r2.left + r2.width / 2 - (r1.left + r1.width / 2), dy = r2.top + r2.height / 2 - (r1.top + r1.height / 2), k = Math.max(.06, 40 / r1.width);
+    v.animate([{ transform: 'none', opacity: 1, borderRadius: '0' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')', opacity: .5, borderRadius: '50%' }],
+      { duration: 440, easing: 'cubic-bezier(.55, 0, .75, .3)' }).onfinish = function () { v.remove(); rebond(); setTimeout(fin, 180); };
+  };
+
+  /* Une seule suggestion : une plante qui supporte la même lumière que la dernière ajoutée, la moins chère qui fait atteindre la livraison offerte. */
+  function suggestion(st) {
+    var der = SL.plante(lignes[lignes.length - 1].id), reste = SL.PORT.seuil - st;
+    var c = SL.PLANTES.filter(function (p) {
+      return !lignes.some(function (l) { return l.id === p.id; }) && p.lum[0] <= der.lum[1] && p.lum[1] >= der.lum[0];
+    }).sort(function (a, b) {
+      var pa = a.pots[0].prix, pb = b.pots[0].prix;
+      return ((pa < reste) - (pb < reste)) || (pa - pb);
+    })[0];
+    if (!c) return '';
+    return '<div class="sugg"><p class="etq">Se plaira à côté</p><div class="sugg__carte"><a class="sugg__vis" href="produit.html?p=' + c.id + '&pot=0" tabindex="-1" aria-hidden="true">' + SL.photo(c.id, { sizes: '64px' }) + '</a>'
+      + '<div><p class="sugg__nom"><a href="produit.html?p=' + c.id + '&pot=0">' + c.nom + '</a></p><p class="sugg__info">Même lumière que votre ' + der.nom.toLowerCase() + '. Pot de ' + c.pots[0].d + '&nbsp;cm, ' + SL.euros(c.pots[0].prix) + '</p></div>'
+      + '<button type="button" class="btn btn--trait btn--petit" data-suggerer="' + c.id + '" aria-label="Ajouter ' + c.nom + ', pot de ' + c.pots[0].d + ' centimètres, au panier">Ajouter</button></div></div>';
+  }
+  /* Les plantes partent le lundi et le mardi : le prochain départ, jamais le jour même. */
+  function depart() {
+    var d = new Date(), j;
+    do { d.setDate(d.getDate() + 1); j = d.getDay(); } while (j !== 1 && j !== 2);
+    var J = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], M = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    return J[j] + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + M[d.getMonth()];
+  }
   function monter() {
     voile = document.createElement('div');
     voile.className = 'voile'; voile.hidden = true;
@@ -146,28 +185,35 @@
     if (!lignes.length) {
       corps.innerHTML = '<div class="panier-vide">' + SL.dessin('pilea') + '<p class="vide__titre">Votre panier est vide.</p><p>Vous ne savez pas par où commencer&nbsp;? Cinq questions suffisent.</p>'
         + '<a class="btn" href="diagnostic.html">Faire le diagnostic</a><a class="lien" href="collection.html">Voir les douze plantes</a></div>';
-      pied.innerHTML = ''; pied.hidden = true;
+      pied.innerHTML = ''; pied.hidden = true; jauge = 0;
       return;
     }
     var h = '<ul class="lignes">';
     lignes.forEach(function (l, i) {
       var p = SL.plante(l.id), po = p.pots[l.pot], href = 'produit.html?p=' + p.id + '&pot=' + l.pot;
-      h += '<li class="ligne"><a class="ligne__vis" href="' + href + '" aria-label="' + p.nom + '">' + SL.photo(p.id) + '</a>'
+      h += '<li class="ligne' + (l.id + '/' + l.pot === neuf ? ' est-neuf' : '') + '"><a class="ligne__vis" href="' + href + '" aria-label="' + p.nom + '">' + SL.photo(p.id) + '</a>'
         + '<div><p class="ligne__nom"><a href="' + href + '">' + p.nom + '</a></p>'
         + '<p class="ligne__var">Pot de ' + po.d + '&nbsp;cm, plante de ' + SL.hauteur(po.h) + ' environ</p>'
         + '<div class="ligne__bas">' + qte(i, l.q) + '<button type="button" class="ligne__ret" data-retirer="' + i + '">Retirer</button></div></div>'
         + '<p class="ligne__prix">' + SL.euros(po.prix * l.q) + '</p></li>';
     });
-    corps.innerHTML = h + '</ul>';
-    var st = sousTotal(), offert = st >= SL.PORT.seuil, port = offert ? 0 : SL.PORT.prix;
+    var st = sousTotal(), offert = st >= SL.PORT.seuil, port = offert ? 0 : SL.PORT.prix, pct = Math.min(100, Math.round(st / SL.PORT.seuil * 100));
+    corps.innerHTML = h + '</ul>' + suggestion(st);
+    neuf = null;
     pied.hidden = false;
-    pied.innerHTML = '<p class="port">' + (offert ? 'La livraison vous est offerte.' : 'Encore ' + SL.euros(SL.PORT.seuil - st) + ' pour la livraison offerte.')
-      + '<span class="port__jauge" aria-hidden="true"><span style="width:' + Math.min(100, Math.round(st / SL.PORT.seuil * 100)) + '%"></span></span></p>'
+    pied.innerHTML = '<p class="port' + (offert ? ' port--ok' : '') + '">' + (offert ? 'La livraison vous est offerte.' : 'Encore ' + SL.euros(SL.PORT.seuil - st) + ' pour la livraison offerte.')
+      + '<span class="port__jauge" aria-hidden="true"><span style="width:' + jauge + '%"></span></span></p>'
+      + '<p class="tiroir__date">' + SL.picto('camion') + 'Départ de la serre ' + depart() + ', jamais avant un week-end.</p>'
       + '<dl class="comptes"><div><dt>Sous-total</dt><dd>' + SL.euros(st) + '</dd></div>'
       + '<div><dt>Livraison protégée</dt><dd>' + (offert ? 'Offerte' : SL.euros(port)) + '</dd></div>'
       + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + SL.euros(st + port) + '</dd></div></dl>'
-      + '<button type="button" class="btn btn--prune btn--large" data-commander>Commander</button>'
+      + '<button type="button" class="btn btn--prune btn--large" data-commander>Commander · ' + SL.euros(st + port) + '</button>'
+      + '<p class="tiroir__gages">' + SL.picto('echange') + 'Paiement sécurisé<span aria-hidden="true">·</span>Reprise garantie 30 jours</p>'
       + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Vous recevez le récapitulatif par e-mail, puis le numéro de suivi au départ du colis. Démonstration&nbsp;: rien n’est réellement enregistré.</p>';
+    /* la jauge part de sa valeur précédente : on la voit avancer à chaque ajout */
+    var barre = $('.port__jauge span', pied);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { barre.style.width = pct + '%'; }); });
+    jauge = pct;
   }
   function surClic(e) {
     var b = e.target.closest ? e.target.closest('button') : null;
@@ -176,6 +222,7 @@
     if (b.hasAttribute('data-fermer-panier')) { fermer(); return; }
     if (b.hasAttribute('data-plus')) { i = +b.getAttribute('data-plus'); lignes[i].q = Math.min(9, lignes[i].q + 1); garder(); refocus('[data-plus="' + i + '"]', '[data-moins="' + i + '"]'); return; }
     if (b.hasAttribute('data-moins')) { i = +b.getAttribute('data-moins'); lignes[i].q = Math.max(1, lignes[i].q - 1); garder(); refocus('[data-moins="' + i + '"]', '[data-plus="' + i + '"]'); return; }
+    if (b.hasAttribute('data-suggerer')) { SL.panier.ajouter(b.getAttribute('data-suggerer'), 0); tiroir.focus(); SL.dire('Ajoutée au panier.'); return; }
     if (b.hasAttribute('data-retirer')) { lignes.splice(+b.getAttribute('data-retirer'), 1); garder(); tiroir.focus(); SL.dire('Retirée du panier.'); return; }
     if (b.hasAttribute('data-commander')) { var n = $('[data-note-commande]', tiroir); n.hidden = false; n.setAttribute('role', 'status'); }
   }
