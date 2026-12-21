@@ -1797,10 +1797,12 @@ html.menu-open .pfn,body:has(.vw.is-open) .pfn{opacity:0;visibility:hidden}
    Q  le bouton d appel se remplit de rouge, puis s élargit sur
       « Vous avez tout lu. On en parle ? » en bas de page.
    La barre repliée reste à l écran : c est là que tout se passe.
-   L état de départ est dans critical.css ; --read (0 à 1) est posé par v12.js.
+   L état de départ est dans critical.css ; --read (0 à 1) est posé par v12.js sur les seuls
+   éléments qui le lisent (rond du logo, fond et voile du bouton, partie lue), pas sur l en-tête :
+   hérité, il faisait recalculer tout l en-tête à chaque image du défilement.
    ====================================================================== */
 @supports (color:color-mix(in oklab,red,blue)){
-  .hd{--read-c:color-mix(in oklab,var(--verm) calc(var(--read,0) * 100%),var(--ink))}
+  .hd2 .brand-rond,.hd-fait[data-hd-ou] b{--read-c:color-mix(in oklab,var(--verm) calc(var(--read,0) * 100%),var(--ink))}
 }
 
 /* la capsule repliée, en verre dépoli : presque pleine, pour que le texte qui passe dessous

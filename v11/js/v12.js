@@ -738,8 +738,11 @@
 
     /* ---------- Progression de lecture et partie en cours ---------- */
     (function () {
-      var prog = $('.read-prog'), barre = $('[data-hd]'), ou = $('[data-hd-ou] b');
-      if (!prog && !barre) return;
+      var barre = $('[data-hd]'), ou = $('[data-hd-ou] b');
+      if (!barre) return;
+      /* --read n est pose que sur les elements qui le lisent (main.css, critical.css) : pose sur
+         l en-tete, il etait herite par ses 41 descendants, tous recalcules a chaque image du defilement */
+      var lisent = $$('.brand-rond, .hd-cta-fond, .hd-cta-voile, [data-hd-ou] b', barre);
 
       /* le bouton qui se remplit pendant qu on lit, puis change de phrase */
       var cta = $('[data-hd-cta]'), ctaT = $('[data-hd-cta-t]'), ctaC = $('[data-hd-cta-c]'), ctaPlein = false;
@@ -846,8 +849,7 @@
         if (Math.abs(part - lu) < .0005) return;
         lu = part;
         var v = part.toFixed(4);
-        if (prog) prog.style.setProperty('--read', v);
-        if (barre) barre.style.setProperty('--read', v);
+        lisent.forEach(function (el) { el.style.setProperty('--read', v); });
         ctaPhrase(part > .999);
         if (!ou || !parts.length) return;
         var seuil = y + 110, vue = null;
