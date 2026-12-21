@@ -844,3 +844,15 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 /* Bande photo pleine largeur, entre deux sections. */
 .bande-photo { position: relative; height: clamp(150px, 19vw, 250px); overflow: hidden; background: #101014; }
 .bande-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+
+/* ====== Petits écrans et téléphone en paysage ====== */
+/* ≤ 359 px : logo, menu et panier ne tenaient pas, le bouton menu était écrasé à 14 px ; le montant reste lu par le libellé du bouton */
+@media (max-width: 359px) {
+  .entete__menu { flex: none; }
+  .panier-btn [data-panier-total] { display: none; }
+}
+/* hauteur ≤ 500 px : le seuil et le pied du tiroir masquaient les articles, le tiroir défile d'un bloc */
+@media (max-height: 500px) {
+  .tiroir { grid-template-rows: auto; overflow-y: auto; overscroll-behavior: contain; }
+  .tiroir__lignes { overflow: visible; }
+}

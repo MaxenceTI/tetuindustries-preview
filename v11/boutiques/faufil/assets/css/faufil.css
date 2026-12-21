@@ -508,3 +508,10 @@ h3 { font: 500 1.14rem/1.2 var(--texte); letter-spacing: -.01em; }
 /* Bande photo pleine largeur, entre deux sections. */
 .bande-photo { position: relative; height: clamp(150px, 19vw, 250px); overflow: hidden; background: #16233F; }
 .bande-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; filter: saturate(.82); }
+
+/* ====== Téléphone en paysage (hauteur ≤ 500 px) ====== */
+/* le pied du tiroir masquait le patron ajouté, le tiroir défile d'un bloc */
+@media (max-height: 500px) {
+  .tiroir { grid-template-rows: auto; overflow-y: auto; overscroll-behavior: contain; }
+  .tiroir__corps { overflow: visible; }
+}

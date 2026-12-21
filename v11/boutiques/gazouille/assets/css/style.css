@@ -1176,3 +1176,18 @@ input:focus-visible + .variant { outline: 3px solid var(--ink); outline-offset: 
 @media (max-width:460px){
   .site-footer a,.site-footer li,.footer a,.footer li{overflow-wrap:anywhere;word-break:break-word}
 }
+
+/* ====== Petits écrans et téléphone en paysage ====== */
+/* ≤ 359 px : « Ajouter · 27,90 € » était coupé dans la barre d'achat, la vignette laisse sa place */
+@media (max-width: 359px) {
+  .sticky-atc__thumb { display: none; }
+}
+/* 1024-1180 px : le texte du héros passait sur les canettes, il garde la colonne de gauche */
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .hero__lead { max-width: min(33rem, 48%); }
+}
+/* hauteur ≤ 500 px : le seuil et le pied du tiroir masquaient les canettes, le tiroir défile d'un bloc */
+@media (max-height: 500px) {
+  .drawer__panel { overflow-y: auto; overscroll-behavior: contain; }
+  .drawer__body { flex: none; overflow: visible; }
+}

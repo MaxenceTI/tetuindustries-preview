@@ -777,3 +777,10 @@ html.est-en-glisse, html.est-en-glisse * { cursor: grabbing !important; -webkit-
 
 /* ====== Le focus fait paraitre ====== */
 .js [data-vu]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+
+/* ====== Téléphone en paysage (hauteur ≤ 500 px) ====== */
+/* le pied du tiroir masquait la bougie ajoutée, le tiroir défile d'un bloc */
+@media (max-height: 500px) {
+  .tiroir { overflow-y: auto; overscroll-behavior: contain; }
+  .tiroir__corps { flex: none; overflow: visible; }
+}

@@ -775,3 +775,12 @@ circle.leg-trait { fill: var(--feuille); }
 /* Bande photo pleine largeur, entre deux sections. */
 .bande-photo { position: relative; height: clamp(150px, 19vw, 250px); overflow: hidden; background: #16233F; }
 .bande-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+
+/* ====== Téléphone en paysage (hauteur ≤ 500 px) ====== */
+@media (max-height: 500px) {
+  /* le plan collant et la barre d'achat ne laissaient que 40 px de réglages : le plan défile avec la page */
+  .cfg__plan { position: relative; }
+  /* le tiroir défile d'un bloc : la ligne du panier reste lisible au-dessus des totaux */
+  .tiroir__panneau { overflow-y: auto; overscroll-behavior: contain; }
+  .tiroir__corps { flex: none; overflow: visible; }
+}

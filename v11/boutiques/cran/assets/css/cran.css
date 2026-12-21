@@ -857,3 +857,20 @@ a.logo:hover b { color: var(--papier); }
 @media (max-width:460px){
   .card__name,.card__name a{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
 }
+
+/* ====== Petits écrans, tablette et téléphone en paysage ====== */
+/* ≤ 359 px : le logo débordait sur « MENU », le prix et « RETIRER » sortaient du tiroir */
+@media (max-width: 359px) {
+  .site-header .hcell { padding-inline: 12px; }
+  .site-header .logo { font-size: 17px; }
+  .line { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .line__img, .line__typo { width: 64px; }
+  .line__ctrl { flex-wrap: wrap; }
+}
+/* 1024-1279 px : « PARIS » collait à l'heure */
+.hcell--clock { gap: 8px; }
+/* hauteur ≤ 500 px : le pied du tiroir masquait les articles, le tiroir défile d'un bloc */
+@media (max-height: 500px) {
+  .drawer .overlay__panel { overflow-y: auto; overscroll-behavior: contain; }
+  .drawer__body { flex: none; overflow: visible; }
+}

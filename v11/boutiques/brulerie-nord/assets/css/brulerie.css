@@ -139,13 +139,14 @@ main:focus { outline: none; }
 .menu-mobile li a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--filet); font: 700 24px/1.1 var(--titre); text-decoration: none; }
 .menu-mobile__note { margin-top: 18px; font: 500 12px/1.5 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--gris); }
 
-@media (max-width: 1020px) {
+/* menu replié jusqu'à 1180 px : entre 1021 et 1180, les liens passaient sur deux lignes */
+@media (max-width: 1180px) {
   .nav { display: none; }
   .entete__menu { display: grid; }
   .entete__in { gap: 10px; }
   .entete__droite { margin-left: auto; }
 }
-@media (min-width: 1021px) { .menu-mobile { display: none !important; } }
+@media (min-width: 1181px) { .menu-mobile { display: none !important; } }
 @media (max-width: 720px) {
   :root { --entete-h: 62px; }
   .bandeau__in { grid-template-columns: 1fr; justify-items: center; }
@@ -845,3 +846,15 @@ html.js .rev[data-d="3"] { transition-delay: .24s; }
 
 /* ====== Le focus fait paraitre ====== */
 html.js .rev:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+
+/* ====== Tablette et téléphone en paysage ====== */
+/* 721-1100 px : trois messages ne tiennent pas sur une ligne, on garde les deux premiers */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .bandeau__in { grid-template-columns: 1fr auto; }
+  .bandeau__d { display: none; }
+}
+/* hauteur ≤ 500 px : le pied du tiroir masquait les articles, le tiroir défile d'un bloc */
+@media (max-height: 500px) {
+  .tiroir[open] { overflow-y: auto; overscroll-behavior: contain; }
+  .tiroir__corps { flex: none; overflow: visible; }
+}
