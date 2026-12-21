@@ -844,3 +844,19 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
   .tiroir { overflow-y: auto; overscroll-behavior: contain; }
   .tiroir__corps { flex: none; overflow: visible; }
 }
+
+/* ---------- Photos de l'atelier ---------- */
+.hero__arche--photo { background: var(--nuit); }
+.hero__arche--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 55%; }
+.carte__image--photo { padding: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--nuit); }
+.carte__image--photo .photo { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--elan); }
+.carte:hover .carte__image--photo .photo { transform: scale(1.05); }
+.lieu__image--photo { padding: 0; overflow: hidden; aspect-ratio: 4 / 5; background: var(--nuit); }
+.lieu__image--photo img { width: 100%; height: 100%; object-fit: cover; }
+.ligne__img--photo { padding: 0; overflow: hidden; }
+.ligne__img--photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+.fiche__image--seance { padding: 0; }
+.hero__arche--photo img { transform-origin: 55% 60%; animation: tour-entre 1.4s cubic-bezier(.2, .7, .2, 1) both, tour-respire 16s ease-in-out 1.4s infinite alternate; }
+@keyframes tour-entre { from { transform: scale(1.16); opacity: .2; } }
+@keyframes tour-respire { to { transform: scale(1.07) translateY(-1.5%); } }
+@media (prefers-reduced-motion: reduce) { .hero__arche--photo img { animation: none; } }

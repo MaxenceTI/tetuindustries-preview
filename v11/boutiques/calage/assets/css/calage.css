@@ -884,3 +884,25 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
   .tiroir { grid-template-rows: auto; overflow-y: auto; overscroll-behavior: contain; }
   .tiroir__lignes { overflow: visible; }
 }
+
+/* Héros en photo : les cartons réels, la fiche de prix et le départ entrepôt posés dessus. */
+.hero__visuel--photo { padding: 0; background: var(--encre); min-height: 520px; }
+.hero__photo, .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__photo img { object-fit: cover; object-position: 50% 50%; animation: fondu .9s var(--ease) both; }
+.hero__visuel--photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 20, 15, .45), rgba(22, 20, 15, 0) 22%); pointer-events: none; }
+.hero__visuel--photo .hero__coin { z-index: 1; }
+.hero__visuel--photo .etq { z-index: 2; }
+@media (max-width: 960px) { .hero__visuel--photo { min-height: 0; aspect-ratio: 16 / 10; } }
+@media (max-width: 560px) { .hero__visuel--photo { aspect-ratio: 4 / 3.4; padding: 0; } }
+
+/* En-tête de page en photo : le kraft du bandeau se fond dans les cartons. */
+.page-tete--photo { position: relative; overflow: hidden; isolation: isolate; }
+.page-tete__photo, .page-tete__photo img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.page-tete__photo img { object-fit: cover; object-position: 70% 55%; }
+.page-tete--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--kraft-c) 0%, var(--kraft-c) 36%, rgba(226, 199, 158, .82) 52%, rgba(226, 199, 158, 0) 82%); }
+.page-tete--photo .page-tete__stat { background: var(--blanc); border: var(--trait) solid var(--encre); border-radius: 2px; padding: 12px 14px 10px; box-shadow: 5px 5px 0 rgba(22, 20, 15, .35); }
+@media (max-width: 700px) {
+  .page-tete--photo .page-tete__in { padding-bottom: 120px; }
+  .page-tete--photo::before { background: linear-gradient(180deg, var(--kraft-c) 0%, var(--kraft-c) 58%, rgba(226, 199, 158, .6) 74%, rgba(226, 199, 158, 0) 92%); }
+  .page-tete__photo img { object-position: 50% 80%; }
+}

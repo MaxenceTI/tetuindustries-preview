@@ -34,6 +34,24 @@
     return 'produit.html?a=' + a.id + (c ? '&d=' + c.date + '&h=' + c.h.replace(':', '') : '');
   };
 
+  /* ---------- Photos des séances ----------
+     Une photo par atelier, prise à l'atelier (480 et 800 px, 4/3). Sans photo, on garde le dessin. */
+  T.PHOTOS = {
+    'initiation-tour': ['seance-initiation', 'Deux mains centrent la terre et ouvrent un premier cylindre sur le tour.'],
+    'modelage': ['seance-modelage', 'Des mains pétrissent une motte de grès sur la table de modelage.'],
+    'stage-week-end': ['seance-stage', 'Une pièce retournée sur le tour, tournassée à la mirette.'],
+    'emaillage': ['seance-emaillage', 'Une tasse émaillée au bleu de cobalt, éclaboussée de points orangés.'],
+    'perfectionnement': ['seance-perfectionnement', 'Les doigts remontent la paroi d’un cylindre qui tourne.'],
+    'petites-mains': ['seance-petites-mains', 'Les mains d’un enfant guidées par celles du potier sur la terre.'],
+    'atelier-duo': ['seance-duo', 'Deux mains serrent la motte au centre du tour, les bras d’une seconde personne tout contre.'],
+    'tour-libre': ['seance-tour-libre', 'Vue du dessus d’un poste de tour : girelle, éponge et estèques.']
+  };
+  T.PIECES = ['pieces-four', 'Des pièces en terre, biscuitées, empilées en attendant l’émail.'];
+  T.photo = function (a, cls, eager) {
+    var p = T.PHOTOS[a.id]; if (!p) return '';
+    return '<img class="' + (cls || 'photo') + '" src="assets/img/' + p[0] + '-800.webp" srcset="assets/img/' + p[0] + '-480.webp 480w, assets/img/' + p[0] + '-800.webp 800w" sizes="(max-width: 640px) 92vw, 340px" alt="' + p[1] + '" width="800" height="600"' + (eager ? '' : ' loading="lazy"') + ' decoding="async">';
+  };
+
   /* ---------- Carte d'atelier ---------- */
   T.carte = function (a, options) {
     var c = T.prochain(a, options);
@@ -47,7 +65,7 @@
       bas = '<strong>Complet pour le moment</strong><span>Liste d’attente ouverte</span>';
     }
     return '<article class="carte">' +
-      '<div class="carte__image teinte-' + a.teinte + '">' + T.dessin(a.illu) + '<span class="carte__prix">' + T.euros(a.prix) + '</span></div>' +
+      '<div class="carte__image teinte-' + a.teinte + (T.PHOTOS[a.id] ? ' carte__image--photo' : '') + '">' + (T.photo(a) || T.dessin(a.illu)) + '<span class="carte__prix">' + T.euros(a.prix) + '</span></div>' +
       '<div class="carte__corps">' +
         '<p class="etiquettes"><span class="etiquette etiquette--plein">' + T.niveauTxt(a) + '</span><span class="etiquette">' + T.picto('horloge') + T.dureeTxt(a) + '</span></p>' +
         '<h3><a href="' + T.lienAtelier(a, c) + '">' + T.nomHTML(a) + '</a></h3>' +
@@ -130,7 +148,7 @@
     var c = T.creneaux(a, l.date).filter(function (x) { return x.cle === l.cle; })[0];
     var max = c ? l.qte + T.reste(c) : l.qte;
     return '<li class="ligne ligne--billet' + (i === neuf ? ' est-neuf' : '') + '">' +
-      '<div class="ligne__img teinte-' + a.teinte + '">' + T.dessin(a.illu) + '</div>' +
+      '<div class="ligne__img teinte-' + a.teinte + (T.PHOTOS[a.id] ? ' ligne__img--photo' : '') + '">' + (T.PHOTOS[a.id] ? T.photo(a).replace(/ alt="[^"]*"/, ' alt=""').replace('sizes="(max-width: 640px) 92vw, 340px"', 'sizes="76px"') : T.dessin(a.illu)) + '</div>' +
       '<div><h3>' + a.nom + '</h3>' +
       '<p class="ligne__quand">' + T.quand(a, l.date, l.h) + '</p>' +
       '<p class="ligne__info">' + (a.jours === 2 ? 'Les deux jours, de ' : 'De ') + T.horaire(a, l.h) + ', avec ' + a.avec + '</p>' +

@@ -830,3 +830,11 @@ circle.leg-trait { fill: var(--feuille); }
   .tiroir__panneau { overflow-y: auto; overscroll-behavior: contain; }
   .tiroir__corps { flex: none; overflow: visible; }
 }
+
+/* Photo de la définition */
+.definition__in--photo { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; }
+.definition__photo { margin: 0; border: 1.5px solid var(--encre); background: var(--feuille); }
+.definition__photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.definition__photo figcaption { padding: 8px 12px; border-top: 1px solid var(--trait-2); font: 400 .72rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--encre-2); }
+.definition__txt { display: grid; gap: 18px; }
+@media (max-width: 700px) { .definition__in--photo { grid-template-columns: 1fr; gap: 22px; } }

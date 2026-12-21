@@ -582,3 +582,14 @@ h3 { font: 500 1.14rem/1.2 var(--texte); letter-spacing: -.01em; }
   .tiroir { grid-template-rows: auto; overflow-y: auto; overscroll-behavior: contain; }
   .tiroir__corps { overflow: visible; }
 }
+
+/* Héros : la vraie couture en photo, la planche du patron posée par-dessus. */
+.hero__vis--photo { padding: 0; width: min(100%, 580px); }
+.hero__photo { display: block; width: 80%; aspect-ratio: 4 / 5; border: 1.5px solid var(--encre); box-shadow: 8px 8px 0 var(--ruban); overflow: hidden; background: var(--calque); }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+.hero__vis--photo .hero__planche { position: absolute; right: 0; top: 7%; width: 46%; }
+@media (max-width: 640px) {
+  .hero__vis.hero__vis--photo { width: 100%; margin: 4px 0 18px; }
+  .hero__vis--photo .hero__photo { width: 78%; }
+  .hero__vis--photo .hero__planche { width: 46%; }
+}

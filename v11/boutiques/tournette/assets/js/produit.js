@@ -22,19 +22,23 @@
     '<span class="etiquette">' + T.picto('horloge') + T.dureeTxt(a) + '</span>' +
     '<span class="etiquette">' + T.picto('groupe') + a.places + ' ' + a.unites + ' au plus</span>' +
     '<span class="etiquette">' + a.age + '</span>');
-  /* Galerie : l'illustration de l'atelier, la photo du tour, des pièces sorties du four. Chaque vue dit ce qu'elle est. */
+  /* Galerie : la séance en photo (ou son dessin s'il n'y a pas de photo), le tour en marche, des pièces sorties du four. */
   var illuPieces = a.illu === 'etagere' ? 'bol' : 'etagere';
+  var aPhoto = !!T.PHOTOS[a.id];
+  var PIECES = T.PIECES ? '<img class="fiche__photo" src="assets/img/' + T.PIECES[0] + '-800.webp" alt="' + T.PIECES[1] + '" width="800" height="600" decoding="async">' : '';
   var image = $('[data-f="image"]'), VUES = [
-    ['illu', 'L’atelier', 'Illustration de l’atelier ' + a.nom.toLowerCase()],
-    ['photo', 'Le tour', 'Photo de l’atelier, un tour en marche'],
-    ['pieces', 'Vos pièces', 'Des pièces à la sortie du four']
+    ['illu', 'La séance', aPhoto ? T.PHOTOS[a.id][1] : 'Illustration de l’atelier ' + a.nom.toLowerCase()],
+    ['photo', 'Le tour', 'Un tour en marche, la terre qui tourne'],
+    ['pieces', 'Vos pièces', T.PIECES ? T.PIECES[1] : 'Des pièces à la sortie du four']
   ];
   function vueHTML(v) {
     if (v === 'photo') return '<img class="fiche__photo" src="assets/img/tour-1280.webp" alt="Un tour de potier en marche, la terre qui tourne" width="1280" height="427" decoding="async">';
+    if (v === 'illu' && aPhoto) return T.photo(a, 'fiche__photo', true).replace('sizes="(max-width: 640px) 92vw, 340px"', 'sizes="(max-width: 900px) 92vw, 480px"');
+    if (v === 'pieces' && PIECES) return PIECES;
     return T.dessin(v === 'pieces' ? illuPieces : a.illu);
   }
   function montrer(v) {
-    image.className = 'fiche__image teinte-' + (v === 'pieces' ? 'ocre' : a.teinte) + ' fiche__image--' + v;
+    image.className = 'fiche__image teinte-' + (v === 'pieces' ? 'ocre' : a.teinte) + ' fiche__image--' + v + ((v === 'illu' && aPhoto) || (v === 'pieces' && PIECES) ? ' fiche__image--seance' : '');
     image.innerHTML = vueHTML(v);
     $('[data-f="legende"]').textContent = VUES.filter(function (x) { return x[0] === v; })[0][2];
     $$('[data-vue]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vue') === v)); });
@@ -42,7 +46,10 @@
   image.insertAdjacentHTML('afterend', '<p class="fiche__legende" data-f="legende"></p><div class="vues" role="group" aria-label="Vues de l’atelier">'
     + VUES.map(function (x) {
       return '<button type="button" data-vue="' + x[0] + '" aria-pressed="false"><span class="vues__vis teinte-' + (x[0] === 'pieces' ? 'ocre' : a.teinte) + '">'
-        + (x[0] === 'photo' ? '<img src="assets/img/tour-480.webp" alt="" width="480" height="160" loading="lazy" decoding="async">' : T.dessin(x[0] === 'pieces' ? illuPieces : a.illu)) + '</span>' + x[1] + '</button>';
+        + (x[0] === 'photo' ? '<img src="assets/img/tour-480.webp" alt="" width="480" height="160" loading="lazy" decoding="async">'
+          : x[0] === 'illu' && aPhoto ? '<img src="assets/img/' + T.PHOTOS[a.id][0] + '-480.webp" alt="" width="480" height="360" loading="lazy" decoding="async">'
+          : x[0] === 'pieces' && PIECES ? '<img src="assets/img/' + T.PIECES[0] + '-480.webp" alt="" width="480" height="360" loading="lazy" decoding="async">'
+          : T.dessin(x[0] === 'pieces' ? illuPieces : a.illu)) + '</span>' + x[1] + '</button>';
     }).join('') + '</div>');
   $('.vues').addEventListener('click', function (e) { var b = e.target.closest('[data-vue]'); if (b) montrer(b.getAttribute('data-vue')); });
   montrer('illu');

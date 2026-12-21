@@ -107,11 +107,13 @@ window.SC = (function () {
     { id: 'hp', nom: 'Hauts-Pavés', aux: 'aux Hauts-Pavés', adresse: 'Quartier des Hauts-Pavés', ville: 'Nantes',
       acces: 'À quatre minutes à pied du marché, arceaux à vélo devant la vitrine.',
       note: 'La boutique d’origine, avec la cave d’affinage au sous-sol.',
+      photo: ['boutique-hauts-paves', 'Deux tommes à croûte naturelle, l’une entamée, devant le mur de pierre de la cave.'],
       horaires: { 0: [MATIN], 1: [], 2: [MATIN, SOIR], 3: [MATIN, SOIR], 4: [MATIN, SOIR], 5: [MATIN, SOIR], 6: [MATIN, SOIR] },
       lignes: [['Mardi au samedi', '9 h 30 à 13 h, 15 h 30 à 19 h 30'], ['Dimanche', '9 h 30 à 13 h'], ['Lundi', 'Fermé']] },
     { id: 'ch', nom: 'Chantenay', aux: 'à Chantenay', adresse: 'Quartier de Chantenay', ville: 'Nantes',
       acces: 'Sur la place, deux places de dépose-minute devant la porte.',
       note: 'La petite dernière, ouverte en continu le samedi.',
+      photo: ['boutique-chantenay', 'L’étal de la boutique : meules entamées, fromages à la coupe et nappes à carreaux.'],
       horaires: { 0: [], 1: [], 2: [[600, 810], [960, 1170]], 3: [[600, 810], [960, 1170]], 4: [[600, 810], [960, 1170]], 5: [[600, 810], [960, 1170]], 6: [[570, 1170]] },
       lignes: [['Mardi au vendredi', '10 h à 13 h 30, 16 h à 19 h 30'], ['Samedi', '9 h 30 à 19 h 30, sans pause'], ['Dimanche et lundi', 'Fermé']] }
   ];

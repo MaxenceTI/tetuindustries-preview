@@ -61,50 +61,8 @@
       </div>
 
       <div class="hero__image">
-        <div class="hero__arche">
-          <svg class="dessin" viewBox="0 0 560 616" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux mains façonnent un vase en terre sur un tour de potier, devant une étagère de pièces émaillées.">
-            <circle class="hero__soleil" cx="150" cy="176" r="66"/>
-            <!-- étagère -->
-            <g transform="translate(-16 0)">
-            <path class="l f-cobalt" d="M356 134 C356 152 336 164 336 186 C336 202 348 208 366 208 C384 208 396 202 396 186 C396 164 376 152 376 134Z"/>
-            <ellipse class="l f-creme" cx="366" cy="134" rx="10" ry="3.5"/>
-            <path class="l f-creme" d="M410 168 H482 C482 194 466 208 446 208 C426 208 410 194 410 168Z"/>
-            <ellipse class="l f-ocre" cx="446" cy="168" rx="36" ry="8"/>
-            <circle class="pc" cx="430" cy="190" r="4"/><circle class="pc" cx="446" cy="194" r="4"/><circle class="pc" cx="462" cy="190" r="4"/>
-            <path class="l f-terre" d="M494 172 H522 V198 C522 204 518 208 512 208 H504 C498 208 494 204 494 198Z"/>
-            <path class="l etag" d="M318 213 H536"/>
-            <path class="l fin" d="M340 213 V236 M514 213 V236"/>
-            </g>
-            <!-- tour -->
-            <path class="l f-cobalt" d="M198 520 L182 640 H378 L362 520Z"/>
-            <path class="l f-creme" d="M84 452 V486 C84 538 476 538 476 486 V452Z"/>
-            <ellipse class="l f-creme" cx="280" cy="452" rx="196" ry="38"/>
-            <ellipse class="l f-ocre" cx="280" cy="448" rx="126" ry="21"/>
-            <!-- pièce en cours : la paroi monte une fois, à l'arrivée -->
-            <g class="hero__piece">
-            <path class="l f-terre" d="M222 444 C194 392 206 330 232 284 H328 C354 330 366 392 338 444 C320 457 240 457 222 444Z"/>
-            <ellipse class="l f-fonce" cx="280" cy="284" rx="48" ry="13"/>
-            <path class="l fin tourne" d="M211 384 C246 402 314 402 349 384"/>
-            <path class="l fin tourne" d="M216 340 C250 355 310 355 344 340"/>
-            </g>
-            <!-- mains -->
-            <g transform="translate(218 376) rotate(-22)"><g class="main-g">
-              <rect class="l f-cobalt" x="-330" y="-42" width="226" height="84" rx="42"/>
-              <rect class="l f-ocre" x="-130" y="-44" width="28" height="88" rx="11"/>
-              <path class="l f-creme" d="M-76 -28 C-78 -56 -38 -58 -38 -28Z"/>
-              <path class="l f-creme" d="M-104 -33 H-34 C-8 -33 8 -18 8 0 C8 18 -8 33 -34 33 H-104Z"/>
-              <path class="l fin" d="M-22 -12 H2 M-20 3 H6 M-24 18 H0"/>
-            </g></g>
-            <g transform="translate(342 376) rotate(22) scale(-1 1)"><g class="main-d">
-              <rect class="l f-cobalt" x="-330" y="-42" width="226" height="84" rx="42"/>
-              <rect class="l f-ocre" x="-130" y="-44" width="28" height="88" rx="11"/>
-              <path class="l f-creme" d="M-76 -28 C-78 -56 -38 -58 -38 -28Z"/>
-              <path class="l f-creme" d="M-104 -33 H-34 C-8 -33 8 -18 8 0 C8 18 -8 33 -34 33 H-104Z"/>
-              <path class="l fin" d="M-22 -12 H2 M-20 3 H6 M-24 18 H0"/>
-            </g></g>
-            <!-- éclats de barbotine -->
-            <circle class="p goutte" cx="186" cy="262" r="6"/><circle class="p goutte" cx="380" cy="250" r="5"/><circle class="p goutte" cx="402" cy="296" r="4"/><circle class="p goutte" cx="160" cy="300" r="4"/><circle class="p goutte" cx="280" cy="236" r="5"/>
-          </svg>
+        <div class="hero__arche hero__arche--photo">
+          <img src="assets/img/hero-tour-800.webp" srcset="assets/img/hero-tour-480.webp 480w, assets/img/hero-tour-800.webp 800w, assets/img/hero-tour-1200.webp 1200w" sizes="(max-width: 640px) 74vw, (max-width: 1100px) 460px, 40vw" alt="Deux mains lissent à l’estèque la panse d’un vase en grès sur le tour." width="1200" height="1320" fetchpriority="high" decoding="async">
         </div>
         <p class="hero__pastille"><span><b data-compteur="10">10</b>personnes au plus par séance</span></p>
       </div>
@@ -203,7 +161,7 @@
 
   <section class="section" id="atelier" aria-labelledby="t-lieu" style="padding-top:0">
     <div class="conteneur lieu">
-      <div class="lieu__image" data-apparait data-dessin="atelier"></div>
+      <div class="lieu__image lieu__image--photo" data-apparait><img src="assets/img/atelier-lieu-800.webp" srcset="assets/img/atelier-lieu-480.webp 480w, assets/img/atelier-lieu-800.webp 800w" sizes="(max-width: 900px) 380px, 40vw" alt="Penché sur le tour, les mains dans un bol de terre rouge, au milieu des seaux de barbotine." width="800" height="1000" loading="lazy" decoding="async"></div>
       <div data-apparait style="--retard:.1s">
         <p class="surtitre">L’atelier</p>
         <h2 id="t-lieu">Un ancien atelier de soyeux, huit tours et deux fours</h2>
