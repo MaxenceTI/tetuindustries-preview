@@ -1,0 +1,63 @@
+/* Essai F5 (22/12) : partager l'estimation. Chargé seulement par essai-estimation-partage.html, après styles.css.
+   Préfixe .page-ep pour passer devant styles.css même s'il arrive en différé. */
+
+/* ---------- À l'écran : le bloc sous le résultat ---------- */
+.page-ep .ep{margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--edge)}
+.page-ep .ep-k{margin:0 0 .6rem;font-family:var(--f-mono,"IBM Plex Mono",ui-monospace,monospace);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.page-ep .ep-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.page-ep .ep-b{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.6rem 1rem;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:600 var(--fs-2)/1.2 var(--f-body);cursor:pointer;transition:background-color .25s,color .25s,transform .3s var(--ease-out,ease)}
+.page-ep .ep-b svg{flex:none}
+.page-ep .ep-b:hover{background:var(--ink);color:var(--paper)}
+.page-ep .ep-b:active{transform:scale(.98)}
+.page-ep .ep-b:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+.page-ep .ep-b.is-done{background:var(--ink);color:var(--paper)}
+.page-ep .ep-s{margin:.55rem 0 0;font-size:var(--fs-2);font-weight:600;color:var(--ink)}
+.page-ep .ep-s:empty{display:none}
+.page-ep .ep-champ{margin-top:.5rem}
+.page-ep .ep-champ input{width:100%;min-height:44px;padding:.55rem .8rem;border:1px solid var(--edge);border-radius:10px;background:var(--paper);color:var(--ink-2);font:400 var(--fs-1)/1.4 var(--f-mono,"IBM Plex Mono",ui-monospace,monospace);text-overflow:ellipsis}
+.page-ep .ep-champ input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(10,10,11,.10)}
+.page-ep .ep-fine{margin:.6rem 0 0;color:var(--ink-3);font-size:var(--fs-1);line-height:1.5}
+@media (max-width:520px){.page-ep .ep-row{grid-template-columns:1fr}}
+
+/* La feuille d'impression n'existe pas à l'écran */
+.ep-feuille{display:none}
+
+/* ---------- À l'impression : une feuille A4, rien d'autre ---------- */
+@page{size:A4;margin:13mm 14mm}
+@media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.page-ep>*:not(.ep-feuille){display:none!important}
+  body.page-ep>.ep-feuille{display:block!important}
+  .ep-feuille{font-family:var(--f-body,"DM Sans",sans-serif);font-size:9.6pt;line-height:1.45;color:#0A0A0B}
+  .ep-feuille *{box-sizing:border-box}
+  .ep-feuille .ef-h{display:flex;align-items:center;justify-content:space-between;gap:12pt;padding-bottom:9pt;border-bottom:1.5pt solid #0A0A0B}
+  .ep-feuille .ef-marque{display:inline-flex;align-items:center;gap:7pt;font-family:var(--f-display,"Unbounded",sans-serif);font-weight:600;font-size:11pt;letter-spacing:-.02em}
+  .ep-feuille .ef-marque img{width:18pt;height:auto}
+  .ep-feuille .ef-date{font-family:var(--f-mono,"IBM Plex Mono",monospace);font-size:8pt;letter-spacing:.06em;text-transform:uppercase;color:#3B3B40}
+  .ep-feuille .ef-k{margin:20pt 0 0;font-family:var(--f-mono,"IBM Plex Mono",monospace);font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:#B8402B}
+  .ep-feuille .ef-offre{margin:3pt 0 0;font-family:var(--f-display,"Unbounded",sans-serif);font-weight:600;font-size:26pt;line-height:1.05;letter-spacing:-.035em;color:#0A0A0B!important}
+  .ep-feuille .ef-why{margin:6pt 0 0;max-width:34em;font-size:10.5pt;color:#3B3B40}
+  .ep-feuille .ef-cols{display:grid;grid-template-columns:1.1fr 1fr;gap:22pt;margin-top:16pt}
+  .ep-feuille .ef-col-2{padding-left:20pt;border-left:.75pt solid #D2D2D6}
+  .ep-feuille h2{margin:14pt 0 5pt;font-family:var(--f-mono,"IBM Plex Mono",monospace);font-weight:400;font-size:7.6pt;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:#3B3B40!important;break-after:avoid}
+  .ep-feuille .ef-col>h2:first-child{margin-top:0}
+  .ep-feuille .ef-t{width:100%;border-collapse:collapse}
+  .ep-feuille .ef-t th,.ep-feuille .ef-t td{padding:4.5pt 0;border-bottom:.5pt solid #E2E2E5;vertical-align:baseline;text-align:left;font-weight:500}
+  .ep-feuille .ef-t td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:10pt}
+  .ep-feuille .ef-t small{display:block;font-size:8pt;font-weight:400;color:#606068}
+  .ep-feuille .ef-sous{display:flex;justify-content:space-between;margin:5pt 0 0;font-size:9pt;color:#3B3B40}
+  .ep-feuille .ef-tot{display:flex;align-items:baseline;justify-content:space-between;gap:10pt;margin:12pt 0 0;padding:10pt 12pt;border-radius:8pt;background:#0A0A0B;color:#FFFFFF}
+  .ep-feuille .ef-tot span{font-family:var(--f-mono,"IBM Plex Mono",monospace);font-size:8pt;letter-spacing:.08em;text-transform:uppercase}
+  .ep-feuille .ef-tot b{font-family:var(--f-display,"Unbounded",sans-serif);font-weight:700;font-size:17pt;letter-spacing:-.03em;color:#DB5540;white-space:nowrap}
+  .ep-feuille .ef-delai{margin:8pt 0 0;font-size:9pt;color:#3B3B40}
+  .ep-feuille .ef-rep{margin:0;padding:0;list-style:none}
+  .ep-feuille .ef-rep li{display:grid;gap:1pt;padding:4pt 0;border-bottom:.5pt solid #E2E2E5}
+  .ep-feuille .ef-rep span{font-size:8pt;color:#606068}
+  .ep-feuille .ef-rep b{font-weight:600}
+  .ep-feuille .ef-voir,.ep-feuille .ef-suite{margin:0}
+  .ep-feuille .ef-url{margin:0;padding:6pt 8pt;border:.75pt dashed #B8402B;border-radius:6pt;font-family:var(--f-mono,"IBM Plex Mono",monospace);font-size:7.4pt;line-height:1.4;word-break:break-all;color:#0A0A0B}
+  .ep-feuille .ef-pied{margin-top:20pt;padding-top:8pt;border-top:1.5pt solid #0A0A0B;font-size:7.8pt;line-height:1.45;color:#3B3B40}
+  .ep-feuille .ef-pied p{margin:0}
+  .ep-feuille .ef-pied p+p{margin-top:3pt}
+  .ep-feuille .ef-pied b{color:#0A0A0B}
+}
