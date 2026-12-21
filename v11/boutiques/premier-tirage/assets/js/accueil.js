@@ -16,7 +16,7 @@
 
   function copie(o, prenom) { var c = {}, k; for (k in o) c[k] = o[k]; c.prenom = prenom; return c; }
   function dessine(v) {
-    cible.innerHTML = PT.svg(PT.etat('toise', { v: v }), { titre: 'La Toise, affiche de naissance au prénom de ' + (v.prenom || 'votre enfant') }).svg;
+    cible.innerHTML = PT.svg(PT.etat('toise', { v: v, format: '50x70', cadre: 'chene' }), { cadre: true, titre: 'La Toise, affiche de naissance au prénom de ' + (v.prenom || 'votre enfant') }).svg;
     cible.classList.add('est-tiree');
   }
   /* Dès que le visiteur tape, ce n'est plus un exemple : c'est son aperçu. */
@@ -45,7 +45,7 @@
 
   document.addEventListener('pt:pret', function () {
     $$('.hero__f').forEach(function (el, n) { setTimeout(function () { el.classList.add('est-pose'); }, 80 + n * 140); });
-    if (calme) { if (exemple) exemple.textContent = 'Exemple'; return; }
+    if (calme) return;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(cible);
     attendre(3200, function () { effacer(exemples[0].prenom); });
   });

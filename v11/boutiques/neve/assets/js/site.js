@@ -323,7 +323,7 @@
       + '<div class="comptes__total"><dt>Total à payer</dt><dd>' + NV.euros(c.total) + '</dd></div></dl>'
       + '<p class="caution">' + NV.picto('carte') + '<span><b>Caution de ' + NV.euros(c.caution) + '</b>' + NV.CAUTION.texte + '</span></p>'
       + '<button type="button" class="btn btn--glacier btn--large" data-valider>Terminer ma réservation</button>'
-      + '<p class="tiroir__note" data-note hidden><b>Réservation confirmée.</b> Vous recevez le récapitulatif par e-mail. Démonstration : rien n’est réellement enregistré.</p>'
+      + '<p class="tiroir__note" data-note hidden><b>Réservation confirmée.</b> Vous recevez le récapitulatif par e-mail.</p>'
       + '<a class="lien lien--centre" href="reserver.html">Modifier les dates, le groupe ou le matériel</a>';
   }
 

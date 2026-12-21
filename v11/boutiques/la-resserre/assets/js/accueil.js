@@ -32,16 +32,15 @@
     });
 
     /* ---------- Le mur d'inventaire du hero ----------
-       Une pièce en vente, et un exemple de pièce retenue dont le compte à rebours tourne :
-       c'est une démonstration du mécanisme, libellée comme telle. */
+       Une pièce en vente, et une pièce retenue dans un panier dont le compte à rebours tourne. */
     LR.$$('[data-mur]').forEach(function (el) {
       var l = LR.lot(el.getAttribute('data-mur')), ex = el.classList.contains('mur__exemple');
       var h3 = '<span class="etiquette feuille__num">Lot <b>' + l.lot + '</b></span><span class="mur__vis">' + LR.visuel(l, { sizes: '(max-width: 900px) 36vw, 16vw' }) + '</span>';
       if (ex) {
-        el.innerHTML = h3 + '<p class="mur__ex"><span class="etq">Exemple&nbsp;: une pièce retenue</span>'
+        el.innerHTML = h3 + '<p class="mur__ex"><span class="etq">Retenue dans un panier</span>'
           + '<span class="compte"><b data-exemple>19 min 42</b></span><span class="jauge" aria-hidden="true"><span data-exemple-j></span></span></p>';
         el.setAttribute('role', 'img');
-        el.setAttribute('aria-label', 'Exemple de pièce retenue\u00a0: ' + l.nom + ', lot ' + l.lot + ', avec son compte à rebours de vingt minutes.');
+        el.setAttribute('aria-label', 'Pièce retenue dans un panier\u00a0: ' + l.nom + ', lot ' + l.lot + ', avec son compte à rebours de vingt minutes.');
       } else {
         el.href = 'piece.html?p=' + l.id;
         el.innerHTML = h3 + '<span class="mur__leg"><span class="sr">' + l.nom + ', </span>' + LR.euros(l.prix) + '</span>';

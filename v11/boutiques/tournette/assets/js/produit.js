@@ -22,12 +22,12 @@
     '<span class="etiquette">' + T.picto('horloge') + T.dureeTxt(a) + '</span>' +
     '<span class="etiquette">' + T.picto('groupe') + a.places + ' ' + a.unites + ' au plus</span>' +
     '<span class="etiquette">' + a.age + '</span>');
-  /* Galerie : l'illustration de l'atelier, la photo du tour, des pièces d'exemple. Chaque vue dit ce qu'elle est. */
+  /* Galerie : l'illustration de l'atelier, la photo du tour, des pièces sorties du four. Chaque vue dit ce qu'elle est. */
   var illuPieces = a.illu === 'etagere' ? 'bol' : 'etagere';
   var image = $('[data-f="image"]'), VUES = [
     ['illu', 'L’atelier', 'Illustration de l’atelier ' + a.nom.toLowerCase()],
     ['photo', 'Le tour', 'Photo de l’atelier, un tour en marche'],
-    ['pieces', 'Vos pièces', 'Exemple de pièces à la sortie du four']
+    ['pieces', 'Vos pièces', 'Des pièces à la sortie du four']
   ];
   function vueHTML(v) {
     if (v === 'photo') return '<img class="fiche__photo" src="assets/img/tour-1280.webp" alt="Un tour de potier en marche, la terre qui tourne" width="1280" height="427" decoding="async">';

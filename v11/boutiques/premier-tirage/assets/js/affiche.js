@@ -769,48 +769,24 @@
     return { svg: svg, avert: comp.avert, info: comp.info, ratio: TW / TH, sombre: comp.sombre };
   };
 
-  /* Vue dans une pièce : 4 unités par centimètre, enfilade de 180 cm. */
+  /* Vue dans une pièce : une photo de salon, l'affiche posée à l'échelle (canapé de 2 m, 5,05 unités par centimètre). */
   PT.piece = function (e) {
-    var f = PT.format(e.format), cad = PT.cadre(e.cadre), E = 4, fw = cad.larg / 10 * E;
-    var w = f.l / 10 * E + 2 * fw, h = f.h / 10 * E + 2 * fw, cx = 800, cy = Math.min(300, 512 - h / 2), x = cx - w / 2, y = cy - h / 2;
+    var f = PT.format(e.format), cad = PT.cadre(e.cadre), E = 5.05, fw = cad.larg / 10 * E;
+    var w = f.l / 10 * E + 2 * fw, h = f.h / 10 * E + 2 * fw, cx = 805, cy = Math.min(300, 552 - h / 2), x = cx - w / 2, y = cy - h / 2;
     var mono = REPLI['IBM Plex Mono'], o = '';
-    o += '<rect width="1600" height="850" fill="#DCDBD4"/>';
-    o += '<path d="M1010 0h150L1010 850H860zM1200 0h170L1220 850h-170z" fill="#E7E6DF"/>';
-    o += '<rect y="826" width="1600" height="24" fill="#EFEEE8"/><path d="M0 826h1600" stroke="#C9C8C0" stroke-width="1.5"/>';
-    o += '<rect y="850" width="1600" height="150" fill="#B9A083"/><path d="M0 850h1600" stroke="#8F785C" stroke-width="2"/>';
-    o += '<path d="M0 892h1600M0 944h1600M180 850v42M620 850v42M1090 850v42M1470 850v42M380 892v52M880 892v52M1290 892v52M120 944v56M700 944v56M1180 944v56" stroke="#A48B6E" stroke-width="1.5" fill="none"/>';
-    /* olivier à gauche */
-    o += '<ellipse cx="236" cy="886" rx="74" ry="9" fill="#000" opacity=".12"/>';
-    o += '<path d="M236 760C232 640 246 560 228 470M236 660C262 610 280 590 300 560M232 600C206 560 190 540 176 500" stroke="#6B5540" stroke-width="5" fill="none" stroke-linecap="round"/>';
-    var feuilles = [[228, 452, 30], [196, 478, 26], [262, 486, 28], [176, 500, 24], [300, 548, 26], [246, 420, 24], [206, 430, 22], [286, 508, 22], [158, 468, 18], [322, 524, 18], [270, 448, 20], [222, 500, 22]], i;
-    for (i = 0; i < feuilles.length; i++) o += '<circle cx="' + feuilles[i][0] + '" cy="' + feuilles[i][1] + '" r="' + feuilles[i][2] + '" fill="' + (i % 3 === 0 ? '#75855F' : i % 3 === 1 ? '#5F7050' : '#8A9872') + '"/>';
-    o += '<path d="M184 756h104l-12 128h-80z" fill="#C4694A"/><path d="M178 744h116v18H178z" fill="#B45A3C"/>';
-    /* enfilade */
-    o += '<ellipse cx="800" cy="886" rx="390" ry="10" fill="#000" opacity=".14"/>';
-    o += '<path d="M478 800l-10 86h12l22-86zM1122 800l10 86h-12l-22-86z" fill="#B98C58"/><path d="M560 800l-4 70h9l11-70zM1040 800l4 70h-9l-11-70z" fill="#9C7446"/>';
-    o += '<rect x="440" y="592" width="720" height="212" fill="#27314F"/><rect x="430" y="580" width="740" height="14" fill="#1C2440"/>';
-    o += '<path d="M620 606v186M800 606v186M980 606v186" stroke="#19213A" stroke-width="2"/><path d="M440 606h720" stroke="#323D60" stroke-width="2"/>';
-    o += '<g fill="#C9A14A"><circle cx="606" cy="694" r="5"/><circle cx="634" cy="694" r="5"/><circle cx="966" cy="694" r="5"/><circle cx="994" cy="694" r="5"/></g>';
-    /* lampe */
-    o += '<circle cx="516" cy="552" r="28" fill="#EEE8DB"/><rect x="511" y="500" width="10" height="28" fill="#B8924A"/><path d="M470 502h92l-16-70h-60z" fill="#F6F1E6"/><path d="M470 502h92" stroke="#DAD3C3" stroke-width="2"/>';
-    /* livres et vase */
-    o += '<rect x="964" y="564" width="112" height="16" fill="#C2452D"/><rect x="972" y="549" width="98" height="15" fill="#F1ECE0"/><rect x="968" y="536" width="104" height="13" fill="#2233D9"/>';
-    o += '<path d="M1104 506C1120 470 1128 430 1150 392M1104 506C1100 462 1090 438 1094 400M1104 506C1126 480 1150 470 1176 452" stroke="#6E6A52" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
-    o += '<g fill="#A8A27E"><ellipse cx="1150" cy="392" rx="6" ry="13" transform="rotate(24 1150 392)"/><ellipse cx="1094" cy="400" rx="6" ry="13" transform="rotate(-6 1094 400)"/><ellipse cx="1176" cy="452" rx="6" ry="12" transform="rotate(60 1176 452)"/><ellipse cx="1128" cy="440" rx="5" ry="11" transform="rotate(30 1128 440)"/><ellipse cx="1096" cy="450" rx="5" ry="10" transform="rotate(-14 1096 450)"/></g>';
-    o += '<path d="M1090 580C1072 552 1092 528 1094 504h20C1116 528 1136 552 1118 580z" fill="#E4DDCD"/>';
-    /* guéridon */
-    o += '<ellipse cx="1376" cy="886" rx="66" ry="8" fill="#000" opacity=".12"/><path d="M1340 742l-14 144M1412 742l14 144M1376 742v130" stroke="#3A3A37" stroke-width="5" stroke-linecap="round"/><rect x="1316" y="732" width="120" height="10" rx="2" fill="#2A2A28"/>';
-    o += '<rect x="1340" y="716" width="72" height="8" fill="#F1ECE0"/><rect x="1346" y="724" width="62" height="8" fill="#C9A26B"/>';
-    /* l'affiche */
-    o += '<rect x="' + r1(x + 5) + '" y="' + r1(y + 9) + '" width="' + r1(w) + '" height="' + r1(h) + '" fill="#000" opacity="' + (fw ? '.16' : '.1') + '"/>';
+    var photo = 'assets/img/salon-' + (window.innerWidth < 700 ? '960' : '1600') + '.webp';
+    o += '<rect width="1600" height="1063" fill="#E4E1DB"/>';
+    o += '<image href="' + photo + '" x="0" y="0" width="1600" height="1063" preserveAspectRatio="xMidYMid slice"/>';
+    /* l'affiche et son ombre portée sur le mur */
+    o += '<rect x="' + r1(x + 4) + '" y="' + r1(y + 8) + '" width="' + r1(w) + '" height="' + r1(h) + '" fill="#3A2E22" opacity="' + (fw ? '.2' : '.12') + '" filter="url(#piece-flou)"/>';
     o += PT.svg(e, { cadre: true, pos: { x: x, y: y, w: w, h: h } }).svg;
     if (!fw) o += '<g fill="#2A2A28"><rect x="' + r1(x + w * 0.22 - 5) + '" y="' + r1(y - 7) + '" width="10" height="17" rx="1.5"/><rect x="' + r1(x + w * 0.78 - 5) + '" y="' + r1(y - 7) + '" width="10" height="17" rx="1.5"/></g>';
-    /* cotes */
+    /* cote de hauteur */
     var xc = r1(x + w + 26);
-    o += '<g stroke="#15161B" stroke-width="1.5" opacity=".6" fill="none"><path d="M' + xc + ' ' + r1(y) + 'V' + r1(y + h) + 'M' + (xc - 7) + ' ' + r1(y) + 'h14M' + (xc - 7) + ' ' + r1(y + h) + 'h14"/><path d="M440 912H1160M440 904v16M1160 904v16"/></g>';
-    o += '<text x="' + (xc + 14) + '" y="' + r1(cy + 6) + '" font-family="' + mono + '" font-size="19" fill="#15161B" opacity=".72">' + Math.round(f.h / 10) + ' cm</text>';
-    o += '<text x="800" y="935" text-anchor="middle" font-family="' + mono + '" font-size="19" fill="#15161B" opacity=".72">enfilade de 180 cm</text>';
-    return '<svg xmlns="http://www.w3.org/2000/svg" class="piece" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="L’affiche ' + esc(f.nom) + (fw ? ', cadre ' + esc(cad.nom.toLowerCase()) : ', sans cadre') + ', accrochée au-dessus d’une enfilade de 180 cm" style="font-variant-numeric:lining-nums">' + o + '</svg>';
+    o += '<g stroke="#15161B" stroke-width="1.5" opacity=".6" fill="none"><path d="M' + xc + ' ' + r1(y) + 'V' + r1(y + h) + 'M' + (xc - 7) + ' ' + r1(y) + 'h14M' + (xc - 7) + ' ' + r1(y + h) + 'h14"/></g>';
+    o += '<text x="' + (xc + 14) + '" y="' + r1(cy + 6) + '" font-family="' + mono + '" font-size="19" fill="#15161B" opacity=".78">' + Math.round(f.h / 10) + ' cm</text>';
+    o += '<text x="' + (xc + 14) + '" y="' + r1(cy + 32) + '" font-family="' + mono + '" font-size="15" fill="#15161B" opacity=".6">canapé de 2 m</text>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" class="piece" viewBox="0 0 1600 1063" preserveAspectRatio="xMidYMid slice" role="img" aria-label="L’affiche ' + esc(f.nom) + (fw ? ', cadre ' + esc(cad.nom.toLowerCase()) : ', sans cadre') + ', accrochée dans un salon au-dessus d’un canapé de 2 m" style="font-variant-numeric:lining-nums"><defs><filter id="piece-flou" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs>' + o + '</svg>';
   };
 
   /* ---------- Chargement des polices puis rendu des emplacements ---------- */

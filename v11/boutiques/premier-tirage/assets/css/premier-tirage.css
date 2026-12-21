@@ -672,3 +672,29 @@ main:focus, .tiroir:focus, .menu:focus, .bat:focus { outline: none; }
 /* Bande photo pleine largeur, entre deux sections. */
 .bande-photo { position: relative; height: clamp(150px, 19vw, 250px); overflow: hidden; background: #1A1A1E; }
 .bande-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+
+/* Héros : l'affiche du visiteur, encadrée en chêne, accrochée dans un vrai salon. */
+.hero__table.hero__mur { aspect-ratio: auto; align-self: center; }
+.hero__piece { display: block; position: relative; aspect-ratio: 1; overflow: hidden; background: #E9E6E0; }
+.hero__piece img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero__mur .hero__f--2 { width: 42.6%; left: 28.7%; top: 13.8%; z-index: 2; }
+.hero__mur .hero__f--2 .affiche { aspect-ratio: 53.6 / 73.6; background: none; box-shadow: 2px 3px 3px rgba(40, 32, 24, .22), 10px 22px 34px -12px rgba(40, 32, 24, .38); }
+.hero__mur .hero__f--2 .affiche.est-tiree svg { animation: none; }
+.js .hero__mur .hero__f--2 { translate: 0 -12px; }
+.js .hero__mur .hero__f--2.est-pose { translate: 0 0; }
+.hero__mur .hero__exemple { left: 28.7%; top: 13.8%; translate: -12px -50%; }
+.hero__mur .hero__legende { position: static; width: auto; margin-top: 12px; justify-content: space-between; }
+@media (max-width: 960px) {
+  .hero__grille > .hero__table.hero__mur { max-width: min(100%, max(300px, 46svh)); }
+}
+@media (max-width: 600px) {
+  .hero__mur .hero__f--2 { width: 42.6%; left: 28.7%; }
+  .hero__mur .hero__legende { justify-content: space-between; font-size: 11px; }
+  .hero__mur .hero__exemple { font-size: 10.5px; padding: 4px 8px; }
+}
+
+/* Cartes : chaque modèle accroché au mur du même salon, comme on le recevra. */
+.carte__visuel.mur { position: relative; display: block; padding: 0; aspect-ratio: 560 / 650; background: #E7E3DC url("../img/salon-carte-560.webp") 50% 50% / cover no-repeat; background-image: image-set(url("../img/salon-carte-560.avif") type("image/avif"), url("../img/salon-carte-560.webp") type("image/webp")); }
+.carte__visuel.mur .affiche { position: absolute; left: 21.07%; top: 12.3%; width: 57.86%; background: none; box-shadow: 2px 3px 3px rgba(40, 32, 24, .2), 8px 18px 28px -10px rgba(40, 32, 24, .36); transition: transform .6s var(--doux), box-shadow .6s var(--doux); }
+.carte:hover .carte__visuel.mur .affiche { transform: translateY(-3px); box-shadow: 2px 5px 5px rgba(40, 32, 24, .2), 10px 26px 34px -10px rgba(40, 32, 24, .4); }
+@media (max-width: 600px) { .carte__visuel.mur { padding: 0; } }

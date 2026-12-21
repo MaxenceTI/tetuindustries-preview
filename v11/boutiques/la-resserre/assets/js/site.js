@@ -240,7 +240,6 @@
         }).join('') + '</ul>';
       pied.hidden = false;
       pied.innerHTML = '<dl class="comptes"><div class="comptes__total"><dt>Réglé</dt><dd>' + LR.euros(commande.total) + '</dd></div></dl>'
-        + '<p class="tiroir__note">Démonstration&nbsp;: aucune commande n’est enregistrée, aucun paiement n’est possible.</p>'
         + '<a class="btn btn--trait btn--large" href="collection.html">Voir l’inventaire mis à jour</a>'
         + '<p style="text-align:center"><button type="button" class="rejouer" data-remettre>Remettre toutes les pièces en vente</button></p>';
       return;

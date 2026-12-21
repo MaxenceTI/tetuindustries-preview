@@ -150,7 +150,7 @@
     pied.innerHTML = '<p class="tiroir__retrait"><span class="mono">Retrait gratuit · premier créneau</span><b>' + esc(SC.direCreneau(pr)) + ' ' + esc(b.aux) + '</b><span>ou à Chantenay, au créneau de votre choix.</span></p>'
       + '<dl class="comptes"><div><dt>Total TTC</dt><dd>' + SC.euros(total()) + '</dd></div></dl>'
       + '<button type="button" class="btn btn--large" data-commander>Commander pour un retrait · ' + SC.euros(total()) + '</button>'
-      + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Votre plateau vous attend au comptoir au créneau choisi, et vous recevez un rappel la veille. Démonstration&nbsp;: rien n’est réellement enregistré.</p>';
+      + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Votre plateau vous attend au comptoir au créneau choisi, et vous recevez un rappel la veille.</p>';
   }
   function surClic(e) {
     var b = e.target.closest ? e.target.closest('button') : null, i;

@@ -433,7 +433,7 @@ a.logo:hover b { color: var(--papier); }
 .sim__etat { flex: 1 1 320px; }
 .sim__tag { padding: 1px 6px; background: var(--signal); color: var(--noir); }
 .cards.is-sim .card__stock { flex-wrap: wrap; row-gap: 2px; color: var(--signal); }
-.cards.is-sim .card__stock::before { content: "SIMULATION"; flex-basis: 100%; }
+.cards.is-sim .card__stock::before { content: "REPLAY"; flex-basis: 100%; }
 @media (max-width: 699.98px) {
   .arch-row { grid-template-columns: 1fr auto; gap: 10px 12px; }
   .arch-row__name { grid-column: 1 / -1; grid-row: 2; }

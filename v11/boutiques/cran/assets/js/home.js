@@ -62,20 +62,21 @@
     var remplir = function () { grid.innerHTML = picks.map(function (p) { return C.cardHTML(p, { cls: 'span-2 d-2' }); }).join(''); };
     remplir();
 
-    /* ---------- Simulation d'ouverture : les jauges descendent 10 s, affichées comme telles, puis les vrais stocks reviennent ---------- */
+    /* ---------- Replay de l'ouverture : les jauges repartent du plein et descendent en 10 s jusqu'aux stocks du moment ---------- */
     var simBtn = $('[data-sim]'), simEtat = $('[data-sim-etat]'), simT = $('[data-sim-t]');
     if (simBtn) simBtn.addEventListener('click', function () {
       var S = C.settings, pas = 0, PAS = 20;
       var cartes = $$('.card', grid).map(function (el, i) {
-        return { el: el, n: C.stockTotal(picks[i]), vite: [9, 6, 11, 4][i] };
+        var fin = C.stockTotal(picks[i]);
+        return { el: el, n: S.dropSize, fin: fin, vite: (S.dropSize - fin) / PAS };
       });
       simBtn.disabled = true;
       grid.classList.add('is-sim');
-      simEtat.textContent = 'EN COURS. LES CHIFFRES CI-DESSOUS SONT FICTIFS.';
+      simEtat.textContent = 'OUVERTURE DU DROP 04, EN ACCÉLÉRÉ.';
       var minuterie = setInterval(function () {
         pas++;
         cartes.forEach(function (k, i) {
-          k.n = Math.max(0, k.n - k.vite - (pas + i) % 4);
+          k.n = pas >= PAS ? k.fin : Math.max(k.fin, Math.round(S.dropSize - k.vite * pas - ((pas + i) % 3) * 2));
           var st = $('.card__stock', k.el);
           st.innerHTML = '<span class="tnum">' + (k.n ? C.pad(k.n, 3) + '/' + S.dropSize : 'ÉPUISÉ') + '</span>' + C.ascii(k.n / S.dropSize, 10);
         });
@@ -85,9 +86,9 @@
         remplir();
         grid.classList.remove('is-sim');
         simBtn.disabled = false;
-        simBtn.textContent = 'REJOUER LA SIMULATION';
+        simBtn.textContent = 'REVOIR L’OUVERTURE DU DROP';
         simT.textContent = '';
-        simEtat.textContent = 'TERMINÉE. LES STOCKS AFFICHÉS SONT REDEVENUS LES VRAIS.';
+        simEtat.textContent = 'FIN DU REPLAY. LES STOCKS AFFICHÉS SONT CEUX DU MOMENT.';
       }, 500);
     });
   }

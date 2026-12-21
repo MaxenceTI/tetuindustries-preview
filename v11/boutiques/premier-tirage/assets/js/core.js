@@ -162,8 +162,7 @@
     if (etape === 'fin') {
       corps.innerHTML = '<div class="tiroir__fin"><p class="cote">C’est confirmé</p><h3>Merci, votre commande est enregistrée.</h3>' +
         '<p>Vous recevez par e-mail la confirmation et votre bon à tirer signé&nbsp;: c’est lui qui part à l’impression.</p>' +
-        '<p class="cote">Démonstration&nbsp;: rien n’est réellement enregistré. Premier Tirage est une marque fictive imaginée par le studio TETU Industries.</p>' +
-        '<a class="btn btn--encre btn--bloc" href="../../index.html">Découvrir TETU Industries' + IC_FLECHE + '</a>' +
+        '<a class="btn btn--encre btn--bloc" href="collection.html">Composer une autre affiche' + IC_FLECHE + '</a>' +
         '<button type="button" class="btn btn--trait btn--bloc" data-retour-panier style="margin-top:10px">Revenir au panier</button></div>';
       pied.hidden = true;
       return;

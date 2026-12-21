@@ -217,7 +217,7 @@
     if (!e.target.closest('[data-valider]')) return;
     var fin = $('[data-fin]', pied);
     fin.hidden = false;
-    fin.textContent = 'Réservation confirmée. Vous recevez le récapitulatif par e-mail, avec le jour, l’heure et l’adresse de l’atelier. Démonstration : rien n’est réellement enregistré.';
+    fin.textContent = 'Réservation confirmée. Vous recevez le récapitulatif par e-mail, avec le jour, l’heure et l’adresse de l’atelier.';
   });
   var premierRendu = true;
   doc.addEventListener('trn:panier', function () {

@@ -282,7 +282,7 @@
       if ((b = e.target.closest('[data-commander]'))) {
         var fin = $('[data-fin]', tiroir);
         fin.hidden = false;
-        fin.textContent = 'Commande confirmée. Vous recevez le récapitulatif par e-mail, puis un message à chaque étape de la fabrication. Démonstration : rien n’est réellement enregistré.';
+        fin.textContent = 'Commande confirmée. Vous recevez le récapitulatif par e-mail, puis un message à chaque étape de la fabrication.';
         b.disabled = true;
         return;
       }

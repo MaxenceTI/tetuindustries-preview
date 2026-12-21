@@ -209,7 +209,7 @@
       + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + SL.euros(st + port) + '</dd></div></dl>'
       + '<button type="button" class="btn btn--prune btn--large" data-commander>Commander · ' + SL.euros(st + port) + '</button>'
       + '<p class="tiroir__gages">' + SL.picto('echange') + 'Paiement sécurisé<span aria-hidden="true">·</span>Reprise garantie 30 jours</p>'
-      + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Vous recevez le récapitulatif par e-mail, puis le numéro de suivi au départ du colis. Démonstration&nbsp;: rien n’est réellement enregistré.</p>';
+      + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Vous recevez le récapitulatif par e-mail, puis le numéro de suivi au départ du colis.</p>';
     /* la jauge part de sa valeur précédente : on la voit avancer à chaque ajout */
     var barre = $('.port__jauge span', pied);
     requestAnimationFrame(function () { requestAnimationFrame(function () { barre.style.width = pct + '%'; }); });
