@@ -543,3 +543,8 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
   .tiroir { grid-template-rows: auto; overflow-y: auto; overscroll-behavior: contain; }
   .tiroir__corps { overflow: visible; }
 }
+/* Photo du héros : fenêtre fixe, la plante respire lentement après son entrée. */
+.hero__fen { display: block; overflow: hidden; }
+.hero__fen .hero__photo { animation: pousse 1.1s var(--ease) both, respire-plante 11s ease-in-out 1.1s infinite alternate; }
+@keyframes respire-plante { to { transform: scale(1.06) rotate(.6deg); } }
+@media (prefers-reduced-motion: reduce) { .hero__fen .hero__photo { animation: none; } }
