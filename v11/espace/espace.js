@@ -120,7 +120,7 @@
   $$('[data-demo]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      message('Démonstration : dans votre espace, le PDF se télécharge ici.');
+      message('Démonstration : dans votre espace, le fichier se télécharge ici.');
     });
   });
 
