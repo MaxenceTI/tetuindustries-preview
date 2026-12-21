@@ -33,7 +33,7 @@
   /* ---------------------------------------------------------
      ACCUEIL — Navigateurs qui se redressent au défilement
      - [data-build] [data-browser] : le navigateur de la scène 1 se redresse à son approche ;
-     - [data-hero] [data-hero-browser] : la maquette du premier écran (essai-hero.html) se redresse
+     - [data-hero] [data-hero-browser] : la maquette du premier écran (essai-hero.html, accueils candidats) se redresse
        pendant qu'on quitte le premier écran, le téléphone [data-hero-phone] remonte plus vite (parallaxe).
      L'inclinaison de départ est aussi écrite dans essai-animations.css : rien ne saute quand la scène démarre.
      --------------------------------------------------------- */
@@ -101,7 +101,7 @@
       /* une étape s'allume quand son élément commence à apparaître dans la maquette. On lit l'heure des
          deux timelines (pas la progression du défilement) : avec le lissage scrub, l'animation suit le
          défilement avec un temps de retard, et l'étape s'allumait avant que son élément ne soit là.
-         Barre d'adresse et en-tête : timeline d'approche (pre) ; titres, photos, fiche, panier : tl. */
+         Barre d'adresse et en-tête : timeline d'approche (pre) ; titres, photos, grille, panier : tl. */
       var pre, preMarks = [], marks = [];
       function sync() {
         if (!pre || !marks.length) return;
@@ -178,7 +178,7 @@
       tl.to(pointer, { opacity: 0, duration: 0.3 }, 9.3);
       tl.to({}, { duration: 0.5 }, 9.6);
 
-      // 01 barre d'adresse (frappe), 02 en-tête ; 03 titres, 04 photos, 05 fiche (haut de la page produits), 06 panier
+      // 01 barre d'adresse (frappe), 02 en-tête ; 03 titres, 04 photos, 05 grille de produits (haut de la page produits), 06 panier
       // (la barre d adresse s allume avec la première lettre frappée, pas au départ de la frappe)
       preMarks = [debut(pre, typing) + pre.getTweensOf(typing)[0].duration() * 0.5 / full.length, debut(pre, L('head'))];
       marks = [debut(tl, L('title1')), debut(tl, L('photo1')), debut(tl, L('ctop')), debut(tl, cart)];
@@ -193,41 +193,6 @@
         cotes.forEach(function (c) { c.classList.remove('is-on'); });
         if (bar) bar.style.transform = '';
         if (tag) tag.textContent = full;
-      };
-    });
-  });
-
-  /* ---------------------------------------------------------
-     ACCUEIL — Couches : qui fait quoi (0712)
-     Plus d'épinglage ni de pile de plans 3D. Les intitulés et textes restent à opacité 1
-     en permanence : seuls bougent le filet de progression et l'image à l'intérieur de chaque
-     vignette (cadre en overflow:hidden, dans sa propre cellule : aucun recouvrement du texte).
-     --------------------------------------------------------- */
-  TI.scenes.push(function (mm) {
-    var sec = $('[data-layers]');
-    if (!sec) return;
-    var list = $('[data-layer-list]', sec);
-    var rows = $$('[data-layer]', sec);
-    var rail = $('[data-layer-rail]', sec);
-
-    mm.add(MQ, function () {
-      sec.classList.add('is-live');
-      rows.forEach(function (row) {
-        var img = $('.ly-thumb img', row);
-        if (img) gsap.fromTo(img, { scale: 1.14, yPercent: 4 }, {
-          scale: 1, yPercent: 0, ease: 'none',
-          scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom 45%', scrub: true }
-        });
-        ScrollTrigger.create({ trigger: row, start: 'top 62%', end: 'bottom 38%', toggleClass: { targets: row, className: 'is-on' } });
-      });
-      if (rail && list) gsap.fromTo(rail, { scaleY: 0 }, {
-        scaleY: 1, ease: 'none',
-        scrollTrigger: { trigger: list, start: 'top 62%', end: 'bottom 62%', scrub: true }
-      });
-
-      return function () {
-        sec.classList.remove('is-live');
-        rows.forEach(function (r) { r.classList.remove('is-on'); });
       };
     });
   });
@@ -488,27 +453,17 @@
   });
 
   /* ---------------------------------------------------------
-     ACCUEIL — petits scrubs : bande de faits, carte Ma boutique
+     ACCUEIL — bande de faits : les repères montent en cascade, une fois
      --------------------------------------------------------- */
   TI.scenes.push(function (mm) {
     var facts = $('.facts-grid');
-    var mbBar = $('[data-mb-bar]');
-    var band = $('.final-band');
-    if (!facts && !mbBar && !band) return;
+    if (!facts) return;
     mm.add(MQ, function () {
-      if (facts) {
-        gsap.fromTo($$('.fact', facts), { y: 50, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.08,
-          scrollTrigger: { trigger: facts, start: 'top 85%', once: true }
-        });
-      }
-      if (mbBar) {
-        gsap.fromTo(mbBar, { width: '0%' }, { width: '42%', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: mbBar, start: 'top 85%', once: true } });
-      }
-      if (band) {
-        // v11 : bandeau à plat (plus d'inclinaison), léger glissement horizontal seulement
-        gsap.fromTo(band, { xPercent: 2.5 }, { xPercent: -2.5, ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
-      }
+      if (facts.getBoundingClientRect().top < w.innerHeight) return;
+      gsap.fromTo($$('.fact', facts), { y: 16, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.06,
+        scrollTrigger: { trigger: facts, start: 'top 85%', once: true }
+      });
     });
   });
 
@@ -563,85 +518,6 @@
         var img = $('img', p);
         gsap.fromTo(img, { scale: 1.12, xPercent: 3 }, { scale: 1.02, xPercent: -3, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
-    });
-  });
-
-  /* ---------------------------------------------------------
-     MA BOUTIQUE — onglets, validation (aperçu), scène pinnée
-     --------------------------------------------------------- */
-  TI.scenes.push(function (mm) {
-    var app = $('[data-mbp]');
-    if (!app) return;
-    var tabs = $$('[role="tab"]', app);
-    var panels = $$('[role="tabpanel"]', app);
-    var callouts = $$('[data-callout]');
-
-    function select(i, focus) {
-      tabs.forEach(function (t, k) {
-        var on = k === i;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        if (panels[k]) panels[k].hidden = !on;
-      });
-      callouts.forEach(function (c, k) { c.classList.toggle('is-on', k === i); });
-      if (focus && tabs[i]) tabs[i].focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(i); });
-      t.addEventListener('keydown', function (e) {
-        var n = tabs.length, j = -1;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
-        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
-        else if (e.key === 'Home') j = 0;
-        else if (e.key === 'End') j = n - 1;
-        if (j > -1) { e.preventDefault(); select(j, true); }
-      });
-    });
-
-    var vbtn = $('[data-validate]', app);
-    var status = $('[data-validate-status]', app);
-    if (vbtn && status) {
-      vbtn.addEventListener('click', function () {
-        var done = vbtn.getAttribute('aria-pressed') === 'true';
-        vbtn.setAttribute('aria-pressed', done ? 'false' : 'true');
-        status.textContent = done ? 'En attente de votre validation.' : 'Validée. Un e-mail de confirmation part vers vous et vers moi (aperçu de l’espace).';
-        status.classList.toggle('ok', !done);
-        if (TI.hasGsap && !TI.reduce) gsap.fromTo(status, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'expo.out' });
-      });
-    }
-
-    var sceneEl = $('[data-mbp-scene]');
-    if (!sceneEl) return;
-    mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
-      var stage = $('.mbp-stage', sceneEl);
-      var last = -1;
-      gsap.fromTo(stage, { rotationX: 10, scale: 0.94, transformPerspective: 1800 }, {
-        rotationX: 0, scale: 1, transformPerspective: 1800, ease: 'none',
-        scrollTrigger: { trigger: sceneEl, start: 'top bottom', end: 'top top', scrub: true }
-      });
-      ScrollTrigger.create({
-        trigger: TI.stick(sceneEl, 2.2), pin: false, start: 'top top', end: '+=220%', scrub: true, anticipatePin: 1,
-        onUpdate: function (self) {
-          // ne jamais masquer un panneau qui contient le focus clavier
-          if (app.contains(d.activeElement)) return;
-          var i = clamp(Math.floor(self.progress * tabs.length), 0, tabs.length - 1);
-          if (i !== last) { last = i; select(i); }
-        }
-      });
-      return function () { select(0); };
-    });
-  });
-
-  /* ---------------------------------------------------------
-     RENDEZ-VOUS — grille de la semaine
-     --------------------------------------------------------- */
-  TI.scenes.push(function (mm) {
-    var week = $('[data-week]');
-    if (!week) return;
-    // desktop seulement : sur mobile, la carte est dans le premier écran (pas d'entrée masquée)
-    mm.add(MQ.desk, function () {
-      gsap.fromTo($$('.week-d', week), { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.06, ease: 'expo.out', delay: 0.5 });
-      gsap.fromTo($$('.rdv-item'), { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 1, stagger: 0.08, ease: 'expo.out', delay: 0.4 });
     });
   });
 

@@ -64,7 +64,7 @@ em{font-style:italic}
 .h1 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:0;color:var(--verm-ink);font-size:1em;line-height:.9}
 .lead{font-size:var(--fs-4);line-height:1.55;color:var(--ink-2);max-width:36em;text-wrap:pretty}
 .chip{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .9rem .45rem .7rem;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);font-size:var(--fs-2);font-weight:500}
-.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--verm);box-shadow:0 0 0 0 color-mix(in srgb,var(--verm) 50%,transparent);animation:pulse 2.4s infinite}
+.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--verm);box-shadow:0 0 0 0 color-mix(in srgb,var(--verm) 50%,transparent);animation:pulse 2.4s 2}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--verm) 45%,transparent)}70%{box-shadow:0 0 0 10px color-mix(in srgb,var(--verm) 0%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--verm) 0%,transparent)}}
 .btn{--x:50%;--y:50%;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:48px;padding:.85rem 1.45rem;border-radius:999px;border:1px solid var(--edge);font-family:var(--f-body);font-weight:600;font-size:var(--fs-3);line-height:1.2;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate}
 .btn-txt{display:block;overflow:hidden;height:1.2em;line-height:1.2}
@@ -151,8 +151,8 @@ em{font-style:italic}
 .js .build.is-near .lyr-c,.js .build.is-near .bc-thumb{background-image:url("assets/perche/collection-desktop.webp")}
 @media (prefers-reduced-motion:no-preference){.js .build{height:calc(100svh + 170vh)}}
 @media (prefers-reduced-motion:no-preference) and (max-width:899px){.js .build{height:calc(100svh + 115vh)}}
-/* v11b : thème noir / blanc / vermillon. Les jetons de couleur sont typés (@property) pour que le passage
-   d’un ton à l’autre soit un fondu de toute la page, piloté par html[data-theme] (js/main.js, module « ton »). */
+/* v11b : thème noir / blanc / vermillon. Le ton est posé sur html[data-theme] (js/main.js, module « ton ») :
+   la bascule est instantanée, sans fondu des jetons (il repeignait toute la page à chaque image). */
 @property --paper{syntax:"<color>";inherits:true;initial-value:#FFFFFF}
 @property --paper-2{syntax:"<color>";inherits:true;initial-value:#F4F4F5}
 @property --paper-3{syntax:"<color>";inherits:true;initial-value:#E6E6E9}
@@ -166,8 +166,6 @@ em{font-style:italic}
 @property --line{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.14)}
 @property --edge{syntax:"<color>";inherits:true;initial-value:rgba(10,10,11,.16)}
 html[data-theme="dark"],.ft{--paper:#0A0A0B;--paper-2:#151517;--paper-3:#232327;--ink:#FFFFFF;--ink-2:#C8C8CE;--ink-3:#9C9CA6;--verm:#DB5540;--verm-light:#B8402B;--verm-ink:#DB5540;--on-verm:#0A0A0B;--line:rgba(255,255,255,.14);--edge:rgba(255,255,255,.18)}
-html.tone-ready{transition:--paper .7s ease,--paper-2 .7s ease,--paper-3 .7s ease,--ink .7s ease,--ink-2 .7s ease,--ink-3 .7s ease,--verm .7s ease,--verm-light .7s ease,--verm-ink .7s ease,--on-verm .7s ease,--line .7s ease,--edge .7s ease}
-@media (prefers-reduced-motion:reduce){html.tone-ready{transition:none}}
 img[src*="logo-ti-noir"]{transition:filter .7s ease}
 html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 /* Surfaces inversées (fond --ink) : le vermillon et ses textes prennent les valeurs de l’autre ton */
@@ -203,7 +201,7 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hd-links a:hover::after,.hd-links a.is-here::after,.hd-links a[aria-current="page"]::after{transform:scaleX(1)}
 .hd2 .hd-cta{--px:1.1rem;position:relative;display:inline-flex;align-items:center;justify-content:flex-start;flex:none;min-height:44px;margin:0;padding-block:.6rem;padding-inline:var(--px);border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:600;font-size:var(--fs-2);line-height:1.2;text-decoration:none;white-space:nowrap;overflow:hidden;isolation:isolate}
 .hd-cta .btn-txt{display:block;overflow:hidden;height:1.2em;line-height:1.2}
-.hd-cta-fond{position:absolute;left:0;top:0;bottom:0;z-index:-2;width:calc(var(--read,0) * 100%);background:var(--verm);pointer-events:none}
+.hd-cta-fond{position:absolute;left:0;top:0;bottom:0;z-index:-2;width:100%;transform:scaleX(var(--read,0));transform-origin:left;background:var(--verm);pointer-events:none}
 .hd-cta-voile{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding-inline:var(--px);background:var(--verm);color:var(--on-verm);white-space:nowrap;line-height:1.2;clip-path:inset(0 calc(100% - var(--read,0) * 100%) 0 0);pointer-events:none}
 .menu-btn{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;flex:none;height:44px;padding:0 1rem 0 1.1rem;border-radius:999px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:600 var(--fs-2)/1 var(--f-body);cursor:pointer}
 .menu-btn-ico{position:relative;display:block;width:18px;height:10px}
@@ -251,7 +249,7 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hs-view{position:relative;display:block;aspect-ratio:1440/900;overflow:hidden;background:var(--paper-2)}
 .hs-view img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .hs-next{clip-path:inset(100% 0 0 0)}
-.hs-cursor{opacity:0}
+.hs-cursor{position:absolute;width:26px;height:26px;opacity:0}
 @keyframes hs-in{from{opacity:0;translate:0 110px}}
 .hs{animation:hs-in 1.2s var(--ease-out) backwards}
 .hs-l{animation-delay:.12s}.hs-c{animation-delay:.02s}.hs-r{animation-delay:.2s}
@@ -277,68 +275,39 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 }
 @media (min-width:900px) and (max-height:800px){.hero2 .hero2-copy{gap:12px}.hero2 .h1{font-size:clamp(2rem,.5rem + 2.3vw + 1.5svh,3.7rem)}}
 @media (min-width:900px) and (max-height:740px){.hero2{--peek:clamp(120px,22svh,170px)}.hero2 .hero2-copy{gap:10px;padding-top:calc(var(--hd-h) + 12px)}.hero2 .h1{font-size:clamp(1.9rem,.4rem + 2.1vw + 1.4svh,3.1rem)}.hero2 .lead{font-size:var(--fs-3)}.hero2 .hero-chip{display:none}}
+/* Passage d'une page à l'autre : la transition du navigateur, seule (plus de volets ni de délai au clic).
+   Ici et non dans styles.css : la page d'arrivée doit l'avoir avant son premier rendu, même quand
+   styles.css est chargé en différé. L'ancienne page reste affichée jusqu'à ce que la nouvelle soit prête. */
+@view-transition{navigation:auto;types:page}
+@media (prefers-reduced-motion:no-preference){
+html:active-view-transition-type(page)::view-transition-old(root){animation:vt-out .26s cubic-bezier(.4,0,1,1) both}
+html:active-view-transition-type(page)::view-transition-new(root){animation:vt-in .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(22px)}}}
+/* Portfolio, téléphone : l'index des projets est replié dès le premier rendu (js/v12.js pose data-ix-pret
+   puis gère l'ouverture) ; ouvert puis replié, il repoussait le premier projet (décalage de 0,32). */
+@media (max-width:900px){.js [data-ix-liste]:not([data-ix-pret]){display:none}}
 /* fin v12 critique */
 </style>
 <link rel="preload" href="styles.css" as="style">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
 <script src="js/css-defer.js" defer></script>
 <style id="motion-css">/* =========================================================
-   v7a — motion : transitions de page, curseur, split, reduced-motion
+   motion : découpage des titres, mouvement réduit, Lenis. Le passage d’une page
+   à l’autre est la transition du navigateur (@view-transition, CSS critique).
    ========================================================= */
 
 /* ---- Split de lignes maison ---- */
 .ln{display:block;overflow:hidden;padding:.06em .04em .14em;margin:-.06em -.04em -.14em}
 .ln-i{display:block;will-change:auto}
 .sw{display:inline-block}
-[data-words] .w-word{opacity:1}
 
 /* ---- Hero : aucun masquage à l’entrée (h1, .lead = LCP visibles dès le 1er paint) ---- */
-
-/* ---- Transition de page : trois volets ---- */
-.pt{position:fixed;inset:0;z-index:150;pointer-events:none;visibility:hidden}
-.pt i{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(101%)}
-.pt i:nth-child(1){background:var(--ink)}
-.pt i:nth-child(2){background:var(--verm)}
-.pt i:nth-child(3){background:var(--paper)}
-.pt-logo{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-20deg)}
-.pt-logo img{width:44px;height:auto}
-.is-leaving .pt{visibility:visible;pointer-events:all}
-.is-leaving .pt i{transform:translateY(0);transition:transform .4s var(--ease-io)}
-.is-leaving .pt i:nth-child(2){transition-delay:.05s}
-.is-leaving .pt i:nth-child(3){transition-delay:.1s}
-.is-leaving .pt-logo{opacity:1;transform:none;transition:opacity .25s .2s,transform .35s .15s var(--ease-out)}
-.is-arriving .pt{visibility:visible}
-.is-arriving .pt i{transform:translateY(0);animation:ptOut .5s var(--ease-io) .05s forwards}
-.is-arriving .pt i:nth-child(2){animation-delay:.1s}
-.is-arriving .pt i:nth-child(3){animation-delay:0s}
-.is-arriving .pt-logo{opacity:1;transform:none;animation:ptLogo .3s ease forwards}
-@keyframes ptOut{to{transform:translateY(-101%)}}
-@keyframes ptLogo{to{opacity:0;transform:scale(.8)}}
-
-/* ---- Curseur (pointer: fine uniquement, activé par JS) ---- */
-.cursor{display:none}
-.has-cursor .cursor{display:block;position:fixed;left:0;top:0;z-index:160;pointer-events:none}
-.has-cursor,.has-cursor a,.has-cursor button,.has-cursor summary,.has-cursor [data-cursor]{cursor:none}
-.has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
-.c-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);transition:opacity .25s}
-.c-ring{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid var(--verm);display:grid;place-items:center;transition:width .35s var(--ease-out),height .35s var(--ease-out),margin .35s var(--ease-out),background .3s,border-color .3s,opacity .3s}
-.c-label{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
-.cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:color-mix(in srgb,var(--verm) 18%,transparent);border-color:var(--verm)}
-.cursor.is-link .c-dot{opacity:0}
-.cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--ink);border-color:var(--ink)}
-.cursor.is-label .c-label{opacity:1;transform:none}
-.cursor.is-label .c-dot{opacity:0}
-.cursor.is-down .c-ring{width:28px;height:28px;margin:-14px 0 0 -14px}
-.cursor.is-hidden{opacity:0}
-
-/* ---- Hover tilt (cartes) ---- */
-[data-tilt]{transform-style:preserve-3d}
 
 /* ---- Reduced motion : tout coupe, état final ---- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .seal svg,.btn-round::after,.final-marq,.dot,.annot-pin::after,.hero-scroll i{animation:none!important}
-  .pt{display:none!important}
   .final-marq{transform:none}
   .hero-scroll{display:none}
 }
@@ -357,7 +326,6 @@ html.lenis,html.lenis body{height:auto}
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Aller au contenu</a>
-<div class="pt" aria-hidden="true"><i></i><i></i><i></i><span class="pt-logo"><img src="assets/logo/logo-ti-noir.svg" width="44" height="47" alt=""></span></div>
 
 <header class="hd hd2" data-hd>
   <div class="hd-in">
@@ -421,13 +389,13 @@ html.lenis,html.lenis body{height:auto}
       <p class="lead">Dessinée et codée par une seule personne, à prix fixe. Vous parlez à celui qui fait le travail, du premier appel à la mise en ligne.</p>
       <div class="btn-row">
         <a class="btn btn-verm btn-lg" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn btn-line btn-lg" href="#portfolio" data-magnetic><span class="btn-txt"><span>Voir les boutiques</span></span></a>
+        <a class="btn btn-line btn-lg" href="#portfolio"><span class="btn-txt"><span>Voir les boutiques</span></span></a>
       </div>
       <ul class="hero2-facts" aria-label="L’essentiel"><li><b>Signature 2&nbsp;900&nbsp;€</b></li><li>Prix fixe écrit au devis</li><li>1 interlocuteur</li></ul>
     </div>
     <div class="hero2-stage" aria-hidden="true">
       <figure class="hs hs-l" data-hs-l><div class="hs-bar"><i></i><i></i><i></i><span class="hs-url">cran</span></div><div class="hs-view"><img src="assets/portfolio/cran-accueil-desktop-720.webp" width="720" height="450" alt="" decoding="async"></div></figure>
-      <figure class="hs hs-c" data-hs-c><div class="hs-bar"><i></i><i></i><i></i><span class="hs-url" data-hs-url>perché.fr</span></div><div class="hs-view"><img src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:900px) 60vw, 86vw" width="1440" height="900" alt="" decoding="async" fetchpriority="high"><img class="hs-next" data-hs-next src="assets/perche/collection-desktop-fondu.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"><span class="hs-cursor" data-hs-cursor><svg viewBox="0 0 26 26"><path d="M4 3l6.2 18 2.7-7.4L20.5 11z" fill="#0A0A0B" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div></figure>
+      <figure class="hs hs-c" data-hs-c><div class="hs-bar"><i></i><i></i><i></i><span class="hs-url" data-hs-url>perché.fr</span></div><div class="hs-view"><img src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:900px) 60vw, 86vw" width="1440" height="900" alt="" decoding="async" fetchpriority="high"><img class="hs-next" data-hs-next src="assets/perche/collection-desktop-fondu.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"><span class="hs-cursor" data-hs-cursor><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 3l6.2 18 2.7-7.4L20.5 11z" fill="#0A0A0B" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div></figure>
       <figure class="hs hs-r" data-hs-r><div class="hs-bar"><i></i><i></i><i></i><span class="hs-url">gazouille</span></div><div class="hs-view"><img src="assets/portfolio/gazouille-accueil-desktop-720.webp" width="720" height="450" alt="" decoding="async"></div></figure>
     </div>
   </div>
@@ -440,8 +408,8 @@ html.lenis,html.lenis body{height:auto}
 <section class="facts" data-tone="light" aria-label="Repères vérifiables">
   <div class="wrap facts-grid">
     <div class="fact"><p class="fact-n"><span>2&nbsp;900</span><small>&nbsp;€</small></p><p class="fact-l">prix Signature, pour une nouvelle boutique</p></div>
-    <div class="fact"><p class="fact-n"><span data-count="3">3</span><small>&nbsp;semaines</small></p><p class="fact-l">4 en Signature+, pour une refonte ou une migration</p></div>
-    <div class="fact"><p class="fact-n"><span data-count="8">8</span><small>&nbsp;modèles de page</small></p><p class="fact-l">au maximum en Signature&nbsp;: accueil, collection, fiche produit…</p></div>
+    <div class="fact"><p class="fact-n">3<small>&nbsp;semaines</small></p><p class="fact-l">4 en Signature+, pour une refonte ou une migration</p></div>
+    <div class="fact"><p class="fact-n">8<small>&nbsp;modèles de page</small></p><p class="fact-l">au maximum en Signature&nbsp;: accueil, collection, fiche produit…</p></div>
     <div class="fact"><p class="fact-n"><span>1</span><small>&nbsp;personne</small></p><p class="fact-l">qui dessine, code et vous répond</p></div>
   </div>
 </section>
@@ -452,7 +420,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">En une seconde</p>
-      <h2 class="h2" id="cu-t" data-split>Ce que vous m’envoyez, <em>et ce que je vous rends.</em></h2>
+      <h2 class="h2" id="cu-t">Ce que vous m’envoyez, <em>et ce que je vous rends.</em></h2>
       <p class="sec-lead" data-reveal>Attrapez la poignée et faites-la glisser. À gauche la fiche telle qu’elle arrive, à droite la fiche telle que je la livre. Même produit, même fichier de départ.</p>
     </div>
 
@@ -532,7 +500,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-types="surmesure" style="view-transition-name:pf-travee">
-        <a class="pf-shot" href="portfolio.html#travee" data-cursor="Voir" aria-label="travee, le détail de Travée"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>travee</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/travee.jpg" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/travee.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#travee" data-cursor="Voir" aria-label="travee, le détail de Travée"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>travee</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" data-poster="assets/films/travee.webp" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/travee.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Menuiserie</b><span>Configurateur coté</span></p>
           <h3>Travée</h3>
@@ -559,7 +527,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-types="personnalisation cadeau" style="view-transition-name:pf-premier-tirage">
-        <a class="pf-shot" href="portfolio.html#premier-tirage" data-cursor="Voir" aria-label="premier-tirage, le détail de Premier Tirage"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>premier-tirage</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/premier-tirage.jpg" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/premier-tirage.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#premier-tirage" data-cursor="Voir" aria-label="premier-tirage, le détail de Premier Tirage"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>premier-tirage</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" data-poster="assets/films/premier-tirage.webp" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/premier-tirage.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Atelier d’impression</b><span>Aperçu en direct</span></p>
           <h3>Premier Tirage</h3>
@@ -568,7 +536,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-types="conseil" style="view-transition-name:pf-serre-lente">
-        <a class="pf-shot" href="portfolio.html#serre-lente" data-cursor="Voir" aria-label="serre-lente, le détail de Serre Lente"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>serre-lente</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/serre-lente.jpg" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/serre-lente.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#serre-lente" data-cursor="Voir" aria-label="serre-lente, le détail de Serre Lente"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>serre-lente</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" data-poster="assets/films/serre-lente.webp" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/serre-lente.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Plantes</b><span>Diagnostic en cinq questions</span></p>
           <h3>Serre Lente</h3>
@@ -613,7 +581,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="surmesure" style="view-transition-name:pf-pignon">
-        <a class="pf-shot" href="portfolio.html#pignon" data-cursor="Voir" aria-label="pignon, le détail de Pignon"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>pignon</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/pignon.jpg" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/pignon.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#pignon" data-cursor="Voir" aria-label="pignon, le détail de Pignon"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>pignon</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" data-poster="assets/films/pignon.webp" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/pignon.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Cycles</b><span>Vélo à composer</span></p>
           <h3>Pignon</h3>
@@ -667,7 +635,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </li>
       <li class="pf-card" data-pf-card data-pf-extra data-types="location" style="view-transition-name:pf-neve">
-        <a class="pf-shot" href="portfolio.html#neve" data-cursor="Voir" aria-label="neve, le détail de Névé"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>neve</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" poster="assets/films/neve.jpg" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/neve.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
+        <a class="pf-shot" href="portfolio.html#neve" data-cursor="Voir" aria-label="neve, le détail de Névé"><span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><em>neve</em></span> <span class="pf-view"><video class="pf-film" data-pf-film width="900" height="563" data-poster="assets/films/neve.webp" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/films/neve.mp4" type="video/mp4"></video></span> <span class="pf-more" aria-hidden="true">Le détail →</span></a>
         <div class="pf-meta">
           <p class="pf-tag"><b>Concept · Montagne</b><span>Dates et tarif dégressif</span></p>
           <h3>Névé</h3>
@@ -686,7 +654,7 @@ html.lenis,html.lenis body{height:auto}
       </li>
     </ul>
     <p class="pf-all" data-pf-all-wrap><button class="btn btn-line btn-lg" type="button" data-pf-all aria-controls="pf-grid"><span class="btn-txt"><span>Voir les douze autres concepts</span></span></button></p>
-    <div class="pf-foot"><p><b>Votre métier n’y est pas&nbsp;?</b> Montrez-moi vos produits pendant l’appel&nbsp;: je vous dis quelle façon de vendre je leur donnerais.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Parler de ma boutique</span></span></a></div>
+    <div class="pf-foot"><p><b>Votre métier n’y est pas&nbsp;?</b> Montrez-moi vos produits pendant l’appel&nbsp;: je vous dis quelle façon de vendre je leur donnerais.</p><a class="btn btn-ink" href="rendez-vous.html"><span class="btn-txt"><span>Parler de ma boutique</span></span></a></div>
   </div>
 </section>
 
@@ -696,14 +664,14 @@ html.lenis,html.lenis body{height:auto}
     <div class="wrap build-grid">
       <div class="build-copy">
         <p class="kicker">Construction</p>
-        <h2 class="h2" id="build-title" data-split>Une boutique se monte pièce par pièce.</h2>
+        <h2 class="h2" id="build-title">Une boutique se monte pièce par pièce.</h2>
         <p class="build-sub">Exemple&nbsp;: Perché, une vraie boutique en ligne que je gère avec un associé, remontée dans l’ordre où je la construis.</p>
         <ol class="build-steps" data-steps>
           <li data-step="0"><span class="n">01</span>Barre d’adresse</li>
           <li data-step="1"><span class="n">02</span>En-tête</li>
           <li data-step="2"><span class="n">03</span>Titres</li>
           <li data-step="3"><span class="n">04</span>Photos</li>
-          <li data-step="4"><span class="n">05</span>Fiche produit</li>
+          <li data-step="4"><span class="n">05</span>Grille de produits</li>
           <li data-step="5"><span class="n">06</span>Panier</li>
         </ol>
         <div class="build-bar" aria-hidden="true"><i data-build-bar></i></div>
@@ -750,7 +718,7 @@ html.lenis,html.lenis body{height:auto}
             <span class="cote" data-cote="0" aria-hidden="true" style="left:31%;top:9%;--w:8cqw"><i></i><b>En-tête</b></span>
             <span class="cote" data-cote="1" aria-hidden="true" style="left:30%;top:73%;--w:14cqw"><i></i><b>Titres</b></span>
             <span class="cote r" data-cote="2" aria-hidden="true" style="left:56%;top:32%;--w:9cqw"><i></i><b>Photos</b></span>
-            <span class="cote" data-cote="3" aria-hidden="true" style="left:48%;top:56%;--w:9cqw"><i></i><b>Fiche produit</b></span>
+            <span class="cote" data-cote="3" aria-hidden="true" style="left:48%;top:56%;--w:9cqw"><i></i><b>Carte produit</b></span>
             <span class="cote r" data-cote="4" aria-hidden="true" style="left:57%;top:19%;--w:3cqw"><i></i><b>Panier</b></span>
             <span class="br-pointer" data-pointer aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 3l14 8-6 1.6L10 19z" fill="#0A0A0B" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
             <span class="br-tag" data-tag aria-hidden="true">perché.fr</span>
@@ -762,7 +730,7 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<div class="scene-cta"><div class="wrap sec-suite-hors"><p class="sec-suite" data-reveal><a class="link-arrow" href="portfolio.html">Voir les dix-neuf projets, page par page</a></p></div><div class="wrap scene-cta-in"><p><b>Vous voulez voir ça sur votre boutique&nbsp;?</b> 30&nbsp;minutes, gratuit, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
+<div class="scene-cta"><div class="wrap sec-suite-hors"><p class="sec-suite"><a class="link-arrow" href="portfolio.html">Voir les dix-neuf projets, page par page</a></p></div><div class="wrap scene-cta-in"><p><b>Vous voulez voir ça sur votre boutique&nbsp;?</b> 30&nbsp;minutes, gratuit, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html"><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
 
 <!-- ============ OFFRE ============ -->
 <section class="offer" data-tone="light" id="offre" aria-labelledby="offer-title">
@@ -798,7 +766,7 @@ html.lenis,html.lenis body{height:auto}
           <li>Redirections d’URL, reprise des données produits et clients</li>
           <li>Boutique actuelle en ligne jusqu’à la bascule</li>
         </ul>
-        <a class="btn btn-line" href="rendez-vous.html?objet=refonte" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a>
+        <a class="btn btn-line" href="rendez-vous.html?objet=refonte"><span class="btn-txt"><span>Réserver un appel</span></span></a>
       </article>
       <article class="o-card o-evo" data-reveal>
         <p class="o-tag">Après la mise en ligne</p>
@@ -809,7 +777,7 @@ html.lenis,html.lenis body{height:auto}
           <li>Modifications, conseils ou appel</li>
           <li>Réponse sous 48&nbsp;h ouvrées</li>
         </ul>
-        <a class="btn btn-line" href="accompagnement.html" data-magnetic><span class="btn-txt"><span>Voir l’accompagnement</span></span></a>
+        <a class="btn btn-line" href="accompagnement.html"><span class="btn-txt"><span>Voir l’accompagnement</span></span></a>
       </article>
       <article class="o-card o-audit" data-reveal>
         <p class="o-tag">Avant de décider</p>
@@ -820,7 +788,7 @@ html.lenis,html.lenis body{height:auto}
           <li>Pour savoir s’il faut refaire la boutique</li>
           <li>Déduit si vous signez une refonte sous 30&nbsp;jours</li>
         </ul>
-        <a class="btn btn-line" href="rendez-vous.html?objet=audit" data-magnetic><span class="btn-txt"><span>Demander un audit</span></span></a>
+        <a class="btn btn-line" href="rendez-vous.html?objet=audit"><span class="btn-txt"><span>Demander un audit</span></span></a>
       </article>
     </div>
 
@@ -846,9 +814,9 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap test-b">
     <div>
       <p class="kicker">Gratuit</p>
-      <h2 class="h2" id="test-b-t" data-split>Vous avez déjà une boutique&nbsp;? <em>Notez-la en six questions.</em></h2>
+      <h2 class="h2" id="test-b-t">Vous avez déjà une boutique&nbsp;? <em>Notez-la en six questions.</em></h2>
       <p class="sec-lead" data-reveal>Deux minutes, en regardant votre propre boutique. La note et les trois corrections qui rapportent le plus s’affichent dès la première réponse, sans adresse e-mail.</p>
-      <p class="btn-row" data-reveal><a class="btn btn-ink" href="estimation.html#diagnostic" data-magnetic><span class="btn-txt"><span>Faire le diagnostic</span></span></a></p>
+      <p class="btn-row"><a class="btn btn-ink" href="estimation.html#diagnostic"><span class="btn-txt"><span>Faire le diagnostic</span></span></a></p>
     </div>
     <ul class="test-b-l" data-stagger>
       <li><b>Le chemin jusqu’au produit</b><span>Combien de clics</span></li>
@@ -866,7 +834,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Preuves</p>
-      <h2 class="h2" id="proof-title" data-split>Trois preuves, <em>à vérifier vous-même.</em></h2>
+      <h2 class="h2" id="proof-title">Trois preuves, <em>à vérifier vous-même.</em></h2>
       <p class="sec-lead proof-quoi" data-reveal>Une boutique ouverte que vous pouvez commander aujourd’hui, cinq engagements écrits au devis, et un avis déposé ailleurs que chez moi. Rien ici ne demande de me croire sur parole.</p>
     </div>
     <div class="pieces" data-stagger>
@@ -897,13 +865,13 @@ html.lenis,html.lenis body{height:auto}
       <article class="piece" data-reveal>
         <p class="piece-n">Pièce 03</p>
         <h3 class="piece-t">Un avis client</h3>
-        <blockquote class="piece-q"><p data-words>«&nbsp;MAXENCE su dépassé mes attentes. MERCI&nbsp;»</p></blockquote>
+        <blockquote class="piece-q"><p>«&nbsp;MAXENCE su dépassé mes attentes. MERCI&nbsp;»</p></blockquote>
         <p class="piece-d">Doriane, 22&nbsp;juillet&nbsp;2026, bijoux fantaisie. Déposé sur Malt, où n’importe qui peut le vérifier.</p>
         <p class="piece-a"><a class="link-arrow" href="https://www.malt.fr/profile/maxencetetu" target="_blank" rel="noopener noreferrer">Le lire sur Malt<span class="sr-only"> (nouvel onglet)</span></a></p>
       </article>
 
     </div>
-    <p class="btn-row" data-reveal><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></p>
+    <p class="btn-row"><a class="btn btn-ink" href="rendez-vous.html"><span class="btn-txt"><span>Réserver un appel</span></span></a></p>
   </div>
 </section>
 
@@ -979,14 +947,14 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
-<div class="scene-cta"><div class="wrap scene-cta-in"><p><b>La première étape est un appel de 30&nbsp;minutes.</b> Gratuit, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
+<div class="scene-cta"><div class="wrap scene-cta-in"><p><b>La première étape est un appel de 30&nbsp;minutes.</b> Gratuit, sans engagement.</p><a class="btn btn-ink" href="rendez-vous.html"><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
 
 <!-- ============ ACCOMPAGNEMENT ============ -->
 <section class="accomp" data-tone="light" id="accompagnement" aria-labelledby="accomp-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Accompagnement</p>
-      <h2 class="h2" id="accomp-title" data-split>Une heure de formation, trente jours de corrections, <em>puis vous choisissez.</em></h2>
+      <h2 class="h2" id="accomp-title">Une heure de formation, trente jours de corrections, <em>puis vous choisissez.</em></h2>
       <p class="sec-lead" data-reveal>Trois temps, du plus simple au plus suivi. Le troisième est payant, et seulement si vous en avez besoin.</p>
     </div>
     <ol class="ac-rail">
@@ -1022,7 +990,7 @@ html.lenis,html.lenis body{height:auto}
     </ol>
     <div class="ac-foot" data-reveal>
       <p>Tout se suit dans votre <b>espace client</b>&nbsp;: vos demandes dans <a href="espace-client/retouches.html">Retouches</a>, vos devis et factures dans <a href="espace-client/factures.html">Devis et factures</a>.</p>
-      <p class="btn-row"><a class="btn btn-ink" href="accompagnement.html" data-magnetic><span class="btn-txt"><span>Voir l’accompagnement en détail</span></span></a> <a class="btn btn-line" href="espace-client/login.html" data-magnetic><span class="btn-txt"><span>Voir l’espace</span></span></a></p>
+      <p class="btn-row"><a class="btn btn-ink" href="accompagnement.html"><span class="btn-txt"><span>Voir l’accompagnement en détail</span></span></a> <a class="btn btn-line" href="espace-client/login.html"><span class="btn-txt"><span>Voir l’espace</span></span></a></p>
     </div>
   </div>
 </section>
@@ -1032,14 +1000,14 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap space-grid">
     <div class="space-copy">
       <p class="kicker">Espace client</p>
-      <h2 class="h2" id="space-title" data-split>Vous suivez chaque étape. <em>Vos&nbsp;accès restent les vôtres.</em></h2>
+      <h2 class="h2" id="space-title">Vous suivez chaque étape. <em>Vos&nbsp;accès restent les vôtres.</em></h2>
       <p class="sec-lead" data-reveal>Dès la signature, vous avez un <b>espace client</b> privé. Vous y suivez l’avancement, vous annotez les maquettes, vous retrouvez devis et factures, et vous réservez un appel.</p>
       <ul class="ticks" data-reveal>
         <li>Votre boutique actuelle reste en ligne pendant une refonte.</li>
         <li>J’y travaille avec une invitation collaborateur Shopify, retirée à la fin.</li>
         <li>L’espace est séparé de Shopify&nbsp;: il ne contient aucun identifiant.</li>
       </ul>
-      <p class="btn-row" data-reveal><a class="btn btn-line" href="espace-client.html" data-magnetic><span class="btn-txt"><span>Voir l’espace en détail</span></span></a> <a class="btn btn-ink" href="espace-client/login.html" data-magnetic><span class="btn-txt"><span>Essayer l’espace</span></span></a></p>
+      <p class="btn-row"><a class="btn btn-line" href="espace-client.html"><span class="btn-txt"><span>Voir l’espace en détail</span></span></a> <a class="btn btn-ink" href="espace-client/login.html"><span class="btn-txt"><span>Essayer l’espace</span></span></a></p>
     </div>
     <div class="space-demo space-shot" data-reveal>
       <a class="esp-frame" href="espace-client/login.html" data-cursor="Essayer" aria-label="Espace client privé&nbsp;: essayer la démonstration">
@@ -1055,14 +1023,14 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Pour qui</p>
-      <h2 class="h2" id="fit-title" data-split>Pour qui c’est fait, <em>et pour qui ça ne l’est pas.</em></h2>
+      <h2 class="h2" id="fit-title">Pour qui c’est fait, <em>et pour qui ça ne l’est pas.</em></h2>
     </div>
     <div class="fit-grid">
       <div class="gar" data-reveal><p class="ph-k">C’est pour vous si</p><ul class="gar-list"><li>Vous avez une marque et des produits prêts à vendre.</li><li>Vous voulez une boutique à votre image, pas un thème que tout le monde a déjà.</li><li>Vous préférez un prix fixe et une seule personne à qui parler.</li><li>Vous voulez pouvoir gérer la boutique vous-même ensuite.</li></ul></div>
       <div class="gar gar-no" data-reveal><p class="ph-k">Ce n’est pas pour vous si</p><ul class="gar-list"><li>Vous cherchez le prix le plus bas, ou une boutique en 48&nbsp;heures.</li><li>Vous n’avez pas encore de produit à vendre.</li><li>Il vous faut une application ou un logiciel sur mesure, au-delà de Shopify.</li></ul></div>
     </div>
   </div>
-  <div class="wrap"><p class="sec-suite" data-reveal><a class="link-arrow" href="estimation.html">Si c’est vous, estimez votre boutique en quatre questions</a></p></div>
+  <div class="wrap"><p class="sec-suite"><a class="link-arrow" href="estimation.html">Si c’est vous, estimez votre boutique en quatre questions</a></p></div>
 </section>
 
 <!-- ============ FAQ ============ -->
@@ -1081,7 +1049,7 @@ html.lenis,html.lenis body{height:auto}
       <div class="faq2-card" data-reveal>
         <p class="faq2-card-t">Votre question n’y est pas ?</p>
         <p>L’appel de trente minutes sert exactement à ça. Gratuit, sans engagement, et c’est moi qui réponds.</p>
-        <a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a>
+        <a class="btn btn-ink" href="rendez-vous.html"><span class="btn-txt"><span>Réserver un appel</span></span></a>
       </div>
     </div>
     <div class="faq2-list" data-faq data-faq-list data-stagger>
@@ -1109,7 +1077,7 @@ html.lenis,html.lenis body{height:auto}
     <h2 class="mani-t" id="about-title" data-mani-t>TETU Industries, c’est une personne. Je dessine votre boutique, je la code, je la mets en ligne et je vous la remets à votre nom. <em>Vous parlez du début à la fin à celui qui fait le travail.</em></h2>
     <div class="mani-foot">
       <p>Maxence Tetu, Paris. Je gère aussi Perché, une boutique en ligne, avec un associé&nbsp;: je connais les deux côtés, celui qui construit la boutique et celui qui vend.</p>
-      <p class="btn-row"><a class="btn btn-line" href="a-propos.html" data-magnetic><span class="btn-txt"><span>En savoir plus</span></span></a></p>
+      <p class="btn-row"><a class="btn btn-line" href="a-propos.html"><span class="btn-txt"><span>En savoir plus</span></span></a></p>
     </div>
   </div>
 </section>
@@ -1136,7 +1104,6 @@ html.lenis,html.lenis body{height:auto}
     <p class="foot-legal foot-legal-2"><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV prestations</a> · <a href="confidentialite.html">Confidentialité</a> · TVA non applicable, art. 293&nbsp;B du CGI · © 2026 TETU Industries, dessiné et codé à Paris</p>
   </div>
 </footer>
-<div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span class="c-label"></span></i></div>
 <div class="mbar" data-mbar><p><b>Signature 2&nbsp;900&nbsp;€</b>Appel gratuit de 30&nbsp;min</p><a href="rendez-vous.html">Réserver un appel</a></div>
 </body>
 </html>

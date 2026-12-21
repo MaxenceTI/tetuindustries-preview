@@ -34,6 +34,48 @@
   var hasIO = 'IntersectionObserver' in w;
   function raf(fn) { var q = false; return function () { if (!q) { q = true; w.requestAnimationFrame(function () { q = false; fn(); }); } }; }
 
+  /* ---------- Positions lues une fois ----------
+     Lire la position d'un bloc juste après avoir écrit un style force le navigateur à refaire
+     toute la mise en page : à chaque image, sur 1 600 éléments, c'était la saccade du téléphone.
+     Les modules qui suivent la lecture (barre « Vous lisez », manifeste, méthode, pastille du
+     portfolio, espace client) mesurent donc leurs blocs une fois, en position absolue dans la page,
+     puis seulement quand la page change de taille ; au défilement, ils ne comparent que des nombres. */
+  var mesureurs = [];
+  TI.y = function () { return TI.lenis ? TI.lenis.scroll : (w.scrollY || w.pageYOffset || 0); };
+  TI.haut = function (el) { return el.getBoundingClientRect().top + (w.scrollY || w.pageYOffset || 0); };
+  var remesurer = raf(function () { for (var i = 0; i < mesureurs.length; i++) mesureurs[i](); });
+  TI.surMesure = function (fn) {
+    if (!mesureurs.length) {
+      w.addEventListener('resize', remesurer);
+      w.addEventListener('load', remesurer);
+      if ('ResizeObserver' in w) new ResizeObserver(remesurer).observe(d.body);
+      if (w.ScrollTrigger && w.ScrollTrigger.addEventListener) w.ScrollTrigger.addEventListener('refresh', remesurer);
+    }
+    mesureurs.push(fn);
+    fn();
+  };
+
+  /* ---------- Pause de ce qui bouge sans fin ----------
+     Un mouvement qui part seul et dure plus de cinq secondes (films des concepts, pages longues qui
+     défilent dans les écrans) porte une pastille pause, en bas à droite de son cadre (WCAG 2.2.2).
+     Le choix du visiteur prime : une fois en pause, l'arrivée à l'écran ne relance plus rien. */
+  TI.pause = function (hote, nom, basculer) {
+    var b = d.createElement('button');
+    b.type = 'button';
+    b.className = 'mv-pause';
+    b.setAttribute('aria-label', 'Mettre en pause ' + nom);
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var p = !b.classList.contains('is-paused');
+      b.classList.toggle('is-paused', p);
+      b.setAttribute('aria-label', (p ? 'Relancer ' : 'Mettre en pause ') + nom);
+      basculer(p);
+    });
+    hote.appendChild(b);
+    return b;
+  };
+
   /* ---------- Rattrapage des apparitions ----------
      Une apparition attend que son bloc entre à l'écran. Après un saut (ancre, retour
      arrière, défilement très rapide), le bloc peut passer de « sous l'écran » à « au-dessus »
@@ -106,6 +148,7 @@
       li.addEventListener('click', function (e) { if (e.target.closest('a') && petit()) { plier(li, false); bt.setAttribute('aria-expanded', 'false'); } });
       if (mqIx.addEventListener) mqIx.addEventListener('change', poser); else mqIx.addListener(poser);
       poser();
+      li.setAttribute('data-ix-pret', '');
     })();
 
     /* ---------- Portfolio : passer d'un projet à l'autre ---------- */
@@ -131,17 +174,23 @@
       /* La pastille n'existe que sur ordinateur (main.css). Un projet devient celui qu'on lit
          quand son haut passe les deux tiers de l'écran ; la pastille s'en va quand le dernier
          projet remonte au-dessus de cette même ligne. */
-      var petit = w.matchMedia('(max-width: 899px)');
+      var petit = w.matchMedia('(max-width: 899px)'), hauts = [], basFin = 0;
       var tick = raf(function () {
         if (petit.matches) { pfn.classList.remove('is-on'); close(false); return; }
-        var vh = w.innerHeight, i = -1, k;
-        for (k = 0; k < secs.length; k++) if (secs[k].getBoundingClientRect().top < vh * 0.66) i = k;
-        var on = i >= 0 && secs[secs.length - 1].getBoundingClientRect().bottom > vh * 0.66;
+        var ligne = TI.y() + w.innerHeight * 0.66, i = -1, k;
+        for (k = 0; k < secs.length; k++) if (hauts[k] < ligne) i = k;
+        var on = i >= 0 && basFin > ligne;
         pfn.classList.toggle('is-on', on);
         if (!on) close(false);
         if (i >= 0) set(i);
       });
-      w.addEventListener('scroll', tick, { passive: true }); w.addEventListener('resize', tick); tick();
+      w.addEventListener('scroll', tick, { passive: true });
+      TI.surMesure(function () {
+        hauts = secs.map(TI.haut);
+        var der = secs[secs.length - 1];
+        basFin = TI.haut(der) + der.offsetHeight;
+        tick();
+      });
       cur.addEventListener('click', function () { var open = panel.hidden; panel.hidden = !open; cur.setAttribute('aria-expanded', open ? 'true' : 'false'); });
       panel.addEventListener('click', function (e) { if (e.target.closest('a')) close(false); });
       d.addEventListener('click', function (e) { if (!pfn.contains(e.target)) close(false); });
@@ -208,15 +257,33 @@
           zone.addEventListener('focusout', stop);
         }
       });
+      /* écran tactile : le film joue cinq secondes en arrivant au centre, puis s'arrête sur son image
+         (la carte est un lien : pas de place pour un bouton pause, donc pas de mouvement de plus de 5 s) */
       if (tactile && hasIO) {
         var io = new IntersectionObserver(function (es) {
           es.forEach(function (e) {
-            if (e.isIntersecting) { var j = e.target.play(); if (j && j.catch) j.catch(function () { }); }
-            else if (!e.target.paused) e.target.pause();
+            var v = e.target;
+            clearTimeout(v.__arret);
+            if (e.isIntersecting) {
+              var j = v.play(); if (j && j.catch) j.catch(function () { });
+              v.__arret = setTimeout(function () { v.pause(); }, 5000);
+            } else if (!v.paused) v.pause();
           });
         }, { threshold: 0.6 });
         films.forEach(function (v) { io.observe(v); });
       }
+    })();
+
+    /* ---------- Affiches des films : chargées à l'approche, pas avec la page ---------- */
+    (function () {
+      var vids = $$('video[data-poster]');
+      if (!vids.length) return;
+      function pose(v) { v.poster = v.getAttribute('data-poster'); v.removeAttribute('data-poster'); }
+      if (!hasIO) { vids.forEach(pose); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { pose(e.target); io.unobserve(e.target); } });
+      }, { rootMargin: '600px 0px' });
+      vids.forEach(function (v) { io.observe(v); });
     })();
 
     /* ---------- Les films des concepts ----------
@@ -238,16 +305,22 @@
         });
         return;
       }
+      function lance(v) { var j = v.play(); if (j && j.catch) j.catch(function () { v.setAttribute('controls', ''); }); }
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           var v = e.target;
-          if (e.isIntersecting) {
-            var j = v.play();
-            if (j && j.catch) j.catch(function () { v.setAttribute('controls', ''); });
-          } else if (!v.paused) v.pause();
+          if (e.isIntersecting) { if (!v.__pause) lance(v); }
+          else if (!v.paused) v.pause();
         });
       }, { threshold: 0.35 });
-      films.forEach(function (v) { io.observe(v); });
+      films.forEach(function (v) {
+        io.observe(v);
+        var sec = v.closest('section'), ti = sec ? $('h2', sec) : null;
+        TI.pause(v.parentNode, 'le film' + (ti ? ' de ' + ti.textContent.trim() : ''), function (p) {
+          v.__pause = p;
+          if (p) v.pause(); else lance(v);
+        });
+      });
     })();
 
     /* ---------- Options : trois exemples de page sur mesure ----------
@@ -562,7 +635,7 @@
           + '<div class="est-voir"><p>À regarder avant l’appel</p><ul>'
           + voir.map(function (c) { return '<li><a href="portfolio.html#' + c[0] + '">' + c[1] + ' <span aria-hidden="true">→</span></a></li>'; }).join('')
           + '</ul></div>'
-          + '<p class="est-go"><a class="btn btn-verm btn-lg" href="' + hrefRdv + '" data-magnetic><span class="btn-txt"><span>Parler de mon estimation</span></span></a></p>'
+          + '<p class="est-go"><a class="btn btn-verm btn-lg" href="' + hrefRdv + '"><span class="btn-txt"><span>Parler de mon estimation</span></span></a></p>'
           + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur\u00a0: rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est montrée en image sur la <a href="offre.html#ajouts">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
           var q = etatQuery(); w.history.replaceState(null, "", (q ? "?" + q : w.location.pathname) + w.location.hash);
         }
@@ -648,11 +721,17 @@
         fait = function () { if (!plein(liste.children[rang])) poser(suivant()); };
         poser(suivant());
         if (doux) return;
-        w.setInterval(function () {
+        /* le fait change au fil de la lecture, au plus toutes les 4,5 s, et seulement pendant que l'on fait
+           défiler la page : à l'arrêt, rien ne bouge seul (WCAG 2.2.2), sans bouton pause dans l'en-tête */
+        var dernier = Date.now();
+        w.addEventListener('scroll', function () {
+          var maintenant = Date.now();
+          if (maintenant - dernier < 4500) return;
           if (!barre || !barre.classList.contains('is-compact') || barre.classList.contains('est-fin')) return;
+          dernier = maintenant;
           var r = suivant();
           if (r !== rang) poser(r);
-        }, 4500);
+        }, { passive: true });
       })();
 
       /* les parties de la page : on lit le titre que la section designe deja */
@@ -674,27 +753,35 @@
         nom = nom.replace(/\s+/g, ' ').trim().split(/[.!?]/)[0].trim();
         if (!nom) return;
         if (nom.length > 30) nom = nom.slice(0, 29).replace(/[\s,;:]+\S*$/, '') + '\u2026';
-        parts.push({ el: s, nom: nom });
+        parts.push({ el: s, nom: nom, haut: 0, h: 0 });
       });
-      var dernier = '';
+      var dernier = '', fin = 0, lu = -1;
 
       /* la lecture s arrete ou commence le pied de page : quand il est entre dans
          le dernier cinquieme de l ecran, le dernier bloc du contenu est lu en entier.
-         L anneau, le bouton et sa phrase arrivent au bout ensemble. */
+         L anneau, le bouton et sa phrase arrivent au bout ensemble.
+         Positions mesurees une fois (TI.surMesure) : au defilement, aucune lecture de la page. */
       var pied = $('.foot, .ft');
-      var upd = raf(function () {
+      function mesure() {
         var max = h.scrollHeight - w.innerHeight;
-        var fin = pied ? pied.getBoundingClientRect().top + w.scrollY - w.innerHeight * .8 : max;
-        fin = Math.min(max, fin);
-        var part = fin > 0 ? Math.min(1, w.scrollY / fin) : 0;
+        fin = Math.min(max, pied ? TI.haut(pied) - w.innerHeight * .8 : max);
+        /* une partie masquee (parcours non choisi, bloc replie) n a pas de hauteur : on la saute */
+        parts.forEach(function (p) { var r = p.el.getBoundingClientRect(); p.h = r.height; p.haut = r.top + (w.scrollY || 0); });
+        lu = -1;
+        upd();
+      }
+      var upd = raf(function () {
+        var y = TI.y();
+        var part = fin > 0 ? Math.min(1, y / fin) : 0;
+        if (Math.abs(part - lu) < .0005) return;
+        lu = part;
         var v = part.toFixed(4);
         if (prog) prog.style.setProperty('--read', v);
         if (barre) barre.style.setProperty('--read', v);
         ctaPhrase(part > .999);
         if (!ou || !parts.length) return;
-        var seuil = 110, vue = null;
-        /* une partie masquee (parcours non choisi, bloc replie) n a pas de hauteur : on la saute */
-        parts.forEach(function (p) { var r = p.el.getBoundingClientRect(); if (r.height && r.top <= seuil) vue = p; });
+        var seuil = y + 110, vue = null;
+        parts.forEach(function (p) { if (p.h && p.haut <= seuil) vue = p; });
         var nom = vue ? vue.nom : '';
         if (nom === dernier) return;
         dernier = nom;
@@ -702,8 +789,7 @@
         fait();
       });
       w.addEventListener('scroll', upd, { passive: true });
-      w.addEventListener('resize', upd);
-      upd();
+      TI.surMesure(mesure);
     })();
 
     /* ---------- Le composeur et le curseur avant / apres ---------- */
@@ -921,7 +1007,7 @@
       var steps = $$('[data-mstep]', sec), strip = $('[data-meth-n]', sec), name = $('[data-meth-name]', sec), bar = $('[data-meth-bar]', sec);
       if (!steps.length) return;
       sec.classList.add('is-live');
-      var cur = -1, near = !hasIO;
+      var cur = -1, near = !hasIO, milieux = [];
       function set(i) {
         if (i === cur) return; cur = i;
         steps.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
@@ -931,12 +1017,13 @@
       }
       var calc = raf(function () {
         if (!near) return;
-        var mid = w.innerHeight * 0.5, best = 0, bd = 1e9;
-        steps.forEach(function (s, k) { var r = s.getBoundingClientRect(), dist = Math.abs((r.top + r.bottom) / 2 - mid); if (dist < bd) { bd = dist; best = k; } });
+        var mid = TI.y() + w.innerHeight * 0.5, best = 0, bd = 1e9;
+        milieux.forEach(function (m, k) { var dist = Math.abs(m - mid); if (dist < bd) { bd = dist; best = k; } });
         set(best);
       });
       set(0);
       w.addEventListener('scroll', calc, { passive: true });
+      TI.surMesure(function () { milieux = steps.map(function (s) { return TI.haut(s) + s.offsetHeight / 2; }); calc(); });
       if (hasIO) {
         new IntersectionObserver(function (e) { near = e[0].isIntersecting; if (near) calc(); }, { rootMargin: '20% 0px' }).observe(sec);
         var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-seen'); seen.unobserve(e.target); } }); }, { threshold: 0.45 });
@@ -1076,19 +1163,23 @@
         });
       })(t);
       if (!words.length) return;
-      var near = !hasIO;
+      /* L'allumage commence quand le haut du texte passe 95 % de l'écran et se termine quand son bas
+         passe 74 % : la dernière phrase est allumée pendant qu'on la lit, au-dessus de la barre d'appel
+         du téléphone, et non plus quand elle sort par le haut. */
+      var near = !hasIO, haut = 0, haute = 0, dernierP = -1;
       var paint = raf(function () {
         if (!near) return;
-        var r = t.getBoundingClientRect(), vh = w.innerHeight;
-        var p = (vh * 0.82 - r.top) / (r.height + vh * 0.42);
+        var vh = w.innerHeight, top = haut - TI.y();
+        var p = (vh * 0.95 - top) / (haute + vh * 0.21);
         p = Math.max(0, Math.min(1, p)) * (words.length + 2);
+        if (Math.abs(p - dernierP) < .02) return;
+        dernierP = p;
         for (var i = 0; i < words.length; i++) words[i].style.setProperty('--o', (0.16 + 0.84 * Math.max(0, Math.min(1, p - i))).toFixed(2));
       });
       w.addEventListener('scroll', paint, { passive: true });
-      w.addEventListener('resize', paint);
       if (hasIO) new IntersectionObserver(function (e) { near = e[0].isIntersecting; if (near) paint(); }, { rootMargin: '15% 0px' }).observe(t);
       words.forEach(function (s) { s.style.setProperty('--o', '0.16'); });
-      paint();
+      TI.surMesure(function () { haut = TI.haut(t); haute = t.offsetHeight; dernierP = -1; paint(); });
     })();
 
     /* ---------- Espace client : l'écran affiché suit le paragraphe lu ---------- */
@@ -1103,14 +1194,16 @@
         items.forEach(function (it, k) { it.classList.toggle('is-on', k === i); });
         imgs.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
       }
+      var milieux = [];
       var calc = raf(function () {
         if (!near) return;
-        var mid = w.innerHeight * 0.46, best = 0, bd = 1e9;
-        items.forEach(function (it, k) { var r = it.getBoundingClientRect(), dist = Math.abs((r.top + r.bottom) / 2 - mid); if (dist < bd) { bd = dist; best = k; } });
+        var mid = TI.y() + w.innerHeight * 0.46, best = 0, bd = 1e9;
+        milieux.forEach(function (m, k) { var dist = Math.abs(m - mid); if (dist < bd) { bd = dist; best = k; } });
         set(best);
       });
       set(0);
       w.addEventListener('scroll', calc, { passive: true });
+      TI.surMesure(function () { milieux = items.map(function (it) { return TI.haut(it) + it.offsetHeight / 2; }); calc(); });
       if (hasIO) new IntersectionObserver(function (e) { near = e[0].isIntersecting; if (near) calc(); }, { rootMargin: '20% 0px' }).observe(sec);
     })();
 
@@ -1198,7 +1291,7 @@
 
   function film(cle) {
     vid.innerHTML = '<source src="assets/films/' + cle + '.mp4" type="video/mp4">';
-    vid.poster = 'assets/films/' + cle + '.jpg';
+    vid.poster = 'assets/films/' + cle + '.webp';
     vid.load();
     if (!doux) { var j = vid.play(); if (j && j.catch) j.catch(function () {}); }
   }

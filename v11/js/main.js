@@ -2,8 +2,8 @@
    TETU Industries v7a — main.js (cœur commun à toutes les pages)
    - Lenis + GSAP ScrollTrigger synchronisés (gsap.ticker, lagSmoothing(0))
    - split de lignes maison (pas de SplitText)
-   - curseur (pointer: fine), boutons magnétiques, tilt, transitions de page
-   - header compact, menu mobile, compteurs, FAQ animée, reveals
+   - boutons magnétiques (trois), ancres et lien vers la page courante
+   - header compact, menu mobile, FAQ animée, apparitions
    Le CSS par défaut est l'état final lisible : ce fichier ne fait que
    poser des états de départ quand le mouvement est autorisé.
    ========================================================= */
@@ -139,34 +139,6 @@
   }
   TI.splitLines = splitLines;
 
-  function splitWords(el) {
-    if (!el || el.__words) return el && el.__words;
-    var original = el.innerHTML;
-    var text = el.textContent;
-    var sr = d.createElement('span');
-    sr.className = 'sr-only';
-    sr.textContent = text.replace(/\s+/g, ' ').trim();
-    var vis = d.createElement('span');
-    vis.setAttribute('aria-hidden', 'true');
-    var out = [];
-    text.split(/([ \t\n\r]+)/).forEach(function (part) {
-      if (!part) return;
-      if (/^[ \t\n\r]+$/.test(part)) { vis.appendChild(d.createTextNode(' ')); return; }
-      var s = d.createElement('span');
-      s.className = 'w-word';
-      s.textContent = part;
-      vis.appendChild(s);
-      out.push(s);
-    });
-    el.innerHTML = '';
-    el.appendChild(sr);
-    el.appendChild(vis);
-    var api = { words: out, revert: function () { el.innerHTML = original; el.__words = null; } };
-    el.__words = api;
-    return api;
-  }
-  TI.splitWords = splitWords;
-
   /* ---------------------------------------------------------
      Lenis + ScrollTrigger
      --------------------------------------------------------- */
@@ -274,20 +246,10 @@
       if (TI.lenis) TI.lenis.scrollTo(0, { duration: 1.2 }); else w.scrollTo({ top: 0, behavior: TI.reduce ? 'auto' : 'smooth' });
       return;
     }
-    if (TI.reduce) return; // navigation native
-    e.preventDefault();
-    closeMenu(false);
-    try { w.sessionStorage.setItem('ti-pt', '1'); } catch (err) { /* noop */ }
-    h.classList.add('is-leaving');
-    w.setTimeout(function () { w.location.href = url.href; }, 430);
+    /* vers une autre page : navigation native, sans délai. Le fondu entre les deux pages est celui
+       du navigateur (@view-transition) ; l'ancienne page reste affichée jusqu'à ce que la nouvelle
+       soit prête, donc jamais d'écran blanc. */
   });
-
-  w.addEventListener('pageshow', function (e) {
-    if (e.persisted) h.classList.remove('is-leaving', 'is-arriving');
-  });
-  if (h.classList.contains('is-arriving')) {
-    w.setTimeout(function () { h.classList.remove('is-arriving'); }, 800);
-  }
 
   /* ---------------------------------------------------------
      Header compact + menu mobile
@@ -347,53 +309,7 @@
   if (mqMenu.addEventListener) mqMenu.addEventListener('change', onDesk);
 
   /* ---------------------------------------------------------
-     Curseur custom (pointer: fine, hors reduced-motion)
-     --------------------------------------------------------- */
-  /* Le curseur dessine a ete retire le 14/12 : il decrochait du pointeur et restait
-     parfois bloque. Le pointeur du systeme ne rate jamais sa cible.
-     Pour le remettre : enlever la ligne return ci-dessous. */
-  function setupCursor() {
-    return;
-    var c = d.querySelector('.cursor');
-    if (!c || !mqFine.matches || TI.reduce) return;
-    h.classList.add('has-cursor');
-    var dot = c.querySelector('.c-dot');
-    var ring = c.querySelector('.c-ring');
-    var label = c.querySelector('.c-label');
-    var mx = -100, my = -100, rx = -100, ry = -100;
-    c.classList.add('is-hidden');
-
-    w.addEventListener('pointermove', function (e) {
-      if (e.pointerType && e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
-      if (c.classList.contains('is-hidden')) { rx = mx; ry = my; c.classList.remove('is-hidden'); }
-    }, { passive: true });
-    h.addEventListener('mouseleave', function () { c.classList.add('is-hidden'); });
-    d.addEventListener('mousedown', function () { c.classList.add('is-down'); });
-    d.addEventListener('mouseup', function () { c.classList.remove('is-down'); });
-    d.addEventListener('pointerover', function (e) {
-      var t = e.target.closest && e.target.closest('[data-cursor],a,button,summary,label,[role="tab"]');
-      if (!t) { c.classList.remove('is-link', 'is-label'); return; }
-      var txt = t.getAttribute('data-cursor');
-      if (txt) { label.textContent = txt; c.classList.add('is-label'); c.classList.remove('is-link'); }
-      else { c.classList.add('is-link'); c.classList.remove('is-label'); }
-    });
-    d.addEventListener('pointerout', function (e) {
-      if (!e.relatedTarget) c.classList.remove('is-link', 'is-label');
-    });
-
-    function loop() {
-      rx += (mx - rx) * 0.2;
-      ry += (my - ry) * 0.2;
-      ring.style.transform = 'translate3d(' + rx.toFixed(2) + 'px,' + ry.toFixed(2) + 'px,0)';
-    }
-    if (hasGsap) gsap.ticker.add(loop);
-    else (function raf() { loop(); w.requestAnimationFrame(raf); })();
-  }
-
-  /* ---------------------------------------------------------
-     Micro-interactions : fill qui suit la souris, magnétique, tilt
+     Micro-interactions : fill qui suit la souris, magnétique
      --------------------------------------------------------- */
   function setupPointerFx() {
     // fill radial des boutons depuis le point d'entrée (toutes plateformes à souris)
@@ -412,34 +328,19 @@
 
     if (!hasGsap || TI.reduce || !mqFine.matches) return;
 
+    /* trois boutons seulement (premier écran, carte Signature, bande finale) : l'effet signale
+       l'appel principal ; partout, il devenait un effet de démonstration. Retour sans rebond. */
     d.querySelectorAll('[data-magnetic]').forEach(function (el) {
-      var strength = el.classList.contains('btn-round') ? 0.42 : 0.28;
-      var xTo = gsap.quickTo(el, 'x', { duration: 0.7, ease: 'power3.out' });
-      var yTo = gsap.quickTo(el, 'y', { duration: 0.7, ease: 'power3.out' });
+      var xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3.out' });
+      var yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3.out' });
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
-        xTo((e.clientX - (r.left + r.width / 2)) * strength);
-        yTo((e.clientY - (r.top + r.height / 2)) * strength);
+        xTo((e.clientX - (r.left + r.width / 2)) * 0.28);
+        yTo((e.clientY - (r.top + r.height / 2)) * 0.28);
       });
       el.addEventListener('pointerleave', function () {
-        gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' });
+        gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
       });
-    });
-
-    d.querySelectorAll('[data-tilt]').forEach(function (el) {
-      var rxTo = gsap.quickTo(el, 'rotationX', { duration: 0.6, ease: 'power3.out' });
-      var ryTo = gsap.quickTo(el, 'rotationY', { duration: 0.6, ease: 'power3.out' });
-      gsap.set(el, { transformPerspective: 1000 });
-      el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width;
-        var py = (e.clientY - r.top) / r.height;
-        el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-        el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-        rxTo((0.5 - py) * 6);
-        ryTo((px - 0.5) * 8);
-      });
-      el.addEventListener('pointerleave', function () { rxTo(0); ryTo(0); });
     });
   }
 
@@ -488,41 +389,13 @@
   }
 
   /* ---------------------------------------------------------
-     Reveals génériques, compteurs, citation mot à mot
+     Apparitions : titres découpés en lignes et blocs [data-reveal]
+     Toutes les positions sont lues d'abord, en une passe, puis les états de départ sont écrits :
+     lire puis écrire bloc après bloc forçait une mise en page complète de la page à chaque bloc
+     (près de 2 s de blocage au chargement de l'accueil sur téléphone). Un titre n'est découpé
+     en lignes qu'au moment où il entre à l'écran. Entrées courtes (0,6 à 0,7 s), sans rotation.
      --------------------------------------------------------- */
-  function formatNum(n, fmt) {
-    var s = String(Math.round(n));
-    if (fmt === 'space') s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-    return s;
-  }
-
-  /* Compteurs (0712) : la valeur finale est écrite dans le HTML et n'est jamais remplacée par « 0 » d'avance.
-     - un compteur déjà visible (ou dépassé) quand les scènes démarrent n'est pas animé ;
-     - l'animation ne réécrit le texte qu'une fois déclenchée ;
-     - filet de sécurité : 3 s après le déclenchement, à l'impression (beforeprint) ou au démontage
-       de la scène, la valeur finale est écrite et l'animation arrêtée. */
-  var counters = [];
-  function finishCounter(c) {
-    if (c.done) return;
-    c.done = true;
-    if (c.timer) clearTimeout(c.timer);
-    if (c.tw) { try { c.tw.kill(); } catch (e) { /* noop */ } }
-    c.el.textContent = formatNum(c.to, c.fmt);
-  }
-  function finishAllCounters() { counters.forEach(finishCounter); }
-  TI.finishCounters = finishAllCounters;
-  w.addEventListener('beforeprint', finishAllCounters);
-  if (w.matchMedia) {
-    var mqPrint = w.matchMedia('print');
-    var onPrint = function (e) { if (e.matches) finishAllCounters(); };
-    if (mqPrint.addEventListener) mqPrint.addEventListener('change', onPrint);
-    else if (mqPrint.addListener) mqPrint.addListener(onPrint);
-  }
-
-  /* LCP / premier écran (G1 03/12) : ce qui est déjà visible au chargement n'a pas d'entrée animée. */
-  function inFirstScreen(el) {
-    return el.getBoundingClientRect().top < (w.innerHeight || d.documentElement.clientHeight);
-  }
+  function hautEcran() { return w.innerHeight || d.documentElement.clientHeight; }
 
   /* Après un saut (ancre, retour arrière, défilement rapide), un bloc déjà dépassé
      n'a pas croisé sa ligne de départ : v12.js (TI.rattrape) le signale, l'entrée est jouée. */
@@ -530,75 +403,56 @@
     if (TI.rattrape) TI.rattrape(el, function () { joue(el, tw); });
   }
   /* Bloc déjà bien entré (haut au-dessus de la mi-écran) ou dépassé quand son entrée se déclenche :
-     c'est un saut, il est montré tout de suite au lieu de partir d'une opacité nulle pendant 1,1 s. */
+     c'est un saut, il est montré tout de suite au lieu de partir d'une opacité nulle. */
   function joue(el, tw) {
     if (TI.lache) TI.lache(el);
-    if (el.getBoundingClientRect().top < (w.innerHeight || d.documentElement.clientHeight) * 0.5) tw.progress(1);
+    if (el.getBoundingClientRect().top < hautEcran() * 0.5) tw.progress(1);
     else tw.play();
   }
 
   function setupReveals(mm) {
     mm.add('(prefers-reduced-motion: no-preference)', function () {
-      var splits = [];
-      d.querySelectorAll('[data-split]:not([data-split="hero"])').forEach(function (el) {
-        if (inFirstScreen(el)) return;
-        var s = splitLines(el);
-        if (!s) return;
-        splits.push(s);
-        var tw = gsap.fromTo(s.lines, { yPercent: 112, rotate: 2.5 }, {
-          yPercent: 0, rotate: 0, duration: 1.15, ease: 'expo.out', stagger: 0.08, paused: true,
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true, onEnter: function () { joue(el, tw); } },
-          onComplete: function () { s.revert(); }
-        });
-        rattrape(el, tw);
-      });
-
+      var vh = hautEcran(), splits = [];
+      var titres = Array.prototype.slice.call(d.querySelectorAll('[data-split]:not([data-split="hero"])'));
       // Un enfant direct de [data-stagger] entre déjà par la cascade CSS (v12.js) : une seconde entrée
       // GSAP sur la même opacité relançait la transition CSS à chaque image, et le bloc restait
       // presque invisible plusieurs secondes (« Trois pièces », pièce 03, 390 px).
-      d.querySelectorAll('[data-reveal]').forEach(function (el) {
-        if (inFirstScreen(el) || el.parentElement.hasAttribute('data-stagger')) return;
-        var tw = gsap.fromTo(el, { y: 40, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', paused: true,
+      var blocs = Array.prototype.slice.call(d.querySelectorAll('[data-reveal]')).filter(function (el) { return !el.parentElement.hasAttribute('data-stagger'); });
+
+      /* 1. lectures : ce qui est déjà à l'écran (ou au-dessus) n'a pas d'entrée animée */
+      var hT = titres.map(function (el) { return el.getBoundingClientRect().top; });
+      var hB = blocs.map(function (el) { return el.getBoundingClientRect().top; });
+
+      /* 2. écritures */
+      titres.forEach(function (el, i) {
+        if (hT[i] < vh) return;
+        var fait = false;
+        gsap.set(el, { opacity: 0 });
+        function entre() {
+          if (fait) return;
+          fait = true;
+          if (TI.lache) TI.lache(el);
+          var saut = el.getBoundingClientRect().top < hautEcran() * 0.5;
+          var s = saut ? null : splitLines(el);
+          gsap.set(el, { opacity: 1 });
+          if (!s) return;
+          splits.push(s);
+          gsap.fromTo(s.lines, { yPercent: 105 }, { yPercent: 0, duration: 0.7, ease: 'expo.out', stagger: 0.05, onComplete: function () { s.revert(); } });
+        }
+        ST.create({ trigger: el, start: 'top 88%', once: true, onEnter: entre });
+        if (TI.rattrape) TI.rattrape(el, entre);
+      });
+      blocs.forEach(function (el, i) {
+        if (hB[i] < vh) return;
+        var tw = gsap.fromTo(el, { y: 16, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', paused: true,
           scrollTrigger: { trigger: el, start: 'top 90%', once: true, onEnter: function () { joue(el, tw); } }
         });
         rattrape(el, tw);
       });
 
-      d.querySelectorAll('[data-count]').forEach(function (el) {
-        var to = parseFloat(el.getAttribute('data-count'));
-        if (!isFinite(to)) return;
-        // déjà à l'écran (ou au-dessus) : on garde la valeur finale du HTML, sans animation
-        if (inFirstScreen(el)) return;
-        var fmt = el.getAttribute('data-format');
-        var c = { el: el, to: to, fmt: fmt, done: false, timer: 0, tw: null };
-        var o = { v: 0 };
-        c.tw = gsap.to(o, {
-          v: to, duration: to > 100 ? 1.8 : 1.1, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-          onStart: function () { c.timer = setTimeout(function () { finishCounter(c); }, 3000); },
-          onUpdate: function () { if (!c.done) el.textContent = formatNum(o.v, fmt); },
-          onComplete: function () { finishCounter(c); }
-        });
-        counters.push(c);
-      });
-
-      d.querySelectorAll('[data-words]').forEach(function (el) {
-        var s = splitWords(el);
-        splits.push(s);
-        gsap.fromTo(s.words, { opacity: 0.78 }, {
-          opacity: 1, ease: 'none', stagger: 0.1,
-          scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 50%', scrub: true }
-        });
-      });
-
       return function () {
         splits.forEach(function (s) { if (s && s.revert) s.revert(); });
-        finishAllCounters();
-        counters = [];
-        d.querySelectorAll('[data-count]').forEach(function (el) {
-          el.textContent = formatNum(parseFloat(el.getAttribute('data-count')), el.getAttribute('data-format'));
-        });
       };
     });
   }
@@ -651,7 +505,6 @@
     if (hasST) gsap.registerPlugin(ST);
     setupLenis();
     nativeScrollFallback();
-    setupCursor();
 
     whenFontsReady(function () {
       heroIntro();
@@ -737,95 +590,46 @@
 /* « Voir la boutique » : liens en dur vers les copies locales boutiques/{slug}/index.html (v11, 12/12). */
 
 /* Ton de page (v11b, 12/12) : chaque section porte data-tone="dark|light". Le ton actif est celui de la dernière
-   section dont le haut a passé 55 % de la hauteur d'écran ; il est posé sur <html data-theme>, et les jetons de
-   couleur (typés par @property) passent de l'un à l'autre en fondu. Le pied de page est toujours sombre :
-   dès qu'il entre à l'écran, la page le rejoint. Sans JS, la page garde le ton écrit dans le HTML. */
+   section dont le haut a passé 55 % de la hauteur d'écran ; il est posé sur <html data-theme>. La bascule est
+   instantanée : le fondu des douze jetons de couleur repeignait toute la page à chaque image (5 images par
+   seconde sur téléphone), alors que la section sombre a déjà son propre fond et que la barre repliée garde ses
+   couleurs claires. Une ligne d'observation fine à 55 % de l'écran signale chaque passage : rien n'est lu au
+   défilement. Sans JS, la page garde le ton écrit dans le HTML. */
 (function () {
   var d = document, h = d.documentElement, w = window;
   var els = Array.prototype.slice.call(d.querySelectorAll('[data-tone]'));
-  var ft = d.querySelector('.foot, .ft');
   var meta = d.querySelector('meta[name="theme-color"]');
-  if (!els.length && !ft) return;
+  if (!els.length || !('IntersectionObserver' in w)) return;
   var base = h.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  var cur = null, queued = false;
-  function calc() {
-    queued = false;
-    var vh = w.innerHeight || h.clientHeight, probe = vh * 0.55, t = base;
-    for (var i = 0; i < els.length; i++) {
-      if (els[i].getBoundingClientRect().top <= probe) t = els[i].getAttribute('data-tone');
-      else break;
-    }
+  var passe = els.map(function () { return false; }), cur = null;
+  function poser() {
+    var t = base;
+    for (var i = 0; i < els.length && passe[i]; i++) t = els[i].getAttribute('data-tone');
     if (t === cur) return;
     cur = t;
     if (t === 'dark') h.setAttribute('data-theme', 'dark'); else h.removeAttribute('data-theme');
     if (meta) meta.setAttribute('content', t === 'dark' ? '#0A0A0B' : '#FFFFFF');
   }
-  function ask() { if (!queued) { queued = true; (w.requestAnimationFrame || setTimeout)(calc); } }
-  calc();
-  (w.requestAnimationFrame || setTimeout)(function () { h.classList.add('tone-ready'); });
-  w.addEventListener('scroll', ask, { passive: true });
-  w.addEventListener('resize', ask);
-  w.addEventListener('load', ask);
-})();
-
-/* Défilé du hero (v11b, 12/12) : les six boutiques passent l'une après l'autre dans le navigateur du premier écran.
-   La première image (Perché) est celle du HTML : rien ne change avant 2,6 s, donc pas d'effet sur le premier rendu.
-   Arrêté si l'utilisateur demande moins de mouvement, si le hero sort de l'écran ou si l'onglet est masqué. */
-(function () {
-  var d = document, w = window;
-  var fig = d.querySelector('[data-hero-cycle]');
-  if (!fig || (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var view = fig.querySelector('.hb-view'), url = fig.querySelector('.hb-url'), cap = fig.querySelector('.hb-cote');
-  if (!view || !url || !cap) return;
-  var hi = w.innerWidth >= 900 && (w.devicePixelRatio || 1) > 1.4 ? '1440' : '720';
-  function pf(n) { return 'assets/portfolio/' + n + '-accueil-desktop-' + hi + '.webp'; }
-  var first = view.querySelector('img');
-  var items = [
-    { src: first.currentSrc || first.src, url: 'perché.fr', cap: 'Perché · en ligne', alt: first.alt },
-    { src: pf('cran'), url: 'cran/', cap: 'CRAN/ · concept', alt: 'Accueil de CRAN/, exemple de boutique de streetwear.' },
-    { src: pf('gazouille'), url: 'gazouille', cap: 'Gazouille · concept', alt: 'Accueil de Gazouille, exemple de boutique de boissons pétillantes.' },
-    { src: pf('ysaure'), url: 'ysaure', cap: 'Ysaure · concept', alt: 'Accueil d’Ysaure, exemple de boutique de joaillerie.' },
-    { src: pf('ouvree'), url: 'ouvrée', cap: 'Ouvrée · concept', alt: 'Accueil d’Ouvrée, exemple de boutique de céramique et de lin.' },
-    { src: pf('ondee'), url: 'ondée', cap: 'Ondée · concept', alt: 'Accueil d’Ondée, exemple de boutique de soins.' }
-  ];
-  function wrap(el) { var s = d.createElement('span'); s.textContent = el.textContent; el.textContent = ''; el.appendChild(s); return s; }
-  var urlS = wrap(url), capS = wrap(cap);
-  var dots = d.createElement('span'); dots.className = 'hb-dots'; dots.setAttribute('aria-hidden', 'true');
-  items.forEach(function (_, k) { var i = d.createElement('i'); if (!k) i.className = 'is-on'; dots.appendChild(i); });
-  var meta = d.createElement('p'); meta.className = 'hb-meta'; meta.setAttribute('aria-hidden', 'true');
-  meta.appendChild(capS); meta.appendChild(dots); fig.parentNode.insertBefore(meta, fig.nextSibling);
-  if (cap.closest('figcaption')) cap.closest('figcaption').classList.add('is-moved');
-  var i = 0, timer = 0, visible = true, busy = false;
-  function swapText(el, txt) { el.classList.add('is-out'); setTimeout(function () { el.textContent = txt; el.classList.remove('is-out'); }, 360); }
-  function show(n) {
-    if (busy) return; busy = true;
-    var it = items[n], img = new Image();
-    img.decoding = 'async'; img.alt = it.alt; img.width = 800; img.height = 500; img.className = 'hb-next';
-    img.onload = function () {
-      view.appendChild(img);
-      w.requestAnimationFrame(function () { w.requestAnimationFrame(function () { img.classList.add('is-in'); }); });
-      swapText(urlS, it.url); swapText(capS, it.cap);
-      [].forEach.call(dots.children, function (c, k) { c.classList.toggle('is-on', k === n); });
-      setTimeout(function () {
-        var old = view.querySelectorAll('img');
-        for (var k = 0; k < old.length - 1; k++) view.removeChild(old[k]);
-        img.classList.remove('hb-next', 'is-in'); i = n; busy = false;
-      }, 1100);
-    };
-    img.onerror = function () { busy = false; };
-    img.src = it.src;
-  }
-  function tick() { if (visible && !d.hidden) show((i + 1) % items.length); }
-  function start() { if (!timer) timer = setInterval(tick, 3400); }
-  if ('IntersectionObserver' in w) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.25 }).observe(fig);
-  setTimeout(start, 2600);
+  /* une section a « passé la ligne » dès que son haut est au-dessus du bas de la ligne : c'est au moment
+     où elle commence à la croiser (en descendant) ou cesse de la croiser par le bas (en remontant) que
+     l'observateur se réveille */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var k = els.indexOf(e.target);
+      if (k > -1 && e.rootBounds) passe[k] = e.boundingClientRect.top < e.rootBounds.bottom;
+    });
+    poser();
+  }, { rootMargin: '-55% 0px -44% 0px' });
+  els.forEach(function (el) { io.observe(el); });
 })();
 
 /* Défilement des boutiques d'exemple (v11b, 12/12) : quand l'écran d'une boutique est visible aux trois quarts,
    la capture pleine page (assets/portfolio/<nom>-long-900.webp, chargée à ce moment-là) défile lentement dedans.
-   En pause dès que l'écran sort du champ. Rien si l'utilisateur demande moins de mouvement. */
+   L'image glisse par transform (aucun repeint à chaque image, contrairement à background-position).
+   En pause dès que l'écran sort du champ, et une pastille pause permet de l'arrêter (v12.js, TI.pause).
+   Rien si l'utilisateur demande moins de mouvement. */
 (function () {
-  var d = document, w = window;
+  var d = document, w = window, TI = w.TI || {};
   if (!('IntersectionObserver' in w) || (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   var screens = [];
   [].forEach.call(d.querySelectorAll('.dev-screen img, .demo-scene .ds-desk img'), function (img) {
@@ -835,20 +639,25 @@
     if (host && !host.__long) { host.__long = m[1]; screens.push(host); }
   });
   if (!screens.length) return;
+  function vivant(host) { host.__el.classList.toggle('is-on', !!host.__on); host.__el.classList.toggle('is-live', host.__on && !host.__pause); }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       var host = e.target, on = e.intersectionRatio >= 0.75;
+      host.__on = on;
       if (on && !host.__el) {
         var el = d.createElement('span'); el.className = 'long'; el.setAttribute('aria-hidden', 'true');
-        var pre = new Image();
-        pre.onload = function () { el.style.backgroundImage = 'url("' + pre.src + '")'; host.appendChild(el); host.__ready = true; if (host.__on) w.requestAnimationFrame(function () { el.classList.add('is-live'); }); };
-        pre.src = 'assets/portfolio/' + host.__long + '-long-900.webp';
+        var im = new Image(); im.alt = ''; im.decoding = 'async';
         host.__el = el;
+        im.onload = function () {
+          el.appendChild(im); host.appendChild(el); host.__ready = true;
+          var sec = host.closest('section'), ti = sec ? sec.querySelector('h2') : null;
+          if (TI.pause) TI.pause(host, 'le défilement de la page' + (ti ? ' de ' + ti.textContent.trim() : ''), function (p) { host.__pause = p; vivant(host); });
+          w.requestAnimationFrame(function () { vivant(host); });
+        };
+        im.src = 'assets/portfolio/' + host.__long + '-long-900.webp';
       }
-      host.__on = on;
-      if (host.__ready) host.__el.classList.toggle('is-live', on);
+      if (host.__ready) vivant(host);
     });
   }, { threshold: [0, 0.75, 1] });
   screens.forEach(function (s) { io.observe(s); });
 })();
-
