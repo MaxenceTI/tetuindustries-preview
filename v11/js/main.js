@@ -184,9 +184,18 @@
     return Math.max(0, headerOffset() - parseFloat(w.getComputedStyle(el).paddingTop) + 8);
   }
 
+  /* Une cible masquée à cette largeur (cartes de l'offre au bureau) cède la place à la section affichée qui la contient.
+     Saut immédiat (arrivée sur une ancre) : le navigateur a souvent déjà sauté seul vers la cible pendant le chargement,
+     sans que Lenis le sache ; resize() lui redonne la position et la hauteur réelles avant le calcul (sinon
+     offre.html#cc-audit, à 390 et cache vide, remontait en haut de page). */
   function scrollToEl(el, immediate) {
     if (!el) return;
+    if (!el.getClientRects().length) {
+      while (el.parentElement && !el.getClientRects().length) el = el.parentElement;
+      el = el.closest('section') || el;
+    }
     if (TI.lenis) {
+      if (immediate) TI.lenis.resize();
       TI.lenis.scrollTo(el, { offset: -anchorOffset(el), duration: immediate ? 0 : 1.4, immediate: !!immediate, force: true });
     } else {
       var y = el.getBoundingClientRect().top + (w.scrollY || w.pageYOffset) - anchorOffset(el);
@@ -493,6 +502,13 @@
     if (d.readyState === 'complete') idle(); else w.addEventListener('load', idle);
   }
   function nextSlot(fn) { if (w.requestIdleCallback) w.requestIdleCallback(fn, { timeout: 200 }); else setTimeout(fn, 16); }
+  /* main.js est en defer, avant scroll.js : quand il s'exécute, les scènes de scroll.js et TI.stick n'existent pas encore.
+     Si les polices sont déjà prêtes, startScenes partait avant eux et sautait des scènes (arrivée sur index.html#… au
+     bureau, par intermittence : « TI.stick is not a function », hero non épinglé). Les scènes attendent donc la fin des
+     scripts (DOMContentLoaded suit tous les scripts defer). */
+  var scriptsPrets = d.readyState === 'complete';
+  d.addEventListener('DOMContentLoaded', function () { scriptsPrets = true; });
+  function apresScripts(fn) { if (scriptsPrets) fn(); else d.addEventListener('DOMContentLoaded', fn); }
 
   function init() {
     setupPointerFx();
@@ -548,7 +564,7 @@
       }
 
       if (isHome && !hasHash) afterFirstRender(startScenes);
-      else startScenes();
+      else apresScripts(startScenes);
     });
 
     // Accueil : pas de refresh global (mise en page de toute la page) à load tant qu'aucune scène n'existe ;
