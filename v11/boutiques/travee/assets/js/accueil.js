@@ -53,7 +53,7 @@
   /* ---------- Quatre modèles de départ ---------- */
   var grille = $('#modeles-accueil');
   if (grille) {
-    ['grand-mur', 'enfilade', 'colonne', 'discotheque'].forEach(function (id) {
+    ['grand-mur', 'alcove', 'enfilade', 'colonne'].forEach(function (id) {
       var mo = T.modele(id);
       grille.appendChild(T.carteModele(mo, T.MODELES.indexOf(mo) + 1));
     });

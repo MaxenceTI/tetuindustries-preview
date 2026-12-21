@@ -43,7 +43,7 @@
       cd.classList.toggle('is-final', s <= 10);
       // Lecteurs d'écran : annonce à la minute seulement
       var mins = Math.floor(s / 60);
-      if (label && mins !== lastSr) { lastSr = mins; label.textContent = 'Drop 05 (démo : prochain samedi 19 heures, heure de Paris) dans ' + +parts[0] + ' jours, ' + +parts[1] + ' heures et ' + +parts[2] + ' minutes.'; }
+      if (label && mins !== lastSr) { lastSr = mins; label.textContent = 'Drop 05, samedi 19 heures, heure de Paris, dans ' + +parts[0] + ' jours, ' + +parts[1] + ' heures et ' + +parts[2] + ' minutes.'; }
       prev = str;
     };
     tick(); setInterval(tick, 250);

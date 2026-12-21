@@ -167,8 +167,19 @@ window.SC = (function () {
 
   /* Créneaux d'un jour dans une boutique.
      etat : 'libre', 'complet', ou 'tot' quand le créneau tombe avant la fin des 24 h de préparation. */
+  /* Jours fériés : les boutiques sont fermées (dates fixes, plus lundi de Pâques, Ascension et lundi de Pentecôte). */
+  function paques(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+  }
+  function ferie(date) {
+    if (['1-1', '5-1', '5-8', '7-14', '8-15', '11-1', '11-11', '12-25'].indexOf((date.getMonth() + 1) + '-' + date.getDate()) >= 0) return true;
+    var p = paques(date.getFullYear()), c = cle(date);
+    return [1, 39, 50].some(function (n) { return cle(plus(p, n)) === c; });
+  }
   function creneaux(bid, date, depuis) {
-    var b = boutique(bid), plages = b.horaires[date.getDay()] || [], c = cle(date), liste = [];
+    var b = boutique(bid), plages = ferie(date) ? [] : b.horaires[date.getDay()] || [], c = cle(date), liste = [];
     var limite = depuis.getTime() + DELAI_H * 3600000;
     var seuil = date.getDay() === 6 ? 38 : 22;
     plages.forEach(function (p) {
@@ -186,7 +197,7 @@ window.SC = (function () {
       var d = plus(depuis, i), cs = creneaux(bid, d, depuis);
       var libres = cs.filter(function (x) { return x.etat === 'libre'; }).length;
       var apres = cs.filter(function (x) { return x.etat !== 'tot'; }).length;
-      l.push({ date: d, cle: cle(d), creneaux: cs, libres: libres, etat: !cs.length ? 'ferme' : !apres ? 'tot' : !libres ? 'complet' : 'ok' });
+      l.push({ date: d, cle: cle(d), creneaux: cs, libres: libres, etat: ferie(d) ? 'ferie' : !cs.length ? 'ferme' : !apres ? 'tot' : !libres ? 'complet' : 'ok' });
     }
     return l;
   }
@@ -202,11 +213,11 @@ window.SC = (function () {
 
   /* La boutique est-elle ouverte en ce moment ? */
   function etat(bid, quand) {
-    var b = boutique(bid), m = quand.getHours() * 60 + quand.getMinutes(), pl = b.horaires[quand.getDay()] || [], i;
+    var b = boutique(bid), m = quand.getHours() * 60 + quand.getMinutes(), pl = ferie(quand) ? [] : b.horaires[quand.getDay()] || [], i;
     for (i = 0; i < pl.length; i++) if (m >= pl[i][0] && m < pl[i][1]) return { ouvert: true, txt: 'ouverte jusqu’à ' + heure(pl[i][1]) };
     for (i = 0; i < pl.length; i++) if (m < pl[i][0]) return { ouvert: false, txt: 'rouvre à ' + heure(pl[i][0]) };
     for (var j = 1; j <= 7; j++) {
-      var d = plus(quand, j), p = b.horaires[d.getDay()] || [];
+      var d = plus(quand, j), p = ferie(d) ? [] : b.horaires[d.getDay()] || [];
       if (p.length) return { ouvert: false, txt: 'rouvre ' + (j === 1 ? 'demain' : JOURS[d.getDay()]) + ' à ' + heure(p[0][0]) };
     }
     return { ouvert: false, txt: 'fermée' };

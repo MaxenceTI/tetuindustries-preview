@@ -64,7 +64,7 @@
       }
       var sel = choix.map(P.modele);
       zone.innerHTML = '<table class="cmp' + (bascule.checked ? ' que-differences' : '') + '" style="--n:' + sel.length + '">'
-        + '<caption class="sr">Comparaison de ' + P.liste(sel.map(function (m) { return P.le(m); })) + '</caption>'
+        + '<caption class="sr">Comparaison : ' + P.liste(sel.map(function (m) { return P.le(m); })) + '</caption>'
         + '<colgroup><col class="cmp__c0">' + sel.map(function () { return '<col>'; }).join('') + '</colgroup>'
         + '<thead><tr><th scope="col">Dans la composition que nous présentons. Tout reste modifiable.</th>'
         + sel.map(function (m) {

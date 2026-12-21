@@ -222,7 +222,6 @@ input:focus-visible + .chip { outline: 3px solid var(--ink); outline-offset: 3px
 .menu__links a { display: block; padding: 12px 0; font: 800 2rem/1.05 var(--f-display); font-stretch: 84%; letter-spacing: .01em; text-decoration: none; }
 .menu__label { margin: 22px 0 10px; font-weight: 800; font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; }
 .menu__flavors { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-.menu__demo { margin-top: 18px; font-size: .82rem; }
 
 /* ---------- révélations au scroll (propriétés individuelles : n'écrase pas les transform de survol) ---------- */
 /* transition (et non animation) : l'état final est le style statique, toujours lisible */
@@ -512,7 +511,7 @@ input:focus-visible + .chip { outline: 3px solid var(--ink); outline-offset: 3px
 .footer__giant span:nth-child(4n+3):hover { color: var(--green); }
 .footer__giant span:nth-child(4n):hover { color: var(--cream); }
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 20px 0 28px; border-top: 2px solid var(--ink); font-size: .88rem; font-weight: 600; }
-.footer__demo a, .menu__demo a, .drawer__note a { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.footer__demo a, .drawer__note a { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ==========================================================================
    COUCHES : tiroir panier, modale démo, pop-up newsletter, toasts
@@ -564,7 +563,8 @@ input:focus-visible + .chip { outline: 3px solid var(--ink); outline-offset: 3px
 .upsell__text { font-size: .82rem; line-height: 1.35; margin-top: 2px; }
 .drawer__foot { padding: 16px 22px 18px; border-top: var(--b); background: var(--paper); }
 .totals > div { display: flex; justify-content: space-between; padding: 3px 0; font-size: .95rem; }
-.totals > div:first-child dd { font: 800 1.35rem/1 var(--f-display); }
+.totals > div:last-child { border-top: var(--b); margin-top: 6px; padding-top: 10px; }
+.totals > div:last-child dd { font: 800 1.35rem/1 var(--f-display); }
 .totals dt { font-weight: 700; }
 .drawer__foot .btn { margin-top: 14px; }
 .drawer__note { font-size: .8125rem; line-height: 1.4; color: var(--muted); margin-top: 12px; text-align: center; }
@@ -1138,20 +1138,6 @@ input:focus-visible + .variant { outline: 3px solid var(--ink); outline-offset: 
 }
 
 
-/* Bandeau maquette, discret */
-.concept-banner {
-  margin: 0;
-  padding: 7px 16px;
-  font-family: var(--f-ui, Figtree, system-ui, sans-serif);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .02em;
-  background: var(--ink, #1B1446);
-  color: var(--cream, #FFF6E9);
-  text-align: center;
-  border-bottom: 2px solid var(--ink, #1B1446);
-}
-.concept-banner a { color: var(--yellow, #FFD23F); text-underline-offset: 2px; }
 
 
 /* ---------- Pages de contenu (à propos, FAQ, contact, légal) ---------- */
@@ -1183,8 +1169,6 @@ input:focus-visible + .variant { outline: 3px solid var(--ink); outline-offset: 
 /* ===== v10-lot1 : correctifs d'audit (11/12/2026) ===== */
 *,*::before,*::after{font-variant-ligatures:none!important;font-variant-numeric:tabular-nums lining-nums!important}
 
-/* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
-.concept-banner { display: none !important; }
 
 /* ====== Le focus fait paraitre ====== */
 .js [data-reveal]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}

@@ -131,7 +131,7 @@ main:focus, .tiroir:focus, .menu:focus, .bat:focus { outline: none; }
 .bandeau .mire-couleurs { position: absolute; right: var(--marge); top: 50%; transform: translateY(-50%); }
 .entete { position: sticky; top: 0; z-index: 60; background: rgba(232, 232, 227, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--filet); }
 .entete__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--entete); max-width: calc(var(--max) + 2 * var(--marge)); margin-inline: auto; padding-inline: var(--marge); }
-.logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; white-space: nowrap; }
+.logo { display: inline-flex; align-items: center; gap: 11px; padding-block: 4px; margin-block: -4px; text-decoration: none; white-space: nowrap; }
 .logo__repere { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.3; transition: transform .6s var(--doux); }
 .logo:hover .logo__repere { transform: rotate(90deg); }
 .logo__mot { font: 400 25px/1 var(--serif); letter-spacing: -.015em; }
@@ -284,7 +284,7 @@ main:focus, .tiroir:focus, .menu:focus, .bat:focus { outline: none; }
 
 /* ---------- Pied de page ---------- */
 .pied { background: var(--encre); color: rgba(251, 250, 246, .78); padding-block: clamp(56px, 7vw, 88px) 28px; font-size: 15px; }
-.pied a { text-decoration: none; }
+.pied a { display: inline-block; padding-block: 4px; margin-block: -4px; text-decoration: none; }
 .pied a:hover { color: #fff; text-decoration: underline; }
 .pied__grille { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 40px 48px; }
 .pied .logo { color: var(--papier); }
@@ -348,7 +348,7 @@ main:focus, .tiroir:focus, .menu:focus, .bat:focus { outline: none; }
 
 .panneau { padding: clamp(24px, 3vw, 44px) clamp(20px, 3vw, 44px) 56px; background: var(--table); min-width: 0; }
 .fil { font: 400 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
-.fil a { text-underline-offset: .3em; }
+.fil a { display: inline-block; padding-block: 5px; margin-block: -5px; text-underline-offset: .3em; }
 .onglets { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 18px; border: 1px solid var(--encre); background: var(--papier); }
 .onglets button { min-height: 46px; padding: 0 6px; font-size: 14.5px; font-weight: 500; transition: background-color .2s, color .2s; }
 .onglets button + button { border-left: 1px solid var(--encre); }

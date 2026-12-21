@@ -5,7 +5,7 @@
   var root = d.getElementById('set-root');
   if (!root) return;
   var picks = O.DATA.PRODUCTS.filter(function (p) {
-    return ['assiette-lisiere', 'saladier-ligne-claire', 'tasse-bolee', 'serviettes-jour'].indexOf(p.handle) >= 0;
+    return ['assiette-lisiere', 'bols-ligne-claire', 'tasse-bolee', 'serviettes-jour'].indexOf(p.handle) >= 0;
   });
   root.innerHTML = picks.map(function (p) {
     return '<li><label><input type="checkbox" data-set="' + p.handle + '">' +

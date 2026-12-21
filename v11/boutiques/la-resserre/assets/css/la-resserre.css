@@ -211,6 +211,7 @@ em { font-style: normal; color: var(--vert); }
 .hero__chiffres dt { font: 500 clamp(1.7rem, 2.6vw, 2.3rem)/1 var(--titre); letter-spacing: -.03em; color: var(--vert); }
 .hero__chiffres dd { font: 400 .8rem/1.4 var(--mono); color: var(--gris-t); text-transform: uppercase; letter-spacing: .06em; max-width: 15ch; margin-top: 7px; }
 .hero__feuille { padding: 48px 8% 20px; }
+.hero__feuille [data-piece] { display: block; aspect-ratio: 4 / 5; }
 .hero__feuille .piece-svg { animation: entre-visuel 1s var(--ease) both; }
 @keyframes entre-visuel { from { opacity: 0; transform: translateY(14px) scale(.98); } }
 .hero__essai { display: grid; gap: 12px; padding: 16px 18px; border-top: 1px solid var(--filet-2); background: var(--craie); }

@@ -209,7 +209,7 @@ a.logo:hover svg { transform: rotate(90deg); }
 .hero { padding-block: clamp(28px, 4.5vw, 64px) clamp(44px, 6vw, 84px); }
 .hero__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 3.5vw, 56px); align-items: center; }
 .hero__txt { display: grid; gap: 26px; justify-items: start; }
-.hero h1 { font-size: clamp(3.5rem, 7vw, 6.4rem); }
+.hero h1 { font-size: clamp(3.5rem, 7vw, 6.4rem); line-height: 1; }
 .hero h1 span { display: block; white-space: nowrap; }
 .hero h1 .souligne { width: fit-content; padding-bottom: .06em; background: linear-gradient(var(--minium), var(--minium)) 0 100% / 100% .11em no-repeat; }
 .hero__chapo { max-width: 46ch; font-size: 1.19rem; color: var(--encre-2); }
@@ -760,6 +760,8 @@ body.a-barre { padding-bottom: 84px; }
 @media (max-width:400px){
   .pas__un,.pas__vue{min-width:0}
   .pas{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:359px){
   h1,h2,h3,.display{overflow-wrap:break-word;hyphens:auto}
 }
 

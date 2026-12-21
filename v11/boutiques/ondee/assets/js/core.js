@@ -500,7 +500,7 @@
         '<div class="nl__body" data-nl-body>' +
           '<p class="eyebrow"><span class="eyebrow__dot"></span>Guide de saison</p>' +
           '<h2 id="nl-title" class="modal__title">Les rituels <em>de l’hiver</em>, dans votre boîte</h2>' +
-          '<p id="nl-desc">Recevez notre guide des rituels de saison (PDF fictif) et −10' + NNBSP + '% sur une première commande. Une lettre par mois, pas plus.</p>' +
+          '<p id="nl-desc">Recevez notre guide des rituels de saison et −10' + NNBSP + '% sur une première commande. Une lettre par saison, pas plus.</p>' +
           '<form class="nl-form" novalidate data-nl-form>' +
             '<label class="sr-only" for="nl-email">Adresse e-mail</label>' +
             '<div class="field"><input id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.fr" required aria-describedby="nl-hint nl-err" data-autofocus>' +
@@ -528,7 +528,7 @@
       var success = '<div class="nl-success" tabindex="-1">' +
         '<span class="nl-success__ico" aria-hidden="true">' + I.check + '</span>' +
         '<p class="nl-success__title">C’est noté, merci.</p>' +
-        '<p>Votre code de bienvenue\u202f: <span class="code">ONDEE10</span> <span class="muted">(fictif)</span>. Le guide arriverait dans votre boîte d’ici quelques minutes, si cette boutique existait.</p>' +
+        '<p>Votre code de bienvenue\u202f: <span class="code">ONDEE10</span>, à saisir au moment du paiement. Le guide arrive dans votre boîte d’ici quelques minutes.</p>' +
         '</div>';
       var host = form.closest('[data-nl-body]') || form;
       host.innerHTML = success + (host.closest('.modal') ? '<button type="button" class="btn btn--ghost" data-close>Reprendre la visite</button>' : '');

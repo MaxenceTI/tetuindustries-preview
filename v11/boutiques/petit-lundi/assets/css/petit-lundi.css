@@ -245,7 +245,7 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
 .carte__txt { display: flex; align-items: start; justify-content: space-between; gap: 10px; padding-top: 4px; }
 .carte__genre { font: 500 .7rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--encre-2); }
 .carte__nom { font-size: 1.3rem; }
-.carte__nom a { text-decoration: none; }
+.carte__nom a { display: inline-block; padding-block: 2px; margin-block: -2px; text-decoration: none; }
 .carte__nom a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .carte__prix { font: 600 1.12rem/1.2 var(--rond); white-space: nowrap; padding-top: 14px; }
 .carte__couleurs { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; margin-left: -5px; }
@@ -346,7 +346,7 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
 .pied__col a { display: inline-flex; align-items: center; min-height: 38px; text-decoration: none; font: 500 1rem var(--rond); }
 .pied__col a:hover { text-decoration: underline; text-decoration-color: var(--moutarde); text-decoration-thickness: 2px; }
 .pied__bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 30px; padding-top: 22px; border-top: 1.5px solid rgba(255, 252, 243, .26); font-size: .9rem; color: #C9CDE0; }
-.pied__concept a { color: var(--carte); }
+.pied__concept a { display: inline-block; padding-block: 4px; margin-block: -4px; color: var(--carte); }
 
 /* =========================================================================
    CATALOGUE
@@ -364,7 +364,7 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
 .enfant { background: var(--moutarde); border: 2px solid var(--encre); border-radius: 24px; padding: 18px 18px 20px; display: grid; gap: 12px; }
 .enfant h2 { font-size: 1.3rem; letter-spacing: -.02em; }
 .enfant__txt { font-size: .93rem; line-height: 1.4; }
-.enfant__form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.enfant__form { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
 .enfant__form .champ--nom, .enfant__form .btn, .enfant__form .champ__err { grid-column: 1 / -1; }
 .enfant__qui { display: flex; flex-wrap: wrap; gap: 6px; }
 .enfant__fiche { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; padding: 12px 14px; background: var(--carte); border: 2px solid var(--encre); border-radius: 16px; }

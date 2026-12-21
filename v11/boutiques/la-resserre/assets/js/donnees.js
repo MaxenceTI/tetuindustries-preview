@@ -48,19 +48,19 @@ window.LR = (function () {
      dim en centimètres, poids en kilos : le transport se calcule à partir de là. */
   var LOTS = [
     {
-      id: 'fauteuil-cognac', lot: '114', nom: 'Fauteuil crapaud, velours cognac', type: 'fauteuil',
-      piece: 'salon', epoque: '1930', prix: 340, etat: 'bon', statut: 'libre', neuf: true,
+      id: 'fauteuil-cognac', lot: '114', nom: 'Fauteuil à accoudoirs, velours cognac', type: 'fauteuil',
+      piece: 'salon', epoque: '1960', prix: 340, etat: 'bon', statut: 'libre', neuf: true,
       dim: { l: 72, p: 80, h: 76 }, assise: 42, poids: 19,
-      accroche: 'Un crapaud bas et large, regarni, dans un velours de coton cognac.',
+      accroche: 'Un fauteuil bas à accoudoirs de bois, regarni dans un velours de coton cognac.',
       provenance: 'Vide-maison à Langon, Gironde',
-      histoire: 'Il dormait sous une housse dans une chambre fermée depuis quinze ans. La carcasse en hêtre était saine, les ressorts tenaient encore : seule la garniture avait vécu.',
+      histoire: 'Il dormait sous une housse dans une chambre fermée depuis quinze ans. La structure en hêtre était saine, les ressorts tenaient encore : seule la garniture avait vécu.',
       histoire2: 'Nous avons fait refaire les sangles et la couverture chez un tapissier de la rive droite, en gardant le crin d’origine. Le velours est neuf, la forme n’a pas bougé.',
       repare: ['Sangles et ressorts repris, crin d’origine conservé', 'Velours de coton neuf, teinte cognac', 'Pieds décapés puis cirés à la cire d’abeille'],
       defauts: [
-        { d: 'usure', ou: 'Accoudoir droit, sur le haut', txt: 'Le velours est légèrement lustré sur dix centimètres, là où se posait la main. Cela ne file pas, et cela ne se verra plus dans six mois d’usage.' },
+        { d: 'usure', ou: 'Accoudoir droit, sur le dessus', txt: 'Le vernis est usé sur dix centimètres, là où se posait la main. Nous l’avons ciré, pas reverni : la patine reste.' },
         { d: 'rayure', ou: 'Pied arrière gauche', txt: 'Deux entailles nettes dans le bois, laissées par un aspirateur. Cirées, pas rebouchées : nous préférons qu’elles se voient.' }
       ],
-      note: 'Assise basse, 42 cm. On s’y enfonce, c’est le principe.'
+      note: 'Assise basse, 42 cm, dossier légèrement incliné.'
     },
     {
       id: 'buffet-compas', lot: '108', nom: 'Buffet deux portes, pieds compas', type: 'buffet',
@@ -276,6 +276,8 @@ window.LR = (function () {
     if (suivant) { ecart = (4 - j + 7) % 7; if (ecart === 0) ecart = 7; }
     else { ecart = -((j - 4 + 7) % 7); if (ecart === 0) ecart = -7; }
     d.setDate(d.getDate() + ecart);
+    // pas de déballage les soirs de réveillon (24 et 31 décembre) : on passe au jeudi d'après, ou d'avant
+    while (d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 31)) d.setDate(d.getDate() + (suivant ? 7 : -7));
     return d;
   }
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];

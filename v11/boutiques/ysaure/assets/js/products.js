@@ -1,4 +1,4 @@
-/* Ysaure, catalogue (équivalent products.json, chargé en <script> pour fonctionner aussi en file://) */
+/* Ysaure, catalogue (chargé en <script> pour fonctionner aussi en file://) */
 window.YSAURE_DATA = (function () {
   var IMG = 'assets/img/';
   var SHARED_ACC = {
@@ -15,10 +15,10 @@ window.YSAURE_DATA = (function () {
       img: { base: 'p-sillon', w: [800, 864], ratio: [864, 1152], alt: 'Jonc Sillon en or jaune martelé, posé sur un bloc de pierre calcaire' },
       hover: '52% 46%',
       gallery: [
-        { kind: 'packshot', label: 'Packshot' },
+        { kind: 'packshot', label: 'Vue de face' },
         { kind: 'macro', pos: '52% 45%', zoom: 2.2, label: 'Détail du martelage' },
-        { kind: 'flat', src: 'flatlay', pos: '19% 33%', zoom: 2.4, label: 'Composition atelier' },
-        { kind: 'scale', mm: 3, label: 'Échelle' }
+        { kind: 'flat', src: 'flatlay', pos: '19% 33%', zoom: 2.4, label: 'Mise en scène' },
+        { kind: 'scale', mm: 3, label: 'Dimensions' }
       ],
       options: [
         { name: 'Métal', key: 'metal', type: 'metal', values: ['Or jaune', 'Or rose', 'Or blanc'] },
@@ -40,10 +40,10 @@ window.YSAURE_DATA = (function () {
       img: { base: 'p-creoles', w: [800, 864], ratio: [864, 1152], alt: 'Paire de créoles Lune en or jaune satiné sur une pierre calcaire, lumière rasante' },
       hover: '42% 40%',
       gallery: [
-        { kind: 'packshot', label: 'Packshot' },
+        { kind: 'packshot', label: 'Vue de face' },
         { kind: 'macro', pos: '40% 32%', zoom: 2.2, label: 'Fermoir à charnière' },
         { kind: 'flat', src: 'hero', pos: '69% 3%', zoom: 3.4, label: 'Portées' },
-        { kind: 'scale', mm: 20, label: 'Échelle' }
+        { kind: 'scale', mm: 20, label: 'Dimensions' }
       ],
       options: [
         { name: 'Diamètre', key: 'diametre', type: 'pill', values: ['14 mm', '20 mm'], prices: { '14 mm': 54000, '20 mm': 62000 } },
@@ -65,10 +65,10 @@ window.YSAURE_DATA = (function () {
       img: { base: 'p-collier', w: [800, 864], ratio: [864, 1152], alt: 'Collier Fil d’or, fine maille forçat en or jaune posée sur un galet clair' },
       hover: '62% 54%',
       gallery: [
-        { kind: 'packshot', label: 'Packshot' },
+        { kind: 'packshot', label: 'Vue de face' },
         { kind: 'macro', pos: '60% 50%', zoom: 2.6, label: 'Maille forçat' },
         { kind: 'flat', src: 'hero', pos: '82% 60%', zoom: 2.4, label: 'Porté' },
-        { kind: 'scale', mm: 0.9, label: 'Échelle' }
+        { kind: 'scale', mm: 0.9, label: 'Dimensions' }
       ],
       options: [
         { name: 'Longueur', key: 'longueur', type: 'pill', values: ['40 cm', '45 cm'] },
@@ -89,10 +89,10 @@ window.YSAURE_DATA = (function () {
       img: { base: 'p-ecume', w: [800, 864], ratio: [864, 1152], alt: 'Bague Écume&#8239;: perle de Tahiti baroque gris-vert sur un anneau d’or fin, posée sur un cube de pierre' },
       hover: '50% 34%',
       gallery: [
-        { kind: 'packshot', label: 'Packshot' },
+        { kind: 'packshot', label: 'Vue de face' },
         { kind: 'macro', pos: '50% 32%', zoom: 2.4, label: 'Orient de la perle' },
-        { kind: 'flat', src: 'flatlay', pos: '20% 62%', zoom: 2.4, label: 'Composition atelier' },
-        { kind: 'scale', mm: 11, label: 'Échelle' }
+        { kind: 'flat', src: 'flatlay', pos: '20% 62%', zoom: 2.4, label: 'Mise en scène' },
+        { kind: 'scale', mm: 11, label: 'Dimensions' }
       ],
       options: [
         { name: 'Métal', key: 'metal', type: 'metal', values: ['Or jaune', 'Or blanc'] },
@@ -138,7 +138,7 @@ window.YSAURE_DATA = (function () {
       hover: '50% 50%',
       gallery: [
         { kind: 'image', src: 'p-bracelet', w: [360], ratio: [360, 480], label: 'La pièce', alt: 'Bracelet Maille fine en or jaune' },
-        { kind: 'flat', src: 'flatlay', pos: '76% 66%', zoom: 1.9, label: 'Composition atelier' }
+        { kind: 'flat', src: 'flatlay', pos: '76% 66%', zoom: 1.9, label: 'Mise en scène' }
       ],
       options: [
         { name: 'Longueur', key: 'longueur', type: 'pill', values: ['16 cm', '18 cm'] },

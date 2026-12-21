@@ -1,4 +1,4 @@
-/* CRAN/ · catalogue (équivalent products.json, chargé en <script> pour fonctionner aussi en file://).
+/* CRAN/ · catalogue (chargé en <script> pour fonctionner aussi en file://).
    Prix en centimes. Le stock est une valeur FIXE par taille : il ne baisse que lorsque
    l'utilisateur ajoute au panier (aucun décompte automatique). */
 window.CRAN = window.CRAN || {};

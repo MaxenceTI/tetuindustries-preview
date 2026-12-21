@@ -44,11 +44,11 @@ window.PL = (function () {
 
   /* ---------- Âges : âge médian en mois et stature habituelle à cet âge ---------- */
   var AGES = [
-    { id: '0-3m',   nom: '0 à 3 mois',   mois: 2,   stature: 57 },
-    { id: '3-6m',   nom: '3 à 6 mois',   mois: 5,   stature: 64 },
-    { id: '6-12m',  nom: '6 à 12 mois',  mois: 9,   stature: 71 },
-    { id: '12-18m', nom: '12 à 18 mois', mois: 15,  stature: 78 },
-    { id: '18-24m', nom: '18 à 24 mois', mois: 21,  stature: 84 },
+    { id: '0-3m',   nom: '0-3 mois',   mois: 2,   stature: 57 },
+    { id: '3-6m',   nom: '3-6 mois',   mois: 5,   stature: 64 },
+    { id: '6-12m',  nom: '6-12 mois',  mois: 9,   stature: 71 },
+    { id: '12-18m', nom: '12-18 mois', mois: 15,  stature: 78 },
+    { id: '18-24m', nom: '18-24 mois', mois: 21,  stature: 84 },
     { id: '2a',  nom: '2 ans',  mois: 30,  stature: 91 },
     { id: '3a',  nom: '3 ans',  mois: 42,  stature: 99 },
     { id: '4a',  nom: '4 ans',  mois: 54,  stature: 106 },

@@ -119,7 +119,7 @@
     cart.lines.forEach(function (l) { if (l.key === key) line = l; });
     if (line) line.qty = Math.min(10, line.qty + qty); else cart.lines.push({ key: key, handle: handle, opts: opts, qty: qty, engraving: engraving || '' });
     saveCart(); renderCart(); bumpCount();
-    if (!silent) toastAdded(p, opts);
+    if (!silent) openDrawer('cart-drawer', $('.cart-btn'));
   }
   function setQty(key, q) {
     cart.lines.forEach(function (l) { if (l.key === key) l.qty = Math.max(1, Math.min(10, q)); });
@@ -304,9 +304,7 @@
     var d = e.target.closest('[data-demo]');
     if (d) { e.preventDefault(); demoModal('Page non incluse', '«&#8239;' + d.textContent.trim() + '&#8239;» ne fait pas partie des pages construites pour cette démonstration. Dans la boutique finale, ce lien mène à la page correspondante.', d); }
   });
-  doc.addEventListener('change', function (e) {
-    if (e.target.id === 'lang' && e.target.value !== 'fr') { toastPlain('Seule la version française est disponible pour l’instant.', true); e.target.value = 'fr'; }
-  });
+
 
   /* ---------- toasts ---------- */
   var toastsEl = $('#toasts');
@@ -322,10 +320,7 @@
     var b = $('button', t); if (b) b.addEventListener('click', function () { kill(); if (b.hasAttribute('data-view-cart')) openDrawer('cart-drawer', $('.cart-btn')); });
     while (toastsEl.children.length > 2) toastsEl.firstChild.remove();
   }
-  function toastAdded(p, opts) {
-    var o = optsText({ handle: p.handle, opts: opts });
-    pushToast('<div class="toast__img">' + lineThumb(p, { opts: opts }) + '</div><p class="toast__t"><strong>' + p.name + '</strong>ajouté au panier' + (o ? ' · ' + o : '') + '</p><button type="button" data-view-cart>Voir</button>');
-  }
+
   function toastPlain(msg, noCart) { pushToast('<p class="toast__t">' + msg + '</p>' + (noCart ? '<button type="button">OK</button>' : '<button type="button" data-view-cart>Panier</button>'), 'toast--plain'); }
 
   /* ---------- header : état au scroll, méga-menu, menu mobile ---------- */

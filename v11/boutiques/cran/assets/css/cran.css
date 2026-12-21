@@ -236,7 +236,7 @@ a.logo:hover b { color: var(--papier); }
 @keyframes cut { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; min-height: calc(100svh - var(--ticker-h) - var(--header-h) - var(--concept-h, 30px)); display: flex; flex-direction: column; overflow: clip; border-bottom: var(--rule); }
+.hero { position: relative; min-height: calc(100svh - var(--ticker-h) - var(--header-h)); display: flex; flex-direction: column; overflow: clip; border-bottom: var(--rule); }
 .hero__media { position: absolute; inset: 0; z-index: 0; }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
 .hero__media::after {
@@ -809,24 +809,6 @@ a.logo:hover b { color: var(--papier); }
 }
 
 
-/* Bandeau maquette, discret, non sticky */
-:root { --concept-h: 30px; }
-.concept-banner {
-  margin: 0;
-  padding: 7px 16px;
-  min-height: var(--concept-h);
-  box-sizing: border-box;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  background: var(--papier, #F2F2EE);
-  color: var(--noir, #0A0A0A);
-  border-bottom: 2px solid var(--noir, #0A0A0A);
-  text-align: center;
-}
-.concept-banner a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .countdown-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; }
 .countdown__note { max-width: 100%; color: var(--papier, #F2F2EE); line-height: 1.35; white-space: normal; }
 
@@ -871,9 +853,6 @@ a.logo:hover b { color: var(--papier); }
 /* ===== v10-lot1 : correctifs d'audit (11/12/2026) ===== */
 *,*::before,*::after{font-variant-ligatures:none!important;font-variant-numeric:tabular-nums lining-nums!important}
 
-/* v11b (12/12) : bandeau « maquette » retiré du haut de page. La mention reste en pied de page et dans les pages légales. */
-:root { --concept-h: 0px; }
-.concept-banner { display: none !important; }
 /* ====== Un nom de produit ne sort plus de sa carte ====== */
 @media (max-width:460px){
   .card__name,.card__name a{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}

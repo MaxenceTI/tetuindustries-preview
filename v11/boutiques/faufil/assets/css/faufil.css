@@ -350,9 +350,7 @@ h3 { font: 500 1.14rem/1.2 var(--texte); letter-spacing: -.01em; }
 .table tr.est-choisi { background: var(--ruban-2); }
 
 /* =========================== BIBLIOTHÈQUE =========================== */
-.demo-note { padding: 12px 16px; background: var(--ruban-2); border: 1px dashed var(--encre); font-size: .92rem; max-width: 86ch; }
-.demo-note .mono { color: var(--encre); margin-right: 8px; }
-.demo-note .lien { min-height: 44px; margin-left: 6px; }
+.biblio__raz { min-height: 44px; color: var(--encre-2); }
 .biblio { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(22px, 3.4vw, 52px); align-items: start; padding-bottom: var(--bloc); }
 .biblio__cote .lien { justify-self: start; }
 .biblio__cote { display: grid; gap: 12px; position: sticky; top: calc(var(--entete-h) + 20px); }

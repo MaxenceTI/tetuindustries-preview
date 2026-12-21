@@ -11,13 +11,10 @@
     if (svg) {
       var cfg = P.composition('faubourg');
       var teintes = $('#hero-teintes'), guidons = $('#hero-guidons'), prix = $('#hero-prix'), suite = $('#hero-suite');
-      teintes.innerHTML = P.COULEURS.map(function (c) {
-        return '<label class="teinte" title="' + c.nom + '"><input type="radio" name="hero-c" value="' + c.id + '"' + (c.id === cfg.c ? ' checked' : '') + '>'
-          + '<span style="--t:' + c.hex + '"></span><span class="sr">' + c.nom + '</span></label>';
-      }).join('');
-      guidons.innerHTML = P.GUIDONS.map(function (g) {
-        return '<label><input type="radio" name="hero-g" value="' + g.id + '"' + (g.id === cfg.g ? ' checked' : '') + '><span>' + g.nom + '</span></label>';
-      }).join('');
+      // pastilles et guidons sont écrits dans la page (pas de saut au chargement) ; on suit l'état coché, que le navigateur peut restaurer
+      var c0 = $('input:checked', teintes), g0 = $('input:checked', guidons);
+      if (c0) cfg.c = c0.value;
+      if (g0) cfg.g = g0.value;
       var rendre = function (nouveau) {
         P.dessiner(svg, cfg, { nouveau: nouveau || [] });
         svg.setAttribute('aria-label', P.decrire(cfg));
@@ -99,7 +96,7 @@
           + '<h3 tabindex="-1">C’est noté, ' + P.esc(prenom) + '.</h3>'
           + '<p>Un ' + P.esc(m.nom) + (taille ? ' en taille ' + taille : '') + ' vous attendra, réglé à votre hauteur de selle. Comptez une demi-heure, tour du quartier compris.</p>'
           + '<dl><div><dt>Quand</dt><dd>' + P.esc(selJ.value) + ', ' + P.esc(heure) + '</dd></div>'
-          + '<div><dt>Où</dt><dd>Atelier Pignon, 31 rue du Vélodrome, Roubaix</dd></div>'
+          + '<div><dt>Où</dt><dd>Atelier Pignon, Roubaix</dd></div>'
           + '<div><dt>À apporter</dt><dd>Les chaussures avec lesquelles vous roulez</dd></div></dl>'
           + '<button type="button" class="btn btn--trait btn--petit" id="essai-autre">Choisir un autre créneau</button>';
         form.hidden = true; boite.hidden = false;

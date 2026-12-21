@@ -64,7 +64,7 @@
       liste = SC.jours(e.b, quand);
       if (!liste.some(function (j) { return j.cle === e.jour && j.etat === 'ok'; })) { e.jour = ''; e.m = 0; liste.some(function (j) { if (j.etat === 'ok') { e.jour = j.cle; return true; } return false; }); }
       zJours.innerHTML = liste.map(function (j) {
-        var d = j.date, txt = { ferme: 'Fermé', tot: 'Trop tôt', complet: 'Complet', ok: j.libres + (j.libres > 1 ? ' créneaux' : ' créneau') }[j.etat];
+        var d = j.date, txt = { ferie: 'Férié', ferme: 'Fermé', tot: 'Trop tôt', complet: 'Complet', ok: j.libres + (j.libres > 1 ? ' créneaux' : ' créneau') }[j.etat];
         return '<label class="choix choix--jour"><input type="radio" name="jour" value="' + j.cle + '"' + (j.cle === e.jour ? ' checked' : '') + (j.etat !== 'ok' ? ' disabled' : '') + '>'
           + '<span class="choix__in"><span class="mono">' + SC.JOURS_C[d.getDay()] + '</span><b>' + d.getDate() + '</b><span class="mono">' + SC.MOIS_C[d.getMonth()] + '</span><small>' + txt + '</small></span></label>';
       }).join('');
@@ -98,7 +98,7 @@
       if (msg === 'manque') h += '<p class="recap__msg recap__msg--err" role="alert">Il manque l’heure de retrait : choisissez un créneau libre à l’étape 4.</p>';
       if (msg === 'ok') h += '<div class="recap__msg" role="status"><b>Retrait confirmé.</b> Votre plateau sera prêt ' + esc(SC.jourLong(d)) + ' à ' + SC.heure(e.m) + ' ' + esc(b.aux) + ', et vous recevez un rappel la veille.</div>';
       zRecap.innerHTML = h;
-      zBarre.innerHTML = '<p><span class="mono">' + e.n + ' pers. · ' + (e.m ? SC.heure(e.m) : 'heure à choisir') + '</span><b>' + SC.euros(t) + '</b></p><a class="btn btn--petit" href="#recap">Voir le bon</a>';
+      zBarre.innerHTML = '<p><span class="mono">' + e.n + ' pers. · ' + (e.m ? SC.heure(e.m) : 'heure à choisir') + '</span><b>' + SC.euros(t) + '</b></p>' + (e.m ? '<a class="btn btn--petit" href="#recap">Voir le bon</a>' : '<a class="btn btn--petit" href="#e4">Choisir l’heure</a>');
     }
     function tout() { peindrePlateau(); peindreRecap(); }
 

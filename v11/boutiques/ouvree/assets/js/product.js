@@ -3,7 +3,7 @@
   'use strict';
   var O = w.Ouvree;
   var params = new URLSearchParams(w.location.search);
-  var p = O.byHandle(params.get('p') || 'saladier-ligne-claire');
+  var p = O.byHandle(params.get('p') || 'bols-ligne-claire');
   var root = d.getElementById('pdp');
   if (!root) return;
   if (!p) {

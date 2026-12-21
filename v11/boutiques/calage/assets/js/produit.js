@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<div class="paliers" style="--n:' + m.paliers.length + '" role="group" aria-labelledby="l-prix" data-paliers></div></div>' +
     '<div class="bloc"><label class="legende" for="qte">Quantité</label>' +
     '<div class="achat__q">' + B.qteHtml(f, qte, { grand: true, id: 'qte', nom: m.court }) + '<p data-colis></p></div></div>' +
-    '<dl class="achat__tot" aria-live="polite"><div><dt>Prix unitaire</dt><dd data-unit></dd></div><div><dt>Total</dt><dd data-total></dd></div></dl>' +
+    '<dl class="achat__tot" aria-live="polite"><div><dt>Prix unitaire</dt><dd data-unit></dd></div><div><dt>Total, TVA incluse</dt><dd data-total></dd></div></dl>' +
     '<div data-pouce aria-live="polite"></div>' +
     '<div class="achat__devis" data-devis-bloc hidden><p><b data-devis-t></b>À ce volume, le prix se discute : nous vous répondons sous une demi-journée ouvrée.</p><button type="button" class="btn btn--clair btn--petit" data-dev>Demander un devis</button></div>' +
     '<div class="achat__cta"><button type="button" class="btn btn--plein" data-ajouter></button>' +

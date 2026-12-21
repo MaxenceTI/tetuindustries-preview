@@ -85,7 +85,7 @@
       jauge(p, f.length);
       $('#o-' + actif + ' .mono').textContent = f.length + ' / ' + p.etapes.length + ' étapes';
     });
-    $('#raz').addEventListener('click', function () { FF.biblio.vider(); actif = null; peindreOnglets(); peindreDetail(); FF.dire('Bibliothèque de démonstration remise à zéro.'); });
+    $('#raz').addEventListener('click', function () { FF.biblio.vider(); actif = null; peindreOnglets(); peindreDetail(); FF.dire('Bibliothèque remise à zéro.'); });
     document.addEventListener('ff:biblio', function () { peindreOnglets(); peindreDetail(); });
     actif = q.get('p');
     peindreOnglets(); peindreDetail();

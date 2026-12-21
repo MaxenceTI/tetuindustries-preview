@@ -1,4 +1,4 @@
-/* Gazouille, catalogue (équivalent products.json, chargé en <script> pour fonctionner aussi en file://).
+/* Gazouille, catalogue (chargé en <script> pour fonctionner aussi en file://).
    Prix en centimes. Le rendu se fait côté client avec un seul template, comme un section Liquid. */
 (function () {
   'use strict';

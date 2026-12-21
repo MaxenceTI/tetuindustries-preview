@@ -37,20 +37,12 @@
     storeSet(cart);
     bump();
     renderCart();
-    toast(O.byHandle(handle).name + ' a rejoint votre panier.');
+    openOverlay($('#cart-drawer'));
   }
   function setQty(key, qty) {
     if (qty <= 0) cart = cart.filter(function (i) { return i.key !== key; });
     else cart.forEach(function (i) { if (i.key === key) i.qty = qty; });
     storeSet(cart); bump(); renderCart();
-  }
-
-  function toast(msg) {
-    var wrap = $('.toast-wrap');
-    if (!wrap) { wrap = d.createElement('div'); wrap.className = 'toast-wrap'; wrap.setAttribute('role', 'status'); wrap.setAttribute('aria-live', 'polite'); d.body.appendChild(wrap); }
-    var t = d.createElement('div'); t.className = 'toast'; t.textContent = msg;
-    wrap.appendChild(t);
-    setTimeout(function () { t.remove(); }, 3500);
   }
 
   function lineHTML(i) {
@@ -83,6 +75,7 @@
     $$('[data-cart-fee]').forEach(function (el) { el.textContent = !cart.length ? 'à calculer' : (ship ? O.money(ship) : 'offerte'); });
     $$('[data-cart-total]').forEach(function (el) { el.textContent = O.money(sub + ship); });
     $$('[data-checkout]').forEach(function (el) { el.disabled = !cart.length; el.setAttribute('aria-disabled', cart.length ? 'false' : 'true'); });
+    $$('.cart-summary').forEach(function (el) { el.hidden = !cart.length; });
   }
 
   d.addEventListener('click', function (e) {
@@ -263,7 +256,7 @@
       });
       if (!hits.length) { out.innerHTML = '<p>Aucun résultat pour « ' + O.esc(input.value) + ' ».</p>'; return; }
       out.innerHTML = '<ul>' + hits.map(function (p) {
-        return '<li><a href="produit.html?p=' + p.handle + '">' + O.esc(p.name) + ' · ' + O.money(p.price) + '</a></li>';
+        return '<li><a href="produit.html?p=' + p.handle + '">' + O.picture(p.img, { w: 480, sizes: '56px', alt: '' }) + '<span>' + O.esc(p.name) + ' · ' + O.money(p.price) + '</span></a></li>';
       }).join('') + '</ul>';
     }
     input.addEventListener('input', run);
@@ -279,6 +272,5 @@
   O.renderCart = renderCart;
   O.openOverlay = openOverlay;
   O.closeOverlay = closeOverlay;
-  O.toast = toast;
   O.reduceMotion = reduce;
 })(window, document);

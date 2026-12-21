@@ -221,19 +221,20 @@ window.NV = (function () {
   function plus(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return jour(x); }
   function ecart(a, b) { return Math.round((jour(b).getTime() - jour(a).getTime()) / 86400000); }
   function duree(a, b) { return ecart(a, b) + 1; }
-  function dateCourte(d) { return JOURS_C[d.getDay()] + ' ' + d.getDate() + ESP + MOIS_C[d.getMonth()]; }
-  function dateLongue(d) { return JOURS[d.getDay()] + ' ' + d.getDate() + ESP + MOIS[d.getMonth()]; }
+  function num(d) { return d.getDate() === 1 ? '1er' : String(d.getDate()); }
+  function dateCourte(d) { return JOURS_C[d.getDay()] + ' ' + num(d) + ESP + MOIS_C[d.getMonth()]; }
+  function dateLongue(d) { return JOURS[d.getDay()] + ' ' + num(d) + ESP + MOIS[d.getMonth()]; }
   function plage(a, b) {
     var an = a.getFullYear() !== aujourdhui().getFullYear() ? ' ' + a.getFullYear() : '';
     var bn = b.getFullYear() !== aujourdhui().getFullYear() ? ' ' + b.getFullYear() : '';
-    if (ecart(a, b) === 0) return 'le ' + a.getDate() + ESP + MOIS[a.getMonth()] + bn;
-    if (a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()) return 'du ' + a.getDate() + ' au ' + b.getDate() + ESP + MOIS[b.getMonth()] + bn;
-    return 'du ' + a.getDate() + ESP + MOIS[a.getMonth()] + an + ' au ' + b.getDate() + ESP + MOIS[b.getMonth()] + bn;
+    if (ecart(a, b) === 0) return 'le ' + num(a) + ESP + MOIS[a.getMonth()] + bn;
+    if (a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()) return 'du ' + num(a) + ' au ' + num(b) + ESP + MOIS[b.getMonth()] + bn;
+    return 'du ' + num(a) + ESP + MOIS[a.getMonth()] + an + ' au ' + num(b) + ESP + MOIS[b.getMonth()] + bn;
   }
   function plageCourte(a, b) {
-    if (ecart(a, b) === 0) return a.getDate() + ESP + MOIS_C[a.getMonth()];
-    if (a.getMonth() === b.getMonth()) return 'du ' + a.getDate() + ' au ' + b.getDate() + ESP + MOIS_C[b.getMonth()];
-    return 'du ' + a.getDate() + ESP + MOIS_C[a.getMonth()] + ' au ' + b.getDate() + ESP + MOIS_C[b.getMonth()];
+    if (ecart(a, b) === 0) return num(a) + ESP + MOIS_C[a.getMonth()];
+    if (a.getMonth() === b.getMonth()) return 'du ' + num(a) + ' au ' + num(b) + ESP + MOIS_C[b.getMonth()];
+    return 'du ' + num(a) + ESP + MOIS_C[a.getMonth()] + ' au ' + num(b) + ESP + MOIS_C[b.getMonth()];
   }
   function jours(txt) { return txt + (txt === 1 ? ' jour' : ' jours'); }
 
@@ -393,7 +394,7 @@ window.NV = (function () {
     MOIS: MOIS, JOURS_C: JOURS_C,
     art: art, de: de, famille: famille, euros: euros, liste: liste,
     jour: jour, aujourdhui: aujourdhui, iso: iso, deIso: deIso, plus: plus, ecart: ecart, duree: duree,
-    dateCourte: dateCourte, dateLongue: dateLongue, plage: plage, plageCourte: plageCourte, jours: jours,
+    num: num, dateCourte: dateCourte, dateLongue: dateLongue, plage: plage, plageCourte: plageCourte, jours: jours,
     raccourcis: raccourcis, sejourParDefaut: sejourParDefaut,
     coef: coef, palier: palier, prix: prix, prixArt: prixArt, plein: plein,
     reste: reste, dispo: dispo, trou: trou, prochaine: prochaine,

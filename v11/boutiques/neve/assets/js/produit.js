@@ -100,7 +100,7 @@
     var qui = NV.groupe().length ? 0 : -1;
     if (NV.panier.a(a.id, qui)) { NV.panier.taille(a.id, qui, tailleChoisie); NV.dire('Déjà dans la réservation, taille mise à jour.'); return; }
     NV.panier.ajouter(a.id, tailleChoisie, qui);
-    NV.dire(a.nom + ' ajouté à la réservation de ' + NV.nomDe(qui) + '.');
+    NV.panier.ouvrir();
   });
 
   /* ---------- Souvent pris ensemble ---------- */

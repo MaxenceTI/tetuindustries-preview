@@ -337,9 +337,7 @@ table { border-collapse: collapse; }
 .footer__bottom { border-top: 1px solid rgba(244,240,232,.16); display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; padding-block: 24px; font-size: 13px; color: var(--on-night-2); }
 .footer__bottom a { color: var(--on-night); text-decoration: underline; text-underline-offset: 3px; }
 .footer__demo { color: var(--on-night); }
-.lang { display: inline-flex; align-items: center; gap: 10px; }
-.lang select { background: transparent; border: 1px solid rgba(244,240,232,.3); color: var(--on-night); padding: 8px 30px 8px 12px; font-size: 13px; appearance: none; border-radius: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M.5.5l4 4 4-4' fill='none' stroke='%23F4F0E8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; min-height: 40px; }
-.lang select option { color: var(--ink); background: var(--ivory); }
+
 .footer__mark { font-family: var(--serif); font-weight: 400; font-size: 23.2vw; line-height: .78; letter-spacing: 0; text-transform: uppercase; color: var(--night-2); text-align: center; margin: 0 calc(var(--margin) * -1); white-space: nowrap; user-select: none; padding-top: 2vw; margin-bottom: -.06em; }
 
 /* ---------- Tiroirs (panier, filtres, guide, retours) ---------- */
@@ -430,8 +428,6 @@ table { border-collapse: collapse; }
 .toasts { position: fixed; right: var(--margin); bottom: 24px; z-index: 120; display: grid; gap: 10px; justify-items: end; pointer-events: none; }
 .toast { background: var(--ink); color: var(--ivory); display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 10px 14px 10px 10px; width: min(380px, calc(100vw - 40px)); pointer-events: auto; clip-path: inset(100% 0 0 0); transition: clip-path 800ms var(--ease); }
 .toast.is-in { clip-path: inset(0); }
-.toast__img { width: 44px; aspect-ratio: 3/4; object-fit: cover; background: var(--night-2); overflow: hidden; }
-.toast__img img { width: 100%; height: 100%; object-fit: cover; }
 .toast__t { font-size: 13.5px; line-height: 1.35; }
 .toast__t strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 17px; }
 .toast button { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; padding-inline: 6px; color: var(--ivory); }
@@ -1217,7 +1213,7 @@ table { border-collapse: collapse; }
 /* Bandeau maquette, discret */
 
 /* ---------- Pages de contenu ---------- */
-.page-doc { padding: 72px 0 128px; }
+.page-doc { padding-block: 72px 128px; }
 .page-doc .label { margin-bottom: 16px; }
 .page-doc .h1 { max-width: 16ch; }
 .page-doc > .lead, .page-doc .page-lead { max-width: 46ch; margin: 24px 0 48px; }
@@ -1228,7 +1224,7 @@ table { border-collapse: collapse; }
 .page-doc .size-table { width: 100%; max-width: 36rem; border-collapse: collapse; margin: 16px 0 32px; }
 .page-doc .size-table th, .page-doc .size-table td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
 .faq-page details { border-bottom: 1px solid var(--rule); }
-.faq-page summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-family: var(--serif); font-size: 1.35rem; }
+.faq-page summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-family: var(--sans); font-size: 1.2rem; font-weight: 500; }
 .faq-page summary::-webkit-details-marker { display: none; }
 .faq-page summary::after { content: "+"; color: var(--gold); }
 .faq-page details[open] summary::after { content: "−"; }
@@ -1244,6 +1240,6 @@ table { border-collapse: collapse; }
 *,*::before,*::after{font-variant-ligatures:none!important;font-variant-numeric:tabular-nums lining-nums!important}
 
 /* ====== Jusqu'a 320 px ====== */
-@media (max-width:400px){
+@media (max-width:359px){
   h1,h2,h3,.h1,.h2,.h3{overflow-wrap:break-word;hyphens:auto}
 }

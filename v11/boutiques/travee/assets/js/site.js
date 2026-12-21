@@ -230,6 +230,10 @@
       menu.addEventListener('click', function (e) {
         if (e.target.closest('a')) { bMenu.setAttribute('aria-expanded', 'false'); menu.classList.remove('est-ouvert'); }
       });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || !menu.classList.contains('est-ouvert')) return;
+        bMenu.click(); bMenu.focus();
+      });
     }
 
     document.addEventListener('click', function (e) {

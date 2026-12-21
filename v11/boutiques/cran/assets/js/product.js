@@ -75,8 +75,7 @@
   var unit = p.units ? ' <span class="meta">· soit ' + C.price(Math.round(p.price / p.units)) + ' ' + p.unitLabel + '</span>' : '';
   var colors = p.colors.length > 1
     ? '<div><p class="opt-head"><span>COULEUR' + C.NNBSP + ': <b id="color-val">' + state.color + '</b></span><span class="meta">PHOTO' + C.NNBSP + ': ' + (p.photoColor || '-') + '</span></p><div class="colors" role="radiogroup" aria-label="Couleur">' +
-      p.colors.map(function (c, i) { return '<button type="button" class="size" role="radio" aria-checked="' + (i === 0) + '" data-color="' + c + '"' + (i ? ' tabindex="-1"' : '') + '>' + c + '</button>'; }).join('') + '</div>' +
-      '<p class="meta" style="margin-top:8px">La couleur ne change pas la photo, toutes les vues montrent le coloris ' + (p.photoColor || '').toLowerCase() + '.</p></div>'
+      p.colors.map(function (c, i) { return '<button type="button" class="size" role="radio" aria-checked="' + (i === 0) + '" data-color="' + c + '"' + (i ? ' tabindex="-1"' : '') + '>' + c + '</button>'; }).join('') + '</div>' + '</div>'
     : '<div><p class="opt-head"><span>COULEUR' + C.NNBSP + ': <b>' + p.colors[0] + '</b></span><span class="meta">COLORIS UNIQUE</span></p></div>';
   var sizesHTML = p.sizes.length === 1 && p.sizes[0] === 'TU'
     ? '<div><p class="opt-head"><span>TAILLE' + C.NNBSP + ': <b>UNIQUE</b></span><button type="button" class="link-u meta" data-guide>GUIDE DES TAILLES</button></p><p class="stock-line" id="stock-line"></p></div>'

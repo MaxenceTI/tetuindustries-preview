@@ -346,8 +346,8 @@
     var p = C.byHandle(h);
     var added = Cart.add(h, size, color || p.colors[0], qty || 1);
     if (!added) { C.toast('ÉPUISÉ', p.name + ' · ' + size); return 0; }
-    var label = p.name + (size !== 'TU' ? ' / ' + size : '') + (added < (qty || 1) ? ' (×' + added + ', STOCK MAX)' : (qty > 1 ? ' ×' + added : ''));
-    C.toast('AJOUTÉ', label, { label: 'VOIR', fn: function () { C.openCart(opener); } });
+    if (added < (qty || 1)) C.toast('STOCK MAX', p.name + ' ×' + added);
+    C.openCart(opener);
     return added;
   };
 

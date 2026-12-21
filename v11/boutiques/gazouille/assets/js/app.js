@@ -296,7 +296,7 @@
     var once = cart.items.filter(function (l) { var p = GZ.get(l.handle); return p && p.subscription && l.mode === 'once'; })[0];
     if (once) {
       var p = GZ.get(once.handle), u = unitPrice(p, once.pack, 'once');
-      var save = Math.round(u.price * GZ.subDiscount) * once.qty;
+      var save = (u.price - Math.round(u.price * (1 - GZ.subDiscount))) * once.qty;
       return '<div class="upsell upsell--sub"><div class="upsell__ico" aria-hidden="true">' + icon('repeat') + '</div><div><p class="upsell__title">Passe en abonnement et économise ' + moneyFixed(save) + '</p>' +
         '<p class="upsell__text">' + esc(p.name) + ' · ' + esc(u.pack.label) + ', livré toutes les 4 semaines. Sans engagement.</p></div>' +
         '<button type="button" class="btn btn--sm" data-tosub="' + esc(once.key) + '">Je passe</button></div>';
@@ -335,9 +335,10 @@
     } else {
       body.innerHTML = '<ul class="lines">' + cart.items.map(lineHTML).join('') + '</ul>' + upsellHTML();
       foot.hidden = false;
-      var ship = total >= GZ.freeShipping ? 'Offerte' : moneyFixed(GZ.shippingCost);
+      var free = total >= GZ.freeShipping;
       $('[data-subtotal]', foot).textContent = moneyFixed(total);
-      $('[data-shipping]', foot).textContent = ship;
+      $('[data-shipping]', foot).textContent = free ? 'Offerte' : moneyFixed(GZ.shippingCost);
+      $('[data-total]', foot).textContent = moneyFixed(free ? total : total + GZ.shippingCost);
     }
     typo(drawer);
     if (typeof before === 'number') celebrate(before, total);

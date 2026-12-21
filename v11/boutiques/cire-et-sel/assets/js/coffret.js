@@ -34,7 +34,7 @@
     var i = ou;
     if (i == null) i = cible != null ? cible : premierVide();
     if (i < 0 || i == null) {
-      zEtat.textContent = 'Le coffret est complet. Touchez un emplacement pour échanger une bougie.';
+      zEtat.textContent = 'Le coffret est complet. Sélectionnez un emplacement pour échanger une bougie.';
       scene.classList.remove('est-secouee'); void scene.offsetWidth; scene.classList.add('est-secouee');
       CS.dire('Le coffret est complet. Choisissez un emplacement pour échanger une bougie.');
       return;

@@ -1,4 +1,4 @@
-/* Ondée, catalogue (équivalent de products.json, chargé en <script> pour fonctionner aussi en file://).
+/* Ondée, catalogue (chargé en <script> pour fonctionner aussi en file://).
    Prix en centimes, comme l'API Shopify. */
 window.ONDEE_PRODUCTS = [
   {
@@ -147,13 +147,12 @@ window.ONDEE_PRODUCTS = [
     subscribable: false,
     compareAt: 9000,
     variants: [
-      { id: 'lin', label: 'Avec trousse en lin', price: 7800 },
-      { id: 'sans', label: 'Sans trousse', price: 7400 }
+      { id: 'lin', label: 'Avec trousse en lin', price: 8100 }
     ],
     contents: 'Huile Lactée 50 ml · Sérum Rosée 30 ml · Brume Ondée 100 ml',
     forSkin: 'toutes les peaux, idéal à offrir',
     benefits: [
-      'Les trois formats pleine taille, soit 12\u202f€ d’économie sur l’achat séparé.',
+      'Les trois formats pleine taille, soit 9\u202f€ d’économie sur l’achat séparé.',
       'Trousse en lin lavé, cousue dans un atelier d’insertion à Valence.',
       'Une carte rituel illustrée détaille chaque geste.'
     ],

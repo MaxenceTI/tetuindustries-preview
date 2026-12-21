@@ -152,6 +152,7 @@
         (t.economie > 0 ? '<div class="est-gain"><dt>Dont économie par quantité</dt><dd>-' + C.euro(t.economie) + '</dd></div>' : '') +
         '<div><dt>Livraison</dt><dd>' + (t.port ? C.euro(t.port) : 'Offerte') + '</dd></div>' +
         '<div class="totaux__t"><dt>Total</dt><dd>' + C.euro(t.total) + '</dd></div></dl>' +
+        '<p class="totaux__tva">TVA incluse</p>' +
         (t.sous >= C.SEUIL_DEVIS ? '<p class="tiroir__devis">Au-delà de ' + C.euro(C.SEUIL_DEVIS) + ', nous étudions un prix dédié. <button type="button" data-devis>Demander un devis pour ce panier</button></p>' : '') +
         '<button type="button" class="btn btn--plein btn--bloc" data-valider>Valider la commande' + ico('fleche', 'ico--fl') + '</button>' +
         '<p class="tiroir__liens"><a class="btn-texte" href="commande-rapide.html">Ajouter des références</a><button type="button" class="btn-texte" data-vider>Vider le panier</button></p>';
@@ -205,7 +206,9 @@
   }
   function ouvrirPanier(depuis) { if (vueOk) rendre(); ouvrir(tiroir, depuis); }
   function annoncer(txt) {
-    var a = $('.annonce'); a.textContent = txt; a.classList.add('est-visible');
+    var a = $('.annonce'); a.textContent = txt;
+    if (ouvert === tiroir) return; /* le tiroir montre déjà l'ajout : le message reste lu, sans couvrir les totaux */
+    a.classList.add('est-visible');
     clearTimeout(annoncer.t); annoncer.t = setTimeout(function () { a.classList.remove('est-visible'); }, 3200);
   }
 

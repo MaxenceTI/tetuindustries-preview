@@ -167,7 +167,7 @@
       $('i', b).textContent = plein ? 'Lot complet' : 'Ajouter au lot';
     });
     zNote.textContent = plein ? 'Votre lot est complet. Retirez une pièce pour en changer' + (n === 3 ? ', ou passez au lot de 5.' : '.')
-      : 'Touchez un vêtement pour l’ajouter au lot. Encore ' + (n - remplies().length) + (n - remplies().length > 1 ? ' pièces à choisir.' : ' pièce à choisir.');
+      : 'Choisissez un vêtement pour l’ajouter au lot. Encore ' + (n - remplies().length) + (n - remplies().length > 1 ? ' pièces à choisir.' : ' pièce à choisir.');
   }
   zPlaces.addEventListener('click', function (ev) {
     var li = ev.target.closest('[data-i]'); if (!li) return;

@@ -8,6 +8,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#CFE4D8">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmsans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/pignon.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -53,16 +55,16 @@
       <div class="scene__dessin">
         <div class="scene__plaque"><span class="puce puce--minium">Faubourg</span><span class="puce">Ville</span>
           <p class="scene__prix"><small>Ce vélo, livré monté</small><strong id="hero-prix" aria-live="polite"></strong></p></div>
-        <svg id="hero-velo" role="img" aria-label="Vélo Faubourg vu de profil"></svg>
+        <svg id="hero-velo" class="velo" viewBox="-850 -1095 1890 1140" role="img" aria-label="Vélo Faubourg vu de profil"></svg>
       </div>
       <div class="scene__reglages">
         <fieldset class="reglage">
           <legend class="reglage__lib">Essayez une couleur</legend>
-          <div class="teintes" id="hero-teintes"></div>
+          <div class="teintes" id="hero-teintes"><label class="teinte" title="Rouge minium"><input type="radio" name="hero-c" value="minium" checked><span style="--t:#F0512B"></span><span class="sr">Rouge minium</span></label><label class="teinte" title="Vert bouteille"><input type="radio" name="hero-c" value="bouteille"><span style="--t:#1F5C45"></span><span class="sr">Vert bouteille</span></label><label class="teinte" title="Bleu nuit"><input type="radio" name="hero-c" value="nuit"><span style="--t:#25346B"></span><span class="sr">Bleu nuit</span></label><label class="teinte" title="Ocre jaune"><input type="radio" name="hero-c" value="ocre"><span style="--t:#E5A823"></span><span class="sr">Ocre jaune</span></label><label class="teinte" title="Crème"><input type="radio" name="hero-c" value="creme"><span style="--t:#F4ECD6"></span><span class="sr">Crème</span></label><label class="teinte" title="Graphite"><input type="radio" name="hero-c" value="graphite"><span style="--t:#3A4042"></span><span class="sr">Graphite</span></label></div>
         </fieldset>
         <fieldset class="reglage">
           <legend class="reglage__lib">Et un guidon</legend>
-          <div class="segments" id="hero-guidons"></div>
+          <div class="segments" id="hero-guidons"><label><input type="radio" name="hero-g" value="droit" checked><span>Droit</span></label><label><input type="radio" name="hero-g" value="releve"><span>Relevé</span></label><label><input type="radio" name="hero-g" value="course"><span>Course</span></label></div>
         </fieldset>
         <div class="scene__suite">
           <a class="btn btn--petit" id="hero-suite" href="produit.html">Continuer avec ce vélo<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -190,7 +192,7 @@
       <p class="sur">Essai en atelier</p>
       <h2 id="t-essai">Essayez-le avant de le commander.</h2>
       <p>Nous réglons un vélo à votre taille et vous partez faire le tour du quartier. Une demi-heure, sans engagement, du mardi au samedi.</p>
-      <p>L’atelier est au 31 rue du Vélodrome, à Roubaix, à dix minutes à pied du métro Eurotéléport.</p>
+      <p>L’atelier est à Roubaix, à dix minutes à pied du métro Eurotéléport.</p>
     </div>
     <div>
       <form class="essai" id="essai-form" novalidate>
@@ -307,7 +309,7 @@
       <div class="pied__marque">
         <a class="logo" href="index.html" aria-label="Pignon, accueil"><span aria-hidden="true">Pign</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="dents" cx="12" cy="12" r="10.4" stroke-width="3.2" stroke-dasharray="3.267 3.267"/><circle cx="12" cy="12" r="6.6" stroke-width="4.4"/></svg><span aria-hidden="true">n</span></a>
         <p>Vélos de ville et de voyage, composés par vous, assemblés à la main dans notre atelier de Roubaix et livrés montés.</p>
-        <p>Atelier Pignon, 31 rue du Vélodrome, 59100 Roubaix.<br>Du mardi au samedi, de 10&nbsp;h à 18&nbsp;h&nbsp;30.</p>
+        <p>Atelier Pignon, Roubaix.<br>Du mardi au samedi, de 10&nbsp;h à 18&nbsp;h&nbsp;30.</p>
       </div>
       <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Modèles</h3><ul>
         <li><a href="produit.html?modele=faubourg">Faubourg</a></li>
@@ -331,7 +333,7 @@
     <div class="pied__mot" aria-hidden="true"><span class="logo logo--grand"><span aria-hidden="true">Pign</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="dents" cx="12" cy="12" r="10.4" stroke-width="3.2" stroke-dasharray="3.267 3.267"/><circle cx="12" cy="12" r="6.6" stroke-width="4.4"/></svg><span aria-hidden="true">n</span></span></div>
     <div class="pied__bas">
       <p>© <span data-annee>2026</span> Pignon. Prix TTC, livraison comprise en France métropolitaine.</p>
-      <p class="pied__concept">Marque fictive. Concept réalisé par <a href="../../index.html">TETU Industries</a>.</p>
+      <p class="pied__concept">Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
     </div>
   </div>
 </footer>

@@ -1575,7 +1575,7 @@ body {
 *,*::before,*::after{font-variant-ligatures:none!important;font-variant-numeric:tabular-nums lining-nums!important}
 
 /* ====== Jusqu'a 320 px ====== */
-@media (max-width:400px){
+@media (max-width:359px){
   h1,h2,h3,.display,.h1,.h2{overflow-wrap:break-word;hyphens:auto}
 }
 

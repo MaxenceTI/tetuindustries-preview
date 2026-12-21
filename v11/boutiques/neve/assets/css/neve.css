@@ -439,7 +439,7 @@ b, strong { font-weight: 600; }
 .art.est-pris .art__vis { background: var(--page); }
 .art__txt { min-width: 0; display: grid; gap: 2px; }
 .art__nom { font: 500 1.02rem var(--titre); letter-spacing: -.015em; }
-.art__nom a { text-decoration: none; }
+.art__nom a { display: inline-block; padding-block: 3px; margin-block: -3px; text-decoration: none; }
 .art__nom a:hover { color: var(--glacier); text-decoration: underline; }
 .art__meta { font: 400 .78rem var(--mono); color: var(--ardoise-3); letter-spacing: .02em; }
 .art__note { font-size: .85rem; color: var(--bistre); }

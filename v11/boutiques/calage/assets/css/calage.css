@@ -477,7 +477,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 .pied__pictos .picto { width: 38px; height: 38px; padding: 7px; border: 1px solid var(--kraft-c); }
 .pied h2 { font: 500 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--kraft-c); margin-bottom: 14px; }
 .pied li + li { margin-top: 8px; }
-.pied a { text-decoration: none; }
+.pied a { display: inline-block; padding-block: 4px; margin-block: -4px; text-decoration: none; }
 .pied a:hover { color: #fff; text-decoration: underline; }
 .pied__aide p + p { margin-top: 8px; }
 .pied__aide .btn { margin-top: 16px; }
@@ -537,6 +537,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 .totaux .totaux__t { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--encre); font-weight: 600; font-size: 16px; }
 .totaux .totaux__t dd { font-weight: 500; font-size: 20px; }
 .totaux .est-gain { color: var(--bleu-f); }
+.totaux__tva { margin-top: 4px; text-align: right; font-size: 13px; color: var(--gris); }
 .tiroir__devis { padding: 10px 12px; background: var(--bleu-p); border-left: 4px solid var(--bleu); font-size: 13.5px; line-height: 1.4; }
 .tiroir__devis button { font-weight: 600; text-decoration: underline; }
 .tiroir__liens { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
@@ -585,7 +586,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 .page-tete__in > div { display: grid; gap: 12px; }
 .page-tete .chapo { color: var(--encre); max-width: 62ch; font-size: 16.5px; }
 .fil { display: flex; flex-wrap: wrap; gap: 6px; font: 400 12px/1.4 var(--mono); color: var(--encre-2); }
-.fil a { text-decoration: none; }
+.fil a { display: inline-block; padding-block: 5px; margin-block: -5px; text-decoration: none; }
 .fil a:hover { text-decoration: underline; }
 .fil li + li::before { content: "/"; margin-right: 6px; color: var(--gris); }
 .page-tete__stat { display: grid; gap: 2px; justify-items: end; text-align: right; font: 400 12px/1.3 var(--mono); }

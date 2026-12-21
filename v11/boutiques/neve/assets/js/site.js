@@ -185,7 +185,7 @@
       rang: 'complet', reste: r, d: d, trou: t, suite: suite,
       court: 'Complet',
       texte: 'Complet ' + (t ? NV.plage(t.debut, t.fin) : 'sur cette période')
-        + (suite ? ', essayez à partir du ' + suite.getDate() + NV.ESP + NV.MOIS[suite.getMonth()] + '.' : '.')
+        + (suite ? ', essayez à partir du ' + NV.num(suite) + NV.ESP + NV.MOIS[suite.getMonth()] + '.' : '.')
     };
   };
 

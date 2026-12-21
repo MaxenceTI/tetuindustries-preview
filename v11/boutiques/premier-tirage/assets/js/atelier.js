@@ -166,7 +166,7 @@
     T.champs.forEach(function (ch) {
       var boite = $('[data-champ="' + ch.cle + '"]', form); if (!boite) return;
       var cpt = $('[data-compte]', boite), msg = $('[data-msg]', boite), texte = '';
-      if (cpt) { var n = String(val(ch.cle) || '').length; cpt.textContent = n + '/' + ch.max; cpt.classList.toggle('est-limite', n >= ch.max); }
+      if (cpt) { var n = String(val(ch.cle) || '').length; cpt.textContent = n > ch.max ? n + ' caractères, ' + ch.max + ' conseillés' : n + '/' + ch.max; cpt.classList.toggle('est-limite', n >= ch.max); }
       if (longs.indexOf(ch.cle) > -1) texte = messageLong(ch.cle);
       trous.forEach(function (t) { if (t[0] === ch.cle && boite.classList.contains('a-visite')) texte = t[1]; });
       boite.classList.toggle('a-alerte', !!texte);

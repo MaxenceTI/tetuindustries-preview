@@ -283,6 +283,10 @@
       menu.addEventListener('click', function (e) {
         if (e.target.closest('a')) { menu.hidden = true; bMenu.setAttribute('aria-expanded', 'false'); bMenu.innerHTML = BN.ico('menu'); }
       });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || bMenu.getAttribute('aria-expanded') !== 'true') return;
+        bMenu.click(); bMenu.focus();
+      });
     }
 
     /* apparitions au défilement */
