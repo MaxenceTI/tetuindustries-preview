@@ -124,6 +124,11 @@
     });
   });
 
+  /* Préparer l'appel : le bouton Imprimer ouvre la fenêtre d'impression. */
+  $$('[data-imprimer]').forEach(function (b) {
+    b.addEventListener('click', function () { window.print(); });
+  });
+
   /* ========================================================== CONNEXION ==== */
   (function () {
     var cx = $('[data-cx]');
