@@ -251,6 +251,13 @@ a.logo:hover svg { transform: rotate(90deg); }
   .hero__chapo { max-width: 56ch; }
 }
 @media (max-width: 640px) {
+  /* Le vélo passe sous le titre : il est dans le premier écran */
+  .hero { padding-top: 18px; }
+  .hero__txt { display: contents; }
+  .hero__in { row-gap: 18px; }
+  .hero__in > .scene { order: 1; }
+  .hero__chapo, .hero__cta { order: 2; }
+  .hero h1 { font-size: clamp(2.6rem, 11.5vw, 3.5rem); }
   .scene { border-radius: 22px; box-shadow: 5px 5px 0 var(--encre); }
   .scene__reglages { align-items: stretch; }
   .scene__reglages .btn { width: 100%; }
@@ -529,6 +536,23 @@ a.logo:hover svg { transform: rotate(90deg); }
 .vide__titre { font: 800 2rem/.95 var(--titre); font-stretch: 62%; text-transform: uppercase; }
 .vide p { color: var(--encre-2); }
 @media (max-width: 420px) { .ligne__haut { grid-template-columns: 118px 1fr; } }
+.ligne.est-neuve { animation: entre .6s var(--ease); }
+.tiroir__sur { display: block; font: 600 .74rem/1.2 var(--titre); font-stretch: 88%; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-2); }
+.sugg { display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px 10px 8px; border: 1.5px dashed var(--encre); border-radius: var(--r); }
+.sugg img { width: 96px; height: 64px; border-radius: var(--r-s); background: var(--creme); }
+.sugg p { display: grid; gap: 2px; font-size: .84rem; line-height: 1.3; color: var(--encre-2); }
+.sugg b { font: 800 1.25rem/1 var(--titre); font-stretch: 66%; text-transform: uppercase; color: var(--encre); }
+.sugg .btn { white-space: nowrap; }
+@media (max-width: 420px) { .sugg { grid-template-columns: 72px 1fr; } .sugg img { width: 72px; height: 48px; } .sugg .btn { grid-column: 1 / -1; } }
+.pret { display: grid; gap: 2px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1.5px dashed var(--encre); font-size: .88rem; color: var(--encre-2); }
+.pret b { font: 800 1.7rem/1 var(--titre); font-stretch: 66%; text-transform: uppercase; color: var(--encre); }
+.vol { position: fixed; z-index: 130; margin: 0; pointer-events: none; }
+.panier-btn__n.rebond { animation: rebond .45s var(--ease); }
+@keyframes rebond { 40% { transform: scale(1.35); } }
+@media (max-height: 500px) {
+  .tiroir__panneau { overflow-y: auto; overscroll-behavior: contain; }
+  .tiroir__corps { flex: none; overflow: visible; }
+}
 
 /* Message bref */
 .bulle { position: fixed; left: 50%; bottom: 22px; z-index: 120; max-width: calc(100vw - 32px); padding: 12px 20px; border: 1.5px solid var(--encre); border-radius: 999px; background: var(--encre); color: var(--creme); font-weight: 600; font-size: .95rem; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: transform .3s var(--ease), opacity .3s var(--ease); }

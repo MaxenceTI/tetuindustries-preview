@@ -21,7 +21,7 @@
         prix.textContent = P.euros(P.chiffrer(cfg).prix);
         suite.href = 'produit.html?' + P.versURL(cfg);
       };
-      rendre();
+      rendre(P.calme ? [] : ['tr', 'g']);   /* geste de la maison : la transmission et le guidon se posent sur le cadre */
       teintes.addEventListener('change', function (e) { cfg.c = e.target.value; rendre(); P.rouler(svg); });
       guidons.addEventListener('change', function (e) { cfg.g = e.target.value; rendre(['g']); P.rouler(svg); });
     }

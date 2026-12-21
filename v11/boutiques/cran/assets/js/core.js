@@ -146,6 +146,7 @@
       var k = this.key(h, size, color);
       var it = this.items.find(function (i) { return i.id === k; });
       if (it) it.qty += qty; else this.items.push({ id: k, handle: h, size: size, color: color, qty: qty });
+      this.neuf = k;
       this.save();
       return qty;
     },
@@ -244,7 +245,7 @@
       : '<span class="line__typo" aria-hidden="true">×3</span>';
     var variant = (p.sizes.length > 1 || p.sizes[0] !== 'TU' ? 'TAILLE ' + it.size : 'TAILLE UNIQUE') + ' / ' + it.color;
     return '<li class="line" data-id="' + C.esc(it.id) + '">' +
-      '<a href="produit.html?p=' + p.handle + '" tabindex="-1" aria-hidden="true">' + thumb + '</a>' +
+      '<a class="line__vis" href="produit.html?p=' + p.handle + '" tabindex="-1" aria-hidden="true">' + thumb + (it.id === Cart.neuf ? '<span class="stamp stamp--ajoute">AJOUTÉ</span>' : '') + '</a>' +
       '<div><div class="line__top"><div><p class="line__name"><a href="produit.html?p=' + p.handle + '">' + C.esc(p.name) + '</a></p>' +
       '<p class="line__var">' + C.esc(variant) + '</p></div><p class="strong tnum">' + C.price(p.price * it.qty) + '</p></div>' +
       '<div class="line__ctrl"><div class="qty" role="group" aria-label="Quantité ' + C.esc(p.name) + '">' +
@@ -277,7 +278,7 @@
     if (!n) {
       bar.hidden = true; foot.hidden = true;
       body.innerHTML = '<div class="empty"><p class="wide empty__big">VIDE<span>.</span></p>' +
-        '<p class="up">Rien ici. Le drop 04, si : 300 pièces par modèle, pas une de plus.</p>' +
+        '<p class="up">Rien ici. Le drop 04, si\u00a0: 300 pièces par modèle, pas une de plus.</p>' +
         '<a class="btn btn--signal btn--block" href="collection.html">VOIR LE DROP 04 →</a>' +
         '<ul class="empty__list">' + C.products.slice(0, 4).map(function (p) {
           return '<li><a href="produit.html?p=' + p.handle + '"><span>' + p.n + ' · ' + C.esc(p.name) + '</span><span>' + C.price(p.price) + '</span></a></li>';
@@ -302,6 +303,7 @@
     }
     bar.insertAdjacentHTML('beforeend', '<span class="sr-only">' + srText + '</span>');
     body.innerHTML = '<ul>' + Cart.items.map(lineHTML).join('') + '</ul>' + upsellHTML(sub);
+    Cart.neuf = null;
     var sh = C.shipping();
     foot.innerHTML =
       '<p class="sum"><span>Sous-total</span><span class="tnum">' + C.price(sub) + '</span></p>' +
@@ -309,7 +311,7 @@
       '<p class="sum sum--total"><span>Total, TVA incluse</span><span class="tnum">' + C.price(sub + (free ? 0 : S.shipping)) + '</span></p>' +
       '<p class="cutoff">' + (sh.sameDay ? 'COMMANDE AVANT <b>14:00</b> → EXPÉDIÉ AUJOURD’HUI' : 'EXPÉDIÉ ' + sh.shipLabel + ' → CHEZ TOI ' + sh.deliveryFull) + '</p>' +
       '<button type="button" class="btn btn--signal btn--block" data-checkout>COMMANDER · ' + C.price(sub + (free ? 0 : S.shipping)) + '</button>' +
-      '<p class="demo-note">Paiement sécurisé' + NNBSP + ': CB, Apple Pay, PayPal. Échange de taille gratuit sous 14 jours.</p>';
+      '<p class="demo-note">Paiement sécurisé' + NNBSP + ': carte bancaire ou paiement mobile. Échange de taille gratuit sous 14 jours.</p>';
   }
   C.openCart = function (returnTo) {
     renderDrawer();

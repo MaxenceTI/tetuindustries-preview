@@ -14,7 +14,7 @@
   var desc = d.querySelector('meta[name="description"]');
   if (desc) desc.setAttribute('content', p.tagline + ' Grès tourné et lin lavé, faits à la main.');
 
-  var state = { img: p.img, format: (p.variants && p.variants[0] && p.variants[0].opts[0]) || null, qty: 1 };
+  var state = { view: 0, format: (p.variants && p.variants[0] && p.variants[0].opts[0]) || null, qty: 1 };
   var artisan = O.DATA.ARTISANS[p.artisan];
   var S = O.DATA.SHIP;
 
@@ -54,7 +54,7 @@
       note = 'Ø' + NB + cm(dim.d) + ', hauteur ' + cm(dim.h) + (dim.vol ? ', contenance ' + dim.vol + NB + 'cl' : '') + '. Tournée à la main, votre pièce peut varier de quelques millimètres.';
     }
     return '<div class="dims"><h2 class="eyebrow">Cotes</h2>' +
-      '<svg viewBox="0 0 360 220" role="img" aria-label="Schéma des cotes : ' + aria + '">' +
+      '<svg viewBox="0 0 360 220" role="img" aria-label="Schéma des cotes\u00a0: ' + aria + '">' +
       '<rect x="1" y="1" width="358" height="218" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>' + art +
       '</svg><p class="note">' + note + '</p></div>';
   }
@@ -63,11 +63,25 @@
     return m ? { kind: 'cloth', w: +m[1], h: +m[2] } : p.dims;
   }
 
+  /* Galerie : les photos de la pièce, puis une vue de détail (recadrage agrandi de la première photo, légendé comme tel) */
+  var FOCUS = { bols: '50% 40%', pots: '32% 60%', tasse: '45% 78%', vase: '50% 52%', clay: '52% 66%', hero: '30% 82%', serviettes: '58% 42%', table: '48% 58%', bowls: '52% 30%', mug: '45% 80%', plates: '45% 40%', workshop: '50% 70%' };
+  var views = p.gallery.map(function (g, i) { return { g: g, label: 'Photo ' + (i + 1) }; });
+  views.push({ g: p.gallery[0], detail: true, label: 'Détail' });
+  function mainHTML(i) {
+    var v = views[i];
+    if (v.detail) {
+      return '<div class="gal-detail" style="--focus:' + (FOCUS[v.g] || '50% 50%') + '">' + O.picture(v.g, { w: 1280, sizes: '(min-width:900px) 50vw, 100vw', alt: '' }) + '</div>';
+    }
+    return O.picture(v.g, { w: 1280, sizes: '(min-width:900px) 50vw, 100vw', alt: O.DATA.IMAGES[v.g].alt, eager: i === 0 });
+  }
+  function legend(i) {
+    return views[i].detail ? 'Vue de détail&#8239;: la photo agrandie, pour voir l’émail et la matière.' : 'Photo ' + (i + 1) + ' sur ' + (views.length - 1) + '.';
+  }
   function gallery() {
-    var main = state.img;
-    return '<div class="gallery"><div class="gallery__main" id="gal-main">' + O.picture(main, { w: 1280, sizes: '(min-width:900px) 50vw, 100vw', alt: O.DATA.IMAGES[main].alt, eager: true }) + '</div>' +
-      '<div class="gallery__thumbs">' + p.gallery.map(function (g, i) {
-        return '<button type="button" data-g="' + g + '" aria-current="' + (g === main) + '" aria-label="Image ' + (i + 1) + '">' + O.picture(g, { w: 480, sizes: '80px', alt: '' }) + '</button>';
+    return '<div class="gallery"><div class="gallery__main" id="gal-main">' + mainHTML(0) + '</div>' +
+      '<p class="gallery__legende" id="gal-leg">' + legend(0) + '</p>' +
+      '<div class="gallery__thumbs">' + views.map(function (v, i) {
+        return '<button type="button" data-v="' + i + '" aria-current="' + (i === 0) + '" aria-label="' + (v.detail ? 'Vue de détail' : 'Photo ' + (i + 1)) + '"' + (v.detail ? ' class="is-detail" style="--focus:' + (FOCUS[v.g] || '50% 50%') + '"' : '') + '>' + O.picture(v.g, { w: 480, sizes: '80px', alt: '' }) + (v.detail ? '<span>Détail</span>' : '') + '</button>';
       }).join('') + '</div></div>';
   }
 
@@ -115,16 +129,18 @@
 
   function paintGal() {
     var main = d.getElementById('gal-main');
-    if (main) main.innerHTML = O.picture(state.img, { w: 1280, sizes: '(min-width:900px) 50vw, 100vw', alt: O.DATA.IMAGES[state.img].alt, eager: true });
-    d.querySelectorAll('[data-g]').forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-g') === state.img ? 'true' : 'false'); });
+    if (main) main.innerHTML = mainHTML(state.view);
+    var leg = d.getElementById('gal-leg'); if (leg) leg.innerHTML = legend(state.view);
+    d.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-current', +b.getAttribute('data-v') === state.view ? 'true' : 'false'); });
   }
+  function srcImg() { return d.querySelector('#gal-main img'); }
 
   root.addEventListener('click', function (e) {
-    var g = e.target.closest('[data-g]');
+    var g = e.target.closest('[data-v]');
     var v = e.target.closest('[data-k]');
     var q = e.target.closest('[data-qty]');
     var set = e.target.closest('[data-add-set]');
-    if (g) { state.img = g.getAttribute('data-g'); paintGal(); }
+    if (g) { state.view = +g.getAttribute('data-v'); paintGal(); }
     if (v) {
       state[v.getAttribute('data-k')] = v.getAttribute('data-v');
       v.parentNode.querySelectorAll('[data-k]').forEach(function (b) { b.setAttribute('aria-checked', b === v ? 'true' : 'false'); });
@@ -136,16 +152,16 @@
       var out = d.getElementById('b-qty'); if (out) out.textContent = state.qty;
       var atc = d.getElementById('atc'); if (atc) atc.textContent = 'Ajouter au panier · ' + O.money(p.price * state.qty);
     }
-    if (set) O.addToCart(set.getAttribute('data-add-set'), {}, 1);
+    if (set) O.addToCart(set.getAttribute('data-add-set'), {}, 1, set);
     if (e.target.id === 'atc') {
       var opts = {}; if (state.format) opts.format = state.format;
-      O.addToCart(p.handle, opts, state.qty);
+      O.addToCart(p.handle, opts, state.qty, srcImg());
     }
   });
   if (sticky) sticky.addEventListener('click', function (e) {
     if (e.target.id === 'sticky-btn') {
       var opts = {}; if (state.format) opts.format = state.format;
-      O.addToCart(p.handle, opts, state.qty);
+      O.addToCart(p.handle, opts, state.qty, srcImg());
     }
   });
 

@@ -329,7 +329,8 @@ a.logo:hover b { color: var(--papier); }
 .size:disabled, .size[aria-disabled="true"] { color: #8C8C86; text-decoration: line-through; text-decoration-thickness: 2px; pointer-events: none; background: transparent; }
 .card--typo .card__media { display: flex; flex-direction: column; justify-content: space-between; padding: var(--pad); background: var(--trame); }
 .card--typo .card__media:hover, .card--typo .card__media:focus-visible { background: var(--papier); color: var(--noir); }
-.typo-art { font-family: var(--wide); font-stretch: 125%; font-weight: 900; text-transform: uppercase; line-height: .82; font-size: clamp(32px, 4.4vw, 72px); letter-spacing: 0; word-break: break-word; }
+.typo-art { font-family: var(--wide); font-stretch: 125%; font-weight: 900; text-transform: uppercase; line-height: .82; font-size: clamp(32px, 4.4vw, 72px); letter-spacing: 0; }
+.card__media .typo-art { font-size: clamp(26px, 3vw, 56px); }
 .typo-art em { font-style: normal; color: var(--signal); }
 .card--typo .card__media:hover .typo-art em { color: var(--noir); }
 .card--archive .card__media { background: var(--noir); aspect-ratio: auto; min-height: 300px; gap: 24px; }
@@ -425,6 +426,14 @@ a.logo:hover b { color: var(--papier); }
 .arch-row:hover .arch-row__date, .arch-row:focus-within .arch-row__date { display: block; }
 .arch-row:hover .arch-row__gone, .arch-row:focus-within .arch-row__gone { display: none; }
 .stamp { display: inline-block; border: var(--bw) solid currentColor; padding: 2px 8px; font-weight: 600; font-size: 13px; letter-spacing: .12em; }
+.line__vis { position: relative; display: block; }
+.stamp--ajoute { position: absolute; left: 50%; top: 50%; padding: 2px 5px; font-size: 11px; letter-spacing: .08em; color: var(--signal); background: var(--noir); transform: translate(-50%, -50%) rotate(-12deg); animation: tampon .38s var(--cut) both; }
+@keyframes tampon { from { opacity: 0; transform: translate(-50%, -50%) rotate(-24deg) scale(2.2); } }
+.sim { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.sim__etat { flex: 1 1 320px; }
+.sim__tag { padding: 1px 6px; background: var(--signal); color: var(--noir); }
+.cards.is-sim .card__stock { flex-wrap: wrap; row-gap: 2px; color: var(--signal); }
+.cards.is-sim .card__stock::before { content: "SIMULATION"; flex-basis: 100%; }
 @media (max-width: 699.98px) {
   .arch-row { grid-template-columns: 1fr auto; gap: 10px 12px; }
   .arch-row__name { grid-column: 1 / -1; grid-row: 2; }
@@ -855,7 +864,9 @@ a.logo:hover b { color: var(--papier); }
 
 /* ====== Un nom de produit ne sort plus de sa carte ====== */
 @media (max-width:460px){
-  .card__name,.card__name a{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+  .card__row{flex-wrap:wrap;row-gap:4px}
+  .card__name{flex:1 1 100%}
+  .card__name,.card__name a{overflow-wrap:anywhere}
 }
 
 /* ====== Petits écrans, tablette et téléphone en paysage ====== */

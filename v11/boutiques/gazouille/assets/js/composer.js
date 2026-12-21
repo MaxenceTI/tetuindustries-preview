@@ -41,7 +41,7 @@
       '<div class="composer__panel composer__summary">' +
         '<div class="toggle" role="radiogroup" aria-label="Mode d’achat">' +
           '<input class="sr-only" type="radio" data-mode-input name="' + id + '-mode" id="' + id + '-once" value="once" checked><label for="' + id + '-once">Achat unique</label>' +
-          '<input class="sr-only" type="radio" data-mode-input name="' + id + '-mode" id="' + id + '-sub" value="sub"><label for="' + id + '-sub">Abonnement <b>-15 %</b></label>' +
+          '<input class="sr-only" type="radio" data-mode-input name="' + id + '-mode" id="' + id + '-sub" value="sub"><label for="' + id + '-sub">Abonnement <b>-15\u00a0%</b></label>' +
           '<span class="toggle__thumb" aria-hidden="true"></span></div>' +
         '<p class="composer__sub-note" data-sub-note hidden>Livrée toutes les 4 semaines. Tu changes le mix ou tu annules quand tu veux.</p>' +
         '<div class="composer__price"><p class="composer__total"><s data-full hidden></s><span data-total></span></p>' +
@@ -85,7 +85,7 @@
       });
       $('[data-filled]').textContent = f; $('[data-size]').textContent = size;
       var left = size - f;
-      $('[data-gauge-label]').textContent = f === 0 ? 'Ajoute tes premières canettes' : left ? 'Encore ' + left + ' canette' + (left > 1 ? 's' : '') + ' pour fermer la box' : 'Prête à partir !';
+      $('[data-gauge-label]').textContent = f === 0 ? 'Ajoute tes premières canettes' : left ? 'Encore ' + left + ' canette' + (left > 1 ? 's' : '') + ' pour fermer la box' : 'Prête à partir\u202f!';
       $('[data-total]').textContent = A.moneyFixed(u.price);
       var full = $('[data-full]'); full.hidden = state.mode !== 'sub'; full.textContent = A.moneyFixed(u.full);
       $('[data-unit]').textContent = A.perCanLabel(u.perCan);

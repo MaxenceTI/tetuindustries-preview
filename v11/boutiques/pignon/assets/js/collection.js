@@ -29,7 +29,7 @@
       var nom = usage === 'tous' ? '' : (P.USAGES.filter(function (u) { return u.id === usage; })[0].nom).toLowerCase();
       etat.textContent = usage === 'tous'
         ? 'Les six modèles, du plus simple au plus équipé.'
-        : P.pluriel(liste.length, 'modèle', 'modèles') + ' pour l’usage « ' + nom + ' ».';
+        : P.pluriel(liste.length, 'modèle', 'modèles') + ' pour l’usage «\u00a0' + nom + '\u00a0».';
       $$('.filtre', filtres).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-usage') === usage)); });
       rendreChoix();
     }

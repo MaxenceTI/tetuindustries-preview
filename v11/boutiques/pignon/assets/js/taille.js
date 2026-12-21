@@ -85,7 +85,7 @@
       largeur = l;
       var c = cfgCourante(dernier.taille);
       P.dessiner(svg, c, { ej: dernier.ej, cotes: { ej: dernier.ej }, texte: 15 * P.VUE.w / l });
-      svg.setAttribute('aria-label', 'Schéma coté ' + P.du(P.modele(c.m)) + ' en taille ' + dernier.taille + ' : hauteur de selle ' + P.cm(dernier.selle, true)
+      svg.setAttribute('aria-label', 'Schéma coté ' + P.du(P.modele(c.m)) + ' en taille ' + dernier.taille + '\u00a0: hauteur de selle ' + P.cm(dernier.selle, true)
         + ', enjambement du cadre ' + P.cm(dernier.enj) + ', votre entrejambe ' + P.cm(dernier.ej) + '.');
     }
     function calculer(annonce) {
@@ -94,7 +94,7 @@
       var s = parseFloat(champS.value), ej = parseFloat(champE.value), message = '';
       if (!(s >= 140 && s <= 210)) message = 'Indiquez votre taille en centimètres, entre 140 et 210.';
       else if (!(ej >= 60 && ej <= 100)) message = 'Indiquez votre entrejambe en centimètres, entre 60 et 100.';
-      else if (ej / s < 0.4 || ej / s > 0.54) message = 'Ces deux mesures ne vont pas ensemble : l’entrejambe fait d’habitude 44 à 50 % de la taille. Vérifiez-les.';
+      else if (ej / s < 0.4 || ej / s > 0.54) message = 'Ces deux mesures ne vont pas ensemble : l’entrejambe fait d’habitude 44 à 50\u00a0% de la taille. Vérifiez-les.';
       champS.setAttribute('aria-invalid', String(!(s >= 140 && s <= 210)));
       champE.setAttribute('aria-invalid', String(!!message && s >= 140 && s <= 210));
       err.hidden = !message; err.textContent = message;

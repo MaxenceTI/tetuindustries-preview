@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var PT = window.PT, $ = PT.$, $$ = PT.$$;
-  var cible = $('[data-hero]'), champ = $('#essai-prenom');
+  var cible = $('[data-hero]'), champ = $('#essai-prenom'), exemple = $('[data-exemple]');
   if (!cible) return;
 
   var exemples = [
@@ -18,6 +18,11 @@
   function dessine(v) {
     cible.innerHTML = PT.svg(PT.etat('toise', { v: v }), { titre: 'La Toise, affiche de naissance au prénom de ' + (v.prenom || 'votre enfant') }).svg;
     cible.classList.add('est-tiree');
+  }
+  /* Dès que le visiteur tape, ce n'est plus un exemple : c'est son aperçu. */
+  function aLaMain() {
+    auto = false; clearTimeout(minuterie);
+    if (exemple) exemple.textContent = 'Votre aperçu';
   }
   function attendre(ms, suite) { clearTimeout(minuterie); minuterie = setTimeout(suite, ms); }
 
@@ -40,7 +45,7 @@
 
   document.addEventListener('pt:pret', function () {
     $$('.hero__f').forEach(function (el, n) { setTimeout(function () { el.classList.add('est-pose'); }, 80 + n * 140); });
-    if (calme) return;
+    if (calme) { if (exemple) exemple.textContent = 'Exemple'; return; }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(cible);
     attendre(3200, function () { effacer(exemples[0].prenom); });
   });
@@ -50,11 +55,11 @@
     window.addEventListener('pageshow', function () { champ.setAttribute('name', 'prenom'); });
     champ.addEventListener('focus', function () {
       if (!auto) return;
-      auto = false; clearTimeout(minuterie);
+      aLaMain();
       dessine(copie(exemples[i], champ.value.trim() || exemples[i].prenom));
     });
     champ.addEventListener('input', function () {
-      auto = false; clearTimeout(minuterie);
+      aLaMain();
       dessine(copie(exemples[i], champ.value.trim() || exemples[i].prenom));
     });
   }

@@ -44,8 +44,8 @@ CRAN.products = [
       { svg: 'hood', alt: 'Fiche de mesures du hoodie, taille M, en centimètres' }
     ],
     acc: {
-      details: '<ul><li>Capuche double épaisseur, sans cordon apparent au col</li><li>Poche kangourou doublée</li><li>Bords-côtes 2×2 de 9 cm aux poignets et à la taille</li><li>Étiquette tissée «&#8239;CRAN/04 · N° /300&#8239;» à l’intérieur</li></ul>',
-      matiere: '<p>100 % coton biologique, molleton 480 g/m² gratté à l’intérieur. Filé, tricoté, teint et confectionné à Barcelos (Portugal), dans un rayon de 40 km. Prélavé&#8239;: rétrécissement inférieur à 3 %.</p><p>Lavage à 30 °C sur l’envers, pas de sèche-linge.</p>',
+      details: '<ul><li>Capuche double épaisseur, cordon à embout métal</li><li>Poche kangourou doublée</li><li>Bords-côtes 2×2 de 9 cm aux poignets et à la taille</li><li>Étiquette tissée «&#8239;CRAN/04 · N° /300&#8239;» à l’intérieur</li></ul>',
+      matiere: '<p>100\u00a0% coton biologique, molleton 480 g/m² gratté à l’intérieur. Filé, tricoté, teint et confectionné à Barcelos (Portugal), dans un rayon de 40 km. Prélavé&#8239;: rétrécissement inférieur à 3\u00a0%.</p><p>Lavage à 30 °C sur l’envers, pas de sèche-linge.</p>',
       taille: '<p>Coupe carrée, épaules tombantes, longueur courte. Taille normalement pour un tombé ample&#8239;; prends une taille en dessous pour un fit classique.</p>'
     },
     cross: ['cargo-periph', 'bonnet-chantier']
@@ -69,14 +69,14 @@ CRAN.products = [
       { svg: 'pants', alt: 'Fiche de mesures du cargo, taille 32, en centimètres' }
     ],
     acc: {
-      details: '<ul><li>6 poches dont 4 à soufflet avec rabat pressionné</li><li>Genoux articulés par pinces</li><li>Cordon de serrage aux chevilles, bloqueurs mats</li><li>Braguette zippée YKK, bouton gravé CRAN/</li></ul>',
-      matiere: '<p>100 % coton, twill 12 oz (environ 400 g/m²), tissé et confectionné à Guimarães (Portugal). Teint en pièce, prélavé.</p><p>Lavage à 30 °C, séchage à plat.</p>',
+      details: '<ul><li>6 poches dont 4 à soufflet avec rabat pressionné</li><li>Genoux articulés par pinces</li><li>Cordon de serrage aux chevilles, bloqueurs mats</li><li>Braguette zippée, bouton gravé CRAN/</li></ul>',
+      matiere: '<p>100\u00a0% coton, twill 12 oz (environ 400 g/m²), tissé et confectionné à Guimarães (Portugal). Teint en pièce, prélavé.</p><p>Lavage à 30 °C, séchage à plat.</p>',
       taille: '<p>Taille haute, jambe droite et large. Taille normalement. Entrejambe 81 cm en 32&#8239;: le cordon permet de casser le bas sur la chaussure.</p>'
     },
     cross: ['hoodie-lourd-480', 'tee-cran-04']
   },
   {
-    handle: 'tee-cran-04', badge: 'DÈS 49\u00A0€', n: '03', name: 'TEE CRAN/04', price: 4900, cat: 'HAUT',
+    handle: 'tee-cran-04', badge: '', n: '03', name: 'TEE CRAN/04', price: 4900, cat: 'HAUT',
     material: 'JERSEY 260 G/M²', ref: 'CRAN-04-TEE',
     img: 'p-tee',
     alt: 'T-shirt couleur papier épais posé à plat sur béton sombre',
@@ -95,7 +95,7 @@ CRAN.products = [
     ],
     acc: {
       details: '<ul><li>Col côtelé 1×1 de 3 cm, surpiqué double</li><li>Coutures latérales (pas de tubulaire qui vrille)</li><li>Impression «&#8239;CRAN/04&#8239;» à l’eau au dos de la nuque</li></ul>',
-      matiere: '<p>100 % coton peigné, jersey 260 g/m², tricoté et cousu à Barcelos (Portugal). Compacté pour limiter le rétrécissement.</p>',
+      matiere: '<p>100\u00a0% coton peigné, jersey 260 g/m², tricoté et cousu à Barcelos (Portugal). Compacté pour limiter le rétrécissement.</p>',
       taille: '<p>Boxy, épaules tombantes, longueur juste sous la ceinture. Taille normalement.</p>'
     },
     cross: ['cargo-periph', 'veste-nuit']
@@ -115,12 +115,12 @@ CRAN.products = [
       { img: 'lookbook', pos: '50% 38%', zoom: 1, ratio: '3/4', alt: 'Veste Nuit portée de dos, lumière flash' },
       { img: 'lookbook', pos: '46% 31%', zoom: 3, alt: 'Détail du col en velours côtelé marron' },
       { img: 'lookbook', pos: '44% 41%', zoom: 3, alt: 'Détail du twill ciré froissé' },
-      { img: 'lookbook', pos: '50% 50%', zoom: 1, ratio: '3/4', alt: 'Silhouette complète : veste, tee et cargo' },
+      { img: 'lookbook', pos: '50% 50%', zoom: 1, ratio: '3/4', alt: 'Silhouette complète\u00a0: veste, tee et cargo' },
       { svg: 'jacket', alt: 'Fiche de mesures de la veste, taille M, en centimètres' }
     ],
     acc: {
       details: '<ul><li>Col velours côtelé 8 wales, amovible</li><li>Doublure matelassée 120 g, poche intérieure zippée</li><li>Fermeture à boutons-pression en laiton noirci</li><li>Poignets réglables</li></ul>',
-      matiere: '<p>Twill de coton 12 oz enduit de cire à froid, confectionné à Porto (Portugal). Re-cirage conseillé une fois par an. Ne pas laver en machine&#8239;: brosse et éponge humide.</p>',
+      matiere: '<p>Twill de coton 12 oz enduit de cire à froid, confectionné à Porto (Portugal). Recirage conseillé une fois par an. Ne pas laver en machine&#8239;: brosse et éponge humide.</p>',
       taille: '<p>Coupe droite, longueur hanche. Taille normalement&#8239;; une taille au-dessus pour porter un hoodie 480 dessous.</p>'
     },
     cross: ['tee-cran-04', 'cargo-periph']
@@ -133,7 +133,7 @@ CRAN.products = [
     colors: ['SIGNAL', 'NOIR'], photoColor: 'SIGNAL',
     sizes: ['TU'],
     stock: { TU: 131 },
-    short: 'Laine mérinos en côtes 2×2, revers épais de 7 cm. Orange chantier : on te voit arriver.',
+    short: 'Laine mérinos en côtes 2×2, revers épais de 7 cm. Orange chantier\u00a0: on te voit arriver.',
     model: 'Taille unique, tour de tête 54 à 61 cm',
     fit: 'normal', kind: 'beanie',
     gallery: [
@@ -144,7 +144,7 @@ CRAN.products = [
     ],
     acc: {
       details: '<ul><li>Revers double de 7 cm</li><li>Remaillage main au sommet (pas de couture épaisse)</li><li>Petite étiquette tissée CRAN/ sur le revers</li></ul>',
-      matiere: '<p>100 % laine mérinos extra-fine 18,5 microns, non irritante. Tricoté à Felgueiras (Portugal). Lavage main à froid.</p>',
+      matiere: '<p>100\u00a0% laine mérinos extra-fine 18,5 microns, non irritante. Tricoté à Guimarães (Portugal). Lavage main à froid.</p>',
       taille: '<p>Taille unique, côtes très élastiques. Se porte haut sur la tête ou rabattu sur les oreilles.</p>'
     },
     cross: ['hoodie-lourd-480', 'chaussettes-x3']
@@ -161,12 +161,12 @@ CRAN.products = [
     model: 'Lot de 3 paires identiques',
     fit: 'normal', kind: 'socks',
     gallery: [
-      { type: 'typo', alt: 'Visuel typographique : chaussettes, lot de trois' },
+      { type: 'typo', alt: 'Visuel typographique\u00a0: chaussettes, lot de trois' },
       { svg: 'socks', alt: 'Fiche de mesures des chaussettes en centimètres' }
     ],
     acc: {
       details: '<ul><li>3 paires identiques, noir</li><li>Tige haute côtelée 1×1, 22 cm</li><li>Semelle bouclette renforcée talon et pointe</li></ul>',
-      matiere: '<p>80 % coton peigné, 18 % polyamide, 2 % élasthanne. Tricoté à Barcelos (Portugal). Lavage 40 °C.</p>',
+      matiere: '<p>80\u00a0% coton peigné, 18\u00a0% polyamide, 2\u00a0% élasthanne. Tricoté à Barcelos (Portugal). Lavage 40 °C.</p>',
       taille: '<p>39-42 ou 43-46. Entre deux pointures, prends la plus grande.</p>'
     },
     cross: ['bonnet-chantier', 'tee-cran-04']

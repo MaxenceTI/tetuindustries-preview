@@ -205,6 +205,12 @@ input:focus-visible + .chip { outline: 3px solid var(--ink); outline-offset: 3px
 }
 .cart-btn__count.is-bump { animation: glouglou .45s var(--spring); }
 @keyframes glouglou { 0% { transform: scale(1); } 35% { transform: scale(1.25) translateY(-3px); } 65% { transform: scale(.92); } 100% { transform: scale(1); } }
+.fizz { position: absolute; left: 50%; top: 4px; width: 0; height: 0; pointer-events: none; }
+.fizz i { position: absolute; left: var(--x, 0); top: 0; width: var(--s, 8px); height: var(--s, 8px); border: 2px solid var(--ink); border-radius: 50%; background: var(--cream); opacity: 0; animation: fizz .8s var(--soft) var(--t, 0s) both; }
+.fizz i:nth-child(2) { --x: -14px; --s: 6px; --t: .08s; }
+.fizz i:nth-child(3) { --x: 10px; --s: 10px; --t: .14s; }
+.fizz i:nth-child(4) { --x: -4px; --s: 5px; --t: .22s; }
+@keyframes fizz { 0% { opacity: 0; transform: translateY(6px) scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(1); } }
 .burger { display: none; }
 
 /* ---------- menu mobile ---------- */
@@ -871,8 +877,16 @@ input:focus-visible + .variant { outline: 3px solid var(--ink); outline-offset: 
   .hero__l2 { font-size: .56em; }
   .hero__hl { border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); }
   .hero__lead { margin-bottom: 22px; }
-  .hero__art { aspect-ratio: 1 / 1; }
-  .hero__stickers { height: 100vw; }
+  /* Les canettes passent sous le titre : elles sont dans le premier écran */
+  .hero__inner { display: contents; }
+  .hero__inner > * { margin-inline: var(--gutter); position: relative; z-index: 3; }
+  .pill-link { order: 1; align-self: flex-start; }
+  .hero__title { order: 2; margin-bottom: 6px; }
+  .hero__art { order: 3; aspect-ratio: 5 / 4; margin-top: -4px; }
+  .hero__stickers { order: 3; position: relative; align-self: stretch; height: 80vw; margin-top: -80vw; }
+  .hero__lead { order: 4; margin-top: 18px; }
+  .hero__ctas { order: 5; }
+  .hero__chips { order: 6; margin-bottom: 36px; }
   .sticker--star { width: 104px; }
   .sticker--star > span { font-size: .88rem; }
   .assure-band { padding: 22px 0; }

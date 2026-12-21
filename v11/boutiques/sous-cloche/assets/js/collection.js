@@ -24,7 +24,7 @@
       grille.innerHTML = '';
       l.forEach(function (f) { grille.appendChild(SC.carte(f)); });
       var filtre = choix.lait || choix.caractere;
-      nb.textContent = l.length + (l.length > 1 ? ' fromages' : ' fromage') + (filtre ? ' : ' + [choix.lait && 'lait ' + SC.LAITS[choix.lait].de, choix.caractere && SC.CARACTERES[choix.caractere].nom.toLowerCase()].filter(Boolean).join(', ') : ' à la coupe');
+      nb.textContent = l.length + (l.length > 1 ? ' fromages' : ' fromage') + (filtre ? '\u00a0: ' + [choix.lait && 'lait ' + SC.LAITS[choix.lait].de, choix.caractere && SC.CARACTERES[choix.caractere].nom.toLowerCase()].filter(Boolean).join(', ') : ' à la coupe');
       vide.hidden = l.length > 0; grille.hidden = !l.length; effacer.hidden = !filtre;
       SC.observer(grille);
     }

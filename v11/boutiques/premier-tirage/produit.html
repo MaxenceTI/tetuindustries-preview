@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L’atelier : composez votre affiche en direct | Premier Tirage</title>
-<meta name="description" content="Saisissez vos mots, choisissez la mise en page, la palette, le caractère, le format et le cadre : l’affiche se redessine en direct, jusqu’au bon à tirer.">
+<title>L’atelier&nbsp;: composez votre affiche en direct | Premier Tirage</title>
+<meta name="description" content="Saisissez vos mots, choisissez la mise en page, la palette, le caractère, le format et le cadre&nbsp;: l’affiche se redessine en direct, jusqu’au bon à tirer.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#E8E8E3">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -42,6 +42,7 @@
     <div class="scene__barre">
       <div class="segments" role="group" aria-label="Choisir la vue">
         <button type="button" data-vue="pres" aria-pressed="true">De près</button>
+        <button type="button" data-vue="detail" aria-pressed="false">Détail</button>
         <button type="button" data-vue="piece" aria-pressed="false">Dans une pièce</button>
       </div>
       <p class="scene__ref" data-ref></p>
@@ -50,6 +51,7 @@
       <div class="scene__vue scene__vue--pres" data-vue-pres>
         <div class="epreuve reperes" data-epreuve><div data-epreuve-svg></div><span class="epreuve__l" data-cote-l aria-hidden="true"></span><span class="epreuve__h" data-cote-h aria-hidden="true"></span></div>
       </div>
+      <div class="scene__vue scene__vue--detail" data-vue-detail hidden></div>
       <div class="scene__vue scene__vue--piece" data-vue-piece hidden></div>
       <div class="scene__alerte" data-alerte role="status" hidden></div>
     </div>
@@ -65,7 +67,7 @@
     <p class="produit-accroche" data-accroche>Sa taille du premier jour, graduée au centimètre et imprimée à taille réelle.</p>
     <p class="note-honnete" data-note hidden></p>
     <form id="editeur" novalidate autocomplete="off" data-editeur></form>
-    <noscript><p class="note-honnete">L’atelier redessine l’affiche à chaque saisie : il a besoin de JavaScript pour fonctionner.</p></noscript>
+    <noscript><p class="note-honnete">L’atelier redessine l’affiche à chaque saisie&nbsp;: il a besoin de JavaScript pour fonctionner.</p></noscript>
   </div>
 </div>
 
@@ -79,24 +81,24 @@
     </div>
     <div class="questions" data-vu style="--d:100ms">
       <details>
-        <summary>La carte du ciel est-elle exacte ?</summary>
-        <p>Non, et nous préférons le dire. Le ciel est une composition décorative : étoiles et constellations sont tirées de la date, de l’heure et du lieu saisis. Chaque combinaison donne un ciel unique, et la même saisie redonne toujours le même. Seule la phase de la Lune est calculée, à un jour près.</p>
+        <summary>La carte du ciel est-elle exacte&#8239;?</summary>
+        <p>Non, et nous préférons le dire. Le ciel est une composition décorative&nbsp;: étoiles et constellations sont tirées de la date, de l’heure et du lieu saisis. Chaque combinaison donne un ciel unique, et la même saisie redonne toujours le même. Seule la phase de la Lune est calculée, à un jour près.</p>
       </details>
       <details>
-        <summary>Pourquoi la toise n’est-elle pas toujours à taille réelle ?</summary>
-        <p>Un nouveau-né mesure une cinquantaine de centimètres : il faut une feuille de 50 × 70 ou de 70 × 100 pour l’imprimer à l’échelle 1. Sur les formats plus petits, la toise passe à l’échelle 1:2 et l’affiche le mentionne en bas de page.</p>
+        <summary>Pourquoi la toise n’est-elle pas toujours à taille réelle&#8239;?</summary>
+        <p>Un nouveau-né mesure une cinquantaine de centimètres&nbsp;: il faut une feuille de 50 × 70 ou de 70 × 100 pour l’imprimer à l’échelle 1:1. Sur les formats plus petits, la toise passe à l’échelle 1:2 et l’affiche le mentionne en bas de page.</p>
       </details>
       <details>
-        <summary>Puis-je corriger après avoir signé ?</summary>
+        <summary>Puis-je corriger après avoir signé&#8239;?</summary>
         <p>Le tirage démarre le matin du jour ouvré suivant. Jusque-là, une correction reste possible depuis le courriel de confirmation de commande. Ensuite, la feuille est sous presse.</p>
       </details>
       <details>
-        <summary>Comment l’affiche est-elle emballée ?</summary>
+        <summary>Comment l’affiche est-elle emballée&#8239;?</summary>
         <p>La feuille seule est roulée, face imprimée vers l’extérieur, dans un tube en carton rigide. L’affiche encadrée voyage à plat, coins protégés, dans une caisse en carton renforcé.</p>
       </details>
       <details>
-        <summary>Et si elle arrive abîmée ?</summary>
-        <p>Nous la retirons à nos frais, sur simple photo. Une affiche personnalisée ne peut pas être reprise pour un changement d’avis : c’est pour cela que le bon à tirer compte autant.</p>
+        <summary>Et si elle arrive abîmée&#8239;?</summary>
+        <p>Nous la retirons à nos frais, sur simple photo. Une affiche personnalisée ne peut pas être reprise pour un changement d’avis&nbsp;: c’est pour cela que le bon à tirer compte autant.</p>
       </details>
     </div>
   </div>

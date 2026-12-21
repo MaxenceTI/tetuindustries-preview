@@ -26,7 +26,7 @@
     }).join('');
     $('#presentations').innerHTML = Object.keys(SC.PRESENTATIONS).map(function (k) { var p = SC.PRESENTATIONS[k]; return choix('pres', k, k === e.pres, '<b>' + esc(p.nom) + '<span class="mono">' + (p.prix ? '+ ' + SC.euros(p.prix) : 'Offert') + '</span></b><small>' + esc(p.txt) + '</small>'); }).join('');
     $('#boutiques').innerHTML = SC.BOUTIQUES.map(function (b) {
-      return choix('boutique', b.id, b.id === e.b, '<b>' + esc(b.nom) + '</b><small>' + esc(b.adresse) + ', ' + esc(b.ville) + '</small><small>' + b.lignes.map(function (l) { return esc(l[0]) + ' : ' + esc(l[1]); }).join('<br>') + '</small>', 'choix--boutique');
+      return choix('boutique', b.id, b.id === e.b, '<b>' + esc(b.nom) + '</b><small>' + esc(b.adresse) + ', ' + esc(b.ville) + '</small><small>' + b.lignes.map(function (l) { return esc(l[0]) + '\u00a0: ' + esc(l[1]); }).join('<br>') + '</small>', 'choix--boutique');
     }).join('');
     $('#delai').innerHTML = 'Nous sommes ' + esc(SC.jourLong(quand)) + ', ' + SC.heure(quand.getHours() * 60 + quand.getMinutes()) + '. Il nous faut ' + SC.DELAI_H + ' heures pour couper et préparer : aucun créneau n’est proposé avant.';
 
@@ -114,7 +114,7 @@
     $('#compo').addEventListener('change', function (ev) {
       var c = ev.target, v = c.value;
       if (c.name === 'moment') { e.moment = v; tout(); }
-      else if (c.name === 'style') { e.style = v; e.ids = SC.composer(e.n, v); e.ouvert = -1; tout(); zVive.textContent = 'Plateau ' + SC.STYLES[v].nom.toLowerCase() + ' : ' + e.ids.length + ' fromages proposés.'; }
+      else if (c.name === 'style') { e.style = v; e.ids = SC.composer(e.n, v); e.ouvert = -1; tout(); zVive.textContent = 'Plateau ' + SC.STYLES[v].nom.toLowerCase() + '\u00a0: ' + e.ids.length + ' fromages proposés.'; }
       else if (c.name === 'pres') { e.pres = v; peindreRecap(); }
       else if (c.name === 'boutique') { e.b = v; peindreJours(); peindreRecap(); }
       else if (c.name === 'jour') { e.jour = v; e.m = 0; peindreCreneaux(); peindreRecap(); }

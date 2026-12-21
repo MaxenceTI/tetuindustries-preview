@@ -101,7 +101,7 @@
       $('[data-resultat]', racine).innerHTML = '<p class="simu__phrase"><strong>' + P.euros(e.premiere, e.premiere % 1 !== 0) + '</strong> à la commande, puis '
         + suite + ' prélèvements de ' + P.euros(e.mensualite, e.mensualite % 1 !== 0) + ', un par mois.</p>'
         + '<div class="simu__barres" aria-hidden="true">' + barres + '</div>'
-        + '<dl class="simu__detail"><div><dt>Frais</dt><dd>' + (e.frais ? P.euros(e.frais, true) + ' (2,9 % du prix)' : 'Aucun') + '</dd></div>'
+        + '<dl class="simu__detail"><div><dt>Frais</dt><dd>' + (e.frais ? P.euros(e.frais, true) + ' (2,9\u00a0% du prix)' : 'Aucun') + '</dd></div>'
         + '<div><dt>Coût total</dt><dd>' + P.euros(e.total, e.total % 1 !== 0) + '</dd></div></dl>';
       $('[data-mention]', racine).innerHTML = e.frais
         ? 'Sur dix mois, les frais sont fixes et annoncés avant de payer. <strong>Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</strong>'
@@ -126,7 +126,9 @@
         .map(function (x) { return { cfg: P.composition(x.cfg.m, x.cfg) }; });
     },
     ecrire: function () { P.memo.ecrire('panier', this.lignes); },
-    ajouter: function (cfg) { this.lignes.push({ cfg: P.composition(cfg.m, cfg) }); this.ecrire(); this.rendre(); },
+    ajouter: function (cfg) { this.lignes.push({ cfg: P.composition(cfg.m, cfg) }); this.neuve = this.lignes.length - 1; this.ecrire(); this.rendre(); },
+    /* Une option ajoutée depuis le tiroir passe par la composition et le chiffrage existants. */
+    option: function (i, o) { var c = this.lignes[i].cfg, l = (c.o || []).concat([o]); this.lignes[i] = { cfg: P.composition(c.m, Object.assign({}, c, { o: l })) }; this.neuve = i; this.ecrire(); this.rendre(); },
     retirer: function (i) { this.lignes.splice(i, 1); this.ecrire(); this.rendre(); },
     nombre: function () { return this.lignes.length; },
     total: function () {
@@ -173,7 +175,7 @@
     this.lignes.forEach(function (l, i) {
       var c = l.cfg, m = P.modele(c.m), ch = P.chiffrer(c), lien = 'produit.html?' + P.versURL(c);
       var art = document.createElement('article');
-      art.className = 'ligne';
+      art.className = 'ligne' + (i === Panier.neuve ? ' est-neuve' : '');
       art.innerHTML = '<div class="ligne__haut"><a class="ligne__dessin" href="' + lien + '" aria-label="Rouvrir cette composition"><svg aria-hidden="true"></svg></a>'
         + '<div><h3 class="ligne__nom">' + esc(m.nom) + '</h3>'
         + '<p class="ligne__usage">' + P.kg(ch.poids) + ', prêt en ' + P.jours(ch.jours) + '</p>'
@@ -183,19 +185,48 @@
       P.dessiner($('svg', art), c, { mini: true, sol: false });
       corps.appendChild(art);
     });
-    var t = this.total(), e = P.echeancier(t.total, 4);
-    pied.innerHTML = '<dl class="compte">'
+    this.neuve = -1;
+    /* Une seule suggestion : la première option absente du dernier vélo ajouté */
+    var der = this.lignes.length - 1, cd = this.lignes[der].cfg, opt = P.OPTIONS.filter(function (o) { return (cd.o || []).indexOf(o.id) < 0; })[0];
+    if (opt) {
+      var sug = document.createElement('div');
+      sug.className = 'sugg';
+      sug.innerHTML = '<img src="' + P.vignette(P.composition(cd.m, Object.assign({}, cd, { o: (cd.o || []).concat([opt.id]) })), opt.id) + '" alt="" width="96" height="64">'
+        + '<p><span class="tiroir__sur">À ajouter à votre ' + esc(P.modele(cd.m).nom) + '</span><b>' + esc(opt.nom) + '</b><span>' + esc(opt.txt || '') + '</span></p>'
+        + '<button type="button" class="btn btn--petit btn--trait" data-option="' + der + '|' + opt.id + '">+ ' + P.euros(opt.prix) + '</button>';
+      corps.appendChild(sug);
+    }
+    var t = this.total(), e = P.echeancier(t.total, 4), pret = P.pretLe(t.jours);
+    pied.innerHTML = '<p class="pret"><span class="tiroir__sur">Prêt à partir de l’atelier</span><b>' + esc(pret) + '</b><span>Puis livré monté, au jour que vous choisissez.</span></p><dl class="compte">'
       + '<div><dt>' + P.pluriel(n, 'vélo', 'vélos') + '</dt><dd>' + P.euros(t.total) + '</dd></div>'
       + '<div><dt>Livraison du vélo monté</dt><dd>Comprise</dd></div>'
       + '<div class="compte__total"><dt>Total TTC</dt><dd>' + P.euros(t.total) + '</dd></div></dl>'
       + '<p class="compte__fois">Ou 4 paiements de ' + P.euros(e.mensualite, e.mensualite % 1 !== 0) + ' sans frais. Assemblage en ' + P.jours(t.jours) + '.</p>'
-      + '<button type="button" class="btn btn--minium btn--plein" data-commander>Valider la commande' + P.FLECHE + '</button>'
+      + '<button type="button" class="btn btn--minium btn--plein" data-commander>Valider la commande · ' + P.euros(t.total) + P.FLECHE + '</button>'
       + '<p class="compte__note" data-fin hidden></p>';
   };
 
   function focalisables() {
     return $$('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])', tiroir).filter(function (e) { return e.offsetParent !== null; });
   }
+  /* Date de fin d'assemblage, en jours ouvrés */
+  P.pretLe = function (jours) {
+    var d = new Date(), n = jours;
+    while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) n--; }
+    return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  };
+  /* Retour d'ajout : le vélo dessiné roule jusqu'au panier, le compteur rebondit, puis le tiroir s'ouvre. */
+  Panier.envoyer = function (svg, depuis) {
+    var cible = $('.entete [data-panier-nombre]'), a = svg && svg.getBoundingClientRect(), b = cible && cible.getBoundingClientRect();
+    function fin() { if (cible && !calme) { cible.classList.remove('rebond'); void cible.offsetWidth; cible.classList.add('rebond'); } Panier.ouvrir(depuis); }
+    if (calme || !a || !a.width || !b || !b.width || !svg.animate || a.bottom < 0 || a.top > window.innerHeight) { fin(); return; }
+    var v = svg.cloneNode(true);
+    v.removeAttribute('id'); v.removeAttribute('role'); v.removeAttribute('aria-label'); v.setAttribute('aria-hidden', 'true'); v.classList.add('vol');
+    v.style.left = a.left + 'px'; v.style.top = a.top + 'px'; v.style.width = a.width + 'px'; v.style.height = a.height + 'px';
+    document.body.appendChild(v);
+    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    v.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx * .5 + 'px,' + (dy * .5 - 40) + 'px) scale(.4)', opacity: 1, offset: .55 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.06)', opacity: .3 }], { duration: 520, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = function () { v.remove(); fin(); };
+  };
   Panier.ouvrir = function (depuis) {
     if (!tiroir) return;
     retour = depuis || document.activeElement;
@@ -250,6 +281,14 @@
       if (r) {
         Panier.retirer(+r.getAttribute('data-retirer'));
         P.dire('Vélo retiré du panier.');
+        $('.tiroir__panneau', tiroir).focus();
+        return;
+      }
+      var op = e.target.closest('[data-option]');
+      if (op) {
+        var v = op.getAttribute('data-option').split('|');
+        Panier.option(+v[0], v[1]);
+        P.dire('Option ajoutée à votre vélo\u00a0: ' + P.OPTIONS.filter(function (o) { return o.id === v[1]; })[0].nom.toLowerCase() + '.');
         $('.tiroir__panneau', tiroir).focus();
         return;
       }

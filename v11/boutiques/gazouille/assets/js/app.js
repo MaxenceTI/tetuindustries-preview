@@ -156,7 +156,7 @@
     if (ex) { ex.qty += l.qty; cart.items = cart.items.filter(function (x) { return x !== l; }); }
     else { l.mode = 'sub'; l.key = nk; }
     saveCart(); renderCart(before);
-    toast('C’est noté : livraison toutes les 4 semaines, <span class="nowrap">-15 %</span> appliqué.', false);
+    toast('C’est noté\u00a0: livraison toutes les 4 semaines, <span class="nowrap">-15\u00a0%</span> appliqué.', false);
   }
 
   /* compteur-bulle */
@@ -170,6 +170,13 @@
     });
   }
 
+  /* la canette tombe dans la box : quelques bulles remontent du bouton panier */
+  function fizz(btn) {
+    var f = doc.createElement('span'); f.className = 'fizz'; f.setAttribute('aria-hidden', 'true');
+    f.innerHTML = '<i></i><i></i><i></i><i></i>';
+    btn.appendChild(f);
+    setTimeout(function () { f.remove(); }, 900);
+  }
   /* vol de canette jusqu'au panier */
   function flyTo(srcEl, color, done) {
     var target = $$('[data-cart-open]').filter(function (b) { return b.offsetParent !== null; })[0];
@@ -178,13 +185,15 @@
     var el = doc.createElement('div'); el.className = 'fly'; el.innerHTML = canSVG(color);
     doc.body.appendChild(el);
     var x0 = a.left + a.width / 2 - 14, y0 = a.top + a.height / 2 - 25, x1 = b.left + b.width / 2 - 14, y1 = b.top + b.height / 2 - 25;
-    var frames = [], N = 14, lift = Math.min(220, Math.abs(y1 - y0) * 0.4 + 120);
+    /* arc jusqu'au-dessus de la box (75 % du temps), puis chute droite, canette debout */
+    var frames = [], N = 14, top = Math.min(y0, y1) - 70, lift = Math.min(220, Math.abs(top - y0) * 0.4 + 120);
     for (var i = 0; i <= N; i++) {
-      var t = i / N, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t - Math.sin(Math.PI * t) * lift;
-      frames.push({ transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + (t * 380) + 'deg) scale(' + (1 - t * 0.55) + ')', opacity: t > 0.92 ? 0 : 1 });
+      var t = i / N, k = Math.min(1, t / .75), x = x0 + (x1 - x0) * k, y;
+      y = t <= .75 ? y0 + (top - y0) * k - Math.sin(Math.PI * k) * lift * .5 : top + (y1 - top) * ((t - .75) / .25);
+      frames.push({ transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + (k * 360) + 'deg) scale(' + (1 - t * 0.55) + ')', opacity: t > 0.95 ? 0 : 1 });
     }
-    var anim = el.animate(frames, { duration: 720, easing: 'cubic-bezier(.45,0,.55,1)' });
-    anim.onfinish = function () { el.remove(); done(); };
+    var anim = el.animate(frames, { duration: 760, easing: 'cubic-bezier(.45,0,.55,1)' });
+    anim.onfinish = function () { el.remove(); fizz(target); done(); };
   }
 
   /* toasts */
@@ -255,7 +264,7 @@
     var msg;
     if (total < GZ.freeShipping) msg = 'Livraison offerte dès 39 € · plus que <strong>' + moneyFixed(GZ.freeShipping - total) + '</strong>';
     else if (total < GZ.mysteryTier) msg = '<strong>Livraison offerte</strong> ✓ Canette mystère offerte dès 55 € · plus que <strong>' + moneyFixed(GZ.mysteryTier - total) + '</strong>';
-    else msg = '<strong>Livraison offerte + canette mystère</strong> : on s’occupe de la surprise.';
+    else msg = '<strong>Livraison offerte + canette mystère</strong>\u00a0: on s’occupe de la surprise.';
     var bub = ''; for (var i = 0; i < 9; i++) bub += '<i style="--x:' + (6 + i * 11) + '%;--d:' + (1.6 + (i % 4) * 0.45) + 's;--delay:' + (i * 0.37).toFixed(2) + 's;--s:' + (4 + (i % 3) * 2) + 'px"></i>';
     return '<p class="tube__msg" id="tube-msg">' + msg + '</p>' +
       '<div class="tube" role="progressbar" aria-labelledby="tube-msg" aria-valuemin="0" aria-valuemax="' + max / 100 + '" aria-valuenow="' + Math.min(max, total) / 100 + '" style="--fill:' + pct + '%;--liquid:' + (cart.color || '#FF5C8D') + '">' +
@@ -276,7 +285,7 @@
     return '<li class="line" data-key="' + esc(l.key) + '">' +
       '<a href="produit.html?p=' + p.handle + '" class="line__media" tabindex="-1" aria-hidden="true">' + thumb + '</a>' +
       '<div class="line__body"><a class="line__name" href="produit.html?p=' + p.handle + '">' + esc(p.name) + '</a>' +
-      '<p class="line__meta">' + esc(u.pack.label) + (l.mode === 'sub' ? ' · <span class="tag-sub">Abonnement -15 %</span>' : '') + '</p>' +
+      '<p class="line__meta">' + esc(u.pack.label) + (l.mode === 'sub' ? ' · <span class="tag-sub">Abonnement -15\u00a0%</span>' : '') + '</p>' +
       (l.mix ? '<p class="line__mix">' + esc(mixLabel(l.mix)) + '</p>' : '') +
       '<p class="line__unit">' + perCanLabel(u.perCan) + '</p>' +
       '<div class="line__row"><div class="stepper stepper--sm" role="group" aria-label="Quantité pour ' + esc(p.name) + '">' +
@@ -298,13 +307,13 @@
       var p = GZ.get(once.handle), u = unitPrice(p, once.pack, 'once');
       var save = (u.price - Math.round(u.price * (1 - GZ.subDiscount))) * once.qty;
       return '<div class="upsell upsell--sub"><div class="upsell__ico" aria-hidden="true">' + icon('repeat') + '</div><div><p class="upsell__title">Passe en abonnement et économise ' + moneyFixed(save) + '</p>' +
-        '<p class="upsell__text">' + esc(p.name) + ' · ' + esc(u.pack.label) + ', livré toutes les 4 semaines. Sans engagement.</p></div>' +
+        '<p class="upsell__text">' + esc(p.name) + ' · ' + esc(u.pack.label) + ', livraison toutes les 4 semaines. Sans engagement.</p></div>' +
         '<button type="button" class="btn btn--sm" data-tosub="' + esc(once.key) + '">Je passe</button></div>';
     }
     if (!cart.items.some(function (l) { return l.handle === 'decouverte'; })) {
       var d = GZ.get('decouverte');
-      return '<div class="upsell"><span class="upsell__media" style="--c:' + d.photoBg + '">' + picture(d.image, { sizes: '64px', alt: '' }) + '</span><div><p class="upsell__title">Pas sûr de tes goûts ?</p>' +
-        '<p class="upsell__text">Le pack découverte : 2 canettes de chaque, 19 €.</p></div>' +
+      return '<div class="upsell"><span class="upsell__media" style="--c:' + d.photoBg + '">' + picture(d.image, { sizes: '64px', alt: '' }) + '</span><div><p class="upsell__title">Pas sûr de tes goûts\u202f?</p>' +
+        '<p class="upsell__text">Le pack découverte\u00a0: 2 canettes de chaque, 19 €.</p></div>' +
         '<button type="button" class="btn btn--sm" data-add data-handle="decouverte">Ajouter</button></div>';
     }
     return '';
@@ -328,7 +337,7 @@
         '<g transform="rotate(-12 60 80)"><rect x="30" y="22" width="60" height="110" rx="12" fill="#FFF6E9" stroke="#1B1446" stroke-width="3"/><rect x="36" y="14" width="48" height="12" rx="5" fill="#E9E4F5" stroke="#1B1446" stroke-width="3"/>' +
         '<path d="M30 92c14-10 24 8 38 0s16-6 22-3v31a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z" fill="#FF5C8D" opacity=".25"/><circle cx="52" cy="66" r="3" fill="#1B1446"/><circle cx="70" cy="66" r="3" fill="#1B1446"/><path d="M52 82q9-6 18 0" fill="none" stroke="#1B1446" stroke-width="3" stroke-linecap="round"/></g>' +
         '<circle cx="96" cy="30" r="6" fill="none" stroke="#1B1446" stroke-width="2.5"/><circle cx="106" cy="14" r="3.5" fill="none" stroke="#1B1446" stroke-width="2.5"/></svg>' +
-        '<p class="empty__title">Ton panier est à sec.</p><p class="empty__text">Pas une bulle à l’horizon. On commence par quel goût ?</p>' +
+        '<p class="empty__title">Ton panier est à sec.</p><p class="empty__text">Pas une bulle à l’horizon. On commence par quel goût\u202f?</p>' +
         '<ul class="empty__chips">' + GZ.flavors.map(function (p) { return '<li><a class="chip chip--flavor" style="--c:' + p.color + '" href="produit.html?p=' + p.handle + '"><span class="dot" aria-hidden="true"></span>' + esc(p.name) + '</a></li>'; }).join('') + '</ul>' +
         '<a class="btn btn--block" href="index.html#box">Composer ma box</a></div>';
       foot.hidden = true;
@@ -428,7 +437,7 @@
   }
   function badge(p) {
     if (p.type === 'bundle') return '<span class="badge">8 canettes · 4 goûts</span>';
-    if (p.type === 'box') return '<span class="badge badge--new">-15 % en abo</span>';
+    if (p.type === 'box') return '<span class="badge badge--new">-15\u00a0% en abo</span>';
     if (p.isNew) return '<span class="badge badge--new">Nouveau</span>';
     if (p.caffeine) return '<span class="badge badge--caf">Avec caféine</span>';
     return '';
@@ -526,7 +535,7 @@
         e.preventDefault();
         var v = input.value.trim();
         if (!v) { input.setAttribute('aria-invalid', 'true'); err.textContent = 'Il nous faut ton e-mail pour t’envoyer le code.'; input.focus(); typo(err); return; }
-        if (!EMAIL.test(v)) { input.setAttribute('aria-invalid', 'true'); err.textContent = 'Hmm, cette adresse ne ressemble pas à un e-mail (ex. : prenom@mail.fr).'; input.focus(); typo(err); return; }
+        if (!EMAIL.test(v)) { input.setAttribute('aria-invalid', 'true'); err.textContent = 'Hmm, cette adresse ne ressemble pas à un e-mail (ex.\u00a0: prenom@mail.fr).'; input.focus(); typo(err); return; }
         store.set('tetu:nl:gazouille', { at: Date.now(), done: true });
         var ok = f.parentNode.querySelector('[data-nl-success]');
         f.hidden = true; if (ok) { ok.hidden = false; ok.focus(); }
@@ -579,7 +588,7 @@
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         var msg = $('.form-msg', f) || $('.field__error', f);
-        if (msg) msg.textContent = f.dataset.msg || 'C' + AP + 'est noté !';
+        if (msg) msg.textContent = f.dataset.msg || 'C' + AP + 'est noté\u202f!';
         f.reset();
       });
     });

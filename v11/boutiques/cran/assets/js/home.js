@@ -59,7 +59,37 @@
   var grid = $('#drop-grid');
   if (grid) {
     var picks = ['hoodie-lourd-480', 'cargo-periph', 'tee-cran-04', 'veste-nuit'].map(C.byHandle);
-    grid.innerHTML = picks.map(function (p) { return C.cardHTML(p, { cls: 'span-2 d-2' }); }).join('');
+    var remplir = function () { grid.innerHTML = picks.map(function (p) { return C.cardHTML(p, { cls: 'span-2 d-2' }); }).join(''); };
+    remplir();
+
+    /* ---------- Simulation d'ouverture : les jauges descendent 10 s, affichées comme telles, puis les vrais stocks reviennent ---------- */
+    var simBtn = $('[data-sim]'), simEtat = $('[data-sim-etat]'), simT = $('[data-sim-t]');
+    if (simBtn) simBtn.addEventListener('click', function () {
+      var S = C.settings, pas = 0, PAS = 20;
+      var cartes = $$('.card', grid).map(function (el, i) {
+        return { el: el, n: C.stockTotal(picks[i]), vite: [9, 6, 11, 4][i] };
+      });
+      simBtn.disabled = true;
+      grid.classList.add('is-sim');
+      simEtat.textContent = 'EN COURS. LES CHIFFRES CI-DESSOUS SONT FICTIFS.';
+      var minuterie = setInterval(function () {
+        pas++;
+        cartes.forEach(function (k, i) {
+          k.n = Math.max(0, k.n - k.vite - (pas + i) % 4);
+          var st = $('.card__stock', k.el);
+          st.innerHTML = '<span class="tnum">' + (k.n ? C.pad(k.n, 3) + '/' + S.dropSize : 'ÉPUISÉ') + '</span>' + C.ascii(k.n / S.dropSize, 10);
+        });
+        simT.textContent = '00:' + C.pad(Math.ceil((PAS - pas) / 2));
+        if (pas < PAS) return;
+        clearInterval(minuterie);
+        remplir();
+        grid.classList.remove('is-sim');
+        simBtn.disabled = false;
+        simBtn.textContent = 'REJOUER LA SIMULATION';
+        simT.textContent = '';
+        simEtat.textContent = 'TERMINÉE. LES STOCKS AFFICHÉS SONT REDEVENUS LES VRAIS.';
+      }, 500);
+    });
   }
 
   /* ---------- Lookbook : légendes surlignées au passage du centre ---------- */

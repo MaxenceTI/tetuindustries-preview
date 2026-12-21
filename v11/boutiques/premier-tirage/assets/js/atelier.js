@@ -7,7 +7,7 @@
   var form = $('[data-editeur]');
   if (!form) return;
 
-  var boiteSvg = $('[data-epreuve-svg]'), epreuve = $('[data-epreuve]'), vuePres = $('[data-vue-pres]'), vuePiece = $('[data-vue-piece]');
+  var boiteSvg = $('[data-epreuve-svg]'), epreuve = $('[data-epreuve]'), vuePres = $('[data-vue-pres]'), vuePiece = $('[data-vue-piece]'), vueDetail = $('[data-vue-detail]');
   var alerte = $('[data-alerte]'), ref = $('[data-ref]'), onglets = $('[data-onglets]');
   var vue = 'pres', pretes = false, dernier = null, minuterieMini = null, image = false;
 
@@ -104,9 +104,9 @@
   /* ---------- Messages ---------- */
   function messageLong(cle) {
     var mise = PT.TYPES[etat.type].mises.filter(function (m) { return m.id === etat.mise; })[0].nom;
-    if (cle === 'prenom') return '« ' + val('prenom') + ' » est long pour la mise en page ' + mise + ' : il sera composé en plus petit corps.';
+    if (cle === 'prenom') return '«\u00a0' + val('prenom') + '\u00a0» est long pour la mise en page ' + mise + '\u00a0: il sera composé en plus petit corps.';
     if (cle === 'titre') return 'Cette phrase est longue : elle sera composée en plus petit corps pour tenir sur une ligne.';
-    if (cle === 'prenoms') return 'Ces prénoms sont nombreux ou longs pour la mise en page ' + mise + ' : le corps est réduit pour tenir dans la feuille.';
+    if (cle === 'prenoms') return 'Ces prénoms sont nombreux ou longs pour la mise en page ' + mise + '\u00a0: le corps est réduit pour tenir dans la feuille.';
     if (cle === 'nom') return 'Ce nom de lieu est long : il sera composé en plus petit corps.';
     return 'Cette légende est longue : elle sera composée en petit corps.';
   }
@@ -138,13 +138,14 @@
   }
   function rendre() {
     var m = PT.modelePour(etat.type, etat.mise), T = PT.TYPES[etat.type], f = PT.format(etat.format), c = PT.cadre(etat.cadre);
-    var res = PT.svg(etat, { cadre: true, titre: 'Aperçu de votre affiche ' + m.nom + ' : ' + PT.resume(etat) });
+    var res = PT.svg(etat, { cadre: true, titre: 'Aperçu de votre affiche ' + m.nom + '\u00a0: ' + PT.resume(etat) });
     boiteSvg.innerHTML = res.svg;
     epreuve.style.setProperty('--ratio', res.ratio.toFixed(4));
     epreuve.classList.toggle('reperes', !c.larg);
     $('[data-cote-l]').textContent = f.l + ' mm';
     $('[data-cote-h]').textContent = f.h + ' mm';
     if (vue === 'piece') vuePiece.innerHTML = PT.piece(etat);
+    if (vue === 'detail') vueDetail.innerHTML = '<div class="detail__loupe" aria-hidden="true">' + PT.svg(etat, { titre: '' }).svg + '</div><p class="detail__leg">Vue de détail&nbsp;: le haut de la feuille, agrandi, pour juger la lettre et le papier.</p>';
     dernier = res;
 
     /* en-tête du panneau */
@@ -153,13 +154,13 @@
     $('[data-fil]').textContent = T.court;
     $('[data-accroche]').textContent = m.accroche;
     var note = $('[data-note]');
-    if (etat.type === 'ciel') { note.hidden = false; note.textContent = 'Le ciel est une composition décorative, tirée de votre date, de l’heure et du lieu. Ce n’est pas un relevé astronomique. La phase de la Lune, elle, est calculée' + (res.info.lune ? ' : ' + res.info.lune.toLowerCase() + '.' : '.'); }
+    if (etat.type === 'ciel') { note.hidden = false; note.textContent = 'Le ciel est une composition décorative, tirée de votre date, de l’heure et du lieu. Ce n’est pas un relevé astronomique. La phase de la Lune, elle, est calculée' + (res.info.lune ? '\u00a0: ' + res.info.lune.toLowerCase() + '.' : '.'); }
     else if (etat.type === 'lieu' && etat.mise === 'relief') { note.hidden = false; note.textContent = 'Le relief est une composition décorative, tirée de vos coordonnées : il ne reproduit pas la topographie du lieu.'; }
     else note.hidden = true;
     var prix = PT.prix(etat);
     $('[data-prix]').textContent = PT.euro(prix);
     ref.innerHTML = esc(m.nom) + ' · ' + esc(f.nom) + '<br>' + esc(c.nom.toLowerCase()) + (res.info.echelle ? ' · échelle 1:' + res.info.echelle : '');
-    document.title = m.nom + ' : ' + T.nom.toLowerCase() + ' à personnaliser | Premier Tirage';
+    document.title = m.nom + '\u00a0: ' + T.nom.toLowerCase() + ' à personnaliser | Premier Tirage';
 
     /* compteurs et alertes par champ */
     var longs = res.avert, trous = manques(), premier = null;
@@ -215,8 +216,8 @@
   function changeVue(v) {
     vue = v;
     $$('[data-vue]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vue') === v)); });
-    vuePres.hidden = v !== 'pres'; vuePiece.hidden = v !== 'piece';
-    var cible = v === 'pres' ? vuePres : vuePiece;
+    vuePres.hidden = v !== 'pres'; vuePiece.hidden = v !== 'piece'; vueDetail.hidden = v !== 'detail';
+    var cible = v === 'pres' ? vuePres : v === 'detail' ? vueDetail : vuePiece;
     cible.classList.remove('change'); void cible.offsetWidth; cible.classList.add('change');
     rendre();
   }
@@ -281,10 +282,10 @@
   bat.addEventListener('click', function (ev) {
     if (ev.target === bat) { PT.fermer(); return; }
     if (ev.target.closest('[data-signer]')) {
-      var origine = $('[data-ouvrir-panier]');
+      var origine = $('[data-ouvrir-panier]'), vis = $('.bat__visuel svg', bat);
       PT.Panier.ajouter(etat);
       PT.fermer(true);
-      PT.ouvrirPanier(origine);
+      PT.envoyerAuPanier(vis, origine);
     }
   });
   bat.addEventListener('change', function (ev) {

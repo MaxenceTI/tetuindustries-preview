@@ -54,7 +54,9 @@
       var net = { type: e.type, mise: e.mise, palette: e.palette, typo: e.typo, format: e.format, cadre: e.cadre, v: v };
       var cle = String(PT.util.hash(JSON.stringify(net))), l = Panier.liste().slice(), i;
       for (i = 0; i < l.length; i++) if (l[i].cle === cle) { l[i].qte = Math.min(9, l[i].qte + 1); Panier.ecrire(l); return; }
-      l.push({ cle: cle, etat: net, qte: 1 });
+      var d = new Date();
+      l.push({ cle: cle, etat: net, qte: 1, bat: d.getDate() + '-' + (d.getMonth() + 1) });
+      Panier._neuve = cle;
       Panier.ecrire(l);
     },
     qte: function (cle, delta) {
@@ -159,7 +161,7 @@
     $('[data-panier-compte]', tiroir).textContent = n ? n + (n > 1 ? ' articles' : ' article') : '';
     if (etape === 'fin') {
       corps.innerHTML = '<div class="tiroir__fin"><p class="cote">C’est confirmé</p><h3>Merci, votre commande est enregistrée.</h3>' +
-        '<p>Vous recevez le bon à tirer par e-mail&nbsp;: rien ne part à l’impression avant votre relecture.</p>' +
+        '<p>Vous recevez par e-mail la confirmation et votre bon à tirer signé&nbsp;: c’est lui qui part à l’impression.</p>' +
         '<p class="cote">Démonstration&nbsp;: rien n’est réellement enregistré. Premier Tirage est une marque fictive imaginée par le studio TETU Industries.</p>' +
         '<a class="btn btn--encre btn--bloc" href="../../index.html">Découvrir TETU Industries' + IC_FLECHE + '</a>' +
         '<button type="button" class="btn btn--trait btn--bloc" data-retour-panier style="margin-top:10px">Revenir au panier</button></div>';
@@ -175,25 +177,48 @@
     l.forEach(function (it) {
       var e = etatComplet(it.etat), m = PT.modelePour(e.type, e.mise), f = PT.format(e.format), c = PT.cadre(e.cadre);
       jours = Math.max(jours, PT.joursAtelier(e));
-      html += '<li class="ligne"><div class="ligne__vignette">' + PT.svg(e, { cadre: true, titre: 'Vignette de votre affiche ' + m.nom }).svg + '</div><div>' +
+      var bat = it.bat ? it.bat.split('-') : null;
+      html += '<li class="ligne' + (it.cle === Panier._neuve ? ' est-neuve' : '') + '"><div class="ligne__vignette">' + PT.svg(e, { cadre: true, titre: 'Vignette de votre affiche ' + m.nom }).svg + '</div><div>' +
         '<div class="ligne__tete"><p class="ligne__nom">' + esc(m.nom) + '</p><p class="ligne__prix">' + PT.euro(PT.prix(e) * it.qte) + '</p></div>' +
         '<p class="ligne__texte">' + esc(PT.resume(e)) + '</p>' +
         '<p class="ligne__specs">' + esc(f.nom) + ' · ' + esc(c.nom.toLowerCase()) + '<br>' + esc(PT.typo(e.typo).nom) + ' · palette ' + esc(PT.palette(e.palette).nom.toLowerCase()) + '</p>' +
+        (bat ? '<p class="ligne__bat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Bon à tirer signé le ' + (bat[0] === '1' ? '1er' : bat[0]) + ' ' + PT.MOIS[+bat[1] - 1] + '</p>' : '') +
         '<div class="ligne__bas"><div class="qte" role="group" aria-label="Quantité"><button type="button" data-qte="-1" data-cle="' + it.cle + '" aria-label="Retirer un exemplaire">−</button><output aria-live="polite">' + it.qte + '</output><button type="button" data-qte="1" data-cle="' + it.cle + '" aria-label="Ajouter un exemplaire">+</button></div>' +
         '<div class="ligne__liens"><a href="' + esc(PT.lien(e)) + '">Modifier</a><button type="button" data-retirer="' + it.cle + '">Supprimer<span class="sr"> ' + esc(m.nom) + '</span></button></div></div>' +
         '</div></li>';
     });
-    corps.innerHTML = html + '</ul>';
+    Panier._neuve = null;
+    /* Une seule suggestion : un autre modèle à composer, absent du panier */
+    var types = l.map(function (it) { return it.etat.type; });
+    var sug = [['ciel', 'disque', 'La même date, en carte du ciel'], ['naissance', 'toise', 'Sa taille du premier jour'], ['famille', 'justifiee', 'Les prénoms de la maison'], ['lieu', 'relief', 'L’endroit qui compte']].filter(function (x) { return types.indexOf(x[0]) < 0; })[0];
+    if (sug) {
+      var es = PT.etat(sug[1], {});
+      html += '</ul><a class="tiroir__sugg" href="produit.html?modele=' + sug[1] + '"><span class="tiroir__sugg-vis">' + PT.svg(es, { titre: '' }).svg + '</span><span><span class="cote">Pour aller avec</span><b>' + sug[2] + '</b><span>À composer, dès ' + PT.euro(PT.prix(es)) + IC_FLECHE + '</span></span></a>';
+    } else html += '</ul>';
+    corps.innerHTML = html;
+    $$('.tiroir__sugg-vis svg', corps).forEach(function (s) { s.setAttribute('aria-hidden', 'true'); s.removeAttribute('role'); s.removeAttribute('aria-label'); });
     var st = Panier.sousTotal(), port = st >= FRANCO ? 0 : PORT, reste = FRANCO - st;
     pied.hidden = false;
     pied.innerHTML = '<div class="tiroir__seuil">' + (reste > 0 ? 'Plus que ' + PT.euro(reste) + ' pour la livraison offerte.' : 'La livraison vous est offerte.') +
-      '<div class="tiroir__jauge" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(st / FRANCO * 100)) + '%"></i></div></div>' +
+      '<div class="tiroir__jauge" aria-hidden="true"><i style="transform:scaleX(' + Math.min(1, st / FRANCO).toFixed(3) + ')"></i></div></div>' +
       '<dl class="tiroir__totaux"><div><dt>Sous-total</dt><dd>' + PT.euro(st) + '</dd></div><div><dt>Livraison suivie</dt><dd>' + (port ? PT.euro(port) : 'Offerte') + '</dd></div>' +
       '<div class="total"><dt>Total</dt><dd>' + PT.euro(st + port) + '</dd></div></dl>' +
       '<p class="tiroir__envoi">Expédition estimée le ' + PT.expedition(jours) + ', TVA incluse.</p>' +
-      '<button type="button" class="btn btn--plein btn--bloc" data-commander>Commander' + IC_FLECHE + '</button>';
+      '<button type="button" class="btn btn--plein btn--bloc" data-commander>Commander · ' + PT.euro(st + port) + IC_FLECHE + '</button>';
   }
   PT.ouvrirPanier = function (origine) { etape = 'panier'; dessinerPanier(); PT.ouvrir(tiroir, origine); };
+  /* Retour d'ajout : l'épreuve signée vole jusqu'au compteur, puis le tiroir s'ouvre (rien ne bouge sous reduced-motion). */
+  PT.envoyerAuPanier = function (depuis, origine) {
+    var cible = $('.entete [data-panier-n]'), a = depuis && depuis.getBoundingClientRect(), b = cible && cible.getBoundingClientRect();
+    var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calme || !a || !a.width || !b || !b.width || !depuis.animate) { PT.ouvrirPanier(origine); return; }
+    var v = depuis.cloneNode(true);
+    v.setAttribute('aria-hidden', 'true'); v.removeAttribute('role'); v.classList.add('vol');
+    v.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
+    document.body.appendChild(v);
+    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    v.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx * .45 + 'px,' + (dy * .45 - 60) + 'px) scale(.5) rotate(-6deg)', opacity: 1, offset: .55 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.08)', opacity: .3 }], { duration: 520, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = function () { v.remove(); PT.ouvrirPanier(origine); };
+  };
 
   /* ---------- Apparitions au défilement ---------- */
   function apparitions() {

@@ -10,7 +10,7 @@
   if (!p) {
     document.title = 'Goût introuvable · Gazouille';
     main.innerHTML = '<section class="container lost"><p class="eyebrow">Erreur de recette</p><h1 class="display">Ce goût n’existe pas (encore).</h1>' +
-      '<p>On a cherché partout, même au fond du frigo. Mais voici les quatre qui existent vraiment :</p><ul class="empty__chips">' +
+      '<p>On a cherché partout, même au fond du frigo. Mais voici les quatre qui existent vraiment\u00a0:</p><ul class="empty__chips">' +
       GZ.flavors.map(function (f) { return '<li><a class="chip chip--flavor" style="--c:' + f.color + '" href="produit.html?p=' + f.handle + '"><span class="dot" aria-hidden="true"></span>' + esc(f.name) + '</a></li>'; }).join('') + '</ul></section>';
     return;
   }
@@ -36,7 +36,7 @@
   function nutriTable() {
     return '<div class="nutri"><p class="nutri__title" id="nutri-t">Valeurs nutritionnelles</p><table aria-labelledby="nutri-t"><thead><tr><th scope="col"><span class="sr-only">Nutriment</span></th><th scope="col">100 ml</th><th scope="col">Canette 33 cl</th></tr></thead><tbody>' +
       p.nutrition.rows.map(function (r, i) { return '<tr' + (i === 3 ? ' class="sub"' : '') + '><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') +
-      '</tbody></table><p class="nutri__foot">Sans édulcorant · Sans conservateur · Vegan' + (p.caffeine ? ' · Caféine : ' + p.caffeine + ' mg/canette (maté)' : ' · Sans caféine') + '</p></div>';
+      '</tbody></table><p class="nutri__foot">Sans édulcorant · Sans conservateur · Vegan' + (p.caffeine ? ' · Caféine\u00a0: ' + p.caffeine + ' mg/canette (maté)' : ' · Sans caféine') + '</p></div>';
   }
   var slides;
   if (isFlavor) {
@@ -68,7 +68,7 @@
   var galleryHTML =
     '<div class="gallery" role="region" aria-roledescription="carrousel" aria-label="Photos de ' + esc(p.name) + '">' +
     '<div class="gallery__track" tabindex="0" aria-label="Faire défiler les photos">' +
-    slides.map(function (s, i) { return '<div class="gallery__slide' + (s.thumb ? '' : ' gallery__slide--nutri') + '" role="group" aria-roledescription="diapositive" aria-label="' + (i + 1) + ' sur ' + slides.length + ' : ' + s.label + '">' + s.html + '</div>'; }).join('') +
+    slides.map(function (s, i) { return '<div class="gallery__slide' + (s.thumb ? '' : ' gallery__slide--nutri') + '" role="group" aria-roledescription="diapositive" aria-label="' + (i + 1) + ' sur ' + slides.length + '\u00a0: ' + s.label + '">' + s.html + '</div>'; }).join('') +
     '</div>' +
     '<button type="button" class="gallery__nav gallery__nav--prev" aria-label="Photo précédente">' + A.icon('arrow') + '</button>' +
     '<button type="button" class="gallery__nav gallery__nav--next" aria-label="Photo suivante">' + A.icon('arrow') + '</button>' +
@@ -106,7 +106,7 @@
         '<a class="btn btn--lg btn--block btn--ink" href="#composer-section">Composer ma box' + A.icon('arrow', 'ico--down') + '</a>'
       : '<div class="pdp__price-line" aria-live="polite"><s class="pdp__was" data-was hidden></s><span class="pdp__price" data-price></span><span class="pdp__unit" data-unit></span></div>' +
         (p.subscription ? '<div class="toggle toggle--pdp" role="radiogroup" aria-label="Mode d’achat"><input class="sr-only" type="radio" name="mode" id="m-once" value="once" checked><label for="m-once">Achat unique</label>' +
-          '<input class="sr-only" type="radio" name="mode" id="m-sub" value="sub"><label for="m-sub">Abonnement <b>-15 %</b></label><span class="toggle__thumb" aria-hidden="true"></span></div>' +
+          '<input class="sr-only" type="radio" name="mode" id="m-sub" value="sub"><label for="m-sub">Abonnement <b>-15\u00a0%</b></label><span class="toggle__thumb" aria-hidden="true"></span></div>' +
           '<p class="sub-note" data-sub-note hidden>' + A.icon('repeat') + 'Livré toutes les 4 semaines. Pause, changement de goût ou annulation en 2 clics, sans frais.</p>' : '') +
         packsHTML() +
         '<div class="buy-row" id="buy-row"><div class="stepper stepper--lg" role="group" aria-label="Quantité"><button type="button" data-qty="-1" aria-label="Diminuer la quantité" disabled>' + A.icon('minus') + '</button>' +
@@ -114,11 +114,11 @@
         '<button type="button" class="btn btn--lg btn--ink btn--grow" id="atc" data-pdp-add><span data-atc-label>Ajouter au panier</span></button></div>') +
     '<ul class="assure">' +
       '<li>' + A.icon('truck') + '<p><span data-delivery></span><br><span class="muted">Livraison 4,90 € · offerte dès 39 €</span></p></li>' +
-      '<li>' + A.icon('return') + '<p><strong>Pas convaincu ? On rembourse le 1er pack.</strong><br><a class="link" href="#acc-livraison" data-open-returns>Voir les conditions de retour</a></p></li>' +
+      '<li>' + A.icon('return') + '<p><strong>Pas convaincu\u202f? On rembourse le 1er pack.</strong><br><a class="link" href="#acc-livraison" data-open-returns>Voir les conditions de retour</a></p></li>' +
     '</ul>' +
     '<div class="accs">' + [
-      ['ingredients', 'Ingrédients', '<p>' + esc(p.ingredients) + '</p><p class="muted">Allergènes : aucun des 14 allergènes majeurs. Fabriqué dans un atelier qui ne traite pas de fruits à coque.</p>'],
-      ['nutrition', 'Nutrition', '<p>' + p.sugar + ' g de sucres et ' + p.nutrition.kcal + ' kcal par canette de 33 cl' + (p.caffeine ? (isFlavor ? ', ' + p.caffeine + ' mg de caféine (maté). Déconseillé aux enfants et aux femmes enceintes' : ' en moyenne. Seule Yuzu-Gingembre contient de la caféine (maté, ' + p.caffeine + ' mg), déconseillée aux enfants et aux femmes enceintes') : ', sans caféine') + '. Les sucres viennent uniquement des fruits : ni sucre ajouté au-delà de 1 g, ni édulcorant.</p>' + nutriTable()],
+      ['ingredients', 'Ingrédients', '<p>' + esc(p.ingredients) + '</p><p class="muted">Allergènes\u00a0: aucun des 14 allergènes majeurs. Fabriqué dans un atelier qui ne traite pas de fruits à coque.</p>'],
+      ['nutrition', 'Nutrition', '<p>' + p.sugar + ' g de sucres et ' + p.nutrition.kcal + ' kcal par canette de 33 cl' + (p.caffeine ? (isFlavor ? ', ' + p.caffeine + ' mg de caféine (maté). Déconseillé aux enfants et aux femmes enceintes' : ' en moyenne. Seule Yuzu-Gingembre contient de la caféine (maté, ' + p.caffeine + ' mg), déconseillée aux enfants et aux femmes enceintes') : ', sans caféine') + '. Les sucres viennent uniquement des fruits\u00a0: ni sucre ajouté au-delà de 1 g, ni édulcorant.</p>' + nutriTable()],
       ['conservation', 'Conservation & consigne', commonConservation()],
       ['livraison', 'Livraison & retours', commonLivraison()]
     ].map(function (a) {
@@ -126,10 +126,10 @@
         '<div class="acc__panel" id="accp-' + a[0] + '" role="region" aria-labelledby="acc-' + a[0] + '" hidden><div class="acc__inner">' + a[2] + '</div></div></div>';
     }).join('') + '</div>';
   function commonConservation() {
-    return '<p>À conserver au frais et à l’abri de la lumière. Meilleure entre 4 et 6 °C · compte 2 h au frigo, ou 15 min au congélateur si l’apéro a commencé sans toi.</p><p>À consommer de préférence avant la date imprimée sous la canette (12 mois). Une fois ouverte, elle se boit dans la journée : les bulles n’attendent personne.</p><p><strong>Consigne :</strong> nos canettes sont en aluminium recyclé à 70 % et recyclables à l’infini. Pas encore de consigne pour les canettes en France : direction le bac jaune, sans les écraser, le tri optique les reconnaît mieux entières.</p>';
+    return '<p>À conserver au frais et à l’abri de la lumière. Meilleure entre 4 et 6 °C · compte 2 h au frigo, ou 15 min au congélateur si l’apéro a commencé sans toi.</p><p>À consommer de préférence avant la date imprimée sous la canette (12 mois). Une fois ouverte, elle se boit dans la journée\u00a0: les bulles n’attendent personne.</p><p><strong>Consigne\u00a0:</strong> nos canettes sont en aluminium recyclé à 70\u00a0% et recyclables à l’infini. Pas encore de consigne pour les canettes en France\u00a0: direction le bac jaune, sans les écraser, le tri optique les reconnaît mieux entières.</p>';
   }
   function commonLivraison() {
-    return '<p><strong>Livraison :</strong> 4,90 € en point relais ou à domicile, offerte dès 39 €. Commande passée avant 13 h un jour ouvré = expédiée le jour même, livrée le surlendemain.</p><p id="retours"><strong>Retours :</strong> pas convaincu ? On te rembourse ton premier pack, même entamé, dans les 30 jours. Écris-nous, on t’envoie une étiquette de retour prépayée.</p><p><strong>Abonnement :</strong> sans engagement. Tu changes de goût, décales ou annules en deux clics depuis ton compte, jusqu’à 3 jours avant l’envoi.</p>';
+    return '<p><strong>Livraison\u00a0:</strong> 4,90 € en point relais ou à domicile, offerte dès 39 €. Commande passée avant 13 h un jour ouvré = expédiée le jour même, livrée le surlendemain.</p><p id="retours"><strong>Retours\u00a0:</strong> pas convaincu\u202f? On te rembourse ton premier pack, même entamé, dans les 30 jours. Écris-nous, on t’envoie une étiquette de retour prépayée.</p><p><strong>Abonnement\u00a0:</strong> sans engagement. Tu changes de goût, décales ou annules en deux clics depuis le lien de ton e-mail, jusqu’à 3 jours avant l’envoi.</p>';
   }
 
 
@@ -155,7 +155,7 @@
       : [[p.sugar + ' g', 'de sucre max par canette'], [p.nutrition.kcal + ' kcal', 'en moyenne pour 33 cl'], [p.caffeine + ' mg', 'de caféine, dans Yuzu seulement'], ['0', 'édulcorant, colorant ou conservateur']]).map(function (f, i) {
       return '<div class="fact" data-reveal style="--i:' + i + '"><span class="fact__v">' + f[0] + '</span><span class="fact__l">' + f[1] + '</span></div>';
     }).join('') + '</div></section>' +
-    bandHTML(isFlavor ? [p.notes[0], p.notes[1], p.sugar + ' g de sucre', 'Zéro édulcorant', 'Canette 33 cl', 'Livré après-demain'] : ['4 goûts', '4 g de sucre max', 'Zéro édulcorant', 'Livré après-demain', '-15 % en abonnement']) +
+    bandHTML(isFlavor ? [p.notes[0], p.notes[1], p.sugar + ' g de sucre', 'Zéro édulcorant', 'Canette 33 cl', 'Livré après-demain'] : ['4 goûts', '4 g de sucre max', 'Zéro édulcorant', 'Livré après-demain', '-15\u00a0% en abonnement']) +
     '<section class="story container"><div class="story__text" data-reveal><p class="eyebrow">Ce qu’il y a dedans</p><h2 class="h2">' + (isFlavor ? 'Du vrai fruit, des plantes, des bulles. C’est tout.' : isBox ? 'Ton mix, tes règles.' : 'Les quatre, sans te prendre la tête.') + '</h2><p class="lead">' + esc(p.description) + '</p></div>' +
     mosaicHTML() + '</section>';
 
