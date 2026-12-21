@@ -557,7 +557,7 @@
               + '<p class="est-sous"><span>Sous-total options</span><span>' + euros(optTotal) + '</span></p>'
             : '<p class="est-opt-h">Aucune option : vous avez déjà tout ce qu’il faut.</p>')
           + '<p class="est-tot"><b>Estimation</b><span class="est-prix">' + prix + '</span></p>'
-          + '<p class="est-delai">Compter ' + delai + ', à partir du devis signé et de la réception de vos contenus. Paiement en deux fois, moitié à la commande, moitié à la livraison.</p>'
+          + '<p class="est-delai">Compter ' + delai + ', à partir du devis signé et de la réception de vos contenus. Paiement en deux fois&nbsp;: moitié à la commande, moitié à la mise en ligne.</p>'
           + (notes.length ? '<p class="est-fine">' + notes.join(' ') + '</p>' : '')
           + '<div class="est-voir"><p>À regarder avant l’appel</p><ul>'
           + voir.map(function (c) { return '<li><a href="portfolio.html#' + c[0] + '">' + c[1] + ' <span aria-hidden="true">→</span></a></li>'; }).join('')

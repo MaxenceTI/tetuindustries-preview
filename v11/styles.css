@@ -1916,4 +1916,7 @@ html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd
    de l italique (.h2 em). Sa ligne découpée prend la même police et la même ligne, sinon elle gagne 6 à 11 px. */
 .space .h2 .ln-i:has(em){font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:0;line-height:.9}
 
+/* offre.html : un bouton par colonne au bas du comparatif, pleine largeur pour que les quatre s’alignent. */
+.cmp-go .btn{width:100%;padding-inline:.75rem}
+
 /* === /v12 === */

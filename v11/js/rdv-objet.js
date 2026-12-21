@@ -87,7 +87,7 @@
     else lines.push('Je souhaite réserver un appel de 30 minutes.');
     if (state.objet) lines.push('Objet\u00a0: ' + state.objet + '.');
     if (resume) lines = lines.concat(resume.lignes);
-    lines.push('', 'Ce que je vends\u00a0: ', 'Ce que je cherche\u00a0: ', '', 'Bonne journée,');
+    lines.push('', 'Ce que je vends\u00a0: ', 'Ce que je cherche\u00a0: ', '', 'Merci,');
     link.setAttribute('href', 'mailto:contact@tetuindustries.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n')));
     message = 'À\u00a0: contact@tetuindustries.com\nObjet\u00a0: ' + subject + '\n\n' + lines.join('\n');
     var parts = [];
