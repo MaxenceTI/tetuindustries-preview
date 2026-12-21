@@ -32,19 +32,21 @@
   /* Objet demandé par le lien (?objet=audit, ou le libellé complet), sinon celui du résumé
      laissé par l'estimation ou le diagnostic (TI.resume, v12.js) : il est présélectionné, et le
      résumé part dans le message. Rien n'est envoyé tant que le visiteur n'envoie pas son e-mail. */
-  var OBJ = (window.TI && TI.objets) || {}, resume = window.TI && TI.resume ? TI.resume.lire() : null;
+  var OBJ = (window.TI && TI.objets) || {}, resume = null;
   function cocher(v) { Array.prototype.forEach.call(radios, function (x) { if (x.value === v) { x.checked = true; state.objet = v; } }); }
   (function () {
     var o = ''; try { o = new URLSearchParams(window.location.search).get('objet') || ''; } catch (e) { }
+    resume = window.TI && TI.resume ? TI.resume.pour(o) : null; /* seulement s'il parle du même objet */
     cocher(OBJ[o] || o);
     if (!state.objet && resume) cocher(OBJ[resume.objet]);
     if (!resume) return;
     var note = d.createElement('p'), txt = d.createElement('span'), b = d.createElement('b'), x = d.createElement('button');
     note.className = 'rdv-est'; note.setAttribute('data-rdv-est', '');
     b.textContent = resume.titre;
-    txt.appendChild(b); txt.appendChild(d.createTextNode((resume.de === 'diag' ? ' Repris' : ' Reprise') + ' dans votre message.'));
+    var nom = TI.resume.noms[resume.de] || ['le résumé', 'Repris'];
+    txt.appendChild(b); txt.appendChild(d.createTextNode(' ' + nom[1] + ' dans votre message.'));
     x.type = 'button'; x.className = 'rdv-est-x'; x.textContent = 'Effacer';
-    x.setAttribute('aria-label', 'Effacer ' + ({ est: 'l’estimation', diag: 'le diagnostic', compo: 'la sélection' }[resume.de] || 'le résumé') + ' du message');
+    x.setAttribute('aria-label', 'Effacer ' + nom[0] + ' du message');
     x.addEventListener('click', function () {
       TI.resume.effacer(); resume = null;
       var r = card.querySelector('input[name="objet"]:checked') || radios[0];

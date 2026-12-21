@@ -20,15 +20,27 @@
      (sessionStorage, jamais envoyé) : les pages Rendez-vous le reprennent dans l'objet,
      le message et le lien de réservation. Il disparaît à la fermeture de l'onglet,
      ou avec « Effacer ». Le dernier fait (estimation ou diagnostic) remplace l'autre.
-     Forme : { de: 'est' | 'diag', objet: code de TI.objets, titre, lignes: [...] }. */
+     Forme : { de: 'est' | 'diag' | 'compo' | 'pf', objet: code de TI.objets, ou '' si rien n'est à cocher, titre, lignes: [...] }. */
   TI.objets = { creation: 'Création de boutique', refonte: 'Refonte ou migration', audit: 'Audit de boutique', accompagnement: 'Accompagnement' };
   TI.resume = {
     lire: function () {
       try {
         var o = JSON.parse(w.sessionStorage.getItem('ti-rdv') || 'null');
-        return o && typeof o.titre === 'string' && Array.isArray(o.lignes) && TI.objets[o.objet] ? o : null;
+        return o && typeof o.titre === 'string' && Array.isArray(o.lignes) && (o.objet === '' || TI.objets[o.objet]) ? o : null;
       } catch (e) { return null; }
     },
+    /* Le résumé à reprendre sur un rendez-vous dont le lien demande cet objet (?objet=, code ou libellé).
+       Il ne suit que s'il parle du même objet : un appel « Accompagnement » ne reprend pas une estimation
+       de refonte. Le diagnostic suit aussi un audit ou une refonte. Sans objet dans le lien, il suit toujours.
+       Celui qui ne suit pas reste gardé dans la session pour une autre page. */
+    pour: function (objet) {
+      var r = TI.resume.lire(), code = objet;
+      for (var k in TI.objets) if (TI.objets[k] === objet) code = k;
+      if (!r || !TI.objets[code]) return r;
+      return r.objet === code || (r.de === 'diag' && (code === 'audit' || code === 'refonte')) ? r : null;
+    },
+    /* Selon l'origine : ce que « Effacer » retire du message, et l'accord de « Repris » avec le titre */
+    noms: { est: ['l’estimation', 'Reprise'], diag: ['le diagnostic', 'Repris'], compo: ['la sélection', 'Reprise'], pf: ['le portfolio', 'Repris'] },
     garder: function (o) { try { w.sessionStorage.setItem('ti-rdv', JSON.stringify(o)); } catch (e) { } },
     effacer: function () { try { w.sessionStorage.removeItem('ti-rdv'); } catch (e) { } }
   };
@@ -225,6 +237,20 @@
       d.addEventListener('click', function (e) { if (!pfn.contains(e.target)) close(false); });
       d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(true); });
     })();
+
+    /* ---------- Portfolio : le concept regardé suit vers le rendez-vous ----------
+       « Parler d'une boutique comme celle-ci » laisse son nom dans le résumé (TI.resume), comme l'estimation. */
+    $$('.demo a.link-arrow[href^="rendez-vous.html"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var s = a.closest('.demo'), h2 = s && $('h2', s), tag = s && $('.demo-tag', s);
+        if (!h2) return;
+        var nom = h2.textContent.trim(), genre = tag ? tag.textContent.split('·').pop().trim().toLowerCase() : '';
+        TI.resume.garder({
+          de: 'pf', objet: 'creation', titre: 'Le concept regardé\u00a0: ' + nom,
+          lignes: ['Concept regardé sur votre portfolio\u00a0: ' + nom + (genre ? ' (' + genre + ')' : '') + '.']
+        });
+      });
+    });
 
     /* ---------- Pages légales : la rubrique du sommaire suit la lecture ----------
        Est active la dernière rubrique dont le titre a passé 45 % de la hauteur d'écran.
@@ -541,7 +567,7 @@
            et en dessous), l'audit passe devant l'appel ; au-dessus, l'appel d'abord. */
         /* l'audit sur la page Offre : sa carte sous 1024 px, sinon le tableau comparatif (les cartes y sont masquees) */
         var audit = w.matchMedia('(max-width: 1023px)').matches ? 'offre.html#cc-audit' : 'offre.html#cmp-title';
-        var appel = '<a class="btn ' + (note < BASSE ? 'btn-line' : 'btn-ink') + '" href="rendez-vous.html?objet=audit"><span class="btn-txt"><span>Parler de mon diagnostic</span></span></a>';
+        var appel = '<a class="btn ' + (note < BASSE ? 'btn-line' : 'btn-ink') + '" href="rendez-vous.html' + (note < BASSE ? '?objet=audit' : '') + '"><span class="btn-txt"><span>Parler de mon diagnostic</span></span></a>';
         h += '<div class="aud-suite">'
           + '<p class="btn-row">'
           + (note < BASSE
@@ -553,9 +579,10 @@
 
         out.innerHTML = h;
         if (live) live.textContent = 'Note : ' + note + ' sur 100. ' + pal[1];
-        /* Le resume suit vers le rendez-vous : la note et les corrections prioritaires. */
+        /* Le resume suit vers le rendez-vous : la note et les corrections prioritaires.
+           À partir de 68, aucun objet n'est coché d'office (pas d'audit payant pour une boutique qui va bien). */
         TI.resume.garder({
-          de: 'diag', objet: 'audit', titre: 'Votre diagnostic\u00a0: ' + note + '/100',
+          de: 'diag', objet: note < BASSE ? 'audit' : '', titre: 'Votre diagnostic\u00a0: ' + note + '/100',
           lignes: ['Diagnostic fait sur votre site\u00a0: ' + note + '/100, sur ' + e.repondu + ' réponse' + (e.repondu > 1 ? 's' : '') + '.']
             .concat(trois.length ? ['Les corrections prioritaires\u00a0:'].concat(trois.map(function (m, i) { return (i + 1) + '. ' + m.reco; })) : [])
         });

@@ -110,7 +110,7 @@ em{font-style:italic}
 .btn-line::before{background:var(--paper-3)}
 .btn-line:hover{box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
 .btn-sm{min-height:44px;padding:.6rem 1.1rem;font-size:var(--fs-2)}
-.btn-lg{min-height:56px;padding:1rem 1.7rem;font-size:var(--fs-3)}
+.btn-lg{min-height:64px;padding:1rem 1.7rem;font-size:var(--fs-3)}
 .btn-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:var(--sp-4)}
 
 /* ---------- Header ---------- */
@@ -1993,12 +1993,13 @@ html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd
 
 /* I8. La section sombre s'ouvre : elle arrive en carte arrondie un peu en retrait et s'élargit jusqu'aux
    bords pendant qu'on défile (avant / après de l'accueil, composeur de l'offre).
-   I9. Le pied de page monte comme une feuille : bords hauts arrondis, qui se tendent à l'arrivée.
+   I9. Le pied de page monte comme une feuille : bords hauts arrondis, qui se tendent à l'arrivée (au plus tard
+   quand il est entier à l'écran : sans bande d'appel, le pied du rendez-vous est plus court que 45vh et restait arrondi).
    clip-path seulement, posé à l'approche et ôté une fois ouvert (TI.approche, js/v12.js). */
 @supports (animation-timeline:view()){
 @media (prefers-reduced-motion:no-preference){
 .cu-sec.ti-pres:not(.ti-vu),.cq-sec.ti-pres:not(.ti-vu){animation:ti-ouvre 1s linear both;animation-timeline:view();animation-range:entry 0% entry 60vh}
-.foot.ti-pres:not(.ti-vu){animation:ti-feuille 1s linear both;animation-timeline:view();animation-range:entry 0% entry 45vh}
+.foot.ti-pres:not(.ti-vu){animation:ti-feuille 1s linear both;animation-timeline:view();animation-range:entry 0% entry min(45vh,100%)}
 }}
 :root{--ouvre-x:4%;--ouvre-r:28px}
 @media (max-width:899px){:root{--ouvre-x:2.5%;--ouvre-r:18px}}

@@ -33,9 +33,11 @@
   /* Objet demandé par le lien (?objet=audit), et résumé laissé par l'estimation ou le diagnostic
      (TI.resume, v12.js, gardé dans l'onglet) : ils suivent dans l'e-mail prérempli et dans la
      réservation Calendly, qui préremplit la première question du formulaire avec a1. */
-  var OBJ = (window.TI && TI.objets) || {}, resume = window.TI && TI.resume ? TI.resume.lire() : null;
-  var lien = ''; try { lien = OBJ[new URLSearchParams(window.location.search).get('objet') || ''] || ''; } catch (e) { }
-  var objet = lien || (resume ? OBJ[resume.objet] : '');
+  var OBJ = (window.TI && TI.objets) || {}, o = '';
+  try { o = new URLSearchParams(window.location.search).get('objet') || ''; } catch (e) { }
+  var lien = OBJ[o] || '';
+  var resume = window.TI && TI.resume ? TI.resume.pour(o) : null; /* seulement s'il parle du même objet */
+  var objet = lien || (resume && OBJ[resume.objet]) || '';
   var mailto = d.querySelector('[data-er-mailto]'), cal = d.querySelector('[data-er-cal]');
   var CAL = cal ? cal.getAttribute('href').split('?')[0] : '';
   function poser() {
@@ -57,9 +59,10 @@
     var note = d.createElement('p'), txt = d.createElement('span'), b = d.createElement('b'), x = d.createElement('button');
     note.className = 'rdv-est';
     b.textContent = resume.titre;
-    txt.appendChild(b); txt.appendChild(d.createTextNode((resume.de === 'diag' ? ' Repris' : ' Reprise') + ' dans votre réservation.'));
+    var nom = TI.resume.noms[resume.de] || ['le résumé', 'Repris'];
+    txt.appendChild(b); txt.appendChild(d.createTextNode(' ' + nom[1] + ' dans votre réservation.'));
     x.type = 'button'; x.className = 'rdv-est-x'; x.textContent = 'Effacer';
-    x.setAttribute('aria-label', 'Effacer ' + ({ est: 'l’estimation', diag: 'le diagnostic', compo: 'la sélection' }[resume.de] || 'le résumé') + ' de la réservation');
+    x.setAttribute('aria-label', 'Effacer ' + nom[0] + ' de la réservation');
     x.addEventListener('click', function () {
       TI.resume.effacer(); resume = null; objet = lien;
       note.parentNode.removeChild(note); if (cal) cal.focus();
