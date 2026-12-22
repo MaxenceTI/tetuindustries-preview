@@ -4,10 +4,18 @@
    1. Tout reste clair : les sections qui passaient au noir deviennent sable, avec cadre et accent vermillon.
    2. L'en-tête ne change plus : même capsule claire du haut au bas de la page, sans flou ni fondu.
    3. Animations allégées : rien qui repeigne une section entière à chaque image (clip-path, flou, mélange).
+   4. Harmonie des fonds : trois teintes d'une même famille chaude, fondus entre sections, rythme régulier.
    ========================================================= */
 .essai-fluide{
-  --sable:#F3EDE3;      /* fond des anciennes sections sombres */
-  --sable-2:#EAE1D3;    /* cadres, tuiles */
+  /* Système de fonds (4.) : papier, sable, sable foncé. Le blanc des cartes est celui du papier. */
+  --papier:#FFFFFF;     /* fond de page, cartes posées sur le sable */
+  --sable:#F3EDE3;      /* bandes de section, cartes posées sur le papier */
+  --sable-fonce:#EAE1D3;/* tuiles, puits, survols */
+  --sable-2:var(--sable-fonce);
+  --fondu:clamp(80px,4rem + 6vw,180px); /* hauteur du fondu papier / sable */
+  /* les gris froids du site (#F4F4F5, #E6E6E9) passent dans la même famille chaude */
+  --paper-2:var(--sable);
+  --paper-3:var(--sable-fonce);
   --sable-trait:rgba(74,52,28,.14);
   --sable-gris:#55514B; /* texte secondaire sur sable : 7,1:1 */
   --sable-gris-2:#68635B;/* mentions sur sable : 5,2:1 */
@@ -32,9 +40,9 @@
 .essai-fluide .cu-sec{
   background:var(--sable);color:var(--ink);
   --cq-verm:#B8402B;--cq-gris:var(--sable-gris);
-  border-block:1px solid var(--sable-trait)
+  border-block:0
 }
-.essai-fluide .cu-sec::before{background:radial-gradient(56% 70% at 22% 0%,rgba(219,85,64,.10),transparent 68%)}
+.essai-fluide .cu-sec::before{display:none}
 .essai-fluide .cu-sec .h2{color:var(--ink)}
 .essai-fluide .cu{box-shadow:0 0 0 1px var(--sable-trait),0 30px 60px -36px rgba(74,52,28,.45);border-radius:var(--r-m);overflow:hidden}
 .essai-fluide .cu-et-g{background:rgba(255,255,255,.92);color:var(--ink)}
@@ -43,11 +51,11 @@
 /* ---------- 1. Plus de noir : le composeur (offre) ---------- */
 .essai-fluide .cq-sec{
   background:var(--sable);color:var(--ink);
-  border-block:1px solid var(--sable-trait);
+  border-block:0;
   --cq-trait:rgba(74,52,28,.16);--cq-trait-2:rgba(74,52,28,.10);
   --cq-gris:var(--sable-gris);--cq-gris-2:var(--sable-gris-2);--cq-verm:#B8402B
 }
-.essai-fluide .cq-sec::before{background:radial-gradient(58% 70% at 16% 0%,rgba(219,85,64,.10),transparent 68%),radial-gradient(48% 60% at 88% 8%,rgba(120,150,190,.10),transparent 70%)}
+.essai-fluide .cq-sec::before{display:none}
 .essai-fluide .cq-sec::after{display:none}
 .essai-fluide .cq-sec .h2{color:var(--ink)}
 .essai-fluide .cq-dock{background:rgba(255,255,255,.72);border-color:var(--cq-trait);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 18px 40px -30px rgba(74,52,28,.5)}
@@ -65,12 +73,12 @@
 /* ---------- 1. Plus de noir : pied de page ---------- */
 .essai-fluide .foot{
   background:var(--sable);color:var(--ink);
-  border-top:1px solid var(--sable-trait);
+  border-top:0;
   --f-dim:var(--sable-gris);--f-line:rgba(74,52,28,.18);--f-acc:#B8402B
 }
 .essai-fluide .foot .btn-verm{background:#B8402B;border-color:#B8402B;color:#fff}
 .essai-fluide .foot .btn-verm .btn-ico{background:#fff;color:#B8402B}
-.essai-fluide .foot-plaque{background:#fff;border-block:1px solid var(--sable-trait)}
+.essai-fluide .foot-plaque{background:transparent;border-block:1px solid var(--f-line)}
 .essai-fluide .foot-nav a{color:var(--ink)}
 .essai-fluide .foot-legal a:focus-visible{color:var(--ink);border-bottom-color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.essai-fluide .foot-legal a:hover{color:var(--ink);border-bottom-color:var(--ink)}}
@@ -129,3 +137,33 @@
 .essai-fluide .pfn-n{color:var(--sable-gris)}
 .essai-fluide .pfn-bar{background:rgba(74,52,28,.16)}
 @media (hover:hover) and (pointer:fine){.essai-fluide .pfn-b:hover,.essai-fluide .pfn-cur:hover{background:var(--sable-2)}}
+
+/* ---------- 4. Harmonie des fonds ----------
+   Trois teintes, une seule famille chaude :
+     papier #FFFFFF : fond de page, et cartes posées sur le sable ;
+     sable  #F3EDE3 : bandes de section, et cartes posées sur le papier ;
+     sable foncé #EAE1D3 : tuiles, puits, survols.
+   Règle : une carte est toujours d'une autre teinte que son fond (sable sur papier, papier sur sable),
+   jamais d'une teinte voisine. Les gris froids du site sont remplacés par le sable (voir --paper-2 / --paper-3).
+   Rythme : une bande sable toutes les trois sections environ, entrée et sortie en fondu (--fondu),
+   sans filet dur ni halo coloré au bord. La dernière section glisse dans le sable du pied de page. */
+
+/* les bandes sable : fondu en entrée et en sortie */
+.essai-fluide #avant-apres,.essai-fluide #composer,
+.essai-fluide #le-test,.essai-fluide #ma-boutique,.essai-fluide #perche{
+  background:linear-gradient(180deg,var(--papier) 0,var(--sable) var(--fondu),var(--sable) calc(100% - var(--fondu)),var(--papier) 100%);
+  border-block:0
+}
+/* fin de page : la dernière section se fond dans le pied de page (même sable, sans filet) */
+.essai-fluide.page-home #a-propos{background:linear-gradient(180deg,var(--papier) calc(100% - var(--fondu)),var(--sable) 100%)}
+.essai-fluide #risque,.essai-fluide main>section.proof:last-of-type{background:linear-gradient(180deg,var(--papier) 0,var(--sable) var(--fondu))}
+.essai-fluide #risque~.sec{background:var(--sable)}
+
+/* sur le sable, les cartes secondaires passent au papier (sinon elles disparaissent sur leur fond) */
+.essai-fluide :is(#avant-apres,#composer,#le-test,#ma-boutique,#perche,#risque,#risque~.sec,main>section.proof:last-of-type,.foot){--paper-2:var(--papier)}
+.essai-fluide main>section.proof:last-of-type .quote{background:var(--papier)}
+/* dans une carte papier posée sur le sable, l'encart reste sable */
+.essai-fluide #risque .risq-c{background:var(--sable)}
+
+/* l'offre : Signature est la seule carte teintée (sable + cadre vermillon), les trois autres sont papier */
+.essai-fluide .o-plus{background:var(--papier)}
