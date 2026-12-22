@@ -240,8 +240,7 @@
         }).join('') + '</ul>';
       pied.hidden = false;
       pied.innerHTML = '<dl class="comptes"><div class="comptes__total"><dt>Réglé</dt><dd>' + LR.euros(commande.total) + '</dd></div></dl>'
-        + '<a class="btn btn--trait btn--large" href="collection.html">Voir l’inventaire mis à jour</a>'
-        + '<p style="text-align:center"><button type="button" class="rejouer" data-remettre>Remettre toutes les pièces en vente</button></p>';
+        + '<a class="btn btn--trait btn--large" href="collection.html">Voir l’inventaire mis à jour</a>';
       return;
     }
     if (!ids.length) {
@@ -290,8 +289,7 @@
         + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + LR.euros(st + frais) + '</dd></div></dl>'
         + '<button type="button" class="btn btn--vert btn--large" data-commander>Confirmer et payer</button>'
       : '<p class="tiroir__note">Plus aucune pièce ne vous est réservée. Celles de la liste sont reparties en vente.</p>'
-        + '<a class="btn btn--trait btn--large" href="collection.html">Retourner à l’inventaire</a>')
-      + '<p style="text-align:center"><button type="button" class="rejouer" data-remettre>Remettre toutes les pièces en vente</button></p>';
+        + '<a class="btn btn--trait btn--large" href="collection.html">Retourner à l’inventaire</a>');
   }
 
   /* Le premier jour où l'on peut avoir la pièce. L'atelier ouvre du mardi au samedi. */
@@ -408,6 +406,8 @@
     monter();
     peindre();
     $$('[data-ouvrir-panier]').forEach(function (b) { b.addEventListener('click', ouvrir); });
+    /* Remise à zéro des réservations et des ventes : depuis la page des mentions seulement. */
+    $$('[data-remettre-tout]').forEach(function (b) { b.addEventListener('click', function () { LR.panier.remettre(); LR.dire('Toutes les pièces sont de nouveau en vente.'); }); });
     var bm = $('[data-menu]'), nav = $('#menu');
     if (bm && nav) {
       var basculer = function (ouvert) {

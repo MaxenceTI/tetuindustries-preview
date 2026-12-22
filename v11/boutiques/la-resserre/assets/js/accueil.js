@@ -62,7 +62,7 @@
     var essai = $('#hero-essai'), lot = LR.lot('fauteuil-cognac');
     function peindre() {
       var e = LR.etat(lot), r = LR.reste(lot.id);
-      var h2 = '<p class="etq etq--vert">Essayez la réservation</p>';
+      var h2 = '<p class="etq etq--vert">' + (e === 'mienne' ? 'Votre réservation' : e === 'vendue' ? 'Vendu' : 'Réserver une pièce') + '</p>';
       if (e === 'mienne') {
         h2 += '<p class="compte">Réservée pour vous encore <b data-compte="' + lot.id + '">' + LR.texteCompte(r) + '</b></p>'
           + '<span class="jauge" aria-hidden="true"><span data-jauge="' + lot.id + '" style="width:100%"></span></span>'

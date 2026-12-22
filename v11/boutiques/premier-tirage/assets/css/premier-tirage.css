@@ -558,7 +558,7 @@ main:focus, .tiroir:focus, .menu:focus, .bat:focus { outline: none; }
   .hero__texte { display: contents; }
   .hero__grille { row-gap: 0; }
   .hero__grille > .hero__table { order: 1; max-width: min(100%, max(280px, 38svh)); margin-top: 18px; }
-  .hero__chapo, .essai { order: 2; }
+  .essai { order: 2; }
   .tete { grid-template-columns: 1fr; }
   .tete__texte { justify-self: start; }
   .faits ul { grid-template-columns: 1fr 1fr; }
