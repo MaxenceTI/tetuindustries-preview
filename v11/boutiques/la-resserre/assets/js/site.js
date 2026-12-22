@@ -153,7 +153,7 @@
       + '<div class="carte__tete"><h3 class="carte__nom"><a href="' + href + '">' + l.nom + '</a></h3>'
       + '<p class="carte__prix">' + LR.euros(l.prix) + '</p></div>'
       + '<p class="carte__etat">' + LR.pastille(e, true) + '</p>'
-      + '<p class="carte__meta"><span class="sr">Lot ' + l.lot + '</span><span>' + ep.court + '</span><span>' + pi.court + '</span><span>' + l.dim.l + ' x ' + l.dim.p + ' x ' + l.dim.h + ' cm</span></p>';
+      + '<p class="carte__meta"><span class="sr">Lot ' + l.lot + '</span><span>' + ep.court + '</span><span>' + pi.court + '</span><span>' + l.dim.l + ' × ' + l.dim.p + ' × ' + l.dim.h + ' cm</span></p>';
     return art;
   };
 

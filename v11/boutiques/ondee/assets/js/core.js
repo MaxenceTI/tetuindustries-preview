@@ -249,9 +249,9 @@
       '<div class="modal modal--demo" id="demo-modal" data-overlay role="dialog" aria-modal="true" aria-labelledby="demo-title" aria-describedby="demo-desc" tabindex="-1" hidden>' +
         '<button type="button" class="icon-btn modal__close" data-close aria-label="Fermer">' + I.close + '</button>' +
         '<div class="modal__drop" aria-hidden="true">' + I.drop + '</div>' +
-        '<h2 id="demo-title" class="modal__title">Démonstration\u202f: aucun paiement</h2>' +
-        '<p id="demo-desc">Ondée est une boutique de démonstration. Aucune commande n’est enregistrée, aucun paiement n’est effectué et rien ne vous sera expédié.</p>' +
-        '<p class="modal__small">Un concept TETU Industries.</p>' +
+        '<h2 id="demo-title" class="modal__title">Le paiement s’ouvre ici</h2>' +
+        '<p id="demo-desc">Sur la vraie boutique, cette fenêtre laisse place au paiement sécurisé\u202f: carte bancaire ou paiement mobile. Rien n’est débité depuis cette page, et votre panier reste intact.</p>' +
+        '<p class="modal__small">Site réalisé par TETU Industries.</p>' +
         '<button type="button" class="btn btn--primary" data-close data-autofocus>Continuer la visite</button>' +
       '</div>' +
       '<div class="toasts" aria-live="polite" aria-atomic="false"></div>';

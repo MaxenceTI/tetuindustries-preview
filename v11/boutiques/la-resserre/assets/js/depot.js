@@ -72,7 +72,7 @@
         + '<div class="champ"><label for="d-ville">Où se trouve la pièce</label>'
         + '<input type="text" id="d-ville" name="ville" autocomplete="address-level2" placeholder="Bordeaux, 33100" value="' + rep.ville + '"><small>Enlèvement offert en Gironde dès deux pièces.</small></div></div>'
         + '<div class="champ"><label for="d-mail">Votre adresse</label>'
-        + '<input type="email" id="d-mail" name="mail" autocomplete="email" placeholder="prenom@exemple.fr" value="' + rep.mail + '"><small>Pour vous envoyer l’estimation, rien d’autre.</small></div>'
+        + '<input type="email" id="d-mail" name="mail" autocomplete="email" placeholder="prenom@mail.fr" value="' + rep.mail + '"><small>Pour vous envoyer l’estimation, rien d’autre.</small></div>'
         + '<div><p class="etq" style="display:block;margin-bottom:8px">Ce que cela donnerait</p><dl class="recap-depot" id="d-recap"></dl></div>'
         + '<p class="depot__err" id="err" hidden>Il manque le prix attendu ou une adresse valable.</p>'
         + '</fieldset>';

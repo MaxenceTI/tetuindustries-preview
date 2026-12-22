@@ -378,7 +378,7 @@
       '<div class="card__body"><div class="card__row"><h3 class="card__name"><a href="produit.html?p=' + p.handle + '">' + C.esc(p.name) + '</a></h3>' +
       '<span class="card__price">' + C.price(p.price) + unit + '</span></div>' +
       '<p class="card__stock"><span class="tnum" aria-label="' + total + ' pièces restantes sur ' + S.dropSize + '">' + C.pad(total, 3) + '/' + S.dropSize + '</span>' + C.ascii(total / S.dropSize, 10) + '</p>' +
-      '<div class="card__sizes"><span class="meta">AJOUT RAPIDE · 1 TAP' + (p.colors.length > 1 ? ' · ' + p.colors[0] : '') + '</span><div class="sizes" role="group" aria-label="Tailles ' + C.esc(p.name) + '">' + sizes + '</div></div>' +
+      '<div class="card__sizes"><span class="meta">AJOUT RAPIDE · 1 CLIC' + (p.colors.length > 1 ? ' · ' + p.colors[0] : '') + '</span><div class="sizes" role="group" aria-label="Tailles ' + C.esc(p.name) + '">' + sizes + '</div></div>' +
       '</div></article>';
   };
   doc.addEventListener('click', function (e) {

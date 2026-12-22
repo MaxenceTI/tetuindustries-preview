@@ -129,7 +129,7 @@
       '<div><dt>Intensité</dt><dd>' + D.intensite(b.intensite) + '<span>' + CS.intensites[b.intensite] + '\u00a0: ' +
         (b.intensite <= 2 ? 'elle se remarque en entrant, puis se fait oublier.' : b.intensite === 3 ? 'elle occupe la pièce sans passer la porte.' : 'elle remplit une grande pièce et gagne le couloir.') + '</span></dd></div>' +
       '<div><dt>Quand l’allumer</dt><dd><ul class="pictos">' + b.ambiances.map(function (a) { return '<li>' + D.ic(a) + CS.ambiances[a] + '</li>'; }).join('') + '</ul></dd></div>' +
-      '<div><dt>Où la poser</dt><dd><span>' + b.pieces.map(function (p) { return CS.pieces[p].nom; }).join(', ') + '.</span></dd></div>' +
+      '<div><dt>Où la poser</dt><dd><span>' + b.pieces.map(function (p, i) { var nom = CS.pieces[p].nom; return i ? nom.charAt(0).toLowerCase() + nom.slice(1) : nom; }).join(', ') + '.</span></dd></div>' +
       '<div><dt>Durée de combustion</dt><dd><ul class="durees">' + [120, 220, 400].map(function (t) {
         var f = CS.formats[t];
         return '<li><span>' + t + ' g</span><i><b style="width:' + Math.round(f.heures / 70 * 100) + '%"></b></i><strong>' + f.heures + ' h</strong></li>';

@@ -247,8 +247,8 @@
       zCadeau.hidden = true;
       zLignes.innerHTML = '<div class="tiroir__fin"><div class="tiroir__fin-bougie">' + D.bougie(CS.bougies[6], { taille: 220, allumee: true, cadre: 'serre', detail: false }) + '</div>' +
         '<p class="cote">C’est confirmé</p><h3>Merci, votre commande est enregistrée.</h3>' +
-        '<p>Vous recevez le récapitulatif par e-mail. Les bougies partent de l’atelier sous 48 heures.</p>' +
-        '<p class="cote">Démonstration&nbsp;: rien n’est réellement enregistré. Cire et Sel est une marque fictive imaginée par le studio TETU Industries.</p>' +
+        '<p>Vous recevez le récapitulatif par courriel. Les bougies partent de l’atelier sous 48 heures.</p>' +
+        '<p class="cote">Le paiement n’est pas ouvert sur cette boutique&nbsp;: rien n’est débité, rien n’est expédié.</p>' +
         '<div class="tiroir__fin-liens"><button type="button" class="btn btn--trait" data-retour-panier>Revenir au panier</button><a class="btn btn--plein" href="../../index.html">Découvrir le studio' + D.ic('fleche') + '</a></div></div>';
       zPied.innerHTML = ''; zPied.hidden = true;
       return;

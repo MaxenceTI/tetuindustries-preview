@@ -30,7 +30,7 @@ window.ONDEE_PRODUCTS = [
     ],
     inci: '<strong>Helianthus Annuus Seed Oil</strong>, Polyglyceryl-4 Oleate, <strong>Avena Sativa Kernel Oil</strong>, Caprylic/Capric Triglyceride, <strong>Avena Sativa Kernel Extract</strong>, Tocopherol, Parfum (huiles essentielles), Linalool.',
     usage: 'Sur visage sec, masser une à deux pressions du bout des doigts pendant 30 secondes. Mouiller les mains, masser encore\u202f: l’huile devient lait. Rincer à l’eau tiède.',
-    natural: '99 %',
+    natural: '99\u202f%',
     next: 'serum-rosee'
   },
   {
@@ -62,7 +62,7 @@ window.ONDEE_PRODUCTS = [
     ],
     inci: '<strong>Rosa Damascena Flower Water</strong>, Aqua, Glycerin, <strong>Sodium Hyaluronate</strong>, <strong>Avena Sativa Kernel Extract</strong>, Xanthan Gum, Sodium Levulinate, Sodium Anisate, Citric Acid.',
     usage: 'Matin et soir, déposer trois gouttes dans le creux de la main, réchauffer puis presser doucement sur le visage et le cou encore humides.',
-    natural: '98 %',
+    natural: '98\u202f%',
     next: 'baume-nuit'
   },
   {
@@ -91,9 +91,9 @@ window.ONDEE_PRODUCTS = [
       'La camomille romaine de la Drôme calme les sensations d’inconfort.',
       'Fond au contact de la peau, sans effet gras au réveil.'
     ],
-    inci: '<strong>Butyrospermum Parkii Butter</strong>, Caprylic/Capric Triglyceride, <strong>Chamaemelum Nobile Flower Extract</strong>, Simmondsia Chinensis Seed Oil, Cera Alba, <strong>Avena Sativa Kernel Oil</strong>, <strong>Kaolin</strong>, <strong>Illite</strong>, Tocopherol, Bisabolol.',
+    inci: '<strong>Butyrospermum Parkii Butter</strong>, Caprylic/Capric Triglyceride, <strong>Chamaemelum Nobile Flower Extract</strong>, Simmondsia Chinensis Seed Oil, Euphorbia Cerifera Cera, <strong>Avena Sativa Kernel Oil</strong>, <strong>Kaolin</strong>, <strong>Illite</strong>, Tocopherol, Bisabolol.',
     usage: 'Le soir, prélever une noisette, la fondre entre les paumes puis l’appliquer par pressions sur le visage. Insister sur les zones qui tiraillent.',
-    natural: '100 %',
+    natural: '100\u202f%',
     next: 'brume-ondee'
   },
   {
@@ -124,7 +124,7 @@ window.ONDEE_PRODUCTS = [
     ],
     inci: '<strong>Citrus Aurantium Amara Flower Water</strong>, Glycerin, <strong>Aloe Barbadensis Leaf Juice</strong>, Sodium Levulinate, Sodium Anisate, Lactic Acid.',
     usage: 'Après le bain, vaporiser à 20 cm du visage et du corps, yeux fermés. Laisser sécher à l’air libre ou presser avec les paumes.',
-    natural: '100 %',
+    natural: '100\u202f%',
     next: 'huile-lactee'
   },
   {
@@ -158,7 +158,7 @@ window.ONDEE_PRODUCTS = [
     ],
     inci: 'Voir chaque soin\u202f: Huile Lactée, Sérum Rosée, Brume Ondée. Listes complètes imprimées dans le coffret.',
     usage: 'Le matin\u202f: Huile Lactée émulsionnée à l’eau, Sérum Rosée pressé sur peau humide, Brume Ondée pour sceller. Quatre minutes, pas une de plus.',
-    natural: '99 %',
+    natural: '99\u202f%',
     next: 'baume-nuit'
   },
   {

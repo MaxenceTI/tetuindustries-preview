@@ -97,7 +97,7 @@
           '</form>' +
           '<ul class="assure">' +
             '<li>' + I.truck + '<div>' + (p.digital ? '<strong>Envoi immédiat par e-mail</strong>, ou à la date de votre choix.' :
-              '<strong data-delivery>' + deliveryText(d) + '</strong><span>Colissimo 4,90' + NN + '€ · offerte dès 60' + NN + '€ d’achat.</span>') + '</div></li>' +
+              '<strong data-delivery>' + deliveryText(d) + '</strong><span>Colissimo 4,90' + NN + '€ · offert dès 60' + NN + '€ d’achat.</span>') + '</div></li>' +
             '<li>' + returnIco() + '<div><strong>Retours 30 jours, même entamé.</strong><span>Remboursé sans question. <a href="#acc-livraison" data-open-acc="livraison">Voir la politique de retour</a></span></div></li>' +
             '<li>' + I.gift + '<div><strong>Un échantillon offert</strong><span>Choisissez-le dans le panier, parmi trois soins.</span></div></li>' +
           '</ul>' +

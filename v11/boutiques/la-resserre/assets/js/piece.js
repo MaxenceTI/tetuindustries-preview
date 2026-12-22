@@ -28,7 +28,7 @@
       ['Provenance', l.provenance],
       ['Plutôt pour', pi.nom],
       ['État', et.nom],
-      ['Dimensions', l.dim.l + ' x ' + l.dim.p + ' x ' + l.dim.h + ' cm'],
+      ['Dimensions', l.dim.l + ' × ' + l.dim.p + ' × ' + l.dim.h + ' cm'],
       ['Entrée à l’atelier', l.neuf ? 'Jeudi ' + LR.dateCourte(LR.jeudi(false)) : 'Il y a quelques semaines']
     ];
     $('#p-releve').innerHTML = releve.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('');
@@ -130,7 +130,7 @@
       return '<form class="avertir" id="p-avertir" novalidate>'
         + '<h3>Prévenez-moi si une pièce comme celle-ci arrive</h3>'
         + '<p>' + quoi + ' Nous déballons le jeudi&nbsp;: si un lot du même genre entre à l’atelier, vous recevez un message. Rien d’autre.</p>'
-        + '<div class="champ"><label for="av-mail">Votre adresse</label><input type="email" id="av-mail" name="mail" autocomplete="email" placeholder="prenom@exemple.fr" required></div>'
+        + '<div class="champ"><label for="av-mail">Votre adresse</label><input type="email" id="av-mail" name="mail" autocomplete="email" placeholder="prenom@mail.fr" required></div>'
         + '<div class="champ"><label for="av-quoi">Ce que vous cherchez</label><select id="av-quoi" name="quoi">'
         + LR.PIECES.map(function (x) { return '<option value="' + x.id + '"' + (x.id === l.piece ? ' selected' : '') + '>Une pièce pour ' + x.art + '</option>'; }).join('')
         + '</select></div>'

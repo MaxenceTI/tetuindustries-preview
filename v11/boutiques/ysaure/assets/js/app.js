@@ -321,11 +321,11 @@
   }
   doc.addEventListener('click', function (e) {
     var t = e.target.closest('[data-checkout]');
-    if (t) { e.preventDefault(); demoModal('Démonstration&#8239;: aucun paiement', 'Ysaure est une boutique de démonstration réalisée par TETU Industries. Aucune commande n’est enregistrée, aucun paiement n’est effectué, aucune pièce ne sera expédiée.', t); }
+    if (t) { e.preventDefault(); demoModal('Le paiement s’ouvre ici', 'Sur la vraie boutique, cette fenêtre laisse place au paiement sécurisé&#8239;: carte bancaire ou paiement en 3 fois sans frais dès 300&nbsp;€. Rien n’est débité depuis cette page, et votre sélection reste dans l’écrin.', t); }
     var r = e.target.closest('[data-rdv]');
-    if (r) { e.preventDefault(); demoModal('Prise de rendez-vous', 'Dans la boutique finale, ce bouton ouvre l’agenda de l’atelier. Sur cette démonstration, aucun créneau n’est réservé.', r); }
+    if (r) { e.preventDefault(); demoModal('Prise de rendez-vous', 'Sur la vraie boutique, ce bouton ouvre l’agenda de l’atelier pour choisir votre créneau. Depuis cette page, aucun créneau n’est réservé.', r); }
     var d = e.target.closest('[data-demo]');
-    if (d) { e.preventDefault(); demoModal('Page non incluse', '«&#8239;' + d.textContent.trim() + '&#8239;» ne fait pas partie des pages construites pour cette démonstration. Dans la boutique finale, ce lien mène à la page correspondante.', d); }
+    if (d) { e.preventDefault(); demoModal('Page à venir', '«&#8239;' + d.textContent.trim() + '&#8239;» aura sa propre page sur la vraie boutique. Elle n’est pas encore ouverte ici.', d); }
   });
 
 

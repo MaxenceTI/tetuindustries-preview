@@ -44,7 +44,7 @@ CRAN.products = [
       { svg: 'hood', alt: 'Fiche de mesures du hoodie, taille M, en centimètres' }
     ],
     acc: {
-      details: '<ul><li>Capuche double épaisseur, cordon à embout métal</li><li>Poche kangourou doublée</li><li>Bords-côtes 2×2 de 9 cm aux poignets et à la taille</li><li>Étiquette tissée «&#8239;CRAN/04 · N° /300&#8239;» à l’intérieur</li></ul>',
+      details: '<ul><li>Capuche double épaisseur, cordon à embout métal</li><li>Poche kangourou doublée</li><li>Bords-côtes 2×2 de 9 cm aux poignets et à la taille</li><li>Étiquette tissée «&#8239;CRAN/04 · N° ___/300&#8239;» à l’intérieur</li></ul>',
       matiere: '<p>100\u00a0% coton biologique, molleton 480 g/m² gratté à l’intérieur. Filé, tricoté, teint et confectionné à Barcelos (Portugal), dans un rayon de 40 km. Prélavé&#8239;: rétrécissement inférieur à 3\u00a0%.</p><p>Lavage à 30 °C sur l’envers, pas de sèche-linge.</p>',
       taille: '<p>Coupe carrée, épaules tombantes, longueur courte. Taille normalement pour un tombé ample&#8239;; prends une taille en dessous pour un fit classique.</p>'
     },
