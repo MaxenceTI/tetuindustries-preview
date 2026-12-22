@@ -8,13 +8,13 @@
     var quand = SC.maintenant();
     document.title = f.nom + ', ' + f.type.toLowerCase() + ' · Sous Cloche';
     $('#fil').innerHTML = '<a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="collection.html">La cave</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(f.nom) + '</span>';
-    /* Trois vues dessinées, légendées comme telles : sous la cloche, la coupe en détail, sur un plateau. */
+    /* Trois vues : sous la cloche, la coupe de près, sur un plateau. */
     var nu = function (id) { return SC.dessin(id).replace(/^<svg[^>]*>|<\/svg>$/g, ''); };
     var amis = SC.FROMAGES.filter(function (x) { return x.lait !== f.lait; }).slice(0, 2);
     var VUES = [
-      { nom: 'Sous cloche', ico: '<path d="M5 19v-6a9 9 0 0 1 18 0v6z"/><path d="M2 20h24"/>', leg: 'Dessin du morceau, à l’échelle du poids choisi.' },
-      { nom: 'Détail', ico: '<circle cx="12" cy="11" r="7"/><path d="M17 16l6 6"/>', leg: 'Vue de détail, dessinée&#8239;: la pâte et la croûte.' },
-      { nom: 'Plateau', ico: '<ellipse cx="14" cy="16" rx="12" ry="5"/><path d="M8 13l3-6 3 6M16 12h6v-3h-6z"/>', leg: 'Mise en situation, dessinée&#8239;: avec ' + esc(amis[0].nom) + ' et ' + esc(amis[1].nom) + '.' }
+      { nom: 'Sous cloche', ico: '<path d="M5 19v-6a9 9 0 0 1 18 0v6z"/><path d="M2 20h24"/>', leg: 'Le morceau sous la cloche, à l’échelle du poids choisi.' },
+      { nom: 'Détail', ico: '<circle cx="12" cy="11" r="7"/><path d="M17 16l6 6"/>', leg: 'De près&nbsp;: la pâte et la croûte.' },
+      { nom: 'Plateau', ico: '<ellipse cx="14" cy="16" rx="12" ry="5"/><path d="M8 13l3-6 3 6M16 12h6v-3h-6z"/>', leg: 'Sur le plateau, avec ' + esc(amis[0].nom) + ' et ' + esc(amis[1].nom) + '.' }
     ];
     $('#visuel').innerHTML = '<div class="vue est-active" data-vue="0"><div class="scene scene--grande" data-g="' + g + '">' + SC.scene(f.id, { titre: true }) + '</div>'
       + '<p class="pique" aria-hidden="true"><b>' + esc(f.nom) + '</b><span class="mono">' + esc(SC.LAITS[f.lait].nom) + ' · ' + SC.euros(f.prixKg) + '/kg</span></p></div>'
@@ -24,7 +24,7 @@
       + '<g transform="translate(118 66) scale(.5)">' + nu(amis[0].id) + '</g><g transform="translate(150 104) scale(.42)">' + nu(amis[1].id) + '</g><g transform="translate(-8 52) scale(.66)">' + nu(f.id) + '</g>'
       + '<g stroke="#13241C" stroke-width="1.6"><circle cx="196" cy="160" r="7" fill="#8E6FA8"/><circle cx="208" cy="156" r="7" fill="#7A5C94"/><circle cx="202" cy="168" r="7" fill="#8E6FA8"/><circle cx="214" cy="167" r="6" fill="#7A5C94"/></g>'
       + '<g fill="#B5853F" stroke="#13241C" stroke-width="1.4"><ellipse cx="38" cy="166" rx="7" ry="5"/><ellipse cx="52" cy="170" rx="6" ry="4.5"/></g></svg></div>'
-      + '<div class="vues"><div class="vues__g" role="group" aria-label="Vues du dessin">' + VUES.map(function (v, i) {
+      + '<div class="vues"><div class="vues__g" role="group" aria-label="Vues du fromage">' + VUES.map(function (v, i) {
         return '<button type="button" data-voir="' + i + '" aria-pressed="' + (i === 0) + '"><svg viewBox="0 0 28 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + v.ico + '</svg>' + v.nom + '</button>';
       }).join('') + '</div><p class="vues__leg" id="vues-leg">' + VUES[0].leg + '</p></div>';
     $('#visuel').addEventListener('click', function (e) {

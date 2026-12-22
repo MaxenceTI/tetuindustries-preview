@@ -27,7 +27,7 @@
   var aPhoto = !!T.PHOTOS[a.id];
   var PIECES = T.PIECES ? '<img class="fiche__photo" src="assets/img/' + T.PIECES[0] + '-800.webp" alt="' + T.PIECES[1] + '" width="800" height="600" decoding="async">' : '';
   var image = $('[data-f="image"]'), VUES = [
-    ['illu', 'La séance', aPhoto ? T.PHOTOS[a.id][1] : 'Illustration de l’atelier ' + a.nom.toLowerCase()],
+    ['illu', 'La séance', aPhoto ? T.PHOTOS[a.id][1] : 'La séance, à l’atelier'],
     ['photo', 'Le tour', 'Un tour en marche, la terre qui tourne'],
     ['pieces', 'Vos pièces', T.PIECES ? T.PIECES[1] : 'Des pièces à la sortie du four']
   ];
@@ -196,7 +196,7 @@
     var d = T.date(cle);
     if (d.getMonth() !== etat.mois || d.getFullYear() !== etat.an) { etat.an = d.getFullYear(); etat.mois = d.getMonth(); }
     rendreCal(0, garderFocus ? cle : null);
-    rendreCreneaux(); rendreCombien();
+    rendreCreneaux(true); rendreCombien();
     vocal.textContent = T.dateLongue(d) + ' : ' + (i.etat === 'complet' ? 'complet' : i.cs.length + (i.cs.length > 1 ? ' créneaux' : ' créneau'));
   }
 
@@ -239,7 +239,7 @@
   });
 
   /* ----- Créneaux du jour ----- */
-  function rendreCreneaux() {
+  function rendreCreneaux(arrive) {
     if (!etat.date) {
       var p = T.prochain(a);
       zoneCreneaux.innerHTML = '<div class="resa__vide">Les créneaux s’affichent dès qu’une date est choisie.' +
@@ -271,6 +271,8 @@
       }
     });
     zoneCreneaux.innerHTML = h + '</div>';
+    /* les créneaux du jour choisi arrivent l'un après l'autre */
+    if (arrive) { var liste = $('.creneaux', zoneCreneaux); if (liste) liste.classList.add('arrive'); }
   }
   zoneCreneaux.addEventListener('change', function (e) {
     if (e.target.name !== 'creneau') return;
@@ -327,7 +329,15 @@
       h += '<button type="button" class="btn btn--plein" data-ajouter aria-disabled="true" aria-describedby="aide-ajout">Ajouter au panier</button>';
     }
     h += '<p class="resa__aide" id="aide-ajout">' + (c ? 'Report gratuit jusqu’à 48 h avant la séance.' : (etat.date ? 'Choisissez un créneau pour continuer.' : 'Choisissez d’abord une date, puis un créneau.')) + '</p>';
+    var avant = zoneCombien.getAttribute('data-pret') === '1';
     zoneCombien.innerHTML = h;
+    zoneCombien.setAttribute('data-pret', c ? '1' : '0');
+    /* les étapes faites passent au bleu, le bouton s'éveille quand tout est choisi */
+    var blocs = $$('.resa__bloc', $('[data-resa]'));
+    if (blocs[0]) blocs[0].classList.toggle('est-fait', !!etat.date);
+    if (blocs[1]) blocs[1].classList.toggle('est-fait', !!c);
+    if (c && !avant) { var bt = $('[data-ajouter]', zoneCombien); if (bt) bt.classList.add('eveil'); }
+    if (annoncer && c) { var tot = $('.resa__total b', zoneCombien); if (tot) tot.classList.add('change'); }
     if (annoncer && c) vocal.textContent = q + ' ' + (personne ? (q > 1 ? 'participants' : 'participant') : (q > 1 ? a.unites : a.unite)) + ', total ' + T.euros(q * a.prix);
   }
   zoneCombien.addEventListener('click', function (e) {

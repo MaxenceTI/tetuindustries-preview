@@ -270,8 +270,8 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 .menu__adresse { margin-top: 28px; color: var(--gris); font-size: .95rem; }
 
 /* ---------- Apparitions ---------- */
-.js [data-apparait] { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--doux), transform .7s var(--doux); transition-delay: var(--retard, 0s); }
-.js [data-apparait].est-visible { opacity: 1; transform: none; }
+.io [data-apparait] { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--doux), transform .7s var(--doux); transition-delay: var(--retard, 0s); }
+.io [data-apparait].est-visible { opacity: 1; transform: none; }
 
 /* ---------- Accueil : ouverture ---------- */
 .hero { padding: clamp(36px, 5vw, 72px) 0 clamp(48px, 6vw, 88px); overflow: hidden; }
@@ -819,7 +819,7 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-  .js [data-apparait] { opacity: 1; transform: none; }
+  .io [data-apparait] { opacity: 1; transform: none; }
   .souligne path { stroke-dashoffset: 0; }
 }
 
@@ -831,7 +831,7 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 }
 
 /* ====== Le focus fait paraitre ====== */
-.js [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.io [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
 
 
 /* Bande photo pleine largeur, entre deux sections. */
@@ -860,3 +860,120 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 @keyframes tour-entre { from { transform: scale(1.16); opacity: .2; } }
 @keyframes tour-respire { to { transform: scale(1.07) translateY(-1.5%); } }
 @media (prefers-reduced-motion: reduce) { .hero__arche--photo img { animation: none; } }
+
+/* ====== Nuit du 22/12 : ouverture, scène des quatre temps, finitions ======
+   Tout ce qui bouge passe par transform et opacity. L'état final est le style
+   de base : si une animation ne part pas, la page reste entière et lisible. */
+
+/* Ouverture : les mots montent de la ligne, l'arche se pose sur une girelle qui tourne, la pastille tombe en vrillant. */
+.hero h1 .mot { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .08em .05em .16em; margin: -.08em -.05em -.16em; }
+.hero h1 .mot > span { display: inline-block; animation: mot-monte 1s var(--doux) both; animation-delay: calc(var(--i) * 75ms + 140ms); }
+@keyframes mot-monte { from { transform: translateY(112%) rotate(7deg); } }
+.souligne path { animation-delay: .95s; }
+.hero .surtitre, .hero .chapo, .hero__actions, .hero__points li { animation: hero-monte .8s var(--doux) both; }
+.hero .surtitre { animation-delay: .05s; }
+.hero .chapo { animation-delay: .62s; }
+.hero__actions { animation-delay: .74s; }
+.hero__points li:nth-child(1) { animation-delay: .86s; }
+.hero__points li:nth-child(2) { animation-delay: .94s; }
+.hero__points li:nth-child(3) { animation-delay: 1.02s; }
+@keyframes hero-monte { from { opacity: 0; transform: translateY(18px); } }
+
+.hero__arche { z-index: 1; animation: arche-pose 1.15s var(--doux) .2s both; }
+@keyframes arche-pose { from { opacity: 0; transform: translateY(70px) scale(.9); } }
+@keyframes tour-entre { from { transform: scale(1.38) translateY(7%); } }
+.hero__arche--photo img { animation-duration: 1.8s, 16s; animation-delay: .2s, 2s; }
+.hero__girelle { position: absolute; z-index: 0; left: -7%; width: 114%; bottom: -10.6%; height: auto; overflow: visible; animation: girelle-entre 1s var(--doux) .05s both; }
+@keyframes girelle-entre { from { opacity: 0; transform: translateY(26px) scale(.8, .6); } }
+.girelle__socle { fill: var(--nuit); }
+.girelle__dessus { fill: var(--terre-pale); stroke: var(--nuit); stroke-width: 2.5; }
+.girelle__sillon { fill: none; stroke: var(--terre); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 22 30; opacity: .55; animation: girelle-tourne 4.2s cubic-bezier(.2, .5, .3, 1) .2s both; }
+.girelle__sillon--2 { stroke-dasharray: 16 24; }
+.girelle__sillon--3 { stroke-dasharray: 10 18; }
+/* la girelle est lancée puis ralentit jusqu'à l'arrêt : pas de peinture continue */
+@keyframes girelle-tourne { to { stroke-dashoffset: -416; } }
+.girelle__sillon--2 { animation-name: girelle-tourne-2; }
+.girelle__sillon--3 { animation-name: girelle-tourne-3; }
+@keyframes girelle-tourne-2 { to { stroke-dashoffset: -400; } }
+@keyframes girelle-tourne-3 { to { stroke-dashoffset: -392; } }
+.hero__pastille { z-index: 2; animation: pastille-tombe 1s var(--elan) .95s both, flotte 5s ease-in-out 1.95s infinite; }
+@keyframes pastille-tombe { from { opacity: 0; transform: translateY(-80px) rotate(-220deg) scale(.4); } }
+@media (max-width: 900px) {
+  .hero__pastille { animation: pastille-tombe 1s var(--elan) .95s both; }
+}
+@media (max-width: 600px) {
+  .hero__image { margin-bottom: 44px; }
+}
+.adresse sup, .pied sup { font-size: .68em; line-height: 0; vertical-align: .42em; }
+
+/* Prochaines séances : la page du calendrier tombe, la jauge se remplit point par point. */
+.prochaines .seance__date { transform-origin: 50% 0; transition: transform .8s var(--elan) calc(var(--retard, 0s) + .2s); }
+.io .prochaines [data-apparait]:not(.est-visible) .seance__date { transform: perspective(500px) rotateX(-95deg); }
+.jauge i { transition: transform .45s var(--elan) calc(var(--j, 0) * 45ms + .35s); }
+.io [data-apparait]:not(.est-visible) .jauge i { transform: scale(0); }
+
+/* Les cartes d'atelier arrivent en cascade. */
+.io .grille > [data-apparait]:not(.est-visible) .carte__prix { transform: scale(0) rotate(-40deg); }
+.carte__prix { transition: transform .6s var(--elan) calc(var(--retard, 0s) + .3s); }
+
+/* Quatre temps : chaque rond tourne en place quand il arrive ; le four chauffe. */
+.temps__liste li { isolation: isolate; }
+.io .temps__liste li[data-apparait]:not(.est-visible) .temps__rond { transform: scale(.55) rotate(-40deg); }
+.temps__lueur { position: absolute; z-index: -1; inset: -18%; border-radius: 50%; background: radial-gradient(circle, rgba(243, 182, 63, .9) 0, rgba(220, 107, 69, .55) 38%, rgba(220, 107, 69, 0) 68%); opacity: 0; will-change: opacity, transform; pointer-events: none; }
+.temps__fil { display: none; }
+.temps__degres { position: absolute; left: 50%; bottom: -16px; z-index: 2; transform: translateX(-50%) rotate(-4deg); padding: 5px 14px 6px; border: var(--trait); border-radius: 999px; background: var(--nuit); color: var(--ocre); font-family: var(--titre); font-weight: 800; font-variation-settings: 'SOFT' 100; font-size: 1.05rem; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.temps__degres b { font-weight: 900; }
+@media (max-width: 480px) { .temps__degres { bottom: -12px; padding: 4px 9px 5px; font-size: .8rem; } }
+
+/* Sur grand écran, la section se fixe et se raconte au défilement : la terre passe d'une étape à l'autre. */
+@media (min-width: 1024px) {
+  .temps.est-scene { height: 250vh; padding: 0; }
+  .temps.est-scene > .conteneur { position: sticky; top: var(--entete); min-height: calc(100vh - var(--entete)); display: flex; flex-direction: column; justify-content: center; padding-block: 40px 56px; }
+  .est-scene .temps__liste { position: relative; }
+  .est-scene .temps__liste::before, .est-scene .temps__liste > .temps__fil { content: ''; display: block; position: absolute; z-index: 0; top: 103px; left: 105px; right: calc(25% - 126px); height: 0; border-top: 3px dashed rgba(255, 250, 241, .4); }
+  .est-scene .temps__liste > .temps__fil { top: 100px; height: 9px; border: 2px solid var(--nuit); border-radius: 9px; background: var(--ocre); transform-origin: 0 50%; transform: scaleX(0); transition: none; will-change: transform; }
+  /* les ronds restent pleins (le fil passe derrière) : seuls le dessin et le texte s'estompent */
+  .est-scene .temps__liste li { z-index: 1; transform: translateY(16px); transition: transform .7s var(--doux); }
+  .est-scene .temps__liste li > div:last-child, .est-scene .temps__rond > svg { opacity: .42; transition: opacity .55s var(--doux); }
+  .est-scene .temps__liste li.est-fait { transform: none; }
+  .est-scene li.est-fait > div:last-child, .est-scene li.est-fait .temps__rond > svg { opacity: .78; }
+  .est-scene .temps__liste li.est-actif { transform: translateY(-8px); }
+  .est-scene li.est-actif > div:last-child, .est-scene li.est-actif .temps__rond > svg { opacity: 1; }
+  .est-scene .temps__rond { transition: transform .7s var(--elan); }
+  .est-scene li.est-actif .temps__rond { transform: scale(1.1) rotate(-5deg); }
+  .est-scene li .temps__rond::after { transition: transform .5s var(--elan), background-color .3s; }
+  .est-scene li.est-fait .temps__rond::after { background: var(--faience); }
+  .est-scene li.est-actif .temps__rond::after { transform: scale(1.18) rotate(12deg); }
+  .est-scene .est-actif .tourne { stroke-dasharray: 26 14; animation: file 1.1s linear 3; }
+  .est-scene .temps__degres { transition: opacity .4s, transform .5s var(--elan); }
+  .est-scene li:not(.est-actif):not(.est-fait) .temps__degres { opacity: 0; transform: translateX(-50%) translateY(10px) rotate(-4deg); }
+}
+
+/* Petits retours : le compteur de la phrase rebondit, la flèche des liens avance. */
+.phrase__n.rebond { animation: rebond-n .45s var(--elan); display: inline-block; }
+@keyframes rebond-n { 40% { transform: translateY(-5px) scale(1.06); } }
+.lien .picto { transition: transform .25s var(--doux); }
+.lien:hover .picto { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .mot > span, .hero .surtitre, .hero .chapo, .hero__actions, .hero__points li, .hero__arche, .hero__girelle, .hero__pastille { animation: none; }
+  .girelle__sillon { animation: none; }
+  .io .prochaines [data-apparait] .seance__date, .io [data-apparait] .jauge i, .io .temps__liste li[data-apparait] .temps__rond, .io .grille > [data-apparait] .carte__prix { transform: none; }
+}
+
+/* Réservation : les étapes faites passent au bleu, les créneaux arrivent en cascade, le total roule, le bouton s'éveille. */
+.resa__etape i { transition: background-color .3s, color .3s; }
+.resa__bloc.est-fait .resa__etape i { background: var(--cobalt); color: var(--faience); animation: etape-faite .5s var(--elan); }
+@keyframes etape-faite { 0% { transform: scale(.6) rotate(-90deg); } 70% { transform: scale(1.15) rotate(8deg); } }
+.creneaux.arrive > * { animation: entre .5s var(--doux) both; }
+.creneaux.arrive > :nth-child(2) { animation-delay: .06s; }
+.creneaux.arrive > :nth-child(3) { animation-delay: .12s; }
+.creneaux.arrive > :nth-child(4) { animation-delay: .18s; }
+.creneaux.arrive > :nth-child(n+5) { animation-delay: .24s; }
+.resa__total b.change { display: inline-block; animation: total-roule .45s var(--doux); }
+@keyframes total-roule { from { opacity: 0; transform: translateY(-55%); } }
+.btn.eveil { animation: eveil .6s var(--elan); }
+@keyframes eveil { 0% { transform: scale(.94); } 45% { transform: scale(1.04); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .resa__bloc.est-fait .resa__etape i, .creneaux.arrive > *, .resa__total b.change, .btn.eveil { animation: none; }
+}

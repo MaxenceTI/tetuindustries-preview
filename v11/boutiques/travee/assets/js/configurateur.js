@@ -153,7 +153,13 @@
 
     /* Bilan */
     var delai = T.pluriel(ch.semaines, 'semaine', 'semaines');
+    var prixAvant = $('#prix').textContent;
     $('#prix').textContent = T.euros(ch.prix);
+    /* le prix tressaute quand il change, une fois le geste fini */
+    if (prixAvant && prixAvant !== $('#prix').textContent && !T.calme) {
+      clearTimeout(rendre._maj);
+      rendre._maj = setTimeout(function () { ['#prix', '#barre-prix'].forEach(function (s) { var el = $(s); el.classList.remove('maj'); void el.offsetWidth; el.classList.add('maj'); }); }, 140);
+    }
     $('#delai').textContent = delai;
     $('#livraison').textContent = T.livraison(ch.semaines);
     $('#charge').textContent = ch.charge + ' kg répartis';

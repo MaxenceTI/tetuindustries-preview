@@ -17,5 +17,56 @@
     });
     z.innerHTML = h;
     SC.observer(document);
+
+    /* ---------- Reflet sur le verre de la cloche du haut de page ---------- */
+    var svgCl = $('#hero-cloche svg');
+    if (svgCl) {
+      var NS = 'http://www.w3.org/2000/svg';
+      var defs = document.createElementNS(NS, 'defs'), clip = document.createElementNS(NS, 'clipPath'), forme = document.createElementNS(NS, 'path');
+      clip.setAttribute('id', 'cloche-verre');
+      forme.setAttribute('d', 'M14 162V98A96 86 0 0 1 206 98V162Z');
+      clip.appendChild(forme); defs.appendChild(clip); svgCl.insertBefore(defs, svgCl.firstChild);
+      var g = document.createElementNS(NS, 'g'), bande = document.createElementNS(NS, 'rect');
+      g.setAttribute('clip-path', 'url(#cloche-verre)');
+      bande.setAttribute('class', 'cloche__eclat'); bande.setAttribute('x', '0'); bande.setAttribute('y', '0'); bande.setAttribute('width', '26'); bande.setAttribute('height', '172'); bande.setAttribute('fill', '#fff'); bande.setAttribute('opacity', '1');
+      g.appendChild(bande); svgCl.insertBefore(g, svgCl.children[2]);
+    }
+
+    /* ---------- Trois gestes : le bon de retrait se remplit au fil de la lecture ----------
+       Grand écran : chaque geste qui passe le milieu de l'écran ajoute sa part au bon, collé à côté.
+       Téléphone : le bon se remplit seul, en trois temps, quand il arrive à l'écran. */
+    var scene = $('.bon-scene'), gestes = SC.$$('#retrait .pas li');
+    if (scene && gestes.length) {
+      var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var poser = function (k) {
+        if (scene.getAttribute('data-etape') === String(k)) return;
+        scene.setAttribute('data-etape', String(k));
+        gestes.forEach(function (li, i) { li.classList.toggle('est-actif', large.matches && i === k - 1); });
+      };
+      var large = window.matchMedia('(min-width: 1000px)');
+      if (calme || !('IntersectionObserver' in window)) scene.setAttribute('data-etape', '3');
+      else {
+        poser(0);
+        var prevu = 0;
+        var lire = function () {
+          prevu = 0;
+          if (!large.matches) return;
+          var mi = window.innerHeight * .58, k = 0;
+          gestes.forEach(function (li) { if (li.getBoundingClientRect().top < mi) k++; });
+          poser(k);
+        };
+        window.addEventListener('scroll', function () { if (!prevu) prevu = requestAnimationFrame(lire); }, { passive: true });
+        window.addEventListener('resize', function () { if (!prevu) prevu = requestAnimationFrame(lire); });
+        lire();
+        /* sur téléphone : trois temps automatiques */
+        var vu = new IntersectionObserver(function (en) {
+          if (!en[0].isIntersecting || large.matches) return;
+          vu.disconnect();
+          poser(1); setTimeout(function () { poser(2); }, 900); setTimeout(function () { poser(3); }, 1800);
+        }, { threshold: .55 });
+        vu.observe(scene);
+        if (large.addEventListener) large.addEventListener('change', function () { if (!large.matches) poser(3); else lire(); });
+      }
+    }
   });
 })();

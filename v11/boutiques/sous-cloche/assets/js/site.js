@@ -27,6 +27,8 @@
   SC.observer = function (racine) {
     var els = $$('[data-apparait]:not(.est-vu)', racine);
     if (calme || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('est-vu'); }); return; }
+    /* les blocs ne se cachent qu'une fois ce script en marche : sans lui, tout reste lisible */
+    document.documentElement.classList.add('io');
     if (!io) io = new IntersectionObserver(function (l) { l.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('est-vu'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -6% 0px', threshold: .05 });
     els.forEach(function (e) { io.observe(e); });
   };
@@ -184,4 +186,40 @@
     $$('[data-fromage]').forEach(function (e) { e.insertAdjacentHTML('afterbegin', SC.dessin(e.getAttribute('data-fromage'))); });
     SC.observer(document);
   });
+
+  /* ---------- Typographie française, y compris dans ce que les scripts écrivent ----------
+     Espace insécable avant : ; ! ? », après «, entre un nombre et son unité, dans 9 h 30. */
+  function typoTxt(s) {
+    return s
+      .replace(/([^\s\u00a0\u202f(]) ([;:!?»])/g, '$1\u00a0$2')
+      .replace(/« /g, '«\u00a0')
+      .replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2')
+      .replace(/(\d) (h|min|€|g|kg|heures|personnes|pers\.)(?![\wÀ-ÿ])/g, '$1\u00a0$2')
+      .replace(/(\d\u00a0h) (\d)/g, '$1\u00a0$2');
+  }
+  function typo(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode && n.parentNode.nodeName;
+      if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') continue;
+      var t = typoTxt(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t;
+    }
+    if (racine.querySelectorAll) $$('[alt],[aria-label],[title]', racine).forEach(function (el) {
+      ['alt', 'aria-label', 'title'].forEach(function (at) { var v = el.getAttribute(at); if (v) { var t = typoTxt(v); if (t !== v) el.setAttribute(at, t); } });
+    });
+  }
+  SC.typo = typo;
+  var lancerTypo = function () {
+    typo(document.body);
+    if (!('MutationObserver' in window)) return;
+    var aRevoir = [], prevu = 0;
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { for (var i = 0; i < m.addedNodes.length; i++) aRevoir.push(m.addedNodes[i]); });
+      if (!prevu) prevu = requestAnimationFrame(function () {
+        prevu = 0;
+        aRevoir.splice(0).forEach(function (x) { if (x.isConnected) { if (x.nodeType === 3) { var t = typoTxt(x.nodeValue); if (t !== x.nodeValue) x.nodeValue = t; } else if (x.nodeType === 1) typo(x); } });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancerTypo); else lancerTypo();
 })();

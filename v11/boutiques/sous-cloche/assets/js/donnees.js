@@ -111,9 +111,9 @@ window.SC = (function () {
       horaires: { 0: [MATIN], 1: [], 2: [MATIN, SOIR], 3: [MATIN, SOIR], 4: [MATIN, SOIR], 5: [MATIN, SOIR], 6: [MATIN, SOIR] },
       lignes: [['Mardi au samedi', '9 h 30 à 13 h, 15 h 30 à 19 h 30'], ['Dimanche', '9 h 30 à 13 h'], ['Lundi', 'Fermé']] },
     { id: 'ch', nom: 'Chantenay', aux: 'à Chantenay', adresse: 'Quartier de Chantenay', ville: 'Nantes',
-      acces: 'Sur la place, deux places de dépose-minute devant la porte.',
+      acces: 'Deux places de dépose-minute devant la porte.',
       note: 'La petite dernière, ouverte en continu le samedi.',
-      photo: ['boutique-chantenay', 'L’étal de la boutique : meules entamées, fromages à la coupe et nappes à carreaux.'],
+      photo: ['boutique-chantenay', 'L’étal de la boutique\u00a0: meules entamées, fromages à la coupe et nappes à carreaux.'],
       horaires: { 0: [], 1: [], 2: [[600, 810], [960, 1170]], 3: [[600, 810], [960, 1170]], 4: [[600, 810], [960, 1170]], 5: [[600, 810], [960, 1170]], 6: [[570, 1170]] },
       lignes: [['Mardi au vendredi', '10 h à 13 h 30, 16 h à 19 h 30'], ['Samedi', '9 h 30 à 19 h 30, sans pause'], ['Dimanche et lundi', 'Fermé']] }
   ];

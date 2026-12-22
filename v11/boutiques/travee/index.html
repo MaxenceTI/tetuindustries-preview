@@ -41,7 +41,7 @@
   <div class="hero__in">
     <div class="hero__txt">
       <p class="rep">Atelier de Champagnole, Jura</p>
-      <h1 id="hero-titre">La bibliothèque qui tombe juste, <span class="surligne">au centimètre.</span></h1>
+      <h1 id="hero-titre"><span class="mot" style="--i:0"><span>La</span></span> <span class="mot" style="--i:1"><span>bibliothèque</span></span> <span class="mot" style="--i:2"><span>qui</span></span> <span class="mot" style="--i:3"><span>tombe</span></span> <span class="mot" style="--i:4"><span>juste,</span></span> <span class="surligne"><span class="mot" style="--i:5"><span>au</span></span> <span class="mot" style="--i:6"><span>centimètre.</span></span></span></h1>
       <p class="hero__chapo">Donnez la largeur de votre mur. Le plan se dessine sous vos yeux, le prix et le délai s’affichent, et nous fabriquons le meuble à ces cotes, dans notre atelier.</p>
       <div class="hero__cta">
         <a class="btn" href="produit.html">Dessiner la mienne<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -109,6 +109,7 @@
       <p class="rep">De la commande à la livraison</p>
       <h2 id="t-fab">Cinq étapes, un seul atelier, et quelqu’un qui relit votre plan.</h2>
     </header>
+    <div class="ruban" aria-hidden="true"><i class="ruban__plein"></i><span class="ruban__curseur"></span></div>
     <ol class="etapes">
       <li class="etape" data-apparait>
         <p class="etape__quand">Jour 0</p>
@@ -212,11 +213,9 @@
             <path class="sch-hach" d="M52 321l-7 7M72 321l-7 7M92 321l-7 7M112 321l-7 7M132 321l-7 7M152 321l-7 7M172 321l-7 7M192 321l-7 7M212 321l-7 7M232 321l-7 7M252 321l-7 7M272 321l-7 7M292 321l-7 7M312 321l-7 7M332 321l-7 7M352 321l-7 7M372 321l-7 7M392 321l-7 7M412 321l-7 7M432 321l-7 7M452 321l-7 7M472 321l-7 7"/>
             <rect class="sch-plinthe" x="60" y="304" width="400" height="16"/>
             <rect class="sch-prise" x="396" y="262" width="20" height="20"/><circle class="sch-prise" cx="406" cy="272" r="5"/>
-            <path class="sch-cote" d="M60 80H460M60 180H460M60 280H380"/>
-            <path class="sch-tic" d="M56 84l8-8M456 84l8-8M56 184l8-8M456 184l8-8M56 284l8-8"/>
-            <text class="sch-t sch-t--maj" x="260" y="84" text-anchor="middle">248</text>
-            <text class="sch-t sch-t--maj sch-t--choix" x="260" y="184" text-anchor="middle">247</text>
-            <text class="sch-t sch-t--maj" x="220" y="284" text-anchor="middle">249</text>
+            <g class="mesure" style="--k:0"><path class="sch-cote" d="M60 80H460"/><path class="sch-tic" d="M56 84l8-8M456 84l8-8"/><text class="sch-t sch-t--maj" x="260" y="84" text-anchor="middle">248</text></g>
+            <g class="mesure" style="--k:1"><path class="sch-cote" d="M60 180H460"/><path class="sch-tic" d="M56 184l8-8M456 184l8-8"/><text class="sch-t sch-t--maj sch-t--choix" x="260" y="184" text-anchor="middle">247</text></g>
+            <g class="mesure" style="--k:2"><path class="sch-cote" d="M60 280H380"/><path class="sch-tic" d="M56 284l8-8"/><text class="sch-t sch-t--maj" x="220" y="284" text-anchor="middle">249</text></g>
             <text class="sch-t" x="260" y="350" text-anchor="middle">plinthe, 16 mm d’épaisseur</text>
             <text class="sch-t" x="406" y="252" text-anchor="middle">prise</text>
             <path class="sch-rond" d="M232 180a28 16 0 1 0 56 0a28 16 0 1 0 -56 0"/>

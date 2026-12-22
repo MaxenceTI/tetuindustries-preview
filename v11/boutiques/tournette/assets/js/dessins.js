@@ -257,7 +257,7 @@
   }
   T.propre = propre;
   function lignes(texte, max, nb) {
-    var mots = String(texte).replace(/\s+/g, ' ').trim().split(' '), out = [], cur = '';
+    var mots = String(texte).replace(/[ \t\r\n]+/g, ' ').trim().split(' '), out = [], cur = '';
     mots.forEach(function (m) {
       while (m.length > max) { if (cur) { out.push(cur); cur = ''; } out.push(m.slice(0, max - 1) + '-'); m = m.slice(max - 1); }
       if ((cur + ' ' + m).trim().length > max) { out.push(cur); cur = m; } else { cur = (cur + ' ' + m).trim(); }

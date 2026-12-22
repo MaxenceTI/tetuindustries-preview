@@ -65,6 +65,8 @@
   T.observer = function (racine) {
     var els = $$('[data-apparait]:not(.est-vu)', racine);
     if (calme || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('est-vu'); }); return; }
+    /* les blocs ne se cachent qu'une fois ce script en marche : sans lui, tout reste lisible */
+    document.documentElement.classList.add('io');
     if (!T._io) {
       T._io = new IntersectionObserver(function (entrees) {
         entrees.forEach(function (en) {

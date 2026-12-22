@@ -42,6 +42,9 @@
   var phares = $('[data-phares]');
   if (phares) {
     phares.innerHTML = ['initiation-tour', 'modelage', 'atelier-duo', 'stage-week-end'].map(function (id) { return T.carte(T.atelier(id)); }).join('');
+    /* les quatre cartes arrivent en cascade */
+    $$('.carte', phares).forEach(function (c, i) { c.setAttribute('data-apparait', ''); c.style.setProperty('--retard', (i * 0.09) + 's'); });
+    T.observer($$('.carte', phares));
   }
 
   /* ---------- La phrase : compte en direct, puis envoi vers la liste filtrée ---------- */
@@ -55,6 +58,7 @@
         budget: phrase.budget.value ? [phrase.budget.value] : []
       };
       var nb = T.ATELIERS.filter(function (a) { return T.correspond(a, f); }).length;
+      if (n.textContent) { n.classList.remove('rebond'); void n.offsetWidth; n.classList.add('rebond'); }
       n.textContent = nb === 0 ? 'Aucun atelier ne coche ces trois cases.' : nb === 1 ? 'Un atelier vous correspond.' : nb + ' ateliers vous correspondent.';
       bouton.firstChild.nodeValue = nb === 0 ? 'Voir tous les ateliers' : nb === 1 ? 'Voir cet atelier' : 'Voir ces ' + nb + ' ateliers';
       return nb;
@@ -85,6 +89,107 @@
       location.href = 'collection.html?' + q.join('&');
     });
     compter();
+  }
+
+  /* ---------- Ouverture : l'arche suit le pointeur, la pastille part à l'opposé ---------- */
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hero = $('.hero'), arche = $('.hero__arche'), girelle = $('.hero__girelle'), pastille = $('.hero__pastille');
+  if (hero && arche && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var vx = 0, vy = 0, cx = 0, cy = 0, rafH = 0;
+    var suivre = function () {
+      cx += (vx - cx) * 0.08; cy += (vy - cy) * 0.08;
+      arche.style.translate = (cx * 12).toFixed(2) + 'px ' + (cy * 9).toFixed(2) + 'px';
+      if (girelle) girelle.style.translate = (cx * 7).toFixed(2) + 'px ' + (cy * 4).toFixed(2) + 'px';
+      if (pastille) pastille.style.translate = (cx * -20).toFixed(2) + 'px ' + (cy * -16).toFixed(2) + 'px';
+      rafH = Math.abs(vx - cx) + Math.abs(vy - cy) > 0.002 ? requestAnimationFrame(suivre) : 0;
+    };
+    hero.addEventListener('pointermove', function (e) {
+      if (calme.matches) return;
+      var r = hero.getBoundingClientRect();
+      vx = (e.clientX - r.left) / r.width * 2 - 1; vy = (e.clientY - r.top) / r.height * 2 - 1;
+      if (!rafH) rafH = requestAnimationFrame(suivre);
+    });
+    hero.addEventListener('pointerleave', function () { vx = 0; vy = 0; if (!rafH) rafH = requestAnimationFrame(suivre); });
+  }
+
+  /* ---------- De la motte au buffet : la scène se raconte au défilement ----------
+     Grand écran : la section se fixe, la terre avance d'étape en étape, le four monte à 1 240 °C.
+     Ailleurs : chaque étape apparaît à son tour et le thermomètre grimpe une fois. */
+  var temps = $('.temps'), liste = temps && $('.temps__liste', temps);
+  if (liste) {
+    var etapes = $$('li', liste), rondFour = $('[data-dessin="four"]', liste);
+    var degres = document.createElement('span');
+    degres.className = 'temps__degres'; degres.setAttribute('aria-hidden', 'true');
+    degres.innerHTML = '<b>1\u00a0240</b>\u00a0°C';
+    if (rondFour) rondFour.appendChild(degres);
+    var chiffre = degres.firstChild, ecrit = -1;
+    /* la lueur du four et le fil sont de vrais éléments : on ne touche que leur opacité et leur transform */
+    var lueur = document.createElement('span'); lueur.className = 'temps__lueur'; lueur.setAttribute('aria-hidden', 'true');
+    if (rondFour) rondFour.insertBefore(lueur, rondFour.firstChild);
+    var fil = document.createElement('span'); fil.className = 'temps__fil'; fil.setAttribute('aria-hidden', 'true');
+    liste.appendChild(fil);
+    var ecrire = function (v) {
+      v = Math.round(v / 10) * 10;
+      if (v === ecrit) return; ecrit = v;
+      chiffre.textContent = v >= 1000 ? Math.floor(v / 1000) + '\u00a0' + ('00' + (v % 1000)).slice(-3) : String(v);
+      var c = (v - 20) / 1220;
+      lueur.style.opacity = c.toFixed(3); lueur.style.transform = 'scale(' + (.8 + c * .25).toFixed(3) + ')';
+    };
+    ecrire(1240);
+    var grand = window.matchMedia('(min-width: 1024px) and (min-height: 640px) and (hover: hover)');
+    var scene = false, prevuS = 0, dernier = -1, dejaP = '', haut = 76, hauteur = 0;
+    var prendreMesures = function () { haut = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--entete')) || 76; hauteur = temps.offsetHeight; };
+    var mesurer = function () {
+      prevuS = 0;
+      if (!scene) return;
+      var r = temps.getBoundingClientRect(), course = hauteur - (window.innerHeight - haut);
+      var p = Math.min(1, Math.max(0, (haut - r.top) / Math.max(1, course)));
+      var pf = Math.min(1, p * 4 / 3).toFixed(3);
+      if (pf !== dejaP) { dejaP = pf; fil.style.transform = 'scaleX(' + pf + ')'; }
+      var k = Math.min(3, Math.floor(p * 4));
+      ecrire(k < 2 ? 20 : k > 2 ? 1240 : 20 + (p * 4 - 2) * 1220);
+      if (k !== dernier) {
+        dernier = k;
+        etapes.forEach(function (li, i) { li.classList.toggle('est-actif', i === k); li.classList.toggle('est-fait', i < k); });
+      }
+    };
+    var auDefilement = function () { if (!prevuS) prevuS = requestAnimationFrame(mesurer); };
+    var auRedimensionnement = function () { prendreMesures(); auDefilement(); };
+    var regler = function () {
+      var oui = grand.matches && !calme.matches;
+      if (oui === scene) return;
+      scene = oui;
+      temps.classList.toggle('est-scene', oui);
+      if (oui) {
+        etapes.forEach(function (li) { li.removeAttribute('data-apparait'); li.classList.add('est-visible'); });
+        dernier = -1; prendreMesures(); mesurer();
+        window.addEventListener('scroll', auDefilement, { passive: true });
+        window.addEventListener('resize', auRedimensionnement);
+      } else {
+        window.removeEventListener('scroll', auDefilement);
+        window.removeEventListener('resize', auRedimensionnement);
+        etapes.forEach(function (li) { li.classList.remove('est-actif', 'est-fait'); });
+        fil.style.transform = ''; dejaP = '';
+        ecrire(1240);
+      }
+    };
+    regler();
+    if (grand.addEventListener) { grand.addEventListener('change', regler); calme.addEventListener('change', regler); }
+    /* hors scène : le thermomètre grimpe quand l'étape du four arrive à l'écran */
+    if (!scene && !calme.matches && 'IntersectionObserver' in window && rondFour) {
+      ecrire(20);
+      var vu = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting || scene) return;
+        vu.disconnect();
+        var t0 = performance.now();
+        (function monter(t) {
+          var k = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - k, 3);
+          if (!scene) ecrire(20 + e * 1220);
+          if (k < 1) requestAnimationFrame(monter);
+        })(t0);
+      }, { threshold: 0.6 });
+      vu.observe(rondFour);
+    }
   }
 
   /* ---------- Le bon cadeau en vitrine ---------- */

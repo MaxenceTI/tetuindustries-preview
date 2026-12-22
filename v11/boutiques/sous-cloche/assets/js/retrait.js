@@ -26,7 +26,7 @@
     }).join('');
     $('#presentations').innerHTML = Object.keys(SC.PRESENTATIONS).map(function (k) { var p = SC.PRESENTATIONS[k]; return choix('pres', k, k === e.pres, '<b>' + esc(p.nom) + '<span class="mono">' + (p.prix ? '+ ' + SC.euros(p.prix) : 'Offert') + '</span></b><small>' + esc(p.txt) + '</small>'); }).join('');
     $('#boutiques').innerHTML = SC.BOUTIQUES.map(function (b) {
-      return choix('boutique', b.id, b.id === e.b, '<b>' + esc(b.nom) + '</b><small>' + esc(b.adresse) + ', ' + esc(b.ville) + '</small><small>' + b.lignes.map(function (l) { return esc(l[0]) + '\u00a0: ' + esc(l[1]); }).join('<br>') + '</small>', 'choix--boutique');
+      return choix('boutique', b.id, b.id === e.b, '<b>' + esc(b.nom) + '</b><small>' + esc(b.adresse) + ', ' + esc(b.ville) + '</small><small>' + b.lignes.map(function (l) { return esc(l[0]) + '\u00a0: ' + esc(l[1] === 'Fermé' ? 'fermé' : l[1]); }).join('<br>') + '</small>', 'choix--boutique');
     }).join('');
     $('#delai').innerHTML = 'Nous sommes ' + esc(SC.jourLong(quand)) + ', ' + SC.heure(quand.getHours() * 60 + quand.getMinutes()) + '. Il nous faut ' + SC.DELAI_H + ' heures pour couper et préparer : aucun créneau n’est proposé avant.';
 
@@ -91,13 +91,22 @@
       var h = '<p class="mono recap__tete">Sous Cloche · bon de retrait</p><h2 id="recap-titre">Plateau ' + esc(SC.STYLES[e.style].nom.toLowerCase()) + ', ' + e.n + ' personnes</h2><ul class="recap__l">';
       e.ids.forEach(function (id) { var f = SC.fromage(id); h += '<li><span>' + esc(f.nom) + '</span><span class="mono">' + SC.poids(gr) + '</span><span class="mono">' + SC.euros(SC.prix(f, gr)) + '</span></li>'; });
       h += '<li><span>' + esc(p.nom) + '</span><span></span><span class="mono">' + (p.prix ? SC.euros(p.prix) : 'Offert') + '</span></li></ul>'
+        + (msg === 'ok' ? '<div class="recap__ancre" aria-hidden="true"><p class="recap__tampon">Réservé<span class="mono">' + SC.heure(e.m) + ' · ' + esc(b.nom) + '</span></p></div>' : '')
         + '<dl class="recap__d"><div><dt>Poids</dt><dd>' + SC.poids(gr * e.ids.length) + '</dd></div><div><dt>Boutique</dt><dd>' + esc(b.nom) + '<small>' + esc(b.adresse) + '</small></dd></div>'
         + '<div><dt>Jour</dt><dd>' + (d ? esc(SC.jourLong(d)) : '<em>À choisir</em>') + '</dd></div><div><dt>Heure</dt><dd>' + (e.m ? SC.heure(e.m) + ' à ' + SC.heure(e.m + 30) : '<em>À choisir</em>') + '</dd></div></dl>'
         + '<p class="recap__total"><span>Total TTC, à régler en boutique</span><b>' + SC.euros(t) + '</b></p>'
         + '<button type="button" class="btn btn--large" data-valider>Valider le retrait</button>';
       if (msg === 'manque') h += '<p class="recap__msg recap__msg--err" role="alert">Il manque l’heure de retrait : choisissez un créneau libre à l’étape 4.</p>';
       if (msg === 'ok') h += '<div class="recap__msg" role="status"><b>Retrait confirmé.</b> Votre plateau sera prêt ' + esc(SC.jourLong(d)) + ' à ' + SC.heure(e.m) + ' ' + esc(b.aux) + ', et vous recevez un rappel la veille.</div>';
+      /* ce qui change sur le bon tressaute : une ligne remplacée, le jour, l'heure, le total */
+      var lire = function (s) { return Array.prototype.map.call(zRecap.querySelectorAll(s), function (x) { return x.textContent; }); };
+      var avant = { l: lire('.recap__l li'), d: lire('.recap__d dd'), t: lire('.recap__total b') };
       zRecap.innerHTML = h;
+      if (avant.t.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        [['.recap__l li', avant.l], ['.recap__d dd', avant.d], ['.recap__total b', avant.t]].forEach(function (c) {
+          Array.prototype.forEach.call(zRecap.querySelectorAll(c[0]), function (x, i) { if (c[1][i] !== undefined && c[1][i] !== x.textContent) x.classList.add('maj'); });
+        });
+      }
       zBarre.innerHTML = '<p><span class="mono">' + e.n + ' pers. · ' + (e.m ? SC.heure(e.m) : 'heure à choisir') + '</span><b>' + SC.euros(t) + '</b></p>' + (e.m ? '<a class="btn btn--petit" href="#recap">Voir le bon</a>' : '<a class="btn btn--petit" href="#e4">Choisir l’heure</a>');
     }
     function tout() { peindrePlateau(); peindreRecap(); }

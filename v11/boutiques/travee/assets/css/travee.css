@@ -237,8 +237,8 @@ p { text-wrap: pretty; }
 @media (max-width: 700px) { .sch-t { font-size: 16px; } .sch-t--maj { font-size: 18px; } }
 
 /* ---------- Apparitions ---------- */
-.js [data-apparait] { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-.js [data-apparait].est-vu { opacity: 1; transform: none; }
+.io [data-apparait] { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.io [data-apparait].est-vu { opacity: 1; transform: none; }
 .js .grille-modeles > :nth-child(2), .js .etapes > :nth-child(2), .js .matieres > :nth-child(2), .js .engagements > :nth-child(2) { transition-delay: .07s; }
 .js .grille-modeles > :nth-child(3), .js .etapes > :nth-child(3), .js .matieres > :nth-child(3), .js .engagements > :nth-child(3) { transition-delay: .14s; }
 .js .grille-modeles > :nth-child(4), .js .etapes > :nth-child(4), .js .matieres > :nth-child(4), .js .engagements > :nth-child(4) { transition-delay: .21s; }
@@ -804,7 +804,7 @@ circle.leg-trait { fill: var(--feuille); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
-  .js [data-apparait] { opacity: 1; transform: none; }
+  .io [data-apparait] { opacity: 1; transform: none; }
 }
 
 /* ====== Jusqu'a 320 px ====== */
@@ -815,7 +815,7 @@ circle.leg-trait { fill: var(--feuille); }
 }
 
 /* ====== Le focus fait paraitre ====== */
-.js [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.io [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
 
 
 /* Bande photo pleine largeur, entre deux sections. */
@@ -838,3 +838,73 @@ circle.leg-trait { fill: var(--feuille); }
 .definition__photo figcaption { padding: 8px 12px; border-top: 1px solid var(--trait-2); font: 400 .72rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--encre-2); }
 .definition__txt { display: grid; gap: 18px; }
 @media (max-width: 700px) { .definition__in--photo { grid-template-columns: 1fr; gap: 22px; } }
+
+/* ====== Nuit du 22/12 : ouverture, essai qui se fait seul, ruban de fabrication, relevé ======
+   Transform et opacity seulement ; l'état final est le style de base. */
+
+/* Ouverture : les mots montent du trait, le surligné jaune se pose, la feuille arrive. */
+.hero h1 { isolation: isolate; }
+.hero h1 .mot { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .06em .05em .16em; margin: -.06em -.05em -.16em; }
+.hero h1 .mot > span { display: inline-block; animation: mot-monte .9s var(--ease) both; animation-delay: calc(var(--i) * 65ms + 120ms); }
+@keyframes mot-monte { from { transform: translateY(112%); } }
+.hero .surligne { position: relative; background: none; white-space: nowrap; }
+.hero .surligne::before { content: ''; position: absolute; z-index: -1; left: -.03em; right: -.03em; bottom: .1em; height: .32em; background: var(--jaune); transform-origin: 0 50%; animation: surligne .75s var(--ease) .85s both; }
+@keyframes surligne { from { transform: scaleX(0); } }
+.hero .rep, .hero__chapo, .hero__cta, .hero__faits { animation: hero-monte .8s var(--ease) both; }
+.hero__chapo { animation-delay: .6s; }
+.hero__cta { animation-delay: .7s; }
+.hero__faits { animation-delay: .8s; }
+@keyframes hero-monte { from { opacity: 0; transform: translateY(16px); } }
+.hero__plan .feuille { animation: feuille-pose 1s var(--ease) .05s both; }
+@keyframes feuille-pose { from { opacity: 0; transform: translateY(28px); } }
+
+/* L'essai se fait seul une fois : un repère rond pousse le curseur, le plan suit. Il s'efface au premier geste. */
+.essai__regle { position: relative; }
+.essai__fantome { position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid var(--encre); border-radius: 50%; background: rgba(245, 196, 0, .3); pointer-events: none; opacity: 0; transition: opacity .35s var(--ease); }
+.essai__fantome::after { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: var(--encre); opacity: .55; }
+.essai__fantome.est-la { opacity: 1; }
+.maj { animation: maj .45s var(--ease); }
+@keyframes maj { from { opacity: .3; transform: translateY(-7px); } }
+#prix.maj, #barre-prix.maj, .essai__prix.maj { display: inline-block; }
+
+/* Fabrication : un ruban gradué avance avec la lecture, chaque étape s'allume à son passage. */
+.ruban { display: none; }
+@media (min-width: 1101px) {
+  .ruban { display: block; position: relative; height: 34px; margin: -8px 0 26px; }
+  .ruban::before { content: ''; position: absolute; left: 0; right: 0; top: 14px; height: 6px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .55) 0 1px, transparent 1px 16px) 0 0 / 100% 100%; border-bottom: 1px solid rgba(255, 255, 255, .55); }
+  .ruban__plein { position: absolute; left: 0; right: 0; top: 14px; height: 6px; background: var(--jaune); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  .ruban__curseur { position: absolute; left: 0; top: 0; transform: translateX(calc(var(--p, 0) * var(--w, 0px))); }
+  .ruban__curseur::before { content: ''; position: absolute; left: -1px; top: 6px; width: 2px; height: 22px; background: var(--jaune); }
+  .ruban__curseur span { position: absolute; left: 8px; top: -6px; padding: 2px 6px; background: var(--jaune); color: var(--encre); font: 600 .68rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .ruban__curseur.a-droite span { left: auto; right: 8px; }
+  .etapes.ruban-actif .etape__ico, .etapes.ruban-actif .etape h3 { transition: transform .6s var(--ease), opacity .5s var(--ease); }
+  .etapes.ruban-actif .etape:not(.est-atteinte) .etape__ico { opacity: .35; transform: translateY(8px); }
+  .etapes.ruban-actif .etape.est-atteinte .etape__ico { animation: atteinte .6s var(--ease); }
+  @keyframes atteinte { 40% { transform: translateY(-6px) rotate(-6deg); } }
+}
+
+/* Relevé : les trois cotes se tirent l'une après l'autre, puis la plus petite est entourée. */
+.mesure .sch-cote { transform-box: fill-box; transform-origin: 0 50%; transition: transform .7s var(--ease) calc(var(--k) * .35s + .25s); }
+.mesure .sch-tic, .mesure .sch-t { transition: opacity .35s var(--ease) calc(var(--k) * .35s + .75s); }
+.io .releve__fig[data-apparait]:not(.est-vu) .mesure .sch-cote { transform: scaleX(0); }
+.io .releve__fig[data-apparait]:not(.est-vu) .mesure .sch-tic, .io .releve__fig[data-apparait]:not(.est-vu) .mesure .sch-t { opacity: 0; }
+.releve__fig .sch-rond { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .55s cubic-bezier(.3, 1.6, .5, 1) 1.55s, opacity .3s 1.55s; }
+.io .releve__fig[data-apparait]:not(.est-vu) .sch-rond { transform: scale(.2) rotate(-60deg); opacity: 0; }
+
+/* Portée : la charge appuie doucement sur la tablette. */
+.epaisseurs__fig.est-vu .sch-fleche { transform-box: fill-box; animation: charge 2.2s ease-in-out infinite; }
+@keyframes charge { 50% { transform: translateY(5px); } }
+
+/* Coffret : les plaquettes s'ouvrent en éventail au survol. */
+.coffret__pastilles span { transition: transform .45s var(--ease); }
+@media (hover: hover) {
+  .coffret:hover .coffret__pastilles span { transform: rotate(calc(var(--r, 0deg) * 2.4)) translateY(-5px); }
+  .coffret:hover .coffret__pastilles span:nth-child(odd) { transform: rotate(calc(var(--r, 0deg) * 2.4)) translateY(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .mot > span, .hero .surligne::before, .hero .rep, .hero__chapo, .hero__cta, .hero__faits, .hero__plan .feuille, .maj, .epaisseurs__fig.est-vu .sch-fleche { animation: none; }
+  .essai__fantome { display: none; }
+  .io .releve__fig[data-apparait] .mesure .sch-cote, .io .releve__fig[data-apparait] .sch-rond { transform: none; opacity: 1; }
+  .io .releve__fig[data-apparait] .mesure .sch-tic, .io .releve__fig[data-apparait] .mesure .sch-t { opacity: 1; }
+}
