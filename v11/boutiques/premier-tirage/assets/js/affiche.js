@@ -1,8 +1,11 @@
 /* =========================================================================
    Premier Tirage : moteur de composition des affiches (SVG)
    Chaque affiche est composée sur une largeur de 1000 unités ; la hauteur
-   suit le format. Tout est dessiné ici : textes, toise, ciel, relief, cadres,
-   vue dans une pièce. Aucune image, aucune requête.
+   suit le format. Tout est dessiné ici : textes, toise, ciel, globe, cadres,
+   vue dans une pièce. Aucune image, aucune requête : les positions d'étoiles,
+   les constellations et les terres émergées viennent de donnees.js.
+   Une seule grammaire pour tous les modèles : marge de 84 unités, trois
+   épaisseurs de trait (EP), trois corps d'étiquette (13,5, 15,5 et 21).
    ========================================================================= */
 (function () {
   'use strict';
@@ -80,7 +83,7 @@
     },
     lieu: {
       nom: 'Affiche d’un lieu', court: 'Lieu', supplement: 0,
-      mises: [{ id: 'relief', nom: 'Relief' }, { id: 'coordonnees', nom: 'Coordonnées' }, { id: 'mire', nom: 'Mire' }],
+      mises: [{ id: 'globe', nom: 'Globe' }, { id: 'coordonnees', nom: 'Coordonnées' }, { id: 'mire', nom: 'Mire' }],
       champs: [
         { cle: 'nom', nom: 'Nom du lieu', type: 'text', max: 18, def: 'Annecy' },
         { cle: 'legende', nom: 'Légende', type: 'text', max: 40, def: 'Là où nous nous sommes rencontrés' },
@@ -105,7 +108,7 @@
     { id: 'chiffres', type: 'naissance', mise: 'chiffres', nom: 'Les Chiffres', palette: 'outremer', typo: 'grotesque', occasions: ['naissance', 'anniversaire'],
       accroche: 'Jour, mois, année en très grand corps. Le reste tient dans la marge.', v: { prenom: 'Maël', date: '2025-11-27', heure: '14:08', lieu: 'Rennes', poids: '3150', taille: '49' } },
     { id: 'disque', type: 'ciel', mise: 'disque', nom: 'Le Disque', palette: 'encre', typo: 'didone', occasions: ['mariage', 'anniversaire', 'naissance'],
-      accroche: 'Un ciel rond, ses constellations, votre phrase en dessous.', v: {} },
+      accroche: 'Le ciel de votre date, rond comme une carte d’astronome, votre phrase en dessous.', v: {} },
     { id: 'pleine-nuit', type: 'ciel', mise: 'pleine', nom: 'La Pleine Nuit', palette: 'nuit', typo: 'garalde', occasions: ['mariage', 'anniversaire'],
       accroche: 'La nuit occupe toute la feuille, le texte s’y pose en bas de page.', v: { titre: 'Sous ce ciel, nous avons dit oui', noms: 'Inès & Gabriel', date: '2024-09-07', heure: '22:10', lieu: 'Uzès' } },
     { id: 'arche', type: 'ciel', mise: 'arche', nom: 'L’Arche', palette: 'outremer', typo: 'etroite', occasions: ['naissance', 'mariage', 'parents'],
@@ -116,8 +119,8 @@
       accroche: 'Les prénoms l’un sous l’autre, centrés, comme au générique.', v: { titre: 'Les Marchand', prenoms: 'Élise|Thomas|Colette|Basile|Suzanne', mention: 'Rue des Carmes, depuis 2019' } },
     { id: 'initiales', type: 'famille', mise: 'initiales', nom: 'Les Initiales', palette: 'ardoise', typo: 'didone', occasions: ['parents', 'cremaillere'],
       accroche: 'Une grande lettre par personne, le prénom en petites capitales.', v: { titre: 'La tribu Girard', prenoms: 'Agathe|Rémi|Ondine|Félix', mention: 'Quatre à la maison' } },
-    { id: 'relief', type: 'lieu', mise: 'relief', nom: 'Le Relief', palette: 'sapin', typo: 'garalde', occasions: ['cremaillere', 'anniversaire'],
-      accroche: 'Des courbes de niveau tracées autour de votre point, au centre.', v: {} },
+    { id: 'globe', type: 'lieu', mise: 'globe', nom: 'Le Globe', palette: 'sapin', typo: 'garalde', occasions: ['cremaillere', 'anniversaire'],
+      accroche: 'La Terre vue juste au-dessus de votre point, méridiens et parallèles tous les quinze degrés.', v: {} },
     { id: 'coordonnees', type: 'lieu', mise: 'coordonnees', nom: 'Les Coordonnées', palette: 'encre', typo: 'geometrique', occasions: ['cremaillere', 'mariage'],
       accroche: 'Latitude et longitude en grand corps, rien d’autre.', v: { nom: 'Rue des Carmes', legende: 'Notre première adresse à deux', lat: '47.2184', lon: '-1.5536', ldate: 'Nantes, mai 2023' } },
     { id: 'mire', type: 'lieu', mise: 'mire', nom: 'La Mire', palette: 'brique', typo: 'etroite', occasions: ['mariage', 'anniversaire'],
@@ -133,8 +136,11 @@
   PT.cadre = function (id) { return parId(PT.CADRES, id || 'sans'); };
   PT.palette = function (id) { return parId(PT.PALETTES, id); };
   PT.typo = function (id) { return parId(PT.TYPOS, id); };
-  PT.modele = function (id) { return parId(PT.MODELES, id); };
+  /* l'ancien modèle « Le Relief » est devenu « Le Globe » : les liens et paniers enregistrés suivent */
+  function alias(mise) { return mise === 'relief' ? 'globe' : mise; }
+  PT.modele = function (id) { return parId(PT.MODELES, alias(id)); };
   PT.modelePour = function (type, mise) {
+    mise = alias(mise);
     for (var i = 0; i < PT.MODELES.length; i++) if (PT.MODELES[i].type === type && PT.MODELES[i].mise === mise) return PT.MODELES[i];
     return PT.MODELES[0];
   };
@@ -172,10 +178,6 @@
     return o;
   }
   function hash(str) { var h = 2166136261, i; for (i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function alea(graine) {
-    var a = graine >>> 0;
-    return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  }
   PT.util = { esc: esc, mix: mix, hash: hash, maj: maj };
 
   /* Mesure de texte (canvas), pour ajuster les corps au gabarit. */
@@ -225,166 +227,141 @@
   function glypheLune(x, y, r, f, plein, contour) {
     var decroit = f > 0.5, g = decroit ? 1 - f : f, rx = r1(r * Math.abs(Math.cos(2 * Math.PI * g)));
     var d = 'M0 ' + (-r) + 'A' + r + ' ' + r + ' 0 0 1 0 ' + r + 'A' + rx + ' ' + r + ' 0 0 ' + (g < 0.25 ? 0 : 1) + ' 0 ' + (-r) + 'Z';
-    return '<g transform="translate(' + r1(x) + ' ' + r1(y) + ')' + (decroit ? ' scale(-1 1)' : '') + '"><circle r="' + r + '" fill="none" stroke="' + contour + '" stroke-width="1.1"/><path d="' + d + '" fill="' + plein + '"/></g>';
+    return '<g transform="translate(' + r1(x) + ' ' + r1(y) + ')' + (decroit ? ' scale(-1 1)' : '') + '"><circle r="' + r + '" fill="none" stroke="' + contour + '" stroke-width="1.2"/><path d="' + d + '" fill="' + plein + '"/></g>';
   }
 
-  /* ---------- Ciel décoratif, tiré d'une graine ---------- */
-  var cacheCiel = {}, cacheRelief = {};
-  function ciel(cle) {
-    if (cacheCiel[cle]) return cacheCiel[cle];
-    var r = alea(hash('ciel|' + cle)), etoiles = [], voie = [], cons = [], i, k, t, d, a, essais = 0;
-    for (i = 0; i < 460; i++) etoiles.push({ x: r() * 2 - 1, y: r() * 2 - 1, m: Math.pow(r(), 6) });
-    a = r() * Math.PI; var dec = (r() - 0.5) * 0.5, ca = Math.cos(a), sa = Math.sin(a);
-    for (i = 0; i < 420; i++) {
-      t = (r() * 2 - 1) * 1.45; d = (r() + r() + r() - 1.5) * 0.2 + dec;
-      voie.push({ x: ca * t - sa * d, y: sa * t + ca * d, o: 0.16 + r() * 0.3 });
-    }
-    while (cons.length < 9 && essais < 400) {
-      essais++;
-      var cx = (r() * 2 - 1) * 0.8, cy = (r() * 2 - 1) * 0.8, ok = Math.sqrt(cx * cx + cy * cy) < 0.74;
-      for (k = 0; ok && k < cons.length; k++) if (Math.abs(cons[k].cx - cx) < 0.44 && Math.abs(cons[k].cy - cy) < 0.44) ok = false;
-      if (!ok) continue;
-      var n = 4 + Math.floor(r() * 4), pts = [{ x: cx, y: cy, m: 1 }], aretes = [], dir = r() * Math.PI * 2;
-      for (k = 1; k < n; k++) {
-        var src = (k > 2 && r() < 0.24) ? Math.floor(r() * (k - 1)) : k - 1;
-        dir += (r() - 0.5) * 2.1;
-        var lg = 0.085 + r() * 0.11;
-        pts.push({ x: pts[src].x + Math.cos(dir) * lg, y: pts[src].y + Math.sin(dir) * lg, m: 0.35 + r() * 0.55 });
-        aretes.push([src, k]);
-      }
-      cons.push({ cx: cx, cy: cy, pts: pts, aretes: aretes });
-    }
-    return (cacheCiel[cle] = { etoiles: etoiles, voie: voie, cons: cons });
+  /* ---------- Épaisseurs de trait communes à tous les modèles ---------- */
+  var EP = { f: 1.2, m: 1.6, F: 2.4 };
+
+  /* ---------- Données des dessins (donnees.js), décodées une fois ---------- */
+  var DON = null;
+  function donnees() {
+    if (DON) return DON;
+    var src = window.PT_DONNEES || { etoiles: '', lignes: '', terres: '' }, s = src.etoiles, e = [], l = [], t = [], i;
+    function n36(ch, a, b) { return parseInt(ch.substr(a, b), 36); }
+    for (i = 0; i + 8 <= s.length; i += 8) e.push([n36(s, i, 3) / 100, n36(s, i + 3, 3) / 100 - 90, n36(s, i + 6, 2) / 10 - 2]);
+    src.lignes.split(';').forEach(function (cn) {
+      cn.split(',').forEach(function (p) {
+        var pts = [], j;
+        for (j = 0; j + 6 <= p.length; j += 6) pts.push([n36(p, j, 3) / 100, n36(p, j + 3, 3) / 100 - 90]);
+        if (pts.length > 1) l.push(pts);
+      });
+    });
+    src.terres.split(',').forEach(function (p) {
+      var pts = [], j;
+      for (j = 0; j + 6 <= p.length; j += 6) pts.push([n36(p, j, 3) / 10 - 180, n36(p, j + 3, 3) / 10 - 90]);
+      if (pts.length > 2) t.push(pts);
+    });
+    return (DON = { etoiles: e, lignes: l, terres: t });
   }
 
-  /* dessine le ciel : centre (cx, cy), demi-côté S, test d'appartenance, zone à éviter */
-  function dessineCiel(c, cle, cx, cy, S, dedans, evite, coul, Sy) {
-    var s = ciel(cle), o = [], i, k, e, x, y, rad, dv = '';
-    Sy = Sy || S;
+  /* ---------- Lieux connus pour la carte du ciel (latitude, longitude) ---------- */
+  var LIEUX = [
+    ['Nice', 43.7102, 7.262], ['Montpellier', 43.6108, 3.8767], ['Angers', 47.4784, -0.5632], ['Tours', 47.3941, 0.6848],
+    ['Uzès', 44.0125, 4.4197], ['Grenoble', 45.1885, 5.7245], ['Dijon', 47.322, 5.0415], ['Reims', 49.2583, 4.0317],
+    ['Rouen', 49.4432, 1.0999], ['Caen', 49.1829, -0.3707], ['Brest', 48.3904, -4.4861], ['Le Mans', 48.0061, 0.1996],
+    ['Clermont-Ferrand', 45.7772, 3.087], ['Limoges', 45.8336, 1.2611], ['Poitiers', 46.5802, 0.3404], ['La Rochelle', 46.1603, -1.1511],
+    ['Orléans', 47.9029, 1.9093], ['Metz', 49.1193, 6.1757], ['Nancy', 48.6921, 6.1844], ['Besançon', 47.2378, 6.0241],
+    ['Avignon', 43.9493, 4.8055], ['Nîmes', 43.8367, 4.3601], ['Perpignan', 42.6887, 2.8948], ['Pau', 43.2951, -0.3708],
+    ['Bayonne', 43.4929, -1.4748], ['Toulon', 43.1242, 5.928], ['Saint-Étienne', 45.4397, 4.3872], ['Amiens', 49.8941, 2.2958],
+    ['Le Havre', 49.4944, 0.1079], ['Arcachon', 44.6586, -1.1689], ['Cap Ferret', 44.6208, -1.2472], ['Saint-Malo', 48.6493, -2.0257],
+    ['Vannes', 47.6582, -2.7608], ['Quimper', 47.9961, -4.1024], ['Chambéry', 45.5646, 5.9178], ['Colmar', 48.0794, 7.3585],
+    ['Mulhouse', 47.7508, 7.3359], ['Bastia', 42.6977, 9.4508], ['Aix-en-Provence', 43.5297, 5.4474], ['Versailles', 48.8049, 2.1204]
+  ];
+  function cleLieu(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, ' ').trim(); }
+  function trouveLieu(nom) {
+    var k = cleLieu(nom), liste = PT.VILLES.concat(LIEUX), i;
+    for (i = 0; k && i < liste.length; i++) if (cleLieu(liste[i][0]) === k) return { lat: liste[i][1], lon: liste[i][2], trouve: true };
+    return { lat: 46.6, lon: 2.4, trouve: false }; /* centre de la France métropolitaine */
+  }
+  PT.trouveLieu = trouveLieu;
+
+  /* heure saisie à l'heure de Paris (heure d'été du dernier dimanche de mars au dernier dimanche d'octobre, depuis 1976) */
+  function dernierDimanche(a, m) { var d = new Date(Date.UTC(a, m + 1, 0)); return d.getUTCDate() - d.getUTCDay(); }
+  function instantUT(d, heure) {
+    var t = Date.UTC(d.a, d.m - 1, d.j) + heureDec(heure) * 3600000, ete = false;
+    if (d.a >= 1976) {
+      var u = t - 3600000;
+      ete = u >= Date.UTC(d.a, 2, dernierDimanche(d.a, 2), 1) && u < Date.UTC(d.a, 9, dernierDimanche(d.a, 9), 1);
+    }
+    return t - (ete ? 2 : 1) * 3600000;
+  }
+
+  /* ---------- Ciel réel : chaque étoile ramenée à sa hauteur et à son azimut pour l'instant et le lieu ---------- */
+  var cacheCiel = {};
+  function ciel(n) {
+    if (cacheCiel[n.cle]) return cacheCiel[n.cle];
+    var D = donnees(), rad = Math.PI / 180, jd = n.ut / 86400000 + 2440587.5;
+    var tsl = 280.46061837 + 360.98564736629 * (jd - 2451545) + n.coord.lon;
+    var sp = Math.sin(n.coord.lat * rad), cp = Math.cos(n.coord.lat * rad);
+    function horizon(ad, de) { /* → [hauteur en degrés, azimut en radians compté du nord vers l'est] */
+      var H = (tsl - ad) * rad, d = de * rad, sd = Math.sin(d), cd = Math.cos(d), ch = Math.cos(H);
+      return [Math.asin(sd * sp + cd * cp * ch) / rad, Math.atan2(-cd * Math.sin(H), sd * cp - cd * sp * ch)];
+    }
+    return (cacheCiel[n.cle] = {
+      etoiles: D.etoiles.map(function (s) { var h = horizon(s[0], s[1]); h.push(s[2]); return h; }),
+      lignes: D.lignes.map(function (pts) { return pts.map(function (p) { return horizon(p[0], p[1]); }); })
+    });
+  }
+  /* projection stéréographique centrée sur le zénith : nord en haut, est à gauche, comme quand on lève les yeux */
+  function projette(h, cx, cy, Rh) {
+    var r = Rh * Math.tan((90 - h[0]) * Math.PI / 360);
+    return [cx - r * Math.sin(h[1]), cy - r * Math.cos(h[1])];
+  }
+  /* dessine le ciel : centre (cx, cy), rayon de l'horizon Rh, test d'appartenance, zone à éviter */
+  function dessineCiel(c, n, cx, cy, Rh, dedans, evite, coul) {
+    var s = ciel(n), o = [], brillantes = [], i, k, p, P, dl = '', faibles = '', moyennes = '';
     function libre(px, py, marge) {
       if (!dedans(px, py, marge || 0)) return false;
       return !(evite && px > evite[0] && px < evite[2] && py > evite[1] && py < evite[3]);
     }
-    for (i = 0; i < s.voie.length; i++) {
-      e = s.voie[i]; x = cx + e.x * S; y = cy + e.y * Sy;
-      if (libre(x, y, 2)) dv += 'M' + r1(x) + ' ' + r1(y) + 'h.01';
-    }
-    if (dv) o.push('<path d="' + dv + '" stroke="' + coul.etoile + '" stroke-width="1.7" stroke-linecap="round" opacity=".3" fill="none"/>');
-    var petites = '', moyennes = '';
-    for (i = 0; i < s.etoiles.length; i++) {
-      e = s.etoiles[i]; x = cx + e.x * S; y = cy + e.y * Sy; rad = 0.9 + e.m * 3.6;
-      if (!libre(x, y, rad + 3)) continue;
-      if (e.m < 0.12) petites += 'M' + r1(x) + ' ' + r1(y) + 'h.01';
-      else if (e.m < 0.5) moyennes += 'M' + r1(x) + ' ' + r1(y) + 'h.01';
-      else {
-        o.push('<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(rad) + '" fill="' + coul.etoile + '"/>');
-        if (e.m > 0.86) o.push(scintille(x, y, rad * 3.4, coul.etoile));
+    /* constellations : un trait fin, interrompu avant chaque étoile */
+    for (k = 0; k < s.lignes.length; k++) {
+      var pts = s.lignes[k];
+      for (i = 1; i < pts.length; i++) {
+        if (pts[i - 1][0] < 0 || pts[i][0] < 0) continue;
+        var A = projette(pts[i - 1], cx, cy, Rh), B = projette(pts[i], cx, cy, Rh);
+        if (!libre(A[0], A[1], 4) || !libre(B[0], B[1], 4)) continue;
+        var dx = B[0] - A[0], dy = B[1] - A[1], L = Math.sqrt(dx * dx + dy * dy);
+        if (L < 20) continue;
+        dl += 'M' + r1(A[0] + dx * 8 / L) + ' ' + r1(A[1] + dy * 8 / L) + 'L' + r1(B[0] - dx * 8 / L) + ' ' + r1(B[1] - dy * 8 / L);
       }
     }
-    if (petites) o.push('<path d="' + petites + '" stroke="' + coul.etoile + '" stroke-width="2.2" stroke-linecap="round" opacity=".7" fill="none"/>');
-    if (moyennes) o.push('<path d="' + moyennes + '" stroke="' + coul.etoile + '" stroke-width="3.6" stroke-linecap="round" opacity=".9" fill="none"/>');
-    for (k = 0; k < s.cons.length; k++) {
-      var cn = s.cons[k], P = [], tout = true, dl = '';
-      for (i = 0; i < cn.pts.length; i++) {
-        x = cx + cn.pts[i].x * S; y = cy + cn.pts[i].y * Sy;
-        P.push([x, y, 2.4 + cn.pts[i].m * 2.4]);
-        if (!libre(x, y, 10)) tout = false;
-      }
-      if (!tout) continue;
-      for (i = 0; i < cn.aretes.length; i++) {
-        var A = P[cn.aretes[i][0]], B = P[cn.aretes[i][1]], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.sqrt(dx * dx + dy * dy) || 1;
-        var g1 = (A[2] + 6) / L, g2 = (B[2] + 6) / L;
-        if (g1 + g2 < 0.9) dl += 'M' + r1(A[0] + dx * g1) + ' ' + r1(A[1] + dy * g1) + 'L' + r1(B[0] - dx * g2) + ' ' + r1(B[1] - dy * g2);
-      }
-      o.push('<path d="' + dl + '" stroke="' + coul.etoile + '" stroke-width="1.15" opacity=".62" fill="none"/>');
-      for (i = 0; i < P.length; i++) o.push('<circle cx="' + r1(P[i][0]) + '" cy="' + r1(P[i][1]) + '" r="' + r1(P[i][2]) + '" fill="' + (i === 0 ? coul.accent : coul.etoile) + '"/>');
-      o.push(scintille(P[0][0], P[0][1], 15, coul.accent));
+    if (dl) o.push('<path d="' + dl + '" stroke="' + coul.etoile + '" stroke-width="' + EP.f + '" stroke-linecap="round" opacity=".55" fill="none"/>');
+    /* étoiles visibles à l'œil nu, du plus faible au plus brillant */
+    for (i = s.etoiles.length - 1; i >= 0; i--) {
+      p = s.etoiles[i];
+      if (p[0] < 0) continue;
+      P = projette(p, cx, cy, Rh);
+      var m = p[2], ray = 0.95 + 0.82 * (5 - m);
+      if (!libre(P[0], P[1], ray + 2)) continue;
+      if (m > 4) faibles += 'M' + r1(P[0]) + ' ' + r1(P[1]) + 'h.01';
+      else if (m > 3) moyennes += 'M' + r1(P[0]) + ' ' + r1(P[1]) + 'h.01';
+      else brillantes.push('<circle cx="' + r1(P[0]) + '" cy="' + r1(P[1]) + '" r="' + r1(ray) + '" fill="' + coul.etoile + '"/>');
     }
-    return o.join('');
+    if (faibles) o.push('<path d="' + faibles + '" stroke="' + coul.etoile + '" stroke-width="2" stroke-linecap="round" opacity=".7" fill="none"/>');
+    if (moyennes) o.push('<path d="' + moyennes + '" stroke="' + coul.etoile + '" stroke-width="3.4" stroke-linecap="round" opacity=".9" fill="none"/>');
+    return o.concat(brillantes).join('');
   }
   function scintille(x, y, l, coul) {
     var e = l * 0.11;
     return '<path d="M' + r1(x) + ' ' + r1(y - l) + 'L' + r1(x + e) + ' ' + r1(y - e) + 'L' + r1(x + l) + ' ' + r1(y) + 'L' + r1(x + e) + ' ' + r1(y + e) + 'L' + r1(x) + ' ' + r1(y + l) + 'L' + r1(x - e) + ' ' + r1(y + e) + 'L' + r1(x - l) + ' ' + r1(y) + 'L' + r1(x - e) + ' ' + r1(y - e) + 'Z" fill="' + coul + '"/>';
   }
 
-  /* ---------- Relief décoratif : courbes de niveau par carrés mobiles ---------- */
-  function relief(cle) {
-    if (cacheRelief[cle]) return cacheRelief[cle];
-    var r = alea(hash('relief|' + cle)), N = 56, bosses = [{ x: 0, y: 0, a: 1.25, s: 0.34 }], i, j, k, v = [], mn = 1e9, mx = -1e9;
-    for (i = 0; i < 9; i++) bosses.push({ x: (r() * 2 - 1) * 1.05, y: (r() * 2 - 1) * 1.05, a: (r() < 0.3 ? -1 : 1) * (0.45 + r() * 0.8), s: 0.2 + r() * 0.36 });
-    var px = (r() - 0.5) * 0.5, py = (r() - 0.5) * 0.5;
-    for (j = 0; j <= N; j++) {
-      v[j] = [];
-      for (i = 0; i <= N; i++) {
-        var x = -1 + 2 * i / N, y = -1 + 2 * j / N, h = px * x + py * y;
-        for (k = 0; k < bosses.length; k++) { var b = bosses[k], dx = x - b.x, dy = y - b.y; h += b.a * Math.exp(-(dx * dx + dy * dy) / (2 * b.s * b.s)); }
-        v[j][i] = h; if (h < mn) mn = h; if (h > mx) mx = h;
-      }
-    }
-    var NIV = 13, chemins = [];
-    function pos(a, b, niv) { return (niv - a) / (b - a); }
-    for (k = 1; k < NIV; k++) {
-      var niv = mn + (mx - mn) * k / NIV, liste = [];
-      for (j = 0; j < N; j++) for (i = 0; i < N; i++) {
-        var a = v[j][i], bb = v[j][i + 1], cc = v[j + 1][i + 1], dd = v[j + 1][i];
-        var idx = (a > niv ? 8 : 0) | (bb > niv ? 4 : 0) | (cc > niv ? 2 : 0) | (dd > niv ? 1 : 0);
-        if (idx === 0 || idx === 15) continue;
-        var X = -1000 + 2000 * i / N, Y = -1000 + 2000 * j / N, U = 2000 / N;
-        var haut = [X + U * pos(a, bb, niv), Y], droite = [X + U, Y + U * pos(bb, cc, niv)], bas = [X + U * pos(dd, cc, niv), Y + U], gauche = [X, Y + U * pos(a, dd, niv)];
-        var segs;
-        switch (idx) {
-          case 1: case 14: segs = [[gauche, bas]]; break;
-          case 2: case 13: segs = [[bas, droite]]; break;
-          case 3: case 12: segs = [[gauche, droite]]; break;
-          case 4: case 11: segs = [[haut, droite]]; break;
-          case 6: case 9: segs = [[haut, bas]]; break;
-          case 7: case 8: segs = [[gauche, haut]]; break;
-          case 5: segs = [[gauche, haut], [bas, droite]]; break;
-          default: segs = [[gauche, bas], [haut, droite]];
-        }
-        for (var q = 0; q < segs.length; q++) liste.push([Math.round(segs[q][0][0]) + ' ' + Math.round(segs[q][0][1]), Math.round(segs[q][1][0]) + ' ' + Math.round(segs[q][1][1])]);
-      }
-      chemins.push(chaine(liste));
-    }
-    return (cacheRelief[cle] = chemins);
-  }
-
-  /* relie les segments bout à bout pour tracer des courbes continues */
-  function chaine(liste) {
-    var voisins = {}, vus = [], d = '', i;
-    function note(cle, n) { (voisins[cle] = voisins[cle] || []).push(n); }
-    for (i = 0; i < liste.length; i++) { if (liste[i][0] === liste[i][1]) { vus[i] = true; continue; } note(liste[i][0], i); note(liste[i][1], i); }
-    function suit(depart, n) {
-      var pts = [depart], cle = depart, suivant;
-      while (n !== undefined) {
-        vus[n] = true;
-        cle = liste[n][0] === cle ? liste[n][1] : liste[n][0];
-        pts.push(cle);
-        suivant = undefined;
-        for (var q = 0; q < voisins[cle].length; q++) if (!vus[voisins[cle][q]]) { suivant = voisins[cle][q]; break; }
-        n = suivant;
-      }
-      return pts;
-    }
-    function ecrit(pts) { d += 'M' + pts[0] + 'L' + pts.slice(1).join(' ') + (pts.length > 3 && pts[0] === pts[pts.length - 1] ? 'Z' : ''); }
-    for (i = 0; i < liste.length; i++) if (!vus[i] && (voisins[liste[i][0]].length === 1 || voisins[liste[i][1]].length === 1)) ecrit(suit(voisins[liste[i][0]].length === 1 ? liste[i][0] : liste[i][1], i));
-    for (i = 0; i < liste.length; i++) if (!vus[i]) ecrit(suit(liste[i][0], i));
-    return d;
-  }
-
   /* ---------- Contexte de composition ---------- */
   var compteur = 0;
-  function contexte(e) {
+  function contexte(e, seuil) {
     var f = PT.format(e.format), pal = PT.palette(e.palette), ty = PT.typo(e.typo);
     var c = {
-      W: 1000, H: Math.round(1000 * f.h / f.l), M: 84, fmt: f, ty: ty, v: e.v[e.type] || {}, out: [], avert: [], info: {}, uid: 'pt' + (++compteur),
+      W: 1000, H: Math.round(1000 * f.h / f.l), M: 84, fmt: f, ty: ty, v: e.v[e.type] || {}, out: [], avert: [], info: {}, uid: 'pt' + (++compteur), seuil: seuil || 0,
       p: { papier: pal.papier, encre: pal.encre, accent: pal.accent, doux: mix(pal.encre, pal.papier, pal.sombre ? 0.36 : 0.3), filet: mix(pal.encre, pal.papier, 0.55), sombre: !!pal.sombre },
       D: { fam: ty.fam, w: ty.w }, F: { fam: ty.fam, w: ty.wFort },
       I: ty.ital ? { fam: ty.fam, w: ty.w, it: 1 } : { fam: ty.fam, w: ty.wLeger || ty.w },
       L: { fam: ty.lab, w: ty.labW }
     };
+    /* en vignette, un texte qui ferait moins de 3 px à l’écran n’est pas dessiné : il ne ferait qu’une tache grise */
     c.t = function (x, y, s, f2, corps, o) {
-      if (!s) return;
+      if (!s || corps < c.seuil) return;
       o = o || {};
       var ap = o.approche || 0, anc = o.ancre || 'start';
       if (ap) { if (anc === 'middle') x += ap * corps / 2; else if (anc === 'end') x += ap * corps; }
@@ -405,7 +382,7 @@
       if (min && corps < min && champ && c.avert.indexOf(champ) < 0) c.avert.push(champ);
       return corps;
     };
-    c.trait = function (x1, y1, x2, y2, ep, coul) { c.out.push('<path d="M' + r1(x1) + ' ' + r1(y1) + 'L' + r1(x2) + ' ' + r1(y2) + '" stroke="' + (coul || c.p.encre) + '" stroke-width="' + (ep || 1.3) + '" fill="none"/>'); };
+    c.trait = function (x1, y1, x2, y2, ep, coul) { c.out.push('<path d="M' + r1(x1) + ' ' + r1(y1) + 'L' + r1(x2) + ' ' + r1(y2) + '" stroke="' + (coul || c.p.encre) + '" stroke-width="' + (ep || EP.m) + '" fill="none"/>'); };
     return c;
   }
   function net(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
@@ -433,58 +410,58 @@
     for (i = 0; i <= Math.floor(taille + 1e-6); i++) {
       y = yb - i * cm;
       d += 'M' + x0 + ' ' + r1(y) + 'h' + (i % 10 === 0 ? 34 : i % 5 === 0 ? 22 : 12);
-      if (i % 10 === 0 && i > 0) c.lab(x0 - 14, y + 5.5, String(i), 15, { ancre: 'end', approche: 0 });
+      if (i % 10 === 0 && i > 0) c.lab(x0 - 14, y + 5.5, String(i), 15.5, { ancre: 'end', approche: 0 });
     }
-    c.out.push('<path d="' + d + '" stroke="' + P.encre + '" stroke-width="1.4" fill="none"/>');
-    c.trait(x0, yt, x0, yb, 2.2);
-    c.trait(x0 - 26, yb, x0 + 72, yb, 2.6);
-    c.trait(x0, yt, x0 + 72, yt, 2.6, P.accent);
+    c.out.push('<path d="' + d + '" stroke="' + P.encre + '" stroke-width="' + EP.f + '" fill="none"/>');
+    c.trait(x0, yt, x0, yb, EP.F);
+    c.trait(x0 - 26, yb, x0 + 72, yb, EP.F);
+    c.trait(x0, yt, x0 + 72, yt, EP.F, P.accent);
     c.out.push('<path d="M' + (x0 + 72) + ' ' + r1(yt) + 'l14 -8v16z" fill="' + P.accent + '"/>');
     c.info.echelle = k;
 
+    /* le prénom se pose sur la graduation du jour de naissance, la fiche des mesures descend jusqu'au pied de la toise */
     var xL = 304, xR = W - M, tw = xR - xL;
     var corps = c.ajuste(n.prenom, c.D, tw, 196, 122, 'prenom', c.ty.serre), cap = hCap(c.D, corps);
-    var yn = M + cap;
+    var yn = Math.max(M + cap, yt);
     c.t(xL - corps * 0.035, yn, n.prenom, c.D, corps, { approche: c.ty.serre });
     var phrase = n.jour ? 'Un ' + n.jour + ' ' + de(n.mois) + (n.lieu ? ', à ' + n.lieu : '') : n.lieu;
-    c.t(xL, yn + corps * 0.3 + 48, phrase, c.I, c.ajuste(phrase, c.I, tw, 37), {});
-
-    var y3 = H - M, col2 = xL + tw * 0.52, lc = tw * 0.45;
-    function paire(x, yv, etiquette, valeur) {
-      c.lab(x, yv - 54, etiquette, 13.5, { coul: P.doux });
-      c.t(x, yv, valeur, c.D, c.ajuste(valeur, c.D, lc, 40), {});
+    var yp = yn + 68;
+    c.t(xL, yp, phrase, c.I, c.ajuste(phrase, c.I, tw, 37), {});
+    var mesures = [['Date', n.date], ['Heure', n.heure], ['Poids', n.poids], ['Taille', n.taille]];
+    var yA = yp + 76, yB = yb - 66, pas = (yB - yA) / 4;
+    c.trait(xL, yA, xR, yA, EP.m);
+    for (i = 0; i < 4; i++) {
+      y = yA + pas * (i + 1);
+      c.lab(xL, y - 28, mesures[i][0], 13.5, { coul: P.doux });
+      c.t(xR, y - 26, mesures[i][1], c.D, c.ajuste(mesures[i][1], c.D, tw * 0.6, 46), { ancre: 'end' });
+      c.trait(xL, y, xR, y, i === 3 ? EP.m : EP.f, i === 3 ? P.encre : P.filet);
     }
-    c.trait(xL, y3 - 262, xR, y3 - 262, 1.3);
-    paire(xL, y3 - 176, 'Date', n.date); paire(col2, y3 - 176, 'Heure', n.heure);
-    c.trait(xL, y3 - 146, xR, y3 - 146, 1.3, P.filet);
-    paire(xL, y3 - 60, 'Poids', n.poids); paire(col2, y3 - 60, 'Taille', n.taille);
-    c.trait(xL, y3 - 30, xR, y3 - 30, 1.3);
-    c.lab(xL, y3, k === 1 ? 'Toise imprimée à taille réelle · échelle 1:1' : 'Toise imprimée à l’échelle 1:' + k, 12.5, { coul: P.doux, approche: Math.min(c.ty.labTrack, 0.14) });
+    c.lab(xL, yb, k === 1 ? 'Toise imprimée à taille réelle · échelle 1:1' : 'Toise imprimée à l’échelle 1:' + k, 13.5, { coul: P.doux, approche: Math.min(c.ty.labTrack, 0.14) });
   };
   naissance.fiche = function (c) {
     var W = c.W, H = c.H, M = c.M, P = c.p, n = donneesNaissance(c), cx = W / 2;
     etoile4(c, cx, H * 0.105, 17);
-    c.lab(cx, H * 0.178, 'Bienvenue', 17, { ancre: 'middle', approche: 0.42 });
+    c.lab(cx, H * 0.178, 'Bienvenue', 15.5, { ancre: 'middle', approche: 0.42 });
     var corps = c.ajuste(n.prenom, c.D, 800, 226, 140, 'prenom', c.ty.serre), cap = hCap(c.D, corps);
     var yn = H * 0.385 + cap / 2;
     c.t(cx, yn, n.prenom, c.D, corps, { ancre: 'middle', approche: c.ty.serre });
     var phrase = [n.jour ? n.jour + ' ' + n.date : '', n.heure ? 'à ' + n.heure : ''].filter(Boolean).join(', ');
     c.t(cx, yn + corps * 0.3 + 58, phrase, c.I, c.ajuste(phrase, c.I, 780, 41), { ancre: 'middle' });
-    c.trait(cx - 46, H * 0.615, cx + 46, H * 0.615, 2.2, P.accent);
+    c.trait(cx - 46, H * 0.615, cx + 46, H * 0.615, EP.F, P.accent);
     var yc = H * 0.705, cols = [['Poids', n.poids], ['Taille', n.taille], ['Lieu', n.lieu]], i, x;
     for (i = 0; i < 3; i++) {
       x = cx + (i - 1) * 272;
       c.lab(x, yc, cols[i][0], 13.5, { ancre: 'middle', coul: P.doux });
       c.t(x, yc + 60, cols[i][1], c.D, c.ajuste(cols[i][1], c.D, 236, 44), { ancre: 'middle' });
-      if (i) c.trait(x - 136, yc - 16, x - 136, yc + 72, 1.2, P.filet);
+      if (i) c.trait(x - 136, yc - 16, x - 136, yc + 72, EP.f, P.filet);
     }
-    c.lab(cx, H - M, n.num.filter(Boolean).join(' · '), 16, { ancre: 'middle', approche: 0.34, coul: P.doux });
+    c.lab(cx, H - M, n.num.filter(Boolean).join(' · '), 15.5, { ancre: 'middle', approche: 0.34, coul: P.doux });
   };
   naissance.chiffres = function (c) {
     var W = c.W, H = c.H, M = c.M, P = c.p, n = donneesNaissance(c), i;
     c.lab(M, M + 14, n.lieu || 'Naissance', 15.5, {});
     c.lab(W - M, M + 14, n.jour || '', 15.5, { ancre: 'end', coul: P.doux });
-    c.trait(M, M + 36, W - M, M + 36, 1.4);
+    c.trait(M, M + 36, W - M, M + 36, EP.m);
     var y0 = M + 36, yf = H * 0.7, lh = (yf - y0) / 3, ratio = hCap(c.F, 100, '0') / 100;
     var corps = Math.min(lh * 0.72 / ratio, 560 / (larg('00', c.F, 100, c.ty.serre) / 100));
     var infos = [['Heure', n.heure], ['Poids', n.poids], ['Taille', n.taille]];
@@ -493,7 +470,7 @@
       c.t(M - corps * 0.045, base, n.num[i], c.F, corps, { approche: c.ty.serre, coul: i === 1 ? P.accent : P.encre });
       c.lab(W - M, base - 56, infos[i][0], 13.5, { ancre: 'end', coul: P.doux });
       c.t(W - M, base, infos[i][1], c.D, c.ajuste(infos[i][1], c.D, 260, 44), { ancre: 'end' });
-      c.trait(M, y0 + lh * (i + 1), W - M, y0 + lh * (i + 1), i === 2 ? 1.4 : 1.2, i === 2 ? P.encre : P.filet);
+      c.trait(M, y0 + lh * (i + 1), W - M, y0 + lh * (i + 1), i === 2 ? EP.m : EP.f, i === 2 ? P.encre : P.filet);
     }
     var cn = c.ajuste(n.prenom, c.I, W - 2 * M, 152, 120, 'prenom', c.ty.serre);
     c.t(M - cn * 0.02, H - M - 58, n.prenom, c.I, cn, { approche: c.ty.serre });
@@ -506,10 +483,13 @@
   function donneesCiel(c) {
     var v = c.v, d = lireDate(v.date);
     var o = { titre: net(v.titre), noms: net(v.noms), d: d, date: dateLongue(d), heure: heureFr(v.heure), lieu: net(v.lieu) };
-    o.cle = (v.date || '') + '|' + (v.heure || '') + '|' + o.lieu.toLowerCase();
+    o.coord = trouveLieu(o.lieu);
+    o.ut = instantUT(d || lireDate('2025-06-14'), v.heure || '22:00');
+    o.cle = o.ut + '|' + o.coord.lat + '|' + o.coord.lon;
     o.ligne = [o.date, o.heure, o.lieu].filter(Boolean).join(' · ');
     o.lune = d ? lune(d, v.heure) : null;
     c.info.lune = o.lune ? o.lune.nom : '';
+    c.info.lieuCiel = o.coord.trouve ? o.lieu : '';
     return o;
   }
   function couleursCiel(P) {
@@ -523,11 +503,11 @@
     var yt = yHaut + zone * 0.33;
     c.t(cx, yt, n.titre, f, corps, { ancre: 'middle' });
     c.lab(cx, yt + 64, n.noms, c.ajuste(maj(n.noms), c.L, 800, 21, 0, null, 0.28), { ancre: 'middle', approche: 0.28 });
-    c.lab(cx, yt + 108, n.ligne, c.ajuste(maj(n.ligne), c.L, 800, 14.5, 0, null, c.ty.labTrack), { ancre: 'middle', coul: c.p.doux });
-    if (n.lune) {
-      var txt = maj(n.lune.nom), lw = larg(txt, c.L, 12.5, c.ty.labTrack);
+    c.lab(cx, yt + 108, n.ligne, c.ajuste(maj(n.ligne), c.L, 800, 15.5, 0, null, c.ty.labTrack), { ancre: 'middle', coul: c.p.doux });
+    if (n.lune && 13.5 >= c.seuil) {
+      var txt = maj(n.lune.nom), lw = larg(txt, c.L, 13.5, c.ty.labTrack);
       c.out.push(glypheLune(cx - lw / 2 - 12, H - M - 4.5, 8, n.lune.f, c.p.encre, c.p.encre));
-      c.lab(cx + 12, H - M, n.lune.nom, 12.5, { ancre: 'middle', coul: c.p.doux });
+      c.lab(cx + 12, H - M, n.lune.nom, 13.5, { ancre: 'middle', coul: c.p.doux });
     }
   }
   var cielM = {};
@@ -535,31 +515,36 @@
     var W = c.W, M = c.M, P = c.p, n = donneesCiel(c), K = couleursCiel(P), cx = W / 2, R = 352, cy = M + 56 + R, i, a, d = '';
     c.out.push('<clipPath id="' + c.uid + 'c"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '"/></clipPath>');
     c.out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="' + K.fond + '"/>');
-    var g = '<g fill="none" stroke="' + K.etoile + '" stroke-width="1" opacity=".2"><circle cx="' + cx + '" cy="' + cy + '" r="' + r1(R * 0.34) + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r1(R * 0.67) + '"/>';
-    for (i = 0; i < 12; i++) { a = i * Math.PI / 6; g += '<path d="M' + r1(cx + Math.cos(a) * R * 0.34) + ' ' + r1(cy + Math.sin(a) * R * 0.34) + 'L' + r1(cx + Math.cos(a) * R) + ' ' + r1(cy + Math.sin(a) * R) + '"/>'; }
+    /* grille de hauteur et d'azimut : cercles à 30° et 60° au-dessus de l'horizon, rayons tous les 30° */
+    var r30 = R * Math.tan(Math.PI / 6), r60 = R * Math.tan(Math.PI / 12);
+    var g = '<g fill="none" stroke="' + K.etoile + '" stroke-width="' + EP.f + '" opacity=".18"><circle cx="' + cx + '" cy="' + cy + '" r="' + r1(r60) + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r1(r30) + '"/>';
+    for (i = 0; i < 12; i++) { a = i * Math.PI / 6; g += '<path d="M' + r1(cx + Math.cos(a) * r60) + ' ' + r1(cy + Math.sin(a) * r60) + 'L' + r1(cx + Math.cos(a) * R) + ' ' + r1(cy + Math.sin(a) * R) + '"/>'; }
     c.out.push(g + '</g>');
-    c.out.push('<g clip-path="url(#' + c.uid + 'c)">' + dessineCiel(c, n.cle, cx, cy, R, function (x, y, m) { var dx = x - cx, dy = y - cy; return Math.sqrt(dx * dx + dy * dy) < R - m; }, null, K) + '</g>');
-    c.out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 15) + '" fill="none" stroke="' + P.encre + '" stroke-width="1.3"/>');
+    c.out.push('<g clip-path="url(#' + c.uid + 'c)">' + dessineCiel(c, n, cx, cy, R, function (x, y, m) { var dx = x - cx, dy = y - cy; return Math.sqrt(dx * dx + dy * dy) < R - m; }, null, K) + '</g>');
+    c.out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 15) + '" fill="none" stroke="' + P.encre + '" stroke-width="' + EP.m + '"/>');
     for (i = 0; i < 72; i++) { a = i * Math.PI / 36; var l1 = R + 15, l2 = R + (i % 6 === 0 ? 29 : 22); if (i % 18 === 0) continue; d += 'M' + r1(cx + Math.cos(a) * l1) + ' ' + r1(cy + Math.sin(a) * l1) + 'L' + r1(cx + Math.cos(a) * l2) + ' ' + r1(cy + Math.sin(a) * l2); }
-    c.out.push('<path d="' + d + '" stroke="' + P.encre + '" stroke-width="1.1" fill="none"/>');
-    var card = [['N', 0, -1], ['E', 1, 0], ['S', 0, 1], ['O', -1, 0]];
-    for (i = 0; i < 4; i++) c.lab(cx + card[i][1] * (R + 36), cy + card[i][2] * (R + 36) + 5.5, card[i][0], 15, { ancre: 'middle', approche: 0 });
+    c.out.push('<path d="' + d + '" stroke="' + P.encre + '" stroke-width="' + EP.f + '" fill="none"/>');
+    /* vu d'en dessous : l'est est à gauche, l'ouest à droite */
+    var card = [['N', 0, -1], ['E', -1, 0], ['S', 0, 1], ['O', 1, 0]];
+    for (i = 0; i < 4; i++) c.lab(cx + card[i][1] * (R + 36), cy + card[i][2] * (R + 36) + 5.5, card[i][0], 15.5, { ancre: 'middle', approche: 0 });
     texteCiel(c, n, cy + R + 76, K);
   };
   cielM.pleine = function (c) {
     var W = c.W, H = c.H, P = c.p, n = donneesCiel(c), K = couleursCiel(P), b = 46, x0 = 116;
     c.out.push('<clipPath id="' + c.uid + 'c"><rect x="' + b + '" y="' + b + '" width="' + (W - 2 * b) + '" height="' + (H - 2 * b) + '"/></clipPath>');
-    c.out.push('<rect x="' + b + '" y="' + b + '" width="' + (W - 2 * b) + '" height="' + (H - 2 * b) + '" fill="' + K.fond + '"' + (P.sombre ? ' stroke="' + P.filet + '" stroke-width="1.2"' : '') + '/>');
+    c.out.push('<rect x="' + b + '" y="' + b + '" width="' + (W - 2 * b) + '" height="' + (H - 2 * b) + '" fill="' + K.fond + '"' + (P.sombre ? ' stroke="' + P.filet + '" stroke-width="' + EP.f + '"' : '') + '/>');
     var f = c.ty.ital ? c.I : c.D, corps = c.ajuste(n.titre, f, W - 2 * x0, 74, 42, 'titre'), yt = H - 262;
-    var lt = larg(n.titre, f, corps), ln = larg(maj(n.noms), c.L, 21, 0.28), ll = larg(maj(n.ligne), c.L, 14.5, c.ty.labTrack);
+    var lt = larg(n.titre, f, corps), ln = larg(maj(n.noms), c.L, 21, 0.28), ll = larg(maj(n.ligne), c.L, 15.5, c.ty.labTrack);
     var ev = [b, yt - corps * 0.95, x0 + Math.max(lt, ln, ll) + 40, H - b];
-    c.out.push('<g clip-path="url(#' + c.uid + 'c)">' + dessineCiel(c, n.cle, W / 2, H / 2, W / 2 - b, function (x, y, m) { return x > b + m && x < W - b - m && y > b + m && y < H - b - m; }, ev, K, H / 2 - b) + '</g>');
+    /* toute la feuille au-dessus de l'horizon : l'horizon passe par les coins */
+    var Rh = Math.sqrt(Math.pow(W / 2 - b, 2) + Math.pow(H / 2 - b, 2));
+    c.out.push('<g clip-path="url(#' + c.uid + 'c)">' + dessineCiel(c, n, W / 2, H / 2, Rh, function (x, y, m) { return x > b + m && x < W - b - m && y > b + m && y < H - b - m; }, ev, K) + '</g>');
     c.t(x0, yt, n.titre, f, corps, { coul: K.texte });
     c.lab(x0, yt + 62, n.noms, c.ajuste(maj(n.noms), c.L, W - 2 * x0, 21, 0, null, 0.28), { approche: 0.28, coul: K.texte });
-    c.lab(x0, yt + 104, n.ligne, c.ajuste(maj(n.ligne), c.L, W - 2 * x0, 14.5, 0, null, c.ty.labTrack), { coul: K.doux });
-    if (n.lune) {
+    c.lab(x0, yt + 104, n.ligne, c.ajuste(maj(n.ligne), c.L, W - 2 * x0, 15.5, 0, null, c.ty.labTrack), { coul: K.doux });
+    if (n.lune && 13.5 >= c.seuil) {
       c.out.push(glypheLune(x0 + 8, H - 108.5, 8, n.lune.f, K.texte, K.texte));
-      c.lab(x0 + 28, H - 104, n.lune.nom, 12.5, { coul: K.doux });
+      c.lab(x0 + 28, H - 104, n.lune.nom, 13.5, { coul: K.doux });
     }
   };
   cielM.arche = function (c) {
@@ -567,13 +552,13 @@
     function arc(dec) { var rr = r + dec; return 'M' + (cx - rr) + ' ' + (yb + dec) + 'V' + (yh + r) + 'A' + rr + ' ' + rr + ' 0 0 1 ' + (cx + rr) + ' ' + (yh + r) + 'V' + (yb + dec) + 'Z'; }
     c.out.push('<clipPath id="' + c.uid + 'c"><path d="' + arc(0) + '"/></clipPath>');
     c.out.push('<path d="' + arc(0) + '" fill="' + K.fond + '"/>');
-    var cyc = (yh + yb) / 2, S = r, Sy = (yb - yh) / 2;
-    c.out.push('<g clip-path="url(#' + c.uid + 'c)">' + dessineCiel(c, n.cle, cx, cyc, S, function (x, y, m) {
+    var cyc = (yh + yb) / 2, Rh = Math.sqrt(r * r + Math.pow((yb - yh) / 2, 2));
+    c.out.push('<g clip-path="url(#' + c.uid + 'c)">' + dessineCiel(c, n, cx, cyc, Rh, function (x, y, m) {
       if (x < cx - r + m || x > cx + r - m || y > yb - m) return false;
       if (y >= yh + r) return true;
       var dx = x - cx, dy = y - (yh + r); return Math.sqrt(dx * dx + dy * dy) < r - m;
-    }, null, K, Sy) + '</g>');
-    c.out.push('<path d="' + arc(15) + '" fill="none" stroke="' + P.encre + '" stroke-width="1.3"/>');
+    }, null, K) + '</g>');
+    c.out.push('<path d="' + arc(15) + '" fill="none" stroke="' + P.encre + '" stroke-width="' + EP.m + '"/>');
     texteCiel(c, n, yb + 64, K);
   };
 
@@ -587,10 +572,10 @@
   var famille = {};
   famille.justifiee = function (c) {
     var W = c.W, H = c.H, M = c.M, P = c.p, n = donneesFamille(c), TW = W - 2 * M, i;
-    c.trait(M, M, W - M, M, 1.4);
-    c.lab(M, M + 38, n.titre, 16.5, { coul: P.accent });
-    c.lab(W - M, M + 38, n.noms.length > 1 ? n.noms.length + ' prénoms' : '', 16.5, { ancre: 'end', coul: P.doux });
-    c.trait(M, H - M - 54, W - M, H - M - 54, 1.4);
+    c.trait(M, M, W - M, M, EP.m);
+    c.lab(M, M + 38, n.titre, 15.5, { coul: P.accent });
+    c.lab(W - M, M + 38, n.noms.length > 1 ? n.noms.length + ' prénoms' : '', 15.5, { ancre: 'end', coul: P.doux });
+    c.trait(M, H - M - 54, W - M, H - M - 54, EP.m);
     var fm = c.ty.ital ? c.I : c.D;
     c.t(M, H - M, n.mention, fm, c.ajuste(n.mention, fm, TW, 34), {});
     var yA = M + 92, yB = H - M - 96, dispo = yB - yA, lignes = [], total = 0, ratio = hCap(c.F, 100) / 100;
@@ -621,9 +606,9 @@
   famille.colonne = function (c) {
     var W = c.W, H = c.H, M = c.M, P = c.p, n = donneesFamille(c), cx = W / 2, i;
     etoile4(c, cx, M + 16, 15);
-    c.lab(cx, M + 76, n.titre, 17, { ancre: 'middle', approche: 0.34 });
+    c.lab(cx, M + 76, n.titre, 15.5, { ancre: 'middle', approche: 0.34 });
     var fm = c.ty.ital ? c.I : c.D;
-    c.trait(cx - 40, H - M - 66, cx + 40, H - M - 66, 2, P.accent);
+    c.trait(cx - 40, H - M - 66, cx + 40, H - M - 66, EP.F, P.accent);
     c.t(cx, H - M, n.mention, fm, c.ajuste(n.mention, fm, 780, 34), { ancre: 'middle' });
     var N = n.noms.length; if (!N) return;
     var plusLong = 0;
@@ -644,9 +629,9 @@
     var W = c.W, H = c.H, M = c.M, P = c.p, n = donneesFamille(c), i, N = n.noms.length;
     c.lab(M, M + 14, n.titre, 15.5, {});
     c.lab(W - M, M + 14, N > 1 ? N + ' prénoms' : '', 15.5, { ancre: 'end', coul: P.doux });
-    c.trait(M, M + 36, W - M, M + 36, 1.4);
+    c.trait(M, M + 36, W - M, M + 36, EP.m);
     var fm = c.ty.ital ? c.I : c.D, yBas = H - M - 60;
-    c.trait(M, yBas, W - M, yBas, 1.4);
+    c.trait(M, yBas, W - M, yBas, EP.m);
     c.t(M, H - M, n.mention, fm, c.ajuste(n.mention, fm, W - 2 * M, 34), {});
     if (!N) return;
     var cols = N === 1 ? 1 : N === 3 ? 1 : N <= 4 ? 2 : 3, rangs = Math.ceil(N / cols);
@@ -658,9 +643,9 @@
       var acc = /[ÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ]/.test(lettre);
       var base = yc + ch * 0.47 + corps * ratio / 2 + (acc ? corps * 0.07 : 0);
       c.t(x, base, lettre, c.D, corps, { ancre: 'middle', coul: i % 2 === 1 && P.accent !== P.encre ? P.accent : P.encre });
-      c.lab(x, base + Math.max(40, corps * 0.16), n.noms[i], c.ajuste(maj(n.noms[i]), c.L, cw - 40, 15, 0, null, 0.28), { ancre: 'middle', approche: 0.28 });
-      if (col) c.trait(M + cw * col, yc + 26, M + cw * col, yc + ch - 26, 1.2, P.filet);
-      if (rg && col === 0) c.trait(M, yc, W - M, yc, 1.2, P.filet);
+      c.lab(x, base + Math.max(40, corps * 0.16), n.noms[i], c.ajuste(maj(n.noms[i]), c.L, cw - 40, 15.5, 0, null, 0.28), { ancre: 'middle', approche: 0.28 });
+      if (col) c.trait(M + cw * col, yc + 26, M + cw * col, yc + ch - 26, EP.f, P.filet);
+      if (rg && col === 0) c.trait(M, yc, W - M, yc, EP.f, P.filet);
     }
   };
 
@@ -672,7 +657,7 @@
     return {
       nom: net(v.nom), legende: net(v.legende), date: net(v.ldate),
       lat: coord(v.lat, 'N', 'S'), lon: coord(v.lon, 'E', 'O'),
-      cle: (isFinite(la) ? la.toFixed(4) : '0') + '|' + (isFinite(lo) ? lo.toFixed(4) : '0')
+      la: isFinite(la) ? borne(la, -90, 90) : 46.6, lo: isFinite(lo) ? lo : 2.4
     };
   }
   function texteLieu(c, n, yHaut) {
@@ -680,24 +665,53 @@
     var corps = c.ajuste(n.nom, c.D, 820, 98, 54, 'nom', c.ty.serre), yn = yHaut + zone * 0.34;
     c.t(cx, yn, n.nom, c.D, corps, { ancre: 'middle', approche: c.ty.serre });
     var co = [n.lat, n.lon].filter(Boolean).join('  ·  ');
-    c.lab(cx, yn + 58, co, 18, { ancre: 'middle', approche: Math.min(c.ty.labTrack, 0.14) });
+    c.lab(cx, yn + 58, co, c.ajuste(maj(co), c.L, 820, 21, 0, null, Math.min(c.ty.labTrack, 0.14)), { ancre: 'middle', approche: Math.min(c.ty.labTrack, 0.14) });
     var fm = c.ty.ital ? c.I : c.D;
     c.t(cx, yn + 116, n.legende, fm, c.ajuste(n.legende, fm, 800, 33, 22, 'legende'), { ancre: 'middle' });
     c.lab(cx, H - M, n.date, 13.5, { ancre: 'middle', coul: c.p.doux });
   }
   function repere(c, x, y) {
-    c.out.push('<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="19" fill="' + c.p.papier + '"/><circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="16" fill="none" stroke="' + c.p.accent + '" stroke-width="1.8"/><circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="6.5" fill="' + c.p.accent + '"/>');
+    c.out.push('<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="19" fill="' + c.p.papier + '"/><circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="16" fill="none" stroke="' + c.p.accent + '" stroke-width="' + EP.m + '"/><circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="6.5" fill="' + c.p.accent + '"/>');
   }
   var lieu = {};
-  lieu.relief = function (c) {
-    var W = c.W, M = c.M, P = c.p, n = donneesLieu(c), cx = W / 2, R = 352, cy = M + 56 + R, ch = relief(n.cle), i, g = '';
+  /* Le Globe : la Terre en projection orthographique, vue juste au-dessus du point saisi (terres de Natural Earth). */
+  lieu.globe = function (c) {
+    var W = c.W, M = c.M, P = c.p, n = donneesLieu(c), cx = W / 2, R = 352, cy = M + 56 + R, rad = Math.PI / 180, D = donnees();
+    var s0 = Math.sin(n.la * rad), c0 = Math.cos(n.la * rad), la, lo;
+    function pr(lon, lat) {
+      var l = lat * rad, dl = (lon - n.lo) * rad, cl = Math.cos(l);
+      return [cx + R * cl * Math.sin(dl), cy - R * (c0 * Math.sin(l) - s0 * cl * Math.cos(dl)), s0 * Math.sin(l) + c0 * cl * Math.cos(dl) >= 0];
+    }
+    /* trace les parties visibles d'une suite de points */
+    function trace(pts, ferme) {
+      var d = '', ouvert = false, j, A, B;
+      for (j = 1; j < pts.length + (ferme ? 1 : 0); j++) {
+        A = pts[j - 1]; B = pts[j % pts.length];
+        if (A[2] && B[2]) { d += (ouvert ? 'L' : 'M' + r1(A[0]) + ' ' + r1(A[1]) + 'L') + r1(B[0]) + ' ' + r1(B[1]); ouvert = true; } else ouvert = false;
+      }
+      return d;
+    }
+    var grille = '', fond = '', cotes = '', pts;
+    for (la = -75; la <= 75; la += 15) { pts = []; for (lo = -180; lo <= 180; lo += 3) pts.push(pr(lo, la)); grille += trace(pts, false); }
+    for (lo = -180; lo < 180; lo += 15) { pts = []; for (la = -90; la <= 90; la += 3) pts.push(pr(lo, la)); grille += trace(pts, false); }
+    D.terres.forEach(function (anneau) {
+      var q = anneau.map(function (p) { return pr(p[0], p[1]); });
+      if (!q.some(function (p) { return p[2]; })) return;
+      /* remplissage : les points de la face cachée sont ramenés sur le bord du globe */
+      fond += 'M' + q.map(function (p) {
+        if (p[2]) return r1(p[0]) + ' ' + r1(p[1]);
+        var dx = p[0] - cx, dy = p[1] - cy, k = R / (Math.sqrt(dx * dx + dy * dy) || 1);
+        return r1(cx + dx * k) + ' ' + r1(cy + dy * k);
+      }).join('L') + 'Z';
+      cotes += trace(q, true);
+    });
     c.out.push('<clipPath id="' + c.uid + 'c"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '"/></clipPath>');
-    var ech = R / 1000;
-    for (i = 0; i < ch.length; i++) g += '<path d="' + ch[i] + '" stroke-width="' + r1((i % 4 === 3 ? 3 : 1.7) / ech) + '"/>';
-    c.out.push('<g clip-path="url(#' + c.uid + 'c)"><g transform="translate(' + cx + ' ' + cy + ') scale(' + ech + ')" fill="none" stroke="' + P.encre + '" stroke-linecap="round" stroke-linejoin="round">' + g + '</g></g>');
-    c.out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + P.encre + '" stroke-width="1.8"/>');
-    c.out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 15) + '" fill="none" stroke="' + P.encre + '" stroke-width="1.1"/>');
-    c.out.push('<path d="M' + cx + ' ' + (cy - R - 44) + 'l8 20h-16z" fill="' + P.accent + '"/>');
+    c.out.push('<g clip-path="url(#' + c.uid + 'c)">' +
+      '<path d="' + grille + '" stroke="' + P.encre + '" stroke-width="' + EP.f + '" opacity=".26" fill="none"/>' +
+      '<path d="' + fond + '" fill="' + mix(P.papier, P.encre, 0.15) + '"/>' +
+      '<path d="' + cotes + '" stroke="' + P.encre + '" stroke-width="' + EP.f + '" stroke-linejoin="round" fill="none"/></g>');
+    c.out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + P.encre + '" stroke-width="' + EP.m + '"/>');
+    c.out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 15) + '" fill="none" stroke="' + P.encre + '" stroke-width="' + EP.f + '"/>');
     repere(c, cx, cy);
     texteLieu(c, n, cy + R + 76);
   };
@@ -705,16 +719,17 @@
     var W = c.W, H = c.H, M = c.M, P = c.p, n = donneesLieu(c), TW = W - 2 * M;
     c.lab(M, M + 14, n.date || 'Position', 15.5, {});
     c.lab(W - M, M + 14, 'Latitude · Longitude', 15.5, { ancre: 'end', coul: P.doux });
-    c.trait(M, M + 36, W - M, M + 36, 1.4);
+    c.trait(M, M + 36, W - M, M + 36, EP.m);
     var f = { fam: c.ty.fam, w: c.ty.wLeger || c.ty.w }, ratio = hCap(f, 100, '0') / 100;
     var corps = Math.min(c.ajuste(n.lat, f, TW, 178, 0, null, c.ty.serre), c.ajuste(n.lon, f, TW, 178, 0, null, c.ty.serre));
-    var y1 = H * 0.17, y2 = y1 + corps * ratio + 150;
+    /* les deux lignes de chiffres centrées entre le filet du haut et celui du bas */
+    var yr = H - M - 204, bloc = 2 * corps * ratio + 207;
+    var y1 = (M + 36 + yr) / 2 - bloc / 2 + 13, y2 = y1 + corps * ratio + 150;
     c.lab(M, y1, 'Latitude', 13.5, { coul: P.doux });
     c.t(M - corps * 0.04, y1 + 44 + corps * ratio, n.lat, f, corps, { approche: c.ty.serre });
     c.lab(M, y2, 'Longitude', 13.5, { coul: P.doux });
     c.t(M - corps * 0.04, y2 + 44 + corps * ratio, n.lon, f, corps, { approche: c.ty.serre, coul: P.accent });
-    var yr = H - M - 204;
-    c.trait(M, yr, W - M, yr, 1.4);
+    c.trait(M, yr, W - M, yr, EP.m);
     repere(c, W - M - 19, yr);
     var cn = c.ajuste(n.nom, c.D, TW, 92, 52, 'nom', c.ty.serre);
     c.t(M - cn * 0.03, H - M - 72, n.nom, c.D, cn, { approche: c.ty.serre });
@@ -723,24 +738,24 @@
   };
   lieu.mire = function (c) {
     var W = c.W, H = c.H, M = c.M, P = c.p, n = donneesLieu(c), px = W / 2, py = Math.round(H * 0.385), i, a, d = '', pas = 43, RM = pas * 7;
-    for (i = 1; i <= 7; i++) c.out.push('<circle cx="' + px + '" cy="' + py + '" r="' + (pas * i) + '" fill="none" stroke="' + P.encre + '" stroke-width="' + (i === 7 ? 1.9 : 1.1) + '"/>');
+    for (i = 1; i <= 7; i++) c.out.push('<circle cx="' + px + '" cy="' + py + '" r="' + (pas * i) + '" fill="none" stroke="' + P.encre + '" stroke-width="' + (i === 7 ? EP.m : EP.f) + '"/>');
     for (i = 0; i < 72; i++) { a = i * Math.PI / 36; if (i % 18 === 0) continue; var l2 = RM + (i % 6 === 0 ? 16 : 9); d += 'M' + r1(px + Math.cos(a) * RM) + ' ' + r1(py + Math.sin(a) * RM) + 'L' + r1(px + Math.cos(a) * l2) + ' ' + r1(py + Math.sin(a) * l2); }
-    c.out.push('<path d="' + d + '" stroke="' + P.encre + '" stroke-width="1.1" fill="none"/>');
-    c.trait(M, py, px - 26, py, 1.2); c.trait(px + 26, py, W - M, py, 1.2);
-    c.trait(px, M, px, py - 26, 1.2); c.trait(px, py + 26, px, py + RM + 54, 1.2);
+    c.out.push('<path d="' + d + '" stroke="' + P.encre + '" stroke-width="' + EP.f + '" fill="none"/>');
+    c.trait(M, py, px - 26, py, EP.f); c.trait(px + 26, py, W - M, py, EP.f);
+    c.trait(px, M, px, py - 26, EP.f); c.trait(px, py + 26, px, py + RM + 54, EP.f);
     repere(c, px, py);
-    c.lab(W - M, py - 12, n.lat, 12.5, { ancre: 'end', approche: 0.08 });
-    c.lab(M, py - 12, 'Latitude', 11.5, { coul: P.doux, approche: 0.08 });
-    c.lab(px + 12, M + 2, n.lon, 12.5, { ancre: 'end', approche: 0.08, rot: -90 });
-    c.lab(px - 12, M + 2, 'Longitude', 11.5, { coul: P.doux, approche: 0.08, rot: 90 });
+    c.lab(W - M, py - 14, n.lat, 13.5, { ancre: 'end', approche: 0.08 });
+    c.lab(M, py - 14, 'Latitude', 13.5, { coul: P.doux, approche: 0.08 });
+    c.lab(px + 14, M + 2, n.lon, 13.5, { ancre: 'end', approche: 0.08, rot: -90 });
+    c.lab(px - 14, M + 2, 'Longitude', 13.5, { coul: P.doux, approche: 0.08, rot: 90 });
     texteLieu(c, n, py + RM + 84);
   };
 
   var COMPOSE = { naissance: naissance, ciel: cielM, famille: famille, lieu: lieu };
 
   /* ---------- Sortie : affiche seule, encadrée, ou dans une pièce ---------- */
-  PT.compose = function (e) {
-    var c = contexte(e), fn = (COMPOSE[e.type] || {})[e.mise];
+  PT.compose = function (e, seuil) {
+    var c = contexte(e, seuil), fn = (COMPOSE[e.type] || {})[alias(e.mise)];
     if (fn) fn(c);
     return { W: c.W, H: c.H, corps: '<rect width="' + c.W + '" height="' + c.H + '" fill="' + c.p.papier + '"/>' + c.out.join(''), avert: c.avert, info: c.info, papier: c.p.papier, sombre: c.p.sombre };
   };
@@ -754,11 +769,12 @@
     o += '<rect x="' + r1(fw) + '" y="' + r1(fw) + '" width="' + r1(TW - 2 * fw) + '" height="' + r1(TH - 2 * fw) + '" fill="none" stroke="' + cad.fonce + '" stroke-width="' + r1(fw * 0.14) + '"/>';
     return o;
   }
-  /* opts : { cadre:bool, pos:{x,y,w,h} (svg imbriqué), titre } */
+  /* opts : { cadre:bool, pos:{x,y,w,h} (svg imbriqué), titre, px: largeur affichée en pixels (vignettes) } */
   PT.svg = function (e, opts) {
     opts = opts || {};
-    var comp = PT.compose(e), cad = PT.cadre(e.cadre), avecCadre = opts.cadre && cad.larg > 0;
-    var fw = avecCadre ? cad.larg * 1000 / PT.format(e.format).l : 0, TW = comp.W + 2 * fw, TH = comp.H + 2 * fw;
+    var cad = PT.cadre(e.cadre), avecCadre = opts.cadre && cad.larg > 0;
+    var fw = avecCadre ? cad.larg * 1000 / PT.format(e.format).l : 0;
+    var comp = PT.compose(e, opts.px > 0 ? 3 * (1000 + 2 * fw) / opts.px : 0), TW = comp.W + 2 * fw, TH = comp.H + 2 * fw;
     var dedans = avecCadre
       ? moulure(cad, TW, TH, fw) + '<g transform="translate(' + r1(fw) + ' ' + r1(fw) + ')">' + comp.corps + '<rect width="' + comp.W + '" height="' + comp.H + '" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="5"/></g>'
       : comp.corps;
@@ -820,7 +836,7 @@
     var els = (racine || document).querySelectorAll('[data-affiche]');
     Array.prototype.forEach.call(els, function (el) {
       var e = PT.lireEmplacement(el), m = PT.modele(el.getAttribute('data-affiche'));
-      el.innerHTML = PT.svg(e, { cadre: true, titre: el.getAttribute('data-titre') || (m.nom + ', ' + PT.TYPES[m.type].nom.toLowerCase()) }).svg;
+      el.innerHTML = PT.svg(e, { cadre: true, px: el.getBoundingClientRect().width, titre: el.getAttribute('data-titre') || (m.nom + ', ' + PT.TYPES[m.type].nom.toLowerCase()) }).svg;
       el.classList.add('est-tiree');
       el._etat = e;
     });

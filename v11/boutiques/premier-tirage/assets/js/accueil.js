@@ -6,8 +6,8 @@
   if (!cible) return;
 
   var exemples = [
-    { prenom: 'Louise', date: '2026-03-14', heure: '06:42', lieu: 'Lyon', poids: '3420', taille: '50' },
     { prenom: 'Augustin', date: '2026-01-09', heure: '23:15', lieu: 'Nantes', poids: '3780', taille: '52' },
+    { prenom: 'Louise', date: '2026-03-14', heure: '06:42', lieu: 'Lyon', poids: '3420', taille: '50' },
     { prenom: 'Maël', date: '2025-11-27', heure: '14:08', lieu: 'Rennes', poids: '3150', taille: '49' },
     { prenom: 'Joséphine', date: '2026-04-21', heure: '09:03', lieu: 'Angers', poids: '3310', taille: '48.5' }
   ];
@@ -16,7 +16,7 @@
 
   function copie(o, prenom) { var c = {}, k; for (k in o) c[k] = o[k]; c.prenom = prenom; return c; }
   function dessine(v) {
-    cible.innerHTML = PT.svg(PT.etat('toise', { v: v, format: '50x70', cadre: 'chene' }), { cadre: true, titre: 'La Toise, affiche de naissance au prénom de ' + (v.prenom || 'votre enfant') }).svg;
+    cible.innerHTML = PT.svg(PT.etat('faire-part', { v: v, format: '50x70', cadre: 'chene' }), { cadre: true, px: cible.getBoundingClientRect().width, titre: 'Le Faire-part, affiche de naissance au prénom de ' + (v.prenom || 'votre enfant') }).svg;
     cible.classList.add('est-tiree');
   }
   /* Dès que le visiteur tape, ce n'est plus un exemple : c'est son aperçu. */

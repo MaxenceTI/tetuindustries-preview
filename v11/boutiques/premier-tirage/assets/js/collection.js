@@ -13,10 +13,11 @@
   function nomOccasion(id) { for (var i = 0; i < PT.OCCASIONS.length; i++) if (PT.OCCASIONS[i].id === id) return PT.OCCASIONS[i].nom; return id; }
   function prixMin(m) { return PT.FORMATS[0].prix + PT.TYPES[m.type].supplement; }
 
-  /* cartes */
+  /* cartes : quatre pièces différentes, en alternance, pour voir chaque modèle dans un autre décor */
+  var MURS = ['', ' mur--sauge', ' mur--console', ' mur--entree'], ORDRE = [0, 2, 3, 1, 2, 0, 1, 3, 0, 1, 3, 2]; /* jamais deux fois le même mur côte à côte (sur 4, 3 ou 2 colonnes), et le mur vert, où l'affiche est plus petite, seulement pour les modèles qui restent lisibles en petit */
   grille.innerHTML = PT.MODELES.map(function (m, i) {
     return '<li data-type="' + m.type + '" data-occasions="' + m.occasions.join(' ') + '"><a class="carte" href="produit.html?modele=' + m.id + '">' +
-      '<div class="carte__visuel mur"><div class="affiche" data-affiche="' + m.id + '" data-format="50x70" data-cadre="' + (i % 3 === 1 ? 'noir' : 'chene') + '"></div></div>' +
+      '<div class="carte__visuel mur' + MURS[ORDRE[i % ORDRE.length]] + '"><div class="affiche" data-affiche="' + m.id + '" data-format="50x70" data-cadre="' + (i % 3 === 1 ? 'noir' : 'chene') + '"></div></div>' +
       '<div class="carte__texte"><p class="carte__type">' + esc(PT.TYPES[m.type].court) + '</p><h2 class="carte__nom">' + esc(m.nom) + '</h2>' +
       '<p class="carte__accroche">' + esc(m.accroche) + '</p>' +
       '<p class="carte__etiquettes">' + m.occasions.map(function (o) { return '<span>' + esc(nomOccasion(o)) + '</span>'; }).join('') + '</p>' +

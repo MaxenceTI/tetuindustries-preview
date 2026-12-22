@@ -188,7 +188,7 @@
       var e = etatComplet(it.etat), m = PT.modelePour(e.type, e.mise), f = PT.format(e.format), c = PT.cadre(e.cadre);
       jours = Math.max(jours, PT.joursAtelier(e));
       var bat = it.bat ? it.bat.split('-') : null;
-      html += '<li class="ligne' + (it.cle === Panier._neuve ? ' est-neuve' : '') + '"><div class="ligne__vignette">' + PT.svg(e, { cadre: true, titre: 'Vignette de votre affiche ' + m.nom }).svg + '</div><div>' +
+      html += '<li class="ligne' + (it.cle === Panier._neuve ? ' est-neuve' : '') + '"><div class="ligne__vignette">' + PT.svg(e, { cadre: true, px: 70, titre: 'Vignette de votre affiche ' + m.nom }).svg + '</div><div>' +
         '<div class="ligne__tete"><p class="ligne__nom">' + esc(m.nom) + '</p><p class="ligne__prix">' + PT.euro(PT.prix(e) * it.qte) + '</p></div>' +
         '<p class="ligne__texte">' + esc(PT.resume(e)) + '</p>' +
         '<p class="ligne__specs">' + esc(f.nom) + ' · ' + esc(c.nom.toLowerCase()) + '<br>' + esc(PT.typo(e.typo).nom) + ' · palette ' + esc(PT.palette(e.palette).nom.toLowerCase()) + '</p>' +
@@ -200,10 +200,10 @@
     Panier._neuve = null;
     /* Une seule suggestion : un autre modèle à composer, absent du panier */
     var types = l.map(function (it) { return it.etat.type; });
-    var sug = [['ciel', 'disque', 'La même date, en carte du ciel'], ['naissance', 'toise', 'Sa taille du premier jour'], ['famille', 'justifiee', 'Les prénoms de la maison'], ['lieu', 'relief', 'L’endroit qui compte']].filter(function (x) { return types.indexOf(x[0]) < 0; })[0];
+    var sug = [['ciel', 'disque', 'La même date, en carte du ciel'], ['naissance', 'toise', 'Sa taille du premier jour'], ['famille', 'justifiee', 'Les prénoms de la maison'], ['lieu', 'globe', 'L’endroit qui compte']].filter(function (x) { return types.indexOf(x[0]) < 0; })[0];
     if (sug) {
       var es = PT.etat(sug[1], {});
-      html += '</ul><a class="tiroir__sugg" href="produit.html?modele=' + sug[1] + '"><span class="tiroir__sugg-vis">' + PT.svg(es, { titre: '' }).svg + '</span><span><span class="cote">Pour aller avec</span><b>' + sug[2] + '</b><span>À composer, dès ' + PT.euro(PT.prix(es)) + IC_FLECHE + '</span></span></a>';
+      html += '</ul><a class="tiroir__sugg" href="produit.html?modele=' + sug[1] + '"><span class="tiroir__sugg-vis">' + PT.svg(es, { titre: '', px: 64 }).svg + '</span><span><span class="cote">Pour aller avec</span><b>' + sug[2] + '</b><span>À composer, dès ' + PT.euro(PT.prix(es)) + IC_FLECHE + '</span></span></a>';
     } else html += '</ul>';
     corps.innerHTML = html;
     $$('.tiroir__sugg-vis svg', corps).forEach(function (s) { s.setAttribute('aria-hidden', 'true'); s.removeAttribute('role'); s.removeAttribute('aria-label'); });

@@ -1,0 +1,208 @@
+/* =========================================================
+   TETU Industries : essai « direction A poussée » (22/12/2026)
+   Chargée en dernier, seulement par essai-da-a2*.html (body.essai-fluide.essai-da-a2),
+   après essai-fluide.css dont elle garde tout (sections claires, en-tête constant, fondus).
+   On garde l'identité (hexagone, vermillon, Unbounded, DM Sans) et on retire ce qui fait « modèle de site » :
+   1. Jetons : une seule famille de fonds chauds, encres chaudes, vermillon AA, rayons et espacements.
+   2. Trois familles : Unbounded (titres), DM Sans (tout ce qui se lit), Newsreader (italique, et le manifeste).
+      IBM Plex Mono n'est plus utilisée : --f-mono pointe sur DM Sans, les capitales espacées disparaissent.
+   3. Quatre compositions de titre au lieu d'une (étiquette mono + grand titre + italique vermillon à la ligne).
+   4. Moins de pastilles : chips, filtres, étiquettes et numéros redeviennent du texte, des filets ou des onglets.
+   5. Logo redessiné dans l'en-tête et le pied, sans cercle autour.
+   ========================================================= */
+
+/* ---------- 1. Jetons ---------- */
+.essai-da-a2{
+  /* fonds : une seule famille chaude (passe d'harmonie de essai-fluide.css), papier légèrement réchauffé */
+  --papier:#FCFAF6;      /* fond de page, cartes posées sur le sable */
+  --sable:#F3EDE3;       /* bandes de section, cartes posées sur le papier */
+  --sable-fonce:#EAE1D3; /* tuiles, puits, survols : jamais de texte vermillon dessus */
+  --paper:var(--papier);
+  --paper-2:var(--sable);
+  --paper-3:var(--sable-fonce);
+  /* encres chaudes (plus aucun gris froid) */
+  --ink:#17140F;         /* 17,6:1 sur papier, 15,6:1 sur sable */
+  --ink-2:#4A443C;       /* 8,3:1 sur sable */
+  --ink-3:#6B645A;       /* 5,6:1 sur papier, 5,0:1 sur sable, 4,5:1 sur sable foncé */
+  --sable-gris:var(--ink-2);
+  --sable-gris-2:var(--ink-3);
+  --line:rgba(74,52,28,.15);
+  --edge:rgba(74,52,28,.20);
+  --sable-trait:rgba(74,52,28,.14);
+  /* vermillon : un aplat pour l'action, une encre un peu plus sombre pour le texte */
+  --verm:#B8402B;        /* fond des boutons : texte blanc 5,5:1 */
+  --verm-fonce:#9C3422;  /* survol des boutons : texte blanc 7,2:1 */
+  --verm-ink:#A93A26;    /* texte vermillon : 6,0:1 sur papier, 5,4:1 sur sable, 4,9:1 sur sable foncé */
+  --verm-light:#B8402B;
+  --on-verm:#FFFFFF;
+  /* polices : 3 familles */
+  --f-mono:"DM Sans","DM Sans Fb",ui-sans-serif,sans-serif;
+  /* rayons : trois valeurs, plus la pilule réservée aux boutons */
+  --r-s:6px;             /* étiquettes, champs, petites vignettes */
+  --r-m:12px;            /* cartes, captures */
+  --r-l:20px;            /* grands panneaux */
+  --r-2:var(--r-m);
+  --r-btn:999px;
+  /* espacements : pas de 8, deux respirations de section */
+  --e-1:4px;--e-2:8px;--e-3:12px;--e-4:16px;--e-5:24px;--e-6:32px;--e-7:48px;--e-8:64px;
+  --sec-y:clamp(72px,3.5rem + 5vw,144px);
+  --sp-4:clamp(32px,1.5rem + 2vw,48px);
+  --sp-5:var(--sec-y);
+  background:var(--papier);
+  color:var(--ink)
+}
+.essai-da-a2 ::selection{background:rgba(184,64,43,.18)}
+
+/* ---------- 2. Typographie ---------- */
+/* Unbounded un cran plus légère et moins serrée : elle reste forte sans faire « Web3 » */
+.essai-da-a2 :is(.h1,.h2,.o-name,.o-price,.ac-ph h3,.piece-t,.mstep h3,.fact-n,.pf-card h3,.cmp-price td,.foot-cta h2){font-weight:560;letter-spacing:-.022em}
+.essai-da-a2 .h2{font-size:clamp(1.75rem,1.05rem + 2.3vw,3.25rem);line-height:1.06}
+/* par défaut, l'italique d'un titre de section reste dans la phrase, à l'encre : plus de ligne vermillon à part */
+.essai-da-a2 .h2 em{display:inline;font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.005em;color:var(--ink-2);font-size:1.04em;line-height:1}
+/* les chiffres de prix et de listes : DM Sans tabulaires là où l'on compare */
+.essai-da-a2 :is(.o-list,.cmp,.opts-list,.test-b-l){font-variant-numeric:tabular-nums}
+
+/* Étiquettes (anciens surtitres en mono capitales) : DM Sans, en minuscules, vermillon */
+.essai-da-a2 .kicker{display:flex;align-items:center;gap:10px;margin:0 0 var(--e-4);font-family:var(--f-body);font-size:var(--fs-2);font-weight:600;letter-spacing:0;text-transform:none;color:var(--verm-ink)}
+.essai-da-a2 .kicker::before{content:"";flex:none;width:11px;height:12.7px;background:url("assets/essai-da-a2/signe-vermillon.svg") center/contain no-repeat}
+
+/* Toutes les petites étiquettes en mono capitales passent en DM Sans, casse normale */
+.essai-da-a2 :is(.o-tag,.ph-k,.piece-n,.mstep-k,.mstep-dl dt,.meth-of,.ac-when,.opts-t,.pf-tag,.cmp-tag,.cmp tbody th,.cmp-card dt,.crumb,.bring b,.cote b,.ac-steps .k,.ac-tbl th,.pf-index-h,.menu-h,.menu-shops small,.demo-why dt,.foot-sous,.cren-h,.plan-ty,.pfn-ty,.est-r h3,.est-tot b,.est-voir p,.aj-det-k,.est-opt-h,.aud-sous,.parc-k,.hd-fait span,.bq-etat,.bq-collk,.cq-devis-t p,.cq-devis-id dt,.cu-et,.hb-cote,.vw-t span){font-family:var(--f-body);letter-spacing:.01em;text-transform:none}
+.essai-da-a2 :is(.o-tag,.ph-k,.piece-n,.mstep-k,.meth-of,.opts-t,.pf-index-h,.menu-h,.cmp-tag){font-weight:600;font-size:var(--fs-1)}
+.essai-da-a2 :is(.pf-n,.pf-go,.menu-n,.plan-n,.est-n,.aud-n,.aud-reco-n,.pfn-n,.cq-pas,.cq-tu-p,.cq-devis-n,.cq-devis-li b,.test-b-l span,.faq2-f sup,.pf-f sup,.opts-list small,.aj-leg,.aj-det-p span,.aj-li-c,.aj-li-p,.aud-note span,.aud-reste,.foot-legal,.piece-l li::before,.ac-lanc span,.film-cap){font-family:var(--f-body);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* ---------- 3. Quatre compositions de titre ----------
+   A « Une »      : premier écran, centré, la ligne italique vermillon est gardée (c'est la seule, avec le pied).
+   B « Filet »    : un filet pleine largeur, l'étiquette posée dessus, titre à gauche, chapô à droite.
+                    Avant / après, offre, preuves, accompagnement.
+   C « Colonne »  : titre plus petit dans la colonne de gauche, l'italique devient une deuxième graisse d'Unbounded.
+                    Portfolio, construction, diagnostic, méthode, espace client, questions.
+   D « Manifeste »: le texte d'à propos en Newsreader romain, sans étiquette visible au-dessus du titre.
+   « Pour qui » reprend B sans chapô ; la bande finale du pied garde l'italique vermillon (A). */
+
+/* B « Filet » */
+.essai-da-a2 :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head{
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,5vw,96px);align-items:end;
+  max-width:none;margin-bottom:clamp(32px,2rem + 1.5vw,56px);padding-top:var(--e-4);border-top:1px solid var(--ink)
+}
+.essai-da-a2 :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .kicker{grid-column:1/-1;margin-bottom:clamp(20px,1rem + 1.5vw,40px)}
+.essai-da-a2 :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .h2{grid-column:1;max-width:15em}
+.essai-da-a2 :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .sec-lead{grid-column:2;margin:0;max-width:30em;padding-bottom:.35em;font-size:var(--fs-3);color:var(--ink-2)}
+@media (max-width:899px){
+  .essai-da-a2 :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head{grid-template-columns:minmax(0,1fr)}
+  .essai-da-a2 :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .sec-lead{grid-column:1;margin-top:var(--e-4)}
+}
+
+/* C « Colonne » : titre compact, l'italique devient Unbounded légère, à l'encre secondaire */
+.essai-da-a2 :is(#portfolio,#construction,#le-test,#methode,#ma-boutique,#faq) .h2{font-size:clamp(1.6rem,1.05rem + 1.7vw,2.6rem);line-height:1.08}
+.essai-da-a2 :is(#portfolio,#construction,#le-test,#methode,#ma-boutique,#faq) .h2 em{display:inline;font-family:var(--f-display);font-style:normal;font-weight:300;font-size:1em;letter-spacing:-.022em;color:var(--ink-3)}
+/* l'espace client mettait l'italique à la ligne (styles.css) : il reste dans la phrase */
+.essai-da-a2 .space .h2 em{display:inline}
+
+/* D « Manifeste » : Newsreader romain, le seul paragraphe dit à la première personne en grand */
+.essai-da-a2 #a-propos .kicker{margin-bottom:var(--e-5)}
+.essai-da-a2 .mani-t{max-width:24em;font-family:var(--f-serif);font-weight:400;font-size:clamp(1.65rem,1rem + 2.4vw,3.35rem);line-height:1.18;letter-spacing:-.012em;font-variation-settings:"opsz" 72}
+.essai-da-a2 .mani-t em{font-family:var(--f-serif);font-style:italic;color:var(--verm-ink)}
+.essai-da-a2 .mani-foot{border-top-color:var(--line)}
+
+/* A « Une » : le premier écran garde sa composition, plus calme */
+.essai-da-a2 .hero2 .h1{font-weight:560;letter-spacing:-.025em}
+.essai-da-a2 .hero2 .h1 em,.essai-da-a2 .page-hero .h1 em{color:var(--verm-ink);letter-spacing:-.005em}
+/* la pastille « Studio Shopify indépendant · Paris » devient une ligne de texte signée de l'hexagone */
+.essai-da-a2 .hero-chip{gap:9px;padding:0;border:0;border-radius:0;background:none;font-size:var(--fs-2);font-weight:500;color:var(--ink-2)}
+.essai-da-a2 .hero-chip .dot{width:12px;height:13.9px;border-radius:0;box-shadow:none;animation:none;background:url("assets/essai-da-a2/signe-vermillon.svg") center/contain no-repeat}
+/* les trois repères sous les boutons : DM Sans, séparés par des filets au lieu de points vermillon */
+.essai-da-a2 .hero2-facts{gap:.3rem 0;font-family:var(--f-body);font-size:var(--fs-2);letter-spacing:0;text-transform:none;color:var(--ink-3)}
+.essai-da-a2 .hero2-facts li{padding:0 1rem}
+.essai-da-a2 .hero2-facts li+li{border-left:1px solid var(--edge)}
+.essai-da-a2 .hero2-facts li::before{display:none}
+.essai-da-a2 .hero2-facts b{font-weight:600;color:var(--ink)}
+@media (max-width:599px){
+  .essai-da-a2 .hero2-facts{flex-direction:column;align-items:center;gap:.15rem}
+  .essai-da-a2 .hero2-facts li+li{border-left:0}
+}
+
+/* ---------- 4. Moins de pastilles ---------- */
+/* filtres du portfolio et des questions : des onglets soulignés, plus des pilules */
+.essai-da-a2 :is(.pf-filters,.faq2-fam){gap:.15rem 1.35rem}
+.essai-da-a2 :is(.pf-f,.faq2-f){min-height:44px;padding:.35rem 0;border:0;border-radius:0;background:none;color:var(--ink-2);box-shadow:inset 0 -1px 0 transparent;transition:color .2s,box-shadow .2s}
+@media (hover:hover) and (pointer:fine){.essai-da-a2 :is(.pf-f,.faq2-f):hover{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}}
+.essai-da-a2 :is(.pf-f,.faq2-f)[aria-pressed="true"]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--verm)}
+.essai-da-a2 :is(.pf-f,.faq2-f) sup{font-size:11px;color:var(--ink-3)}
+.essai-da-a2 :is(.pf-f,.faq2-f)[aria-pressed="true"] sup{color:var(--verm-ink)}
+.essai-da-a2 :is(.pf-f,.faq2-f):focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+
+/* étiquettes posées sur l'avant / après : petits cartouches à angles nets */
+.essai-da-a2 .cu-et{padding:5px 9px;border-radius:var(--r-s);font-size:12px;font-weight:600}
+
+/* « Réalisation · en ligne » : plus de point vermillon */
+.essai-da-a2 .pf-tag{font-size:var(--fs-1);color:var(--ink-3)}
+.essai-da-a2 .pf-tag.is-real b::before{display:none}
+.essai-da-a2 .pf-tag.is-real b{color:var(--verm-ink);font-weight:600}
+
+/* étapes de construction : numéros en texte, l'étape en cours soulignée d'un filet vermillon */
+.essai-da-a2 .build-steps li{border-radius:var(--r-s)}
+.essai-da-a2 .build-steps .n{width:auto;height:auto;min-width:1.6rem;border:0;border-radius:0;background:none!important;font-size:var(--fs-1);font-weight:600;color:var(--ink-3)!important;font-variant-numeric:tabular-nums}
+.essai-da-a2 .build-steps li.is-cur{background:var(--sable);color:var(--ink);transform:none;box-shadow:inset 3px 0 0 var(--verm)}
+.essai-da-a2 .build-steps li.is-cur .n{color:var(--verm-ink)!important}
+
+/* accompagnement : le numéro dans un rond vermillon devient un chiffre */
+.essai-da-a2 .ac-n{width:auto;height:auto;border:0;border-radius:0;background:none;color:var(--verm-ink);font-size:var(--fs-4);font-weight:560}
+.essai-da-a2 .ac-when{font-size:var(--fs-1);font-weight:600;color:var(--ink-3)}
+
+/* coches de l'espace client : un trait, plus un rond noir */
+.essai-da-a2 .ticks li::before{content:"";top:.5em;width:.85rem;height:.45rem;border-radius:0;background:none;border-left:2px solid var(--verm);border-bottom:2px solid var(--verm);transform:rotate(-45deg)}
+
+/* en-tête : le défilant « Vous lisez / Réponse sous 48 h » ne s'affiche plus (doublon de l'étiquette de section) */
+.essai-da-a2 .hd-tick{display:none}
+
+/* ---------- 5. Cartes, rayons, fonds ---------- */
+.essai-da-a2 :is(.o-card,.gar,.piece,.ac-ph,.faq2-card,.quote,.risq-c,.est-card){border-radius:var(--r-l)}
+.essai-da-a2 :is(.o-card,.gar,.piece,.ac-ph){border-color:var(--line)}
+.essai-da-a2 .mstep-ico{border-radius:var(--r-m);background:var(--sable)}
+.essai-da-a2 .gar{background:var(--sable)}
+.essai-da-a2 .gar-no{background:var(--papier)}
+.essai-da-a2 .gar-list li{border-top-color:var(--line)}
+/* l'accompagnement payant : sable et cadre vermillon, comme Signature */
+.essai-da-a2 .ac-ph.ac-3{background:var(--sable);color:var(--ink);border-color:var(--verm);box-shadow:inset 0 0 0 1px var(--verm)}
+.essai-da-a2 .ac-ph.ac-3 .ac-n{color:var(--verm-ink)}
+.essai-da-a2 .ac-ph.ac-3 :is(.ac-when,.ac-price){color:var(--ink-2)}
+/* Signature : la carte mise en avant garde son cadre vermillon, sur sable */
+.essai-da-a2 .o-sig{--verm:#B8402B;--on-verm:#fff;background:var(--sable);color:var(--ink);box-shadow:inset 0 0 0 2px var(--verm),0 30px 60px -44px rgba(120,40,20,.55)}
+
+/* ---------- 6. Boutons : vermillon AA, pilule réservée aux boutons ---------- */
+.essai-da-a2 .btn-verm{background:var(--verm);border-color:var(--verm);color:#fff}
+.essai-da-a2 .btn-verm .btn-ico{background:#fff;color:var(--verm)}
+@media (hover:hover) and (pointer:fine){
+  .essai-da-a2 .btn-verm:hover{background:var(--verm-fonce);border-color:var(--verm-fonce)}
+}
+.essai-da-a2 .btn-ink{background:var(--ink);border-color:var(--ink);color:var(--papier)}
+.essai-da-a2 .btn-line{border-color:rgba(23,20,15,.35);color:var(--ink)}
+.essai-da-a2 :is(.btn,.hd-cta):focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+
+/* ---------- 7. En-tête : logo dessiné, sans cercle ---------- */
+.essai-da-a2 .hd2 .hd-in{background:var(--papier);border-color:var(--line);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 30px -24px rgba(74,52,28,.45)}
+.essai-da-a2 .hd2 .brand{gap:0;padding-left:8px;min-height:44px}
+.essai-da-a2 .hd2 .brand-logo{display:block;width:auto;height:36px}
+.essai-da-a2 .hd2 .hd-cta{border-radius:var(--r-btn)}
+.essai-da-a2 .mbar{border-radius:16px}
+@media (max-width:1023px){.essai-da-a2 .hd2 .brand-logo{height:34px}}
+@media (max-width:374px){.essai-da-a2 .hd2 .brand-logo{height:30px}}
+
+/* ---------- 8. Pied de page ---------- */
+.essai-da-a2 .foot-nom img{width:auto;height:clamp(26px,1.2rem + .8vw,36px)}
+.essai-da-a2 .foot-sous{font-size:var(--fs-2);color:var(--ink-3)}
+.essai-da-a2 .foot-legal{font-size:var(--fs-1);line-height:1.7;color:var(--ink-3)}
+.essai-da-a2 .foot-cta h2 em{color:var(--verm-ink)}
+
+/* ---------- 9. Rythme : une seule respiration de section ---------- */
+.essai-da-a2.page-home main>section:not(.hero2,.facts,.build){padding-block:var(--sec-y)}
+.essai-da-a2 .facts{padding-bottom:var(--e-7)}
+
+/* ---------- 10. Ajustements ---------- */
+/* « Notez-la » ne se coupe plus au trait d'union : l'italique du diagnostic part à la ligne */
+.essai-da-a2 #le-test .h2 em{display:block}
+.essai-da-a2 .skip{border-radius:var(--r-s)}
+@media (min-width:1024px){.essai-da-a2 .hd2 .brand-logo{height:40px}}
+/* « Filet » : l'italique part à la ligne (c'était déjà le cas sur quatre titres sur cinq), à l'encre, jamais coupé en milieu de ligne */
+.essai-da-a2 :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .h2 em{display:block;margin-top:.04em}

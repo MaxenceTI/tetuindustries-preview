@@ -15,7 +15,7 @@
   function valide(liste, id) { for (var i = 0; i < liste.length; i++) if (liste[i].id === id) return id; return null; }
   function lireAdresse() {
     var p = new URLSearchParams(location.search), idm = p.get('modele'), m = PT.MODELES[0], i, v = {};
-    for (i = 0; i < PT.MODELES.length; i++) if (PT.MODELES[i].id === idm) m = PT.MODELES[i];
+    m = PT.modele(idm) || m; /* PT.modele connaît aussi les anciens noms (relief devenu globe) */
     PT.TYPES[m.type].champs.forEach(function (c) {
       if (!p.has(c.cle)) return;
       var val = p.get(c.cle);
@@ -69,7 +69,7 @@
         PT.VILLES.map(function (v, i) { return '<button type="button" data-ville="' + i + '">' + esc(v[0]) + '</button>'; }).join('') + '</div>';
     }
     if (etat.type === 'naissance') champs += '<p class="aide" data-aide-echelle></p>';
-    if (etat.type === 'ciel') champs += '<p class="aide">Changez la date, l’heure ou le lieu : le ciel se recompose. La même saisie redonne toujours le même ciel.</p>';
+    if (etat.type === 'ciel') champs += '<p class="aide">Changez la date, l’heure ou le lieu : chaque étoile reprend la place qu’elle avait dans le ciel ce soir-là.</p>';
     h += groupe('01', 'Votre texte', champs);
     /* 2. mise en page */
     h += groupe('02', 'Mise en page', '<div class="choix choix--3 mise">' + T.mises.map(function (m) {
@@ -154,8 +154,8 @@
     $('[data-fil]').textContent = T.court;
     $('[data-accroche]').textContent = m.accroche;
     var note = $('[data-note]');
-    if (etat.type === 'ciel') { note.hidden = false; note.textContent = 'Le ciel est une composition décorative, tirée de votre date, de l’heure et du lieu. Ce n’est pas un relevé astronomique. La phase de la Lune, elle, est calculée' + (res.info.lune ? '\u00a0: ' + res.info.lune.toLowerCase() + '.' : '.'); }
-    else if (etat.type === 'lieu' && etat.mise === 'relief') { note.hidden = false; note.textContent = 'Le relief est une composition décorative, tirée de vos coordonnées : il ne reproduit pas la topographie du lieu.'; }
+    if (etat.type === 'ciel') { note.hidden = false; note.textContent = 'Le ciel est calculé pour ' + (res.info.lieuCiel ? res.info.lieuCiel : 'le centre de la France, faute de reconnaître le lieu saisi') + ', à l’heure de Paris\u00a0: le nord en haut, l’est à gauche, comme quand on lève les yeux.' + (res.info.lune ? ' Phase de la Lune\u00a0: ' + res.info.lune.toLowerCase() + '.' : ''); }
+    else if (etat.type === 'lieu' && etat.mise === 'globe') { note.hidden = false; note.textContent = 'Le globe est centré sur vos coordonnées\u00a0: le repère marque exactement le lieu, les traits fins sont les méridiens et les parallèles, tous les quinze degrés.'; }
     else note.hidden = true;
     var prix = PT.prix(etat);
     $('[data-prix]').textContent = PT.euro(prix);
@@ -209,7 +209,7 @@
   function miniatures() {
     $$('[data-mini]', form).forEach(function (el) {
       var e = { type: etat.type, mise: el.getAttribute('data-mini'), palette: etat.palette, typo: etat.typo, format: etat.format, cadre: 'sans', v: etat.v };
-      el.innerHTML = PT.svg(e, { titre: 'Mise en page ' + el.getAttribute('data-mini') }).svg;
+      el.innerHTML = PT.svg(e, { titre: 'Mise en page ' + el.getAttribute('data-mini'), px: el.getBoundingClientRect().width }).svg;
       el.firstChild.setAttribute('aria-hidden', 'true');
     });
   }

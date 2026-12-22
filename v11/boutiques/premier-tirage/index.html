@@ -47,7 +47,7 @@
       <form class="essai" action="produit.html" method="get" data-essai>
         <label for="essai-prenom">Essayez avec un prénom</label>
         <div class="essai__ligne">
-          <input type="hidden" name="modele" value="toise">
+          <input type="hidden" name="modele" value="faire-part">
           <input id="essai-prenom" name="prenom" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Louise" aria-describedby="essai-aide">
           <button class="btn btn--plein" type="submit">Composer cette affiche<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
         </div>
@@ -56,14 +56,14 @@
     </div>
     <div class="hero__table hero__mur">
       <picture class="hero__piece"><source type="image/avif" srcset="assets/img/salon-mur-760.avif"><img src="assets/img/salon-mur-760.webp" srcset="assets/img/salon-mur-480.webp 480w, assets/img/salon-mur-760.webp 760w" sizes="(max-width: 900px) 92vw, 44vw" width="760" height="760" alt="Un salon clair&nbsp;: mur blanc, canapé gris et coussins." fetchpriority="high" decoding="async"></picture>
-      <div class="hero__f hero__f--2"><div class="affiche" data-affiche="toise" data-format="50x70" data-cadre="chene" data-hero data-titre="La Toise, affiche de naissance à taille réelle, encadrée en chêne au-dessus d’un canapé"></div></div>
+      <div class="hero__f hero__f--2"><div class="affiche" data-affiche="faire-part" data-format="50x70" data-cadre="chene" data-hero data-titre="Le Faire-part, affiche de naissance encadrée en chêne au-dessus d’un canapé"></div></div>
       <p class="hero__exemple" data-exemple>Aperçu de votre affiche</p>
-      <p class="hero__legende" aria-hidden="true"><span>La Toise · 50 × 70&nbsp;cm</span><span>cadre chêne massif</span></p>
+      <p class="hero__legende" aria-hidden="true"><span>Le Faire-part · 50 × 70&nbsp;cm</span><span>cadre chêne massif</span></p>
     </div>
   </div>
 </section>
 
-<section class="faits" aria-label="Ce qui ne change jamais">
+<section class="faits" aria-label="Les règles de l’atelier">
   <div class="conteneur">
     <ul>
       <li><strong>Aperçu en direct</strong><span>Chaque lettre saisie redessine l’affiche</span></li>
@@ -90,16 +90,16 @@
         <div class="carte__texte"><p class="carte__type">Naissance</p><h3 class="carte__nom">L’affiche de naissance</h3><p class="carte__accroche">Sa taille du premier jour, graduée au centimètre. En 50 × 70, la toise est imprimée à taille réelle.</p><p class="carte__pied"><span>Dès 29 €</span><span>Personnaliser</span></p></div>
       </a></li>
       <li data-vu style="--d:80ms"><a class="carte" href="produit.html?modele=disque">
-        <div class="carte__visuel mur"><div class="affiche" data-affiche="disque" data-format="50x70" data-cadre="noir" data-palette="nuit"></div></div>
-        <div class="carte__texte"><p class="carte__type">Ciel</p><h3 class="carte__nom">La carte du ciel</h3><p class="carte__accroche">Un ciel étoilé tiré de votre date, de l’heure et du lieu. Une composition décorative, unique à chaque saisie.</p><p class="carte__pied"><span>Dès 33 €</span><span>Personnaliser</span></p></div>
+        <div class="carte__visuel mur mur--sauge"><div class="affiche" data-affiche="disque" data-format="50x70" data-cadre="noir" data-palette="nuit"></div></div>
+        <div class="carte__texte"><p class="carte__type">Ciel</p><h3 class="carte__nom">La carte du ciel</h3><p class="carte__accroche">Les étoiles et les constellations telles qu’elles étaient au-dessus de vous, à la date, à l’heure et au lieu choisis.</p><p class="carte__pied"><span>Dès 33 €</span><span>Personnaliser</span></p></div>
       </a></li>
       <li data-vu style="--d:160ms"><a class="carte" href="produit.html?modele=justifiee">
-        <div class="carte__visuel mur"><div class="affiche" data-affiche="justifiee" data-format="50x70" data-cadre="chene" data-palette="brique"></div></div>
+        <div class="carte__visuel mur mur--console"><div class="affiche" data-affiche="justifiee" data-format="50x70" data-cadre="chene" data-palette="brique"></div></div>
         <div class="carte__texte"><p class="carte__type">Famille</p><h3 class="carte__nom">L’affiche des prénoms</h3><p class="carte__accroche">De un à six prénoms, composés pour occuper toute la feuille. Plus un prénom est court, plus il est grand.</p><p class="carte__pied"><span>Dès 29 €</span><span>Personnaliser</span></p></div>
       </a></li>
-      <li data-vu style="--d:240ms"><a class="carte" href="produit.html?modele=relief">
-        <div class="carte__visuel mur"><div class="affiche" data-affiche="relief" data-format="50x70" data-cadre="noir"></div></div>
-        <div class="carte__texte"><p class="carte__type">Lieu</p><h3 class="carte__nom">L’affiche d’un lieu</h3><p class="carte__accroche">Le nom d’un endroit, sa latitude, sa longitude, et un relief dessiné autour du point qui compte.</p><p class="carte__pied"><span>Dès 29 €</span><span>Personnaliser</span></p></div>
+      <li data-vu style="--d:240ms"><a class="carte" href="produit.html?modele=globe">
+        <div class="carte__visuel mur mur--entree"><div class="affiche" data-affiche="globe" data-format="50x70" data-cadre="noir"></div></div>
+        <div class="carte__texte"><p class="carte__type">Lieu</p><h3 class="carte__nom">L’affiche d’un lieu</h3><p class="carte__accroche">Le nom d’un endroit, sa latitude, sa longitude, et la Terre vue juste au-dessus du point qui compte.</p><p class="carte__pied"><span>Dès 29 €</span><span>Personnaliser</span></p></div>
       </a></li>
     </ul>
   </div>
@@ -165,11 +165,11 @@
       </div>
       <figure class="formats" data-vu style="--d:120ms">
         <svg viewBox="0 0 500 650" role="img" aria-label="Les quatre formats dessinés à la même échelle&nbsp;: 21 × 29,7&nbsp;cm, 30 × 40&nbsp;cm, 50 × 70&nbsp;cm et 70 × 100&nbsp;cm">
-          <g stroke="#15161B" stroke-width="1.2">
-            <rect x="30" y="30" width="406" height="580" fill="#F1F0EA"/>
-            <rect x="30" y="204" width="290" height="406" fill="#F6F5F0"/>
-            <rect x="30" y="378" width="174" height="232" fill="#FBFAF6"/>
-            <rect x="30" y="438" width="122" height="172" fill="#FFFFFF"/>
+          <g stroke="#15161B" stroke-width="1.2" fill="#F6F2E9">
+            <rect x="30" y="30" width="406" height="580"/>
+            <rect x="30" y="204" width="290" height="406"/>
+            <rect x="30" y="378" width="174" height="232"/>
+            <rect x="30" y="438" width="122" height="172"/>
           </g>
           <g text-anchor="end">
             <text x="424" y="54">70 × 100&nbsp;cm</text><text class="f-prix" x="424" y="72">79 €</text>
@@ -177,8 +177,9 @@
             <text x="192" y="402">30 × 40&nbsp;cm</text><text class="f-prix" x="192" y="420">39 €</text>
             <text x="140" y="462">21 × 29,7&nbsp;cm</text><text class="f-prix" x="140" y="480">29 €</text>
           </g>
-          <g stroke="#15161B" stroke-width="1" opacity=".55" fill="none"><path d="M462 30v580M455 30h14M455 610h14M30 634h406M30 627v14M436 627v14"/></g>
-          <text x="476" y="324" transform="rotate(90 476 324)" text-anchor="middle">100&nbsp;cm</text>
+          <g stroke="#15161B" stroke-width="1.2" opacity=".55" fill="none"><path d="M466 30v258M466 352v258M459 30h14M459 610h14M30 634h171M265 634h171M30 627v14M436 627v14"/></g>
+          <text x="466" y="320" transform="rotate(90 466 320)" text-anchor="middle" dominant-baseline="central">100&nbsp;cm</text>
+          <text x="233" y="634" text-anchor="middle" dominant-baseline="central">70&nbsp;cm</text>
         </svg>
         <figcaption>Les quatre formats à la même échelle. Prix de la feuille seule, hors cadre.</figcaption>
       </figure>
@@ -197,16 +198,16 @@
     <div class="sous-titre" data-vu><h3>Trois façons de l’accrocher</h3><p>Cadres montés à la main, prêts à poser</p></div>
     <ul class="cadres">
       <li class="cadre-carte" data-vu style="--d:0ms">
-        <svg viewBox="0 0 132 132" aria-hidden="true"><rect x="34" y="36" width="110" height="110" fill="#15161B" opacity=".14"/><rect x="30" y="30" width="110" height="110" fill="#F6F2E9"/><path d="M30 8v14M8 30h14" stroke="#15161B" stroke-width="1"/><path d="M52 62h60M52 78h44M52 94h60M52 110h30" stroke="#1B1B19" stroke-width="2"/></svg>
-        <div><h4>Sans cadre</h4><p>La feuille seule, massicotée, roulée dans un tube rigide.</p><p class="prix-cadre">Inclus</p></div>
+        <div class="cadre-carte__vis" aria-hidden="true"><div class="cadre-carte__nu"><div class="affiche" data-affiche="arche" data-format="30x40" data-cadre="sans" data-titre=""></div></div></div>
+        <div><h4>Sans cadre</h4><p>La feuille seule, massicotée, roulée dans un tube rigide.</p><p class="prix-cadre">Inclus dans le prix de la feuille</p></div>
       </li>
       <li class="cadre-carte" data-vu style="--d:80ms">
-        <svg viewBox="0 0 132 132" aria-hidden="true"><rect x="14" y="14" width="130" height="130" fill="#C9A26B"/><path d="M22 22h110M30 30h102M22 22v110M30 30v102" stroke="#A47E49" stroke-width="1" opacity=".5"/><path d="M14 14l26 26" stroke="#A47E49" stroke-width="1.4"/><rect x="40" y="40" width="100" height="100" fill="#F6F2E9" stroke="#8C6A3C" stroke-width="2"/><path d="M58 68h60M58 84h44M58 100h60M58 116h30" stroke="#1B1B19" stroke-width="2"/></svg>
-        <div><h4>Chêne massif</h4><p>Baguette de 18&nbsp;mm huilée, veinage clair, assemblage à coupe d’onglet.</p><p class="prix-cadre">De 29 € à 95 € selon le format</p></div>
+        <div class="cadre-carte__vis" aria-hidden="true"><div class="affiche" data-affiche="arche" data-format="30x40" data-cadre="chene" data-titre=""></div></div>
+        <div><h4>Chêne massif</h4><p>Baguette de 18&nbsp;mm huilée, veinage clair, assemblage à coupe d’onglet.</p><p class="prix-cadre">De 29 € à 95 € selon le&nbsp;format</p></div>
       </li>
       <li class="cadre-carte" data-vu style="--d:160ms">
-        <svg viewBox="0 0 132 132" aria-hidden="true"><rect x="14" y="14" width="130" height="130" fill="#222220"/><path d="M21 21h111M28 28h104M21 21v111M28 28v104" stroke="#3E3E3A" stroke-width="1"/><path d="M14 14l20 20" stroke="#000" stroke-width="1.4"/><rect x="34" y="34" width="110" height="110" fill="#F6F2E9" stroke="#0E0E0D" stroke-width="2"/><path d="M54 64h60M54 80h44M54 96h60M54 112h30" stroke="#1B1B19" stroke-width="2"/></svg>
-        <div><h4>Frêne teinté noir</h4><p>Baguette de 14&nbsp;mm, plus fine, qui laisse le veinage du bois apparent.</p><p class="prix-cadre">De 26 € à 89 € selon le format</p></div>
+        <div class="cadre-carte__vis" aria-hidden="true"><div class="affiche" data-affiche="arche" data-format="30x40" data-cadre="noir" data-titre=""></div></div>
+        <div><h4>Frêne teinté noir</h4><p>Baguette de 14&nbsp;mm, plus fine, qui laisse le veinage du bois apparent.</p><p class="prix-cadre">De 26 € à 89 € selon le&nbsp;format</p></div>
       </li>
     </ul>
   </div>
@@ -221,8 +222,8 @@
     </header>
     <div class="cadeaux">
       <a class="cadeau cadeau--bleu" href="collection.html?occasion=naissance" data-vu>
-        <div class="affiche" data-affiche="toise" data-format="50x70" data-cadre="chene" data-v='{"prenom":"Rose","date":"2026-05-02","heure":"11:27","lieu":"Tours","poids":"3260","taille":"49"}'></div>
-        <div><p class="cote">Naissance</p><h3>Pour les parents, les grands-parents, la marraine</h3><p>Sa taille du premier jour, au centimètre près. Dans dix ans, on posera encore la main dessus pour comparer.</p><span class="cadeau__lien">Les modèles de naissance<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+        <div class="affiche" data-affiche="chiffres" data-format="50x70" data-cadre="chene"></div>
+        <div><p class="cote">Naissance</p><h3>Pour les parents et toute la famille</h3><p>Le jour, le mois et l’année en très grand, l’heure, le poids et la taille dans la marge. Trois chiffres qu’on ne veut pas oublier.</p><span class="cadeau__lien">Les modèles de naissance<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
       </a>
       <a class="cadeau cadeau--encre" href="collection.html?occasion=mariage" data-vu style="--d:80ms">
         <div class="affiche" data-affiche="pleine-nuit" data-cadre="chene"></div>
@@ -233,8 +234,8 @@
         <div><p class="cote">Crémaillère</p><h3>Leur nouvelle adresse, en latitude et longitude</h3><p>Plus personnel qu’une plante verte&nbsp;: les coordonnées de la maison, à accrocher dans l’entrée.</p><span class="cadeau__lien">Les modèles de crémaillère<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
       </a>
       <a class="cadeau cadeau--brique" href="collection.html?occasion=parents" data-vu style="--d:80ms">
-        <div class="affiche" data-affiche="justifiee" data-cadre="chene"></div>
-        <div><p class="cote">Fête des parents</p><h3>Toute la tribu sur une seule feuille</h3><p>Les prénoms des enfants, des petits-enfants, du chien s’il le faut. Jusqu’à six lignes, composées en grand.</p><span class="cadeau__lien">Les modèles pour les parents<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+        <div class="affiche" data-affiche="initiales" data-cadre="chene"></div>
+        <div><p class="cote">Fête des parents</p><h3>Toute la tribu sur une seule feuille</h3><p>Les prénoms des enfants, des petits-enfants, du chien s’il le faut. Jusqu’à six personnes, chacune avec sa grande initiale.</p><span class="cadeau__lien">Les modèles pour les parents<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
       </a>
     </div>
   </div>
@@ -263,7 +264,7 @@
         <li><a href="produit.html?modele=toise">Affiche de naissance</a></li>
         <li><a href="produit.html?modele=disque">Carte du ciel</a></li>
         <li><a href="produit.html?modele=justifiee">Affiche des prénoms</a></li>
-        <li><a href="produit.html?modele=relief">Affiche d’un lieu</a></li>
+        <li><a href="produit.html?modele=globe">Affiche d’un lieu</a></li>
         <li><a href="collection.html">Tout le catalogue</a></li>
       </ul></nav>
       <nav aria-labelledby="pied-2"><h2 id="pied-2">Les occasions</h2><ul>
@@ -288,6 +289,7 @@
   </div>
 </footer>
 
+<script src="assets/js/donnees.js"></script>
 <script src="assets/js/affiche.js"></script>
 <script src="assets/js/core.js"></script>
 <script src="assets/js/accueil.js"></script>

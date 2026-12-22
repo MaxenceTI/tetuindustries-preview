@@ -13,5 +13,40 @@
   "auteur": "Naomi Hébert (naomish)",
   "page": "https://commons.wikimedia.org/wiki/File:At_Home_(Unsplash).jpg",
   "retouche": "cadre d’origine effacé du mur, recadrages"
+ },
+ {
+  "fichier": "mur-sauge-560",
+  "titre": "Floor lamp near a wall (Unsplash)",
+  "source": "Wikimedia Commons",
+  "licence": "cc0",
+  "auteur": "David van Dijk",
+  "page": "https://commons.wikimedia.org/wiki/File:Floor_lamp_near_a_wall_(Unsplash).jpg",
+  "retouche": "recadrage"
+ },
+ {
+  "fichier": "mur-console-560",
+  "titre": "Abstract artwork in white room (Unsplash)",
+  "source": "Wikimedia Commons",
+  "licence": "cc0",
+  "auteur": "Breather",
+  "page": "https://commons.wikimedia.org/wiki/File:Abstract_artwork_in_white_room_(Unsplash).jpg",
+  "retouche": "œuvre d’origine effacée du mur, recadrage"
+ },
+ {
+  "fichier": "mur-entree-560",
+  "titre": "Door in a white room (Unsplash)",
+  "source": "Wikimedia Commons",
+  "licence": "cc0",
+  "auteur": "Philipp Berndt",
+  "page": "https://commons.wikimedia.org/wiki/File:Door_in_a_white_room_(Unsplash).jpg",
+  "retouche": "recadrage"
+ },
+ {
+  "fichier": "../js/donnees.js",
+  "titre": "Étoiles (XHIP / Hipparcos, magnitude ≤ 5), tracés des constellations (IAU), terres émergées au 1:110 millions",
+  "source": "d3-celestial (Olaf Frohn) et Natural Earth",
+  "licence": "BSD (d3-celestial) ; domaine public (Natural Earth)",
+  "page": "https://github.com/ofrohn/d3-celestial ; https://www.naturalearthdata.com/",
+  "retouche": "positions réduites et encodées en base 36"
  }
 ]

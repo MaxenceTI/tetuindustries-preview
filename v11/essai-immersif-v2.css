@@ -1,0 +1,108 @@
+/* =========================================================
+   TETU Industries : essai immersif A, v2 (22/12/2026). « Le trajet d’une commande », plein écran.
+   Deux pages pour comparer : essai-immersif-v2.html (un vrai fichier vidéo) et
+   essai-immersif-v2-defil.html (la même scène, jouée en direct au défilement).
+   Sans script, avec « réduire les animations » ou en économie de données : une image fixe plein écran,
+   le titre, le texte et le bouton. Le script pose .is-js sur la section quand il prend la main.
+   Animations : transform et opacity seulement.
+   ========================================================= */
+.imv{position:relative;z-index:2;background:#0b0a09;color:#fff}
+.imv-ecran{position:relative;height:100vh;height:100lvh;min-height:540px;overflow:hidden;isolation:isolate;background:#0b0a09}
+.imv-fixe{position:absolute;inset:0;display:block}
+.imv-fixe img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.imv-video,.imv-scene{display:none}
+
+/* ---------- textes (planche fixe par défaut) ---------- */
+.imv-ui{position:absolute;left:0;right:0;top:0;z-index:5;height:100vh;height:100svh;min-height:540px;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:clamp(24px,4.4vw,72px);padding-bottom:clamp(28px,4.4vw,64px);pointer-events:none}
+.imv-ui::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,7,6,.9),rgba(8,7,6,.62) 38%,rgba(8,7,6,0) 72%)}
+.imv-ui a,.imv-ui button{pointer-events:auto}
+.imv:not(.is-js) .imv-t em{display:block}
+@media (max-aspect-ratio:4/5){.imv:not(.is-js) .imv-ui::before{background:linear-gradient(to top,rgba(8,7,6,.94),rgba(8,7,6,.84) 48%,rgba(8,7,6,0) 80%)}}
+.imv-ui p{margin:0}
+.imv-k{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F2A391}
+.imv-t{margin:.35em 0 0;font-family:var(--f-display);font-weight:600;font-size:clamp(38px,6.6vw,108px);line-height:.96;letter-spacing:-.045em;color:#fff;text-wrap:balance}
+.imv-t em,.imv-t2 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.imv-t em{color:#F4E7D8}
+.imv-l{margin-top:14px!important;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:rgba(255,255,255,.82);max-width:40ch}
+.imv-caps{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.imv-t2{display:none;font-family:var(--f-display);font-weight:600;font-size:clamp(34px,5vw,76px);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.imv-t2 em{color:#F2A391}
+.imv-fin{display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:46rem;outline:none}
+.imv-fin-l{font-size:clamp(16px,1.25vw,19px);line-height:1.55;color:rgba(255,255,255,.84);max-width:52ch}
+.imv-fin-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:4px}
+.imv-fin-n{font-size:14px;color:rgba(255,255,255,.7)}
+.imv .btn-verm{--verm:#DB5540;--on-verm:#0A0A0B;--ink:#FFFFFF;--paper:#0A0A0B}
+.imv-credits{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.56);max-width:72ch}
+.imv-credits a{color:rgba(255,255,255,.82);text-decoration:underline;text-underline-offset:2px}
+.imv-credits a:hover{color:#fff}
+.imv-revoir,.imv-pause,.imv-passer,.imv-lancer{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;border:0;background:none;color:rgba(255,255,255,.82);font:inherit;font-size:14px;line-height:1;text-decoration:none;cursor:pointer;border-radius:10px}
+.imv-revoir:hover,.imv-pause:hover,.imv-passer:hover{color:#fff}
+.imv-ui svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.imv-ui :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.imv-ctrl,.imv-bas,.imv-lancer{display:none}
+.imv-revoir[hidden],.imv-pause[hidden],.imv-lancer[hidden]{display:none!important}
+
+/* ---------- mode film (le script a pris la main) ---------- */
+.imv.is-js .imv-fixe{display:none}
+.imv.is-js .imv-video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b0a09}
+.imv.is-js .imv-scene{display:block}
+.imv.is-js .imv-ui{display:block;padding:0}
+.imv.is-js .imv-ui::before{background:linear-gradient(to top,rgba(8,7,6,.8),rgba(8,7,6,.4) 26%,rgba(8,7,6,0) 48%)}
+.imv.is-js .imv-ui::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,7,6,.94),rgba(8,7,6,.7) 50%,rgba(8,7,6,.42));opacity:0;transition:opacity .9s var(--ease-out)}
+.imv.is-js.is-fin .imv-ui::after{opacity:1}
+.imv.is-js .imv-ouv{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px;text-align:center;opacity:0;transform:translate3d(0,12px,0);transition:opacity .7s var(--ease-out),transform 1s var(--ease-out);visibility:hidden}
+.imv.is-js .imv-ouv .imv-l{max-width:34ch}
+.imv.is-js.is-ouv .imv-ouv{opacity:1;transform:none;visibility:visible}
+.imv.is-js .imv-caps{position:absolute;left:clamp(24px,4.4vw,72px);right:clamp(24px,4.4vw,72px);bottom:clamp(76px,7vw,108px);width:auto;height:auto;margin:0;padding:0;overflow:visible;clip:auto;white-space:normal;list-style:none}
+.imv-caps li{position:absolute;left:0;bottom:0;max-width:18ch;font-family:var(--f-display);font-weight:600;font-size:clamp(24px,2.7vw,44px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.imv-caps li span{display:block;margin-bottom:.6em;font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#F2A391}
+.imv.is-js .imv-caps li{opacity:0;transform:translate3d(0,14px,0);visibility:hidden;transition:opacity .45s var(--ease-out),transform .7s var(--ease-out),visibility 0s .45s}
+.imv.is-js .imv-caps li.is-on{opacity:1;transform:none;visibility:visible;transition:opacity .6s var(--ease-out) .05s,transform .9s var(--ease-out) .05s}
+.imv.is-js .imv-fin{position:absolute;left:clamp(24px,4.4vw,72px);right:clamp(24px,4.4vw,72px);bottom:clamp(28px,4.4vw,64px);opacity:0;visibility:hidden;transform:translate3d(0,18px,0);transition:opacity .5s var(--ease-out),transform .8s var(--ease-out),visibility 0s .5s}
+.imv.is-js.is-fin .imv-fin{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease-out) .15s,transform 1.1s var(--ease-out) .15s}
+.imv.is-js .imv-t2{display:block}
+.imv.is-js .imv-ctrl{display:flex;align-items:center;gap:6px;position:absolute;right:clamp(14px,3vw,48px);bottom:clamp(16px,2.2vw,30px);transition:opacity .4s var(--ease-out)}
+.imv.is-js.is-fin .imv-ctrl{opacity:0;visibility:hidden}
+.imv.is-js .imv-bas{display:block;position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.14);transition:opacity .4s}
+.imv-barre{display:block;height:100%;background:#F2A391;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.imv.is-js.is-fin .imv-bas{opacity:0}
+.imv-pause .imv-i-lire,.imv-pause[aria-pressed="true"] .imv-i-pause{display:none}
+.imv-pause[aria-pressed="true"] .imv-i-lire{display:inline;fill:currentColor;stroke:none}
+.imv.is-js .imv-lancer{display:inline-flex;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:52px;padding:0 22px 0 18px;border-radius:999px;background:#fff;color:#0A0A0B;font-weight:600;font-size:15px;gap:10px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.imv-lancer svg{fill:currentColor;stroke:none}
+.imv-lancer span{font-weight:400;color:#606068}
+.imv-revoir{margin-left:-6px}
+
+/* en-tête et barre d’appel du téléphone : effacés pendant la séquence, ils reviennent après */
+html.imv-plein .hd{transform:translate3d(0,-170%,0)!important;transition:transform .5s var(--ease-out)!important}
+html.imv-plein .mbar{transform:translate3d(0,170%,0)!important;visibility:hidden!important}
+
+/* défilement : la scène est épinglée pendant la piste */
+.imv-m-defil.is-js .imv-piste{height:var(--imv-len,620vh)}
+.imv-m-defil.is-js .imv-ecran{position:sticky;top:0}
+
+@media (max-width:700px){
+  .imv-ui{padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+  .imv.is-js .imv-caps{left:20px;right:20px;bottom:calc(74px + env(safe-area-inset-bottom))}
+  .imv-caps li{font-size:25px;max-width:17ch}
+  .imv.is-js .imv-fin{left:20px;right:20px;bottom:calc(24px + env(safe-area-inset-bottom))}
+  .imv-fin{gap:14px}
+  .imv-t2{font-size:36px}
+  .imv-fin-l{font-size:16px}
+  .imv-fin-cta{gap:10px 18px}
+  .imv-fin-cta .btn{width:100%;justify-content:center}
+  .imv-credits{font-size:12px}
+  .imv.is-js .imv-ctrl{right:10px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .imv.is-js .imv-ouv{justify-content:flex-start;padding-top:24vh}
+}
+/* téléphone en portrait : le colis devant la porte est en bas de l’image, sa légende passe en haut */
+@media (max-aspect-ratio:4/5){
+  .imv.is-js .imv-caps li[data-haut]{bottom:auto;top:calc(150px - max(100svh, 540px))}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .imv-fin-l,.imv-l{display:none}
+}
+/* planche fixe sur écran large : le texte à gauche, sur une ombre qui lui est propre */
+@media (min-aspect-ratio:5/4){
+  .imv-ui::before{background:linear-gradient(90deg,rgba(8,7,6,.88),rgba(8,7,6,.6) 42%,rgba(8,7,6,0) 72%),linear-gradient(to top,rgba(8,7,6,.6),rgba(8,7,6,0) 45%)}
+}
