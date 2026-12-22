@@ -172,12 +172,19 @@ window.YSAURE_DATA = (function () {
       with: ['collier-fil-d-or', 'creoles-lune']
     }
   ];
+  /* Les trois temps de fabrication d'une pièce faite à la commande (fiche produit et accueil) */
+  var fabrication = [
+    { nom: 'Fonte', texte: 'L’or recyclé 18&nbsp;k est coulé en lingot, puis laminé à l’épaisseur voulue.', de: 1, a: 5 },
+    { nom: 'Façonnage', texte: 'Mise en forme, martelage ou sertissage à l’établi, à la main.', de: 6, a: 16 },
+    { nom: 'Poinçon &amp; écrin', texte: 'Contrôle à la Garantie de Paris, polissage, gravure, mise en écrin.', de: 17, a: 21 }
+  ];
   products.forEach(function (p) { p.acc.ship = SHARED_ACC.ship; });
   return {
     imgPath: IMG,
     freeExpress: 80000,
     expressPrice: 2500,
     upsellHandle: 'ecrin-voyage',
+    fabrication: fabrication,
     products: products,
     get: function (h) { for (var i = 0; i < products.length; i++) if (products[i].handle === h) return products[i]; return null; }
   };

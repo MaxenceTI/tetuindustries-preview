@@ -121,9 +121,9 @@
       '<div class="savoir__text"><p class="eyebrow label">Derrière la pièce</p><h2 class="h2 lines" id="sv-t"><span class="ln"><span>Trois semaines,</span></span><span class="ln"><span><em>huit</em> mains.</span></span></h2>' +
       '<p class="muted fade">' + (p.lead === 'stock' ? 'Cette pièce est fondue et façonnée dans notre atelier du Marais.' : 'Cette pièce n’existe pas encore&nbsp;: elle sera fondue pour vous, à votre taille, dans notre atelier du Marais.') + '</p></div>' +
       '<ol class="savoir__steps">' +
-      '<li class="fade"><span class="savoir__n">01</span><strong>Fonte</strong><p>L’or recyclé 18&nbsp;k est coulé en lingot, puis laminé à l’épaisseur voulue.</p><span class="label">Jours 1 à 5</span></li>' +
-      '<li class="fade d1"><span class="savoir__n">02</span><strong>Façonnage</strong><p>Mise en forme, martelage ou sertissage à l’établi, à la main.</p><span class="label">Jours 6 à 16</span></li>' +
-      '<li class="fade d2"><span class="savoir__n">03</span><strong>Poinçon &amp; écrin</strong><p>Contrôle à la Garantie de Paris, polissage, gravure, mise en écrin.</p><span class="label">Jours 17 à 21</span></li>' +
+      (D.fabrication || []).map(function (e, i) {
+        return '<li class="fade' + (i ? ' d' + i : '') + '"><span class="savoir__n">0' + (i + 1) + '</span><strong>' + e.nom + '</strong><p>' + e.texte + '</p><span class="label">Jours ' + e.de + ' à ' + e.a + '</span></li>';
+      }).join('') +
       '</ol>' +
       '<figure class="savoir__media reveal-img">' + Y.imgTag({ base: 'atelier-crop', widths: [800, 1152], ratio: [1152, 560], alt: 'Chevalière en cours de limage à l’établi', sizes: '(max-width: 960px) 100vw, 40vw' }) + '</figure>' +
       '</div></section>';

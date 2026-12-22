@@ -479,8 +479,8 @@
   /* ---------- révélations au scroll (robustes) ----------
      1. Sans JS, rien n'est masqué (l'état initial n'existe que sous html.js).
      2. IntersectionObserver, threshold 0 et rootMargin positif (+15 % sous l'écran).
-     3. Filet de sécurité : tout élément observé est révélé au plus tard 1,5 s après son
-        observation, à l'impression (beforeprint) et si un défilement rapide l'a « sauté ». */
+     3. Filet de sécurité : les blocs ne sont masqués que sous html.io (observateur en marche) ;
+        tout est révélé à l'impression (beforeprint) et si un défilement rapide l'a « sauté ». */
   var REVEAL = '.reveal-img, .lines, .fade, [data-inview]';
   function reveal(el) { if (el.classList.contains('is-in')) return; el.classList.add('is-in'); el.dispatchEvent(new CustomEvent('inview')); if (observeReveals.io) observeReveals.io.unobserve(el); }
   function revealAll(scope) { $$(REVEAL, scope || doc).forEach(reveal); }
@@ -491,8 +491,9 @@
     var io = observeReveals.io || (observeReveals.io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) reveal(en.target); });
     }, { rootMargin: '0px 0px 15% 0px', threshold: 0 }));
+    /* les blocs ne se cachent qu'une fois l'observateur en marche (html.io) : si le script échoue, tout reste visible */
+    doc.documentElement.classList.add('io');
     els.forEach(function (e) { io.observe(e); });
-    setTimeout(function () { els.forEach(reveal); }, 1500);
   }
   window.addEventListener('beforeprint', function () { revealAll(); });
   var rvTick = false;
@@ -590,4 +591,52 @@
     priceFor: priceFor, minPrice: minPrice, hasVarPrice: hasVarPrice, primaryOpt: primaryOpt, optLabel: optLabel, metalClass: metalClass,
     estimateText: estimateText, estimate: estimate, leadOf: leadOf, envol: envol, reduce: reduce, finePointer: finePointer, toastPlain: toastPlain, store: store, isKeyboard: function () { return e_isKeyboard; }
   };
+})();
+
+/* ====== Typographie française à l'exécution (nuit du 22/12) ======
+   Espaces insécables entre un nombre et son unité, dans les milliers, avant : ; ! ? » et après «.
+   S'applique au texte, aux alt, aria-label et title, et à ce que les scripts écrivent ensuite. */
+(function () {
+  'use strict';
+  var FINE = ' ';
+  var UNITE = /(\d) (?=(?:%|€|°C|(?:ml|cl|cm|mm|m|g|kg|km|min|h|j|jours?|mois|ans?|carats?)(?![A-Za-zÀ-ÿ0-9])))/g;
+  var MILLE = /(\d) (?=\d{3}(?!\d))/g;
+  var AVANT = / ([;:!?»])/g, APRES = /« /g;
+  function fixe(s) {
+    return s.replace(MILLE, '$1' + FINE).replace(UNITE, '$1' + FINE).replace(AVANT, FINE + '$1').replace(APRES, '«' + FINE);
+  }
+  var ATTR = ['alt', 'aria-label', 'title', 'placeholder'];
+  function exclu(el) { return !el || el.closest('script, style, textarea, input, [contenteditable], code, pre'); }
+  function traite(racine) {
+    if (!racine) return;
+    if (racine.nodeType === 3) {
+      if (exclu(racine.parentElement)) return;
+      var v = racine.nodeValue, f = fixe(v);
+      if (f !== v) racine.nodeValue = f;
+      return;
+    }
+    if (racine.nodeType !== 1 || exclu(racine)) return;
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { if (!exclu(n.parentElement)) { var a = n.nodeValue, b = fixe(a); if (a !== b) n.nodeValue = b; } }
+    var els = [racine].concat(Array.prototype.slice.call(racine.querySelectorAll('[alt],[aria-label],[title],[placeholder]')));
+    els.forEach(function (el) {
+      ATTR.forEach(function (at) {
+        var val = el.getAttribute && el.getAttribute(at);
+        if (val && /\s/.test(val) && at !== 'placeholder') { var g = fixe(val); if (g !== val) el.setAttribute(at, g); }
+      });
+    });
+  }
+  function lance() {
+    traite(document.body);
+    document.title = fixe(document.title);
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (liste) {
+      liste.forEach(function (m) {
+        if (m.type === 'characterData') traite(m.target);
+        else if (m.type === 'attributes') { var el = m.target, val = el.getAttribute(m.attributeName); if (val && !exclu(el)) { var g = fixe(val); if (g !== val) el.setAttribute(m.attributeName, g); } }
+        else m.addedNodes.forEach(traite);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['alt', 'aria-label', 'title'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lance); else lance();
 })();

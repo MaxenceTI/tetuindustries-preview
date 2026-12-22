@@ -483,23 +483,23 @@ table { border-collapse: collapse; }
 /* Révélation : un volet couleur de fond se rétracte vers le haut (l'image « s'ouvre de bas en haut »).
    On n'utilise pas clip-path sur l'image : Chrome ne charge pas une image lazy entièrement masquée. */
 .js .reveal-img { position: relative; }
-.js .reveal-img::after { content: ''; position: absolute; inset: -1px; z-index: 3; pointer-events: none; background: var(--reveal-bg, var(--ivory)); transform-origin: 50% 0; transition: transform 1200ms var(--ease); }
-.js .reveal-img.is-in::after { transform: scaleY(0); }
-.js .reveal-img > img, .js .reveal-img > .case { transform: scale(1.12); transition: transform 1600ms var(--ease), object-position var(--t-slow) var(--ease); }
-.js .reveal-img.is-in > img, .js .reveal-img.is-in > .case { transform: scale(1); }
+.io .reveal-img::after { content: ''; position: absolute; inset: -1px; z-index: 3; pointer-events: none; background: var(--reveal-bg, var(--ivory)); transform-origin: 50% 0; transition: transform 1200ms var(--ease); }
+.io .reveal-img.is-in::after { transform: scaleY(0); }
+.io .reveal-img > img, .io .reveal-img > .case { transform: scale(1.12); transition: transform 1600ms var(--ease), object-position var(--t-slow) var(--ease); }
+.io .reveal-img.is-in > img, .io .reveal-img.is-in > .case { transform: scale(1); }
 .look { --reveal-bg: var(--lime); }
 .on-night, .editorial { --reveal-bg: var(--night); }
 .js .look__media .hotspot { opacity: 0; transition: opacity 600ms var(--ease) 900ms; }
 .js .look__media.is-in .hotspot { opacity: 1; }
 .js .card__media.reveal-img.is-in:hover img { transform: scale(1.6); }
 .js .lines .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
-.js .lines .ln > span { display: block; transform: translateY(105%); transition: transform var(--t-reveal) var(--ease); }
-.js .lines.is-in .ln > span { transform: none; }
+.io .lines .ln > span { display: block; transform: translateY(105%); transition: transform var(--t-reveal) var(--ease); }
+.io .lines.is-in .ln > span { transform: none; }
 .js .lines .ln:nth-child(2) > span { transition-delay: 80ms; }
 .js .lines .ln:nth-child(3) > span { transition-delay: 160ms; }
 .js .lines .ln:nth-child(4) > span { transition-delay: 240ms; }
-.js .fade { opacity: 0; transform: translateY(24px); transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease); }
-.js .fade.is-in { opacity: 1; transform: none; }
+.io .fade { opacity: 0; transform: translateY(24px); transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease); }
+.io .fade.is-in { opacity: 1; transform: none; }
 .js .fade.d1 { transition-delay: 120ms; } .js .fade.d2 { transition-delay: 240ms; } .js .fade.d3 { transition-delay: 360ms; }
 
 /* ---------- Collection ---------- */
@@ -1262,4 +1262,80 @@ table { border-collapse: collapse; }
 /* ====== Jusqu'a 320 px ====== */
 @media (max-width:359px){
   h1,h2,h3,.h1,.h2,.h3{overflow-wrap:break-word;hyphens:auto}
+}
+
+/* ====== Nuit du 22/12 : ouverture, vingt-et-un jours ======
+   transform et opacity seulement ; l'état final de chaque animation est le style de base. */
+.hero2--ouvre .hero2__media > img { animation: ys-pose 2.6s var(--ease) both; }
+.hero2--ouvre .hero2__panel::after { animation: ys-cadre 1.4s var(--ease) both .15s; }
+.hero2--ouvre .hero2__card { animation: ys-monte 1s var(--ease) both 1.05s; }
+.hero2--ouvre .hero2__tag { animation: ys-fondu .9s var(--ease) both 1.3s; }
+.hero2--ouvre .hero2__badges li { animation: ys-monte .9s var(--ease) both; }
+.hero2--ouvre .hero2__badges li:nth-child(1) { animation-delay: .75s; }
+.hero2--ouvre .hero2__badges li:nth-child(2) { animation-delay: .87s; }
+.hero2--ouvre .hero2__badges li:nth-child(3) { animation-delay: .99s; }
+.hero2__title em { position: relative; }
+.eclat { position: absolute; right: -.36em; top: .34em; width: .3em; height: .3em; pointer-events: none; animation: ys-eclat 1.6s var(--ease) both 1.25s; }
+.eclat svg { display: block; width: 100%; height: 100%; fill: var(--gold-l); }
+@keyframes ys-pose { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes ys-cadre { from { opacity: 0; transform: scale(.965); } to { opacity: 1; transform: none; } }
+@keyframes ys-monte { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes ys-fondu { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ys-eclat { 0% { opacity: 0; transform: scale(0) rotate(-120deg); } 45% { opacity: 1; transform: scale(1.35) rotate(10deg); } 70% { transform: scale(.9) rotate(0); } 100% { opacity: 1; transform: none; } }
+
+/* Vingt-et-un jours */
+.forge__in { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(28px, 5vw, 88px); align-items: center; }
+.forge .h2 { margin-bottom: 22px; font-size: clamp(40px, 4.4vw, 70px); }
+.forge__lead { max-width: 34em; margin-bottom: 26px; }
+.forge__etapes { list-style: none; margin: 0 0 26px; padding: 0; border-top: 1px solid var(--line-dark); }
+.forge__etapes li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 2px 18px; padding: 14px 0; border-bottom: 1px solid var(--line-dark); transition: opacity .5s var(--ease); }
+.forge__n { grid-row: span 2; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-l); padding-top: 4px; }
+.forge__etapes strong { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; transition: color .5s var(--ease); }
+.forge__t { font-size: 15px; color: var(--on-dark-2); }
+.forge--vivant .forge__etapes li:not(.est-actif):not(.est-fait) { opacity: .45; }
+.forge--vivant .forge__etapes li.est-actif strong { color: var(--gold-l); }
+.forge__piece { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin: 0; }
+.forge__piece a { font-family: var(--serif); font-size: 22px; color: var(--gold-l); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.forge__piece span { font-size: 14px; color: var(--on-dark-2); }
+.forge__scene { margin: 0; }
+.forge__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.forge__jours { display: grid; gap: 10px; margin-top: 8px; padding: 0 6%; }
+.forge__jour { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 30px); color: var(--on-dark-2); }
+.forge__jour b { font-weight: 400; color: var(--gold-l); }
+.forge__regle { display: block; height: 2px; background: var(--line-dark); overflow: hidden; }
+.forge__regle i { display: block; height: 100%; background: var(--gold-l); transform-origin: 0 50%; transform: scaleX(1); }
+.fg-peau { fill: rgba(212, 179, 115, .07); stroke: rgba(212, 179, 115, .22); stroke-width: 1; }
+.fg-chaud path:first-child { fill: #F08A3A; }
+.fg-chaud path:last-child { fill: #FFC66E; }
+.fg-titre { font-family: var(--serif); font-size: 13px; letter-spacing: .12em; fill: #7E5F1E; text-anchor: middle; }
+.fg-dos { fill: none; stroke: #A9822F; stroke-width: 15; }
+.fg-face { fill: none; stroke: #D8B45F; stroke-width: 15; }
+.fg-brille { fill: none; stroke: rgba(255, 246, 220, .75); stroke-width: 2.4; stroke-linecap: round; }
+.fg-sillon { fill: none; stroke: #7E5F1E; stroke-width: 1.8; stroke-linecap: round; }
+.fg-marque path { fill: none; stroke: #5E4413; stroke-width: 1.4; }
+.fg-marque circle { fill: #5E4413; }
+.fg-ecrin-fond path:first-child { fill: #0C2A22; stroke: rgba(212, 179, 115, .55); stroke-width: 1.2; }
+.fg-ecrin-avant path:first-child { fill: #0F342A; stroke: var(--gold-l); stroke-width: 1.2; }
+.fg-ecrin-filet { fill: none; stroke: rgba(212, 179, 115, .35); stroke-width: 1; }
+.fg-manche { fill: #7A5434; }
+.fg-tete { fill: #A3A9AC; }
+.fg-tete-haut { fill: #CDD2D4; }
+.fg-poincon path { fill: #B9BEC1; stroke: #6F7579; stroke-width: 1; }
+.fg-poincon rect { fill: #8E9497; }
+.fg-eclair { fill: #FFF3D0; }
+@media (min-width: 1024px) and (min-height: 720px) and (hover: hover) {
+  .forge.est-scene { height: 280vh; padding: 0; }
+  .forge.est-scene .forge__in { position: sticky; top: var(--entete, 76px); min-height: calc(100vh - var(--entete, 76px)); padding-block: 40px; }
+}
+@media (max-width: 960px) {
+  .forge__in { grid-template-columns: 1fr; }
+  .forge__scene { order: -1; }
+}
+@media (max-width: 520px) {
+  .forge__etapes li { grid-template-columns: 1fr; }
+  .forge__n { grid-row: auto; padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero2--ouvre .hero2__media > img, .hero2--ouvre .hero2__panel::after, .hero2--ouvre .hero2__card, .hero2--ouvre .hero2__tag, .hero2--ouvre .hero2__badges li, .eclat { animation: none !important; }
+  .forge__etapes li, .forge__etapes strong { transition: none; }
 }

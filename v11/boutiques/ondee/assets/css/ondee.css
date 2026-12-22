@@ -227,7 +227,7 @@ main:focus { outline: none; }
 @keyframes breathe-sm { 0% { transform: rotate(0) scale(1); } 100% { transform: rotate(8deg) scale(1.05); } }
 
 /* ---------- Révélations ---------- */
-.js [data-reveal] { opacity: 0; transform: translateY(16px); filter: blur(4px); transition: opacity .9s var(--ease) var(--d, 0ms), transform .9s var(--ease) var(--d, 0ms), filter .9s var(--ease) var(--d, 0ms); }
+.io [data-reveal] { opacity: 0; transform: translateY(16px); filter: blur(4px); transition: opacity .9s var(--ease) var(--d, 0ms), transform .9s var(--ease) var(--d, 0ms), filter .9s var(--ease) var(--d, 0ms); }
 .js [data-reveal].is-in, .reveal-done [data-reveal] { opacity: 1; transform: none; filter: none; }
 @media print { .js [data-reveal], .js .geste__quote .w { opacity: 1 !important; transform: none !important; filter: none !important; } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
@@ -752,7 +752,7 @@ main:focus { outline: none; }
 .geste__fig figcaption { margin-top: 14px; font-size: .8125rem; color: var(--muted); }
 .geste__card { grid-column: 8 / 13; grid-row: 1; position: relative; z-index: 2; background: var(--rosee); border-radius: var(--r-lg); padding: clamp(28px, 3.4vw, 52px); box-shadow: var(--sh-lg); }
 .geste__quote p { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(30px, 3vw, 46px); line-height: 1.1; color: var(--terre); letter-spacing: 0; margin-bottom: 24px; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
-.js .geste__quote .w { opacity: .14; filter: blur(3px); transition: opacity 1s var(--ease), filter 1s var(--ease); transition-delay: var(--wd); display: inline-block; }
+.io .geste__quote .w { opacity: .14; filter: blur(3px); transition: opacity 1s var(--ease), filter 1s var(--ease); transition-delay: var(--wd); display: inline-block; }
 .js .geste__card.is-in .geste__quote .w, .reveal-done .geste__quote .w { opacity: 1; filter: none; }
 .geste__txt { color: var(--muted); margin-bottom: 18px; }
 
@@ -1613,3 +1613,66 @@ body {
 
 /* ====== Le focus fait paraitre ====== */
 .js [data-reveal]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+
+/* ====== Nuit du 22/12 : ouverture, la consigne au défilement ======
+   transform et opacity seulement ; l'état final de chaque animation est le style de base. */
+
+/* Ouverture : le titre monte mot à mot (les mots n'existent que si le script a tourné). */
+.hero__mots .mot { display: inline-block; animation: mot-monte .95s var(--ease) both; animation-delay: calc(140ms + var(--m, 0) * 75ms); }
+@keyframes mot-monte { from { opacity: 0; transform: translateY(.42em) rotate(2.5deg); } to { opacity: 1; transform: none; } }
+.hero__mots .pluie__goutte { animation-delay: 1.05s; }
+.hero__mots .pluie__onde { animation-delay: 1.5s; }
+.hero__mots .pluie__onde--2 { animation-delay: 1.66s; }
+
+/* la goutte de la photo et ses ondes */
+.chute { position: absolute; inset: 0; z-index: 2; pointer-events: none; --cx: 70%; --cy: 89%; }
+@media (max-width: 960px) { .chute { --cx: 14%; --cy: 71%; } }
+.chute__goutte { position: absolute; left: var(--cx); top: var(--cy); width: 16px; height: 21px; fill: rgba(207, 227, 225, .95); stroke: rgba(77, 128, 133, .55); stroke-width: .5; opacity: 0; filter: drop-shadow(0 1px 1px rgba(107, 79, 63, .3)); }
+.chute__onde { position: absolute; left: var(--cx); top: calc(var(--cy) + .6%); width: 46%; aspect-ratio: 4 / 1; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .95); box-shadow: 0 0 0 1.5px rgba(77, 128, 133, .4), inset 0 0 0 1px rgba(77, 128, 133, .3); opacity: 0; transform: translate(-50%, -50%); }
+.chute__onde:nth-child(3) { width: 34%; }
+.chute__onde:nth-child(4) { width: 22%; }
+
+/* les trois repères se posent l'un après l'autre */
+.faits--pose .fact { animation: fait-pose .8s var(--ease) both; animation-delay: calc(620ms + var(--f, 0) * 110ms); }
+@keyframes fait-pose { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+
+/* Consigne : le flacon voyageur */
+.voyage { pointer-events: none; }
+.voyage__verre { fill: rgba(243, 238, 230, .14); stroke: var(--lait); stroke-width: 1.6; stroke-linejoin: round; }
+.voyage__lueur { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 2; stroke-linecap: round; }
+.voyage__jus { fill: var(--rose); }
+.voyage__reflet { fill: rgba(255, 255, 255, .75); }
+.voyage__bague { fill: var(--sable); stroke: var(--lait); stroke-width: 1.2; }
+.voyage__poire { fill: var(--terre); stroke: var(--lait); stroke-width: 1.2; }
+.voyage__gouttes path { opacity: 0; }
+.voyage__bulles circle { fill: none; stroke: var(--lait); stroke-width: 1.2; opacity: 0; }
+.voyage__colis { opacity: 0; }
+.voyage__colis > rect:first-child { fill: #C9A27E; stroke: var(--lait); stroke-width: 1.4; }
+.voyage__scotch { stroke: rgba(107, 79, 63, .45); stroke-width: 5; }
+.voyage__etiquette { fill: var(--lait); }
+.voyage__lignes { stroke: var(--eau-d); stroke-width: 1.4; stroke-linecap: round; }
+.cycle--vivant .cycle__node circle, .cycle--calme .cycle__node circle { transform-box: fill-box; transform-origin: center; transition: transform .5s var(--ease), fill .5s var(--ease); }
+.cycle--vivant .cycle__node path, .cycle--calme .cycle__node path { transition: opacity .3s var(--ease); }
+.cycle__node.est-ici circle { transform: scale(1.24); fill: #4A8085; }
+.cycle__node.est-ici path { opacity: 0; }
+.cycle--vivant .cycle__arc { opacity: .38; transition: opacity .5s var(--ease); }
+.cycle--vivant .cycle__arc.est-passe { opacity: 1; }
+.cycle__center { transform-box: fill-box; transform-origin: center; }
+.cycle__center.est-rendu { animation: rendu .9s var(--ease); }
+@keyframes rendu { 0% { transform: none; } 35% { transform: scale(1.16); } 100% { transform: none; } }
+.cycle__legende { min-height: 3em; margin-top: 4px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.4; color: var(--eau); }
+.cycle--calme .cycle__legende { display: none; }
+.cycle-list li { transition: opacity .5s var(--ease); }
+.cycle-list span { transition: transform .5s var(--ease), background-color .5s var(--ease); }
+.cycle-list li.est-actif span { transform: scale(1.18); background: var(--rose); }
+.est-scene .cycle-list li:not(.est-actif) { opacity: .6; }
+
+@media (min-width: 1024px) and (min-height: 720px) and (hover: hover) {
+  .consigne.est-scene { height: 240vh; padding-block: 0; }
+  .consigne.est-scene .consigne__grid { position: sticky; top: var(--entete, 72px); min-height: calc(100vh - var(--entete, 72px)); padding-block: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__mots .mot, .faits--pose .fact, .cycle__center.est-rendu { animation: none !important; }
+  .chute { display: none; }
+}

@@ -95,9 +95,17 @@
 
   /* Date d'arrivée estimée : expédition sous 2 jours ouvrés, puis 2 à 3 jours ouvrés de transport. */
   var FERIES = ['1-1', '5-1', '5-8', '7-14', '8-15', '11-1', '11-11', '12-25'];
+  /* fériés mobiles : lundi de Pâques, Ascension, lundi de Pentecôte */
+  function mobiles(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var p = new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+    return [1, 39, 50].map(function (n) { var x = new Date(p.getTime()); x.setDate(x.getDate() + n); return (x.getMonth() + 1) + '-' + x.getDate(); });
+  }
+  function ferie(x) { var j = (x.getMonth() + 1) + '-' + x.getDate(); return FERIES.indexOf(j) >= 0 || mobiles(x.getFullYear()).indexOf(j) >= 0; }
   function ouvre(dt, n) {
     var x = new Date(dt.getTime());
-    while (n > 0) { x.setDate(x.getDate() + 1); if (x.getDay() !== 0 && x.getDay() !== 6 && FERIES.indexOf((x.getMonth() + 1) + '-' + x.getDate()) < 0) n--; }
+    while (n > 0) { x.setDate(x.getDate() + 1); if (x.getDay() !== 0 && x.getDay() !== 6 && !ferie(x)) n--; }
     return x;
   }
   function jour(dt, mois) { return dt.toLocaleDateString('fr-FR', mois ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'long', day: 'numeric' }); }
@@ -256,6 +264,8 @@
         io.unobserve(en.target);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    /* les photos ne se masquent qu'une fois l'observateur en marche : si le script échoue, tout reste visible */
+    d.documentElement.classList.add('io');
     els.forEach(function (el) { io.observe(el.parentElement || el); });
     catchUp();
     var catching = false;
@@ -358,3 +368,51 @@
   O.closeOverlay = closeOverlay;
   O.reduceMotion = reduce;
 })(window, document);
+
+/* ====== Typographie française à l'exécution (nuit du 22/12) ======
+   Espaces insécables entre un nombre et son unité, dans les milliers, avant : ; ! ? » et après «.
+   S'applique au texte, aux alt, aria-label et title, et à ce que les scripts écrivent ensuite. */
+(function () {
+  'use strict';
+  var FINE = ' ';
+  var UNITE = /(\d) (?=(?:%|€|°C|(?:ml|cl|cm|mm|m|g|kg|km|min|h|j|jours?|mois|ans?|carats?)(?![A-Za-zÀ-ÿ0-9])))/g;
+  var MILLE = /(\d) (?=\d{3}(?!\d))/g;
+  var AVANT = / ([;:!?»])/g, APRES = /« /g;
+  function fixe(s) {
+    return s.replace(MILLE, '$1' + FINE).replace(UNITE, '$1' + FINE).replace(AVANT, FINE + '$1').replace(APRES, '«' + FINE);
+  }
+  var ATTR = ['alt', 'aria-label', 'title', 'placeholder'];
+  function exclu(el) { return !el || el.closest('script, style, textarea, input, [contenteditable], code, pre'); }
+  function traite(racine) {
+    if (!racine) return;
+    if (racine.nodeType === 3) {
+      if (exclu(racine.parentElement)) return;
+      var v = racine.nodeValue, f = fixe(v);
+      if (f !== v) racine.nodeValue = f;
+      return;
+    }
+    if (racine.nodeType !== 1 || exclu(racine)) return;
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { if (!exclu(n.parentElement)) { var a = n.nodeValue, b = fixe(a); if (a !== b) n.nodeValue = b; } }
+    var els = [racine].concat(Array.prototype.slice.call(racine.querySelectorAll('[alt],[aria-label],[title],[placeholder]')));
+    els.forEach(function (el) {
+      ATTR.forEach(function (at) {
+        var val = el.getAttribute && el.getAttribute(at);
+        if (val && /\s/.test(val) && at !== 'placeholder') { var g = fixe(val); if (g !== val) el.setAttribute(at, g); }
+      });
+    });
+  }
+  function lance() {
+    traite(document.body);
+    document.title = fixe(document.title);
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (liste) {
+      liste.forEach(function (m) {
+        if (m.type === 'characterData') traite(m.target);
+        else if (m.type === 'attributes') { var el = m.target, val = el.getAttribute(m.attributeName); if (val && !exclu(el)) { var g = fixe(val); if (g !== val) el.setAttribute(m.attributeName, g); } }
+        else m.addedNodes.forEach(traite);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['alt', 'aria-label', 'title'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lance); else lance();
+})();

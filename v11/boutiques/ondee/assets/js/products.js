@@ -38,7 +38,7 @@ window.ONDEE_PRODUCTS = [
     keys: [{ n: 'Eau de rose de Damas', pc: '62 %', r: 'Apaise les rougeurs', c: '#E79AA0' }, { n: 'Acide hyaluronique végétal', pc: '1,2 %', r: 'Repulpe et désaltère', c: '#8DB6B6' }, { n: 'Extrait d’avoine', pc: '2 %', r: 'Renforce la barrière', c: '#E3C988' }],
     name: 'Sérum Rosée',
     kind: 'Sérum hydratant',
-    tagline: 'Un gel frais à l’eau de rose, qui boit comme une pluie fine.',
+    tagline: 'Un gel frais à l’eau de rose, que la peau boit comme une pluie fine.',
     texture: 'gel aqueux',
     color: '#EBC3BA',
     image: 'p-serum',

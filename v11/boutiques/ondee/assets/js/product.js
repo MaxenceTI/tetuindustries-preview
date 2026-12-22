@@ -105,7 +105,7 @@
             accordion('bienfaits', 'Bienfaits', '<ul class="ticks">' + p.benefits.map(function (b) { return '<li>' + I.check + '<span>' + b + '</span></li>'; }).join('') + '</ul>', true) +
             accordion('ingredients', 'Ingrédients', '<p class="inci">' + p.inci + '</p><p class="muted small">Ingrédients clés en gras. ' + (p.natural !== '' ? p.natural + ' du total est d’origine naturelle. ' : '') + 'Liste susceptible d’évoluer\u202f: référez-vous à l’emballage.</p>') +
             accordion('utilisation', 'Utilisation', '<p>' + p.usage + '</p>') +
-            accordion('livraison', 'Livraison & retours', '<p><strong>Livraison</strong>\u00a0: expédié depuis Crest (Drôme) sous 24 h ouvrées. Colissimo 4,90' + NN + '€, offert dès 60' + NN + '€.</p><p><strong>Retours</strong>\u00a0: 30 jours pour changer d’avis, même si le flacon est entamé. Étiquette retour fournie.</p><p><strong>Consigne</strong>\u00a0: 2' + NN + '€ remboursés par flacon renvoyé vide, lavé et rempli à nouveau à l’atelier.</p>') +
+            accordion('livraison', 'Livraison & retours', '<p><strong>Livraison</strong>\u00a0: expédié depuis Crest (Drôme) sous 24 h ouvrées. Colissimo 4,90' + NN + '€, offert dès 60' + NN + '€.</p><p><strong>Retours</strong>\u00a0: 30 jours pour changer d’avis, même si le flacon est entamé. Étiquette de retour fournie.</p><p><strong>Consigne</strong>\u00a0: 2' + NN + '€ remboursés par flacon renvoyé vide, lavé et rempli à nouveau à l’atelier.</p>') +
           '</div>' +
         '</section>' +
       '</div>' +

@@ -439,7 +439,8 @@
   /* ---------- Révélations au scroll (robustes) ----------
      - sans JS : tout est visible (l'état initial n'existe que sous html.js) ;
      - IntersectionObserver threshold 0 + rootMargin positif (on révèle un peu avant l'entrée) ;
-     - filet de sécurité : tout est révélé après 1,5 s, et avant impression. */
+     - les blocs ne se cachent que sous html.io, posée quand l'observateur tourne ;
+     - filet de sécurité : tout est révélé avant impression. */
   var revealIO = null;
   function revealAll() {
     $$('[data-reveal]:not(.is-in)').forEach(function (el) { el.classList.add('is-in'); });
@@ -450,12 +451,19 @@
     if (reduceMotion.matches || !('IntersectionObserver' in window) || document.documentElement.classList.contains('reveal-done')) { els.forEach(function (el) { el.classList.add('is-in'); }); return; }
     if (!revealIO) {
       revealIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); } });
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('is-in'); revealIO.unobserve(en.target);
+          /* rangée qui défile à l'horizontale (cartes sur téléphone) : les voisines hors champ apparaissent avec elle */
+          var rang = en.target.parentElement;
+          if (rang && rang.scrollWidth > rang.clientWidth + 4) Array.prototype.forEach.call(rang.children, function (v) { if (v.hasAttribute('data-reveal') && !v.classList.contains('is-in')) { v.classList.add('is-in'); revealIO.unobserve(v); } });
+        });
       }, { rootMargin: '0px 0px 20% 0px', threshold: 0 });
+      /* les blocs ne sont cachés qu'une fois l'observateur en marche : si le script échoue, tout reste visible */
+      document.documentElement.classList.add('io');
     }
     els.forEach(function (el) { revealIO.observe(el); });
   }
-  setTimeout(revealAll, 1500);
   window.addEventListener('beforeprint', revealAll);
 
   /* défilement doux pour les ancres internes uniquement (pas de scroll-behavior global) */
@@ -621,4 +629,52 @@
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/* ====== Typographie française à l'exécution (nuit du 22/12) ======
+   Espaces insécables entre un nombre et son unité, dans les milliers, avant : ; ! ? » et après «.
+   S'applique au texte, aux alt, aria-label et title, et à ce que les scripts écrivent ensuite. */
+(function () {
+  'use strict';
+  var FINE = ' ';
+  var UNITE = /(\d) (?=(?:%|€|°C|(?:ml|cl|cm|mm|m|g|kg|km|min|h|j|jours?|mois|ans?|carats?)(?![A-Za-zÀ-ÿ0-9])))/g;
+  var MILLE = /(\d) (?=\d{3}(?!\d))/g;
+  var AVANT = / ([;:!?»])/g, APRES = /« /g;
+  function fixe(s) {
+    return s.replace(MILLE, '$1' + FINE).replace(UNITE, '$1' + FINE).replace(AVANT, FINE + '$1').replace(APRES, '«' + FINE);
+  }
+  var ATTR = ['alt', 'aria-label', 'title', 'placeholder'];
+  function exclu(el) { return !el || el.closest('script, style, textarea, input, [contenteditable], code, pre'); }
+  function traite(racine) {
+    if (!racine) return;
+    if (racine.nodeType === 3) {
+      if (exclu(racine.parentElement)) return;
+      var v = racine.nodeValue, f = fixe(v);
+      if (f !== v) racine.nodeValue = f;
+      return;
+    }
+    if (racine.nodeType !== 1 || exclu(racine)) return;
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { if (!exclu(n.parentElement)) { var a = n.nodeValue, b = fixe(a); if (a !== b) n.nodeValue = b; } }
+    var els = [racine].concat(Array.prototype.slice.call(racine.querySelectorAll('[alt],[aria-label],[title],[placeholder]')));
+    els.forEach(function (el) {
+      ATTR.forEach(function (at) {
+        var val = el.getAttribute && el.getAttribute(at);
+        if (val && /\s/.test(val) && at !== 'placeholder') { var g = fixe(val); if (g !== val) el.setAttribute(at, g); }
+      });
+    });
+  }
+  function lance() {
+    traite(document.body);
+    document.title = fixe(document.title);
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (liste) {
+      liste.forEach(function (m) {
+        if (m.type === 'characterData') traite(m.target);
+        else if (m.type === 'attributes') { var el = m.target, val = el.getAttribute(m.attributeName); if (val && !exclu(el)) { var g = fixe(val); if (g !== val) el.setAttribute(m.attributeName, g); } }
+        else m.addedNodes.forEach(traite);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['alt', 'aria-label', 'title'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lance); else lance();
 })();
