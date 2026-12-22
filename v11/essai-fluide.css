@@ -1,0 +1,131 @@
+/* =========================================================
+   TETU Industries : essai « fluide » (22/12/2026)
+   Chargé en dernier, seulement par essai-fluide*.html (body.essai-fluide).
+   1. Tout reste clair : les sections qui passaient au noir deviennent sable, avec cadre et accent vermillon.
+   2. L'en-tête ne change plus : même capsule claire du haut au bas de la page, sans flou ni fondu.
+   3. Animations allégées : rien qui repeigne une section entière à chaque image (clip-path, flou, mélange).
+   ========================================================= */
+.essai-fluide{
+  --sable:#F3EDE3;      /* fond des anciennes sections sombres */
+  --sable-2:#EAE1D3;    /* cadres, tuiles */
+  --sable-trait:rgba(74,52,28,.14);
+  --sable-gris:#55514B; /* texte secondaire sur sable : 7,1:1 */
+  --sable-gris-2:#68635B;/* mentions sur sable : 5,2:1 */
+}
+
+/* ---------- 2. En-tête constant ----------
+   Les pages d'essai n'ont plus data-hd sur l'en-tête (gen.js) : il ne se replie plus, la lecture n'y est plus
+   écrite à chaque image, le bouton ne se remplit plus. Il reste la même capsule claire du haut au bas. */
+.essai-fluide .hd2 .hd-in{
+  background:#fff;
+  border-color:rgba(10,10,11,.09);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 32px -22px rgba(10,10,11,.38);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  transition:none
+}
+/* le bouton d'appel est plein d'emblée (il ne se remplit plus au fil de la lecture) */
+.essai-fluide .hd-cta-fond{transform:none;transition:none}
+.essai-fluide .hd-cta-voile{clip-path:none;transition:none}
+.essai-fluide .hd2 .hd-cta{border-color:var(--verm)}
+
+/* ---------- 1. Plus de noir : avant / après (accueil) ---------- */
+.essai-fluide .cu-sec{
+  background:var(--sable);color:var(--ink);
+  --cq-verm:#B8402B;--cq-gris:var(--sable-gris);
+  border-block:1px solid var(--sable-trait)
+}
+.essai-fluide .cu-sec::before{background:radial-gradient(56% 70% at 22% 0%,rgba(219,85,64,.10),transparent 68%)}
+.essai-fluide .cu-sec .h2{color:var(--ink)}
+.essai-fluide .cu{box-shadow:0 0 0 1px var(--sable-trait),0 30px 60px -36px rgba(74,52,28,.45);border-radius:var(--r-m);overflow:hidden}
+.essai-fluide .cu-et-g{background:rgba(255,255,255,.92);color:var(--ink)}
+.essai-fluide .cu-rond{box-shadow:0 0 0 4px #fff,0 6px 20px -8px rgba(74,52,28,.55)}
+
+/* ---------- 1. Plus de noir : le composeur (offre) ---------- */
+.essai-fluide .cq-sec{
+  background:var(--sable);color:var(--ink);
+  border-block:1px solid var(--sable-trait);
+  --cq-trait:rgba(74,52,28,.16);--cq-trait-2:rgba(74,52,28,.10);
+  --cq-gris:var(--sable-gris);--cq-gris-2:var(--sable-gris-2);--cq-verm:#B8402B
+}
+.essai-fluide .cq-sec::before{background:radial-gradient(58% 70% at 16% 0%,rgba(219,85,64,.10),transparent 68%),radial-gradient(48% 60% at 88% 8%,rgba(120,150,190,.10),transparent 70%)}
+.essai-fluide .cq-sec::after{display:none}
+.essai-fluide .cq-sec .h2{color:var(--ink)}
+.essai-fluide .cq-dock{background:rgba(255,255,255,.72);border-color:var(--cq-trait);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 18px 40px -30px rgba(74,52,28,.5)}
+.essai-fluide .cq-pas b{color:var(--ink)}
+.essai-fluide .cq-tu{background:rgba(255,255,255,.62);color:var(--ink);border-color:var(--cq-trait)}
+@media (hover:hover) and (pointer:fine){.essai-fluide .cq-tu:hover{background:#fff;border-color:rgba(74,52,28,.26)}}
+.essai-fluide .cq-tu[aria-pressed="true"]{background:linear-gradient(180deg,rgba(219,85,64,.13),rgba(219,85,64,.06)),#fff;border-color:rgba(184,64,43,.5);box-shadow:0 8px 22px -14px rgba(184,64,43,.7)}
+.essai-fluide .cq-tu[aria-pressed="true"] .cq-tu-p{color:var(--ink)}
+.essai-fluide .cq-devis{background:#fff;box-shadow:0 0 0 1px var(--sable-trait),0 26px 60px -34px rgba(74,52,28,.55)}
+.essai-fluide .bq{border-color:var(--sable-trait);box-shadow:0 2px 6px rgba(74,52,28,.10),0 28px 70px -34px rgba(74,52,28,.55)}
+.essai-fluide .bq-chrome{background:linear-gradient(180deg,#F7F3EC,#ECE5D9);border-bottom-color:var(--sable-trait)}
+.essai-fluide .bq-feux i{background:rgba(74,52,28,.22)}
+.essai-fluide .bq-url{background:rgba(255,255,255,.8);color:var(--sable-gris)}
+
+/* ---------- 1. Plus de noir : pied de page ---------- */
+.essai-fluide .foot{
+  background:var(--sable);color:var(--ink);
+  border-top:1px solid var(--sable-trait);
+  --f-dim:var(--sable-gris);--f-line:rgba(74,52,28,.18);--f-acc:#B8402B
+}
+.essai-fluide .foot .btn-verm{background:#B8402B;border-color:#B8402B;color:#fff}
+.essai-fluide .foot .btn-verm .btn-ico{background:#fff;color:#B8402B}
+.essai-fluide .foot-plaque{background:#fff;border-block:1px solid var(--sable-trait)}
+.essai-fluide .foot-nav a{color:var(--ink)}
+.essai-fluide .foot-legal a:focus-visible{color:var(--ink);border-bottom-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.essai-fluide .foot-legal a:hover{color:var(--ink);border-bottom-color:var(--ink)}}
+
+/* ---------- 3. Animations allégées ---------- */
+/* les grandes sections ne s'ouvrent plus en clip-path (toute la section repeinte à chaque image) */
+.essai-fluide .cu-sec.ti-pres:not(.ti-vu),.essai-fluide .cq-sec.ti-pres:not(.ti-vu),.essai-fluide .foot.ti-pres:not(.ti-vu){animation:none}
+
+/* premier écran (ordinateur) : la page produits monte en translation au lieu d'un clip-path */
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  .js .essai-fluide .hs-next{clip-path:none;translate:0 101%}
+  .js .essai-fluide .hs-cursor{left:0;top:0}
+}
+/* « la boutique se monte » n'est plus épinglée sur ordinateur : la section reprend sa hauteur */
+@media (prefers-reduced-motion:no-preference) and (min-width:900px){
+  .js .essai-fluide .build{height:auto}
+}
+
+/* ---------- 1. Plus de noir : barre d'appel du téléphone ----------
+   même capsule claire que l'en-tête ; le bouton vermillon reste le seul aplat fort */
+.essai-fluide .mbar{background:#fff;color:var(--ink);border:1px solid rgba(10,10,11,.10);box-shadow:0 16px 36px -18px rgba(10,10,11,.45);--verm:#B8402B;--on-verm:#fff}
+.essai-fluide .mbar p b{color:#B8402B}
+
+/* ---------- Défilement natif : l'aperçu du composeur ne retient plus la molette ----------
+   Avec Lenis, la molette faisait toujours défiler la page, même au-dessus de l'aperçu de boutique.
+   En défilement natif, l'aperçu (overflow:auto + overscroll-behavior:contain) prenait la molette et la
+   page restait bloquée tant que la souris était dessus. À la souris, il défile donc seulement quand le
+   composeur le fait défiler (scrollTo reste possible en overflow:hidden) ; au doigt, rien ne change. */
+@media (hover:hover) and (pointer:fine){
+  .essai-fluide .bq-vue{overflow-y:hidden;overscroll-behavior:auto}
+}
+
+/* ---------- 1. Plus de noir : les grandes cartes ----------
+   Signature, l'avis de Doriane (portfolio), « Votre question n'y est pas ? » et l'Accompagnement payant
+   restent mises en avant, par un fond sable et un cadre, plus par un aplat noir. */
+.essai-fluide .o-sig,.essai-fluide .quote,.essai-fluide .faq2-card,.essai-fluide .ac-ph.ac-3{
+  --verm:#B8402B;--on-verm:#fff;
+  background:var(--sable);color:var(--ink)
+}
+.essai-fluide .o-sig{box-shadow:inset 0 0 0 2px #B8402B,0 30px 60px -40px rgba(184,64,43,.55)}
+.essai-fluide .o-sig .o-tag,.essai-fluide .o-sig .o-delay{color:var(--sable-gris)}
+.essai-fluide .o-sig .o-delay b,.essai-fluide .o-sig .o-price{color:var(--ink)}
+.essai-fluide .quote{box-shadow:inset 0 0 0 1px var(--sable-trait)}
+.essai-fluide .quote-meta,.essai-fluide .quote figcaption{color:var(--sable-gris)}
+.essai-fluide .quote .link-arrow{color:#B8402B}
+.essai-fluide .quote::before{opacity:.22}
+.essai-fluide .faq2-card{box-shadow:inset 0 0 0 1px var(--sable-trait)}
+.essai-fluide .faq2-card p{color:var(--sable-gris)}
+.essai-fluide .faq2-card .btn-ink{background:var(--ink);color:#fff;border-color:var(--ink)}
+.essai-fluide .ac-ph.ac-3{border-color:#B8402B;box-shadow:inset 0 0 0 1px #B8402B}
+
+/* ---------- 1. Plus de noir : la pastille du portfolio ---------- */
+.essai-fluide .pfn{background:#fff;color:var(--ink);border:1px solid rgba(10,10,11,.10);box-shadow:0 16px 36px -18px rgba(10,10,11,.45)}
+.essai-fluide .pfn-b{color:var(--ink)}
+.essai-fluide .pfn-cur{background:var(--sable);color:var(--ink)}
+.essai-fluide .pfn-n{color:var(--sable-gris)}
+.essai-fluide .pfn-bar{background:rgba(74,52,28,.16)}
+@media (hover:hover) and (pointer:fine){.essai-fluide .pfn-b:hover,.essai-fluide .pfn-cur:hover{background:var(--sable-2)}}
