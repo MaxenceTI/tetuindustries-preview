@@ -20,9 +20,20 @@
     if (/,00$/.test(s)) s = s.slice(0, -3);
     return s + ' €';
   };
+  /* Jours fériés (France métropolitaine) : l'atelier ne tire pas ces jours-là. */
+  function ferie(d) {
+    var a = d.getFullYear(), md = (d.getMonth() + 1) + '-' + d.getDate();
+    if (['1-1', '5-1', '5-8', '7-14', '8-15', '11-1', '11-11', '12-25'].indexOf(md) > -1) return true;
+    var g = a % 19, c = Math.floor(a / 100), h = (c - Math.floor(c / 4) - Math.floor((8 * c + 13) / 25) + 19 * g + 15) % 30;
+    var i = h - Math.floor(h / 28) * (1 - Math.floor(29 / (h + 1)) * Math.floor((21 - g) / 11));
+    var j = (a + Math.floor(a / 4) + i + 2 - c + Math.floor(c / 4)) % 7, l = i - j;
+    var mois = 3 + Math.floor((l + 40) / 44), jour = l + 28 - 31 * Math.floor(mois / 4);
+    var ecart = Math.round((new Date(a, d.getMonth(), d.getDate()) - new Date(a, mois - 1, jour)) / 864e5);
+    return ecart === 1 || ecart === 39 || ecart === 50;
+  }
   PT.expedition = function (jours) {
     var d = new Date(), n = jours;
-    while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) n--; }
+    while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6 && !ferie(d)) n--; }
     return PT.JOURS[d.getDay()] + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + PT.MOIS[d.getMonth()];
   };
   PT.resume = function (e) {
@@ -226,7 +237,10 @@
     var io = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('est-vu'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
+    /* ce qui est déjà à l'écran reste visible : rien ne s'éteint puis ne revient */
+    var bas = window.innerHeight;
+    els.forEach(function (el) { if (el.getBoundingClientRect().top < bas) el.classList.add('est-vu'); else io.observe(el); });
+    document.documentElement.classList.add('pt-arme');
   }
 
   function demarrer() {

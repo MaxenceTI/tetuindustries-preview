@@ -45,7 +45,10 @@
         entrees.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('est-vu'); io.unobserve(en.target); } });
       }, { rootMargin: '0px 0px -6% 0px', threshold: .05 });
     }
-    els.forEach(function (e) { io.observe(e); });
+    /* ce qui est déjà à l'écran s'affiche tout de suite ; le reste attend son tour */
+    var bas = window.innerHeight;
+    els.forEach(function (e) { if (e.getBoundingClientRect().top < bas) e.classList.add('est-vu'); else io.observe(e); });
+    document.documentElement.classList.add('sl-arme');
   };
 
   /* ---------- Repères d'une plante, en trois mots ---------- */
@@ -53,7 +56,7 @@
     var lum = SL.LUMIERES[p.lum[0] - 1], eau = SL.EAUX[p.eau - 1];
     var h = '<ul class="reperes">'
       + '<li>' + SL.picto('lum-' + p.ideal) + (p.lum[0] === 1 ? 'Dès le nord' : SL.LUMIERES[p.ideal - 1].court) + '</li>'
-      + '<li>' + SL.picto('goutte') + ['1 fois par mois', 'Tous les 10 jours', '2 fois par semaine'][p.eau - 1] + '</li>';
+      + '<li>' + SL.picto('goutte') + ['Toutes les 3 à 4 semaines', 'Tous les 10 jours', 'Deux fois par semaine'][p.eau - 1] + '</li>';
     if (p.sure) h += '<li class="est-sure">' + SL.picto('patte') + 'Sans danger</li>';
     return h + '</ul>';
   };
@@ -208,7 +211,7 @@
       + '<div><dt>Livraison protégée</dt><dd>' + (offert ? 'Offerte' : SL.euros(port)) + '</dd></div>'
       + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + SL.euros(st + port) + '</dd></div></dl>'
       + '<button type="button" class="btn btn--prune btn--large" data-commander>Commander · ' + SL.euros(st + port) + '</button>'
-      + '<p class="tiroir__gages">' + SL.picto('echange') + 'Paiement sécurisé<span aria-hidden="true">·</span>Reprise garantie 30 jours</p>'
+      + '<p class="tiroir__gages">' + SL.picto('echange') + 'Paiement sécurisé<span aria-hidden="true">·</span>Reprise garantie 30 jours</p>'
       + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Vous recevez le récapitulatif par e-mail, puis le numéro de suivi au départ du colis.</p>';
     /* la jauge part de sa valeur précédente : on la voit avancer à chaque ajout */
     var barre = $('.port__jauge span', pied);

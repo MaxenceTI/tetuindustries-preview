@@ -56,10 +56,10 @@
   };
   function echelle() {
     var po = p.pots[pot], k = po.h / 328, w = 320 * k, x = 205 - w / 2;
-    return '<svg class="echelle" viewBox="0 0 300 205" role="img" aria-label="Silhouette de 1,70 mètre à côté de la plante, ' + SL.hauteur(po.h) + ' environ">'
+    return '<svg class="echelle" viewBox="0 0 300 205" role="img" aria-label="Silhouette de 1,70 mètre à côté de la plante, ' + SL.hauteur(po.h) + ' environ">'
       + '<path class="echelle__sol" d="M6 196H294"/>'
       + '<g class="echelle__sil" transform="translate(42 ' + (196 - 170) + ') scale(' + (170 / 175).toFixed(3) + ')"><ellipse cx="28" cy="10.6" rx="7.3" ry="10"/><path d="' + SIL + '"/></g>'
-      + '<text x="69" y="' + (196 - 174) + '" text-anchor="middle">1,70 m</text>'
+      + '<text x="69" y="' + (196 - 174) + '" text-anchor="middle">1,70 m</text>'
       + SL.dessin(p.id).replace('<svg class="plante"', '<svg x="' + x.toFixed(1) + '" y="' + (196 - 368 * k).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (400 * k).toFixed(1) + '"')
       + '<path class="echelle__cote" d="M' + (x + w + 6).toFixed(1) + ' 196V' + (196 - po.h).toFixed(1) + 'M' + (x + w + 2).toFixed(1) + ' ' + (196 - po.h).toFixed(1) + 'h8"/>'
       + '<text x="' + (x + w + 12).toFixed(1) + '" y="' + (199 - po.h / 2).toFixed(1) + '">' + SL.hauteur(po.h) + '</text></svg>';
@@ -116,7 +116,7 @@
     ['Lumière', '<span class="sr">Tolère de ' + L[p.lum[0] - 1].nom.toLowerCase() + ' à ' + L[p.lum[1] - 1].nom.toLowerCase() + ', idéal&nbsp;: ' + L[p.ideal - 1].nom.toLowerCase() + '.</span>' + crans(4, fen), L[p.ideal - 1].nom, p.lumTxt],
     ['Arrosage', '<span class="sr">Besoin en eau&nbsp;: ' + p.eau + ' sur 3.</span>' + crans(3, gte), SL.EAUX[p.eau - 1].rythme, p.eauTxt],
     ['Toxicité', surete, p.sure ? 'Sans danger' : 'À tenir à distance', p.toxTxt],
-    ['Taille adulte', toise, SL.hauteur(p.adulte), 'En intérieur, après plusieurs années. La silhouette mesure 1,70&nbsp;m.'],
+    ['Taille adulte', toise, SL.hauteur(p.adulte), 'En intérieur, après plusieurs années. À côté, une silhouette de 1,70&nbsp;m donne l’échelle.'],
     ['Difficulté', '<span class="sr">Difficulté&nbsp;: ' + p.diff + ' sur 3.</span>' + crans(3, fle), SL.NIVEAUX[p.diff - 1].plante, ['Elle pardonne presque tout. Idéale pour une première plante.', 'Quelques repères à suivre, et elle se débrouille.', 'Elle demande de la régularité et un œil attentif.'][p.diff - 1]]
   ];
   var h = '';

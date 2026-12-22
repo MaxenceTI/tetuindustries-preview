@@ -74,8 +74,6 @@
   </div>
 </section>
 
-<div class="bande-rue"><img src="assets/img/rue-velo-1280.webp" srcset="assets/img/rue-velo-800.webp 800w, assets/img/rue-velo-1280.webp 1280w, assets/img/rue-velo-1920.webp 1920w" sizes="100vw" alt="Un vélo de ville noir aux pneus crème, garé sur les pavés le long d’un bateau blanc." width="1920" height="960" loading="lazy" decoding="async"></div>
-
 <!-- Faits -->
 <section class="faits" aria-label="Ce qui est compris">
   <div class="boite">
@@ -112,6 +110,8 @@
       <h2 id="t-composer">Cinq choix. Zéro jargon.</h2>
       <p class="tete__txt">Chaque pièce est expliquée en une phrase et dessinée à l’échelle. Son prix s’ajoute sous vos yeux, le poids et le délai aussi&nbsp;: vous savez toujours ce que vous commandez.</p>
     </header>
+    <div class="atelier" id="atelier">
+    <div class="atelier__colle">
     <ol class="pas">
       <li class="pas__un">
         <div class="pas__vue"><img data-vignette="cadre" alt="" width="300" height="200"></div>
@@ -139,6 +139,9 @@
         <p>Garde-boue, porte-bagages, éclairage dynamo, béquille. Rien d’imposé.</p>
       </li>
     </ol>
+    <div class="atelier__scene" hidden></div>
+    </div>
+    </div>
     <p class="suite"><a class="btn btn--minium" href="produit.html">Composer mon vélo<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
@@ -224,11 +227,11 @@
         <fieldset class="champ">
           <legend class="champ__lib">Heure d’arrivée</legend>
           <div class="creneaux">
-            <label><input type="radio" name="essai-heure" value="10 h" checked><span>10 h</span></label>
-            <label><input type="radio" name="essai-heure" value="11 h 30"><span>11 h 30</span></label>
-            <label><input type="radio" name="essai-heure" value="14 h"><span>14 h</span></label>
-            <label><input type="radio" name="essai-heure" value="15 h 30"><span>15 h 30</span></label>
-            <label><input type="radio" name="essai-heure" value="17 h"><span>17 h</span></label>
+            <label><input type="radio" name="essai-heure" value="10&nbsp;h" checked><span>10&nbsp;h</span></label>
+            <label><input type="radio" name="essai-heure" value="11&nbsp;h&nbsp;30"><span>11&nbsp;h&nbsp;30</span></label>
+            <label><input type="radio" name="essai-heure" value="14&nbsp;h"><span>14&nbsp;h</span></label>
+            <label><input type="radio" name="essai-heure" value="15&nbsp;h&nbsp;30"><span>15&nbsp;h&nbsp;30</span></label>
+            <label><input type="radio" name="essai-heure" value="17&nbsp;h"><span>17&nbsp;h</span></label>
           </div>
         </fieldset>
         <button type="submit" class="btn btn--plein">Réserver mon essai<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
@@ -282,11 +285,11 @@
     <div class="questions__liste">
       <details class="question" open>
         <summary>Combien de temps pour recevoir mon vélo&nbsp;?</summary>
-        <p>L’assemblage prend 6 à 10 jours ouvrés selon votre composition&nbsp;: le délai exact s’affiche pendant que vous composez. Comptez ensuite 2 à 4 jours de transport.</p>
+        <p>L’assemblage prend 6 à 10&nbsp;jours ouvrés selon votre composition&nbsp;: le délai exact s’affiche pendant que vous composez. Comptez ensuite 2 à 4&nbsp;jours de transport.</p>
       </details>
       <details class="question">
         <summary>Puis-je changer d’avis après la commande&nbsp;?</summary>
-        <p>Tant que l’assemblage n’a pas commencé, vous modifiez votre composition librement. Une fois le vélo livré, vous avez 30 jours pour nous le renvoyer s’il ne vous convient pas.</p>
+        <p>Tant que l’assemblage n’a pas commencé, vous modifiez votre composition librement. Une fois le vélo livré, vous avez 30&nbsp;jours pour nous le renvoyer s’il ne vous convient pas.</p>
       </details>
       <details class="question">
         <summary>Je mesure moins de 1,60&nbsp;m, quel modèle choisir&nbsp;?</summary>
@@ -346,5 +349,6 @@
 <script src="assets/js/site.js"></script>
 <script src="assets/js/taille.js"></script>
 <script src="assets/js/accueil.js"></script>
+<script src="assets/js/scenes.js"></script>
 </body>
 </html>

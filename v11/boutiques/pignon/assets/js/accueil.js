@@ -70,7 +70,7 @@
       d.setDate(d.getDate() + 1);
       for (var n = 0; n < 8;) {
         d.setDate(d.getDate() + 1);
-        if (d.getDay() >= 2) {                       /* atelier ouvert du mardi au samedi */
+        if (d.getDay() >= 2 && !P.ferie(d)) {        /* atelier ouvert du mardi au samedi, fermé les jours fériés */
           var txt = JOURS[d.getDay()] + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + MOIS[d.getMonth()];
           options += '<option>' + txt + '</option>'; n++;
         }
@@ -88,7 +88,7 @@
         });
         if (!ok) { premier.focus(); return; }
         var prenom = $('#essai-prenom').value.trim(), m = P.modele(selM.value);
-        var heure = ($('input[name="essai-heure"]:checked', form) || {}).value || '10 h';
+        var heure = ($('input[name="essai-heure"]:checked', form) || {}).value || '10 h';
         var boite = $('#essai-confirmation');
         memo = P.memo.lire('taille', null);
         var taille = memo ? (m.cadre === 'ouvert' ? memo.ouvert : memo.ferme) : null;

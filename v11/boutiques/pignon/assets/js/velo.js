@@ -235,6 +235,7 @@
 
     /* Tige de selle et selle */
     var T = g.selle, K = g.K;
+    s += '<g class="v-selle-g">';
     s += trace(ruban([g.hautTube, K], 21), 'v-m');
     s += trace(ruban([le(g.hautTube, uS, -14), le(g.hautTube, uS, 3)], 36), 'v-n');
     s += trace(ligne([pl(T, -84, -30), pl(T, -42, -48), pl(T, 54, -48), pl(T, 96, -22)]), 'v-t');
@@ -244,6 +245,7 @@
       + 'C' + pt(pl(T, 148, -7)) + ' ' + pt(pl(T, 148, -21)) + ' ' + pt(pl(T, 130, -21))
       + 'C' + pt(pl(T, 60, -23)) + ' ' + pt(pl(T, -10, -24)) + ' ' + pt(pl(T, -62, -35))
       + 'C' + pt(pl(T, -102, -43)) + ' ' + pt(pl(T, -136, -30)) + ' ' + pt(pl(T, -136, 2)) + 'Z', 'v-n v-selle');
+    s += '</g>';
 
     /* Transmission */
     var rc = 88, pedale = polaire(bb, 170, aM);
@@ -281,14 +283,17 @@
     s += trace(d, 'v-chaine');
     s += '</g>';
     /* plateau, manivelle, pédale */
+    s += '<g class="v-pedalier">';
     s += trace(disque(bb, rc) + disque(bb, rc - 17), 'v-m v-couronne');
     var bras = '';
     for (i = 0; i < 5; i++) bras += ruban([polaire(bb, 16, aM + i * 2 * PI / 5), polaire(bb, rc - 15, aM + i * 2 * PI / 5)], 15, 10);
     s += trace(bras, 'v-m');
     s += trace(ruban([bb, pedale], 27, 19), 'v-m') + cercle(bb, 9, 'v-n');
     s += trace(ruban([pl(pedale, -47, 0), pl(pedale, 47, 0)], 19), 'v-n') + cercle(pedale, 4, 'v-fond');
+    s += '</g>';
 
     /* Direction, potence, guidon */
+    s += '<g class="v-direction">';
     s += trace(ruban([g.douilleHaut, le(g.S0, uD, -8)], 28), 'v-m');
     var uP = [(C[0] - g.S0[0]) / dist(C, g.S0), (C[1] - g.S0[1]) / dist(C, g.S0)];
     s += trace(ruban([le(g.S0, uD, -16), le(g.S0, uD, 15)], 36), 'v-m');
@@ -310,7 +315,7 @@
       s += trace('M' + pt(pl(C, 2, -17)) + 'Q' + pt(pl(C, 50, -18)) + ' ' + pt(pl(C, 92, -50)), 'v-t v-levier');
       s += trace(ruban([pl(C, -6, 1), pl(C, -74, -5)], 33), 'v-n') + cercle(C, 19, 'v-n') + cercle(C, 6, 'v-fond');
     }
-    s += '</g>';
+    s += '</g></g>';
 
     /* Éclairage */
     if (dy) {

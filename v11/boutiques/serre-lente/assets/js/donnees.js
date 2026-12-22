@@ -12,8 +12,8 @@ window.SL = (function () {
     { id: 'soleil', n: 4, nom: 'Plein soleil',   court: 'Plein soleil', detail: 'Fenêtre au sud, soleil plusieurs heures par jour.' }
   ];
   var EAUX = [
-    { id: 'rare',    n: 1, nom: 'Une fois par mois',  detail: 'Et encore, si j’y pense.',          rythme: 'Toutes les 3 à 4 semaines' },
-    { id: 'moyen',   n: 2, nom: 'Tous les dix jours', detail: 'Un coup d’œil le dimanche me va.', rythme: 'Tous les 8 à 10 jours' },
+    { id: 'rare',    n: 1, nom: 'Une fois par mois',  detail: 'Et encore, si j’y pense.',          rythme: 'Toutes les 3 à 4 semaines' },
+    { id: 'moyen',   n: 2, nom: 'Tous les dix jours', detail: 'Un coup d’œil le dimanche me va.', rythme: 'Tous les 8 à 10 jours' },
     { id: 'souvent', n: 3, nom: 'Chaque semaine',     detail: 'Avec plaisir, et la brumisation aussi.', rythme: 'Deux fois par semaine' }
   ];
   var FOYER = [
@@ -22,7 +22,7 @@ window.SL = (function () {
     { id: 'enfant', nom: 'Un enfant en bas âge', detail: 'Tout finit à la bouche.',           sans: 'les petites mains' }
   ];
   var PLACES = [
-    { id: 'etagere', n: 1, nom: 'Une étagère, un rebord', detail: 'Moins de 40 cm de haut disponibles.' },
+    { id: 'etagere', n: 1, nom: 'Une étagère, un rebord', detail: 'Moins de 40 cm de haut disponibles.' },
     { id: 'meuble',  n: 2, nom: 'Le dessus d’un meuble',  detail: 'Une console, une commode, un bureau.' },
     { id: 'sol',     n: 3, nom: 'Un coin au sol',         detail: 'De la hauteur sous plafond à occuper.' }
   ];
@@ -43,7 +43,7 @@ window.SL = (function () {
       accroche: 'La grande feuille ajourée qui installe la jungle dans un angle de salon.',
       texte: 'Chaque nouvelle feuille sort enroulée, puis se déplie avec une découpe de plus que la précédente. Donnez-lui de la lumière sans soleil direct et un tuteur&nbsp;: elle grimpe d’elle-même.',
       lum: [2, 3], ideal: 3, eau: 2, diff: 2, sure: false, adulte: 180, places: ['sol'],
-      eauTxt: 'Tous les 8 à 10 jours, quand la terre est sèche sur trois centimètres.',
+      eauTxt: 'Tous les 8 à 10 jours, quand la terre est sèche sur trois centimètres.',
       lumTxt: 'Près d’une fenêtre à l’est ou à l’ouest. Supporte la mi-ombre, avec des feuilles moins découpées.',
       toxTxt: 'Sève irritante si une feuille est mâchée. À tenir hors de portée des chats, des chiens et des jeunes enfants.',
       pots: [{ d: 14, h: 40, prix: 26 }, { d: 19, h: 70, prix: 48 }, { d: 24, h: 110, prix: 92 }],
@@ -58,7 +58,7 @@ window.SL = (function () {
       accroche: 'Des feuilles rondes comme des pièces, et des rejets à offrir toute l’année.',
       texte: 'On l’appelle la plante à monnaie. Elle pousse vite, se tourne vers la lumière et donne des rejets au pied, faciles à séparer pour en faire cadeau.',
       lum: [2, 3], ideal: 3, eau: 2, diff: 2, sure: true, adulte: 35, places: ['etagere', 'meuble'],
-      eauTxt: 'Tous les 8 à 10 jours. Les feuilles qui s’affaissent vous préviennent.',
+      eauTxt: 'Tous les 8 à 10 jours. Les feuilles qui s’affaissent vous préviennent.',
       lumTxt: 'Lumière vive sans soleil direct. Tournez le pot d’un quart de tour chaque semaine pour un port régulier.',
       toxTxt: 'Sans danger pour les chats, les chiens et les enfants.',
       pots: [{ d: 10, h: 15, prix: 12 }, { d: 13, h: 25, prix: 19 }, { d: 17, h: 35, prix: 32 }],
@@ -73,7 +73,7 @@ window.SL = (function () {
       accroche: 'Droite, graphique, et presque impossible à faire mourir.',
       texte: 'Elle stocke l’eau dans ses feuilles épaisses et accepte tout&nbsp;: un couloir sombre, un rebord en plein soleil, trois semaines de vacances. Son seul ennemi est l’arrosoir.',
       lum: [1, 4], ideal: 3, eau: 1, diff: 1, sure: false, adulte: 90, places: ['meuble', 'sol'],
-      eauTxt: 'Toutes les 3 à 4 semaines, et une seule fois en hiver. Jamais d’eau dans la soucoupe.',
+      eauTxt: 'Toutes les 3 à 4 semaines, et une seule fois en hiver. Jamais d’eau dans la soucoupe.',
       lumTxt: 'Tout lui va, du couloir au nord jusqu’au plein soleil. Elle pousse simplement plus vite à la lumière.',
       toxTxt: 'Toxique si elle est mâchée. À placer hors de portée des animaux et des jeunes enfants.',
       pots: [{ d: 12, h: 35, prix: 18 }, { d: 17, h: 60, prix: 34 }, { d: 21, h: 85, prix: 58 }],
@@ -103,7 +103,7 @@ window.SL = (function () {
       accroche: 'Une cascade de feuilles en cœur, à laisser courir du haut d’une étagère.',
       texte: 'Ses tiges prennent un mètre par an et se bouturent dans un simple verre d’eau. Il tolère l’ombre et les oublis, ce qui en fait la première plante de beaucoup de monde.',
       lum: [1, 3], ideal: 2, eau: 2, diff: 1, sure: false, adulte: 200, places: ['etagere', 'meuble'],
-      eauTxt: 'Tous les 10 jours. Il préfère une semaine de retard à un arrosage de trop.',
+      eauTxt: 'Tous les 10 jours. Il préfère une semaine de retard à un arrosage de trop.',
       lumTxt: 'De la mi-ombre à la lumière vive. Dans l’ombre, ses panachures dorées s’effacent.',
       toxTxt: 'Sève irritante si une feuille est mâchée. À suspendre hors de portée des chats et des chiens.',
       pots: [{ d: 12, h: 25, prix: 14 }, { d: 15, h: 50, prix: 24 }, { d: 19, h: 90, prix: 39 }],
@@ -118,7 +118,7 @@ window.SL = (function () {
       accroche: 'Un petit arbre aux feuilles vernies, pour une pièce baignée de lumière.',
       texte: 'Chaque feuille naît dans un fourreau rouge, puis s’ouvre, épaisse et brillante. Il aime rester à la même place&nbsp;: trouvez-lui un coin lumineux et ne le déplacez plus.',
       lum: [3, 4], ideal: 3, eau: 2, diff: 2, sure: false, adulte: 220, places: ['sol'],
-      eauTxt: 'Tous les 10 jours en été, tous les 15 jours en hiver.',
+      eauTxt: 'Tous les 10 jours en été, tous les 15 jours en hiver.',
       lumTxt: 'Beaucoup de lumière. Il accepte le soleil du matin et celui de l’hiver.',
       toxTxt: 'Son latex est irritant. À tenir hors de portée des animaux et des jeunes enfants.',
       pots: [{ d: 14, h: 45, prix: 24 }, { d: 19, h: 80, prix: 49 }, { d: 27, h: 130, prix: 109 }],
@@ -133,7 +133,7 @@ window.SL = (function () {
       accroche: 'Des tiges arquées, des folioles cirées, et un mois d’autonomie.',
       texte: 'Sous la terre, ses rhizomes gonflés d’eau lui servent de réserve. C’est la plante des entrées sombres, des bureaux et des gens qui voyagent.',
       lum: [1, 3], ideal: 2, eau: 1, diff: 1, sure: false, adulte: 90, places: ['meuble', 'sol'],
-      eauTxt: 'Toutes les 3 à 4 semaines. En cas de doute, attendez encore une semaine.',
+      eauTxt: 'Toutes les 3 à 4 semaines. En cas de doute, attendez encore une semaine.',
       lumTxt: 'De l’ombre claire à la lumière tamisée. Évitez seulement le soleil brûlant de l’après-midi.',
       toxTxt: 'Toxique si elle est mâchée. À placer hors de portée des animaux et des jeunes enfants.',
       pots: [{ d: 12, h: 35, prix: 19 }, { d: 17, h: 60, prix: 36 }, { d: 21, h: 85, prix: 62 }],
@@ -148,7 +148,7 @@ window.SL = (function () {
       accroche: 'Un jet de rubans rayés, et des bébés suspendus au bout de leurs fils.',
       texte: 'La plante araignée de nos grands-mères n’a pas volé sa réputation&nbsp;: elle pousse partout, pardonne tout, et multiplie les plantules qu’il suffit de poser sur la terre.',
       lum: [2, 3], ideal: 3, eau: 2, diff: 1, sure: true, adulte: 40, places: ['etagere', 'meuble'],
-      eauTxt: 'Tous les 8 à 10 jours. Ses racines charnues encaissent un oubli.',
+      eauTxt: 'Tous les 8 à 10 jours. Ses racines charnues encaissent un oubli.',
       lumTxt: 'Lumière vive ou mi-ombre. Le soleil direct brûle le bout des feuilles.',
       toxTxt: 'Sans danger pour les chats, les chiens et les enfants. Les chats l’adorent, d’ailleurs.',
       pots: [{ d: 12, h: 20, prix: 11 }, { d: 15, h: 30, prix: 18 }, { d: 19, h: 40, prix: 29 }],
@@ -178,7 +178,7 @@ window.SL = (function () {
       accroche: 'Le palmier des salons, élégant même loin de la fenêtre.',
       texte: 'Il pousse lentement, une ou deux palmes par an, et c’est sa qualité&nbsp;: il reste à l’échelle de la pièce pendant des années. Aucun autre palmier ne supporte aussi bien l’ombre.',
       lum: [1, 3], ideal: 2, eau: 2, diff: 2, sure: true, adulte: 220, places: ['sol'],
-      eauTxt: 'Tous les 10 jours. Laissez sécher le dessus de la terre entre deux arrosages.',
+      eauTxt: 'Tous les 10 jours. Laissez sécher le dessus de la terre entre deux arrosages.',
       lumTxt: 'Mi-ombre de préférence. Il tolère une pièce au nord et craint le soleil direct.',
       toxTxt: 'Sans danger pour les chats, les chiens et les enfants.',
       pots: [{ d: 19, h: 90, prix: 59 }, { d: 24, h: 130, prix: 98 }, { d: 30, h: 170, prix: 169 }],
@@ -193,7 +193,7 @@ window.SL = (function () {
       accroche: 'Celle qui pousse dans un couloir sombre et qu’on oublie d’arroser sans conséquence.',
       texte: 'Sous les arbres d’Amérique centrale, elle grimpe dans la pénombre. Chez vous, c’est la même chose : un coin sans fenêtre proche lui suffit, et ses feuilles panachées s’allongent sans qu’on s’en occupe. Elle pardonne les oublis d’arrosage, et elle se bouture en trois minutes dans un verre d’eau.',
       lum: [1, 2], ideal: 1, eau: 1, diff: 1, sure: false, adulte: 70, places: ['meuble', 'sol'],
-      eauTxt: 'Toutes les 3 semaines. Elle préfère manquer d’eau qu’en avoir trop.',
+      eauTxt: 'Toutes les 3 semaines. Elle préfère manquer d’eau qu’en avoir trop.',
       lumTxt: 'L’ombre lui convient. C’est la seule de la serre à se plaire vraiment dans une entrée sans fenêtre proche.',
       toxTxt: 'Toxique si on la mâche : à tenir hors de portée des chats, des chiens et des enfants.',
       pots: [{ d: 14, h: 40, prix: 29 }, { d: 19, h: 55, prix: 52 }, { d: 24, h: 70, prix: 86 }],
@@ -208,7 +208,7 @@ window.SL = (function () {
       accroche: 'Une rosette givrée de bleu, pour le rebord le plus ensoleillé.',
       texte: 'Une succulente qui veut du soleil et presque pas d’eau. Plus elle reçoit de lumière, plus sa rosette reste serrée et ses pointes rosissent.',
       lum: [3, 4], ideal: 4, eau: 1, diff: 1, sure: true, adulte: 15, places: ['etagere'],
-      eauTxt: 'Toutes les 3 semaines en été, une fois par mois en hiver. Arrosez la terre, jamais le cœur.',
+      eauTxt: 'Toutes les 3 semaines en été, une fois par mois en hiver. Arrosez la terre, jamais le cœur.',
       lumTxt: 'Plein soleil, sur un rebord au sud. À l’ombre, elle s’étire et perd sa forme.',
       toxTxt: 'Sans danger pour les chats, les chiens et les enfants.',
       pots: [{ d: 8, h: 6, prix: 8 }, { d: 11, h: 9, prix: 13 }, { d: 14, h: 12, prix: 21 }],

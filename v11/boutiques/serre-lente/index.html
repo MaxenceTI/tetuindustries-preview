@@ -44,7 +44,7 @@
   <div class="boite hero__in">
     <div class="hero__txt">
       <p class="etq etq--prune">Plantes d’intérieur · Angers</p>
-      <h1 id="hero-titre">Décrivez la pièce. <em>Nous trouvons la plante.</em></h1>
+      <h1 id="hero-titre"><span class="hero__l1">Décrivez la pièce.</span> <em class="hero__l2">Nous trouvons la plante.</em></h1>
       <p class="hero__chapo">Une plante ne meurt pas par malchance&nbsp;: elle était au mauvais endroit. Répondez à cinq questions, nous vous proposons les trois qui se plairont chez vous, et nous vous disons pourquoi.</p>
       <div class="amorce">
         <p class="amorce__q"><span>Question 1 sur 5</span>Quelle lumière reçoit la pièce&nbsp;?</p>
@@ -60,7 +60,7 @@
     <figure class="hero__planche cadre">
       <span class="etq cadre__num">Pl. I</span><span class="etq cadre__coin">Aracées</span>
       <p class="note-b note-b--1"><b>Lumière</b>Vive, sans soleil direct</p>
-      <p class="note-b note-b--2"><b>Arrosage</b>Tous les 8 à 10 jours</p>
+      <p class="note-b note-b--2"><b>Arrosage</b>Tous les 8 à 10&nbsp;jours</p>
       <span class="hero__fen"><img class="plante-photo hero__photo" src="assets/img/monstera-800.webp" srcset="assets/img/monstera-480.webp 480w, assets/img/monstera-800.webp 800w, assets/img/monstera-1280.webp 1280w" sizes="(max-width: 700px) 62vw, (max-width: 1100px) 520px, 34vw" width="800" height="1000" alt="Monstera deliciosa dans son pot de terre cuite, contre un mur ocre." fetchpriority="high" decoding="async"></span>
       <figcaption class="hero__legende latin">Monstera deliciosa</figcaption>
     </figure>
@@ -68,7 +68,8 @@
 </section>
 
 <section class="bloc bis" id="methode" aria-labelledby="t-methode">
-  <div class="boite">
+  <div class="boite tri-piste">
+    <div class="tri-colle">
     <header class="tete">
       <p class="etq">Le diagnostic</p>
       <h2 id="t-methode">Le conseil d’un pépiniériste, <em>sans faire la queue.</em></h2>
@@ -78,6 +79,8 @@
       <li data-apparait style="--i:1"><h3>La serre se trie sous vos yeux</h3><p>À chaque réponse, les plantes qui ne conviendraient pas s’effacent. Vous voyez ce qui reste, et pourquoi.</p></li>
       <li data-apparait style="--i:2"><h3>Trois plantes, trois raisons</h3><p>Nous vous disons ce qui les rend justes pour vous. Et quand il faut un compromis, nous l’écrivons noir sur blanc.</p></li>
     </ol>
+    <div class="tri-scene" hidden></div>
+    </div>
   </div>
 </section>
 
@@ -136,7 +139,7 @@
     <div class="faq">
       <details open><summary>Comment savoir quelle lumière j’ai chez moi&nbsp;?</summary><p>À midi, tendez la main à l’endroit prévu pour la plante. Une ombre nette&nbsp;: plein soleil. Une ombre floue&nbsp;: lumineux. Une ombre à peine visible&nbsp;: mi-ombre. Pas d’ombre&nbsp;: peu de lumière.</p></details>
       <details><summary>Les plantes voyagent-elles bien&nbsp;?</summary><p>Elles partent le lundi ou le mardi, calées dans un carton à leur taille, la motte emballée. En dessous de 3&nbsp;°C, nous ajoutons une protection thermique ou nous décalons l’envoi et vous prévenons.</p></details>
-      <details><summary>Que se passe-t-il si la plante dépérit&nbsp;?</summary><p>Écrivez-nous dans les 30 jours avec une photo. Nous cherchons d’abord la cause avec vous. Si elle ne repart pas, nous la remplaçons.</p></details>
+      <details><summary>Que se passe-t-il si la plante dépérit&nbsp;?</summary><p>Écrivez-nous dans les 30&nbsp;jours avec une photo. Nous cherchons d’abord la cause avec vous. Si elle ne repart pas, nous la remplaçons.</p></details>
       <details><summary>J’ai un chat. Que dois-je éviter&nbsp;?</summary><p>Six de nos douze plantes sont sans danger pour les chats, les chiens et les enfants. Le diagnostic les isole dès que vous signalez un animal, et chaque fiche indique clairement la toxicité.</p></details>
       <details><summary>Faut-il rempoter à la réception&nbsp;?</summary><p>Non. Laissez-la tranquille dans son pot de terre cuite pendant au moins six mois. Elle vient de voyager&nbsp;: un changement à la fois.</p></details>
     </div>
@@ -187,5 +190,6 @@
 <script src="assets/js/dessin.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/accueil.js"></script>
+<script src="assets/js/scenes.js"></script>
 </body>
 </html>

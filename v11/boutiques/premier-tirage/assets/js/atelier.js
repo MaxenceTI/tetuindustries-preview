@@ -116,7 +116,7 @@
       if (!String(v.prenom || '').trim()) m.push(['prenom', 'Indiquez le prénom.']);
       if (!d.test(v.date || '')) m.push(['date', 'Indiquez la date de naissance.']);
       var t = parseFloat(String(v.taille).replace(',', '.'));
-      if (etat.mise === 'toise' && !(t >= 25 && t <= 65)) m.push(['taille', 'Indiquez une taille entre 25 et 65 cm.']);
+      if (etat.mise === 'toise' && !(t >= 25 && t <= 65)) m.push(['taille', 'Indiquez une taille entre 25 et 65 cm.']);
     } else if (etat.type === 'ciel') {
       if (!d.test(v.date || '')) m.push(['date', 'Indiquez la date : c’est elle qui compose le ciel.']);
     } else if (etat.type === 'famille') {

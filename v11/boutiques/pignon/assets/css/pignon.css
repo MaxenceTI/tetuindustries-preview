@@ -800,3 +800,97 @@ body.a-barre { padding-bottom: 84px; }
 .duo__photo figcaption { position: absolute; left: 12px; bottom: 12px; right: 12px; width: fit-content; max-width: calc(100% - 24px); padding: 6px 12px; border-radius: 999px; background: var(--creme); color: var(--encre); font-size: .82rem; line-height: 1.3; }
 .bande-rue { height: clamp(220px, 30vw, 440px); overflow: hidden; background: #13241C; border-top: 1.5px solid var(--encre); }
 .bande-rue img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 62%; }
+
+/* ====== Scènes de l'accueil (22/12) : ouverture, atelier au défilement, apparitions ====== */
+/* Ouverture du hero : en CSS seul, pour que tout finisse visible même sans script. */
+@keyframes pg-ligne { from { opacity: 0; transform: translateY(.42em) rotate(1.5deg); } to { opacity: 1; transform: none; } }
+@keyframes pg-monte { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes pg-carte { from { opacity: 0; transform: translateY(46px) rotate(-1.6deg); } to { opacity: 1; transform: none; } }
+@keyframes pg-pop { from { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+@keyframes pg-trait { from { transform: scaleX(0); } to { transform: none; } }
+.hero h1 > span { animation: pg-ligne .85s var(--ease) backwards; }
+.hero h1 > span:nth-child(2) { animation-delay: .09s; }
+.hero h1 > span:nth-child(3) { animation-delay: .18s; }
+.hero h1 > span:nth-child(4) { animation-delay: .27s; }
+.hero .sur { animation: pg-monte .7s var(--ease) backwards; }
+.hero__chapo { animation: pg-monte .8s .42s var(--ease) backwards; }
+.hero__cta { animation: pg-monte .8s .52s var(--ease) backwards; }
+.hero h1 .souligne { position: relative; background: none; }
+.hero h1 .souligne::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: .11em; background: var(--minium); transform-origin: 0 50%; animation: pg-trait .75s .7s cubic-bezier(.7, 0, .2, 1) backwards; }
+.scene { animation: pg-carte 1s .16s var(--ease) backwards; }
+.scene__plaque .puce { animation: pg-pop .5s var(--ease) backwards; animation-delay: 1.05s; }
+.scene__plaque .puce + .puce { animation-delay: 1.14s; }
+.scene__prix { animation: pg-monte .6s 1.1s var(--ease) backwards; }
+.scene__reglages .teinte { animation: pg-pop .45s var(--ease) backwards; }
+.scene__reglages .teinte:nth-child(1) { animation-delay: 1.2s; } .scene__reglages .teinte:nth-child(2) { animation-delay: 1.26s; }
+.scene__reglages .teinte:nth-child(3) { animation-delay: 1.32s; } .scene__reglages .teinte:nth-child(4) { animation-delay: 1.38s; }
+.scene__reglages .teinte:nth-child(5) { animation-delay: 1.44s; } .scene__reglages .teinte:nth-child(6) { animation-delay: 1.5s; }
+.scene__reglages .segments, .scene__suite { animation: pg-monte .6s 1.4s var(--ease) backwards; }
+/* Pendant l'ouverture, la transmission et le guidon se posent une fois le vélo arrêté. */
+.scene.est-intro .velo .v-arrive.v-guidon, .scene.est-intro .velo .v-arrive.v-transmission { animation-delay: 1.75s; }
+.scene__dessin { overflow: hidden; }
+/* Les pastilles réagissent au clic */
+.scene__reglages .teinte input:active + span { transform: scale(.72); }
+
+/* L'atelier : le vélo se monte au défilement (activé par scenes.js, sinon la grille reste telle quelle) */
+.atelier--actif { height: calc(100svh + 5 * 68svh); }
+.atelier--actif .atelier__colle {
+  will-change: transform;
+  position: sticky; top: var(--entete-h); height: calc(100svh - var(--entete-h));
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center;
+  padding-block: clamp(16px, 3vh, 36px);
+}
+.atelier--actif .pas { grid-template-columns: 1fr; gap: 0; counter-reset: pas; position: relative; }
+.atelier--actif .pas::before { content: ''; position: absolute; left: 11px; top: 30px; bottom: 30px; width: 2px; background: rgba(230, 241, 234, .16); }
+.atelier--actif .pas__un { display: block; padding: 14px 0 14px 44px; border: 0; border-radius: 0; position: relative; opacity: .38; transition: opacity .4s var(--ease), transform .5s var(--ease); }
+.atelier--actif .pas__un::before { content: ''; position: absolute; left: 4px; top: 19px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--sur-nuit-2); background: var(--nuit); transition: background-color .3s, border-color .3s, transform .4s var(--ease); }
+.atelier--actif .pas__un.est-fait { opacity: .62; }
+.atelier--actif .pas__un.est-fait::before { background: var(--sur-nuit-2); }
+.atelier--actif .pas__un.est-actif { opacity: 1; transform: translateX(6px); }
+.atelier--actif .pas__un.est-actif::before { background: var(--minium); border-color: var(--minium); transform: scale(1.25); }
+.atelier--actif .pas__vue { display: none; }
+.atelier--actif .pas__un h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); }
+.atelier--actif .pas__un p { max-width: 38ch; margin-top: 6px; }
+.atelier__scene { display: grid; gap: 14px; }
+.atelier__plateau { position: relative; border: 1.5px solid var(--sur-nuit); border-radius: 28px; background: var(--creme); box-shadow: 8px 8px 0 var(--minium); padding: clamp(44px, 6vh, 64px) clamp(10px, 2vw, 30px) 8px; overflow: hidden; }
+.atelier__velo { display: block; width: 100%; height: auto; max-height: calc(100svh - var(--entete-h) - 260px); }
+.sombre .atelier__plateau .velo { color: var(--encre); --v-metal: #E4E8E2; --surface: var(--creme); }
+.atelier__piece { position: absolute; left: 18px; top: 16px; z-index: 1; }
+.atelier__releve { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.atelier__releve > div { padding: 10px 14px; border: 1.5px solid rgba(230, 241, 234, .3); border-radius: 14px; overflow: hidden; }
+.atelier__releve dt { font: 600 .72rem/1.2 var(--titre); font-stretch: 88%; letter-spacing: .1em; text-transform: uppercase; color: var(--sur-nuit-2); }
+.atelier__releve dd { display: block; margin-top: 4px; font: 700 clamp(1.3rem, 2vw, 1.75rem)/1 var(--titre); font-stretch: 68%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.atelier__jauge { height: 4px; border-radius: 4px; background: rgba(230, 241, 234, .16); overflow: hidden; }
+.atelier__jauge i { display: block; height: 100%; background: var(--minium); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+/* Les pièces pas encore posées */
+.atelier__scene .velo :is(.v-pedalier, .v-transmission, .v-direction, .v-selle-g) { transition: opacity .3s var(--ease); }
+.atelier__scene[data-etape="0"] .velo :is(.v-loin, .v-pedalier, .v-transmission, .v-direction, .v-selle-g),
+.atelier__scene[data-etape="1"] .velo :is(.v-loin, .v-pedalier, .v-transmission, .v-direction, .v-selle-g),
+.atelier__scene[data-etape="2"] .velo :is(.v-direction, .v-selle-g) { opacity: 0; }
+@media (max-width: 900px) {
+  .atelier--actif { height: calc(100svh + 5 * 62svh); }
+  .atelier--actif .atelier__colle { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 18px; }
+  .atelier--actif .pas { display: flex; gap: 0; overflow: hidden; min-height: 132px; align-items: flex-start; }
+  .atelier--actif .pas::before { display: none; }
+  .atelier--actif .pas__un { flex: 0 0 100%; min-width: 0; padding: 0; opacity: .25; transform: translateX(calc(var(--k, 0) * -100%)); transition: transform .55s var(--ease), opacity .4s var(--ease); pointer-events: none; }
+  .atelier--actif .pas__un::before { display: none; }
+  .atelier--actif .pas__un.est-fait { opacity: .25; transform: translateX(calc(var(--k, 0) * -100%)); }
+  .atelier--actif .pas__un.est-actif { opacity: 1; transform: translateX(calc(var(--k, 0) * -100%)); pointer-events: auto; }
+  .atelier__velo { max-height: 34svh; }
+  .atelier__plateau { padding-top: 46px; border-radius: 22px; box-shadow: 5px 5px 0 var(--minium); }
+  .atelier__releve > div { padding: 8px 10px; }
+}
+@media (max-width: 400px) { .atelier__releve dt { font-size: .64rem; letter-spacing: .06em; } .atelier__releve dd { font-size: 1.15rem; } }
+
+/* Apparitions au défilement (armées par scenes.js) */
+.pg-arme [data-pg] { transition: opacity .7s var(--ease), transform .85s var(--ease); transition-delay: var(--pg-d, 0ms); }
+.pg-arme [data-pg]:not(.pg-vu) { opacity: 0; transform: translateY(30px); }
+.pg-arme [data-pg]:focus-within { opacity: 1; transform: none; }
+.faits svg { transition: transform .5s var(--ease); }
+.faits li:hover svg { transform: rotate(-12deg) scale(1.12); }
+.etape__ico { transition: transform .45s var(--ease); }
+.etape:hover .etape__ico { transform: translateY(-4px) rotate(-2deg); }
+@media (prefers-reduced-motion: reduce) {
+  .pg-arme [data-pg]:not(.pg-vu) { opacity: 1; transform: none; }
+  .hero h1 .souligne::after { transform: none; }
+}

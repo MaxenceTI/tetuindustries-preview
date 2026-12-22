@@ -10,15 +10,15 @@
 
   /* ---------- Référentiels ---------- */
   PT.FORMATS = [
-    { id: '21x30', l: 210, h: 297, nom: '21 × 29,7 cm', court: '21 × 30', prix: 29 },
-    { id: '30x40', l: 300, h: 400, nom: '30 × 40 cm', court: '30 × 40', prix: 39 },
-    { id: '50x70', l: 500, h: 700, nom: '50 × 70 cm', court: '50 × 70', prix: 55 },
-    { id: '70x100', l: 700, h: 1000, nom: '70 × 100 cm', court: '70 × 100', prix: 79 }
+    { id: '21x30', l: 210, h: 297, nom: '21 × 29,7 cm', court: '21 × 30', prix: 29 },
+    { id: '30x40', l: 300, h: 400, nom: '30 × 40 cm', court: '30 × 40', prix: 39 },
+    { id: '50x70', l: 500, h: 700, nom: '50 × 70 cm', court: '50 × 70', prix: 55 },
+    { id: '70x100', l: 700, h: 1000, nom: '70 × 100 cm', court: '70 × 100', prix: 79 }
   ];
   PT.CADRES = [
     { id: 'sans', nom: 'Sans cadre', detail: 'Feuille seule, roulée en tube rigide', larg: 0, jours: 0, prix: { '21x30': 0, '30x40': 0, '50x70': 0, '70x100': 0 } },
-    { id: 'chene', nom: 'Chêne massif', detail: 'Baguette de 18 mm, huilée', larg: 18, jours: 3, teinte: '#C9A26B', fonce: '#A47E49', clair: '#DDBB88', prix: { '21x30': 29, '30x40': 39, '50x70': 59, '70x100': 95 } },
-    { id: 'noir', nom: 'Frêne teinté noir', detail: 'Baguette de 14 mm, veinage apparent', larg: 14, jours: 3, teinte: '#222220', fonce: '#0E0E0D', clair: '#3A3A37', prix: { '21x30': 26, '30x40': 35, '50x70': 54, '70x100': 89 } }
+    { id: 'chene', nom: 'Chêne massif', detail: 'Baguette de 18 mm, huilée', larg: 18, jours: 3, teinte: '#C9A26B', fonce: '#A47E49', clair: '#DDBB88', prix: { '21x30': 29, '30x40': 39, '50x70': 59, '70x100': 95 } },
+    { id: 'noir', nom: 'Frêne teinté noir', detail: 'Baguette de 14 mm, veinage apparent', larg: 14, jours: 3, teinte: '#222220', fonce: '#0E0E0D', clair: '#3A3A37', prix: { '21x30': 26, '30x40': 35, '50x70': 54, '70x100': 89 } }
   ];
   PT.PALETTES = [
     { id: 'encre', nom: 'Encre', papier: '#F6F2E9', encre: '#1B1B19', accent: '#C2452D' },
@@ -204,7 +204,7 @@
     return { a: +m[1], m: +m[2], j: +m[3], js: d.getUTCDay(), t: d.getTime() };
   }
   function dateLongue(d) { return d ? (d.j === 1 ? '1er' : d.j) + ' ' + MOIS[d.m - 1] + ' ' + d.a : ''; }
-  function heureFr(s) { var m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? (+m[1]) + ' h ' + m[2] : ''; }
+  function heureFr(s) { var m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? (+m[1]) + ' h ' + m[2] : ''; }
   function heureDec(s) { var m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? (+m[1]) + (+m[2]) / 60 : 0; }
   function poidsFr(g) { g = parseFloat(g); return isFinite(g) && g > 0 ? (g / 1000).toFixed(3).replace('.', ',') + ' kg' : ''; }
   function tailleFr(t) { t = parseFloat(String(t).replace(',', '.')); return isFinite(t) && t > 0 ? String(Math.round(t * 10) / 10).replace('.', ',') + ' cm' : ''; }
@@ -769,7 +769,7 @@
     return { svg: svg, avert: comp.avert, info: comp.info, ratio: TW / TH, sombre: comp.sombre };
   };
 
-  /* Vue dans une pièce : une photo de salon, l'affiche posée à l'échelle (canapé de 2 m, 5,05 unités par centimètre). */
+  /* Vue dans une pièce : une photo de salon, l'affiche posée à l'échelle (canapé de 2 m, 5,05 unités par centimètre). */
   PT.piece = function (e) {
     var f = PT.format(e.format), cad = PT.cadre(e.cadre), E = 5.05, fw = cad.larg / 10 * E;
     var w = f.l / 10 * E + 2 * fw, h = f.h / 10 * E + 2 * fw, cx = 805, cy = Math.min(300, 552 - h / 2), x = cx - w / 2, y = cy - h / 2;
@@ -785,8 +785,8 @@
     var xc = r1(x + w + 26);
     o += '<g stroke="#15161B" stroke-width="1.5" opacity=".6" fill="none"><path d="M' + xc + ' ' + r1(y) + 'V' + r1(y + h) + 'M' + (xc - 7) + ' ' + r1(y) + 'h14M' + (xc - 7) + ' ' + r1(y + h) + 'h14"/></g>';
     o += '<text x="' + (xc + 14) + '" y="' + r1(cy + 6) + '" font-family="' + mono + '" font-size="19" fill="#15161B" opacity=".78">' + Math.round(f.h / 10) + ' cm</text>';
-    o += '<text x="' + (xc + 14) + '" y="' + r1(cy + 32) + '" font-family="' + mono + '" font-size="15" fill="#15161B" opacity=".6">canapé de 2 m</text>';
-    return '<svg xmlns="http://www.w3.org/2000/svg" class="piece" viewBox="0 0 1600 1063" preserveAspectRatio="xMidYMid slice" role="img" aria-label="L’affiche ' + esc(f.nom) + (fw ? ', cadre ' + esc(cad.nom.toLowerCase()) : ', sans cadre') + ', accrochée dans un salon au-dessus d’un canapé de 2 m" style="font-variant-numeric:lining-nums"><defs><filter id="piece-flou" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs>' + o + '</svg>';
+    o += '<text x="' + (xc + 14) + '" y="' + r1(cy + 32) + '" font-family="' + mono + '" font-size="15" fill="#15161B" opacity=".6">canapé de 2 m</text>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" class="piece" viewBox="0 0 1600 1063" preserveAspectRatio="xMidYMid slice" role="img" aria-label="L’affiche ' + esc(f.nom) + (fw ? ', cadre ' + esc(cad.nom.toLowerCase()) : ', sans cadre') + ', accrochée dans un salon au-dessus d’un canapé de 2 m" style="font-variant-numeric:lining-nums"><defs><filter id="piece-flou" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs>' + o + '</svg>';
   };
 
   /* ---------- Chargement des polices puis rendu des emplacements ---------- */

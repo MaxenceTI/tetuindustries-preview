@@ -39,13 +39,13 @@
       ['Usage', m.usage + ', ' + m.terrain.toLowerCase()],
       ['Distance', m.distance],
       ['Cadre et fourche', 'Acier au chrome-molybdène, ' + (m.cadre === 'ouvert' ? 'cadre ouvert' : 'cadre fermé') + ', peinture poudre'],
-      ['Roues', '700C, jantes aluminium double paroi, 28 rayons'],
+      ['Roues', '700C, jantes aluminium double paroi, 28 rayons'],
       ['Pneus', m.pneu + ' mm' + (m.flanc ? ', flancs beiges' : '') + ', renfort anti-crevaison'],
       ['Freins', 'Sur jante, à tirage direct'],
-      ['Pédalier', 'Plateau unique de 44 dents, manivelles de 170 mm'],
+      ['Pédalier', 'Plateau unique de 44 dents, manivelles de 170 mm'],
       ['Charge au porte-bagages', m.charge + ' kg'],
       ['Tailles', 'S, M, L, XL'],
-      ['Garantie', 'Cadre et fourche 10 ans, composants 2 ans']
+      ['Garantie', 'Cadre et fourche 10 ans, composants 2 ans']
     ].map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + P.esc(r[1]) + '</dd></div>'; }).join('');
 
     /* ---------- Les cinq choix ---------- */
@@ -108,7 +108,7 @@
       $('#recap-total').textContent = P.euros(ch.prix);
       var e = P.echeancier(ch.prix, 4);
       $('#recap-fois').innerHTML = 'Ou 4 paiements de ' + P.euros(e.mensualite, e.mensualite % 1 !== 0) + ' sans frais. <a href="#paiement">Choisir un autre rythme</a>';
-      $('#recap-delai').textContent = 'Assemblé à Roubaix en ' + P.jours(ch.jours) + ', puis 2 à 4 jours de transport';
+      $('#recap-delai').textContent = 'Assemblé à Roubaix en ' + P.jours(ch.jours) + ', puis 2 à 4 jours de transport';
       $('#annonce').textContent = m.nom + '\u00a0: ' + P.euros(ch.prix) + ', ' + P.kg(ch.poids) + ', assemblage en ' + P.jours(ch.jours) + '.';
       if (simu) simu.fixer(ch.prix);
     }
