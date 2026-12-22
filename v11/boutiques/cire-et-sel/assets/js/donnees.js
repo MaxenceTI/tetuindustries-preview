@@ -148,6 +148,9 @@
   };
   CS.isoDans = function (jours) {
     var d = new Date(); d.setDate(d.getDate() + jours);
+    var FERIES = ['01-01', '05-01', '05-08', '07-14', '08-15', '11-01', '11-11', '12-25'];
+    var ferme = function (x) { var k = ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); return x.getDay() === 0 || FERIES.indexOf(k) > -1; };
+    while (ferme(d)) d.setDate(d.getDate() + 1);
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
   };
