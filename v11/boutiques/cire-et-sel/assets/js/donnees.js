@@ -146,13 +146,34 @@
     if (isNaN(d)) return '';
     return JOURS[d.getDay()] + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + MOIS[d.getMonth()];
   };
+  /* Jours sans expédition : le dimanche et les jours fériés, y compris ceux qui suivent Pâques
+     (lundi de Pâques, Ascension, lundi de Pentecôte). */
+  var FERIES = ['01-01', '05-01', '05-08', '07-14', '08-15', '11-01', '11-11', '12-25'];
+  var paques = function (an) {
+    var a = an % 19, b = Math.floor(an / 100), c = an % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var mois = Math.floor((h + l - 7 * m + 114) / 31), jour = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(an, mois - 1, jour);
+  };
+  CS.ferme = function (x) {
+    var k = ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2);
+    if (x.getDay() === 0 || FERIES.indexOf(k) > -1) return true;
+    var p = paques(x.getFullYear()), ecart = Math.round((new Date(x.getFullYear(), x.getMonth(), x.getDate()) - p) / 864e5);
+    return ecart === 1 || ecart === 39 || ecart === 50;
+  };
+  var isoDe = function (d) { var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
   CS.isoDans = function (jours) {
     var d = new Date(); d.setDate(d.getDate() + jours);
-    var FERIES = ['01-01', '05-01', '05-08', '07-14', '08-15', '11-01', '11-11', '12-25'];
-    var ferme = function (x) { var k = ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); return x.getDay() === 0 || FERIES.indexOf(k) > -1; };
-    while (ferme(d)) d.setDate(d.getDate() + 1);
-    var p = function (n) { return (n < 10 ? '0' : '') + n; };
-    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    while (CS.ferme(d)) d.setDate(d.getDate() + 1);
+    return isoDe(d);
+  };
+  /* Pour une arrivée choisie : le colis part deux jours avant, un jour ouvré (on recule si besoin). */
+  CS.expedition = function (iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    var d = new Date(+m[1], +m[2] - 1, +m[3] - 2);
+    while (CS.ferme(d)) d.setDate(d.getDate() - 1);
+    return isoDe(d);
   };
   CS.pluriel = function (n, un, plusieurs) { return n + ' ' + (n > 1 ? plusieurs : un); };
 })();

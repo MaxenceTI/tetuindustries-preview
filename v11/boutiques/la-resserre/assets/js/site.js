@@ -59,6 +59,7 @@
     var els = $$('[data-apparait]:not(.est-vu)', racine);
     if (calme || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('est-vu'); }); return; }
     if (!io) {
+      document.documentElement.classList.add('io'); // les blocs ne se cachent qu'une fois l'observateur en marche
       io = new IntersectionObserver(function (entrees) {
         entrees.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('est-vu'); io.unobserve(en.target); } });
       }, { rootMargin: '0px 0px -6% 0px', threshold: .05 });
@@ -216,7 +217,11 @@
     var ids = LR.panier.ids(), vifs = ids.filter(function (id) { return reste(id) > 0; });
     var nb = vifs.length, mini = 0;
     vifs.forEach(function (id) { var r = reste(id); if (!mini || r < mini) mini = r; });
-    $$('[data-panier-nombre]').forEach(function (e) { e.textContent = nb; e.classList.toggle('est-plein', nb > 0); });
+    $$('[data-panier-nombre]').forEach(function (e) {
+      var avant = +e.textContent || 0;
+      e.textContent = nb; e.classList.toggle('est-plein', nb > 0);
+      if (nb > avant) { e.classList.remove('est-saut'); void e.offsetWidth; e.classList.add('est-saut'); } // une pièce vient d'entrer
+    });
     var restantes = 0;
     LR.LOTS.forEach(function (x) { if (etat(x) !== 'vendue') restantes++; });
     $$('[data-restantes]').forEach(function (e) { e.textContent = restantes; });
@@ -293,7 +298,7 @@
   }
 
   /* Le premier jour où l'on peut avoir la pièce. L'atelier ouvre du mardi au samedi. */
-  function ouvre(d) { while (d.getDay() === 0 || d.getDay() === 1 || (d.getMonth() === 11 && d.getDate() === 25) || (d.getMonth() === 0 && d.getDate() === 1)) d.setDate(d.getDate() + 1); return d; }
+  function ouvre(d) { while (d.getDay() === 0 || d.getDay() === 1 || LR.ferie(d)) d.setDate(d.getDate() + 1); return d; }
   function dans(n) { var d = new Date(LR.maintenant()); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; }
   function quand(tr) {
     if (mode === 'retrait') return 'À retirer à l’atelier dès <b>' + LR.dateLongue(ouvre(dans(1))) + '</b>, rive droite.';
@@ -438,4 +443,42 @@
     setInterval(battre, 1000);
     battre();
   });
+})();
+
+/* ---------- Typographie française, y compris dans ce que les scripts écrivent ----------
+   Espace insécable avant : ; ! ? », après «, dans 1 000, entre un nombre et son unité. */
+(function () {
+  'use strict';
+  function typoTxt(s) {
+    return s
+      .replace(/([^\s  (]) ([;:!?»])/g, '$1 $2')
+      .replace(/« /g, '« ')
+      .replace(/(\d) (\d{3})(?!\d)/g, '$1 $2')
+      .replace(/(\d) (h|min|€|g|kg|cm|mm|m|km|heures|jours|semaines|ans|%)(?![\wÀ-ÿ])/g, '$1 $2')
+      .replace(/(\d h) (\d)/g, '$1 $2');
+  }
+  function typo(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode && n.parentNode.nodeName;
+      if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') continue;
+      var t = typoTxt(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t;
+    }
+    if (racine.querySelectorAll) Array.prototype.forEach.call(racine.querySelectorAll('[alt],[aria-label],[title]'), function (el) {
+      ['alt', 'aria-label', 'title'].forEach(function (at) { var v = el.getAttribute(at); if (v) { var t = typoTxt(v); if (t !== v) el.setAttribute(at, t); } });
+    });
+  }
+  function lancer() {
+    typo(document.body);
+    if (!('MutationObserver' in window)) return;
+    var aRevoir = [], prevu = 0;
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { for (var i = 0; i < m.addedNodes.length; i++) aRevoir.push(m.addedNodes[i]); });
+      if (!prevu) prevu = requestAnimationFrame(function () {
+        prevu = 0;
+        aRevoir.splice(0).forEach(function (x) { if (!x.isConnected) return; if (x.nodeType === 3) { var t = typoTxt(x.nodeValue); if (t !== x.nodeValue) x.nodeValue = t; } else if (x.nodeType === 1) typo(x); });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer); else lancer();
 })();

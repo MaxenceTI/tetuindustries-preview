@@ -42,7 +42,7 @@
   <div class="conteneur hero__grille">
     <div class="hero__texte">
       <p class="cote">Bougies parfumées · Batz-sur-Mer</p>
-      <h1 id="hero-titre" class="hero__titre">Une flamme, <em>et la pièce change d’heure.</em></h1>
+      <h1 id="hero-titre" class="hero__titre"><span class="hero__mot">Une</span> <span class="hero__mot">flamme,</span> <em><span class="hero__mot">et</span> <span class="hero__mot">la</span> <span class="hero__mot">pièce</span> <span class="hero__mot">change</span> <span class="hero__mot">d’heure.</span></em></h1>
       <p class="hero__chapo">Neuf senteurs coulées à la main dans des pots de grès, entre l’océan et les marais salants. À choisir une par une, ou par trois dans un coffret.</p>
       <div class="hero__actions">
         <a class="btn btn--plein" href="coffret.html">Composer un coffret de trois<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -186,8 +186,19 @@
         <p class="cote">L’atelier</p>
         <h2 id="atelier-titre" class="h2">De la cire, <em>du sel, du temps.</em></h2>
       </div>
-      <p class="tete__texte">Nous sommes deux, dans une ancienne salorge de Batz-sur-Mer. Tout est fondu, parfumé et coulé ici, par petites séries, puis laissé au repos deux semaines avant de rejoindre nos étagères.</p>
+      <p class="tete__texte">Nous sommes deux, dans une ancienne salorge de <span class="insec">Batz-sur-Mer</span>. Tout est fondu, parfumé et coulé ici, par petites séries, puis laissé au repos deux semaines avant de rejoindre nos étagères.</p>
     </header>
+    <div class="coulee" id="coulee">
+      <div class="coulee__colle">
+        <div class="coulee__scene" data-coulee></div>
+        <ol class="coulee__pas">
+          <li><span class="coulee__n">1</span><h3>La mèche et le sel</h3><p>Une mèche de coton tressé, sans plomb, et une pincée de sel gris des marais à son pied.</p></li>
+          <li><span class="coulee__n">2</span><h3>La coulée</h3><p>La cire de colza et de soja, parfumée à dix pour cent, versée à la main dans le pot de grès.</p></li>
+          <li><span class="coulee__n">3</span><h3>Le repos</h3><p>Deux semaines de repos à l’atelier, avant de rejoindre nos étagères.</p></li>
+          <li><span class="coulee__n">4</span><h3>Le départ</h3><p data-coulee-depart>Expédiée sous 48&nbsp;heures, ou livrée à la date que vous choisissez si c’est un cadeau.</p></li>
+        </ol>
+      </div>
+    </div>
     <div class="matieres">
       <article class="matiere" data-vu>
         <svg class="matiere__dessin" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 20h30l-3 30H17z"/><path d="M44 24c8 0 10 3 10 7s-3 6-11 7"/><path d="M20 30c6 3 12-3 18 0"/><path d="M29 14c0-4 3-4 3-8M36 14c0-3 2-3 2-6"/></svg>
@@ -216,7 +227,7 @@
     <div class="pied__grille">
       <div class="pied__marque">
         <a class="logo" href="index.html" aria-label="Cire et Sel, accueil"><svg class="logo__signe" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><path d="M10 2C6 8 4.5 11 4.5 14.5a5.5 5.5 0 0 0 11 0C15.5 11 14 8 10 2z"/><rect x="8.4" y="13" width="3.2" height="3.2" transform="rotate(45 10 14.6)"/></svg><span class="logo__mot">Cire <em>et</em> Sel</span></a>
-        <p>Bougies parfumées coulées à la main à Batz-sur-Mer, entre l’océan et les marais salants.</p>
+        <p>Bougies parfumées coulées à la main à <span class="insec">Batz-sur-Mer</span>, entre l’océan et les marais salants.</p>
       </div>
       <nav aria-labelledby="pied-1"><h2 id="pied-1">La gamme</h2><ul>
         <li><a href="collection.html">Les neuf senteurs</a></li>

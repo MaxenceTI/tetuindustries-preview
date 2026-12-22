@@ -54,7 +54,7 @@
   <div class="conteneur hero__in">
     <div class="hero__texte">
       <p class="sur sur--clair"><span class="sur__n">Roubaix</span>Torréfacteur artisan, en sachets et par abonnement</p>
-      <h1 class="t1">Torréfié lundi.<br>Expédié mardi.<br><em>Bu frais.</em></h1>
+      <h1 class="t1 hero__titre"><span class="hero__l">Torréfié lundi.</span> <span class="hero__l">Expédié mardi.</span> <span class="hero__l"><em>Bu frais.</em><svg class="hero__trait" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 12C60 5 120 4 178 8s84 5 119-3"/></svg></span></h1>
       <p class="chapo">Nous torréfions une fois par semaine, à la commande, et tout part le lendemain. Huit cafés à la carte, à l’unité ou par abonnement&nbsp;: vous choisissez le rythme, vous l’arrêtez en un clic.</p>
       <div class="hero__actions">
         <a class="btn btn--creme" href="abonnement.html">Composer mon abonnement<svg class="ico ico--fl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -83,7 +83,7 @@
 <div class="reperes">
   <ul class="conteneur">
     <li><span data-ico="flamme"></span><p><strong>Torréfié le lundi</strong><span>Uniquement ce qui est commandé</span></p></li>
-    <li><span data-ico="colis"></span><p><strong>Expédié le mardi</strong><span>Chez vous sous 48 h</span></p></li>
+    <li><span data-ico="colis"></span><p><strong>Expédié le mardi</strong><span>Chez vous sous 48&nbsp;h</span></p></li>
     <li><span data-ico="tasse"></span><p><strong>Moulu pour votre cafetière</strong><span>Ou en grains, au choix</span></p></li>
     <li><span data-ico="arret"></span><p><strong>Arrêt en un clic</strong><span>Sans formulaire, sans appel</span></p></li>
   </ul>
@@ -162,20 +162,25 @@
   </div>
 </section>
 
-<section class="section sur-rouge" aria-labelledby="semaine-t">
+<section class="section sur-rouge semaine-sec" id="semaine" aria-labelledby="semaine-t">
+  <div class="semaine__colle">
   <div class="conteneur">
+    <div class="semaine__haut">
     <div class="sec-tete rev">
       <p class="sur sur--clair">Le calendrier de la semaine</p>
       <h2 class="t2" id="semaine-t">Une seule torréfaction par semaine. <em>C’est la règle.</em></h2>
       <p class="chapo">Nous ne gardons pas de café torréfié d’avance. Chaque dimanche à minuit, nous comptons les sachets commandés. Le lundi, nous torréfions exactement cela.</p>
     </div>
+    <div class="banc" data-banc aria-hidden="true"></div>
+    </div>
     <ol class="semaine rev">
       <li><p class="mono" data-date="cloture">dimanche</p><h3>Clôture</h3><p>À minuit, les commandes de la semaine sont arrêtées.</p></li>
       <li class="fort"><p class="mono" data-date="torref">lundi</p><h3>Torréfaction</h3><p>Café par café, par petites tournées. Le lot porte le numéro de la semaine.</p></li>
       <li><p class="mono" data-date="envoi">mardi</p><h3>Expédition</h3><p>Une nuit de repos, la mouture à la demande, puis la mise en sachet.</p></li>
-      <li><p class="mono" data-date="livraison">jeudi</p><h3>Chez vous</h3><p>En point relais ou à domicile, sous 48 h.</p></li>
+      <li><p class="mono" data-date="livraison">jeudi</p><h3>Chez vous</h3><p>En point relais ou à domicile, sous 48&nbsp;h.</p></li>
       <li><p class="mono">Dès le <span data-date="repos" data-format="moyenne">lundi suivant</span></p><h3>Au meilleur</h3><p>Une semaine après le feu, le café s’ouvre. Il reste superbe quatre semaines.</p></li>
     </ol>
+  </div>
   </div>
 </section>
 

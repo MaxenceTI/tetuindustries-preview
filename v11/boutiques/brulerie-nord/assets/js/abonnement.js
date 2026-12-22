@@ -102,10 +102,11 @@
     h += '<button type="button" class="btn btn--plein btn--large" data-ajouter>Ajouter au panier' + BN.ico('fleche', 'ico--fl') + '</button>';
     h += '<p class="ticket__note">Sans engagement. Vous décalez, sautez un envoi ou arrêtez en un clic depuis votre espace.</p>';
     ticket.innerHTML = h;
+    ticket.classList.toggle('est-maj', !!anime);
 
     /* barre collante (petits écrans) */
     if (barre) {
-      barre.innerHTML = '<a href="#recap" aria-label="Voir le récapitulatif : ' + esc(nom) + ', ' + t.nom + ', toutes les ' + etat.rythme + ' semaines, ' + BN.euro(pa).replace(' ', ' ') + ' par envoi">' +
+      barre.innerHTML = '<a href="#recap" aria-label="Voir le récapitulatif : ' + esc(nom) + ', ' + t.nom + ', toutes les ' + etat.rythme + ' semaines, ' + BN.euro(pa) + ' par envoi">' +
         '<span class="compo-barre__h">' + esc(c.nomLong ? 'Sélection' : c.nom) + ' · ' + t.nom + ' · ' + etat.rythme + ' sem.</span>' +
         '<span class="compo-barre__p' + (anime ? ' bouge' : '') + '">' + BN.euro(pa) + ' <small>par envoi</small></span>' +
         '<span class="compo-barre__s">' + BN.euro(pt) + ' la tasse, ' + BN.euro(eco) + ' de moins</span></a>' +

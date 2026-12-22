@@ -12,7 +12,7 @@
     {
       id: 'pave', n: '01', nom: 'Pavé', type: 'Assemblage maison',
       pays: 'Brésil et Guatemala', region: 'Cerrado Mineiro et Huehuetenango',
-      altitude: '1 100 à 1 600 m', procede: 'Nature et lavé', variete: 'Bourbon jaune, Caturra',
+      altitude: '1\u00a0100 à 1\u00a0600\u00a0m', procede: 'Nature et lavé', variete: 'Bourbon jaune, Caturra',
       etiquette: 'Assemblage expresso',
       torref: 4, torrefNom: 'Poussée, pensée pour l’expresso',
       notes: ['cacao amer', 'noisette grillée', 'caramel brun'],
@@ -25,7 +25,7 @@
     {
       id: 'beffroi', n: '02', nom: 'Beffroi', type: 'Origine unique',
       pays: 'Éthiopie', region: 'Guji',
-      altitude: '1 950 à 2 200 m', procede: 'Lavé', variete: 'Variétés anciennes d’Éthiopie',
+      altitude: '1\u00a0950 à 2\u00a0200\u00a0m', procede: 'Lavé', variete: 'Variétés anciennes d’Éthiopie',
       etiquette: 'Éthiopie · lavé',
       torref: 2, torrefNom: 'Claire, pensée pour le filtre',
       notes: ['bergamote', 'jasmin', 'pêche blanche'],
@@ -38,7 +38,7 @@
     {
       id: 'estaminet', n: '03', nom: 'Estaminet', type: 'Origine unique',
       pays: 'Colombie', region: 'Huila',
-      altitude: '1 700 m', procede: 'Lavé', variete: 'Caturra, Castillo',
+      altitude: '1\u00a0700\u00a0m', procede: 'Lavé', variete: 'Caturra, Castillo',
       etiquette: 'Colombie · lavé',
       torref: 3, torrefNom: 'Médiane, à l’aise partout',
       notes: ['caramel', 'pomme cuite', 'amande'],
@@ -51,7 +51,7 @@
     {
       id: 'canal', n: '04', nom: 'Canal', type: 'Origine unique',
       pays: 'Kenya', region: 'Nyeri',
-      altitude: '1 800 m', procede: 'Lavé', variete: 'SL28, SL34',
+      altitude: '1\u00a0800\u00a0m', procede: 'Lavé', variete: 'SL28, SL34',
       etiquette: 'Kenya · lavé',
       torref: 2, torrefNom: 'Claire, pensée pour le filtre',
       notes: ['cassis', 'pamplemousse', 'thé noir'],
@@ -64,7 +64,7 @@
     {
       id: 'braderie', n: '05', nom: 'Braderie', type: 'Origine unique',
       pays: 'Brésil', region: 'Sul de Minas',
-      altitude: '1 100 m', procede: 'Nature', variete: 'Bourbon jaune',
+      altitude: '1\u00a0100\u00a0m', procede: 'Nature', variete: 'Bourbon jaune',
       etiquette: 'Brésil · nature',
       torref: 3, torrefNom: 'Médiane, à l’aise partout',
       notes: ['chocolat au lait', 'noisette', 'biscuit'],
@@ -77,7 +77,7 @@
     {
       id: 'ducasse', n: '06', nom: 'Ducasse', type: 'Origine unique',
       pays: 'Éthiopie', region: 'Sidama',
-      altitude: '2 000 m', procede: 'Nature', variete: 'Variétés anciennes d’Éthiopie',
+      altitude: '2\u00a0000\u00a0m', procede: 'Nature', variete: 'Variétés anciennes d’Éthiopie',
       etiquette: 'Éthiopie · nature',
       torref: 2, torrefNom: 'Claire, pensée pour le filtre',
       notes: ['fraise', 'myrtille', 'cacao'],
@@ -90,7 +90,7 @@
     {
       id: 'carillon', n: '07', nom: 'Carillon', type: 'Origine unique',
       pays: 'Guatemala', region: 'Huehuetenango',
-      altitude: '1 650 m', procede: 'Lavé', variete: 'Bourbon, Caturra',
+      altitude: '1\u00a0650\u00a0m', procede: 'Lavé', variete: 'Bourbon, Caturra',
       etiquette: 'Guatemala · lavé',
       torref: 3, torrefNom: 'Médiane, à l’aise partout',
       notes: ['chocolat noir', 'orange confite', 'praliné'],
@@ -103,7 +103,7 @@
     {
       id: 'dimanche', n: '08', nom: 'Dimanche', type: 'Décaféiné',
       pays: 'Colombie', region: 'Cauca',
-      altitude: '1 750 m', procede: 'Lavé, décaféiné à la canne à sucre', variete: 'Castillo, Colombia',
+      altitude: '1\u00a0750\u00a0m', procede: 'Lavé, décaféiné à la canne à sucre', variete: 'Castillo, Colombia',
       etiquette: 'Colombie · décaféiné',
       torref: 3, torrefNom: 'Médiane, à l’aise partout',
       notes: ['sucre roux', 'fruits secs', 'cacao doux'],

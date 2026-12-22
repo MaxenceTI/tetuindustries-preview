@@ -41,7 +41,7 @@
         '<fieldset class="option"><legend>Le format</legend><div class="option__liste option__liste--3">' +
           [120, 220, 400].map(function (t) {
             var f = CS.formats[t];
-            return '<label class="tuile"><input type="radio" name="taille" value="' + t + '"' + (t === etat.taille ? ' checked' : '') + '><span class="tuile__face"><strong>' + t + ' g</strong><small>' + f.heures + ' heures' + (f.meches === 2 ? ', deux mèches' : '') + '</small><b data-f-prix="' + t + '"></b></span></label>';
+            return '<label class="tuile"><input type="radio" name="taille" value="' + t + '"' + (t === etat.taille ? ' checked' : '') + '><span class="tuile__face"><strong>' + t + ' g</strong><small>' + f.heures + '\u00a0heures' + (f.meches === 2 ? ', deux mèches' : '') + '</small><b data-f-prix="' + t + '"></b></span></label>';
           }).join('') + '</div></fieldset>' +
         '<fieldset class="option"><legend>Avec ou sans le pot</legend><div class="option__liste option__liste--2">' +
           '<label class="tuile"><input type="radio" name="type" value="pot"' + (etat.recharge ? '' : ' checked') + '><span class="tuile__face"><strong>Dans son pot de grès</strong><small>Émaillé, rechargeable à vie</small></span></label>' +
@@ -53,7 +53,7 @@
         '</div>' +
       '</form>' +
       '<a class="fiche__coffret" href="coffret.html?ajout=' + b.id + '">' + D.ic('cadeau') + '<span><strong>La glisser dans un coffret de trois</strong><small>Trois petits pots pour ' + euro(CS.coffret[120]) + ' au lieu de ' + euro(3 * CS.formats[120].prix) + '</small></span>' + D.ic('fleche') + '</a>' +
-      '<ul class="fiche__gages"><li>Expédiée sous 48 heures</li><li>Livraison offerte dès ' + euro(CS.FRANCO) + '</li><li>Carte manuscrite si c’est un cadeau</li></ul>' +
+      '<ul class="fiche__gages"><li>Expédiée sous 48\u00a0heures</li><li>Livraison offerte dès ' + euro(CS.FRANCO) + '</li><li>Carte manuscrite si c’est un cadeau</li></ul>' +
     '</div>';
 
   var zBougie = $('[data-f-bougie]'), form = $('[data-f-form]'), zAutre = $('[data-f-autre]'), vue = 'bougie';
@@ -70,7 +70,7 @@
     var f = CS.formats[etat.taille];
     return vue === 'formats' ? 'Les trois formats côte à côte, dessinés à la même échelle. Le vôtre est allumé.'
       : vue === 'atelier' ? 'Photo d’atelier\u00a0: la cire coulée dans le pot, autour de la mèche.'
-      : (etat.recharge ? 'La recharge, ' : f.nom + ', ') + etat.taille + ' g. ' + f.heures + ' heures de combustion.';
+      : (etat.recharge ? 'La recharge, ' : f.nom + ', ') + etat.taille + ' g. ' + f.heures + '\u00a0heures de combustion.';
   }
   $$('[data-f-vue]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -132,7 +132,7 @@
       '<div><dt>Où la poser</dt><dd><span>' + b.pieces.map(function (p, i) { var nom = CS.pieces[p].nom; return i ? nom.charAt(0).toLowerCase() + nom.slice(1) : nom; }).join(', ') + '.</span></dd></div>' +
       '<div><dt>Durée de combustion</dt><dd><ul class="durees">' + [120, 220, 400].map(function (t) {
         var f = CS.formats[t];
-        return '<li><span>' + t + ' g</span><i><b style="width:' + Math.round(f.heures / 70 * 100) + '%"></b></i><strong>' + f.heures + ' h</strong></li>';
+        return '<li><span>' + t + ' g</span><i><b style="width:' + Math.round(f.heures / 70 * 100) + '%"></b></i><strong>' + f.heures + '\u00a0h</strong></li>';
       }).join('') + '</ul></dd></div>' +
     '</dl>';
 

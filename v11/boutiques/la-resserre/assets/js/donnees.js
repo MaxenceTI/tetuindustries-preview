@@ -112,7 +112,7 @@ window.LR = (function () {
       dim: { l: 42, p: 32, h: 34 }, poids: 11,
       accroche: 'Douze assiettes plates, huit creuses, un plat long, une soupière à couvercle.',
       provenance: 'Succession, Cenon',
-      histoire: 'Un service de semaine, pas un service du dimanche : il a servi tous les jours, et c’est pour cela qu’il est dépareillé de deux assiettes.',
+      histoire: 'Un service de semaine, pas un service du dimanche : il a servi tous les jours, et c’est pour cela qu’il n’est plus complet.',
       histoire2: 'Tout a été lavé à la main, pièce par pièce. Nous avons écarté trois assiettes fêlées, elles ne sont pas dans le lot.',
       repare: ['Lavé et vérifié pièce par pièce', 'Trois assiettes fêlées retirées du lot', 'Emballage papier et calage mousse pour l’envoi'],
       defauts: [
@@ -270,14 +270,31 @@ window.LR = (function () {
   function budget(l) { for (var i = 0; i < BUDGETS.length; i++) if (l.prix >= BUDGETS[i].min && l.prix <= BUDGETS[i].max) return BUDGETS[i].id; return 'b4'; }
   function liste(mots) { return mots.length < 2 ? mots.join('') : mots.slice(0, -1).join(', ') + ' et ' + mots[mots.length - 1]; }
 
-  /* ---------- Les jeudis ---------- */
+  /* ---------- Les jours fériés (Pâques par le calcul de Meeus) ---------- */
+  function paques(an) {
+    var a = an % 19, b = Math.floor(an / 100), c = an % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+      g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+      l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mois = Math.floor((h + l - 7 * m + 114) / 31);
+    return new Date(an, mois - 1, ((h + l - 7 * m + 114) % 31) + 1);
+  }
+  var FIXES = ['0-1', '4-1', '4-8', '6-14', '7-15', '10-1', '10-11', '11-25'];
+  function ferie(x) {
+    if (FIXES.indexOf(x.getMonth() + '-' + x.getDate()) >= 0) return true;
+    var p = paques(x.getFullYear()), j = Math.round((new Date(x.getFullYear(), x.getMonth(), x.getDate()) - p) / 864e5);
+    return j === 1 || j === 39 || j === 50;
+  }
+
+  /* ---------- Les jeudis ----------
+     Le jeudi de déballage le plus récent (aujourd'hui si l'on est jeudi) ou le prochain.
+     Pas de déballage les soirs de réveillon (24 et 31 décembre) ni un jeudi férié (l'Ascension
+     tombe toujours un jeudi) : on passe au jeudi d'après, ou d'avant. */
   function jeudi(suivant) {
     var d = new Date(), j = d.getDay(), ecart;
+    d.setHours(12, 0, 0, 0);
     if (suivant) { ecart = (4 - j + 7) % 7; if (ecart === 0) ecart = 7; }
-    else { ecart = -((j - 4 + 7) % 7); if (ecart === 0) ecart = -7; }
+    else ecart = -((j - 4 + 7) % 7);
     d.setDate(d.getDate() + ecart);
-    // pas de déballage les soirs de réveillon (24 et 31 décembre) : on passe au jeudi d'après, ou d'avant
-    while (d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 31)) d.setDate(d.getDate() + (suivant ? 7 : -7));
+    while ((d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 31)) || ferie(d)) d.setDate(d.getDate() + (suivant ? 7 : -7));
     return d;
   }
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -290,6 +307,6 @@ window.LR = (function () {
   return {
     RESERVE: RESERVE, PIECES: PIECES, EPOQUES: EPOQUES, BUDGETS: BUDGETS, ETATS: ETATS, PORTS: PORTS, LOTS: LOTS,
     lot: lot, de: de, euros: euros, cm: cm, numero: numero, volume: volume, port: port, budget: budget, liste: liste,
-    jeudi: jeudi, dateCourte: dateCourte, dateLongue: dateLongue, arrivees: arrivees
+    jeudi: jeudi, ferie: ferie, dateCourte: dateCourte, dateLongue: dateLongue, arrivees: arrivees
   };
 })();

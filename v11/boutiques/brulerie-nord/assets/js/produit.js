@@ -46,7 +46,7 @@
   var vue = 'sachet', vuesZ = document.createElement('div');
   vuesZ.className = 'vues'; vuesZ.setAttribute('role', 'group'); vuesZ.setAttribute('aria-label', 'Vues du sachet');
   cadre.insertAdjacentElement('afterend', vuesZ);
-  var VUES = [['sachet', 'Le sachet', 'Dessin du sachet choisi.'], ['etiquette', 'L’étiquette', 'Vue de détail\u00a0: l’étiquette et la pastille de torréfaction, agrandies.'], ['formats', 'Les formats', 'Les trois formats dessinés côte à côte\u00a0: 250\u00a0g, 500\u00a0g, 1\u00a0kg.'], ['situation', 'En situation', 'Mise en situation\u00a0: le dessin du sachet posé sur une photo de sacs de café vert.']];
+  var VUES = [['sachet', 'Le sachet', 'Le sachet choisi, avec sa pastille datée.'], ['etiquette', 'L’étiquette', 'Vue de détail\u00a0: l’étiquette et la pastille de torréfaction, agrandies.'], ['formats', 'Les formats', 'Les trois formats côte à côte\u00a0: 250\u00a0g, 500\u00a0g, 1\u00a0kg.'], ['situation', 'En situation', 'En situation\u00a0: le sachet posé sur les sacs de café vert.']];
   function dessinerSachet() {
     cadre.setAttribute('data-g', etat.taille);
     cadre.setAttribute('data-vue', vue);
@@ -159,8 +159,8 @@
     h += '<div class="profil__col"><h3>Fraîcheur, pour une commande aujourd’hui</h3><ol class="frise">';
     h += '<li class="fort"><span class="mono">' + BN.dateLongue(torref) + '</span><strong>Torréfaction</strong><span>Lot <span class="nb">' + BN.lot(cafe, torref) + '</span>, inscrit sur l’étiquette.</span></li>';
     h += '<li><span class="mono">' + BN.dateLongue(BN.plus(torref, 1)) + '</span><strong>Expédition</strong><span>Mouture à la demande, mise en sachet, départ.</span></li>';
-    h += '<li><span class="mono">' + BN.dateLongue(BN.plus(torref, 3)) + '</span><strong>Chez vous</strong><span>Sous 48 h, en point relais ou à domicile.</span></li>';
-    h += '<li><span class="mono">Du ' + BN.dateMoyenne(BN.plus(torref, 7)) + ' au ' + BN.dateMoyenne(BN.plus(torref, 35)) + '</span><strong>Au meilleur</strong><span>Après une semaine de repos, et pendant un bon mois.</span></li>';
+    h += '<li><span class="mono">' + BN.dateLongue(BN.plus(torref, 3)) + '</span><strong>Chez vous</strong><span>Sous 48\u00a0h, en point relais ou à domicile.</span></li>';
+    h += '<li><span class="mono">Du ' + BN.dateMoyenne(BN.plus(torref, 7)) + ' au ' + BN.dateMoyenne(BN.plus(torref, 35)) + '</span><strong>Au meilleur</strong><span>Après une semaine de repos, et pendant quatre semaines.</span></li>';
     h += '</ol></div>';
     $('[data-profil]').innerHTML = h;
   }

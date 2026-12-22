@@ -98,10 +98,190 @@
         var l = LR.lot(el.getAttribute('data-carte')), e = LR.etat(l);
         el.className = 'carte est-vu' + (e === 'vendue' ? ' carte--partie' : e === 'autre' ? ' carte--retenue' : '');
         var z = LR.$('.carte__etat', el);
-        if (z) z.innerHTML = LR.pastille(e, true);
+        var neuve = LR.pastille(e, true);
+        if (z && z.innerHTML !== neuve) { z.innerHTML = neuve; if (z.firstChild) z.firstChild.classList.add('est-neuve'); }
       });
     });
     peindre();
     LR.observer(document);
+  });
+})();
+
+/* ---------- La pièce réservée : la scène de la réservation ----------
+   Un vrai lot de l'inventaire (le buffet 108, ses cotes, son prix), la vraie durée de réservation
+   et la vraie prolongation (LR.RESERVE). Deux écrans côte à côte : le vôtre, et celui d'un autre
+   visiteur, qui voit la pièce se retirer de la vente à la seconde où vous la retenez.
+   Sur grand écran, la scène suit le défilement ; ailleurs elle se joue une fois, à son arrivée.
+   Si le script ne tourne pas, les trois étapes restent lisibles telles quelles. */
+(function () {
+  'use strict';
+  var LR = window.LR;
+  if (!LR) return;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var zone = LR.$('[data-resa]'), sec = LR.$('.resa-sec');
+    var l = LR.lot('buffet-compas');
+    if (!zone || !sec || !l) return;
+    var MINU = LR.RESERVE.minutes, PROL = LR.RESERVE.prolonge;
+    var photo = LR.visuel(l, { titre: l.nom, sizes: '(max-width: 1023px) 50vw, 22vw' });
+
+    zone.setAttribute('aria-hidden', 'true');
+    zone.innerHTML =
+      '<div class="resa__plateau">'
+      + '<div class="resa__ecran resa__ecran--vous">'
+      +   '<p class="resa__qui etq">Votre écran</p>'
+      +   '<div class="resa__fiche feuille">'
+      +     '<span class="etiquette feuille__num">Lot <b>' + l.lot + '</b></span>'
+      +     '<div class="resa__vis">' + photo + '</div>'
+      +     '<div class="resa__metre"><span class="resa__ruban"></span><span class="resa__cote">' + l.dim.l + ' cm</span></div>'
+      +   '</div>'
+      +   '<div class="resa__bas">'
+      +     '<p class="resa__nom">' + l.nom + '</p>'
+      +     '<div class="resa__etats">'
+      +       '<span class="pastille" data-e="0">En vente</span>'
+      +       '<span class="pastille pastille--mienne" data-e="1">Réservée pour vous</span>'
+      +       '<span class="pastille" data-e="2">Repartie en vente</span>'
+      +     '</div>'
+      +     '<p class="resa__compte"><span class="resa__dit">Réservée pour vous encore</span> <b class="resa__reste"></b></p>'
+      +     '<span class="jauge resa__jauge"><span></span></span>'
+      +     '<div class="resa__boutons">'
+      +       '<span class="resa__btn resa__btn--res">Réserver ' + MINU + ' minutes</span>'
+      +       '<span class="resa__btn resa__btn--pro">Prolonger de ' + PROL + ' minutes</span>'
+      +       '<span class="resa__btn resa__btn--deja">Déjà prolongée une fois</span>'
+      +       '<span class="resa__btn resa__btn--re">La réserver à nouveau</span>'
+      +     '</div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="resa__fil"><i></i><i></i></div>'
+      + '<div class="resa__ecran resa__ecran--autre">'
+      +   '<p class="resa__qui etq">Chez un autre visiteur</p>'
+      +   '<div class="resa__mini feuille"><span class="etiquette feuille__num">Lot <b>' + l.lot + '</b></span><div class="resa__vis">' + photo + '</div></div>'
+      +   '<p class="resa__nom">' + l.nom + ', ' + LR.euros(l.prix) + '</p>'
+      +   '<div class="resa__etats">'
+      +     '<span class="pastille" data-e="0">En vente</span>'
+      +     '<span class="pastille pastille--retenue" data-e="1">Retenue par un autre visiteur</span>'
+      +     '<span class="pastille" data-e="2">En vente</span>'
+      +   '</div>'
+      + '</div>'
+      + '</div>';
+
+    var sc = zone.querySelector('.resa__plateau');
+    var reste = zone.querySelector('.resa__reste'), dit = zone.querySelector('.resa__dit');
+    var tReste = document.createTextNode(''), tDit = dit.firstChild;
+    reste.appendChild(tReste);
+    var jauge = zone.querySelector('.resa__jauge'), jb = jauge.firstChild;
+    var ruban = zone.querySelector('.resa__ruban'), fil = zone.querySelectorAll('.resa__fil i');
+    var pas = LR.$$('.resa .pas li');
+
+    function compte(s) {
+      s = Math.max(0, Math.round(s));
+      var m = Math.floor(s / 60), r = s % 60;
+      return m ? m + ' min ' + (r < 10 ? '0' : '') + r : r + ' s';
+    }
+    function lisse(a, b, x) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+
+    var dernier = '';
+    /* k : l'étape (0 retenue, 1 les vingt minutes, 2 retour en vente), q : où l'on en est dans l'étape. */
+    function poser(k, q) {
+      var etat, s, total = MINU * 60, bouton, f1 = 0, f2 = 0, presse = false, metre = 0;
+      if (k === 0) {
+        etat = q < 0.45 ? 0 : 1; s = total;
+        bouton = etat === 0 ? 'res' : 'pro'; presse = q > 0.3 && q < 0.45;
+        f1 = lisse(0.45, 0.75, q);
+      } else if (k === 1) {
+        etat = 1;
+        metre = lisse(0.04, 0.36, q);
+        if (q < 0.46) { s = total - lisse(0, 0.46, q) * 14 * 60; bouton = 'pro'; presse = q > 0.38; }
+        else { total = (MINU + PROL) * 60; s = 6 * 60 + PROL * 60 - lisse(0.52, 1, q) * (16 * 60 - 30); bouton = 'deja'; }
+        f1 = 1 - lisse(0, 0.15, q);
+      } else {
+        total = (MINU + PROL) * 60;
+        etat = q < 0.36 ? 1 : 2; s = 30 * (1 - lisse(0, 0.3, q));
+        bouton = etat === 2 ? 're' : 'deja';
+        metre = 1 - lisse(0.36, 0.6, q);
+        f2 = lisse(0.36, 0.66, q);
+      }
+      var cle = etat + bouton + (presse ? 'p' : '') + (total > MINU * 60 ? 'l' : '');
+      if (cle !== dernier) {
+        sc.setAttribute('data-etat', etat);
+        sc.setAttribute('data-bouton', bouton);
+        sc.classList.toggle('est-presse', presse);
+        sc.classList.toggle('est-prolongee', total > MINU * 60);
+        dernier = cle;
+      }
+      var txt = etat === 2 ? '' : compte(s);
+      if (tReste.nodeValue !== txt) tReste.nodeValue = txt;
+      var d = etat === 2 ? 'Le temps est écoulé.' : 'Réservée pour vous encore';
+      if (tDit.nodeValue !== d) tDit.nodeValue = d;
+      jb.style.transform = 'scaleX(' + (etat === 2 ? 0 : s / total).toFixed(4) + ')';
+      jauge.classList.toggle('jauge--fin', etat !== 2 && s < 5 * 60);
+      ruban.style.transform = 'scaleX(' + metre.toFixed(4) + ')';
+      sc.classList.toggle('est-mesure', metre > 0.97);
+      fil[0].style.transform = 'scaleX(' + f1.toFixed(4) + ')';
+      fil[0].style.opacity = f1 > 0 && f1 < 1 ? 1 : f1 >= 1 && k === 0 ? 1 : 0;
+      fil[1].style.transform = 'scaleX(' + f2.toFixed(4) + ')';
+      fil[1].style.opacity = f2 > 0 && f2 < 1 ? 1 : 0;
+      pas.forEach(function (li, i) { li.classList.toggle('est-actif', i === k); li.classList.toggle('est-fait', i < k); });
+    }
+
+    var mq = window.matchMedia('(min-width: 1024px) and (min-height: 800px) and (hover: hover) and (pointer: fine)');
+    var enScene = false, prevu = 0, lecture = 0;
+
+    function progres() {
+      prevu = 0;
+      var r = sec.getBoundingClientRect(), haut = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--entete-h')) || 72;
+      var course = sec.offsetHeight - (window.innerHeight - haut);
+      var p = course > 0 ? Math.min(1, Math.max(0, (haut - r.top) / course)) : 0;
+      var x = Math.min(3, p * 3.4), k = Math.min(2, Math.floor(x));
+      poser(k, Math.min(1, x - k));
+    }
+    function auDefilement() { if (!prevu) prevu = requestAnimationFrame(progres); }
+
+    function jouer() {
+      var PAS = 2600, t0 = 0;
+      sec.classList.add('est-joue');
+      function image(t) {
+        if (!t0) t0 = t;
+        var x = Math.min(3, (t - t0) / PAS), k = Math.min(2, Math.floor(x));
+        poser(k, Math.min(1, x - k));
+        if (x < 3) lecture = requestAnimationFrame(image); else lecture = 0;
+      }
+      lecture = requestAnimationFrame(image);
+    }
+
+    function regler() {
+      var veut = mq.matches && !LR.calme;
+      if (veut === enScene) return;
+      enScene = veut;
+      sec.classList.toggle('est-scene', veut);
+      if (veut) {
+        if (lecture) { cancelAnimationFrame(lecture); lecture = 0; }
+        window.addEventListener('scroll', auDefilement, { passive: true });
+        window.addEventListener('resize', auDefilement);
+        progres();
+      } else {
+        window.removeEventListener('scroll', auDefilement);
+        window.removeEventListener('resize', auDefilement);
+        poser(2, 1);
+      }
+    }
+
+    if (LR.calme) {
+      /* Mouvement réduit : une seule image, la plus parlante, la pièce retenue et mesurée. */
+      sec.classList.add('est-fixe');
+      poser(1, 0.4);
+      return;
+    }
+    poser(0, 0);
+    regler();
+    if (mq.addEventListener) mq.addEventListener('change', regler); else if (mq.addListener) mq.addListener(regler);
+    if (!enScene) {
+      if ('IntersectionObserver' in window) {
+        var vu = new IntersectionObserver(function (en) {
+          if (en[0].isIntersecting && !enScene) { vu.disconnect(); jouer(); }
+        }, { threshold: 0.45 });
+        vu.observe(zone);
+      } else poser(2, 1);
+    }
   });
 })();

@@ -156,7 +156,7 @@
         compte.textContent = c.message.length + ' / ' + CS.MESSAGE_MAX;
         compte.classList.toggle('est-plein', c.message.length >= CS.MESSAGE_MAX - 20);
         var long = CS.dateLongue(c.date);
-        dateAide.textContent = long ? 'Livré le ' + long + ', expédié deux jours avant.' : 'Au plus tôt le ' + CS.dateLongue(DATE_MIN) + '. Sans date, nous expédions sous 48 heures.';
+        dateAide.textContent = long ? 'Livré le ' + long + ', expédié le ' + CS.dateLongue(CS.expedition(c.date)) + '.' : 'Au plus tôt le ' + CS.dateLongue(DATE_MIN) + '. Sans date, nous expédions sous 48\u00a0heures.';
         $$('[data-c-v-pour]', racine).forEach(function (el) { el.textContent = c.pour.trim() ? 'Pour ' + c.pour.trim() + ',' : ''; });
         $$('[data-c-v-message]', racine).forEach(function (el) {
           var m = c.message.trim();
@@ -224,7 +224,7 @@
       var b = CS.parId[l.id];
       titre = b.nom; lien = 'produit.html?bougie=' + b.id;
       vignette = D.bougie(b, { taille: l.taille, cadre: 'pot', detail: false, recharge: l.recharge });
-      sous = '<p class="ligne__detail">' + (l.recharge ? 'Recharge de ' + l.taille + ' g, sans le pot' : 'Pot en grès garni, ' + l.taille + ' g') + '. ' + CS.formats[l.taille].heures + ' heures.</p>';
+      sous = '<p class="ligne__detail">' + (l.recharge ? 'Recharge de ' + l.taille + ' g, sans le pot' : 'Pot en grès garni, ' + l.taille + ' g') + '. ' + CS.formats[l.taille].heures + '\u00a0heures.</p>';
     }
     return '<li class="ligne' + (l.type === 'coffret' ? ' ligne--coffret' : '') + (cle(l) === neuf ? ' est-neuf' : '') + '">' +
       '<div class="ligne__vignette">' + vignette + '</div>' +
@@ -247,7 +247,7 @@
       zCadeau.hidden = true;
       zLignes.innerHTML = '<div class="tiroir__fin"><div class="tiroir__fin-bougie">' + D.bougie(CS.bougies[6], { taille: 220, allumee: true, cadre: 'serre', detail: false }) + '</div>' +
         '<p class="cote">C’est confirmé</p><h3>Merci, votre commande est enregistrée.</h3>' +
-        '<p>Vous recevez le récapitulatif par courriel. Les bougies partent de l’atelier sous 48 heures.</p>' +
+        '<p>Vous recevez le récapitulatif par courriel. Les bougies partent de l’atelier sous 48\u00a0heures.</p>' +
         '<p class="cote">Le paiement n’est pas ouvert sur cette boutique&nbsp;: rien n’est débité, rien n’est expédié.</p>' +
         '<div class="tiroir__fin-liens"><button type="button" class="btn btn--trait" data-retour-panier>Revenir au panier</button><a class="btn btn--plein" href="../../index.html">Découvrir le studio' + D.ic('fleche') + '</a></div></div>';
       zPied.innerHTML = ''; zPied.hidden = true;
@@ -386,6 +386,8 @@
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       cibles.forEach(function (el) { el.classList.add('est-vu'); }); return;
     }
+    /* les blocs ne se cachent qu'une fois l'observateur en marche : sans lui, tout reste lisible */
+    document.documentElement.classList.add('io');
     var io = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('est-vu'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
@@ -420,4 +422,42 @@
   dessinerPanier();
   CS.observer(document);
   if (/[?&]panier=1\b/.test(location.search)) ouvrir();
+})();
+
+/* ---------- Typographie française, y compris dans ce que les scripts écrivent ----------
+   Espace insécable avant : ; ! ? », après «, dans 1 000, entre un nombre et son unité. */
+(function () {
+  'use strict';
+  function typoTxt(s) {
+    return s
+      .replace(/([^\s  (]) ([;:!?»])/g, '$1 $2')
+      .replace(/« /g, '« ')
+      .replace(/(\d) (\d{3})(?!\d)/g, '$1 $2')
+      .replace(/(\d) (h|min|€|g|kg|cm|mm|m|km|heures|jours|semaines|ans|%)(?![\wÀ-ÿ])/g, '$1 $2')
+      .replace(/(\d h) (\d)/g, '$1 $2');
+  }
+  function typo(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode && n.parentNode.nodeName;
+      if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') continue;
+      var t = typoTxt(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t;
+    }
+    if (racine.querySelectorAll) Array.prototype.forEach.call(racine.querySelectorAll('[alt],[aria-label],[title]'), function (el) {
+      ['alt', 'aria-label', 'title'].forEach(function (at) { var v = el.getAttribute(at); if (v) { var t = typoTxt(v); if (t !== v) el.setAttribute(at, t); } });
+    });
+  }
+  function lancer() {
+    typo(document.body);
+    if (!('MutationObserver' in window)) return;
+    var aRevoir = [], prevu = 0;
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { for (var i = 0; i < m.addedNodes.length; i++) aRevoir.push(m.addedNodes[i]); });
+      if (!prevu) prevu = requestAnimationFrame(function () {
+        prevu = 0;
+        aRevoir.splice(0).forEach(function (x) { if (!x.isConnected) return; if (x.nodeType === 3) { var t = typoTxt(x.nodeValue); if (t !== x.nodeValue) x.nodeValue = t; } else if (x.nodeType === 1) typo(x); });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer); else lancer();
 })();

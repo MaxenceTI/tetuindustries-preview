@@ -127,8 +127,8 @@ em { font-style: normal; color: var(--vert); }
 .menu-btn[aria-expanded="true"] span:last-child { top: 22px; transform: rotate(-45deg); }
 
 /* Apparitions */
-.js [data-apparait] { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
-.js [data-apparait].est-vu { opacity: 1; transform: none; }
+.io [data-apparait] { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.io [data-apparait].est-vu { opacity: 1; transform: none; }
 
 /* En-têtes de section */
 .tete { display: grid; gap: 14px; justify-items: start; max-width: 780px; margin-bottom: clamp(30px, 4vw, 56px); }
@@ -547,7 +547,7 @@ h1.est-barre { text-decoration: line-through; text-decoration-thickness: 3px; co
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js [data-apparait] { opacity: 1; transform: none; }
+  .io [data-apparait] { opacity: 1; transform: none; }
 }
 
 /* ====== Jusqu'a 320 px ====== */
@@ -567,7 +567,7 @@ h1.est-barre { text-decoration: line-through; text-decoration-thickness: 3px; co
 }
 
 /* ====== Le focus fait paraitre ====== */
-.js [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.io [data-apparait]:focus-within{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
 
 /* La photo de la piece. Elle remplace le dessin : meme place, meme respiration. */
 .piece-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
@@ -595,3 +595,127 @@ h1.est-barre { text-decoration: line-through; text-decoration-thickness: 3px; co
 .vues__ico--photo { background: var(--gris) 50% 50% / cover no-repeat; }
 .vues__ico--zoom { background-size: 220%; background-position: 50% 58%; }
 @media (prefers-reduced-motion: reduce) { .piece-photo, .carte:hover .carte__visuel .piece-photo { transition: none; transform: none; } }
+
+/* ====================== OUVERTURE DU HERO ======================
+   Les mots du titre montent un à un, « qu’une fois » arrive en dernier et se souligne,
+   puis les feuilles d'inventaire se posent sur le mur l'une après l'autre.
+   Uniquement transform et opacity ; « backwards » rend la main au style normal à la fin. */
+.hero__mot { display: inline-block; }
+.js .hero h1 .hero__mot { animation: lr-mot .8s var(--ease) backwards; }
+.js .hero h1 .hero__mot:nth-child(2) { animation-delay: .08s; }
+.js .hero h1 .hero__mot:nth-child(3) { animation-delay: .16s; }
+.js .hero h1 em.hero__mot { animation-delay: .34s; animation-duration: .9s; }
+.hero h1 em.hero__mot { position: relative; }
+.hero h1 em.hero__mot::after { content: ""; position: absolute; left: 0; right: .35em; bottom: -.02em; height: .07em; background: var(--vert); transform-origin: left; opacity: .85; }
+.js .hero h1 em.hero__mot::after { animation: lr-trait .7s var(--ease) 1s backwards; }
+@keyframes lr-mot { from { opacity: 0; transform: translateY(.42em); } }
+@keyframes lr-trait { from { transform: scaleX(0); } }
+.js .hero__chapo, .js .hero__actions, .js .hero__chiffres > div { animation: lr-monte .7s var(--ease) backwards; }
+.js .hero__chapo { animation-delay: .5s; }
+.js .hero__actions { animation-delay: .62s; }
+.js .hero__chiffres > div { animation-delay: .78s; }
+.js .hero__chiffres > div:nth-child(2) { animation-delay: .86s; }
+.js .hero__chiffres > div:nth-child(3) { animation-delay: .94s; }
+@keyframes lr-monte { from { opacity: 0; transform: translateY(14px); } }
+/* Les feuilles se posent : un léger biais, puis à plat, comme une fiche qu'on épingle. */
+.js .hero__mur > * { animation: lr-feuille .75s var(--ease) backwards; transform-origin: 50% 0; }
+.js .hero__mur > .mur__grand { animation-delay: .2s; }
+.js .hero__mur > :nth-child(2) { animation-delay: .38s; }
+.js .hero__mur > :nth-child(3) { animation-delay: .5s; }
+.js .hero__mur > .hero__essai { animation-delay: .66s; }
+.js .mur__grand .etiquette--pose { animation-delay: .7s; }
+@keyframes lr-feuille { from { opacity: 0; transform: translateY(-16px) rotate(-1.4deg); } }
+
+/* ====================== MICRO-GESTES ====================== */
+/* Une réponse de FAQ se déplie en douceur. */
+.faq details[open] > p { animation: entre .45s var(--ease) backwards; }
+/* Une pastille qui change d'état sur une carte le montre. */
+.carte__etat .pastille.est-neuve { animation: lr-pastille .5s var(--ease) backwards; }
+@keyframes lr-pastille { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
+/* Le compteur « Retenues » saute quand une pièce y entre. */
+.panier-btn__n.est-saut { animation: lr-saut .45s var(--ease); }
+@keyframes lr-saut { 40% { transform: scale(1.22); } }
+
+/* ====================== LA PIÈCE RÉSERVÉE ====================== */
+.resa { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.resa .tete { margin-bottom: clamp(22px, 2.6vw, 34px); }
+.resa .pas { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.resa .pas li { padding-top: 14px; gap: 6px; border-top-width: 1px; border-top-color: var(--filet-2); transition: opacity .4s var(--ease); }
+.resa .pas li h3 { font-size: 1.12rem; transition: color .3s; }
+.resa .pas p { font-size: .93rem; max-width: 52ch; }
+.resa .pas li { position: relative; }
+.resa .pas li::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--vert); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.resa .pas li.est-actif::after, .resa .pas li.est-fait::after { transform: scaleX(1); }
+.resa .pas li.est-actif h3 { color: var(--vert); }
+.est-scene .resa .pas li:not(.est-actif), .est-joue .resa .pas li:not(.est-actif):not(.est-fait) { opacity: .5; }
+
+.resa__scene { min-width: 0; }
+.resa__plateau { display: grid; grid-template-columns: minmax(0, 1.3fr) 54px minmax(0, 1fr); align-items: center; }
+.resa__ecran { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.resa__qui { font-size: .64rem; }
+.resa__fiche, .resa__mini { overflow: hidden; }
+.resa__vis { aspect-ratio: 1 / 1; overflow: hidden; background: var(--gris); }
+.resa__vis .piece-photo { aspect-ratio: auto; height: 100%; object-fit: cover; object-position: 50% 62%; animation: none; }
+.resa__mini .resa__vis { aspect-ratio: 4 / 3; }
+.resa__mini .feuille__num { left: 8px; top: 8px; padding: 4px 8px 4px 6px; font-size: .6rem; }
+.resa__bas { display: grid; gap: 9px; padding: 14px 16px 16px; background: var(--feuille); border: 1px solid var(--filet-2); border-top: 0; }
+.resa__nom { font: 600 .98rem/1.25 var(--titre); letter-spacing: -.015em; }
+.resa__ecran--autre .resa__nom { font: 400 .8rem/1.35 var(--sans); color: var(--encre-2); }
+/* Les états s'empilent au même endroit, un seul se voit à la fois. */
+.resa__etats { display: grid; justify-items: start; }
+.resa__etats > * { grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity .35s var(--ease), transform .35s var(--ease); white-space: nowrap; }
+[data-etat="0"] .resa__etats > [data-e="0"], [data-etat="1"] .resa__etats > [data-e="1"], [data-etat="2"] .resa__etats > [data-e="2"] { opacity: 1; transform: none; }
+.resa__compte { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-height: 1.6em; font: 400 .8rem var(--mono); color: var(--encre-2); transition: opacity .3s; }
+.resa__compte b { font: 500 1.12rem var(--mono); color: var(--vert); font-variant-numeric: tabular-nums; }
+[data-etat="0"] .resa__compte { opacity: 0; }
+.resa__jauge span { width: 100%; transition: none; }
+[data-etat="0"] .resa__jauge { opacity: .35; }
+.resa__boutons { display: grid; }
+.resa__btn { grid-area: 1 / 1; display: grid; place-items: center; min-height: 44px; padding: 8px 12px; font: 500 .86rem/1.2 var(--sans); text-align: center; border: 1px solid var(--encre); opacity: 0; transform: translateY(6px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.resa__btn--res { background: var(--vert); border-color: var(--vert); color: #fff; }
+.resa__btn--pro, .resa__btn--re { background: transparent; }
+.resa__btn--deja { border-color: var(--filet-2); color: var(--gris-t); }
+[data-bouton="res"] .resa__btn--res, [data-bouton="pro"] .resa__btn--pro, [data-bouton="deja"] .resa__btn--deja, [data-bouton="re"] .resa__btn--re { opacity: 1; transform: none; }
+.est-presse .resa__btn { transform: scale(.96); }
+.est-presse[data-bouton="pro"] .resa__btn--pro { background: var(--encre); color: #fff; }
+/* Le mètre ruban : on mesure la largeur du buffet avant de dire oui. */
+.resa__metre { position: absolute; left: 6%; right: 6%; bottom: 14px; height: 30px; pointer-events: none; }
+.resa__ruban { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #E9C84A repeating-linear-gradient(90deg, rgba(21, 24, 26, .7) 0 1px, transparent 1px 10%) 0 0 / 100% 6px no-repeat; border: 1px solid rgba(21, 24, 26, .55); transform: scaleX(0); transform-origin: left; }
+.resa__cote { position: absolute; right: 0; bottom: 18px; padding: 3px 7px; background: var(--encre); color: #fff; font: 500 .72rem/1 var(--mono); letter-spacing: .04em; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s var(--ease); }
+.est-mesure .resa__cote { opacity: 1; transform: none; }
+/* Le fil entre les deux écrans : l'information passe à la seconde. */
+.resa__fil { position: relative; height: 2px; margin: 0 6px; background: repeating-linear-gradient(90deg, var(--filet-2) 0 4px, transparent 4px 8px); }
+.resa__fil i { position: absolute; inset: 0; background: var(--vert); transform: scaleX(0); transform-origin: left; opacity: 0; }
+.resa__fil i + i { transform-origin: left; }
+.resa__ecran--autre .resa__etats .pastille { font-size: .6rem; padding: 4px 8px; white-space: normal; }
+.resa__ecran--autre { align-self: center; }
+.resa__mini { transition: opacity .4s var(--ease); }
+[data-etat="1"] .resa__mini { opacity: .55; }
+
+/* Sur grand écran, la section se fige le temps de raconter les vingt minutes. */
+.resa-sec.est-scene { height: 250vh; padding-block: 0; }
+.est-scene .resa__colle { position: sticky; top: var(--entete-h); height: calc(100vh - var(--entete-h)); display: flex; align-items: center; }
+.est-scene .resa { width: 100%; }
+
+@media (max-width: 1023px) {
+  .resa { grid-template-columns: minmax(0, 1fr); }
+  .resa__txt { display: contents; }
+  .resa .tete { order: 0; margin-bottom: 0; }
+  .resa__scene { order: 1; max-width: 620px; width: 100%; }
+  .resa .pas { order: 2; }
+}
+@media (max-width: 640px) {
+  .resa__plateau { grid-template-columns: minmax(0, 1.25fr) 18px minmax(0, 1fr); }
+  .resa__fil { margin: 0 3px; }
+  .resa__bas { padding: 11px 11px 12px; gap: 8px; }
+  .resa__nom { font-size: .86rem; }
+  .resa__ecran--vous .resa__etats .pastille { font-size: .6rem; padding: 4px 8px; }
+  .resa__compte { font-size: .7rem; min-height: 3.6em; align-content: flex-start; }
+  .resa__compte b { font-size: .98rem; }
+  .resa__btn { font-size: .76rem; min-height: 40px; padding: 6px 8px; }
+  .resa__cote { font-size: .64rem; }
+  .resa__metre { bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .resa .pas li { opacity: 1 !important; }
+}
