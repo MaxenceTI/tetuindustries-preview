@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if ((n = $('[data-familles]'))) {
     n.innerHTML = C.FAMILLES.map(function (fam, i) {
       var mods = C.MODELES.filter(function (m) { return m.famille === fam.id; }), refs = 0, mini = Infinity, m = C.modele(fam.modele);
-      mods.forEach(function (x) { refs += x.formats.length; mini = Math.min(mini, C.prixDepart(x)); });
+      mods.forEach(function (x) { refs += x.formats.length; mini = Math.min(mini, C.prixMini(x)); });
       return '<a class="famille" href="collection.html?famille=' + fam.id + '"><span class="famille__no" aria-hidden="true">0' + (i + 1) + '</span>' +
         '<div class="famille__v">' + D.produit(m, D.vedette(m), {}) + '</div>' +
         '<div class="famille__t"><h3>' + fam.nom + '</h3><p>' + fam.court + '</p>' +
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (u.textContent && u.textContent !== nu) { u.classList.remove('est-tombe'); void u.offsetWidth; u.classList.add('est-tombe'); }
       u.textContent = nu;
       $('[data-s-t]', s).textContent = C.euro(p.total);
-      $('[data-s-e]', s).textContent = p.economie ? '-' + C.euro(p.economie) : C.euro(0);
+      $('[data-s-e]', s).textContent = p.economie ? '−' + C.euro(p.economie) : C.euro(0);
       z.className = 'pouce' + (po.max ? ' pouce--max' : ''); z.innerHTML = po.html;
       $('[data-s-a]', s).textContent = 'Ajouter ' + C.nombre(q) + ' pièces au panier';
     };

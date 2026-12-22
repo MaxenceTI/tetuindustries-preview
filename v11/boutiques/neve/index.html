@@ -41,7 +41,7 @@
   <div class="boite hero__in">
     <div class="hero__txt">
       <p class="etq etq--glacier">Location de matériel de montagne · Grenoble</p>
-      <h1 id="hero-titre">Nous ne vendons pas des skis. <em>Nous louons des journées.</em></h1>
+      <h1 id="hero-titre"><span class="mot" style="--i:0"><span>Nous</span></span> <span class="mot" style="--i:1"><span>ne</span></span> <span class="mot" style="--i:2"><span>vendons</span></span> <span class="mot" style="--i:3"><span>pas</span></span> <span class="mot" style="--i:4"><span>des</span></span> <span class="mot" style="--i:5"><span>skis.</span></span> <em><span class="mot" style="--i:6"><span>Nous</span></span> <span class="mot" style="--i:7"><span>louons</span></span> <span class="mot" style="--i:8"><span>des</span></span> <span class="mot" style="--i:9"><span>journées.</span></span></em></h1>
       <p class="hero__chapo">Dites-nous de quand à quand. Le tarif devient dégressif tout seul, la disponibilité s’affiche jour par jour, et chaque personne du groupe repart avec la bonne longueur de ski.</p>
       <div class="hero__actes">
         <a class="btn btn--glacier" href="reserver.html">Choisir mes dates<span data-picto="fleche"></span></a>
@@ -75,6 +75,31 @@
   </div>
 </section>
 
+<section class="bloc sombre sem" data-semaine aria-labelledby="t-sem">
+  <div class="boite">
+    <header class="tete tete--large">
+      <div>
+        <p class="etq">La semaine, jour par jour</p>
+        <h2 id="t-sem">Chaque jour de plus <em>fait baisser tous les autres.</em></h2>
+      </div>
+      <p class="sem__chapo">Le pack toutes pistes, du premier au septième jour. Faites défiler&nbsp;: le prix de la journée descend comme une piste.</p>
+    </header>
+  </div>
+  <div class="sem__piste">
+    <div class="sem__scene">
+      <div class="boite sem__in">
+        <dl class="sem__chiffres">
+          <div class="sem__grand"><dt>Durée</dt><dd data-sem="j">7 jours</dd></div>
+          <div><dt>Total du pack</dt><dd data-sem="t">218,50&nbsp;€</dd></div>
+          <div><dt>Par jour</dt><dd data-sem="p">31,21&nbsp;€</dd></div>
+          <div><dt>Palier</dt><dd data-sem="pal">Tarif semaine</dd></div>
+          <div><dt>Économie sur le tarif journée</dt><dd data-sem="e">145,50&nbsp;€</dd></div>
+        </dl>
+        <div class="sem__courbe"></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="bloc" id="bareme" aria-labelledby="t-bareme">
   <div class="boite">
     <header class="tete tete--large">
@@ -207,5 +232,6 @@
 <script src="assets/js/dessin.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/accueil.js"></script>
+<script src="assets/js/mouvement.js"></script>
 </body>
 </html>

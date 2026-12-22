@@ -593,3 +593,47 @@ h3 { font: 500 1.14rem/1.2 var(--texte); letter-spacing: -.01em; }
   .hero__vis--photo .hero__photo { width: 78%; }
   .hero__vis--photo .hero__planche { width: 46%; }
 }
+
+/* ====== Mouvement (22/12) : entrée du héros, fil de bâti, métrage ====== */
+@keyframes ff-mot { from { transform: translateY(135%); } to { transform: none; } }
+@keyframes ff-monte { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes ff-photo { from { opacity: 0; transform: translate(-18px, 26px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+@keyframes ff-zoom { from { transform: scale(1.16); } to { transform: none; } }
+@keyframes ff-planche { from { opacity: 0; transform: translate(48px, 36px) rotate(9deg); } to { opacity: 1; transform: rotate(1.6deg); } }
+@keyframes ff-bond { 0% { transform: none; } 40% { transform: translateY(-5px); } 100% { transform: none; } }
+/* le titre monte mot à mot, l'italique suit */
+.hero h1 .mot { display: inline-block; vertical-align: top; overflow: hidden; padding: .06em .08em .2em .02em; margin: -.06em -.08em -.2em -.02em; }
+.hero h1 .mot > span { display: inline-block; animation: ff-mot 1s var(--ease) both; animation-delay: calc(.1s + var(--i, 0) * 60ms); }
+.hero__txt > .mono { animation: ff-monte .7s var(--ease) both; }
+.hero__chapo { animation: ff-monte .8s var(--ease) .75s both; }
+.hero__cta { animation: ff-monte .8s var(--ease) .88s both; }
+.hero__faits { animation: ff-monte .8s var(--ease) 1s both; }
+/* la photo se pose, la planche glisse par-dessus, puis le tracé (déjà animé) */
+.hero__vis--photo .hero__photo { animation: ff-photo 1s var(--ease) .2s both; }
+.hero__vis--photo .hero__photo img { animation: ff-zoom 2.2s var(--ease) .2s both; }
+.hero__vis--photo .hero__planche { animation: ff-planche 1.1s var(--ease) .55s both; }
+/* fil de bâti tiré au défilement */
+.trois.a-fil { position: relative; }
+.fil-bati { position: absolute; left: 0; right: 0; top: 9px; height: 14px; pointer-events: none; }
+.fil-bati__piste { position: absolute; left: 0; right: 0; top: 5px; height: 3px; overflow: hidden; }
+.fil-bati__fil { display: block; width: 100%; height: 100%; background: repeating-linear-gradient(90deg, var(--craie) 0 16px, transparent 16px 26px); transform: translateX(-100%); will-change: transform; }
+.fil-bati.est-fini .fil-bati__fil { transform: none; }
+.fil-bati__aiguille { position: absolute; left: -54px; top: -1px; width: 64px; height: 16px; fill: none; stroke: var(--encre); stroke-width: 1.6; stroke-linecap: round; opacity: 0; transition: opacity .3s; will-change: transform; }
+.fil-bati__chas { fill: var(--feuille); }
+.trois.a-fil li { padding-top: 40px; }
+.trois.a-fil .trois__n { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1.5px dashed var(--filet-2); border-radius: 50%; transition: background .35s, color .35s, border-color .35s; }
+.trois.a-fil li.est-cousu .trois__n { background: var(--craie); border-color: var(--craie); border-style: solid; color: var(--feuille); animation: ff-bond .45s var(--ease); }
+@media (max-width: 900px) {
+  .fil-bati { left: 0; right: auto; top: 0; bottom: 0; width: 14px; height: auto; }
+  .fil-bati__piste { left: 5px; right: auto; top: 0; bottom: 0; width: 3px; height: auto; }
+  .fil-bati__fil { background: repeating-linear-gradient(180deg, var(--craie) 0 16px, transparent 16px 26px); transform: translateY(-100%); }
+  .fil-bati__aiguille { left: -25px; top: -32px; transform-origin: 32px 8px; }
+  .trois.a-fil li, .trois.a-fil li + li { padding-left: 34px; padding-top: 20px; }
+}
+/* le métrage du calculateur rebondit à chaque nouveau résultat */
+.res__nb { font-variant-numeric: tabular-nums; }
+.res__nb.a-change { animation: ff-bond .5s var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .mot > span, .hero__vis--photo .hero__photo, .hero__vis--photo .hero__photo img, .hero__vis--photo .hero__planche { animation: none; }
+  .fil-bati__aiguille { display: none; }
+}

@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var larges = !m.formats[0].dims;
   achat.innerHTML =
     '<div class="achat__tete">' +
-    '<p class="achat__ref"><b data-ref></b><span>' + fam.nom + '</span><span class="stock">En stock, départ sous 24 h ouvrées</span></p>' +
+    '<p class="achat__ref"><b data-ref></b><span>' + fam.nom + '</span><span class="stock">En stock, départ sous 24 h ouvrées</span></p>' +
     '<h1 class="t2">' + m.nom + '</h1>' +
     '<p class="achat__acc">' + m.accroche + '</p></div>' +
     '<div class="bloc"><p class="bloc__l"><span class="legende" id="l-format">Format' + (m.boite ? ' intérieur' : '') + '</span><small>' + (m.formats[0].dims ? (m.formats[0].dims.length === 3 ? 'L × l × h, en mm' : 'l × L, en mm') : (m.formats.length > 1 ? m.formats.length + ' au choix' : 'format unique')) + '</small></p>' +
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var p = C.prix(f.ref, qte), po = B.pouce(f, qte), z = $('[data-pouce]', achat), seuil = C.seuilDevis(f.ref), bd = $('[data-devis-bloc]', achat), n = qte / f.lot;
     champ.value = qte;
     $('[data-paliers]', achat).innerHTML = B.paliersHtml(f, qte);
-    vUnit.innerHTML = C.euro(p.unit) + (p.pourcent ? '<small>-' + p.pourcent + ' %</small>' : '');
+    vUnit.innerHTML = C.euro(p.unit) + (p.pourcent ? '<small>−' + p.pourcent + ' %</small>' : '');
     vTotal.textContent = C.euro(p.total);
     if (anime && dernier !== p.index) { vUnit.classList.remove('a-change'); void vUnit.offsetWidth; vUnit.classList.add('a-change'); }
     dernier = p.index;

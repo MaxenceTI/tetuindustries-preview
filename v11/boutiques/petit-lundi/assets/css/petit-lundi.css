@@ -926,3 +926,75 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
 .forme--photo picture, .forme--photo img { display: block; width: 100%; height: 100%; }
 .forme--photo img { object-fit: cover; object-position: 50% 40%; transition: transform .6s var(--ease); }
 .tuile--photo:hover .forme--photo img { transform: scale(1.04); }
+
+/* ====== Mouvement (22/12) : entrée du héros, scène « il grandit » ====== */
+@keyframes pl-mot { from { transform: translateY(130%); } to { transform: none; } }
+@keyframes pl-monte { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes pl-tampon { 0% { transform: scale(1); } 35% { transform: scale(1.12) rotate(-2deg); } 100% { transform: none; } }
+.hero h1 .mot { display: inline-block; vertical-align: top; overflow: hidden; padding: .06em .04em .14em; margin: -.06em -.04em -.14em; }
+.hero h1 .mot > span { display: inline-block; animation: pl-mot .9s var(--ease) both; animation-delay: calc(.1s + var(--i, 0) * 70ms); }
+.hero__txt > .etq { animation: pl-monte .7s var(--ease) both; }
+.hero__chapo { animation: pl-monte .8s var(--ease) .65s both; }
+.hero .essai { animation: pl-monte .8s var(--ease) .78s both; }
+
+/* la scène : sans script, les chiffres à quatre ans */
+.grandir__chapo { max-width: 42ch; color: var(--encre-2); }
+.gr-stage { display: none; }
+.gr-chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 26px; }
+.gr-chiffres > div { display: grid; gap: 4px; align-content: start; padding-top: 12px; border-top: 2px solid var(--encre); }
+.gr-chiffres dt { font: 500 .72rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--encre-2); }
+.gr-chiffres dd { margin: 0; font: 700 clamp(1.4rem, 2.2vw, 2rem)/1.05 var(--rond); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.gr-chiffres .gr-grand { grid-column: 1 / -1; border-top: 0; padding-top: 0; }
+.gr-chiffres .gr-grand dd { font-size: clamp(3.4rem, 7vw, 6.2rem); line-height: .92; letter-spacing: -.05em; }
+.gr-chiffres .gr-large { grid-column: 1 / -1; }
+.gr-chiffres [data-gr="t"] { justify-self: start; padding: 2px 14px 4px; background: var(--moutarde); border: 2px solid var(--encre); border-radius: 999px; }
+.gr-chiffres [data-gr="t"].a-change { animation: pl-tampon .5s var(--ease); }
+.gr-points { display: flex; gap: 5px; margin: 22px 0 18px; }
+.gr-points i { flex: 1; height: 6px; border-radius: 3px; background: rgba(30, 37, 71, .14); transition: background .3s; }
+.gr-points i.est-actif { background: var(--tomate); }
+.gr-txt .lien { margin-top: 4px; }
+/* scène animée */
+.grandir.gr-pret .gr-piste { position: relative; height: 320vh; }
+.grandir.gr-pret .gr-scene { position: sticky; top: var(--entete-h); height: calc(100vh - var(--entete-h)); height: calc(100svh - var(--entete-h)); display: flex; align-items: center; }
+.grandir.gr-pret .gr-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; height: 100%; padding-block: clamp(12px, 3vh, 32px); }
+.grandir.gr-pret .gr-stage { display: block; position: relative; height: 100%; max-height: 640px; background: var(--carte); border: 2px solid var(--encre); border-radius: 22px; overflow: hidden; }
+.gr-svg { position: absolute; inset: 0; width: 100%; height: 100%; padding: 18px 8px 10px; }
+.gr-sol { stroke: var(--encre); stroke-width: 2.5; stroke-linecap: round; }
+.gr-mat { stroke: var(--encre); stroke-width: 2.5; }
+.gr-t { stroke: var(--encre); stroke-width: 1.6; }
+.gr-t--l { stroke-width: 2.4; }
+.gr-n { font: 500 13px var(--mono); fill: var(--encre-2); text-anchor: end; }
+.gr-ombre { fill: var(--encre); opacity: .12; }
+.gr-jambe { fill: var(--bleu); stroke: var(--encre); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.gr-pied, .gr-oeil { fill: var(--encre); }
+.gr-bras { fill: #F2C9A5; stroke: var(--encre); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.gr-tee { fill: var(--tomate); stroke: var(--encre); stroke-width: 2.5; vector-effect: non-scaling-stroke; transition: fill .35s; }
+.gr-col, .gr-bouche { fill: none; stroke: var(--encre); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.gr-tete { fill: #F2C9A5; stroke: var(--encre); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.gr-bonnet { fill: var(--tomate); stroke: var(--encre); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.gr-revers { fill: #E25A41; stroke: var(--encre); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.gr-pompon { fill: var(--carte); stroke: var(--encre); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.gr-rep-l { stroke: var(--encre); stroke-width: 2.5; stroke-dasharray: 7 6; }
+.gr-pas rect { fill: var(--moutarde); stroke: var(--encre); stroke-width: 2.5; }
+.gr-pas text { font: 600 14px var(--mono); fill: var(--encre); text-anchor: middle; }
+@media (max-width: 900px) {
+  .grandir.gr-pret .gr-piste { height: 300vh; }
+  .grandir.gr-pret .gr-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 12px; padding-block: 10px 14px; }
+  .grandir.gr-pret .gr-stage { max-height: none; border-radius: 18px; }
+  .grandir.gr-pret .gr-chiffres { grid-template-columns: 1fr 1fr 1fr; gap: 8px 14px; }
+  .grandir.gr-pret .gr-chiffres > div { padding-top: 7px; }
+  .grandir.gr-pret .gr-chiffres .gr-grand { grid-column: 1 / -1; }
+  .grandir.gr-pret .gr-chiffres .gr-grand dd { font-size: 2.6rem; }
+  .grandir.gr-pret .gr-chiffres .gr-large { grid-column: auto; }
+  .grandir.gr-pret .gr-chiffres dt { font-size: .62rem; }
+  .grandir.gr-pret .gr-chiffres dd { font-size: 1.05rem; }
+  .grandir.gr-pret .gr-points { margin: 12px 0 0; }
+  .grandir.gr-pret .gr-txt .lien { display: none; }
+}
+/* mouvement réduit : la scène s'affiche à quatre ans, sans défilement accroché */
+.grandir.gr-fixe .gr-piste { height: auto; }
+.grandir.gr-fixe .gr-scene { position: static; height: auto; }
+.grandir.gr-fixe .gr-stage { height: min(70vh, 560px); }
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .mot > span { animation: none; }
+}

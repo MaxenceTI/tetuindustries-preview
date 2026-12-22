@@ -35,6 +35,15 @@
     res.forEach(function (r) { if (!vus[r.m.id]) { vus[r.m.id] = 1; tri.push(r); } else reste.push(r); });
     return tri.concat(reste).slice(0, 3).sort(function (a, b) { return a.vol - b.vol; });
   }
+  /* libellés des onglets : une boîte de même volume n'est pas « plus grande » */
+  function nommer(l) {
+    var plus = ['Un peu plus grande', 'Plus grande encore'], k = 0;
+    return l.map(function (x, i) {
+      if (!i) return 'La plus ajustée';
+      if (x.vol === l[i - 1].vol) return 'Même taille, autre modèle';
+      return plus[Math.min(k++, 1)];
+    });
+  }
   function lire(v) { v = parseFloat(String(v).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; }
   function conseil(r) {
     var j = Math.max(r.jeu[0], r.jeu[1], r.jeu[2]);
@@ -68,7 +77,7 @@
 
     function fiche() {
       var r = etat.res[etat.choix], f = r.f, m = r.m, meme = opt.modele === m.id,
-        plein = Math.round(r.plein * 100), noms = ['Le plus ajusté', 'Un peu plus large', 'Plus large encore'];
+        plein = Math.round(r.plein * 100), noms = nommer(etat.res);
       return '<div class="taille__choix" role="tablist" aria-label="Boîtes proposées">' +
         etat.res.map(function (x, i) {
           return '<button type="button" class="taille__onglet" role="tab" aria-selected="' + (i === etat.choix) + '" data-choix="' + i + '"><b>' + (i + 1) + '. ' + noms[i] + '</b><span>' + B.esc(x.m.court) + '</span><i>' + x.f.dims.join(' × ') + '</i></button>';
@@ -79,7 +88,7 @@
         '<h3><small>' + f.ref + '</small>' + B.esc(m.court) + '</h3>' +
         '<p class="taille__dimsb">' + f.dims.join(' × ') + ' mm <small>intérieur</small></p>' +
         '<dl class="jeux"><div><dt>Jeu long.</dt><dd>' + Math.round(r.jeu[0]) + ' mm</dd></div><div><dt>Jeu larg.</dt><dd>' + Math.round(r.jeu[1]) + ' mm</dd></div><div><dt>Jeu haut.</dt><dd>' + Math.round(r.jeu[2]) + ' mm</dd></div></dl>' +
-        '<div class="jauge"><p class="jauge__l"><span>Volume occupé par l’objet</span><b>' + plein + ' %</b></p><div class="jauge__b" style="--v:' + r.plein.toFixed(3) + '"><span></span></div></div>' +
+        '<div class="jauge"><p class="jauge__l"><span>Volume occupé par l’objet</span><b>' + plein + ' %</b></p><div class="jauge__b" style="--v:' + r.plein.toFixed(3) + '"><span></span></div></div>' +
         '<p class="taille__note">' + conseil(r) + '</p>' +
         '<p class="taille__prix"><b>' + C.euro(f.prix[0]) + '</b><span>l’unité par ' + m.paliers[0] + ', ' + C.euro(f.prix[f.prix.length - 1]) + ' par ' + C.nombre(m.paliers[m.paliers.length - 1]) + '</span></p>' +
         '<div class="taille__actions">' +

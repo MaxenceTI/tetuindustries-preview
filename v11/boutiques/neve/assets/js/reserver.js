@@ -62,7 +62,7 @@
 
     txt = '<div class="tarif-b__h"><b>' + p.nom + '</b><span>' + NV.jours(s.n) + ', ' + NV.plage(s.debut, s.fin) + '</span></div>';
     if (s.n === 1) txt += '<p>Une journée se paie plein tarif. Dès deux jours, la remise s’applique sans rien demander.</p>';
-    else txt += '<p>Chaque journée est facturée à ' + Math.round(NV.coef(s.n) / s.n * 100) + ' % du tarif journée.</p>';
+    else txt += '<p>Chaque journée est facturée à ' + Math.round(NV.coef(s.n) / s.n * 100) + ' % du tarif journée.</p>';
     if (lignes.length) {
       txt += '<p>Votre sélection : <b>' + NV.euros(pSel) + '</b>'
         + (pleinSel - pSel > .5 ? ' au lieu de ' + NV.euros(pleinSel) + ', soit ' + NV.euros(Math.round((pleinSel - pSel) * 100) / 100) + ' économisés' : '')

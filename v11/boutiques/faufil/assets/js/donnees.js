@@ -22,7 +22,7 @@ window.FF = (function () {
 
   var FORMATS = [
     { id: 'a4', nom: 'A4 à assembler', court: 'A4', fichier: 'a4',
-      txt: 'Vous imprimez chez vous, à 100 %, puis vous assemblez les pages bord à bord grâce aux repères.' },
+      txt: 'Vous imprimez chez vous, à 100 %, puis vous assemblez les pages bord à bord grâce aux repères.' },
     { id: 'a0', nom: 'A0 pour l’imprimeur', court: 'A0', fichier: 'a0',
       txt: 'Une grande planche à faire tirer chez un imprimeur ou un service de reprographie. Rien à assembler.' },
     { id: 'proj', nom: 'Projecteur', court: 'Projecteur', fichier: 'projecteur',

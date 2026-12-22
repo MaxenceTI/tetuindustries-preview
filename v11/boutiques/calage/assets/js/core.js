@@ -55,14 +55,14 @@
     var port = (sous === 0 || sous >= C.FRANCO) ? 0 : C.PORT;
     return { sous: sous, economie: C.arrondi(base - sous), port: port, total: C.arrondi(sous + port), nb: l.length };
   }
-  /* Départ de l'entrepôt : sous 24 h ouvrées, donc au plus tard le prochain jour ouvré. */
+  /* Départ de l'entrepôt : sous 24 h ouvrées, donc au plus tard le prochain jour ouvré. */
   var FERIES = ['1-1', '5-1', '5-8', '7-14', '8-15', '11-1', '11-11', '12-25'];
   function ouvre(d) { return d.getDay() > 0 && d.getDay() < 6 && FERIES.indexOf((d.getMonth() + 1) + '-' + d.getDate()) < 0; }
   function departHtml() {
     var d = new Date(); d.setHours(12, 0, 0, 0);
     do { d.setDate(d.getDate() + 1); } while (!ouvre(d));
     var j = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er ');
-    return '<p class="tiroir__depart">' + D.picto('camion') + '<span>Départ de l’entrepôt au plus tard le <b>' + j + '</b>, sous 24 h ouvrées.</span></p>';
+    return '<p class="tiroir__depart">' + D.picto('camion') + '<span>Départ de l’entrepôt au plus tard le <b>' + j + '</b>, sous 24 h ouvrées.</span></p>';
   }
   /* Une seule suggestion : le premier complément du dernier article ajouté qui n'est pas déjà au panier. */
   function suggestionHtml(l) {
@@ -119,7 +119,7 @@
       var pc = Math.round((1 - f.prix[i] / f.prix[0]) * 100), actif = i === p.index;
       return '<button type="button" class="palier' + (actif ? ' est-actif' : '') + (i < p.index ? ' est-acquis' : '') + '" data-palier="' + min + '" aria-pressed="' + actif + '">' +
         '<span class="palier__q">Par ' + C.nombre(min) + '</span><span class="palier__p">' + C.euro(f.prix[i]) + '</span>' +
-        '<span class="palier__r">' + (i ? '-' + pc + ' %' : 'Prix de base') + '</span></button>';
+        '<span class="palier__r">' + (i ? '−' + pc + ' %' : 'Prix de base') + '</span></button>';
     }).join('');
   }
   /* ce qu'il manque pour le palier suivant, et ce qu'on y gagne */
@@ -338,7 +338,7 @@
       if (!controler(e.target)) return;
       var v = valeurs(e.target);
       $('.fenetre__corps', f).innerHTML = '<div class="confirme"><p class="confirme__tampon">' + ico('coche') + 'Demande envoyée</p>' +
-        '<p>Votre demande est partie. Les échantillons sont expédiés sous 24 h ouvrées.</p>' +
+        '<p>Votre demande est partie. Les échantillons sont expédiés sous 24 h ouvrées.</p>' +
         '<dl><dt>Destinataire</dt><dd>' + esc(v.nom) + (v.societe ? ', ' + esc(v.societe) : '') + '</dd><dt>E-mail</dt><dd>' + esc(v.email) + '</dd><dt>Adresse</dt><dd>' + esc(v.adresse) + ', ' + esc(v.cp) + ' ' + esc(v.ville) + '</dd></dl>' +
         recapHtml(pris.map(function (r) { var x = C.format(r); return { ref: r, qte: 1, f: x, m: C.modele(x.modele) }; }), 'Échantillons') +
         '<button type="button" class="btn btn--encre" data-fermer data-focus>Fermer</button></div>';

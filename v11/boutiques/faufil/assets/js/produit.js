@@ -80,7 +80,7 @@
       d.tech.forEach(function (x) { t += '<li>' + esc(x) + '</li>'; });
       res.innerHTML = '<div class="res__m"><p class="mono">Il vous faut</p><p class="res__nb">' + FF.metres(c.metres) + '</p>'
         + '<p class="res__de">de tissu en ' + c.laize + ' cm de laize, pour la taille ' + c.taille.t + ', ' + esc(FF.nomVersion(p, c.o).toLowerCase()) + '.</p></div>'
-        + '<figure class="res__plan">' + FF.planDeCoupe(c) + '<figcaption>Plan de coupe : tissu plié en deux, ' + c.plan.poses.length + ' poses. Arrondi aux 5 cm, 3 % de retrait au lavage compris.</figcaption></figure>'
+        + '<figure class="res__plan">' + FF.planDeCoupe(c) + '<figcaption>Plan de coupe : tissu plié en deux, ' + c.plan.poses.length + ' poses. Arrondi aux 5 cm, 3 % de retrait au lavage compris.</figcaption></figure>'
         + '<div class="res__2"><div><h3>Mercerie</h3><dl class="merc">' + m + '</dl></div>'
         + '<div><h3>Difficulté</h3><p class="diff">' + FF.crans(d.crans, 5) + '<b>' + d.nom + '</b><span class="sr">, ' + d.crans + ' sur 5</span></p>'
         + '<p class="diff__h">Comptez environ ' + FF.heures(d.heures) + ' de couture.</p><ul class="tech">' + t + '</ul></div></div>';

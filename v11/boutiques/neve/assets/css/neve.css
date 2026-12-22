@@ -730,3 +730,69 @@ b, strong { font-weight: 600; }
 .activite__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .activite:hover .activite__photo img { transform: scale(1.04); }
 @media (max-width: 1080px) and (min-width: 641px) { .activite:nth-child(3) .activite__photo { aspect-ratio: 3 / 1; } }
+
+/* ====== Mouvement (22/12) : entrée du héros, scène « la semaine, jour par jour » ====== */
+@keyframes nv-mot { from { transform: translateY(130%); } to { transform: none; } }
+@keyframes nv-monte { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes nv-bond { 0% { transform: translateY(6px); opacity: .4; } 100% { transform: none; opacity: 1; } }
+.hero h1 .mot { display: inline-block; vertical-align: top; overflow: hidden; padding: .06em .04em .14em; margin: -.06em -.04em -.14em; }
+.hero h1 .mot > span { display: inline-block; animation: nv-mot .95s var(--ease) both; animation-delay: calc(.1s + var(--i, 0) * 60ms); }
+.hero__txt > .etq { animation: nv-monte .7s var(--ease) both; }
+.hero__chapo { animation: nv-monte .8s var(--ease) .7s both; }
+.hero__actes { animation: nv-monte .8s var(--ease) .82s both; }
+.hero__alt { animation: nv-monte .8s var(--ease) .94s both; }
+.hero__droite .amorce { animation: nv-monte .9s var(--ease) .5s both; }
+.hero__carte { will-change: transform; }
+
+/* la scène : sans script, les chiffres du septième jour */
+.sem .tete--large { align-items: end; }
+.sem__chapo { max-width: 42ch; color: rgba(250, 252, 253, .74); }
+.sem .etq { color: var(--glacier-p); }
+.sem__courbe { display: none; }
+.sem__chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 28px; }
+.sem__chiffres > div { display: grid; gap: 4px; align-content: start; padding-top: 12px; border-top: 1px solid rgba(250, 252, 253, .22); }
+.sem__chiffres dt { font: 500 .7rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(250, 252, 253, .62); }
+.sem__chiffres dd { margin: 0; font: 500 clamp(1.3rem, 2vw, 1.8rem)/1.1 var(--titre); letter-spacing: -.02em; color: var(--page); font-variant-numeric: tabular-nums; }
+.sem__chiffres .sem__grand { grid-column: 1 / -1; border-top: 0; padding-top: 0; }
+.sem__chiffres .sem__grand dd { font-size: clamp(3.2rem, 7vw, 6.4rem); line-height: .95; letter-spacing: -.04em; }
+.sem__chiffres dd.a-change { animation: nv-bond .4s var(--ease); }
+/* scène animée : la piste fait défiler les jours, la scène reste en place */
+.sem.sem-pret .sem__piste { position: relative; height: 300vh; }
+.sem.sem-pret .sem__scene { position: sticky; top: var(--entete-h); height: calc(100vh - var(--entete-h)); height: calc(100svh - var(--entete-h)); display: flex; align-items: center; }
+.sem.sem-pret .sem__in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.sem.sem-pret .sem__chiffres { grid-template-columns: 1fr 1fr; }
+.sem.sem-pret .sem__courbe { display: block; }
+.sem__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sem__neige { fill: var(--glacier); opacity: .28; }
+.sem__l { fill: none; stroke: var(--glacier-p); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.sem__j line { stroke: rgba(250, 252, 253, .16); stroke-width: 1; stroke-dasharray: 3 4; }
+.sem__j circle { fill: var(--ardoise); stroke: rgba(250, 252, 253, .4); stroke-width: 2; transition: fill .3s, stroke .3s; }
+.sem__j text { font: 500 15px var(--mono); fill: rgba(250, 252, 253, .45); text-anchor: middle; transition: fill .3s; }
+.sem__j.est-passe circle { stroke: var(--glacier-p); }
+.sem__j.est-la circle { fill: var(--glacier-p); }
+.sem__j.est-la text { fill: var(--page); }
+.sem__bande rect { fill: rgba(250, 252, 253, .18); transition: fill .3s; }
+.sem__bande text { font: 500 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; text-anchor: middle; fill: rgba(250, 252, 253, .42); transition: fill .3s; }
+.sem__bande.est-passe rect { fill: var(--glacier-p); }
+.sem__bande.est-la text { fill: var(--page); }
+.sem__ski, .sem__corps, .sem__baton { fill: none; stroke: var(--page); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sem__ski { stroke: #F2B84B; stroke-width: 3.6; }
+.sem__baton { stroke-width: 1.8; opacity: .8; }
+.sem__tete { fill: #F2B84B; }
+@media (max-width: 900px) {
+  .sem__chiffres { grid-template-columns: 1fr 1fr; }
+  .sem.sem-pret .sem__in { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .sem.sem-pret .sem__chiffres { gap: 10px 18px; }
+  .sem.sem-pret .sem__chiffres > div { padding-top: 8px; }
+  .sem.sem-pret .sem__chiffres .sem__grand dd { font-size: clamp(2.8rem, 14vw, 4rem); }
+  .sem.sem-pret .sem__chiffres dd { font-size: 1.25rem; }
+  .sem__j text { font-size: 26px; }
+  .sem__bande text { font-size: 24px; letter-spacing: 0; }
+  .sem__bande:first-of-type text { display: none; }
+}
+/* mouvement réduit : la scène s'affiche au septième jour, sans défilement accroché */
+.sem.sem-fixe .sem__piste { height: auto; }
+.sem.sem-fixe .sem__scene { position: static; height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .mot > span { animation: none; }
+}

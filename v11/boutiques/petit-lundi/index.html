@@ -42,7 +42,7 @@
   <div class="boite hero__in">
     <div class="hero__txt">
       <p class="etq">Vêtements d’enfants, 3 mois à 10 ans</p>
-      <h1 id="hero-titre">Ils grandissent vite. <em>Nos habits suivent.</em></h1>
+      <h1 id="hero-titre"><span class="mot" style="--i:0"><span>Ils</span></span> <span class="mot" style="--i:1"><span>grandissent</span></span> <span class="mot" style="--i:2"><span>vite.</span></span> <em><span class="mot" style="--i:3"><span>Nos</span></span> <span class="mot" style="--i:4"><span>habits</span></span> <span class="mot" style="--i:5"><span>suivent.</span></span></em></h1>
       <p class="hero__chapo">Des vêtements simples et solides, taillés pour durer plus d’une saison. Donnez son âge et sa stature&nbsp;: nous vous disons quelle taille prendre, et combien de temps elle ira.</p>
 
       <form class="essai" id="essai" novalidate>
@@ -93,6 +93,35 @@
   </div>
 </section>
 
+<!-- Il grandit : la scène au défilement -->
+<section class="bloc grandir" data-grandir aria-labelledby="t-grandir">
+  <div class="boite">
+    <header class="tete tete--large">
+      <div>
+        <p class="etq etq--tomate">Ils grandissent vite</p>
+        <h2 id="t-grandir">De ses premiers pas à ses dix ans, la taille suit la stature.</h2>
+      </div>
+      <p class="grandir__chapo">Faites défiler&nbsp;: il grandit, la toise le mesure, et la taille conseillée change au bon moment, pas le jour de son anniversaire.</p>
+    </header>
+  </div>
+  <div class="gr-piste">
+    <div class="gr-scene">
+      <div class="boite gr-in">
+        <div class="gr-stage" aria-hidden="true"></div>
+        <div class="gr-txt">
+          <dl class="gr-chiffres">
+            <div class="gr-grand"><dt>Son âge</dt><dd data-gr="age">4 ans</dd></div>
+            <div><dt>Sa stature habituelle</dt><dd data-gr="s">106&nbsp;cm</dd></div>
+            <div><dt>La taille conseillée</dt><dd data-gr="t">6 ans</dd></div>
+            <div class="gr-large"><dt>Elle lui ira encore</dt><dd data-gr="d">environ un an et demi</dd></div>
+          </dl>
+          <p class="gr-points" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+          <a class="lien" href="#tailles">Trouver la taille de votre enfant</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- Vestiaire -->
 <section class="bloc" aria-labelledby="t-vestiaire">
   <div class="boite">
@@ -253,5 +282,6 @@
 <script src="assets/js/dessin.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/accueil.js"></script>
+<script src="assets/js/mouvement.js"></script>
 </body>
 </html>

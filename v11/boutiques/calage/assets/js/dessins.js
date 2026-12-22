@@ -157,11 +157,11 @@
     var L = d[0], l = d[1], h = d[2], e = 16 / c.k, a, b, m;
     function tick(p, q) { c.trait([p, q], 'd-ct'); }
     a = [0, l + e, 0]; b = [L, l + e, 0]; c.trait([a, b], 'd-ct'); tick([0, l + e * 0.4, 0], [0, l + e * 1.4, 0]); tick([L, l + e * 0.4, 0], [L, l + e * 1.4, 0]);
-    m = c.pt(L / 2, l + e, 0); c.texte([m[0] - 8, m[1] + 15], 'L ' + L, 'd-c', 'end');
+    m = c.pt(L / 2, l + e, 0); c.texte([m[0] - 8, m[1] + 15], 'long. ' + L, 'd-c', 'end');
     a = [L + e, 0, 0]; b = [L + e, l, 0]; c.trait([a, b], 'd-ct'); tick([L + e * 0.4, 0, 0], [L + e * 1.4, 0, 0]); tick([L + e * 0.4, l, 0], [L + e * 1.4, l, 0]);
-    m = c.pt(L + e, l / 2, 0); c.texte([m[0] + 8, m[1] + 15], 'l ' + l, 'd-c', 'start');
+    m = c.pt(L + e, l / 2, 0); c.texte([m[0] + 8, m[1] + 15], 'larg. ' + l, 'd-c', 'start');
     a = [L + e, -e, 0]; b = [L + e, -e, h]; c.trait([a, b], 'd-ct'); tick([L + e * 0.5, -e * 0.5, 0], [L + e * 1.5, -e * 1.5, 0]); tick([L + e * 0.5, -e * 0.5, h], [L + e * 1.5, -e * 1.5, h]);
-    m = c.pt(L + e, -e, h / 2); c.texte([m[0] + 9, m[1] + 4], 'h ' + h, 'd-c', 'start');
+    m = c.pt(L + e, -e, h / 2); c.texte([m[0] + 9, m[1] + 4], 'haut. ' + h, 'd-c', 'start');
   }
 
   /* ---------- Enveloppes et pochettes : petite pile en éventail ---------- */
