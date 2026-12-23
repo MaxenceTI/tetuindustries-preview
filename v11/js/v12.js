@@ -1360,6 +1360,25 @@
       if (hasIO) new IntersectionObserver(function (e) { near = e[0].isIntersecting; if (near) calc(); }, { rootMargin: '20% 0px' }).observe(sec);
     })();
 
+    /* ---------- Rails de l'accueil sur téléphone (A4, 23/12) ----------
+       Sur téléphone, les concepts, les preuves et les trois temps de l'Accompagnement se font glisser de côté.
+       Quand un rail déborde, il devient une zone qu'on atteint au clavier (flèches gauche et droite), même
+       si ses cartes n'ont pas de lien. Sur ordinateur, rien ne change. */
+    (function () {
+      var rails = $$('.page-home #pf-grid, .page-home .pieces, .page-home .ac-rail');
+      if (!rails.length) return;
+      var nom = function (r) { return (r.id === 'pf-grid' ? 'Les projets' : r.classList.contains('pieces') ? 'Les trois preuves' : 'Les trois temps de l’Accompagnement') + ', à faire défiler'; };
+      var poser = function () {
+        rails.forEach(function (r) {
+          var deborde = r.scrollWidth > r.clientWidth + 4;
+          if (deborde && !r.hasAttribute('tabindex')) { r.tabIndex = 0; r.setAttribute('role', 'region'); r.setAttribute('aria-label', nom(r)); }
+          else if (!deborde && r.hasAttribute('tabindex')) { ['tabindex', 'role', 'aria-label'].forEach(function (a) { r.removeAttribute(a); }); }
+        });
+      };
+      poser();
+      if (TI.surMesure) TI.surMesure(poser); else w.addEventListener('resize', poser);
+    })();
+
     /* ---------- Pied de page : le nom monte en entier quand il arrive ---------- */
     var word = $('[data-foot-word]');
     if (word && hasIO && !reduce) {

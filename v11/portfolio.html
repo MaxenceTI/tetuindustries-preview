@@ -284,6 +284,8 @@ em { font-style: italic; }
 .notes { display: grid; gap: 0.7rem; counter-reset: n 0; }
 .note { padding: 1.1rem 1.2rem; border-radius: var(--r-m); border: 1.5px solid var(--line); background: var(--paper-2); transition: border-color .3s,background .3s,transform .4s var(--ease-out); }
 .note.is-on, .note:target { transform: translateX(-6px); }
+.note h3 { display: flex; align-items: center; gap: 0.7rem; font-family: var(--f-display); font-weight: 600; font-size: var(--fs-3); letter-spacing: -0.02em; }
+.note h3 .num { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--ink); color: var(--verm-light); font-size: var(--fs-1); flex: 0 0 auto; }
 @media (max-width: 899px){:root { --hd-h: 68px; }.hd { padding: 10px 12px 0px; }.hd-cta { display: none; }.brand { position: relative; z-index: 3; }.space-grid, .proof-grid, .rdv-grid, .case, .demo-grid, .e404-grid, .legal-wrap { grid-template-columns: 1fr !important; }}
 .btn-verm { background: var(--verm); color: var(--on-verm); }
 .btn-verm::before { background: var(--ink); }
@@ -377,7 +379,7 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 .pfn-panel[hidden] { display: none; }
 @media (max-width: 899px){.pfn { display: none; }}
 @media (prefers-reduced-motion: reduce){.pfn, .pfn.is-on, .pfn-bar i { transition: none; }.pfn-name.is-swap, .pfn-panel { animation: auto ease 0s 1 normal none running none; }}
-@media print{html, body { background: rgb(255, 255, 255) !important; color: rgb(0, 0, 0) !important; }body { font-size: 11pt; line-height: 1.45; }.hd, .menu, .mbar, .pfn, .foot-cta, .vw, .demo-band, .hs, .br-cart, .scene-cta, .est-go, .btn .btn-ico, .sr-only, .mv-pause { display: none !important; }[data-reveal], [data-hero-in], [data-stagger] > *, .mani p, .mstep { opacity: 1 !important; transform: none !important; filter: none !important; }main { padding-top: 0px !important; }.sec, .page-hero { padding-block: 10pt !important; }.wrap { max-width: none !important; padding-inline: 0px !important; }h1, h2, h3 { break-after: avoid-page; color: rgb(0, 0, 0) !important; }h1 { font-size: 20pt; line-height: 1.1; }h2 { font-size: 15pt; }p, li, tr, figure, .est-r, .cmp-card { break-inside: avoid-page; }img { max-width: 100% !important; }.foot::before, .foot::after, .sec::before, .sec::after { display: none !important; }.btn { display: none !important; }main::after { content: "TETU Industries · tetuindustries.com · contact@tetuindustries.com · Prix nets en euros, TVA non applicable, art. 293 B du CGI."; display: block; margin-top: 14pt; padding-top: 7pt; border-top: 1px solid rgb(0, 0, 0); font-size: 9pt; color: rgb(51, 51, 51); }a { text-decoration: underline; color: rgb(0, 0, 0) !important; }}
+@media print{html, body { background: rgb(255, 255, 255) !important; color: rgb(0, 0, 0) !important; }body { font-size: 11pt; line-height: 1.45; }.hd, .menu, .mbar, .pfn, .foot-cta, .vw, .demo-band, .hs, .br-cart, .scene-cta, .est-go, .btn .btn-ico, .sr-only, .mv-pause { display: none !important; }[data-reveal], [data-hero-in], [data-stagger] > *, .mani p, .mstep { opacity: 1 !important; transform: none !important; filter: none !important; }main { padding-top: 0px !important; }.sec, .page-hero { padding-block: 10pt !important; }.wrap { max-width: none !important; padding-inline: 0px !important; }h1, h2, h3 { break-after: avoid-page; color: rgb(0, 0, 0) !important; }h1 { font-size: 20pt; line-height: 1.1; }h2 { font-size: 15pt; }h3 { font-size: 12pt; }p, li, tr, figure, .est-r, .cmp-card { break-inside: avoid-page; }img { max-width: 100% !important; }.foot::before, .foot::after, .sec::before, .sec::after { display: none !important; }.btn { display: none !important; }main::after { content: "TETU Industries · tetuindustries.com · contact@tetuindustries.com · Prix nets en euros, TVA non applicable, art. 293 B du CGI."; display: block; margin-top: 14pt; padding-top: 7pt; border-top: 1px solid rgb(0, 0, 0); font-size: 9pt; color: rgb(51, 51, 51); }a { text-decoration: underline; color: rgb(0, 0, 0) !important; }}
 .pf-ftoggle { display: none; }
 @media (max-width: 900px){.pf-ftoggle { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 52px; margin: 0 0 var(--sp-3); padding: 0.7rem 1rem; border: 1px solid var(--edge); border-radius: var(--r-m); background: var(--paper); color: var(--ink); font: 500 var(--fs-2)/1.2 var(--f-body); cursor: pointer; text-align: left; }.pf-ftoggle-t { flex: 1 1 0%; }.pf-ftoggle-n { font-weight: 600; }.pf-ftoggle-i { flex: 0 0 auto; width: 9px; height: 9px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-2px) rotate(45deg); transition: transform .35s var(--ease-out); }[data-ix-liste][hidden], .page-portfolio .pf-index ol[hidden] { display: none; }.pf-index .pf-ftoggle { margin-bottom: 0px; }}
 @supports (color:color-mix(in oklab,red,blue)){.hd2 .brand-rond, .hd-fait[data-hd-ou] b { --read-c: color-mix(in oklab,var(--verm) calc(var(--read,0) * 100%),var(--ink)); }}
@@ -567,7 +569,7 @@ body { background: var(--papier); color: var(--ink); }
     <div class="sec-head">
       <p class="kicker"><span class="kn">01</span>Réalisation · en ligne</p>
       <h2 class="h2" id="perche-title" data-split>Perché&nbsp;: une&nbsp;boutique pour <em>deux publics.</em></h2>
-      <p class="sec-lead" data-reveal>Perché vend du mobilier et des accessoires pour chats et chiens. C’est une boutique que je gère avec un associé&nbsp;: ce n’est pas une commande client. Elle tourne sur Shopify. Mon rôle&nbsp;: design, développement, gestion. <a href="https://xn--perch-fsa.fr" target="_blank" rel="noopener noreferrer">perché.fr<span class="sr-only"> (nouvel onglet)</span></a></p>
+      <p class="sec-lead" data-reveal>Perché vend du mobilier et des accessoires pour chats et chiens. C’est une boutique en ligne, conçue et développée par TETU Industries, sur Shopify. Mon rôle&nbsp;: le design et le développement. <a href="https://xn--perch-fsa.fr" target="_blank" rel="noopener noreferrer">perché.fr<span class="sr-only"> (nouvel onglet)</span></a></p>
     </div>
     <div class="case">
       <div class="case-stage" data-case-stage>
@@ -1011,7 +1013,7 @@ body { background: var(--papier); color: var(--ink); }
     <div class="sec-head">
       <p class="kicker">Avis</p>
       <h2 class="h2" id="pf-proof-title" data-split>Tout ce qui suit <em>se vérifie.</em></h2>
-      <p class="sec-lead proof-quoi" data-reveal>Un avis client sur une plateforme tierce, une boutique en ligne que je gère au quotidien, dix-huit concepts ouverts à parcourir, et cinq engagements écrits au devis. Rien ici ne demande de me croire sur parole.</p>
+      <p class="sec-lead proof-quoi" data-reveal>Un avis client sur une plateforme tierce, une boutique en ligne conçue et développée par TETU Industries, dix-huit concepts ouverts à parcourir, et cinq engagements écrits au devis. Rien ici ne demande de me croire sur parole.</p>
     </div>
     <div class="proof-grid">
       <figure class="quote">

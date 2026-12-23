@@ -2673,5 +2673,40 @@ html:not(.js) .rdv-format{display:none}
   .foot-grave .foot-petits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;width:100%;margin-bottom:8px}
 }
 @media (pointer:coarse){.foot-grave .foot-liens a,.foot-grave .foot-petits a{min-height:44px}}
+
+/* ---- Accueil sur téléphone plus court (A4, 23/12) : 26 écrans, c'était trop ----
+   Rien n'est retiré : les vides se resserrent, les concepts passent en rail, les options en deux colonnes,
+   et les bandes « Réserver un appel » qui doublaient la barre du bas (toujours là sur téléphone) s'effacent. */
+@media (max-width:620px){
+  .page-home main>section:not(.hero2,.facts,.build){padding-block:clamp(40px,10vw,56px)}
+  :root .facts{padding-bottom:var(--e-5,32px)}
+  .page-home .sec-head{margin-bottom:clamp(20px,6vw,28px)}
+  /* la barre du bas porte déjà « Réserver un appel » : les bandes du milieu de page se taisent */
+  .page-home .scene-cta-in,.page-home #avis .btn-row{display:none}
+  .page-home .scene-cta .sec-suite-hors{padding-block:4px 8px}
+  /* les concepts : un rail qu'on fait glisser au doigt, une carte et le bord de la suivante */
+  .page-home .pf-grid:not(.is-all):not([data-n]){display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut,20px);margin-inline:calc(-1 * var(--gut,20px));padding:0 var(--gut,20px) 10px;scrollbar-width:none}
+  .page-home .pf-grid:not(.is-all):not([data-n])::-webkit-scrollbar{display:none}
+  .page-home .pf-grid:not(.is-all):not([data-n])>.pf-card:not([data-pf-extra]){flex:0 0 84%;scroll-snap-align:start}
+  .page-home .pf-grid:not(.is-all):not([data-n]) .pf-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  /* les trois preuves et les trois temps de l Accompagnement : même rail */
+  .page-home .pieces,.page-home .ac-rail{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut,20px);margin-inline:calc(-1 * var(--gut,20px));padding:0 var(--gut,20px) 10px;scrollbar-width:none}
+  .page-home .pieces::-webkit-scrollbar,.page-home .ac-rail::-webkit-scrollbar{display:none}
+  .page-home .pieces>*,.page-home .ac-rail>*{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+  .page-home .ac-rail::before{display:none}
+  /* la carte « Votre question n y est pas ? » de la FAQ redisait aussi « Réserver un appel » */
+  .page-home .faq2-card{display:none}
+  /* méthode : étapes plus serrées ; le test : les six points sur deux colonnes */
+  :root .page-home .mstep{padding-block:18px}
+  .page-home .test-b-l{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .page-home .test-b-l li{display:grid;gap:.15rem;align-content:start}
+  /* les quatre offres : mêmes lignes, un peu moins d air entre elles */
+  .page-home .o-card{gap:.5rem}
+  .page-home .o-list{gap:.35rem;margin:.4rem 0 .8rem}
+  /* les options : deux colonnes, le prix sous l'intitulé */
+  .page-home .opts-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .page-home .opts-list li{display:grid;gap:.2rem;align-content:start;padding:.7rem 0}
+  .page-home .opts-list b{font-size:var(--fs-2)}
+}
 /* ---- fin A4 ---- */
 /* === /v12 === */
