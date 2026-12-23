@@ -1923,6 +1923,12 @@ html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd
 @media (max-width:599px){.parc-a{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.parc-o,.parc-a{transition:none}.parc.is-on .parc-h{animation:none}}
 @media print{.parc-choix{display:none}}
+/* Estimation (23/12) : le prix de l offre seul, les options en cases non cochées que le visiteur coche lui-même */
+.est-compris{margin:.6rem 0 0;font-size:var(--fs-2);color:var(--ink-2)}
+.est-opt{cursor:pointer;min-height:44px;align-items:center}
+.est-opt input{width:1.05rem;height:1.05rem;margin:0 .45rem 0 0;vertical-align:-.15em;accent-color:var(--ink);cursor:pointer}
+.est-opt input:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
+.est-opt small{padding-left:1.5rem}
 /* --- fin Estimation et diagnostic --- */
 
 /* --- Titres découpés en lignes (js/main.js, splitLines) ---
@@ -2041,5 +2047,17 @@ html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd
 }
 /* Écran tactile plus large qu'un téléphone (tablette, téléphone à l'horizontale) : liens du pied à 44 px. */
 @media (pointer:coarse){.foot-nav a{padding-block:.65rem}}
+
+/* Sommaire des pages légales (23/12) : le filet gauche gris, arrondi par le coin de 10 px, dessinait une
+   parenthèse claire au bord de chaque entrée (les « bords blancs » vus sur les CGV). Plus de filet au repos ;
+   l’entrée lue et l’entrée survolée gardent leur trait vermillon, droit. */
+.toc a{border-left-color:transparent}
+.toc a.is-on{border-radius:0 10px 10px 0;border-left-color:var(--verm)}
+@media (hover:hover) and (pointer:fine){.toc a:hover{border-radius:0 10px 10px 0}}
+/* Rendez-vous (23/12) : « Qui vous a recommandé ? », facultatif, repris dans le message (js/rdv-objet.js). */
+.rdv-reco{display:grid;gap:.55rem}
+.rdv-reco input{width:100%;min-height:44px;padding:.55rem .85rem;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:max(16px,var(--fs-2))}
+.rdv-reco input::placeholder{color:var(--ink-3)}
+.rdv-reco input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 /* === /v12 === */

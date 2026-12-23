@@ -134,7 +134,7 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hero2-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.1svh,22px);padding:calc(var(--hd-h) + 20px) var(--gut) 26px;text-align:center}
 .hero2 .hero2-copy>*{margin:0}
 .hero2 .h1{max-width:17em;font-size:clamp(2rem,.7rem + 2.5vw + 1.7svh,4.4rem);line-height:1.04;text-wrap:balance}
-.hero2 .h1 em{white-space:nowrap}
+.hero2 .h1 em{white-space:nowrap}@media (max-width:560px){.hero2 .h1 em{white-space:normal}}
 .hero2 .lead{max-width:35em;font-size:var(--fs-4);color:var(--ink-2);text-wrap:balance}
 .hero2 .btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
 .hero2-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.4rem;padding:0;list-style:none;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
@@ -395,7 +395,7 @@ html.lenis,html.lenis body{height:auto}
     <div class="hd-tick" data-hd-tick aria-hidden="true">
       <ul data-hd-tick-l>
         <li class="hd-fait" data-hd-ou><span>Vous lisez</span><b></b></li>
-        <li class="hd-fait"><span>Réponse</span><b>sous 48&nbsp;h ouvrées</b></li>
+        <li class="hd-fait"><span>Réponse</span><b>sous 24&nbsp;h ouvrées</b></li>
       </ul>
     </div>
     <nav class="hd-nav" aria-label="Principal">
@@ -403,7 +403,7 @@ html.lenis,html.lenis body{height:auto}
         <li><a href="offre.html">Offre</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="index.html#methode">Méthode</a></li>
-        <li><a href="estimation.html">Estimation</a></li>
+        <li><a href="estimation.html">Où en êtes-&#8288;vous&nbsp;?</a></li>
         <li><a href="a-propos.html">À propos</a></li>
       </ul>
     </nav>
@@ -417,8 +417,8 @@ html.lenis,html.lenis body{height:auto}
     <nav aria-label="Menu complet">
       <ul class="menu-links">
         <li><a href="offre.html"><span class="menu-n" aria-hidden="true">01</span><span class="menu-t">Offre et prix</span><span class="menu-s">Signature 2&nbsp;900&nbsp;€, Signature+ 3&nbsp;500&nbsp;€, Audit 390&nbsp;€</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="estimation.html"><span class="menu-n" aria-hidden="true">02</span><span class="menu-t">Estimation et diagnostic</span><span class="menu-s">Un ordre de prix, ou ce qui vous coûte des ventes</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="portfolio.html"><span class="menu-n" aria-hidden="true">03</span><span class="menu-t">Portfolio</span><span class="menu-s">Une boutique en ligne et des concepts par métier</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="estimation.html"><span class="menu-n" aria-hidden="true">02</span><span class="menu-t">Où en êtes-&#8288;vous&nbsp;?</span><span class="menu-s">Un ordre de prix, ou ce qui vous coûte des ventes</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="portfolio.html"><span class="menu-n" aria-hidden="true">03</span><span class="menu-t">Portfolio</span><span class="menu-s">Une boutique en ligne et dix-&#8288;huit concepts</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="index.html#methode"><span class="menu-n" aria-hidden="true">04</span><span class="menu-t">Méthode</span><span class="menu-s">Six étapes, du premier appel à la mise en ligne</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="accompagnement.html" aria-current="page"><span class="menu-n" aria-hidden="true">05</span><span class="menu-t">Accompagnement</span><span class="menu-s">190&nbsp;€ par mois, après la mise en ligne</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="a-propos.html"><span class="menu-n" aria-hidden="true">06</span><span class="menu-t">À propos</span><span class="menu-s">Qui dessine, code et vous répond</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
@@ -479,7 +479,7 @@ html.lenis,html.lenis body{height:auto}
         <ul>
           <li>3&nbsp;h par mois pour des modifications, des conseils ou un appel.</li>
           <li>Un compte rendu écrit après chaque demande, avec le décompte des heures.</li>
-          <li>Réponse sous 48&nbsp;h ouvrées.</li>
+          <li>Réponse sous 24&nbsp;h ouvrées.</li>
         </ul>
         <p class="ac-price"><b>190&nbsp;€ / mois</b> · engagement 3&nbsp;mois</p>
       </li>
@@ -491,10 +491,10 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap">
     <h2 class="h2" id="ac-how" style="font-size:var(--fs-5);margin-bottom:var(--sp-3)">Comment se passe une demande.</h2>
     <ol class="ac-steps">
-      <li><p class="k">01 · Vous</p><h3>Vous écrivez la demande</h3><p>Dans votre espace, rubrique <a href="espace-client/retouches.html">Retouches</a>, ou par e-&#8288;mail. En une phrase, avec la page concernée.</p></li>
-      <li><p class="k">02 · Moi</p><h3>Je réponds et j’estime le temps</h3><p>Si ça sort du forfait, je vous le dis avant de commencer, avec un prix. Je réponds par e-&#8288;mail.</p></li>
+      <li><p class="k">01 · Vous</p><h3>Vous écrivez la demande</h3><p>Dans votre espace, rubrique <a href="espace-client/retouches.html">Retouches</a>, ou par e-&#8288;mail&nbsp;: ce sont les deux seuls canaux. En une phrase, avec la page concernée.</p></li>
+      <li><p class="k">02 · Moi</p><h3>Je réponds et j’estime le temps</h3><p>Sous 24&nbsp;h ouvrées, par e-&#8288;mail. Si ça dépasse le temps qu’il vous reste, je vous le dis avant de commencer, avec le prix.</p></li>
       <li><p class="k">03 · Moi</p><h3>Je fais la modification</h3><p>Sur votre boutique, avec mon accès collaborateur. Si c’est visuel, vous la validez par e-&#8288;mail&nbsp;; la demande passe alors en «&nbsp;Faite&nbsp;» dans <a href="espace-client/retouches.html">Retouches</a>.</p></li>
-      <li><p class="k">04 · Vous</p><h3>Vous recevez le compte rendu</h3><p>Ce qui a été fait, et le temps pris sur vos 3&nbsp;h du mois.</p></li>
+      <li><p class="k">04 · Vous</p><h3>Vous recevez le compte rendu</h3><p>Ce qui a été fait, et le temps pris sur vos 3&nbsp;h du mois, compté au quart d’heure.</p></li>
     </ol>
   </div>
 </section>
@@ -507,8 +507,12 @@ html.lenis,html.lenis body{height:auto}
         <tbody>
           <tr><th scope="row">Prix</th><td>190&nbsp;€ par mois. TVA non applicable, art. 293 B du CGI.</td></tr>
           <tr><th scope="row">Temps</th><td>3&nbsp;h par mois&nbsp;: modifications, conseils ou un appel.</td></tr>
-          <tr><th scope="row">Durée</th><td>Engagement de 3&nbsp;mois.</td></tr>
-          <tr><th scope="row">Délai de réponse</th><td>Sous 48&nbsp;h ouvrées.</td></tr>
+          <tr><th scope="row">Durée</th><td>Engagement de 3&nbsp;mois. Chaque mois court de date à date, depuis le début du contrat.</td></tr>
+          <tr><th scope="row">Décompte</th><td>Au quart d’heure supérieur, 15&nbsp;minutes au minimum par demande. Changer un texte ou une image compte 15&nbsp;minutes&nbsp;; une demande de 20&nbsp;minutes en compte 30.</td></tr>
+          <tr><th scope="row">Heures non utilisées</th><td>Reportées sur le mois suivant seulement, 3&nbsp;h au plus.</td></tr>
+          <tr><th scope="row">Au-delà</th><td>20&nbsp;€ le quart d’heure, annoncé avant de commencer et seulement si vous l’acceptez.</td></tr>
+          <tr><th scope="row">Demandes</th><td>Par e-&#8288;mail ou dans votre espace client. Traitées dans l’ordre d’arrivée, sans service d’urgence.</td></tr>
+          <tr><th scope="row">Délai de réponse</th><td>Sous 24&nbsp;h ouvrées.</td></tr>
           <tr><th scope="row">Paiement</th><td>Mensuel.</td></tr>
           <tr><th scope="row">Suivi</th><td>Votre espace client reste ouvert pendant le forfait.</td></tr>
         </tbody>
@@ -519,10 +523,10 @@ html.lenis,html.lenis body{height:auto}
       <h2 class="h2" style="font-size:var(--fs-5);margin-bottom:var(--sp-2)">Hors forfait, sur devis.</h2>
       <ul class="rdv-list">
         <li class="rdv-item"><span class="ic" aria-hidden="true">+</span><div><h3>Nouvelles pages ou fonctions</h3><p>Un devis à part, avec un prix fixe.</p></div></li>
-        <li class="rdv-item"><span class="ic" aria-hidden="true">+</span><div><h3>Photos et rédaction</h3><p>En options, par lot de 10&nbsp;: rédaction de fiches produits 150&nbsp;€, retouche photos 140&nbsp;€, visuels produits mis en scène 150&nbsp;€.</p></div></li>
+        <li class="rdv-item"><span class="ic" aria-hidden="true">+</span><div><h3>Photos et rédaction</h3><p>En options, par lot de 10&nbsp;: rédaction des fiches produits 150&nbsp;€, retouche des photos produits 140&nbsp;€, produits mis en scène 150&nbsp;€.</p></div></li>
         <li class="rdv-item"><span class="ic" aria-hidden="true">+</span><div><h3>Publicité et applications tierces</h3><p>Abonnements et réglages d’applications payantes.</p></div></li>
       </ul>
-      <p class="rdv-note" style="margin-top:1rem">Sans forfait, vous pouvez aussi me demander un devis ponctuel, ou ajouter une option&nbsp;: page ou section sur mesure, 300&nbsp;€ la page.</p>
+      <p class="rdv-note" style="margin-top:1rem">Sans forfait, vous pouvez aussi me demander un devis ponctuel.</p>
     </div>
   </div>
 </section>
@@ -553,7 +557,7 @@ html.lenis,html.lenis body{height:auto}
     </div>
   </div>
   <div class="wrap foot-bas">
-    <nav class="foot-nav" aria-label="Pied de page"><a href="offre.html">Offre et prix</a><a href="portfolio.html">Portfolio</a><a href="index.html#methode">Méthode</a><a href="accompagnement.html" aria-current="page">Accompagnement</a><a href="estimation.html">Estimation et diagnostic</a><a href="a-propos.html">À propos</a><a href="espace-client.html">Espace client</a><a href="espace-client/login.html">Connexion client</a><a href="rendez-vous.html">Réserver un appel</a><a href="plan-du-site.html">Plan du site</a></nav>
+    <nav class="foot-nav" aria-label="Pied de page"><a href="offre.html">Offre et prix</a><a href="portfolio.html">Portfolio</a><a href="index.html#methode">Méthode</a><a href="accompagnement.html" aria-current="page">Accompagnement</a><a href="estimation.html">Où en êtes-&#8288;vous&nbsp;?</a><a href="a-propos.html">À propos</a><a href="espace-client.html">Espace client</a><a href="espace-client/login.html">Connexion client</a><a href="rendez-vous.html">Réserver un appel</a><a href="plan-du-site.html">Plan du site</a></nav>
     <p class="foot-legal">Entrepreneur individuel (EI), micro-&#8288;entreprise&nbsp;· SIRET&nbsp;993&nbsp;357&nbsp;805&nbsp;00015&nbsp;· 61&nbsp;rue de&nbsp;Lyon, 75012&nbsp;Paris&nbsp;· <a class="mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
     <p class="foot-legal foot-legal-2"><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV prestations</a> · <a href="confidentialite.html">Confidentialité</a> · TVA non applicable, art. 293&nbsp;B du CGI · © 2026 TETU Industries, dessiné et codé à Paris</p>
   </div>

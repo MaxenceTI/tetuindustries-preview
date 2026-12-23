@@ -28,7 +28,16 @@
   var COURT = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var MOISC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-  var state = { objet: '', day: null, time: '' };
+  var state = { objet: '', day: null, time: '', reco: '' };
+  /* « Qui vous a recommandé ? » (facultatif) : le champ ne sert qu'avec ce script, il reste caché sans lui.
+     La réponse part dans le message ; elle identifie un éventuel parrain (CGV, article 9). */
+  var reco = card.querySelector('[data-rdv-reco]'), recoIn = reco && reco.querySelector('input');
+  if (reco && recoIn) {
+    reco.hidden = false;
+    var lireReco = function () { state.reco = recoIn.value.replace(/\s+/g, ' ').trim().slice(0, 80); };
+    lireReco(); /* bouton Retour du navigateur : champ déjà rempli */
+    recoIn.addEventListener('input', function () { lireReco(); update(); });
+  }
   /* Objet demandé par le lien (?objet=audit, ou le libellé complet), sinon celui du résumé
      laissé par l'estimation ou le diagnostic (TI.resume, v12.js) : il est présélectionné, et le
      résumé part dans le message. Rien n'est envoyé tant que le visiteur n'envoie pas son e-mail. */
@@ -60,7 +69,7 @@
   var message = '';
 
   function heures(day) {
-    var sat = day.getDay() === 6, out = [], h = sat ? 10 : 9, end = sat ? 12 : 13;
+    var sat = day.getDay() === 6, out = [], h = sat ? 10 : 8, end = sat ? 12 : 13;
     for (; h < end; h++) { out.push(h + ' h'); out.push(h + ' h 30'); }
     return out;
   }
@@ -89,12 +98,13 @@
     else lines.push('Je souhaite réserver un appel de 30 minutes.');
     if (state.objet) lines.push('Objet\u00a0: ' + state.objet + '.');
     if (resume) lines = lines.concat(resume.lignes);
+    if (state.reco) lines.push('Recommandé par\u00a0: ' + state.reco + '.');
     lines.push('', 'Ce que je vends\u00a0: ', 'Ce que je cherche\u00a0: ', '', 'Merci,');
     link.setAttribute('href', 'mailto:contact@tetuindustries.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n')));
     message = 'À\u00a0: contact@tetuindustries.com\nObjet\u00a0: ' + subject + '\n\n' + lines.join('\n');
     var parts = [];
     if (state.objet) parts.push(state.objet);
-    /* « à 9 h » ne quitte jamais la date : insécables dans le résumé affiché */
+    /* « à 8 h » ne quitte jamais la date : insécables dans le résumé affiché */
     if (state.day && state.time) parts.push(longDate(state.day).replace(/ (\S+)$/, ' $1') + ' à ' + state.time.replace(/ /g, ' '));
     if (status) status.textContent = parts.length ? 'Votre demande\u00a0: ' + parts.join(', ') + '.' : '';
     if (btn) btn.textContent = state.day && state.time ? 'Envoyer ma demande' : 'Demander un créneau';

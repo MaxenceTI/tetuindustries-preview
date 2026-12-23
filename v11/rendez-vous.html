@@ -6,14 +6,14 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réserver un appel de 30 minutes · TETU Industries</title>
-<meta name="description" content="Un appel de 30 minutes avec Maxence Tetu, la personne qui fera le travail. Gratuit, sans engagement, de 9 h à 13 h en semaine et de 10 h à 12 h le samedi.">
+<meta name="description" content="Un appel de 30 minutes avec Maxence Tetu, la personne qui fera le travail. Gratuit, sans engagement, de 8 h à 13 h en semaine et de 10 h à 12 h le samedi.">
 <!-- partage -->
 <link rel="canonical" href="https://maxenceti.github.io/tetuindustries-preview/v11/rendez-vous.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TETU Industries">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Réserver un appel de 30 minutes · TETU Industries">
-<meta property="og:description" content="Un appel de 30 minutes avec Maxence Tetu, la personne qui fera le travail. Gratuit, sans engagement, de 9 h à 13 h en semaine et de 10 h à 12 h le samedi.">
+<meta property="og:description" content="Un appel de 30 minutes avec Maxence Tetu, la personne qui fera le travail. Gratuit, sans engagement, de 8 h à 13 h en semaine et de 10 h à 12 h le samedi.">
 <meta property="og:url" content="https://maxenceti.github.io/tetuindustries-preview/v11/rendez-vous.html">
 <meta property="og:image" content="https://maxenceti.github.io/tetuindustries-preview/v11/assets/partage/tetu-industries.jpg">
 <meta property="og:image:width" content="1200">
@@ -134,7 +134,7 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hero2-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.1svh,22px);padding:calc(var(--hd-h) + 20px) var(--gut) 26px;text-align:center}
 .hero2 .hero2-copy>*{margin:0}
 .hero2 .h1{max-width:17em;font-size:clamp(2rem,.7rem + 2.5vw + 1.7svh,4.4rem);line-height:1.04;text-wrap:balance}
-.hero2 .h1 em{white-space:nowrap}
+.hero2 .h1 em{white-space:nowrap}@media (max-width:560px){.hero2 .h1 em{white-space:normal}}
 .hero2 .lead{max-width:35em;font-size:var(--fs-4);color:var(--ink-2);text-wrap:balance}
 .hero2 .btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
 .hero2-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.4rem;padding:0;list-style:none;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
@@ -259,7 +259,6 @@ em { font-style: italic; }
 .rdv-card .h2 { font-size: var(--fs-5); }
 .rdv-card p { margin-top: 0.9rem; max-width: 30em; }
 .rdv-card .btn { margin-top: var(--sp-3); }
-.rdv-note { font-weight: 500; color: var(--ink); font-size: var(--fs-3) !important; }
 .rdv-list { display: grid; gap: 0.9rem; }
 .rdv-item { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding: 1.1rem 1.2rem; border-radius: var(--r-m); background: var(--paper-2); border: 1.5px solid var(--line); transition: border-color .3s,transform .4s var(--ease-out),background .3s; }
 @media (hover: hover) and (pointer: fine){.rdv-item:hover { border-color: var(--ink); transform: translateX(6px); background: var(--paper); }}
@@ -276,7 +275,7 @@ em { font-style: italic; }
 @media (min-width: 900px) and (max-width: 1180px){.hd-cta { margin-left: auto; margin-right: 12px; }}
 @media (max-width: 899px){.hd-in { position: relative; padding-inline: 8px; }}
 .lead, .sec-lead, .prose p, .fine, .demo-copy p, .note p { text-wrap: pretty; }
-@media (max-width: 520px){.rdv-card .btn { width: 100%; justify-content: space-between; padding-inline: 1.2rem; }.rdv-card .btn-txt { height: auto; line-height: 1.25; }.rdv-card .btn-txt > span { text-shadow: none; transform: none !important; }}
+@media (max-width: 520px){.rdv-card .btn { width: 100%; justify-content: space-between; padding-inline: 1.2rem; }}
 .rdv-objet { margin: var(--sp-3) 0 0; padding: 0px; border: 0px; min-width: 0px; }
 .rdv-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .rdv-pill { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.45rem 0.95rem 0.45rem 0.75rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper-2); color: var(--ink); font-size: var(--fs-2); font-weight: 500; line-height: 1.25; cursor: pointer; transition: background 0.25s, color 0.25s; }
@@ -362,6 +361,10 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 :root { --ouvre-x: 4%; --ouvre-r: 28px; }
 @media (max-width: 899px){:root { --ouvre-x: 2.5%; --ouvre-r: 18px; }}
 @media (max-width: 359px){.hd2 .brand-nom { max-width: 6.5em; white-space: normal; line-height: 1.1; }.btn { padding-inline: 1rem; }.btn-txt { height: auto; line-height: 1.25; text-align: center; text-wrap: balance; }.btn-txt > span { text-shadow: none; transform: none !important; }}
+.rdv-reco { display: grid; gap: 0.55rem; }
+.rdv-reco input { width: 100%; min-height: 44px; padding: 0.55rem 0.85rem; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: max(16px,var(--fs-2)); }
+.rdv-reco input::placeholder { color: var(--ink-3); }
+.rdv-reco input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 /* fin critique rendez-vous */
 </style>
 <link rel="preload" href="styles.css" as="style">
@@ -409,7 +412,7 @@ html.lenis,html.lenis body{height:auto}
     <div class="hd-tick" data-hd-tick aria-hidden="true">
       <ul data-hd-tick-l>
         <li class="hd-fait" data-hd-ou><span>Vous lisez</span><b></b></li>
-        <li class="hd-fait"><span>Réponse</span><b>sous 48&nbsp;h ouvrées</b></li>
+        <li class="hd-fait"><span>Réponse</span><b>sous 24&nbsp;h ouvrées</b></li>
       </ul>
     </div>
     <nav class="hd-nav" aria-label="Principal">
@@ -417,7 +420,7 @@ html.lenis,html.lenis body{height:auto}
         <li><a href="offre.html">Offre</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="index.html#methode">Méthode</a></li>
-        <li><a href="estimation.html">Estimation</a></li>
+        <li><a href="estimation.html">Où en êtes-&#8288;vous&nbsp;?</a></li>
         <li><a href="a-propos.html">À propos</a></li>
       </ul>
     </nav>
@@ -431,8 +434,8 @@ html.lenis,html.lenis body{height:auto}
     <nav aria-label="Menu complet">
       <ul class="menu-links">
         <li><a href="offre.html"><span class="menu-n" aria-hidden="true">01</span><span class="menu-t">Offre et prix</span><span class="menu-s">Signature 2&nbsp;900&nbsp;€, Signature+ 3&nbsp;500&nbsp;€, Audit 390&nbsp;€</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="estimation.html"><span class="menu-n" aria-hidden="true">02</span><span class="menu-t">Estimation et diagnostic</span><span class="menu-s">Un ordre de prix, ou ce qui vous coûte des ventes</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="portfolio.html"><span class="menu-n" aria-hidden="true">03</span><span class="menu-t">Portfolio</span><span class="menu-s">Une boutique en ligne et des concepts par métier</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="estimation.html"><span class="menu-n" aria-hidden="true">02</span><span class="menu-t">Où en êtes-&#8288;vous&nbsp;?</span><span class="menu-s">Un ordre de prix, ou ce qui vous coûte des ventes</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="portfolio.html"><span class="menu-n" aria-hidden="true">03</span><span class="menu-t">Portfolio</span><span class="menu-s">Une boutique en ligne et dix-&#8288;huit concepts</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="index.html#methode"><span class="menu-n" aria-hidden="true">04</span><span class="menu-t">Méthode</span><span class="menu-s">Six étapes, du premier appel à la mise en ligne</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="accompagnement.html"><span class="menu-n" aria-hidden="true">05</span><span class="menu-t">Accompagnement</span><span class="menu-s">190&nbsp;€ par mois, après la mise en ligne</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="a-propos.html"><span class="menu-n" aria-hidden="true">06</span><span class="menu-t">À propos</span><span class="menu-s">Qui dessine, code et vous répond</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
@@ -468,7 +471,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap rdv-grid">
     <div class="rdv-card" data-hero-in data-rdv data-cal-url="">
       <h2 class="h2" id="rdv-book">Choisissez un créneau.</h2>
-      <p data-rdv-intro>Proposez le jour et l’heure qui vous arrangent, je confirme par e-&#8288;mail sous 24&nbsp;h ouvrées. Les appels ont lieu du lundi au samedi&nbsp;: de 9&nbsp;h à 13&nbsp;h en semaine, de 10&nbsp;h à 12&nbsp;h le samedi. Gratuit et sans engagement.</p>
+      <p data-rdv-intro>Proposez le jour et l’heure qui vous arrangent, je confirme par e-&#8288;mail sous 24&nbsp;h ouvrées. Les appels ont lieu du lundi au samedi&nbsp;: de 8&nbsp;h à 13&nbsp;h en semaine, de 10&nbsp;h à 12&nbsp;h le samedi. Gratuit et sans engagement.</p>
       <div data-rdv-form>
       <div class="rdv-objet cren" role="radiogroup" aria-labelledby="slot-objet-h">
         <p class="cren-h" id="slot-objet-h">1. Objet de l’appel</p>
@@ -485,6 +488,10 @@ html.lenis,html.lenis body{height:auto}
         <p class="cren-h" id="slot-time-h">3. L’heure <span>heure de Paris</span></p>
         <div class="cren-times" data-slot-times role="radiogroup" aria-labelledby="slot-time-h"></div>
       </div>
+      <div class="rdv-reco cren" data-rdv-reco hidden>
+        <label class="cren-h" for="rdv-reco">4. Qui vous a recommandé&nbsp;? <span>facultatif</span></label>
+        <input type="text" id="rdv-reco" name="reco" maxlength="80" autocomplete="off" placeholder="Un nom, ou laissez vide">
+      </div>
       <p class="rdv-status" id="cal-status" aria-live="polite"></p>
       <a class="btn btn-verm btn-lg" id="cal-link" href="mailto:contact@tetuindustries.com?subject=Rendez-vous%2030%20minutes" data-cursor="Écrire"><span class="btn-txt"><span data-rdv-btn>Demander un créneau</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sr-only"> par e-mail à contact@tetuindustries.com</span></a>
       <p class="rdv-note">Le bouton ouvre votre messagerie, avec l’objet et le créneau déjà écrits. Ajoutez deux lignes sur ce que vous vendez, puis envoyez.</p>
@@ -497,7 +504,7 @@ html.lenis,html.lenis body{height:auto}
       <h2 class="sr-only">Comment se passe l’appel</h2>
       <ul class="rdv-list" data-hero-in>
         <li class="rdv-item"><span class="ic" aria-hidden="true">30</span><div><h3>Trente minutes</h3><p>Le temps de comprendre votre projet et de vous dire comment je m’y prendrais.</p></div></li>
-        <li class="rdv-item"><span class="ic" aria-hidden="true">L-S</span><div><h3>Le matin, du lundi au samedi</h3><p>De 9&nbsp;h à 13&nbsp;h en semaine, de 10&nbsp;h à 12&nbsp;h le samedi.</p></div></li>
+        <li class="rdv-item"><span class="ic" aria-hidden="true">L-S</span><div><h3>Le matin, du lundi au samedi</h3><p>De 8&nbsp;h à 13&nbsp;h en semaine, de 10&nbsp;h à 12&nbsp;h le samedi.</p></div></li>
         <li class="rdv-item"><span class="ic" aria-hidden="true">1</span><div><h3>Avec moi</h3><p>Maxence. Celui qui dessine et code votre boutique. Pas d’intermédiaire.</p></div></li>
         <li class="rdv-item"><span class="ic" aria-hidden="true">€</span><div><h3>Ensuite, un devis</h3><p>Si cela vous convient, je vous envoie un devis à prix fixe après l’appel. Pour un audit, le prix est déjà fixé&nbsp;: 390&nbsp;€, réglés à la commande, et déduits si vous signez une refonte dans les 30&nbsp;jours.</p></div></li>
         <li class="rdv-item rdv-arret"><span class="ic" aria-hidden="true">↺</span><div><h3>Et vous pouvez vous arrêter</h3><p>Après la présentation des maquettes, si vous ne souhaitez pas continuer, vous gardez les maquettes et le solde n’est pas réclamé. Le premier versement reste acquis&nbsp;: il couvre le cadrage et le design déjà réalisés. C’est écrit à l’<a href="cgv.html#garantie">article 10 des CGV</a>.</p></div></li>
@@ -530,7 +537,7 @@ html.lenis,html.lenis body{height:auto}
     </div>
   </div>
   <div class="wrap foot-bas">
-    <nav class="foot-nav" aria-label="Pied de page"><a href="offre.html">Offre et prix</a><a href="portfolio.html">Portfolio</a><a href="index.html#methode">Méthode</a><a href="accompagnement.html">Accompagnement</a><a href="estimation.html">Estimation et diagnostic</a><a href="a-propos.html">À propos</a><a href="espace-client.html">Espace client</a><a href="espace-client/login.html">Connexion client</a><a href="rendez-vous.html" aria-current="page">Réserver un appel</a><a href="plan-du-site.html">Plan du site</a></nav>
+    <nav class="foot-nav" aria-label="Pied de page"><a href="offre.html">Offre et prix</a><a href="portfolio.html">Portfolio</a><a href="index.html#methode">Méthode</a><a href="accompagnement.html">Accompagnement</a><a href="estimation.html">Où en êtes-&#8288;vous&nbsp;?</a><a href="a-propos.html">À propos</a><a href="espace-client.html">Espace client</a><a href="espace-client/login.html">Connexion client</a><a href="rendez-vous.html" aria-current="page">Réserver un appel</a><a href="plan-du-site.html">Plan du site</a></nav>
     <p class="foot-legal">Entrepreneur individuel (EI), micro-&#8288;entreprise&nbsp;· SIRET&nbsp;993&nbsp;357&nbsp;805&nbsp;00015&nbsp;· 61&nbsp;rue de&nbsp;Lyon, 75012&nbsp;Paris&nbsp;· <a class="mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
     <p class="foot-legal foot-legal-2"><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV prestations</a> · <a href="confidentialite.html">Confidentialité</a> · TVA non applicable, art. 293&nbsp;B du CGI · © 2026 TETU Industries, dessiné et codé à Paris</p>
   </div>

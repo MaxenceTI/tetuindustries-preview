@@ -134,7 +134,7 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hero2-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.1svh,22px);padding:calc(var(--hd-h) + 20px) var(--gut) 26px;text-align:center}
 .hero2 .hero2-copy>*{margin:0}
 .hero2 .h1{max-width:17em;font-size:clamp(2rem,.7rem + 2.5vw + 1.7svh,4.4rem);line-height:1.04;text-wrap:balance}
-.hero2 .h1 em{white-space:nowrap}
+.hero2 .h1 em{white-space:nowrap}@media (max-width:560px){.hero2 .h1 em{white-space:normal}}
 .hero2 .lead{max-width:35em;font-size:var(--fs-4);color:var(--ink-2);text-wrap:balance}
 .hero2 .btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
 .hero2-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.4rem;padding:0;list-style:none;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
@@ -343,6 +343,9 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 :root { --ouvre-x: 4%; --ouvre-r: 28px; }
 @media (max-width: 899px){:root { --ouvre-x: 2.5%; --ouvre-r: 18px; }}
 @media (max-width: 359px){.hd2 .brand-nom { max-width: 6.5em; white-space: normal; line-height: 1.1; }.btn { padding-inline: 1rem; }.btn-txt { height: auto; line-height: 1.25; text-align: center; text-wrap: balance; }.btn-txt > span { text-shadow: none; transform: none !important; }}
+.toc a { border-left-color: transparent; }
+.toc a.is-on { border-radius: 0px 10px 10px 0px; border-left-color: var(--verm); }
+@media (hover: hover) and (pointer: fine){.toc a:hover { border-radius: 0px 10px 10px 0px; }}
 /* fin critique cgv */
 </style>
 <link rel="preload" href="styles.css" as="style">
@@ -389,7 +392,7 @@ html.lenis,html.lenis body{height:auto}
     <div class="hd-tick" data-hd-tick aria-hidden="true">
       <ul data-hd-tick-l>
         <li class="hd-fait" data-hd-ou><span>Vous lisez</span><b></b></li>
-        <li class="hd-fait"><span>Réponse</span><b>sous 48&nbsp;h ouvrées</b></li>
+        <li class="hd-fait"><span>Réponse</span><b>sous 24&nbsp;h ouvrées</b></li>
       </ul>
     </div>
     <nav class="hd-nav" aria-label="Principal">
@@ -397,7 +400,7 @@ html.lenis,html.lenis body{height:auto}
         <li><a href="offre.html">Offre</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="index.html#methode">Méthode</a></li>
-        <li><a href="estimation.html">Estimation</a></li>
+        <li><a href="estimation.html">Où en êtes-&#8288;vous&nbsp;?</a></li>
         <li><a href="a-propos.html">À propos</a></li>
       </ul>
     </nav>
@@ -411,8 +414,8 @@ html.lenis,html.lenis body{height:auto}
     <nav aria-label="Menu complet">
       <ul class="menu-links">
         <li><a href="offre.html"><span class="menu-n" aria-hidden="true">01</span><span class="menu-t">Offre et prix</span><span class="menu-s">Signature 2&nbsp;900&nbsp;€, Signature+ 3&nbsp;500&nbsp;€, Audit 390&nbsp;€</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="estimation.html"><span class="menu-n" aria-hidden="true">02</span><span class="menu-t">Estimation et diagnostic</span><span class="menu-s">Un ordre de prix, ou ce qui vous coûte des ventes</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="portfolio.html"><span class="menu-n" aria-hidden="true">03</span><span class="menu-t">Portfolio</span><span class="menu-s">Une boutique en ligne et des concepts par métier</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="estimation.html"><span class="menu-n" aria-hidden="true">02</span><span class="menu-t">Où en êtes-&#8288;vous&nbsp;?</span><span class="menu-s">Un ordre de prix, ou ce qui vous coûte des ventes</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="portfolio.html"><span class="menu-n" aria-hidden="true">03</span><span class="menu-t">Portfolio</span><span class="menu-s">Une boutique en ligne et dix-&#8288;huit concepts</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="index.html#methode"><span class="menu-n" aria-hidden="true">04</span><span class="menu-t">Méthode</span><span class="menu-s">Six étapes, du premier appel à la mise en ligne</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="accompagnement.html"><span class="menu-n" aria-hidden="true">05</span><span class="menu-t">Accompagnement</span><span class="menu-s">190&nbsp;€ par mois, après la mise en ligne</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="a-propos.html"><span class="menu-n" aria-hidden="true">06</span><span class="menu-t">À propos</span><span class="menu-s">Qui dessine, code et vous répond</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
@@ -439,7 +442,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap">
     <p class="crumb" data-hero-in><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>CGV</span></p>
     <h1 class="h1" id="cgv-title">Conditions générales de vente <em>de prestations</em></h1>
-    <p class="lead" data-hero-in>Prix, délais, paiement, propriété de la boutique.</p>
+    <p class="lead" data-hero-in>Prix, options, délais, paiement, propriété de la boutique, Accompagnement et données de vos clients.</p>
   </div>
 </section>
 
@@ -447,42 +450,62 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap legal-wrap">
     <nav class="toc" data-toc aria-label="Sommaire de la page">
       <a href="#objet">1. Objet</a>
-      <a href="#prix">2. Prix</a>
+      <a href="#prix">2. Prix et options</a>
       <a href="#delais">3. Délais</a>
       <a href="#paiement">4. Paiement</a>
       <a href="#allers-retours">5. Allers-retours de design</a>
-      <a href="#apres">6. Après la livraison</a>
-      <a href="#propriete">7. Propriété de la boutique</a>
+      <a href="#apres">6. Après la mise en ligne</a>
+      <a href="#propriete">7. Propriété de la boutique et accès</a>
       <a href="#droit">8. Rétractation, médiation, droit applicable</a>
       <a href="#parrainage">9. Parrainage</a>
       <a href="#garantie">10. Arrêt après la présentation des maquettes</a>
+      <a href="#accompagnement">11. Accompagnement</a>
+      <a href="#donnees">12. Données de vos clients</a>
     </nav>
     <div class="prose">
       <h2 id="objet">1. Objet</h2>
-      <p>Ces conditions encadrent la création de boutiques Shopify par Maxence Tetu (TETU Industries)&nbsp;: formules Signature et Signature+, Accompagnement et audit de boutique.</p>
+      <p>Ces conditions encadrent les prestations de Maxence Tetu, sous le nom TETU Industries&nbsp;: la création de boutiques Shopify (Signature et Signature+), l’audit de boutique et l’Accompagnement. Elles s’appliquent à tout devis signé.</p>
       <p>Prestataire&nbsp;: TETU Industries, Maxence Tetu, entrepreneur individuel (EI), SIRET 993&nbsp;357&nbsp;805&nbsp;00015, 61 rue de Lyon, 75012 Paris, <a href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a>.</p>
-      <h2 id="prix">2. Prix</h2>
-      <p>Signature&nbsp;: 2&nbsp;900&nbsp;€, nouvelle boutique, jusqu’à 8&nbsp;modèles de page. Signature+&nbsp;: 3&nbsp;500&nbsp;€, refonte ou migration d’une boutique existante. Accompagnement&nbsp;: 190&nbsp;€ par mois (3&nbsp;h par mois, engagement de 3&nbsp;mois, paiement mensuel). Audit de boutique&nbsp;: 390&nbsp;€ (rapport écrit et restitution de 30&nbsp;min, payé à la commande)&nbsp;; ce montant est déduit si une refonte est signée dans les 30&nbsp;jours suivant l’audit.</p>
-      <p>Options&nbsp;: intégration produits 150&nbsp;€ le lot de 20&nbsp;; rédaction de fiches produits 150&nbsp;€ le lot de 10&nbsp;; retouche photos produits 140&nbsp;€ le lot de 10&nbsp;; visuels produits mis en scène 150&nbsp;€ le lot de 10&nbsp;; logo et déclinaisons 250&nbsp;€ (forfait)&nbsp;; page ou section sur mesure 300&nbsp;€ la page.</p>
-      <p>Les prix sont nets, en euros&nbsp;; TVA non applicable, art. 293 B du CGI.</p>
+      <h2 id="prix">2. Prix et options</h2>
+      <p>Signature coûte 2&nbsp;900&nbsp;€ pour une nouvelle boutique, avec jusqu’à 8&nbsp;modèles de page. Une page sur mesure compte comme l’un de ces huit modèles. Signature+ coûte 3&nbsp;500&nbsp;€ pour la refonte ou la migration d’une boutique existante. Les 20&nbsp;fiches produits sont comprises dans Signature et Signature+.</p>
+      <p>L’audit de boutique coûte 390&nbsp;€&nbsp;: un rapport écrit et 30&nbsp;minutes de restitution. Ce montant est déduit si vous signez une refonte dans les 30&nbsp;jours qui suivent l’audit. L’Accompagnement coûte 190&nbsp;€ par mois pour 3&nbsp;h de travail, avec un engagement de 3&nbsp;mois (article&nbsp;11).</p>
+      <p>Les options ne s’ajoutent au devis que si vous les choisissez. Pour remplir la boutique&nbsp;: les fiches produits au-delà des 20 comprises, 130&nbsp;€ les dix suivantes&nbsp;; la rédaction des fiches, 150&nbsp;€ le lot de 10&nbsp;; la retouche des photos produits, 140&nbsp;€ le lot de 10&nbsp;; les produits mis en scène, 150&nbsp;€ le lot de 10&nbsp;visuels.</p>
+      <p>Pour aller plus loin&nbsp;: le logo et ses déclinaisons, 290&nbsp;€&nbsp;; un gabarit d’article de blog, 190&nbsp;€&nbsp;; la boutique en anglais, 390&nbsp;€ pour les pages du site, sans les fiches produits&nbsp;; une adresse e-&#8288;mail à votre nom, 90&nbsp;€. Deux options sont réservées à Signature+&nbsp;: les pages de l’ancien site, 290&nbsp;€ jusqu’à 10&nbsp;pages, et les avis de l’ancien site, 190&nbsp;€, non facturés s’ils ne peuvent pas être récupérés.</p>
+      <p>Les prix sont nets, en euros. TVA non applicable, art. 293&nbsp;B du CGI. Le montant du devis signé est celui de la facture.</p>
+      <p>Une fois la boutique en ligne, vous ne payez chaque mois que votre abonnement Shopify, et votre nom de domaine une fois par an. Rien d’autre ne s’ajoute sans votre accord, une application payante par exemple. Le nom de domaine, vous l’achetez vous-même, à votre nom&nbsp;; je le relie ensuite à la boutique.</p>
       <h2 id="delais">3. Délais</h2>
-      <p>Trois semaines en Signature, quatre en Signature+, à compter du devis signé et de la réception des contenus.</p>
+      <p>Comptez trois semaines en Signature et quatre en Signature+, à partir du devis signé et de la réception de vos contenus. Pour l’audit, le rapport vous est remis sous 5&nbsp;jours ouvrés après l’ouverture de l’accès à votre boutique.</p>
       <h2 id="paiement">4. Paiement</h2>
-      <p>Signature et Signature+&nbsp;: en deux fois, 50&nbsp;% à la commande, 50&nbsp;% à la livraison (mise en ligne et remise de la boutique). En cas de retard de paiement, les pénalités de retard prévues par la loi s’appliquent&nbsp;: taux d’intérêt appliqué par la Banque centrale européenne à son opération de refinancement la plus récente, majoré de 10&nbsp;points de pourcentage, ainsi qu’une indemnité forfaitaire pour frais de recouvrement de 40&nbsp;€ (article L441-10 du Code de commerce).</p>
+      <p>Signature et Signature+ se règlent en deux fois&nbsp;: 50&nbsp;% à la commande, 50&nbsp;% à la mise en ligne. L’audit se règle à la commande, l’Accompagnement chaque mois.</p>
+      <p>En cas de retard de paiement, les pénalités prévues par la loi s’appliquent&nbsp;: le taux d’intérêt appliqué par la Banque centrale européenne à son opération de refinancement la plus récente, majoré de 10&nbsp;points de pourcentage, et une indemnité forfaitaire de 40&nbsp;€ pour frais de recouvrement (article L441-10 du Code de commerce).</p>
       <h2 id="allers-retours">5. Allers-retours de design</h2>
-      <p>Deux allers-retours de retouches sur la maquette sont inclus avant l’intégration, en Signature comme en Signature+. En Signature+, la refonte comprend aussi les redirections d’URL et la reprise des données produits et clients&nbsp;; la boutique actuelle reste en ligne jusqu’à la bascule.</p>
-      <h2 id="apres">6. Après la livraison</h2>
-      <p>Pendant 30&nbsp;jours après la mise en ligne, je corrige ce qui ne fonctionne pas comme prévu, pour les correctifs liés à la livraison. La livraison comprend aussi une formation d’une heure en visio et un guide de prise en main. Dans l’Accompagnement, la réponse est donnée sous 48&nbsp;heures ouvrées.</p>
-      <h2 id="propriete">7. Propriété de la boutique</h2>
-      <p>La boutique est remise à votre nom. Boutique neuve&nbsp;: transfert de la boutique Shopify. Boutique existante&nbsp;: je travaille avec une invitation collaborateur Shopify, retirée à la fin du projet. L’abonnement Shopify, le thème et les applications payantes restent à votre charge.</p>
+      <p>Avant l’intégration, deux allers-retours de retouches sur les maquettes sont compris, en Signature comme en Signature+. En Signature+, je reprends aussi vos produits et vos clients et je mets en place les redirections d’URL&nbsp;; votre boutique actuelle reste en ligne jusqu’à la bascule.</p>
+      <h2 id="apres">6. Après la mise en ligne</h2>
+      <p>Pendant 30&nbsp;jours après la mise en ligne, je corrige ce qui ne fonctionne pas comme prévu dans ce que j’ai livré. Vous recevez aussi une formation d’une heure en visio et un guide de prise en main.</p>
+      <h2 id="propriete">7. Propriété de la boutique et accès</h2>
+      <p>Pour une boutique neuve, je crée la boutique Shopify de mon côté, puis je vous la transfère dès que le solde est réglé. Elle est alors à votre nom, sur votre abonnement. Pour une boutique existante, je travaille avec une invitation collaborateur Shopify. Dans les deux cas, je ne vous demande jamais de mot de passe.</p>
+      <p>Je garde un accès collaborateur pendant les 30&nbsp;jours de corrections, puis je le retire et je vous préviens par e-&#8288;mail. Si vous prenez l’Accompagnement, vous m’ouvrez un nouvel accès pour la durée du contrat.</p>
+      <p>Pour l’audit, je demande un accès en lecture, plus les droits Thèmes et Code pour lire votre thème. Je ne modifie rien sur la boutique en ligne.</p>
+      <p>L’abonnement Shopify, le nom de domaine, les thèmes et les applications payantes restent à votre charge.</p>
       <h2 id="droit">8. Rétractation, médiation, droit applicable</h2>
-      <p>Le droit français est applicable. En cas de litige, le tribunal compétent est le tribunal des activités économiques de Paris. Les prestations sont destinées à des clients professionnels&nbsp;: elles ne sont pas soumises au droit de rétractation. Le droit de rétractation légal de 14&nbsp;jours s’applique, le cas échéant, aux clients consommateurs, qui peuvent aussi recourir gratuitement à un médiateur de la consommation&nbsp;; ses coordonnées leur sont remises avant toute commande.</p>
+      <p>Les prestations s’adressent à des clients professionnels&nbsp;: elles ne sont donc pas soumises au droit de rétractation. Si vous commandez en tant que consommateur, vous disposez du délai légal de rétractation de 14&nbsp;jours, et vous pouvez recourir gratuitement à un médiateur de la consommation, dont les coordonnées vous sont remises avant toute commande.</p>
+      <p>Le droit français s’applique. En cas de litige, le tribunal compétent est le tribunal des activités économiques de Paris.</p>
       <h2 id="parrainage">9. Parrainage</h2>
       <p>Seuls les clients dont la boutique a été livrée peuvent parrainer. Le filleul est identifié par le lien de parrainage transmis par le parrain, ou par sa réponse à la question «&nbsp;Qui vous a recommandé&nbsp;?&nbsp;» posée avant le rendez-vous.</p>
       <p>Récompense du parrain, au choix&nbsp;: un mois d’Accompagnement offert, ou un avoir de 190&nbsp;€ sur une prestation. La récompense n’est jamais versée en argent. Elle est acquise lorsque le filleul a payé l’acompte de 50&nbsp;% de sa commande.</p>
       <p>Le filleul ne bénéficie d’aucune remise au titre du parrainage. Le parrainage n’est jamais échangé contre un avis.</p>
       <h2 id="garantie">10. Arrêt après la présentation des maquettes</h2>
       <p>Si, après la présentation des maquettes, vous ne souhaitez pas continuer, vous me le dites et nous nous arrêtons là. Vous gardez les maquettes, je ne réclame pas le solde, et aucun autre montant ne vous est demandé. Le premier versement reste acquis&nbsp;: il couvre le travail de cadrage et de design déjà réalisé. Cette possibilité vaut pour Signature et Signature+, une fois les maquettes présentées et avant le début de l’intégration.</p>
+      <h2 id="accompagnement">11. Accompagnement</h2>
+      <p>L’Accompagnement coûte 190&nbsp;€ par mois pour 3&nbsp;h de travail sur votre boutique&nbsp;: des modifications, des conseils ou un appel. L’engagement est de 3&nbsp;mois. Chaque mois court de date à date, à partir du jour où le contrat commence.</p>
+      <p>Vous m’écrivez vos demandes par e-&#8288;mail ou dans votre espace client, et je vous réponds sous 24&nbsp;h ouvrées. Les demandes sont traitées dans l’ordre où elles arrivent&nbsp;: il n’y a pas de service d’urgence.</p>
+      <p>Le temps passé est compté au quart d’heure supérieur, avec 15&nbsp;minutes au minimum par demande. Changer un texte ou une image compte donc 15&nbsp;minutes, et une demande qui prend 20&nbsp;minutes en compte 30. Après chaque demande, vous recevez un compte rendu avec le temps pris et ce qu’il reste sur le mois.</p>
+      <p>Les heures non utilisées passent sur le mois suivant seulement, dans la limite de 3&nbsp;h. Si une demande dépasse le temps qu’il vous reste, je vous le dis avant de commencer&nbsp;: le dépassement est facturé 20&nbsp;€ le quart d’heure, et seulement si vous l’acceptez.</p>
+      <h2 id="donnees">12. Données de vos clients</h2>
+      <p>Pour construire ou suivre votre boutique, je peux avoir accès aux données de vos clients&nbsp;: noms, adresses, commandes. Pour ces données, vous êtes responsable du traitement et j’agis comme sous-traitant, au sens de l’article&nbsp;28 du RGPD.</p>
+      <p>Je ne les traite que pour la prestation prévue au devis, et selon vos instructions. Je les garde confidentielles, je les protège, je ne les transmets à personne et je ne confie leur traitement à aucun autre prestataire sans votre accord écrit.</p>
+      <p>Je vous aide à répondre aux personnes qui exercent leurs droits sur leurs données. En cas de violation de données, je vous préviens sans délai après en avoir eu connaissance. Je vous donne les informations utiles pour montrer que ces obligations sont respectées.</p>
+      <p>À la fin de la prestation, je retire mes accès et, selon votre choix, je vous rends ou je supprime les fichiers que j’aurais pu exporter, par exemple pour une migration. Ce que je fais de vos propres coordonnées est décrit sur la page <a href="confidentialite.html">Confidentialité</a>.</p>
     </div>
   </div>
 </section>
@@ -503,7 +526,7 @@ html.lenis,html.lenis body{height:auto}
     </div>
   </div>
   <div class="wrap foot-bas">
-    <nav class="foot-nav" aria-label="Pied de page"><a href="offre.html">Offre et prix</a><a href="portfolio.html">Portfolio</a><a href="index.html#methode">Méthode</a><a href="accompagnement.html">Accompagnement</a><a href="estimation.html">Estimation et diagnostic</a><a href="a-propos.html">À propos</a><a href="espace-client.html">Espace client</a><a href="espace-client/login.html">Connexion client</a><a href="rendez-vous.html">Réserver un appel</a><a href="plan-du-site.html">Plan du site</a></nav>
+    <nav class="foot-nav" aria-label="Pied de page"><a href="offre.html">Offre et prix</a><a href="portfolio.html">Portfolio</a><a href="index.html#methode">Méthode</a><a href="accompagnement.html">Accompagnement</a><a href="estimation.html">Où en êtes-&#8288;vous&nbsp;?</a><a href="a-propos.html">À propos</a><a href="espace-client.html">Espace client</a><a href="espace-client/login.html">Connexion client</a><a href="rendez-vous.html">Réserver un appel</a><a href="plan-du-site.html">Plan du site</a></nav>
     <p class="foot-legal">Entrepreneur individuel (EI), micro-&#8288;entreprise&nbsp;· SIRET&nbsp;993&nbsp;357&nbsp;805&nbsp;00015&nbsp;· 61&nbsp;rue de&nbsp;Lyon, 75012&nbsp;Paris&nbsp;· <a class="mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
     <p class="foot-legal foot-legal-2"><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html" aria-current="page">CGV prestations</a> · <a href="confidentialite.html">Confidentialité</a> · TVA non applicable, art. 293&nbsp;B du CGI · © 2026 TETU Industries, dessiné et codé à Paris</p>
   </div>

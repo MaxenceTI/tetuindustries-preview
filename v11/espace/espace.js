@@ -500,7 +500,7 @@
       }
       remarques.forEach(function (r) { if (r.etat === 'brouillon') { r.etat = 'envoyee'; } });
       terminer(nb > 1 ? 'Vos ' + nb + ' remarques sont envoyées.' : 'Votre remarque est envoyée.',
-        'Je vous réponds sous 48 h ouvrées, avec la version 2 de la maquette.');
+        'Je vous réponds sous 24 h ouvrées, avec la version 2 de la maquette.');
     });
 
     dessiner();

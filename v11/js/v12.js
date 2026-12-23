@@ -594,11 +594,15 @@
     })();
 
     /* ---------- Estimation en quatre questions ----------
-       Les prix viennent de la page Offre. Rien n'est envoyé : tout est calculé dans la page.
+       Les prix viennent de la page Offre et des CGV (grille du 23/12). Rien n'est envoyé : tout est calculé dans la page.
+       L'estimation annonce le prix de l'offre seul. Les options utiles sont proposées en cases NON cochées :
+       le total ne monte que si le visiteur les coche lui-même. Les 20 fiches produits sont comprises.
        Sans JavaScript, le panneau de droite affiche la marche à suivre et les prix restent lisibles sur la page Offre. */
     var estForm = $('[data-est]');
     if (estForm) (function () {
-      var out = $('[data-est-out]'), PRIX = { sig: 2900, sigp: 3500, audit: 390, prod: 150, texte: 150, photo: 150, logo: 250, page: 300 };
+      var out = $('[data-est-out]'), PRIX = { sig: 2900, sigp: 3500, audit: 390, fiches10: 130, texte: 150, retouche: 140, logo: 290, pagesAncien: 290, avisAncien: 190 };
+      /* options cochées par le visiteur, gardées d'une réponse à l'autre */
+      var choisies = {};
       var CONCEPTS = {
         surmesure: [['travee', 'Travée'], ['pignon', 'Pignon']],
         abo: [['brulerie-nord', 'Brûlerie Nord'], ['gazouille', 'Gazouille']],
@@ -686,20 +690,29 @@
           etat === 'doute' ? euros(base) + ' à ' + euros(baseHaut) : base, null));
         total += base; haut += baseHaut;
 
-        /* Les produits */
-        var lots = { petit: 1, moyen: 3 }[taille];
-        if (lots) {
-          opts.push(ligne('Intégration des produits', PRIX.prod * lots, lots + (lots > 1 ? ' lots de 20 produits' : ' lot de 20 produits'))); optTotal += PRIX.prod * lots;
-          total += PRIX.prod * lots; haut += PRIX.prod * lots;
-        } else {
-          notes.push('Au-delà de 100 produits, l’import se fait par fichier plutôt qu’à la main. On le chiffre pendant l’appel, c’est en général moins cher que l’intégration au lot.');
+        /* Les produits : les 20 premières fiches sont comprises */
+        if (taille === 'moyen') {
+          notes.push('Les 20\u00a0premières fiches produits sont comprises. Au-delà, chaque lot de dix fiches coûte 130\u00a0€, chiffré au devis selon votre nombre exact de produits.');
+        } else if (taille === 'grand') {
+          notes.push('Les 20\u00a0premières fiches produits sont comprises. Au-delà de 100\u00a0produits, l’import se fait par fichier plutôt qu’à la main\u00a0: on le chiffre pendant l’appel.');
         }
 
-        /* Ce qui manque */
-        var nLots = taille === 'petit' ? 1 : 2;
-        if (a.indexOf('logo') < 0) { opts.push(ligne('Logo et déclinaisons', PRIX.logo, 'forfait')); optTotal += PRIX.logo; total += PRIX.logo; haut += PRIX.logo; }
-        if (a.indexOf('photos') < 0) { opts.push(ligne('Visuels produits mis en scène', PRIX.photo * nLots, nLots + (nLots > 1 ? ' lots de 10' : ' lot de 10'))); optTotal += PRIX.photo * nLots; total += PRIX.photo * nLots; haut += PRIX.photo * nLots; }
-        if (a.indexOf('textes') < 0) { opts.push(ligne('Rédaction des fiches produits', PRIX.texte * nLots, nLots + (nLots > 1 ? ' lots de 10' : ' lot de 10'))); optTotal += PRIX.texte * nLots; total += PRIX.texte * nLots; haut += PRIX.texte * nLots; }
+        /* Les options utiles, proposées sans être cochées */
+        var nLots = taille === 'petit' ? 1 : 2, lotsTxt = nLots + (nLots > 1 ? ' lots de 10' : ' lot de 10');
+        var propose = function (cle, nom, prix, detail) {
+          var on = !!choisies[cle];
+          if (on) { optTotal += prix; total += prix; haut += prix; nomsPris.push(nom); }
+          opts.push('<label class="est-line est-opt"><span><input type="checkbox" data-est-opt="' + cle + '"' + (on ? ' checked' : '') + '> ' + nom + (detail ? '<small>' + detail + '</small>' : '') + '</span><span>+' + euros(prix) + '</span></label>');
+        };
+        var nomsPris = [];
+        if (a.indexOf('logo') < 0) propose('logo', 'Logo et déclinaisons', PRIX.logo, 'forfait, fichiers sources compris');
+        if (a.indexOf('textes') < 0) propose('textes', 'Rédaction des fiches produits', PRIX.texte * nLots, lotsTxt);
+        if (a.indexOf('photos') > -1) propose('retouche', 'Retouche des photos produits', PRIX.retouche * nLots, lotsTxt + ', à partir de vos photos');
+        else notes.push('Les photos viennent de vous, ou d’un photographe que vous choisissez\u00a0: la retouche se fait à partir de vos photos, pas à leur place.');
+        if (etat === 'refonte' || etat === 'migration') {
+          propose('pages', 'Pages de l’ancien site', PRIX.pagesAncien, 'jusqu’à 10 pages, Signature+');
+          propose('avis', 'Avis de l’ancien site', PRIX.avisAncien, 'non facturé s’ils ne sont pas récupérables');
+        }
 
         /* La façon de vendre */
         var spec = b.filter(function (x) { return x !== 'simple'; });
@@ -721,11 +734,12 @@
           + '<p class="est-offre">' + offre + '</p>'
           + '<p class="est-why">' + pourquoi + '</p>'
           + '<div class="est-sum">' + lignes.join('') + '</div>'
+          + '<p class="est-compris">Les 20\u00a0fiches produits sont comprises dans Signature et Signature+.</p>'
           + (opts.length
-            ? '<p class="est-opt-h">Options, parce qu’il vous manque de quoi remplir la boutique</p>'
+            ? '<p class="est-opt-h">À ajouter si besoin, rien n’est coché d’office</p>'
               + '<div class="est-sum est-sum-opt">' + opts.join('') + '</div>'
-              + '<p class="est-sous"><span>Sous-total options</span><span>' + euros(optTotal) + '</span></p>'
-            : '<p class="est-opt-h">Aucune option : vous avez déjà tout ce qu’il faut.</p>')
+              + (optTotal ? '<p class="est-sous"><span>Options choisies</span><span>' + euros(optTotal) + '</span></p>' : '')
+            : '<p class="est-opt-h">Aucune option à prévoir\u00a0: vous avez déjà tout ce qu’il faut.</p>')
           + '<p class="est-tot"><b>Estimation</b><span class="est-prix">' + prix + '</span></p>'
           + '<p class="est-delai">Compter ' + delai + ', à partir du devis signé et de la réception de vos contenus. Paiement en deux fois&nbsp;: moitié à la commande, moitié à la mise en ligne.</p>'
           + (notes.length ? '<p class="est-fine">' + notes.join(' ') + '</p>' : '')
@@ -733,7 +747,7 @@
           + voir.map(function (c) { return '<li><a href="portfolio.html#' + c[0] + '">' + c[1] + ' <span aria-hidden="true">→</span></a></li>'; }).join('')
           + '</ul></div>'
           + '<p class="est-go"><a class="btn btn-verm btn-lg" href="' + hrefRdv + '"><span class="btn-txt"><span>Parler de mon estimation</span></span></a></p>'
-          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur\u00a0: rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est montrée en image sur la <a href="offre.html#ajouts">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
+          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur\u00a0: rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est détaillée sur la <a href="offre.html#ajouts">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
           var q = etatQuery(); w.history.replaceState(null, "", (q ? "?" + q : w.location.pathname) + w.location.hash);
         }
         enCours = { prix: prix.replace(/ /g, ' '), href: hrefRdv };
@@ -746,7 +760,7 @@
         if (b.length) dit.push('ma façon de vendre\u00a0: ' + liste(b.map(function (k) { return REP.besoin[k]; })));
         TI.resume.garder({
           de: 'est', objet: objetRdv, titre: insec('Votre estimation\u00a0: ' + offre + ', ' + prix0),
-          lignes: [insec('Estimation faite sur votre site\u00a0: ' + offre + ', ' + prix0 + ', ' + delai + '.')].concat(dit.length ? ['Mes réponses\u00a0: ' + dit.join('\u00a0; ') + '.'] : [])
+          lignes: [insec('Estimation faite sur votre site\u00a0: ' + offre + ', ' + prix0 + ', ' + delai + '.')].concat(nomsPris.length ? ['Options cochées\u00a0: ' + liste(nomsPris) + '.'] : []).concat(dit.length ? ['Mes réponses\u00a0: ' + dit.join('\u00a0; ') + '.'] : [])
         });
         estBarre();
         if (txt === dernier) return;
@@ -759,6 +773,13 @@
       }
       restaurer();
       estForm.addEventListener('change', calcul);
+      out.addEventListener('change', function (ev) {
+        var c = ev.target, cle = c && c.getAttribute && c.getAttribute('data-est-opt');
+        if (!cle) return;
+        choisies[cle] = c.checked;
+        calcul();
+        var r = out.querySelector('[data-est-opt="' + cle + '"]'); if (r) r.focus();
+      });
       estForm.addEventListener('submit', function (e) { e.preventDefault(); });
       calcul();
     })();
@@ -1485,7 +1506,7 @@
     /* le texte */
     t.textContent = titre;
     if (estAjout) {
-      k.textContent = 'Ajout, en plus du prix';
+      k.textContent = b.getAttribute('data-aj-kicker') || 'Ajout, en plus du prix';
       dd.innerHTML = b.getAttribute('data-aj-d') || '';
       p.innerHTML = '<b>' + (b.getAttribute('data-aj-prix') || '') + '</b><span>' + (b.getAttribute('data-aj-unite') || '') + '</span>';
       p.hidden = false; go.hidden = true;

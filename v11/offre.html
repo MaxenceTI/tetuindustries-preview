@@ -134,7 +134,7 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hero2-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.1svh,22px);padding:calc(var(--hd-h) + 20px) var(--gut) 26px;text-align:center}
 .hero2 .hero2-copy>*{margin:0}
 .hero2 .h1{max-width:17em;font-size:clamp(2rem,.7rem + 2.5vw + 1.7svh,4.4rem);line-height:1.04;text-wrap:balance}
-.hero2 .h1 em{white-space:nowrap}
+.hero2 .h1 em{white-space:nowrap}@media (max-width:560px){.hero2 .h1 em{white-space:normal}}
 .hero2 .lead{max-width:35em;font-size:var(--fs-4);color:var(--ink-2);text-wrap:balance}
 .hero2 .btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
 .hero2-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.4rem;padding:0;list-style:none;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
@@ -403,7 +403,7 @@ html.lenis,html.lenis body{height:auto}
     <div class="hd-tick" data-hd-tick aria-hidden="true">
       <ul data-hd-tick-l>
         <li class="hd-fait" data-hd-ou><span>Vous lisez</span><b></b></li>
-        <li class="hd-fait"><span>Réponse</span><b>sous 48&nbsp;h ouvrées</b></li>
+        <li class="hd-fait"><span>Réponse</span><b>sous 24&nbsp;h ouvrées</b></li>
       </ul>
     </div>
     <nav class="hd-nav" aria-label="Principal">
@@ -411,7 +411,7 @@ html.lenis,html.lenis body{height:auto}
         <li><a href="offre.html" aria-current="page">Offre</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="index.html#methode">Méthode</a></li>
-        <li><a href="estimation.html">Estimation</a></li>
+        <li><a href="estimation.html">Où en êtes-&#8288;vous&nbsp;?</a></li>
         <li><a href="a-propos.html">À propos</a></li>
       </ul>
     </nav>
@@ -425,8 +425,8 @@ html.lenis,html.lenis body{height:auto}
     <nav aria-label="Menu complet">
       <ul class="menu-links">
         <li><a href="offre.html" aria-current="page"><span class="menu-n" aria-hidden="true">01</span><span class="menu-t">Offre et prix</span><span class="menu-s">Signature 2&nbsp;900&nbsp;€, Signature+ 3&nbsp;500&nbsp;€, Audit 390&nbsp;€</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="estimation.html"><span class="menu-n" aria-hidden="true">02</span><span class="menu-t">Estimation et diagnostic</span><span class="menu-s">Un ordre de prix, ou ce qui vous coûte des ventes</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="portfolio.html"><span class="menu-n" aria-hidden="true">03</span><span class="menu-t">Portfolio</span><span class="menu-s">Une boutique en ligne et des concepts par métier</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="estimation.html"><span class="menu-n" aria-hidden="true">02</span><span class="menu-t">Où en êtes-&#8288;vous&nbsp;?</span><span class="menu-s">Un ordre de prix, ou ce qui vous coûte des ventes</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="portfolio.html"><span class="menu-n" aria-hidden="true">03</span><span class="menu-t">Portfolio</span><span class="menu-s">Une boutique en ligne et dix-&#8288;huit concepts</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="index.html#methode"><span class="menu-n" aria-hidden="true">04</span><span class="menu-t">Méthode</span><span class="menu-s">Six étapes, du premier appel à la mise en ligne</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="accompagnement.html"><span class="menu-n" aria-hidden="true">05</span><span class="menu-t">Accompagnement</span><span class="menu-s">190&nbsp;€ par mois, après la mise en ligne</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         <li><a href="a-propos.html"><span class="menu-n" aria-hidden="true">06</span><span class="menu-t">À propos</span><span class="menu-s">Qui dessine, code et vous répond</span><span class="menu-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
@@ -490,7 +490,7 @@ html.lenis,html.lenis body{height:auto}
             <td class="cmp-sig">3&nbsp;semaines, à compter du devis signé et de la réception des contenus</td>
             <td>4&nbsp;semaines, à compter du devis signé et de la réception des contenus</td>
             <td>3&nbsp;h par mois, engagement 3&nbsp;mois</td>
-            <td>Rapport écrit + restitution 30&nbsp;min</td>
+            <td>Rapport écrit sous 5&nbsp;jours ouvrés après l’accès, + restitution 30&nbsp;min</td>
           </tr>
           <tr>
             <th scope="row">Pour qui</th>
@@ -502,7 +502,8 @@ html.lenis,html.lenis body{height:auto}
           <tr>
             <th scope="row">Inclus</th>
             <td class="cmp-sig"><ul class="cmp-list">
-              <li>Jusqu’à 8 modèles de page (accueil, collection, fiche produit…), thème sur mesure</li>
+              <li>Jusqu’à 8 modèles de page (accueil, collection, fiche produit, page sur mesure…), thème sur mesure</li>
+              <li>Les 20&nbsp;fiches produits comprises</li>
               <li>Maquette validée avant le code</li>
               <li>2&nbsp;allers-retours de retouches sur la maquette avant intégration</li>
               <li>Boutique remise à votre nom</li>
@@ -518,7 +519,7 @@ html.lenis,html.lenis body{height:auto}
             <td><ul class="cmp-list">
               <li>3&nbsp;h par mois pour des modifications, des conseils ou un appel</li>
               <li>Un compte rendu écrit après chaque demande, avec le décompte des heures</li>
-              <li>Réponse sous 48&nbsp;h ouvrées</li>
+              <li>Réponse sous 24&nbsp;h ouvrées</li>
             </ul></td>
             <td><ul class="cmp-list">
               <li>Rapport écrit</li>
@@ -529,12 +530,12 @@ html.lenis,html.lenis body{height:auto}
           <tr>
             <th scope="row">Non inclus</th>
             <td class="cmp-sig"><ul class="cmp-list cmp-no">
-              <li>Abonnement Shopify</li>
+              <li>Abonnement Shopify et nom de domaine</li>
               <li>Thème et applications payantes</li>
               <li>Photos et rédaction des fiches produits (proposées en options)</li>
             </ul></td>
             <td><ul class="cmp-list cmp-no">
-              <li>Abonnement Shopify</li>
+              <li>Abonnement Shopify et nom de domaine</li>
               <li>Thème et applications payantes</li>
               <li>Photos et rédaction des fiches produits (proposées en options)</li>
             </ul></td>
@@ -547,10 +548,10 @@ html.lenis,html.lenis body{height:auto}
           </tr>
           <tr>
             <th scope="row">Accès à la boutique</th>
-            <td class="cmp-sig">Boutique neuve&nbsp;: transfert de la boutique Shopify à votre nom</td>
-            <td>Invitation collaborateur Shopify, retirée à la fin du projet. Aucun mot de passe.</td>
+            <td class="cmp-sig">Boutique neuve&nbsp;: transférée à votre nom dès le solde réglé</td>
+            <td>Invitation collaborateur Shopify, retirée après les 30&nbsp;jours de corrections. Aucun mot de passe.</td>
             <td>Modifications faites sur votre boutique, avec mon accès collaborateur</td>
-            <td>Accès collaborateur Shopify. Aucun mot de passe.</td>
+            <td>Accès en lecture, plus Thèmes et Code. Je ne modifie rien sur la boutique en ligne. Aucun mot de passe.</td>
           </tr>
           <tr>
             <th scope="row">Suivi</th>
@@ -588,7 +589,8 @@ html.lenis,html.lenis body{height:auto}
             <div><dt>Délai ou format</dt><dd>3&nbsp;semaines, à compter du devis signé et de la réception des contenus</dd></div>
             <div><dt>Pour qui</dt><dd>Nouvelle boutique</dd></div>
             <div><dt>Inclus</dt><dd><ul class="cmp-list">
-              <li>Jusqu’à 8 modèles de page (accueil, collection, fiche produit…), thème sur mesure</li>
+              <li>Jusqu’à 8 modèles de page (accueil, collection, fiche produit, page sur mesure…), thème sur mesure</li>
+              <li>Les 20&nbsp;fiches produits comprises</li>
               <li>Maquette validée avant le code</li>
               <li>2&nbsp;allers-retours de retouches sur la maquette avant intégration</li>
               <li>Boutique remise à votre nom</li>
@@ -596,11 +598,11 @@ html.lenis,html.lenis body{height:auto}
               <li>30&nbsp;jours de corrections après la mise en ligne, pour ce qui ne fonctionne pas comme prévu</li>
             </ul></dd></div>
             <div><dt>Non inclus</dt><dd><ul class="cmp-list cmp-no">
-              <li>Abonnement Shopify</li>
+              <li>Abonnement Shopify et nom de domaine</li>
               <li>Thème et applications payantes</li>
               <li>Photos et rédaction des fiches produits (proposées en options)</li>
             </ul></dd></div>
-            <div><dt>Accès à la boutique</dt><dd>Boutique neuve&nbsp;: transfert de la boutique Shopify à votre nom</dd></div>
+            <div><dt>Accès à la boutique</dt><dd>Boutique neuve&nbsp;: transférée à votre nom dès le solde réglé</dd></div>
             <div><dt>Suivi</dt><dd>Dans votre espace client, dès la signature</dd></div>
             <div><dt>Paiement</dt><dd>50&nbsp;% à la commande, 50&nbsp;% à la mise en ligne</dd></div>
           </dl>
@@ -622,11 +624,11 @@ html.lenis,html.lenis body{height:auto}
               <li>Boutique actuelle en ligne jusqu’à la bascule</li>
             </ul></dd></div>
             <div><dt>Non inclus</dt><dd><ul class="cmp-list cmp-no">
-              <li>Abonnement Shopify</li>
+              <li>Abonnement Shopify et nom de domaine</li>
               <li>Thème et applications payantes</li>
               <li>Photos et rédaction des fiches produits (proposées en options)</li>
             </ul></dd></div>
-            <div><dt>Accès à la boutique</dt><dd>Invitation collaborateur Shopify, retirée à la fin du projet. Aucun mot de passe.</dd></div>
+            <div><dt>Accès à la boutique</dt><dd>Invitation collaborateur Shopify, retirée après les 30&nbsp;jours de corrections. Aucun mot de passe.</dd></div>
             <div><dt>Suivi</dt><dd>Dans votre espace client, dès la signature</dd></div>
             <div><dt>Paiement</dt><dd>50&nbsp;% à la commande, 50&nbsp;% à la mise en ligne</dd></div>
           </dl>
@@ -644,7 +646,7 @@ html.lenis,html.lenis body{height:auto}
             <div><dt>Inclus</dt><dd><ul class="cmp-list">
               <li>3&nbsp;h par mois pour des modifications, des conseils ou un appel</li>
               <li>Un compte rendu écrit après chaque demande, avec le décompte des heures</li>
-              <li>Réponse sous 48&nbsp;h ouvrées</li>
+              <li>Réponse sous 24&nbsp;h ouvrées</li>
             </ul></dd></div>
             <div><dt>Non inclus</dt><dd>Hors forfait, sur devis&nbsp;:<ul class="cmp-list cmp-no">
               <li>Nouvelles pages ou fonctions</li>
@@ -664,7 +666,7 @@ html.lenis,html.lenis body{height:auto}
           <h3 id="cc-audit-t">Audit de boutique</h3>
           <dl>
             <div class="cmp-price"><dt>Prix</dt><dd>390&nbsp;€<span class="cmp-launch">Déduits si vous signez une refonte dans les 30&nbsp;jours</span></dd></div>
-            <div><dt>Délai ou format</dt><dd>Rapport écrit + restitution 30&nbsp;min</dd></div>
+            <div><dt>Délai ou format</dt><dd>Rapport écrit sous 5&nbsp;jours ouvrés après l’accès, + restitution 30&nbsp;min</dd></div>
             <div><dt>Pour qui</dt><dd>Pour savoir s’il faut refaire la boutique</dd></div>
             <div><dt>Inclus</dt><dd><ul class="cmp-list">
               <li>Rapport écrit</li>
@@ -672,7 +674,7 @@ html.lenis,html.lenis body{height:auto}
               <li>390&nbsp;€ déduits si vous signez une refonte dans les 30&nbsp;jours</li>
             </ul></dd></div>
             <div><dt>Non inclus</dt><dd>Les corrections elles-mêmes&nbsp;: Signature+ ou Accompagnement</dd></div>
-            <div><dt>Accès à la boutique</dt><dd>Accès collaborateur Shopify. Aucun mot de passe.</dd></div>
+            <div><dt>Accès à la boutique</dt><dd>Accès en lecture, plus Thèmes et Code. Je ne modifie rien sur la boutique en ligne. Aucun mot de passe.</dd></div>
             <div><dt>Suivi</dt><dd>Rapport écrit + restitution de 30&nbsp;min</dd></div>
             <div><dt>Paiement</dt><dd>Paiement à la commande</dd></div>
           </dl>
@@ -681,7 +683,7 @@ html.lenis,html.lenis body{height:auto}
       </li>
     </ul>
 
-    <p class="fine tva">Prix nets en euros. TVA non applicable, art. 293 B du CGI. Le détail des conditions figure dans les <a href="cgv.html">CGV prestations</a>&nbsp;; la suite, une fois la boutique en ligne, est décrite sur la page <a href="accompagnement.html">Accompagnement</a>.</p>
+    <p class="fine tva">Prix nets en euros. TVA non applicable, art. 293 B du CGI. Les 20&nbsp;fiches produits sont comprises dans Signature et Signature+. Une fois la boutique en ligne, vous ne payez que votre abonnement Shopify et votre nom de domaine&nbsp;: aucun autre frais sans votre accord. Le détail des conditions figure dans les <a href="cgv.html">CGV prestations</a>&nbsp;; la suite, une fois la boutique en ligne, est décrite sur la page <a href="accompagnement.html">Accompagnement</a>.</p>
 
   </div>
 </section>
@@ -701,7 +703,7 @@ html.lenis,html.lenis body{height:auto}
                 <div class="bq-chrome">
                   <span class="bq-feux" aria-hidden="true"><i></i><i></i><i></i></span>
                   <p class="bq-url"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>ondee-cosmetiques.myshopify.com</p>
-                  <p class="bq-etat" data-bq-etat data-dep="Ce que vous m’envoyez" data-mi="Ce qu’on monte ensemble" data-fin="Avec les six options">Ce que vous m’envoyez</p>
+                  <p class="bq-etat" data-bq-etat data-dep="Ce que vous m’envoyez" data-mi="Ce qu’on monte ensemble" data-fin="Avec tout ce qui est montré">Ce que vous m’envoyez</p>
                 </div>
 
                 <div class="bq-vue" data-bq-vue>
@@ -790,11 +792,11 @@ html.lenis,html.lenis body{height:auto}
                   <p class="cq-pas"><b data-nb>0</b>&nbsp;/&nbsp;6</p>
                 </div>
                 <ul class="cq-tuiles">
-                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="produits" data-prix="75"
+                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="produits" data-prix="0"
                     data-on="Les fiches sont créées&nbsp;: titres propres, prix complets, rangement dans une collection qui porte un nom."
-                    data-off="Sans ça, je reprends votre fichier tel quel&nbsp;: vos titres et vos textes restent les vôtres.">
+                    data-off="Les 20&nbsp;premières fiches sont comprises dans Signature et Signature+. Ici, vous voyez votre fichier tel qu’il arrive.">
                     <span class="cq-tu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                    <span class="cq-tu-n">Créer les fiches</span><span class="cq-tu-p">+75&nbsp;€</span></button></li>
+                    <span class="cq-tu-n">Créer les fiches</span><span class="cq-tu-p">compris</span></button></li>
                   <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="textes" data-prix="150"
                     data-on="Chaque produit a sa phrase&nbsp;: ce que c’est, pour qui, comment s’en servir. C’est ce qui fait la différence entre regarder et acheter."
                     data-off="Sans ça, la fiche garde les textes que vous m’envoyez, tels quels. Personne ne connaît vos produits mieux que vous.">
@@ -804,24 +806,24 @@ html.lenis,html.lenis body{height:auto}
                     data-on="Vos photos reprises&nbsp;: droites, au même cadrage, sur le même fond. Ce sont les vôtres, remises d’aplomb."
                     data-off="Sans ça, vos photos gardent leur lumière et leur cadrage d’origine.">
                     <span class="cq-tu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><rect x="3.5" y="6" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 6l1.2-2h4.6L15.5 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                    <span class="cq-tu-n">Détourer vos photos</span><span class="cq-tu-p">+140&nbsp;€</span></button></li>
+                    <span class="cq-tu-n">Retoucher vos photos</span><span class="cq-tu-p">+140&nbsp;€</span></button></li>
                   <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="visuels" data-prix="150"
-                    data-on="Des images neuves, pas une retouche&nbsp;: le premier écran, la bannière, les formats pour les réseaux."
+                    data-on="Des images neuves faites à partir de vos photos&nbsp;: le premier écran, la bannière, les formats pour les réseaux."
                     data-off="Sans ça, la boutique s’ouvre directement sur vos produits, avec vos propres photos.">
                     <span class="cq-tu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><rect x="3.5" y="5" width="17" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12.5l4-3.4 4.2 3.6 3-2.4 5.8 4.3M6 19h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                    <span class="cq-tu-n">Photographier en scène</span><span class="cq-tu-p">+150&nbsp;€</span></button></li>
-                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="logo" data-prix="250"
+                    <span class="cq-tu-n">Mettre en scène</span><span class="cq-tu-p">+150&nbsp;€</span></button></li>
+                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="logo" data-prix="290"
                     data-on="Le nom devient une marque&nbsp;: un dessin, une pastille, un filigrane, une étiquette. Les fichiers sources sont à vous."
                     data-off="Sans ça, votre nom s’affiche en toutes lettres, sans dessin. C’est net, et le logo pourra venir plus tard.">
                     <span class="cq-tu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M12 3.5c3.4 4 5.6 6.9 5.6 9.5a5.6 5.6 0 0 1-11.2 0c0-2.6 2.2-5.5 5.6-9.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                    <span class="cq-tu-n">Dessiner le logo</span><span class="cq-tu-p">+250&nbsp;€</span></button></li>
-                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="surmesure" data-prix="300"
+                    <span class="cq-tu-n">Dessiner le logo</span><span class="cq-tu-p">+290&nbsp;€</span></button></li>
+                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="surmesure" data-prix="0"
                     data-on="La page qu’aucun thème ne prévoit&nbsp;: ici, cinq questions qui mènent le client vers le bon produit au lieu de le laisser chercher."
-                    data-off="Sans ça, vous avez déjà jusqu’à huit modèles de page dessinés pour vous. Celle-ci répond à un besoin qu’aucun thème ne prévoit.">
+                    data-off="Elle compte parmi les huit modèles de page compris dans Signature. Celle-ci répond à un besoin qu’aucun thème ne prévoit.">
                     <span class="cq-tu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M4 19V8.5L12 4l8 4.5V19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 19v-5.5h5V19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                    <span class="cq-tu-n">Page sur mesure</span><span class="cq-tu-p">+300&nbsp;€</span></button></li>
+                    <span class="cq-tu-n">Page sur mesure</span><span class="cq-tu-p">comprise</span></button></li>
                 </ul>
-                <p class="cq-dit" role="status" data-dit data-dep="Les titres, les prix et les photos arrivent comme ils sont dans votre fichier. C’est le point de départ de tout le monde, et c’est normal." data-fini="Voilà la boutique entière. Chaque ligne du devis est une option, et aucune n’est obligatoire.">Les titres, les prix et les photos arrivent comme ils sont dans votre fichier. C’est le point de départ de tout le monde, et c’est normal.</p>
+                <p class="cq-dit" role="status" data-dit data-dep="Les titres, les prix et les photos arrivent comme ils sont dans votre fichier. C’est le point de départ de tout le monde, et c’est normal." data-fini="Voilà la boutique entière. Les lignes payantes du devis sont des options, et aucune n’est obligatoire.">Les titres, les prix et les photos arrivent comme ils sont dans votre fichier. C’est le point de départ de tout le monde, et c’est normal.</p>
               </div>
             </div>
 
@@ -837,12 +839,12 @@ html.lenis,html.lenis body{height:auto}
               </dl>
               <ul class="cq-devis-l">
                 <li class="cq-devis-li est-fixe"><span class="cq-devis-nom">Signature</span><span class="cq-devis-sub">Boutique complète, livrée à votre nom</span><b>2&nbsp;900&nbsp;€</b></li>
-                <li class="cq-devis-li" data-li="produits"><span class="cq-devis-nom">Création des fiches</span><span class="cq-devis-sub">10 produits</span><b>75&nbsp;€</b></li>
+                <li class="cq-devis-li" data-li="produits"><span class="cq-devis-nom">Création des fiches</span><span class="cq-devis-sub">4 produits, dans les 20 compris</span><b>compris</b></li>
                 <li class="cq-devis-li" data-li="textes"><span class="cq-devis-nom">Rédaction des fiches</span><span class="cq-devis-sub">10 fiches</span><b>150&nbsp;€</b></li>
-                <li class="cq-devis-li" data-li="photos"><span class="cq-devis-nom">Détourage des photos</span><span class="cq-devis-sub">10 photos</span><b>140&nbsp;€</b></li>
-                <li class="cq-devis-li" data-li="visuels"><span class="cq-devis-nom">Prises de vue en scène</span><span class="cq-devis-sub">10 visuels</span><b>150&nbsp;€</b></li>
-                <li class="cq-devis-li" data-li="logo"><span class="cq-devis-nom">Création du logo</span><span class="cq-devis-sub">forfait, sources comprises</span><b>250&nbsp;€</b></li>
-                <li class="cq-devis-li" data-li="surmesure"><span class="cq-devis-nom">Page sur mesure</span><span class="cq-devis-sub">une page</span><b>300&nbsp;€</b></li>
+                <li class="cq-devis-li" data-li="photos"><span class="cq-devis-nom">Retouche des photos</span><span class="cq-devis-sub">10 photos</span><b>140&nbsp;€</b></li>
+                <li class="cq-devis-li" data-li="visuels"><span class="cq-devis-nom">Produits mis en scène</span><span class="cq-devis-sub">10 visuels</span><b>150&nbsp;€</b></li>
+                <li class="cq-devis-li" data-li="logo"><span class="cq-devis-nom">Création du logo</span><span class="cq-devis-sub">forfait, sources comprises</span><b>290&nbsp;€</b></li>
+                <li class="cq-devis-li" data-li="surmesure"><span class="cq-devis-nom">Page sur mesure</span><span class="cq-devis-sub">dans les 8 modèles</span><b>compris</b></li>
               </ul>
               <div class="cq-devis-t" aria-live="polite" aria-atomic="true"><p>Total</p><b data-total>2&nbsp;900&nbsp;€</b></div>
               <p class="cq-devis-tva">TVA non applicable, art. 293 B du CGI. Prix fixe, écrit avant de commencer.</p>
@@ -857,8 +859,8 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Dans une boutique</p>
-      <h2 class="h2" id="aj-t" data-split>Vingt-cinq façons de vendre, comprises. <em>Six options, si vous en avez besoin.</em></h2>
-      <p class="aj-regle" data-reveal>La boutique est complète <b>sans aucune des six lignes payantes</b>. Elles existent pour ceux qui n’ont ni le temps ni le matériel.</p>
+      <h2 class="h2" id="aj-t" data-split>Vingt-cinq façons de vendre, comprises. <em>Des options, si vous en avez besoin.</em></h2>
+      <p class="aj-regle" data-reveal>La boutique est complète <b>sans aucune des lignes payantes</b>, avec ses 20&nbsp;fiches produits comprises. Les options existent pour ceux qui n’ont ni le temps ni le matériel.</p>
       <p class="sec-lead" data-reveal>Tout ce qui suit existe déjà et fonctionne&nbsp;: cliquez une ligne, la démonstration s’affiche aussitôt.</p>
     </div>
     <div class="aj-grid">
@@ -870,10 +872,10 @@ html.lenis,html.lenis body{height:auto}
             <figcaption class="aj-leg" data-aj-leg>Ouvrée, concept&nbsp;: huit fiches, toutes au même format</figcaption>
           </figure>
           <div class="aj-det" aria-live="polite">
-            <p class="aj-det-k" data-aj-k>Ajout</p>
-            <h3 class="aj-det-t" data-aj-t>Créer les fiches à votre place</h3>
-            <p class="aj-det-d" data-aj-d>Vous m’envoyez vos produits, je crée les fiches une par une&nbsp;: titre, prix, variantes, stock, photo placée, rangement dans les bonnes collections. Vous n’avez rien à recopier, et la grille reste régulière quel que soit le nombre de références.</p>
-            <p class="aj-det-p" data-aj-p><b>75&nbsp;€</b><span>par lot de 10 produits</span></p>
+            <p class="aj-det-k" data-aj-k>Compris jusqu’à 20 fiches</p>
+            <h3 class="aj-det-t" data-aj-t>Créer vos fiches produits</h3>
+            <p class="aj-det-d" data-aj-d>Vous m’envoyez vos produits, je crée les fiches une par une&nbsp;: titre, prix, variantes, stock, photo placée, rangement dans les bonnes collections. Les 20&nbsp;premières fiches sont comprises dans Signature et Signature+. Au-delà, chaque lot de dix fiches de plus coûte 130&nbsp;€.</p>
+            <p class="aj-det-p" data-aj-p><b>130&nbsp;€</b><span>les dix fiches suivantes, au-delà des 20 comprises</span></p>
             <p class="aj-det-go" data-aj-go hidden><a class="btn btn-line" href="#" target="_blank" rel="noopener" data-aj-a><span class="btn-txt"><span>Ouvrir la démonstration</span></span></a></p>
           </div>
         </div>
@@ -883,11 +885,28 @@ html.lenis,html.lenis body{height:auto}
           <h3 class="aj-grp-t">Pour remplir la boutique</h3>
           <p class="aj-grp-s">Ce qu’il faut avant de pouvoir vendre quoi que ce soit.</p>
           <ul class="aj-ul">
-          <li><button type="button" class="aj-li aj-li-plus" id="aj1" data-aj-img="assets/options/opt-produits.webp" data-aj-alt="La collection du concept Ouvrée&nbsp;: huit fiches produits au même format, avec photo, titre et prix." data-aj-leg="Ouvrée, concept&nbsp;: huit fiches, toutes au même format" data-aj-t="Créer les fiches à votre place" data-aj-d="Vous m’envoyez vos produits, je crée les fiches une par une&nbsp;: titre, prix, variantes, stock, photo placée, rangement dans les bonnes collections. Vous n’avez rien à recopier, et la grille reste régulière quel que soit le nombre de références." data-aj-prix="75&nbsp;€" data-aj-unite="par lot de 10 produits"><span class="aj-li-n">Créer les fiches à votre place</span><span class="aj-li-p">75&nbsp;€</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj2" data-aj-img="assets/options/opt-textes.webp" data-aj-alt="La fiche d’une bague sur le concept Ysaure&nbsp;: accroche, matière, options et guide des tailles." data-aj-leg="Ysaure, concept&nbsp;: la fiche du Jonc Sillon" data-aj-t="Écrire les fiches à votre place" data-aj-d="Vos notes deviennent une fiche qui se lit et qui vend&nbsp;: une accroche, un paragraphe utile, les caractéristiques rangées au même endroit sur toutes les fiches, et les mentions qui rassurent au bon moment. Vous relisez, vous tranchez." data-aj-prix="150&nbsp;€" data-aj-unite="par lot de 10 fiches"><span class="aj-li-n">Écrire les fiches à votre place</span><span class="aj-li-p">150&nbsp;€</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj3" data-aj-img="assets/options/opt-photos.webp" data-aj-alt="Une fiche du concept Ouvrée&nbsp;: la photo occupe toute la colonne, cadrée au même format que les autres." data-aj-leg="Ouvrée, concept&nbsp;: un cadrage tenu d’une fiche à l’autre" data-aj-t="Détourer vos photos" data-aj-d="Vos photos au même format, droites, recadrées pareil, sur un fond tenu, avec une ombre régulière. C’est ce qui fait qu’une grille de produits a l’air d’une boutique et pas d’un album. Vous envoyez les fichiers d’origine, je rends les versions prêtes à poser." data-aj-prix="140&nbsp;€" data-aj-unite="par lot de 10 photos"><span class="aj-li-n">Détourer vos photos</span><span class="aj-li-p">140&nbsp;€</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj4" data-aj-img="assets/options/opt-visuels.webp" data-aj-alt="Le premier écran du concept Ondée&nbsp;: trois flacons posés sur une pierre, avec des fleurs séchées." data-aj-leg="Ondée, concept&nbsp;: le visuel du premier écran" data-aj-t="Photographier vos produits en scène" data-aj-d="Au-delà du fond blanc&nbsp;: les visuels qui portent la page d’accueil, les bannières de collection et les réseaux. Le produit posé, éclairé, avec de quoi raconter l’usage, décliné aux formats dont la boutique a besoin." data-aj-prix="150&nbsp;€" data-aj-unite="par lot de 10 visuels"><span class="aj-li-n">Photographier vos produits en scène</span><span class="aj-li-p">150&nbsp;€</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj5" data-aj-img="assets/options/opt-logo.webp" data-aj-alt="Le logo d’Ondée décliné en six usages : le logo complet, la pastille ronde, le favicon dans un onglet, la version d’une seule couleur, le filigrane et l’étiquette produit." data-aj-leg="Un dessin, puis tous ses usages livrés en fichiers" data-aj-t="Dessiner votre logo" data-aj-d="Un dessin, puis tous ses usages livrés en fichiers&nbsp;: favicon, pastille pour les réseaux, version d’une seule couleur, filigrane, étiquette. Vous repartez avec les sources, elles sont à vous." data-aj-prix="250&nbsp;€" data-aj-unite="forfait, sources comprises"><span class="aj-li-n">Dessiner votre logo</span><span class="aj-li-p">250&nbsp;€</span></button></li>
+          <li><button type="button" class="aj-li aj-li-plus" id="aj1" data-aj-kicker="Compris jusqu’à 20 fiches" data-aj-img="assets/options/opt-produits.webp" data-aj-alt="La collection du concept Ouvrée&nbsp;: huit fiches produits au même format, avec photo, titre et prix." data-aj-leg="Ouvrée, concept&nbsp;: huit fiches, toutes au même format" data-aj-t="Créer vos fiches produits" data-aj-d="Vous m’envoyez vos produits, je crée les fiches une par une&nbsp;: titre, prix, variantes, stock, photo placée, rangement dans les bonnes collections. Les 20&nbsp;premières fiches sont comprises dans Signature et Signature+. Au-delà, chaque lot de dix fiches de plus coûte 130&nbsp;€." data-aj-prix="130&nbsp;€" data-aj-unite="les dix fiches suivantes, au-delà des 20 comprises"><span class="aj-li-n">Créer vos fiches produits</span><span class="aj-li-p">20 comprises</span></button></li>
+          <li><button type="button" class="aj-li aj-li-plus" id="aj2" data-aj-img="assets/options/opt-textes.webp" data-aj-alt="La fiche d’une bague sur le concept Ysaure&nbsp;: accroche, matière, options et guide des tailles." data-aj-leg="Ysaure, concept&nbsp;: la fiche du Jonc Sillon" data-aj-t="Rédiger vos fiches produits" data-aj-d="Vos notes deviennent une fiche qui se lit et qui vend&nbsp;: une accroche, un paragraphe utile, les caractéristiques rangées au même endroit sur toutes les fiches, et les mentions qui rassurent au bon moment. Vous relisez, vous tranchez." data-aj-prix="150&nbsp;€" data-aj-unite="par lot de 10 fiches"><span class="aj-li-n">Rédiger vos fiches produits</span><span class="aj-li-p">150&nbsp;€</span></button></li>
+          <li><button type="button" class="aj-li aj-li-plus" id="aj3" data-aj-img="assets/options/opt-photos.webp" data-aj-alt="Une fiche du concept Ouvrée&nbsp;: la photo occupe toute la colonne, cadrée au même format que les autres." data-aj-leg="Ouvrée, concept&nbsp;: un cadrage tenu d’une fiche à l’autre" data-aj-t="Retoucher vos photos produits" data-aj-d="Vos photos au même format, droites, recadrées pareil, sur un fond tenu, avec une ombre régulière. C’est ce qui fait qu’une grille de produits a l’air d’une boutique et pas d’un album. Vous envoyez les fichiers d’origine, je rends les versions prêtes à poser." data-aj-prix="140&nbsp;€" data-aj-unite="par lot de 10 photos"><span class="aj-li-n">Retoucher vos photos produits</span><span class="aj-li-p">140&nbsp;€</span></button></li>
+          <li><button type="button" class="aj-li aj-li-plus" id="aj4" data-aj-img="assets/options/opt-visuels.webp" data-aj-alt="Le premier écran du concept Ondée&nbsp;: trois flacons posés sur une pierre, avec des fleurs séchées." data-aj-leg="Ondée, concept&nbsp;: le visuel du premier écran" data-aj-t="Mettre vos produits en scène" data-aj-d="Au-delà du fond uni&nbsp;: des visuels neufs, faits à partir de vos photos, pour le premier écran, les bannières de collection et les réseaux. Ce n’est pas une séance photo." data-aj-prix="150&nbsp;€" data-aj-unite="par lot de 10 visuels"><span class="aj-li-n">Mettre vos produits en scène</span><span class="aj-li-p">150&nbsp;€</span></button></li>
+          <li><button type="button" class="aj-li aj-li-plus" id="aj5" data-aj-img="assets/options/opt-logo.webp" data-aj-alt="Le logo d’Ondée décliné en six usages : le logo complet, la pastille ronde, le favicon dans un onglet, la version d’une seule couleur, le filigrane et l’étiquette produit." data-aj-leg="Un dessin, puis tous ses usages livrés en fichiers" data-aj-t="Dessiner votre logo" data-aj-d="Un dessin, puis tous ses usages livrés en fichiers&nbsp;: favicon, pastille pour les réseaux, version d’une seule couleur, filigrane, étiquette. Vous repartez avec les sources, elles sont à vous. Ce n’est pas une identité de marque complète." data-aj-prix="290&nbsp;€" data-aj-unite="forfait, sources comprises"><span class="aj-li-n">Dessiner votre logo</span><span class="aj-li-p">290&nbsp;€</span></button></li>
+          </ul>
+        </div>
+        <div class="aj-grp">
+          <h3 class="aj-grp-t">Pour aller plus loin</h3>
+          <p class="aj-grp-s">Utile selon votre boutique, jamais obligatoire.</p>
+          <ul class="aj-ul">
+          <li><button type="button" class="aj-li aj-li-plus" id="aj40" data-aj-t="Un gabarit d’article de blog" data-aj-d="Une mise en page pour vos articles&nbsp;: vous écrivez, l’article sort propre à chaque fois. La rédaction reste la vôtre." data-aj-prix="190&nbsp;€" data-aj-unite="la mise en page, pas la rédaction"><span class="aj-li-n">Un gabarit d’article de blog</span><span class="aj-li-p">190&nbsp;€</span></button></li>
+          <li><button type="button" class="aj-li aj-li-plus" id="aj41" data-aj-t="La boutique en anglais" data-aj-d="Les pages du site en anglais, avec le choix de la langue dans l’en-tête. Les fiches produits n’en font pas partie." data-aj-prix="390&nbsp;€" data-aj-unite="les pages du site, pas les fiches produits"><span class="aj-li-n">La boutique en anglais</span><span class="aj-li-p">390&nbsp;€</span></button></li>
+          <li><button type="button" class="aj-li aj-li-plus" id="aj42" data-aj-t="Une adresse e-&#8288;mail à votre nom" data-aj-d="Une adresse du type bonjour@votre-boutique.fr, reliée à votre nom de domaine, à la place d’une adresse Gmail. L’abonnement reste à votre nom." data-aj-prix="90&nbsp;€" data-aj-unite="l’abonnement reste à votre nom"><span class="aj-li-n">Une adresse e-&#8288;mail à votre nom</span><span class="aj-li-p">90&nbsp;€</span></button></li>
+          </ul>
+        </div>
+        <div class="aj-grp">
+          <h3 class="aj-grp-t">Pour une refonte</h3>
+          <p class="aj-grp-s">Réservé à Signature+, quand vous avez déjà un site.</p>
+          <ul class="aj-ul">
+          <li><button type="button" class="aj-li aj-li-plus" id="aj43" data-aj-t="Les pages de l’ancien site" data-aj-d="Vos pages d’avant, jusqu’à dix, reprises dans la nouvelle boutique et remises à son dessin. Rien à réécrire de votre côté." data-aj-prix="290&nbsp;€" data-aj-unite="jusqu’à 10 pages, Signature+ seulement"><span class="aj-li-n">Les pages de l’ancien site</span><span class="aj-li-p">290&nbsp;€</span></button></li>
+          <li><button type="button" class="aj-li aj-li-plus" id="aj44" data-aj-t="Les avis de l’ancien site" data-aj-d="Vos avis clients repris sur les bonnes fiches, pour ne pas repartir de zéro. S’ils ne sont pas récupérables, l’option n’est pas facturée." data-aj-prix="190&nbsp;€" data-aj-unite="Signature+ seulement, non facturé si non récupérable"><span class="aj-li-n">Les avis de l’ancien site</span><span class="aj-li-p">190&nbsp;€</span></button></li>
           </ul>
         </div>
         <div class="aj-grp">
@@ -911,7 +930,7 @@ html.lenis,html.lenis body{height:auto}
           <li><button type="button" class="aj-li aj-li-oui" id="aj16" data-aj-img="assets/preuves/ysaure-guide-des-tailles.webp" data-aj-leg="Ysaure, concept : le guide des tailles" data-aj-alt="Ysaure, concept : le guide des tailles. Un guide des tailles écrit, pas une image illisible." data-aj-t="Un guide des tailles écrit, pas une image illisible" data-aj-boutique="Ysaure" data-aj-lien="boutiques/ysaure/guide-des-tailles.html"><span class="aj-li-n">Un guide des tailles écrit, pas une image illisible</span><span class="aj-li-c">compris</span></button></li>
           <li><button type="button" class="aj-li aj-li-oui" id="aj17" data-aj-img="assets/preuves/ouvree-index.webp" data-aj-leg="Ouvrée, concept : l’accueil" data-aj-alt="Ouvrée, concept : l’accueil. Un méga-menu rangé par pièce de la maison." data-aj-t="Un méga-menu rangé par pièce de la maison" data-aj-boutique="Ouvrée" data-aj-lien="boutiques/ouvree/index.html"><span class="aj-li-n">Un méga-menu rangé par pièce de la maison</span><span class="aj-li-c">compris</span></button></li>
           <li><button type="button" class="aj-li aj-li-oui" id="aj18" data-aj-img="assets/preuves/ondee-index.webp" data-aj-leg="Ondée, concept : l’accueil" data-aj-alt="Ondée, concept : l’accueil. Des avis filtrés par type de peau, de taille, d’usage." data-aj-t="Des avis filtrés par type de peau, de taille, d’usage" data-aj-boutique="Ondée" data-aj-lien="boutiques/ondee/index.html"><span class="aj-li-n">Des avis filtrés par type de peau, de taille, d’usage</span><span class="aj-li-c">compris</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj19" data-aj-img="assets/options/opt-page-tailles.webp" data-aj-alt="Un exemple de page sur mesure&nbsp;: le guide des tailles du concept Ysaure." data-aj-leg="Ysaure, concept&nbsp;: la page guide des tailles" data-aj-t="Construire une page sur mesure" data-aj-d="La page que votre métier réclame et qu’aucun thème ne prévoit. Les trois ci-contre existent et fonctionnent&nbsp;: ouvrez-les depuis le portfolio. Pensée, dessinée, puis modifiable depuis votre tableau de bord." data-aj-prix="300&nbsp;€" data-aj-unite="l’unité"><span class="aj-li-n">Construire une page sur mesure</span><span class="aj-li-p">300&nbsp;€</span></button></li>
+          <li><button type="button" class="aj-li aj-li-plus" id="aj19" data-aj-kicker="Compris dans le prix" data-aj-img="assets/options/opt-page-tailles.webp" data-aj-alt="Un exemple de page sur mesure&nbsp;: le guide des tailles du concept Ysaure." data-aj-leg="Ysaure, concept&nbsp;: la page guide des tailles" data-aj-t="Construire une page sur mesure" data-aj-d="La page que votre métier réclame et qu’aucun thème ne prévoit. Elle compte parmi les huit modèles de page compris dans Signature&nbsp;: pensée, dessinée, puis modifiable depuis votre tableau de bord." data-aj-prix="Compris" data-aj-unite="parmi les 8 modèles de page de Signature"><span class="aj-li-n">Construire une page sur mesure</span><span class="aj-li-p">comprise</span></button></li>
           </ul>
         </div>
         <div class="aj-grp">
@@ -938,7 +957,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </div>
     </div>
-    <p class="aj-pied" data-reveal>25 comprises, 6 en plus. Les options se décident après l’appel, quand on sait ce qui vous manque. Prix nets en euros, TVA non applicable, art. 293 B du CGI.</p>
+    <p class="aj-pied" data-reveal>25 comprises. Les options se décident après l’appel, quand on sait ce qui vous manque. Prix nets en euros, TVA non applicable, art. 293 B du CGI.</p>
   </div>
 </section>
 
@@ -964,7 +983,7 @@ html.lenis,html.lenis body{height:auto}
         <p class="risq-q">«&nbsp;Et si vous disparaissez après&nbsp;?&nbsp;»</p>
         <p class="risq-a">La boutique vous est remise à votre nom. Elle continue sans moi.</p>
         <ul class="risq-u">
-          <li>À la mise en ligne, la boutique passe <b>à votre nom</b> et mon invitation collaborateur Shopify est retirée.</li>
+          <li>Dès le solde réglé, la boutique passe <b>à votre nom</b>. Mon accès collaborateur est retiré après les 30&nbsp;jours de corrections.</li>
           <li>Tout vit <b>chez Shopify</b>, sur votre abonnement et votre tableau de bord. Rien ne tourne sur un serveur à moi.</li>
           <li>Le thème se modifie depuis votre administration, et son code <b>peut être repris par un autre prestataire</b> après moi.</li>
           <li>Avec l’option logo, <b>les fichiers sources vous sont remis</b>&nbsp;: ils sont à vous, pas à moi.</li>
@@ -1013,7 +1032,7 @@ html.lenis,html.lenis body{height:auto}
     </div>
   </div>
   <div class="wrap foot-bas">
-    <nav class="foot-nav" aria-label="Pied de page"><a href="offre.html" aria-current="page">Offre et prix</a><a href="portfolio.html">Portfolio</a><a href="index.html#methode">Méthode</a><a href="accompagnement.html">Accompagnement</a><a href="estimation.html">Estimation et diagnostic</a><a href="a-propos.html">À propos</a><a href="espace-client.html">Espace client</a><a href="espace-client/login.html">Connexion client</a><a href="rendez-vous.html">Réserver un appel</a><a href="plan-du-site.html">Plan du site</a></nav>
+    <nav class="foot-nav" aria-label="Pied de page"><a href="offre.html" aria-current="page">Offre et prix</a><a href="portfolio.html">Portfolio</a><a href="index.html#methode">Méthode</a><a href="accompagnement.html">Accompagnement</a><a href="estimation.html">Où en êtes-&#8288;vous&nbsp;?</a><a href="a-propos.html">À propos</a><a href="espace-client.html">Espace client</a><a href="espace-client/login.html">Connexion client</a><a href="rendez-vous.html">Réserver un appel</a><a href="plan-du-site.html">Plan du site</a></nav>
     <p class="foot-legal">Entrepreneur individuel (EI), micro-&#8288;entreprise&nbsp;· SIRET&nbsp;993&nbsp;357&nbsp;805&nbsp;00015&nbsp;· 61&nbsp;rue de&nbsp;Lyon, 75012&nbsp;Paris&nbsp;· <a class="mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
     <p class="foot-legal foot-legal-2"><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV prestations</a> · <a href="confidentialite.html">Confidentialité</a> · TVA non applicable, art. 293&nbsp;B du CGI · © 2026 TETU Industries, dessiné et codé à Paris</p>
   </div>
