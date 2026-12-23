@@ -92,7 +92,7 @@
         '<a href="bon-cadeau.html" data-nav="bon">Bon cadeau' + T.picto('fleche') + '</a>' +
         '<a href="index.html#atelier">L’atelier' + T.picto('fleche') + '</a>' +
         '<a href="index.html#pratique">Infos pratiques' + T.picto('fleche') + '</a>' +
-      '</nav><p class="menu__adresse">Atelier Tournette, Lyon 4e, à la Croix-Rousse.<br>Du mardi au dimanche. Fermé le lundi.</p></div>' +
+      '</nav><p class="menu__adresse">Atelier Tournette, dans le vieux Vallauris.<br>Du mardi au dimanche. Fermé le lundi.</p></div>' +
     '</aside>');
   $$('.menu__liens a').forEach(function (a) { if (a.getAttribute('data-nav') === page) a.setAttribute('aria-current', 'page'); });
 

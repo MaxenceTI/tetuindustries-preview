@@ -18,6 +18,25 @@
     z.innerHTML = h;
     SC.observer(document);
 
+    /* ---------- L'ardoise du jour : l'arrivage, le fromage à point, l'état des deux boutiques ----------
+       Le chèvre frais arrive de la ferme le mardi et le vendredi ; le fromage « à point » tourne chaque jour
+       parmi les pâtes molles, celles qui se jouent à un jour près. */
+    var ard = document.querySelector('.ardoise');
+    if (ard) {
+      var jourA = quand.getDay();
+      var set = function (sel, txt) { var x = ard.querySelector(sel); if (x) x.textContent = txt; };
+      set('[data-ardoise-jour]', 'du ' + SC.jourLong(quand));
+      var frais = SC.fromage('tout-frais');
+      var prochain = jourA === 2 || jourA === 5 ? 0 : (jourA < 2 ? 2 - jourA : jourA < 5 ? 5 - jourA : 9 - jourA);
+      set('[data-ardoise-arrivage]', frais.nom + (prochain === 0 ? ', arrivé ce matin de la ferme' : ', de retour de la ferme ' + (prochain === 1 ? 'demain' : SC.JOURS[(jourA + prochain) % 7])));
+      var tour = ['grand-blanc', 'rouquin', 'douce', 'nuage', 'cendree'];
+      var n = Math.floor(Date.UTC(quand.getFullYear(), quand.getMonth(), quand.getDate()) / 864e5);
+      var point = SC.fromage(tour[n % tour.length]);
+      set('[data-ardoise-point]', point.nom + ', ' + point.type.charAt(0).toLowerCase() + point.type.slice(1));
+      set('[data-ardoise-ouvert]', SC.BOUTIQUES.map(function (b) { var e = SC.etat(b.id, quand); return b.nom + ', ' + e.txt; }).join('. ') + '.');
+      ard.querySelector('[data-ardoise-ouvert]').classList.toggle('est-ouverte', SC.BOUTIQUES.some(function (b) { return SC.etat(b.id, quand).ouvert; }));
+    }
+
     /* ---------- Reflet sur le verre de la cloche du haut de page ---------- */
     var svgCl = $('#hero-cloche svg');
     if (svgCl) {

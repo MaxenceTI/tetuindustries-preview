@@ -56,6 +56,26 @@
       var tot = gr * e.ids.length, pp = Math.round(tot / e.n);
       zNote.innerHTML = '<b>' + e.ids.length + ' fromages, ' + SC.poids(gr) + ' de chaque</b> : ' + SC.poids(tot) + ' en tout, soit environ ' + pp + ' g par personne.'
         + (gr === SC.PART_MIN && pp > SC.MOMENTS[e.moment].g + 10 ? ' Nous ne coupons pas en dessous de ' + SC.PART_MIN + ' g : le plateau est un peu plus généreux.' : '');
+      peindreCarte();
+    }
+
+    /* ---------- La carte du plateau : l'ordre de dégustation, du plus doux au plus fort ----------
+       Elle est glissée sous la cloche avec la commande. À force égale, le lait le plus doux passe d'abord. */
+    function ordre() {
+      var lait = { vache: 0, chevre: 1, brebis: 2 };
+      return e.ids.map(function (id, i) { return { f: SC.fromage(id), i: i }; })
+        .sort(function (a, b) { return a.f.force - b.f.force || lait[a.f.lait] - lait[b.f.lait] || a.i - b.i; })
+        .map(function (x) { return x.f; });
+    }
+    function sortir(f) {
+      return /^À servir frais/.test(f.sortir) ? 'Se sert bien frais' : ('Sortir du frais ' + f.sortir.replace(/ de servir$/, '')).replace(/(\d) (minutes|heures?)/, '$1\u00a0$2');
+    }
+    function peindreCarte() {
+      var z = $('#carte-plateau'); if (!z) return;
+      var l = ordre();
+      z.innerHTML = '<div class="carte-plateau__tete"><p class="mono">La carte du plateau</p><p>Glissée sous la cloche avec votre commande&nbsp;: on goûte dans cet ordre, du plus doux au plus fort, pour ne pas écraser les premiers.</p></div><ol>'
+        + l.map(function (f, i) { return '<li><span class="carte-plateau__n mono" aria-hidden="true">' + (i + 1) + '</span><b>' + esc(f.nom) + '</b>' + SC.jauge(f) + '<small>' + esc(sortir(f)) + '</small></li>'; }).join('')
+        + '</ol>';
     }
 
     /* ---------- Jours et créneaux ---------- */
@@ -91,7 +111,7 @@
       var h = '<p class="mono recap__tete">Sous Cloche · bon de retrait</p><h2 id="recap-titre">Plateau ' + esc(SC.STYLES[e.style].nom.toLowerCase()) + ', ' + e.n + ' personnes</h2><ul class="recap__l">';
       e.ids.forEach(function (id) { var f = SC.fromage(id); h += '<li><span>' + esc(f.nom) + '</span><span class="mono">' + SC.poids(gr) + '</span><span class="mono">' + SC.euros(SC.prix(f, gr)) + '</span></li>'; });
       h += '<li><span>' + esc(p.nom) + '</span><span></span><span class="mono">' + (p.prix ? SC.euros(p.prix) : 'Offert') + '</span></li></ul>'
-        + (msg === 'ok' ? '<div class="recap__ancre" aria-hidden="true"><p class="recap__tampon">Réservé<span class="mono">' + SC.heure(e.m) + ' · ' + esc(b.nom) + '</span></p></div>' : '')
+        + (msg === 'ok' ? '<div class="recap__ancre"><p class="recap__visa">Coupé le matin même, étiqueté à votre nom, avec la carte du plateau.</p><p class="recap__tampon" aria-hidden="true">Réservé<span class="mono">' + SC.heure(e.m) + ' · ' + esc(b.nom) + '</span></p></div>' : '')
         + '<dl class="recap__d"><div><dt>Poids</dt><dd>' + SC.poids(gr * e.ids.length) + '</dd></div><div><dt>Boutique</dt><dd>' + esc(b.nom) + '<small>' + esc(b.adresse) + '</small></dd></div>'
         + '<div><dt>Jour</dt><dd>' + (d ? esc(SC.jourLong(d)) : '<em>À choisir</em>') + '</dd></div><div><dt>Heure</dt><dd>' + (e.m ? SC.heure(e.m) + ' à ' + SC.heure(e.m + 30) : '<em>À choisir</em>') + '</dd></div></dl>'
         + '<p class="recap__total"><span>Total TTC, à régler en boutique</span><b>' + SC.euros(t) + '</b></p>'

@@ -39,14 +39,21 @@
 <section class="hero carreaux" aria-labelledby="hero-titre">
   <div class="boite hero__in">
     <div class="hero__txt">
-      <p class="etq mono">Fromagerie de quartier · Nantes</p>
       <h1 id="hero-titre"><span class="mot" style="--i:0"><span>Votre</span></span> <span class="mot" style="--i:1"><span>plateau</span></span> <span class="mot" style="--i:2"><span>vous</span></span> <span class="mot" style="--i:3"><span>attend</span></span> <em><span class="mot" style="--i:4"><span>sous</span></span> <span class="mot" style="--i:5"><span>cloche.</span></span></em></h1>
       <p class="hero__chapo">Composez-le en ligne selon le nombre de convives, choisissez votre boutique et votre heure. Nous coupons le matin même, vous passez le prendre.</p>
       <div class="hero__actions">
         <a class="btn" href="retrait.html">Composer mon plateau<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn--trait" href="collection.html">Voir la cave</a>
       </div>
-      <p class="ticket"><span class="mono">Premier retrait possible</span><b data-premier>demain</b><span class="mono">aux Hauts-Pavés · préparation en 24 h</span></p>
+      <div class="ardoise" role="group" aria-labelledby="ardoise-t">
+        <p class="ardoise__t" id="ardoise-t">À l’ardoise <span data-ardoise-jour>aujourd’hui</span></p>
+        <dl class="ardoise__l">
+          <div><dt>Arrivage</dt><dd data-ardoise-arrivage>Le Tout Frais, de la ferme, le mardi et le vendredi</dd></div>
+          <div><dt>À point</dt><dd data-ardoise-point>Le Grand Blanc, brie fermier au lait cru</dd></div>
+          <div><dt>Premier retrait</dt><dd><span data-premier>demain</span>, aux Hauts-Pavés</dd></div>
+        </dl>
+        <p class="ardoise__bas" data-ardoise-ouvert>Hauts-Pavés et Chantenay, à Nantes</p>
+      </div>
     </div>
     <div class="hero__scene">
       <div class="scene scene--hero" role="img" aria-label="Trois fromages sous une cloche de verre&nbsp;: Le Grand Pré, La Cendrée et Le Nuage">
@@ -67,7 +74,7 @@
   <div class="boite">
     <header class="tete">
       <p class="etq mono">Le retrait en boutique</p>
-      <h2 id="t-retrait">Trois gestes, et c’est prêt à votre passage.</h2>
+      <h2 id="t-retrait">Commandé la veille, coupé le matin, prêt à votre passage.</h2>
     </header>
     <div class="gestes">
     <ol class="pas">
@@ -112,17 +119,20 @@
   <div class="boite plateau-b__in">
     <div>
       <p class="etq mono">Le plateau composé</p>
-      <h2 id="t-plateau">De deux à douze convives, au gramme près.</h2>
+      <h2 id="t-plateau">Un plateau à la taille de la tablée.</h2>
       <p>Doux, de caractère ou mixte&nbsp;: nous proposons quatre à six fromages selon la tablée, vous en changez autant que vous voulez. Le récapitulatif vous suit jusqu’au choix du créneau.</p>
       <a class="btn btn--beurre" href="retrait.html">Composer mon plateau<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="plateau-b__droite">
     <figure class="plateau-b__photo"><img src="assets/img/plateau-fromages-800.webp" srcset="assets/img/plateau-fromages-480.webp 480w, assets/img/plateau-fromages-800.webp 800w, assets/img/plateau-fromages-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 42vw" alt="Des meules à croûte fleurie et à croûte lavée empilées, une grappe de raisin noir posée contre elles." width="1200" height="900" loading="lazy" decoding="async"></figure>
+    <div class="regle">
+    <p class="regle__t mono">La règle du comptoir</p>
     <ul class="chiffres">
-      <li data-apparait><b>80&nbsp;g</b><span>par personne en fin de repas</span></li>
-      <li data-apparait><b>24&nbsp;h</b><span>de préparation, pas une de moins</span></li>
-      <li data-apparait><b>30&nbsp;min</b><span>par créneau, pour ne pas attendre</span></li>
+      <li data-apparait><b>80&nbsp;g</b><span>par personne quand le fromage arrive en fin de repas</span></li>
+      <li data-apparait><b>180&nbsp;g</b><span>quand il fait le repas, avec du pain et une salade</span></li>
+      <li data-apparait><b>4 à 6</b><span>fromages selon la tablée, jamais moins de 60&nbsp;g par morceau</span></li>
     </ul>
+    </div>
     </div>
   </div>
 </section>
@@ -131,7 +141,7 @@
   <div class="boite">
     <header class="tete">
       <p class="etq mono">Nos boutiques</p>
-      <h2 id="t-boutiques">Deux adresses à Nantes, la même cave.</h2>
+      <h2 id="t-boutiques">Hauts-Pavés ou Chantenay, la même cave.</h2>
     </header>
     <div class="boutiques" id="boutiques-liste"></div>
   </div>
@@ -141,7 +151,7 @@
   <div class="boite questions__in">
     <header class="tete"><p class="etq mono">Questions</p><h2 id="t-questions">Avant de commander.</h2></header>
     <div class="faq">
-      <details open><summary>Pourquoi 24 heures de délai&nbsp;?</summary><p>Parce que nous coupons chaque commande le matin du retrait, dans des fromages affinés à point. Le calendrier ne propose donc aucun créneau à moins de 24 heures, ni pendant nos heures de fermeture.</p></details>
+      <details><summary>Pourquoi 24 heures de délai&nbsp;?</summary><p>Parce que nous coupons chaque commande le matin du retrait, dans des fromages affinés à point. Le calendrier ne propose donc aucun créneau à moins de 24 heures, ni pendant nos heures de fermeture.</p></details>
       <details><summary>Quand est-ce que je paie&nbsp;?</summary><p>En boutique, au moment du retrait. Les fromages sont coupés à la main, à dix grammes près&nbsp;: vous réglez le poids exact.</p></details>
       <details><summary>Et si je suis en retard&nbsp;?</summary><p>Votre commande vous attend au frais jusqu’à la fermeture de la boutique, le jour choisi. Au-delà, prévenez-nous en boutique pour convenir d’un autre créneau.</p></details>
       <details><summary>Que boire avec, sans alcool&nbsp;?</summary><p>Chaque fiche propose un accord complet&nbsp;: un pain, un fruit, une confiture ou un miel, et un verre sans alcool, du jus de poire au pétillant de pomme.</p></details>
@@ -151,28 +161,39 @@
 </main>
 
 <footer class="pied sombre">
+  <div class="pied__papier" aria-hidden="true"><span>Sous Cloche · fromagerie · Nantes · coupé à la demande · </span><span>Sous Cloche · fromagerie · Nantes · coupé à la demande · </span><span>Sous Cloche · fromagerie · Nantes · coupé à la demande · </span></div>
   <div class="boite">
     <div class="pied__haut">
       <div class="pied__marque">
         <a class="logo" href="index.html" aria-label="Sous Cloche, accueil"><svg class="logo__signe" viewBox="0 0 30 26" aria-hidden="true"><path d="M4 22V14a11 11 0 0 1 22 0v8z"/><circle cx="15" cy="2.6" r="2"/><path d="M1 23h28"/></svg><span class="logo__txt">Sous Cloche</span></a>
-        <p>Fromagerie de quartier à Nantes. Douze fromages à la coupe, des plateaux composés sur mesure, et un retrait en boutique à l’heure que vous choisissez.</p>
+        <p>Fromagerie de quartier à Nantes. Douze fromages à la coupe, des plateaux composés pour votre tablée, retirés à l’heure que vous choisissez.</p>
       </div>
-      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">La cave</h3><ul>
-        <li><a href="collection.html?lait=vache">Lait de vache</a></li>
-        <li><a href="collection.html?lait=chevre">Lait de chèvre</a></li>
-        <li><a href="collection.html?lait=brebis">Lait de brebis</a></li>
-        <li><a href="collection.html">Tous les fromages</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">Le retrait</h3><ul>
-        <li><a href="retrait.html">Composer un plateau</a></li>
-        <li><a href="index.html#retrait">Comment ça marche</a></li>
-        <li><a href="index.html#boutiques">Hauts-Pavés</a></li>
-        <li><a href="index.html#boutiques">Chantenay</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Infos</h3><ul>
-        <li><a href="index.html#questions">Questions</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+      <div class="pied__etiq" aria-labelledby="pe-t">
+        <p class="pied__etiq-t mono" id="pe-t">Au comptoir</p>
+        <dl>
+          <div data-pied-boutique="hp"><dt>Hauts-Pavés<span class="pied__etat" data-pied-etat></span></dt><dd>Mardi au samedi, 9&nbsp;h&nbsp;30 à 13&nbsp;h et 15&nbsp;h&nbsp;30 à 19&nbsp;h&nbsp;30. Dimanche, 9&nbsp;h&nbsp;30 à 13&nbsp;h.</dd></div>
+          <div data-pied-boutique="ch"><dt>Chantenay<span class="pied__etat" data-pied-etat></span></dt><dd>Mardi au vendredi, 10&nbsp;h à 13&nbsp;h&nbsp;30 et 16&nbsp;h à 19&nbsp;h&nbsp;30. Samedi, 9&nbsp;h&nbsp;30 à 19&nbsp;h&nbsp;30 sans pause.</dd></div>
+        </dl>
+        <p class="pied__etiq-b">Le Tout Frais arrive de la ferme le mardi et le vendredi.</p>
+      </div>
+      <div class="pied__cols">
+        <nav class="pied__col" data-repli aria-labelledby="pc1"><h3 id="pc1" data-repli-titre>La cave</h3><ul data-repli-corps>
+          <li><a href="collection.html?lait=vache">Lait de vache</a></li>
+          <li><a href="collection.html?lait=chevre">Lait de chèvre</a></li>
+          <li><a href="collection.html?lait=brebis">Lait de brebis</a></li>
+          <li><a href="collection.html">Tous les fromages</a></li></ul></nav>
+        <nav class="pied__col" data-repli aria-labelledby="pc2"><h3 id="pc2" data-repli-titre>Le retrait</h3><ul data-repli-corps>
+          <li><a href="retrait.html">Composer un plateau</a></li>
+          <li><a href="index.html#retrait">Comment ça marche</a></li>
+          <li><a href="index.html#boutiques">Nos deux boutiques</a></li>
+          <li><a href="livraison-retours.html">Livraison et retours</a></li></ul></nav>
+        <nav class="pied__col" data-repli aria-labelledby="pc3"><h3 id="pc3" data-repli-titre>Infos</h3><ul data-repli-corps>
+          <li><a href="index.html#questions">Questions</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+      </div>
     </div>
     <div class="pied__bas">
-      <p>© <span data-annee>2026</span> Sous Cloche. Prix TTC.</p>
+      <p>© <span data-annee>2026</span> Sous Cloche. Prix TTC, réglés au comptoir au poids exact.</p>
       <p class="pied__concept">Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
     </div>
   </div>
@@ -182,5 +203,6 @@
 <script src="assets/js/dessin.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/accueil.js"></script>
+<script src="assets/js/pied.js"></script>
 </body>
 </html>

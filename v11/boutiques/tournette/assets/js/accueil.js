@@ -38,6 +38,53 @@
     requestAnimationFrame(pas);
   }
 
+  /* ---------- Où en est ma pièce : le parcours de la terre jusqu'au retrait, daté pour une séance donnée ---------- */
+  var fiche = $('[data-piece]');
+  if (fiche && T.cuissons) {
+    var selA = $('#piece-atelier', fiche), champD = $('#piece-date', fiche), etat = $('[data-piece-etat]', fiche), zEt = $('[data-piece-etapes]', fiche);
+    var NOMS = { seance: 'La séance', sechage: 'Séchage', biscuit: 'Biscuit', email: 'Émail', 'grand-feu': 'Grand feu', pretes: 'Prêtes' };
+    var NOTES = { seance: 'Vous façonnez', sechage: 'Lent, à l’air, pour ne pas fendre', biscuit: '980\u00a0°C', email: 'Trempé dans l’émail choisi', 'grand-feu': '1\u00a0240\u00a0°C, puis deux jours pour refroidir', pretes: 'Mercredi et samedi, 14\u00a0h à 18\u00a0h' };
+    selA.innerHTML = T.ATELIERS.map(function (a) { return '<option value="' + a.id + '">' + a.nom + '</option>'; }).join('');
+    var p = {}; location.search.replace(/^\?/, '').split('&').forEach(function (x) { var k = x.split('='); if (k[0]) p[k[0]] = decodeURIComponent(k[1] || ''); });
+    if (p.a && T.atelier(p.a) && T.atelier(p.a).id === p.a) selA.value = p.a; else selA.value = 'initiation-tour';
+    champD.min = T.cle(T.plus(T.AUJ, -150)); champD.max = T.cle(T.plus(T.AUJ, 90));
+    champD.value = /^\d{4}-\d{2}-\d{2}$/.test(p.seance || '') ? p.seance : T.cle(T.plus(T.AUJ, -12));
+    var court = function (d) { return T.dateCourte(d); };
+    var long = function (d) { return T.dateLongue(d); };
+    var avant = function (x, y) { return T.ecart(x, y) > 0; }; /* x avant y */
+    var peindrePiece = function () {
+      var a = T.atelier(selA.value) || T.ATELIERS[0];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(champD.value)) { etat.textContent = 'Indiquez la date de votre séance.'; return; }
+      var d = T.date(champD.value), et = T.cuissons(a, d), auj = T.AUJ, k = -1;
+      et.forEach(function (x, i) { if (!avant(auj, x.date)) k = i; }); /* dernière étape commencée */
+      var get = function (c) { return et.filter(function (x) { return x.cle === c; })[0]; };
+      var pr = get('pretes').date, gf = get('grand-feu').date, bis = get('biscuit'), em = get('email');
+      var msg;
+      if (k < 0) msg = 'Votre séance n’a pas encore eu lieu. Après le ' + long(d) + ', vos pièces seront prêtes à partir du ' + long(pr) + '.';
+      else {
+        var c = et[k].cle, jour = T.ecart(et[k].date, auj) === 0;
+        if (c === 'seance') msg = a.id === 'emaillage' ? 'Vos pièces sont émaillées aujourd’hui. Elles passent au grand feu le ' + long(gf) + ' et seront prêtes le ' + long(pr) + '.' : 'C’est aujourd’hui. Ce soir, vos pièces rejoignent l’étagère de séchage. Elles seront prêtes le ' + long(pr) + '.';
+        else if (c === 'sechage') msg = 'Vos pièces sèchent sur l’étagère du fond. Elles entrent au four le ' + long(bis.date) + ', pour le biscuit.';
+        else if (c === 'biscuit') msg = jour ? 'Vos pièces sont au four aujourd’hui, pour le biscuit à 980\u00a0°C.' : 'Biscuitées le ' + long(bis.date) + ', elles attendent leur émail, posé le ' + long(em.date) + '.';
+        else if (c === 'email') msg = (jour ? 'Vos pièces prennent leur émail aujourd’hui.' : 'Émaillées le ' + long(em.date) + ', elles attendent le grand feu.') + ' Il a lieu le ' + long(gf) + '.';
+        else if (c === 'grand-feu') msg = jour ? 'Grand feu aujourd’hui : le four monte à 1\u00a0240\u00a0°C. Vos pièces seront prêtes le ' + long(pr) + '.' : (T.ecart(gf, auj) >= 2 ? 'Défournées, elles vous attendent à partir du ' : 'Le four refroidit, porte fermée. Vos pièces seront prêtes le ') + long(pr) + '.';
+        else msg = T.ecart(pr, auj) > 60 ? 'Prêtes depuis le ' + long(pr) + '. Deux mois ont passé : écrivez-nous avant de venir, nous les avons rangées à part.' : 'Prêtes. Elles vous attendent depuis le ' + long(pr) + ', le mercredi et le samedi de 14\u00a0h à 18\u00a0h, jusqu’au ' + T.dateSimple(T.plus(pr, 60)) + '.';
+      }
+      etat.textContent = msg.replace(/ :/g, '\u00a0:');
+      etat.classList.toggle('est-prete', k === et.length - 1);
+      zEt.innerHTML = et.map(function (x, i) {
+        var quand = x.jusqua ? (T.ecart(x.date, x.jusqua) > 0 ? 'Du ' + T.dateSimple(x.date) + ' au ' + T.dateSimple(x.jusqua) : court(x.date)) : court(x.date);
+        if (x.cle === 'seance' && a.jours === 2) quand = T.quand(a, T.cle(d), '10:00', true);
+        var cls = i < k ? 'est-fait' : i === k ? 'est-encours' : '';
+        return '<li class="' + cls + '"><b>' + NOMS[x.cle] + '</b><time datetime="' + T.cle(x.date) + '">' + quand + '</time><small>' + NOTES[x.cle] + '</small></li>';
+      }).join('');
+    };
+    fiche.addEventListener('change', peindrePiece);
+    fiche.addEventListener('input', peindrePiece);
+    fiche.addEventListener('submit', function (e) { e.preventDefault(); peindrePiece(); });
+    peindrePiece();
+  }
+
   /* ---------- Quatre ateliers pour commencer ---------- */
   var phares = $('[data-phares]');
   if (phares) {

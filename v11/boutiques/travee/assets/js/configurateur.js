@@ -144,7 +144,7 @@
       var bloque = k === 'po' && !cfg.po && e === null;
       box.disabled = bloque;
       opt.classList.toggle('est-bloquee', bloque);
-      prix.textContent = e === null ? '' : (cfg[k] ? '' : '+ ') + T.euros(e);
+      prix.textContent = e === null ? '' : '+ ' + T.euros(e);
       txt.textContent = bloque
         ? (cfg.h < L.porteMin ? 'À partir de ' + L.porteMin + ' cm de haut.' : 'Demande au moins une tablette par travée.')
         : txt.getAttribute('data-txt');

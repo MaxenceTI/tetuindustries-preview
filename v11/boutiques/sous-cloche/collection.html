@@ -59,28 +59,39 @@
 </main>
 
 <footer class="pied sombre">
+  <div class="pied__papier" aria-hidden="true"><span>Sous Cloche · fromagerie · Nantes · coupé à la demande · </span><span>Sous Cloche · fromagerie · Nantes · coupé à la demande · </span><span>Sous Cloche · fromagerie · Nantes · coupé à la demande · </span></div>
   <div class="boite">
     <div class="pied__haut">
       <div class="pied__marque">
         <a class="logo" href="index.html" aria-label="Sous Cloche, accueil"><svg class="logo__signe" viewBox="0 0 30 26" aria-hidden="true"><path d="M4 22V14a11 11 0 0 1 22 0v8z"/><circle cx="15" cy="2.6" r="2"/><path d="M1 23h28"/></svg><span class="logo__txt">Sous Cloche</span></a>
-        <p>Fromagerie de quartier à Nantes. Douze fromages à la coupe, des plateaux composés sur mesure, et un retrait en boutique à l’heure que vous choisissez.</p>
+        <p>Fromagerie de quartier à Nantes. Douze fromages à la coupe, des plateaux composés pour votre tablée, retirés à l’heure que vous choisissez.</p>
       </div>
-      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">La cave</h3><ul>
-        <li><a href="collection.html?lait=vache">Lait de vache</a></li>
-        <li><a href="collection.html?lait=chevre">Lait de chèvre</a></li>
-        <li><a href="collection.html?lait=brebis">Lait de brebis</a></li>
-        <li><a href="collection.html">Tous les fromages</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">Le retrait</h3><ul>
-        <li><a href="retrait.html">Composer un plateau</a></li>
-        <li><a href="index.html#retrait">Comment ça marche</a></li>
-        <li><a href="index.html#boutiques">Hauts-Pavés</a></li>
-        <li><a href="index.html#boutiques">Chantenay</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Infos</h3><ul>
-        <li><a href="index.html#questions">Questions</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+      <div class="pied__etiq" aria-labelledby="pe-t">
+        <p class="pied__etiq-t mono" id="pe-t">Au comptoir</p>
+        <dl>
+          <div data-pied-boutique="hp"><dt>Hauts-Pavés<span class="pied__etat" data-pied-etat></span></dt><dd>Mardi au samedi, 9&nbsp;h&nbsp;30 à 13&nbsp;h et 15&nbsp;h&nbsp;30 à 19&nbsp;h&nbsp;30. Dimanche, 9&nbsp;h&nbsp;30 à 13&nbsp;h.</dd></div>
+          <div data-pied-boutique="ch"><dt>Chantenay<span class="pied__etat" data-pied-etat></span></dt><dd>Mardi au vendredi, 10&nbsp;h à 13&nbsp;h&nbsp;30 et 16&nbsp;h à 19&nbsp;h&nbsp;30. Samedi, 9&nbsp;h&nbsp;30 à 19&nbsp;h&nbsp;30 sans pause.</dd></div>
+        </dl>
+        <p class="pied__etiq-b">Le Tout Frais arrive de la ferme le mardi et le vendredi.</p>
+      </div>
+      <div class="pied__cols">
+        <nav class="pied__col" data-repli aria-labelledby="pc1"><h3 id="pc1" data-repli-titre>La cave</h3><ul data-repli-corps>
+          <li><a href="collection.html?lait=vache">Lait de vache</a></li>
+          <li><a href="collection.html?lait=chevre">Lait de chèvre</a></li>
+          <li><a href="collection.html?lait=brebis">Lait de brebis</a></li>
+          <li><a href="collection.html">Tous les fromages</a></li></ul></nav>
+        <nav class="pied__col" data-repli aria-labelledby="pc2"><h3 id="pc2" data-repli-titre>Le retrait</h3><ul data-repli-corps>
+          <li><a href="retrait.html">Composer un plateau</a></li>
+          <li><a href="index.html#retrait">Comment ça marche</a></li>
+          <li><a href="index.html#boutiques">Nos deux boutiques</a></li>
+          <li><a href="livraison-retours.html">Livraison et retours</a></li></ul></nav>
+        <nav class="pied__col" data-repli aria-labelledby="pc3"><h3 id="pc3" data-repli-titre>Infos</h3><ul data-repli-corps>
+          <li><a href="index.html#questions">Questions</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+      </div>
     </div>
     <div class="pied__bas">
-      <p>© <span data-annee>2026</span> Sous Cloche. Prix TTC.</p>
+      <p>© <span data-annee>2026</span> Sous Cloche. Prix TTC, réglés au comptoir au poids exact.</p>
       <p class="pied__concept">Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
     </div>
   </div>
@@ -90,5 +101,6 @@
 <script src="assets/js/dessin.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/collection.js"></script>
+<script src="assets/js/pied.js"></script>
 </body>
 </html>

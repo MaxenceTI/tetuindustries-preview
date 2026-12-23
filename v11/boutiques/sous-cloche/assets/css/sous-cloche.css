@@ -197,7 +197,7 @@ h3 { font: 600 1.2rem/1.2 var(--texte); letter-spacing: -.01em; }
 .pique { position: absolute; z-index: 4; display: grid; gap: 1px; padding: 7px 12px 8px; background: var(--blanc); border: 2px solid var(--encre); border-radius: 4px; transform: rotate(-4deg); white-space: nowrap; }
 .pique::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 34px; background: var(--encre); }
 .pique b { font: 400 .95rem/1.15 var(--gras); }
-.pique .mono { font-size: .64rem; color: var(--encre-2); }
+.pique .mono { font-size: .7rem; color: var(--encre-2); }
 .pique--1 { left: 6%; top: 40%; }
 .pique--2 { right: 12%; top: 58%; transform: rotate(3deg); }
 
@@ -533,7 +533,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .carte__nom { font-size: 1.02rem; }
   .carte__prix .mono { margin-left: 0; flex-basis: 100%; }
-  .carte__lait { flex-direction: column; align-items: start; gap: 4px; font-size: .66rem; }
+  .carte__lait { flex-direction: column; align-items: start; gap: 4px; font-size: .7rem; }
   .tete--large { grid-template-columns: 1fr; }
   .boutiques { grid-template-columns: 1fr; }
   .accords { grid-template-columns: 1fr; }
@@ -667,7 +667,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .bon__total .mono { color: var(--encre-2); max-width: 15ch; }
 .bon__total b { font: 400 1.7rem/1 var(--gras); white-space: nowrap; }
 .bon__tampon { position: absolute; z-index: 1; right: 10px; top: -34px; display: grid; justify-items: center; gap: 2px; padding: 8px 16px 9px; border: 3px solid var(--croute); border-radius: 8px; color: var(--croute); font: 400 1.7rem/1 var(--gras); text-transform: uppercase; transform: rotate(-11deg); background: rgba(252, 253, 248, .86); }
-.bon__tampon .mono { font-size: .64rem; color: var(--croute); }
+.bon__tampon .mono { font-size: .7rem; color: var(--croute); }
 /* états : 0 vierge, 1 le plateau, 2 la boutique et l'heure, 3 le tampon */
 .bon-scene[data-etape] .bon__lignes li, .bon-scene[data-etape] .bon__titre, .bon-scene[data-etape] .bon__total { transition: opacity .45s var(--ease), transform .6s var(--rebond); transition-delay: calc(var(--n, 0) * 90ms); }
 .bon-scene[data-etape] .bon__total { --n: 5; }
@@ -703,6 +703,99 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 @keyframes maj-bon { from { opacity: .2; transform: translateY(-6px); } }
 .recap__ancre { position: relative; height: 0; margin-block: -7px; }
 .recap__tampon { position: absolute; z-index: 2; top: -46px; right: 0; display: grid; justify-items: center; gap: 2px; padding: 8px 14px 9px; border: 3px solid var(--croute); border-radius: 8px; background: transparent; color: var(--croute); opacity: .9; font: 400 1.45rem/1 var(--gras); text-transform: uppercase; transform: rotate(-10deg); animation: tampon-bon .5s var(--rebond) both; pointer-events: none; }
-.recap__tampon .mono { font-size: .62rem; color: var(--croute); text-transform: none; }
+.recap__tampon .mono { font-size: .7rem; color: var(--croute); text-transform: none; }
 @keyframes tampon-bon { from { opacity: 0; transform: scale(2.4) rotate(-36deg); } }
 @media (prefers-reduced-motion: reduce) { .choix input:checked + .choix__in, .recap .maj, .recap__tampon { animation: none; } }
+
+/* ====== Nuit du 23/12 : l'ardoise du jour, la carte du plateau, le tampon à côté des lignes, le papier du pied ====== */
+/* Hero : l'ardoise du comptoir remplace le ticket. Craie claire sur ardoise, cadre de bois. */
+.ardoise { position: relative; display: grid; gap: 12px; width: min(100%, 470px); margin-top: 6px; padding: 18px 22px 16px; background: radial-gradient(120% 90% at 30% 20%, #3A423D 0, #2A312D 55%, #232925 100%); color: #EEF1E8; border: 7px solid #7B5636; border-radius: 6px; box-shadow: 0 0 0 2px var(--encre), 6px 6px 0 2px var(--encre); }
+.ardoise__t { font: 400 1.2rem/1.2 var(--gras); color: #FBF6E4; padding-bottom: 10px; border-bottom: 1.5px dashed rgba(238, 241, 232, .45); }
+.ardoise__t span { font: 500 .95rem/1.2 var(--texte); color: #DCE3D8; }
+.ardoise__l { display: grid; gap: 7px; }
+.ardoise__l div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.ardoise__l dt { font: 500 .7rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--beurre); }
+.ardoise__l dd { font-size: .98rem; line-height: 1.4; color: #EEF1E8; }
+.ardoise__bas { display: flex; align-items: baseline; gap: 9px; padding-top: 10px; border-top: 1.5px dashed rgba(238, 241, 232, .45); font-size: .88rem; line-height: 1.45; color: #C9D3C6; }
+.ardoise__bas::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #8A948C; transform: translateY(-1px); }
+.ardoise__bas.est-ouverte::before { background: #7FD39A; box-shadow: 0 0 0 3px rgba(127, 211, 154, .22); }
+@media (max-width: 900px) { .hero__txt > .ardoise { order: 2; } }
+@media (max-width: 480px) { .ardoise { padding: 16px 16px 14px; } .ardoise__l div { grid-template-columns: 1fr; gap: 0; } }
+.hero .ardoise { animation: ardoise-pose .8s var(--rebond) 1.1s both; }
+.hero .ardoise__l div { animation: craie .5s var(--ease) both; }
+.hero .ardoise__l div:nth-child(1) { animation-delay: 1.45s; }
+.hero .ardoise__l div:nth-child(2) { animation-delay: 1.6s; }
+.hero .ardoise__l div:nth-child(3) { animation-delay: 1.75s; }
+@keyframes ardoise-pose { from { opacity: 0; transform: translateY(22px); } }
+@keyframes craie { from { opacity: 0; transform: translateX(-10px); } }
+
+/* Le plateau composé : la règle du comptoir, au lieu de chiffres jetés. */
+.regle { display: grid; gap: 8px; }
+.regle__t { color: var(--beurre); }
+.regle .chiffres b { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+
+/* Composer : la carte du plateau, dans l'ordre de dégustation. */
+.carte-plateau { display: grid; gap: 12px; padding: 18px 20px 16px; background: var(--creme); border: 2px solid var(--encre); border-radius: 16px; }
+.carte-plateau__tete { display: grid; gap: 4px; }
+.carte-plateau__tete .mono { color: var(--croute); }
+.carte-plateau__tete p:not(.mono) { font-size: .95rem; color: var(--encre-2); max-width: 60ch; }
+.carte-plateau ol { display: grid; gap: 0; counter-reset: none; }
+.carte-plateau li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: "n nom j" "n quand quand"; gap: 0 10px; align-items: center; padding-block: 9px; border-top: 1.5px dashed rgba(19, 36, 28, .35); }
+.carte-plateau__n { grid-area: n; display: grid; place-items: center; width: 28px; height: 28px; border: 1.5px solid var(--encre); border-radius: 50%; background: var(--blanc); font-size: .8rem; }
+.carte-plateau li b { grid-area: nom; font-weight: 600; }
+.carte-plateau li .jauge { grid-area: j; }
+.carte-plateau li small { grid-area: quand; font-size: .86rem; color: var(--encre-2); }
+
+/* Le bon validé : le tampon se pose à côté des lignes, dans sa propre place, sans rien recouvrir. */
+.recap__ancre { position: static; display: flex; align-items: center; justify-content: space-between; gap: 14px; height: auto; margin-block: 2px; padding-block: 6px; }
+.recap__visa { max-width: 22ch; font-size: .86rem; line-height: 1.4; color: var(--encre-2); }
+.recap__tampon { position: static; flex: none; margin-right: 6px; }
+
+/* Pied : une bande de papier fromager, l'étiquette du comptoir, puis les liens. */
+.pied { padding-top: 0; }
+.pied__papier { display: flex; overflow: hidden; margin-bottom: clamp(40px, 5vw, 64px); padding-block: 11px; background: var(--creme); color: var(--encre); border-bottom: 2px solid var(--encre); white-space: nowrap; font: 500 .74rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.pied__papier span { flex: none; padding-right: .9em; }
+.pied__haut { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.5fr); gap: clamp(28px, 4vw, 56px); }
+.pied__etiq { align-self: start; display: grid; gap: 12px; padding: 16px 18px 14px; background: var(--blanc); color: var(--encre); border: 2px solid var(--encre); border-radius: 6px 6px 16px 16px; box-shadow: 5px 5px 0 var(--beurre); }
+.pied__etiq-t { color: var(--croute); padding-bottom: 8px; border-bottom: 1.5px dashed var(--encre); }
+.pied__etiq dl { display: grid; gap: 10px; }
+.pied__etiq dt { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; }
+.pied__etiq dd { font-size: .9rem; line-height: 1.45; color: var(--encre-2); }
+.pied__etat { font: 500 .7rem/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--encre-2); }
+.pied__etat:empty { display: none; }
+.pied__etat::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #A3ADA5; }
+.pied__etat.est-ouverte { color: var(--feuille); }
+.pied__etat.est-ouverte::before { background: #3FA563; }
+.pied__etiq-b { padding-top: 8px; border-top: 1.5px dashed var(--encre); font-size: .86rem; color: var(--encre-2); }
+.pied__cols { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; }
+.pied__col a { white-space: nowrap; }
+@media (max-width: 1000px) { .pied__haut { grid-template-columns: 1fr 1fr; } .pied__cols { grid-column: 1 / -1; } }
+@media (max-width: 700px) {
+  .pied__haut { grid-template-columns: 1fr; gap: 28px; padding-bottom: 28px; }
+  .pied__cols { grid-template-columns: 1fr; gap: 0; border-top: 1.5px solid rgba(237, 243, 234, .3); }
+  .pied--replie .pied__col { border-bottom: 1.5px solid rgba(237, 243, 234, .3); }
+  .pied--replie .pied__col h3 { margin: 0; }
+  .pied--replie [data-repli]:not(.est-ouvert) [data-repli-corps] { display: none; }
+  .pied--replie [data-repli].est-ouvert [data-repli-corps] { padding-bottom: 10px; animation: repli-ouvre .35s var(--ease); }
+}
+.repli__bt { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
+.repli__bt i { position: relative; width: 14px; height: 14px; }
+.repli__bt i::before, .repli__bt i::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: currentColor; transition: transform .3s var(--ease); }
+.repli__bt i::after { transform: rotate(90deg); }
+.est-ouvert > [data-repli-titre] .repli__bt i::after { transform: rotate(0deg); }
+@keyframes repli-ouvre { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Livraison et retours */
+.livr { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding-block: clamp(32px, 5vw, 64px) var(--bloc); }
+.livr .legal { padding: 0; }
+.livr__fiche { position: sticky; top: calc(var(--entete-h) + 28px); display: grid; gap: 0; padding: 6px 20px; background: var(--blanc); border: 2px solid var(--encre); border-radius: 6px 6px 18px 18px; box-shadow: 6px 6px 0 var(--encre); }
+.livr__fiche div { display: grid; gap: 2px; padding-block: 11px; border-bottom: 1.5px dashed var(--encre); }
+.livr__fiche div:last-child { border-bottom: 0; }
+.livr__fiche dt { font: 500 .72rem/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--encre-2); }
+.livr__fiche dd { font-weight: 600; }
+@media (max-width: 900px) { .livr { grid-template-columns: 1fr; } .livr__fiche { position: static; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .ardoise, .hero .ardoise__l div, .pied--replie [data-repli].est-ouvert [data-repli-corps] { animation: none; }
+  .repli__bt i::before, .repli__bt i::after { transition: none; }
+}

@@ -111,31 +111,46 @@
 </main>
 <footer class="pied">
   <div class="conteneur">
+    <section class="planning" aria-labelledby="planning-t" data-planning>
+      <div class="planning__tete">
+        <h2 class="planning__t" id="planning-t">Le planning des fours</h2>
+        <p class="planning__s" data-planning-semaine>Affiché près de la porte, comme chaque semaine.</p>
+      </div>
+      <ol class="planning__jours">
+        <li class="est-ferme" data-jour="1"><span class="planning__j">Lundi</span><b>Atelier fermé</b><small>Les fours se reposent</small></li>
+        <li class="a-four" data-jour="2"><span class="planning__j">Mardi</span><b>Biscuit</b><small>980&nbsp;°C, pièces sèches</small></li>
+        <li class="a-retrait" data-jour="3"><span class="planning__j">Mercredi</span><b>Retrait</b><small>14&nbsp;h à 18&nbsp;h</small></li>
+        <li class="a-email" data-jour="4"><span class="planning__j">Jeudi</span><b>Émaillage</b><small>Les biscuits du mardi</small></li>
+        <li class="a-four a-four--grand" data-jour="5"><span class="planning__j">Vendredi</span><b>Grand feu</b><small>1&nbsp;240&nbsp;°C, deux jours pour refroidir</small></li>
+        <li class="a-retrait" data-jour="6"><span class="planning__j">Samedi</span><b>Retrait</b><small>14&nbsp;h à 18&nbsp;h</small></li>
+        <li class="a-defourne" data-jour="0"><span class="planning__j">Dimanche</span><b>Défournement</b><small>On ouvre la porte du four</small></li>
+      </ol>
+    </section>
     <div class="pied__haut">
       <div class="pied__marque">
         <a class="logo" href="index.html" aria-label="Tournette, accueil">
           <svg class="logo__marque" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15"/><path d="M16 8.5a7.5 7.5 0 1 1-7.5 7.5M16 12.5a3.5 3.5 0 1 1-3.5 3.5"/></svg>
           <span>tournette</span>
         </a>
-        <p>Atelier de céramique à Lyon. Cours de tour, modelage et émaillage en petit groupe, sur les pentes de la Croix-Rousse.</p>
+        <p>Atelier de céramique à Vallauris. Cours de tour, modelage et émaillage en petit groupe, dans la ville des potiers.</p>
       </div>
-      <nav class="pied__col" aria-labelledby="pied-1"><h3 id="pied-1">Les ateliers</h3><ul>
+      <nav class="pied__col" data-repli aria-labelledby="pied-1"><h3 id="pied-1" data-repli-titre>Les ateliers</h3><ul data-repli-corps>
         <li><a href="produit.html?a=initiation-tour">Initiation au tour</a></li>
         <li><a href="produit.html?a=modelage">Modelage à la main</a></li>
         <li><a href="produit.html?a=stage-week-end">Stage week-end</a></li>
         <li><a href="produit.html?a=atelier-duo">Atelier duo</a></li>
         <li><a href="collection.html">Tous les ateliers</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pied-2"><h3 id="pied-2">À savoir</h3><ul>
+      <nav class="pied__col" data-repli aria-labelledby="pied-2"><h3 id="pied-2" data-repli-titre>Vos pièces</h3><ul data-repli-corps>
+        <li><a href="index.html#ma-piece">Où en est ma pièce&nbsp;?</a></li>
+        <li><a href="livraison-retours.html">Livraison et retours</a></li>
         <li><a href="bon-cadeau.html">Offrir un bon cadeau</a></li>
-        <li><a href="index.html#atelier">L’atelier</a></li>
-        <li><a href="index.html#pratique">Infos pratiques</a></li>
         <li><a href="index.html#questions">Questions fréquentes</a></li>
         <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
-      <div class="pied__col"><h3>Nous trouver</h3>
-        <p>La Croix-Rousse<br>Lyon 4<sup>e</sup></p>
+      <div class="pied__col" data-repli><h3 data-repli-titre>Nous trouver</h3><div data-repli-corps>
+        <p>Vieux Vallauris<br>Alpes-Maritimes</p>
         <p>Séances du mardi au dimanche.<br>Fermé le lundi.</p>
-        <p>Retrait des pièces&nbsp;: mercredi et samedi, de 14 h à 18 h.</p>
-      </div>
+        <p>Retrait des pièces&nbsp;: mercredi et samedi, de 14&nbsp;h à 18&nbsp;h.</p>
+      </div></div>
     </div>
     <div class="pied__bas">
       <p>© <span data-annee>2026</span> Tournette. Prix TTC. Terre et cuissons comprises, sauf au tour libre.</p>
@@ -147,5 +162,6 @@
 <script src="assets/js/dessins.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/collection.js"></script>
+<script src="assets/js/pied.js"></script>
 </body>
 </html>

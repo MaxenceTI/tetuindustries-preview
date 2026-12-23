@@ -112,25 +112,34 @@
       <div class="pied__marque">
         <a class="logo logo--grand" href="index.html" aria-label="Travée, accueil"><span>Travée</span></a>
         <p>Étagères et bibliothèques sur mesure, dessinées à vos cotes et fabriquées en atelier à Champagnole, dans le Jura.</p>
-        <p class="pied__adresse">Atelier Travée, Champagnole, Jura.<br>Visite sur rendez-vous, du lundi au vendredi.</p>
       </div>
-      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Modèles</h3><ul>
-        <li><a href="produit.html?modele=grand-mur">Grand Mur</a></li>
-        <li><a href="produit.html?modele=alcove">Alcôve</a></li>
-        <li><a href="produit.html?modele=enfilade">Enfilade</a></li>
-        <li><a href="produit.html?modele=colonne">Colonne</a></li>
-        <li><a href="collection.html">Tous les modèles</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">L’atelier</h3><ul>
-        <li><a href="index.html#fabrication">Fabrication</a></li>
-        <li><a href="index.html#matieres">Matières</a></li>
-        <li><a href="index.html#cotes">Prendre ses cotes</a></li>
-        <li><a href="index.html#questions">Questions</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Commander</h3><ul>
-        <li><a href="produit.html">Configurateur</a></li>
-        <li><a href="collection.html?format=bas">Meubles bas</a></li>
-        <li><a href="collection.html?format=mural">Bibliothèques murales</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+      <div class="pied__cols">
+        <nav class="pied__col" data-repli aria-labelledby="pc1"><h3 id="pc1" data-repli-titre>Modèles</h3><ul data-repli-corps>
+          <li><a href="produit.html?modele=grand-mur">Grand Mur</a></li>
+          <li><a href="produit.html?modele=alcove">Alcôve</a></li>
+          <li><a href="produit.html?modele=enfilade">Enfilade</a></li>
+          <li><a href="produit.html?modele=colonne">Colonne</a></li>
+          <li><a href="collection.html">Tous les modèles</a></li></ul></nav>
+        <nav class="pied__col" data-repli aria-labelledby="pc2"><h3 id="pc2" data-repli-titre>L’atelier</h3><ul data-repli-corps>
+          <li><a href="index.html#fabrication">Fabrication</a></li>
+          <li><a href="index.html#matieres">Matières et échantillons</a></li>
+          <li><a href="index.html#cotes">Prendre ses cotes</a></li>
+          <li><a href="index.html#questions">Questions</a></li></ul></nav>
+        <nav class="pied__col" data-repli aria-labelledby="pc3"><h3 id="pc3" data-repli-titre>Commander</h3><ul data-repli-corps>
+          <li><a href="produit.html">Configurateur</a></li>
+          <li><a href="livraison-retours.html">Livraison et retours</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+      </div>
     </div>
+    <dl class="pied__cartouche" aria-label="Cartouche de l’atelier">
+      <div class="pc__nom"><dt>Ouvrage</dt><dd>Bibliothèques et étagères sur mesure</dd></div>
+      <div><dt>Atelier</dt><dd>Champagnole, Jura</dd></div>
+      <div><dt>Visites</dt><dd>Sur rendez-vous, du lundi au vendredi</dd></div>
+      <div><dt>Relecture</dt><dd>Chaque plan, sous deux jours ouvrés</dd></div>
+      <div><dt>Livraison</dt><dd>À l’étage, France métropolitaine</dd></div>
+      <div><dt>Cotes</dt><dd>En centimètres</dd></div>
+      <div><dt>Échelle</dt><dd>1:1, une fois chez vous</dd></div>
+    </dl>
     <div class="pied__bas">
       <p>© <span data-annee>2026</span> Travée. Prix TTC, livraison comprise en France métropolitaine.</p>
       <p class="pied__concept">Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
@@ -142,5 +151,6 @@
 <script src="assets/js/dessin.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/collection.js"></script>
+<script src="assets/js/pied.js"></script>
 </body>
 </html>

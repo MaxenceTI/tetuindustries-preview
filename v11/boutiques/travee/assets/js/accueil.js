@@ -38,6 +38,7 @@
     cfg = T.normaliser({ l: l, h: base.h, p: base.p, t: Math.max(1, Math.round(l / 80)), n: base.n, e: 19, m: base.m, po: 1, fo: 1, pl: 1 }).cfg;
     var g = T.geometrie(cfg), ch = T.chiffrer(cfg);
     $('#hero-val').textContent = cfg.l + ' cm';
+    var num = $('#hero-num'); if (num) num.textContent = 'B-' + cfg.l;
     $('#hero-detail').textContent = T.pluriel(cfg.t, 'travée', 'travées') + ' de ' + T.nb(g.w) + ' cm';
     $('#hero-prix').textContent = T.euros(ch.prix);
     $('#hero-delai').textContent = T.pluriel(ch.semaines, 'semaine', 'semaines');
@@ -88,10 +89,13 @@
     }, { passive: true });
     var lancer = function () {
       if (demo.fini || T.calme) return;
+      /* une seule démonstration par visite : au retour sur l'accueil, le curseur attend sagement */
+      try { if (sessionStorage.getItem('travee-essai-vu')) { demo.fini = true; return; } } catch (e) { /* stockage fermé : on montre */ }
       /* déjà parti plus bas dans la page : pas de démonstration dans le dos du visiteur */
       var rr = regle.getBoundingClientRect();
       if (rr.bottom < 0 || rr.top > window.innerHeight) { demo.fini = true; return; }
       demo.en = true; y0 = window.scrollY; geo = null;
+      try { sessionStorage.setItem('travee-essai-vu', '1'); } catch (e) { /* rien */ }
       if (sortie) sortie.setAttribute('aria-live', 'off');
       placer(); fantome.classList.add('est-la');
       /* étapes : [valeur d'arrivée, durée en ms] */
@@ -150,6 +154,51 @@
     window.addEventListener('resize', function () { largeur = 0; dejaP = ''; if (!prevuR) prevuR = requestAnimationFrame(suivreRuban); });
     if (large.addEventListener) large.addEventListener('change', regler);
     regler();
+  }
+
+  /* ---------- Le relevé : trois mesures, la hauteur sous plafond, et les cotes que l'atelier retiendrait ----------
+     Entre deux murs, la plus petite mesure moins un centimètre de jeu. Contre un seul mur, la plus petite mesure.
+     Un meuble se monte à plat puis se redresse : sa diagonale (hauteur et profondeur) doit passer sous le plafond. */
+  var ro = $('#releve-outil');
+  if (ro) {
+    var champ = function (id) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) && v > 0 ? v : null; };
+    var cm = function (v) { return T.nb(v) + '\u00a0cm'; };
+    var P = 32, L = T.LIM;
+    var calculer = function () {
+      var m = [champ('#ro-haut'), champ('#ro-mi'), champ('#ro-bas')], plaf = champ('#ro-plafond');
+      var pose = (ro.querySelector('input[name="ro-pose"]:checked') || {}).value || 'niche';
+      var note = $('#ro-note'), sortieL = $('#ro-l'), sortieH = $('#ro-h');
+      if (m.some(function (x) { return x === null; }) || plaf === null) {
+        sortieL.textContent = '…'; sortieH.textContent = '…';
+        note.textContent = 'Il manque une mesure\u00a0: les trois largeurs et la hauteur sous plafond, en centimètres.';
+        return;
+      }
+      var mini = Math.min.apply(null, m), ecart = Math.max.apply(null, m) - mini;
+      var l = Math.floor(pose === 'niche' ? mini - 1 : mini);
+      var hMax = Math.floor(Math.sqrt(Math.max(0, Math.pow(plaf - 1, 2) - P * P)));
+      var h = Math.min(L.h[1], hMax);
+      var phrases = [];
+      if (l < L.l[0]) phrases.push('Moins de ' + L.l[0] + ' cm de large : c’est trop étroit pour une travée.');
+      else if (l > L.l[1]) phrases.push('Au-delà de ' + L.l[1] + ' cm, nous fabriquons deux meubles qui se touchent : tracez le premier, nous vous proposerons le second.');
+      else phrases.push(pose === 'niche'
+        ? 'La plus petite mesure, ' + cm(mini) + ', moins un centimètre de jeu pour glisser le meuble.'
+        : 'Contre un seul mur, rien à retirer : la plus petite mesure, ' + cm(mini) + ', suffit.');
+      if (pose === 'niche' && ecart >= 1.5) phrases.push('Votre mur a ' + cm(ecart) + ' d’écart entre ses mesures : nous joignons deux fileurs à recouper sur place pour fermer le jour.');
+      if (h < L.h[0]) phrases.push('Sous ' + (L.h[0] + 2) + ' cm de plafond, nous ne pouvons pas redresser un meuble.');
+      else if (hMax <= L.h[1]) phrases.push('Monté à plat puis redressé, un meuble de ' + P + ' cm de profondeur passe sous votre plafond jusqu’à ' + cm(h) + ' de haut.');
+      else phrases.push('Votre plafond laisse toute la hauteur que nous fabriquons, ' + L.h[1] + ' cm.');
+      var lOk = Math.min(L.l[1], Math.max(L.l[0], l)), hOk = Math.min(L.h[1], Math.max(L.h[0], h));
+      [[sortieL, cm(lOk)], [sortieH, cm(hOk)]].forEach(function (x) {
+        if (x[0].textContent === x[1]) return;
+        x[0].textContent = x[1];
+        if (!T.calme) { x[0].classList.remove('maj'); void x[0].offsetWidth; x[0].classList.add('maj'); }
+      });
+      note.textContent = phrases.join(' ').replace(/ (cm|kg)\b/g, '\u00a0$1').replace(/ :/g, '\u00a0:');
+      $('#ro-in-l').value = lOk; $('#ro-in-h').value = hOk;
+    };
+    ro.addEventListener('input', calculer);
+    ro.addEventListener('change', calculer);
+    calculer();
   }
 
   /* ---------- Quatre modèles de départ ---------- */

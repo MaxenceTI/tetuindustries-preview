@@ -337,4 +337,38 @@
       try { sessionStorage.setItem(CLE_ATTENTE, JSON.stringify(l)); } catch (e) { /* rien */ }
     }
   };
+
+  /* ---------- Le planning des fours ----------
+     Biscuit le mardi (980 °C), émaillage le jeudi, grand feu le vendredi (1 240 °C), défournement le dimanche,
+     retrait le mercredi et le samedi de 14 h à 18 h. Rien ne cuit pendant une fermeture. */
+  T.FOUR = { biscuit: 2, email: 4, grandFeu: 5, defourne: 0, retrait: [3, 6] };
+  /* premier jour de la semaine voulue (0 à 6, ou liste), à partir de d inclus, hors fermeture */
+  T.prochainJour = function (d, jours) {
+    jours = [].concat(jours);
+    for (var i = 0; i < 400; i++) { var x = T.plus(d, i); if (jours.indexOf(x.getDay()) >= 0 && !T.ferme(x)) return x; }
+    return d;
+  };
+  /* Le parcours d'une pièce façonnée le jour d, pour un atelier donné. */
+  T.cuissons = function (a, d) {
+    var fin = a.jours === 2 ? T.plus(d, 1) : d;
+    var etapes = [{ cle: 'seance', date: d }];
+    if (a.id === 'emaillage') {
+      /* les pièces sont déjà biscuitées : l'émail est posé pendant la séance */
+      etapes.push({ cle: 'email', date: d });
+      var gf0 = T.prochainJour(T.plus(d, 2), T.FOUR.grandFeu);
+      etapes.push({ cle: 'grand-feu', date: gf0 });
+      etapes.push({ cle: 'pretes', date: T.prochainJour(T.plus(gf0, 3), T.FOUR.retrait) });
+      return etapes;
+    }
+    var sec = a.jours === 2 ? 14 : 9;
+    var bis = T.prochainJour(T.plus(fin, sec), T.FOUR.biscuit);
+    var em = T.prochainJour(T.plus(bis, 1), T.FOUR.email);
+    var gf = T.prochainJour(T.plus(em, 1), T.FOUR.grandFeu);
+    etapes.push({ cle: 'sechage', date: T.plus(fin, 1), jusqua: T.plus(bis, -1) });
+    etapes.push({ cle: 'biscuit', date: bis });
+    etapes.push({ cle: 'email', date: em });
+    etapes.push({ cle: 'grand-feu', date: gf });
+    etapes.push({ cle: 'pretes', date: T.prochainJour(T.plus(gf, 3), T.FOUR.retrait) });
+    return etapes;
+  };
 })();

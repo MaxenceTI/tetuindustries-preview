@@ -40,23 +40,22 @@
 <section class="hero quadrille" aria-labelledby="hero-titre">
   <div class="hero__in">
     <div class="hero__txt">
-      <p class="rep">Atelier de Champagnole, Jura</p>
       <h1 id="hero-titre"><span class="mot" style="--i:0"><span>La</span></span> <span class="mot" style="--i:1"><span>bibliothèque</span></span> <span class="mot" style="--i:2"><span>qui</span></span> <span class="mot" style="--i:3"><span>tombe</span></span> <span class="mot" style="--i:4"><span>juste,</span></span> <span class="surligne"><span class="mot" style="--i:5"><span>au</span></span> <span class="mot" style="--i:6"><span>centimètre.</span></span></span></h1>
       <p class="hero__chapo">Donnez la largeur de votre mur. Le plan se dessine sous vos yeux, le prix et le délai s’affichent, et nous fabriquons le meuble à ces cotes, dans notre atelier.</p>
       <div class="hero__cta">
         <a class="btn" href="produit.html">Dessiner la mienne<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn--trait" href="collection.html">Partir d’un modèle</a>
       </div>
-      <dl class="hero__faits">
-        <div><dt>Largeur</dt><dd>40 à 360 cm</dd></div>
-        <div><dt>Hauteur</dt><dd>40 à 260 cm</dd></div>
-        <div><dt>Matières</dt><dd>3 bois, 2 laques</dd></div>
-        <div><dt>Fabrication</dt><dd>3 à 6 semaines</dd></div>
-      </dl>
     </div>
 
     <div class="hero__plan">
       <div class="feuille">
+        <dl class="feuille__cartouche">
+          <div class="fc__atelier"><dt>Atelier</dt><dd>Champagnole, Jura</dd></div>
+          <div><dt>Plan n<sup>o</sup></dt><dd id="hero-num">B-240</dd></div>
+          <div><dt>Largeur</dt><dd>40 à 360&nbsp;cm</dd></div>
+          <div><dt>Hauteur</dt><dd>40 à 260&nbsp;cm</dd></div>
+        </dl>
         <div class="feuille__dessin" id="hero-dessin"><svg id="hero-svg" role="img" aria-label="Plan coté d’une bibliothèque sur mesure"></svg></div>
         <div class="feuille__essai">
           <div class="essai__regle">
@@ -92,7 +91,7 @@
   <div class="boite">
     <header class="tete">
       <p class="rep">Modèles de départ</p>
-      <h2 id="t-modeles">Huit plans prêts à modifier. Aucun n’est à prendre tel quel.</h2>
+      <h2 id="t-modeles">Des plans de départ, aucun à prendre tel quel.</h2>
       <p class="tete__txt">Chaque modèle ouvre le configurateur avec ses cotes. Tous sont tracés à la même échelle, la silhouette mesure 1,75&nbsp;m.</p>
     </header>
     <div class="grille-modeles" id="modeles-accueil"></div>
@@ -107,7 +106,7 @@
   <div class="boite">
     <header class="tete">
       <p class="rep">De la commande à la livraison</p>
-      <h2 id="t-fab">Cinq étapes, un seul atelier, et quelqu’un qui relit votre plan.</h2>
+      <h2 id="t-fab">Un seul atelier, et quelqu’un qui relit votre plan.</h2>
     </header>
     <div class="ruban" aria-hidden="true"><i class="ruban__plein"></i><span class="ruban__curseur"></span></div>
     <ol class="etapes">
@@ -228,13 +227,41 @@
         <li data-apparait><span class="num">3</span><div><h3>Notez ce qui dépasse</h3><p>Plinthes, prises, interrupteurs, radiateur. Signalez-les à la commande&nbsp;: nous découpons les montants et le fond en conséquence, sans supplément.</p></div></li>
       </ol>
     </div>
+
+    <form class="releve-outil" id="releve-outil" action="produit.html" method="get" data-apparait>
+      <div class="ro__tete">
+        <h3>Votre relevé, lu par l’atelier</h3>
+        <p>Entrez vos trois mesures et la hauteur sous plafond. Nous en tirons les cotes à commander, comme le ferait le menuisier qui relit votre plan.</p>
+      </div>
+      <fieldset class="ro__mesures">
+        <legend>Largeur du mur</legend>
+        <label class="ro__champ"><span>En haut</span><input type="number" id="ro-haut" min="20" max="600" step="0.5" value="248" inputmode="decimal" required><i aria-hidden="true">cm</i></label>
+        <label class="ro__champ"><span>À mi-hauteur</span><input type="number" id="ro-mi" min="20" max="600" step="0.5" value="247" inputmode="decimal" required><i aria-hidden="true">cm</i></label>
+        <label class="ro__champ"><span>En bas, au-dessus de la plinthe</span><input type="number" id="ro-bas" min="20" max="600" step="0.5" value="249" inputmode="decimal" required><i aria-hidden="true">cm</i></label>
+      </fieldset>
+      <fieldset class="ro__pose">
+        <legend>Le meuble se pose</legend>
+        <div class="seg"><label><input type="radio" name="ro-pose" value="niche" checked>Entre deux murs</label><label><input type="radio" name="ro-pose" value="libre">Contre un seul mur</label></div>
+      </fieldset>
+      <label class="ro__champ ro__champ--plafond"><span>Hauteur sous plafond</span><input type="number" id="ro-plafond" min="60" max="600" step="0.5" value="250" inputmode="decimal" required><i aria-hidden="true">cm</i></label>
+      <div class="ro__resultat" aria-live="polite">
+        <p class="ro__cote"><small>Largeur à commander</small><b id="ro-l">246&nbsp;cm</b></p>
+        <p class="ro__cote"><small>Hauteur au plus</small><b id="ro-h">246&nbsp;cm</b></p>
+        <p class="ro__note" id="ro-note">La plus petite mesure, 247&nbsp;cm, moins un centimètre de jeu. Monté à plat puis redressé, un meuble de 32&nbsp;cm de profondeur passe sous votre plafond jusqu’à 246&nbsp;cm de haut.</p>
+      </div>
+      <input type="hidden" name="l" id="ro-in-l" value="246"><input type="hidden" name="h" id="ro-in-h" value="246">
+      <button type="submit" class="btn">Tracer le plan à ces cotes<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </form>
   </div>
 </section>
 
 <!-- Réassurance -->
 <section class="bloc bloc--serre" aria-labelledby="t-engage">
   <div class="boite">
-    <h2 class="sr" id="t-engage">Nos engagements</h2>
+    <header class="tete">
+      <p class="rep">Garanties</p>
+      <h2 id="t-engage">Ce que l’atelier signe en bas de votre plan.</h2>
+    </header>
     <ul class="engagements">
       <li data-apparait>
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6h22l10 10v26H8z"/><path d="M30 6v10h10"/><path d="M16 30l5 5 11-12"/></svg>
@@ -265,12 +292,12 @@
   <div class="boite faq">
     <header class="tete">
       <p class="rep">Questions</p>
-      <h2 id="t-faq">Ce qu’on nous demande avant de commander.</h2>
+      <h2 id="t-faq">Avant de lancer le débit.</h2>
     </header>
     <div class="faq__liste">
       <details>
         <summary>Mon mur n’est pas droit, le meuble ira quand même&nbsp;?</summary>
-        <p>Oui. Le meuble est d’équerre, c’est le mur qui ne l’est pas&nbsp;: gardez la plus petite de vos trois mesures et retirez un centimètre. Pour un encastrement parfait entre deux murs, nous fournissons sur demande deux fileaux à recouper sur place, dans la même matière.</p>
+        <p>Oui. Le meuble est d’équerre, c’est le mur qui ne l’est pas&nbsp;: gardez la plus petite de vos trois mesures et retirez un centimètre. Pour un encastrement parfait entre deux murs, nous fournissons sur demande deux fileurs à recouper sur place, dans la même matière.</p>
       </details>
       <details>
         <summary>Le montage demande-t-il de l’outillage&nbsp;?</summary>
@@ -315,25 +342,34 @@
       <div class="pied__marque">
         <a class="logo logo--grand" href="index.html" aria-label="Travée, accueil"><span>Travée</span></a>
         <p>Étagères et bibliothèques sur mesure, dessinées à vos cotes et fabriquées en atelier à Champagnole, dans le Jura.</p>
-        <p class="pied__adresse">Atelier Travée, Champagnole, Jura.<br>Visite sur rendez-vous, du lundi au vendredi.</p>
       </div>
-      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Modèles</h3><ul>
-        <li><a href="produit.html?modele=grand-mur">Grand Mur</a></li>
-        <li><a href="produit.html?modele=alcove">Alcôve</a></li>
-        <li><a href="produit.html?modele=enfilade">Enfilade</a></li>
-        <li><a href="produit.html?modele=colonne">Colonne</a></li>
-        <li><a href="collection.html">Tous les modèles</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">L’atelier</h3><ul>
-        <li><a href="index.html#fabrication">Fabrication</a></li>
-        <li><a href="index.html#matieres">Matières</a></li>
-        <li><a href="index.html#cotes">Prendre ses cotes</a></li>
-        <li><a href="index.html#questions">Questions</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Commander</h3><ul>
-        <li><a href="produit.html">Configurateur</a></li>
-        <li><a href="collection.html?format=bas">Meubles bas</a></li>
-        <li><a href="collection.html?format=mural">Bibliothèques murales</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+      <div class="pied__cols">
+        <nav class="pied__col" data-repli aria-labelledby="pc1"><h3 id="pc1" data-repli-titre>Modèles</h3><ul data-repli-corps>
+          <li><a href="produit.html?modele=grand-mur">Grand Mur</a></li>
+          <li><a href="produit.html?modele=alcove">Alcôve</a></li>
+          <li><a href="produit.html?modele=enfilade">Enfilade</a></li>
+          <li><a href="produit.html?modele=colonne">Colonne</a></li>
+          <li><a href="collection.html">Tous les modèles</a></li></ul></nav>
+        <nav class="pied__col" data-repli aria-labelledby="pc2"><h3 id="pc2" data-repli-titre>L’atelier</h3><ul data-repli-corps>
+          <li><a href="index.html#fabrication">Fabrication</a></li>
+          <li><a href="index.html#matieres">Matières et échantillons</a></li>
+          <li><a href="index.html#cotes">Prendre ses cotes</a></li>
+          <li><a href="index.html#questions">Questions</a></li></ul></nav>
+        <nav class="pied__col" data-repli aria-labelledby="pc3"><h3 id="pc3" data-repli-titre>Commander</h3><ul data-repli-corps>
+          <li><a href="produit.html">Configurateur</a></li>
+          <li><a href="livraison-retours.html">Livraison et retours</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
+      </div>
     </div>
+    <dl class="pied__cartouche" aria-label="Cartouche de l’atelier">
+      <div class="pc__nom"><dt>Ouvrage</dt><dd>Bibliothèques et étagères sur mesure</dd></div>
+      <div><dt>Atelier</dt><dd>Champagnole, Jura</dd></div>
+      <div><dt>Visites</dt><dd>Sur rendez-vous, du lundi au vendredi</dd></div>
+      <div><dt>Relecture</dt><dd>Chaque plan, sous deux jours ouvrés</dd></div>
+      <div><dt>Livraison</dt><dd>À l’étage, France métropolitaine</dd></div>
+      <div><dt>Cotes</dt><dd>En centimètres</dd></div>
+      <div><dt>Échelle</dt><dd>1:1, une fois chez vous</dd></div>
+    </dl>
     <div class="pied__bas">
       <p>© <span data-annee>2026</span> Travée. Prix TTC, livraison comprise en France métropolitaine.</p>
       <p class="pied__concept">Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
@@ -345,5 +381,6 @@
 <script src="assets/js/dessin.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/accueil.js"></script>
+<script src="assets/js/pied.js"></script>
 </body>
 </html>

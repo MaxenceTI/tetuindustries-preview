@@ -80,7 +80,7 @@
     ['Report et annulation', 'Vous pouvez reporter gratuitement jusqu’à 48 h avant la séance, depuis le lien de votre e-mail de confirmation. Passé ce délai, la place reste due, mais vous pouvez la céder à la personne de votre choix. Une séance est maintenue à partir de trois inscrits : si nous devons l’annuler, vous choisissez entre une autre date et le remboursement.']
   ];
   poser('savoir', savoir.map(function (s, i) {
-    return '<details class="question"' + (i === 0 ? ' open' : '') + '><summary>' + s[0] + '<span class="rond">' + T.picto('plus') + '</span></summary><p>' + s[1] + '</p></details>';
+    return '<details class="question"><summary>' + s[0] + '<span class="rond">' + T.picto('plus') + '</span></summary><p>' + s[1] + '</p></details>';
   }).join(''));
 
   var rang = T.ATELIERS.indexOf(a);

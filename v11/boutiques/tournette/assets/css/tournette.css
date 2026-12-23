@@ -927,7 +927,7 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 
 /* Sur grand écran, la section se fixe et se raconte au défilement : la terre passe d'une étape à l'autre. */
 @media (min-width: 1024px) {
-  .temps.est-scene { height: 250vh; padding: 0; }
+  .temps.est-scene { height: 200vh; padding: 0; } /* raccourcie d’un demi-écran (23/12) */
   .temps.est-scene > .conteneur { position: sticky; top: var(--entete); min-height: calc(100vh - var(--entete)); display: flex; flex-direction: column; justify-content: center; padding-block: 40px 56px; }
   .est-scene .temps__liste { position: relative; }
   .est-scene .temps__liste::before, .est-scene .temps__liste > .temps__fil { content: ''; display: block; position: absolute; z-index: 0; top: 103px; left: 105px; right: calc(25% - 126px); height: 0; border-top: 3px dashed rgba(255, 250, 241, .4); }
@@ -976,4 +976,102 @@ h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
 @keyframes eveil { 0% { transform: scale(.94); } 45% { transform: scale(1.04); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .resa__bloc.est-fait .resa__etape i, .creneaux.arrive > *, .resa__total b.change, .btn.eveil { animation: none; }
+}
+
+/* ====== Nuit du 23/12 : où en est ma pièce, le planning des fours, pied replié sur téléphone ====== */
+/* Où en est ma pièce : une fiche de cuisson datée. */
+.piece { background: var(--faience); border-block: var(--trait); }
+.piece__fiche { display: grid; gap: 22px; padding: clamp(20px, 3vw, 36px); background: var(--creme); border: var(--trait); border-radius: var(--r-m); box-shadow: 6px 6px 0 var(--nuit); }
+.piece__champs { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px 24px; }
+html:not(.js) .piece__champs { display: none; }
+.piece__champ { display: grid; gap: 8px; font-weight: 600; }
+.piece__champ select, .piece__champ input { width: 100%; min-height: 52px; padding: 10px 16px; border: var(--trait); border-radius: var(--r-s); background: var(--faience); color: var(--nuit); font: 500 1.05rem/1.2 var(--texte); }
+.piece__champ select:focus-visible, .piece__champ input:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.piece__etat { padding: 16px 20px; background: var(--faience); border: var(--trait); border-radius: var(--r-s); font-size: 1.1rem; line-height: 1.5; max-width: none; }
+.piece__etat.est-prete { background: var(--ocre-pale); }
+.piece__etapes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; list-style: none; counter-reset: etape; }
+.piece__etapes li { position: relative; display: grid; align-content: start; gap: 4px; padding: 40px 14px 4px 0; counter-increment: etape; }
+.piece__etapes li::before { content: counter(etape); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border: var(--trait); border-radius: 50%; background: var(--faience); font-weight: 700; font-size: .9rem; }
+.piece__etapes li::after { content: ''; position: absolute; left: 30px; right: 0; top: 14px; border-top: 2px dashed var(--filet); }
+.piece__etapes li:last-child::after { display: none; }
+.piece__etapes li.est-fait::before { content: '✓'; background: var(--cobalt); color: var(--faience); border-color: var(--nuit); }
+.piece__etapes li.est-fait::after { border-top: 3px solid var(--cobalt); }
+.piece__etapes li.est-encours::before { background: var(--ocre); }
+.piece__etapes li.est-encours b { color: var(--terre); }
+.piece__etapes b { font-family: var(--titre); font-weight: 800; font-size: 1.12rem; line-height: 1.2; }
+.piece__etapes time { font-weight: 600; font-size: .95rem; color: var(--nuit); }
+.piece__etapes small { font-size: .875rem; line-height: 1.35; color: var(--gris); }
+.piece__suite { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--gris); }
+@media (max-width: 860px) {
+  .piece__champs { grid-template-columns: 1fr; }
+  .piece__etapes { grid-auto-flow: row; grid-template-columns: 1fr; }
+  .piece__etapes li { padding: 2px 0 18px 46px; }
+  .piece__etapes li::after { left: 14px; right: auto; top: 30px; bottom: 0; border-top: 0; border-left: 2px dashed var(--filet); }
+  .piece__etapes li.est-fait::after { border-top: 0; border-left: 3px solid var(--cobalt); }
+}
+.piece__etapes li.est-encours::before { animation: piece-pouls 2.4s ease-in-out 3; }
+@keyframes piece-pouls { 50% { transform: scale(1.14); } }
+
+/* Pied : le planning des fours, affiché comme à l'atelier. */
+.planning { margin-bottom: clamp(48px, 6vw, 80px); padding: clamp(20px, 3vw, 32px); background: var(--faience); color: var(--nuit); border: var(--trait); border-radius: var(--r-m); box-shadow: 6px 6px 0 var(--ocre); }
+.planning__tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px dashed var(--filet); }
+.planning__t { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.planning__s { color: var(--gris); font-size: .95rem; }
+.planning__jours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; list-style: none; }
+.planning__jours li { display: grid; align-content: start; gap: 4px; min-height: 112px; padding: 12px 12px 14px; border: 2px solid var(--filet); border-radius: var(--r-s); background: var(--creme); }
+.planning__j { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+.planning__jours b { font-family: var(--titre); font-weight: 800; font-size: 1.08rem; line-height: 1.15; }
+.planning__jours small { font-size: .85rem; line-height: 1.3; color: var(--gris); }
+.planning__jours .a-four { background: var(--terre-pale); border-color: var(--terre); }
+.planning__jours .a-four--grand { background: var(--terre-vif); border-color: var(--nuit); color: var(--faience); }
+.planning__jours .a-four--grand .planning__j, .planning__jours .a-four--grand small { color: var(--faience); }
+.planning__jours .a-retrait { background: var(--ocre-pale); border-color: var(--ocre); }
+.planning__jours .a-email { background: var(--ciel); border-color: var(--cobalt); }
+.planning__jours .est-ferme, .planning__jours .est-calme { background: transparent; border-style: dashed; }
+.planning__jours .est-ferme b, .planning__jours .est-calme b { color: var(--gris); }
+.planning__jours .est-auj { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.planning__jours .est-auj .planning__j::after { content: ' · aujourd’hui'; color: var(--cobalt); text-transform: none; letter-spacing: 0; }
+.planning__jours .a-four--grand.est-auj .planning__j::after { color: var(--faience); }
+@media (max-width: 1100px) { .planning__jours { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .planning__jours { grid-template-columns: 1fr; gap: 6px; }
+  .planning__jours li { grid-template-columns: 7.5em minmax(0, 1fr); grid-template-areas: "j b" "j s"; min-height: 0; padding: 9px 12px; column-gap: 12px; }
+  .planning__j { grid-area: j; align-self: center; }
+  .planning__jours b { grid-area: b; font-size: 1rem; }
+  .planning__jours small { grid-area: s; }
+  .planning__jours .est-auj .planning__j::after { content: none; }
+}
+.pied__haut { grid-template-columns: 1.5fr 1fr 1fr 1.2fr; }
+@media (max-width: 700px) {
+  .pied__haut { grid-template-columns: 1fr; gap: 0; }
+  .pied__marque { grid-column: auto; margin-bottom: 28px; }
+  .pied--replie .pied__col { border-top: 2px dashed rgba(255, 250, 241, .28); }
+  .pied--replie .pied__col:last-child { border-bottom: 2px dashed rgba(255, 250, 241, .28); }
+  .pied--replie .pied__col h3 { margin: 0; }
+  .pied--replie [data-repli]:not(.est-ouvert) [data-repli-corps] { display: none; }
+  .pied--replie [data-repli].est-ouvert [data-repli-corps] { padding-bottom: 16px; animation: repli-ouvre .35s var(--doux); }
+  .pied__bas { margin-top: 28px; padding-top: 0; border-top: 0; }
+}
+.repli__bt { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
+.repli__bt i { position: relative; width: 16px; height: 16px; }
+.repli__bt i::before, .repli__bt i::after { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s var(--doux); }
+.repli__bt i::after { transform: rotate(90deg); }
+.est-ouvert > [data-repli-titre] .repli__bt i::after { transform: rotate(0deg); }
+@keyframes repli-ouvre { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Livraison et retours */
+.livr { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding-bottom: var(--bloc); }
+.livr__fiche { position: sticky; top: calc(var(--entete) + 24px); display: grid; padding: 8px 22px; background: var(--faience); border: var(--trait); border-radius: var(--r-m); box-shadow: 6px 6px 0 var(--nuit); }
+.livr__fiche div { display: grid; gap: 2px; padding-block: 12px; border-bottom: 2px dashed var(--filet); }
+.livr__fiche div:last-child { border-bottom: 0; }
+.livr__fiche dt { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.livr__fiche dd { font-weight: 600; font-size: 1.02rem; }
+.livr__txt { display: grid; gap: 30px; max-width: 46rem; }
+.livr__txt h2 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); margin-bottom: 10px; }
+.livr__txt p + p { margin-top: 10px; }
+@media (max-width: 900px) { .livr { grid-template-columns: 1fr; } .livr__fiche { position: static; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .piece__etapes li.est-encours::before, .pied--replie [data-repli].est-ouvert [data-repli-corps] { animation: none; }
+  .repli__bt i::before, .repli__bt i::after { transition: none; }
 }
