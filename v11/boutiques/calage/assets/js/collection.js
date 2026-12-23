@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function rendre() {
     var l = C.MODELES.filter(function (m) { return passe(m, etat); }), refs = 0;
-    if (etat.tri === 'prix') l.sort(function (a, b) { return C.prixMini(a) - C.prixMini(b); });
+    if (etat.tri === 'prix') l.sort(function (a, b) { return C.prixDepart(a) - C.prixDepart(b); });
     else if (etat.tri === 'formats') l.sort(function (a, b) { return b.formats.length - a.formats.length; });
     else if (etat.tri === 'nom') l.sort(function (a, b) { return a.court.localeCompare(b.court, 'fr'); });
     l.forEach(function (m) { refs += m.formats.length; });

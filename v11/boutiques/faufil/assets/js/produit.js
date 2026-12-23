@@ -36,7 +36,7 @@
 
     /* Galerie : trois vues tirées du même dessin. Aucune n'est une photo, chacune le dit. */
     var vue = 'face', motif = 'rayure';
-    var VUES = [['face', 'Dessin', 'Dessin technique, vue de face'], ['tissu', 'En tissu', 'Aperçu avec un tissu d’exemple'],
+    var VUES = [['face', 'Dessin', 'Dessin technique, vue de face'], ['tissu', 'En tissu', 'Aperçu dans un tissu d’essai'],
       ['detail', 'Détail', p.type === 'bas' ? 'Vue de détail' + NB + ': ceinture et poches' : 'Vue de détail' + NB + ': encolure et épaules']];
     var MOTIFS = [['rayure', 'Rayure'], ['vichy', 'Vichy'], ['pois', 'Pois']];
     function dessin(v, o, opt) {
@@ -56,7 +56,7 @@
       });
       h += '</div>';
       if (vue === 'tissu') {
-        h += '<div class="motifs" role="group" aria-label="Tissu d’exemple"><span class="mono">Tissu d’exemple</span>';
+        h += '<div class="motifs" role="group" aria-label="Tissu d’essai"><span class="mono">Tissu d’essai</span>';
         MOTIFS.forEach(function (x) { h += '<button type="button" class="motifs__btn" data-motif="' + x[0] + '" aria-pressed="' + (x[0] === motif) + '"><i aria-hidden="true"></i>' + x[1] + '</button>'; });
         h += '</div>';
       }

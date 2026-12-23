@@ -60,7 +60,7 @@
       lignes.forEach(function (x, k) {
         l = l.filter(function (a) { return a.id !== x.id; });
         l.unshift({ id: x.id, format: x.format, date: d.getDate() + (d.getDate() === 1 ? 'er ' : ' ') + mois[d.getMonth()] + ' ' + d.getFullYear(),
-          commande: 'FF-DÉMO-' + (100 + (d.getMinutes() * 7 + k * 13) % 900), choix: x.choix || null, nouveau: true });
+          commande: 'FF-' + String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + (100 + (d.getMinutes() * 7 + k * 13) % 900), choix: x.choix || null, nouveau: true });
       });
       ecrire('faufil-biblio', l);
     },
@@ -74,7 +74,7 @@
     art.className = 'carte'; art.setAttribute('data-apparait', '');
     art.innerHTML = '<a class="carte__visuel t-' + p.teinte + '" href="produit.html?p=' + p.id + '" aria-label="' + esc(p.genre + ' ' + p.nom) + '">'
       + '<span class="reperes" aria-hidden="true"></span>' + FF.plat(p, { long: false, manches: true })
-      + '<span class="carte__pdf">PDF · A4 · A0 · Projecteur</span></a>'
+      + '<span class="carte__pdf">A4 · A0 · Projecteur</span></a>'
       + '<div class="carte__txt"><p class="mono">' + esc(p.genre) + ' · 34 à 52</p>'
       + '<h3 class="carte__nom"><a href="produit.html?p=' + p.id + '">' + esc(p.nom) + '</a></h3>'
       + '<p class="carte__prix">' + FF.euros(p.prix) + '</p>'
@@ -182,7 +182,7 @@
     var corps = $('[data-panier-corps]', tiroir), pied = $('[data-panier-pied]', tiroir);
     if (commande) {
       corps.innerHTML = '<div class="vide" role="status"><p class="mono">C’est confirmé</p><p class="vide__titre">Merci, votre commande est enregistrée.</p>'
-        + '<p>Vos patrons sont déjà dans votre bibliothèque, prêts à télécharger autant de fois que vous voulez. Démonstration : rien n’est réellement enregistré, aucun paiement n’est demandé.</p>'
+        + '<p>Vos patrons sont déjà dans votre bibliothèque, prêts à télécharger autant de fois que vous voulez. Sur ce site, rien n’est réellement enregistré et aucun paiement n’est demandé.</p>'
         + '<a class="btn" href="mes-patrons.html">Ouvrir mes patrons</a></div>';
       pied.innerHTML = ''; pied.hidden = true; return;
     }
@@ -246,4 +246,25 @@
     });
     FF.observer(document);
   });
+})();
+
+/* Pied : les plis de la pochette. Fermés sur téléphone ; sur ordinateur, tout est déplié et ne se replie pas. */
+(function () {
+  'use strict';
+  var mq = window.matchMedia ? window.matchMedia('(min-width: 761px)') : null;
+  function plis() { return Array.prototype.slice.call(document.querySelectorAll('[data-pli]')); }
+  function regler() {
+    var large = !!(mq && mq.matches);
+    plis().forEach(function (d) {
+      if (large) d.setAttribute('open', ''); else d.removeAttribute('open');
+      var s = d.querySelector('summary');
+      if (s) { if (large) s.setAttribute('tabindex', '-1'); else s.removeAttribute('tabindex'); }
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest && e.target.closest('[data-pli] > summary');
+    if (s && mq && mq.matches) e.preventDefault();
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', regler); else regler();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', regler); else if (mq.addListener) mq.addListener(regler); }
 })();

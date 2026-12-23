@@ -57,7 +57,7 @@
     var uid = 't' + Math.random().toString(36).slice(2, 6), etat = { res: [], choix: 0, obj: [20, 14, 6], calage: '10' };
     racine.innerHTML = '<div class="taille">' +
       '<form class="taille__form" novalidate>' +
-      '<p class="taille__tete"><span>Votre objet</span><span class="barres" aria-hidden="true"></span></p>' +
+      '<p class="taille__tete"><span>Votre objet</span><span>L × l × h</span></p>' +
       '<div class="taille__corps">' +
       '<div class="taille__dims">' +
       ['Longueur', 'Largeur', 'Hauteur'].map(function (n, i) {
@@ -147,4 +147,5 @@
   }
 
   B.taille = taille;
+  B.chercherBoite = chercher;
 })();

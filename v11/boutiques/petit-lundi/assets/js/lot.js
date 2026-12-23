@@ -43,11 +43,11 @@
   function remplies() { return places.filter(function (x) { return !!x; }); }
   function manques() {
     var m = [];
-    if (remplies().length < n) m.push(n - remplies().length === 1 ? 'Il manque une pièce.' : 'Il manque ' + (n - remplies().length) + ' pièces.');
+    if (remplies().length < n) m.push(n - remplies().length === 1 ? 'Il manque une pièce.' : 'Il manque ' + (n - remplies().length) + '\u00a0pièces.');
     var sans = 0, epu = 0;
     remplies().forEach(function (pl) { if (!pl.t) sans++; else if (PL.stock(pl.id, pl.c, pl.t) === 0) epu++; });
-    if (sans) m.push(sans === 1 ? 'Une pièce n’a pas encore de taille.' : sans + ' pièces n’ont pas encore de taille.');
-    if (epu) m.push(epu === 1 ? 'Une pièce est épuisée dans la couleur choisie.' : epu + ' pièces sont épuisées dans la couleur choisie.');
+    if (sans) m.push(sans === 1 ? 'Une pièce n’a pas encore de taille.' : sans + '\u00a0pièces n’ont pas encore de taille.');
+    if (epu) m.push(epu === 1 ? 'Une pièce est épuisée dans la couleur choisie.' : epu + '\u00a0pièces sont épuisées dans la couleur choisie.');
     return m;
   }
 
@@ -55,7 +55,7 @@
   function resGamin(g) {
     if (!g.age) return 'Son âge suffit pour régler les tailles.';
     var r = PL.conseil(PL.GAMME, g.age, g.stature);
-    if (r.cas === 'grand') return '<b>10 ans</b>Notre plus grande taille s’arrête à 138 cm.';
+    if (r.cas === 'grand') return '<b>10\u00a0ans</b>Notre plus grande taille s’arrête à 138\u00a0cm.';
     return '<b>' + esc(r.taille.nom) + '</b>jusqu’à ' + r.taille.max + ' cm environ' + (r.estime ? ', à affiner avec sa stature' : '');
   }
   function peindreGamins() {
@@ -102,7 +102,7 @@
   /* ---------- 2. Le format et les pièces ---------- */
   function peindreFormat() {
     zFormat.innerHTML = PL.REMISES.map(function (r) {
-      return '<label><input type="radio" name="format" value="' + r.n + '"' + (r.n === n ? ' checked' : '') + '><span><b>Lot de ' + r.n + ' pièces</b><em>−' + Math.round(r.taux * 100) + ' %</em><small>' + (r.n === 3 ? 'Le trio du quotidien' : 'De quoi tenir la semaine') + '</small></span></label>';
+      return '<label><input type="radio" name="format" value="' + r.n + '"' + (r.n === n ? ' checked' : '') + '><span><b>Lot de ' + r.n + '\u00a0pièces</b><em>−' + Math.round(r.taux * 100) + ' %</em><small>' + (r.n === 3 ? 'Le trio du quotidien' : 'De quoi tenir la semaine') + '</small></span></label>';
     }).join('');
   }
   zFormat.addEventListener('change', function (ev) {
@@ -217,7 +217,7 @@
     var complet = faits.length >= n, taux = PL.tauxLot(n), remise = complet ? brut * taux : 0, total = brut - remise, m = manques();
     var h = '<h2 id="recap-titre">Votre lot</h2><div class="marches"><div class="marches__piste" aria-hidden="true"><span style="width:' + Math.round(Math.min(1, faits.length / n) * 100) + '%"></span></div>'
       + '<p class="marches__txt">' + (complet ? 'Lot de ' + n + ' complet : ' + Math.round(taux * 100) + ' % de remise.'
-        : faits.length + ' pièce' + (faits.length > 1 ? 's' : '') + ' sur ' + n + '. La remise de ' + Math.round(taux * 100) + ' % arrive à la ' + (n === 3 ? 'troisième' : 'cinquième') + '.') + '</p></div>';
+        : faits.length + '\u00a0pièce' + (faits.length > 1 ? 's' : '') + ' sur ' + n + '. La remise de ' + Math.round(taux * 100) + ' % arrive à la ' + (n === 3 ? 'troisième' : 'cinquième') + '.') + '</p></div>';
     if (!faits.length) h += '<p class="recap__vide">Votre lot est vide. Choisissez vos pièces dans le vestiaire.</p>';
     gamins.forEach(function (g, k) {
       var ps = faits.filter(function (pl) { return pl.e === k; });
@@ -232,12 +232,12 @@
       h += '</ul></div>';
     });
     h += '<dl class="comptes"><div><dt>Prix des pièces</dt><dd>' + PL.euros(brut) + '</dd></div>'
-      + '<div class="comptes__remise"><dt>Remise lot de ' + n + '</dt><dd>' + (complet ? '−' + PL.euros(remise) : 'à ' + n + ' pièces') + '</dd></div>'
+      + '<div class="comptes__remise"><dt>Remise lot de ' + n + '</dt><dd>' + (complet ? '−' + PL.euros(remise) : 'à ' + n + '\u00a0pièces') + '</dd></div>'
       + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + PL.euros(total) + '</dd></div></dl>'
       + '<button type="button" class="btn btn--large" data-valider' + (m.length ? ' aria-disabled="true"' : '') + '>Ajouter le lot au panier</button>'
       + (m.length ? '<p class="recap__manque">' + m.join(' ') + '</p>' : '')
       + (complet && n === 3 ? '<button type="button" class="lien" data-passer>Passer au lot de 5 pour 15 %</button>' : '')
-      + '<p class="recap__note">Échange de taille gratuit pendant 30 jours, pièce par pièce.</p>';
+      + '<p class="recap__note">Échange de taille gratuit pendant 30\u00a0jours, pièce par pièce.</p>';
     zRecap.innerHTML = h;
     zBarre.innerHTML = '<p>Lot de ' + n + (complet ? ', −' + Math.round(taux * 100) + ' %' : ', ' + faits.length + ' sur ' + n) + '<b>' + PL.euros(total) + '</b></p>'
       + '<button type="button" class="btn btn--petit" data-valider' + (m.length ? ' aria-disabled="true"' : '') + '>Ajouter le lot</button>';

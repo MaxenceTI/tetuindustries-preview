@@ -330,7 +330,7 @@
   /* Jours fériés de la saison : ni retrait ni livraison. */
   NV.FERIES = ['12-25', '01-01'];
   NV.ferie = function (d) { var m = d.getMonth() + 1, j = d.getDate(); return NV.FERIES.indexOf((m < 10 ? '0' : '') + m + '-' + (j < 10 ? '0' : '') + j) >= 0; };
-  /* Jour d'un créneau : l'atelier ferme le dimanche (la veille d'un lundi devient le samedi), et personne ne sort un jour férié : on recule au jour ouvert précédent. */
+  /* Jour d'un créneau : l'atelier ferme le dimanche (la veille d'un lundi devient le samedi), et personne ne sort un jour férié : on recule au jour ouvert précédent. */
   NV.jourCreneau = function (debut, quand) {
     var d = NV.plus(debut, quand);
     while (NV.ferie(d) || (quand < 0 && d.getDay() === 0)) d = NV.plus(d, -1);
@@ -357,7 +357,7 @@
       + '<button type="button" class="btn btn--trait btn--petit" data-proposer="' + a.id + '">Ajouter<span class="sr"> ' + a.nom + '</span></button></div></section>';
   }
 
-  /* L'ajout se voit : le dessin file vers le bouton Réservation, le compteur saute, puis le tiroir s'ouvre. */
+  /* L'ajout se voit : le dessin file vers le bouton Réservation, le compteur saute, puis le tiroir s'ouvre. */
   NV.envol = function (source, fin) {
     var cible = $$('[data-ouvrir-fiche]').filter(function (b) { return b.offsetParent !== null; })[0];
     fin = fin || function () {};
@@ -413,8 +413,29 @@
       if (a) el.insertAdjacentHTML('beforeend', NV.dessin(a.id, el.hasAttribute('data-titre') ? { titre: a.nom + ', ' + NV.famille(a.famille).nom } : null));
     });
     $$('[data-picto]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', NV.picto(el.getAttribute('data-picto'))); });
-    $$('[data-carte-topo]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', NV.topo()); });
-    $$('[data-courbes]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', NV.courbes(+el.getAttribute('data-courbes') || 7, +el.getAttribute('data-graine') || 11)); });
+    /* Pied de page : sur téléphone, chaque liste de liens se replie sous son titre, fermée au chargement.
+       Sans script, ou sur un grand écran, tout reste visible. */
+    (function () {
+      var cols = $$('.pied__col'), mq = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+      if (!cols.length || !mq) return;
+      function appliquer() {
+        cols.forEach(function (c) {
+          var t = c.querySelector('h3'), l = c.querySelector('ul'), b = t && t.querySelector('button');
+          if (!t || !l) return;
+          if (mq.matches && !b) {
+            b = document.createElement('button');
+            b.type = 'button'; b.className = 'pied__plie'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', l.id);
+            b.textContent = t.textContent; t.textContent = ''; t.appendChild(b);
+            l.hidden = true;
+            b.addEventListener('click', function () { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o ? 'true' : 'false'); l.hidden = !o; });
+          } else if (!mq.matches && b) {
+            t.textContent = b.textContent; l.hidden = false;
+          }
+        });
+      }
+      appliquer();
+      if (mq.addEventListener) mq.addEventListener('change', appliquer); else if (mq.addListener) mq.addListener(appliquer);
+    })();
     NV.observer(document);
   });
 })();

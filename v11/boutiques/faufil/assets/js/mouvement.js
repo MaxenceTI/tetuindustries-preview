@@ -355,7 +355,7 @@
       var n = V.tuiles.length;
       /* 1. les pages tombent bord à bord, puis le patron se trace */
       V.tuiles.forEach(function (tu, i) {
-        var a = doux(seg(p, -.2 + i * .14 / n, -.12 + i * .14 / n)), z = 1 - seg(p, .27 + (i % V.cols) * .006, .31 + (i % V.cols) * .006);
+        var a = doux(seg(p, -.3 + i * .1 / n, -.24 + i * .1 / n)), z = 1 - seg(p, .27 + (i % V.cols) * .006, .31 + (i % V.cols) * .006);
         voir(tu, a * z);
         mettre(tu, 'transform', a < 1 ? 'translate(0 ' + r1(-18 * (1 - a)) + ')' : 'translate(0 0)');
       });

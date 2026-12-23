@@ -403,6 +403,24 @@
     return Math.round(surface * m.grammage / 5) * 5;
   }
 
+  /* ---------- Stock de l'entrepôt ----------
+     Quantité tenue pour chaque référence, en unités de vente. Une référence sur sept
+     est basse : elle attend la prochaine palette (arrivages le mardi et le jeudi). */
+  function hache(t) { var h = 7; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 100003; return h; }
+  function stock(f) {
+    var h = hache(f.ref), bas = h % 7 === 3;
+    var paquets = bas ? 2 + h % 5 : 14 + h % 47;
+    return { qte: paquets * f.lot, bas: bas };
+  }
+
+  /* ---------- Poids volumétrique ----------
+     Messageries express et envois internationaux : le colis est taxé au plus lourd
+     du poids réel et du poids volumétrique, L × l × h en cm divisé par 5 000. */
+  var DIVISEUR = 5000;
+  function poidsVolumetrique(cm) { return cm[0] * cm[1] * cm[2] / DIVISEUR; }
+  /* Papier de 70 cm froissé : environ 3 litres de vide comblés par mètre tiré. */
+  var LITRES_PAR_METRE = 3;
+
   /* Dernière commande du compte de visite */
   var DERNIERE = {
     numero: 'CA-20417', date: '18 novembre 2026',
@@ -417,6 +435,8 @@
     FAMILLES: FAMILLES, USAGES: USAGES, MODELES: MODELES, LISTE: LISTE, DERNIERE: DERNIERE,
     modele: modele, format: format, famille: famille, prix: prix, seuilDevis: seuilDevis,
     prixMini: prixMini, prixDepart: prixDepart, unite: unite, lien: lien,
-    exterieur: exterieur, poids: poids, euro: euro, nombre: nombre, arrondi: arrondi
+    exterieur: exterieur, poids: poids, euro: euro, nombre: nombre, arrondi: arrondi,
+    stock: stock, DIVISEUR: DIVISEUR, poidsVolumetrique: poidsVolumetrique, LITRES_PAR_METRE: LITRES_PAR_METRE,
+    PAIEMENT: 'Paiement par carte ou virement'
   };
 });

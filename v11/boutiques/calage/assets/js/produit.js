@@ -20,13 +20,13 @@ document.addEventListener('DOMContentLoaded', function () {
   var larges = !m.formats[0].dims;
   achat.innerHTML =
     '<div class="achat__tete">' +
-    '<p class="achat__ref"><b data-ref></b><span>' + fam.nom + '</span><span class="stock">En stock, départ sous 24 h ouvrées</span></p>' +
+    '<p class="achat__ref"><b data-ref></b><span>' + fam.nom + '</span><span class="stock" data-stock></span></p>' +
     '<h1 class="t2">' + m.nom + '</h1>' +
     '<p class="achat__acc">' + m.accroche + '</p></div>' +
     '<div class="bloc"><p class="bloc__l"><span class="legende" id="l-format">Format' + (m.boite ? ' intérieur' : '') + '</span><small>' + (m.formats[0].dims ? (m.formats[0].dims.length === 3 ? 'L × l × h, en mm' : 'l × L, en mm') : (m.formats.length > 1 ? m.formats.length + ' au choix' : 'format unique')) + '</small></p>' +
     '<div class="formats' + (larges ? ' formats--large' : '') + '" role="radiogroup" aria-labelledby="l-format">' +
     m.formats.map(function (x) {
-      return '<label class="format"><input type="radio" name="format" value="' + x.ref + '"' + (x === f ? ' checked' : '') + '><b>' + (x.dims ? x.dims.join(' × ') : x.label) + '</b><small>' + x.ref + (x.note ? ' · ' + x.note : '') + '</small><i>dès ' + C.euro(x.prix[x.prix.length - 1]) + '</i></label>';
+      return '<label class="format"><input type="radio" name="format" value="' + x.ref + '"' + (x === f ? ' checked' : '') + '><b>' + (x.dims ? x.dims.join(' × ') : x.label) + '</b><small>' + x.ref + (x.note ? ' · ' + x.note : '') + '</small><i>' + C.euro(x.prix[0]) + ' l’unité</i></label>';
     }).join('') + '</div></div>' +
     '<div class="bloc"><p class="bloc__l"><span class="legende" id="l-prix">Prix par quantité</span><small>prix pro, par ' + m.unite[0] + '</small></p>' +
     '<div class="paliers" style="--n:' + m.paliers.length + '" role="group" aria-labelledby="l-prix" data-paliers></div></div>' +
@@ -38,7 +38,8 @@ document.addEventListener('DOMContentLoaded', function () {
     '<div class="achat__cta"><button type="button" class="btn btn--plein" data-ajouter></button>' +
     '<div class="achat__2"><button type="button" class="btn" data-ech>Recevoir un échantillon</button><button type="button" class="btn" data-dev>Demander un devis</button></div></div>' +
     '<ul class="achat__gar"><li>' + D.picto('camion') + '<span>Livraison offerte dès ' + C.euro(C.FRANCO) + ' d’achat, ' + C.euro(C.PORT) + ' en dessous</span></li>' +
-    '<li>' + D.picto('paliers') + '<span>Le palier s’applique dès la quantité atteinte, sans code</span></li></ul>';
+    '<li>' + D.picto('paliers') + '<span>Le palier s’applique dès la quantité atteinte, sans code</span></li>' +
+    '<li>' + D.picto('devis') + '<span>' + C.PAIEMENT + ', facture jointe à chaque commande</span></li></ul>';
 
   var champ = $('#qte'), vUnit = $('[data-unit]', achat), vTotal = $('[data-total]', achat), dernier = null;
 
@@ -76,6 +77,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('[data-coin-d]').textContent = m.boite ? 'Proportions réelles, cotes intérieures en mm' : 'Proportions réelles';
     $('[data-cartouche]').innerHTML = '<b>' + m.court + '</b> · ' + f.label + (f.note ? ' · ' + f.note : '');
     $('[data-ref]', achat).textContent = f.ref;
+    var cb = $('.fiche__cart .barres'); if (cb) cb.innerHTML = B.codeBarres(f.ref, { h: 22, deco: true });
   }
   function specs() {
     var l = [['Référence', f.ref], [m.boite ? 'Dimensions intérieures' : 'Format', f.label]], ext = C.exterieur(f), pds = C.poids(f);
@@ -107,6 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ? '<b>' + C.nombre(n) + ' paquet' + (n > 1 ? 's' : '') + ' de ' + f.lot + '</b><br>Vendu par paquets de ' + f.lot + ' ' + m.unite[1]
       : '<b>' + C.nombre(qte) + ' ' + C.unite(m, qte) + '</b><br>Vendu à l’unité';
     bd.hidden = !(qte >= seuil || p.total >= C.SEUIL_DEVIS);
+    var st = B.etatStock(f, qte), zs = $('[data-stock]', achat); zs.className = st.cls; zs.textContent = st.txt;
     $('[data-devis-t]', achat).textContent = qte >= seuil ? 'Plus de ' + C.nombre(seuil) + ' ' + m.unite[1] + '\u00a0?' : 'Plus de ' + C.euro(C.SEUIL_DEVIS) + ' sur une référence ?';
     $('[data-ajouter]', achat).innerHTML = 'Ajouter au panier, ' + C.euro(p.total) + B.ico('fleche', 'ico--fl');
   }

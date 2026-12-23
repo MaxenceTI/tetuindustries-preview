@@ -1,7 +1,6 @@
 /* Névé : les dessins.
    Tout le matériel est tracé ici au trait, pièce par pièce : spatules, coques,
-   rondelles, tamis, sangles. Aucune photo, aucune image chargée.
-   On y trouve aussi le relief : courbes de niveau et profils de crête. */
+   rondelles, tamis, sangles. Aucune photo, aucune image chargée. */
 (function () {
   'use strict';
   var NV = window.NV;
@@ -33,10 +32,6 @@
       + (o.rot ? ' transform="rotate(' + o.rot + ' ' + n(x) + ' ' + n(y) + ')"' : '') + '>' + t + '</text>';
   }
   /* Bruit stable : le même objet se dessine toujours pareil. */
-  function bruit(g) {
-    var a = g >>> 0;
-    return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  }
 
   /* =======================================================================
      LES SKIS
@@ -413,75 +408,6 @@
     var acces = o.titre ? ' role="img" aria-label="' + String(o.titre).replace(/"/g, '&quot;') + '"' : ' aria-hidden="true"';
     return '<svg class="objet' + (o.cls ? ' ' + o.cls : '') + '" viewBox="0 0 320 400"' + acces + ' focusable="false">'
       + '<g stroke-linejoin="round" stroke-linecap="round">' + cache[id] + '</g></svg>';
-  };
-
-  /* =======================================================================
-     LE RELIEF : courbes de niveau fermées autour d'un sommet
-     ======================================================================= */
-  function boucle(cx, cy, r, aplat, g, amp) {
-    var N = 30, pts = [], i, a, rr, R = bruit(g), ph = [R() * 6.28, R() * 6.28, R() * 6.28];
-    for (i = 0; i < N; i++) {
-      a = i / N * Math.PI * 2;
-      rr = r * (1 + amp * (.6 * Math.sin(3 * a + ph[0]) + .3 * Math.sin(5 * a + ph[1]) + .18 * Math.sin(8 * a + ph[2])));
-      pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * aplat]);
-    }
-    var d = 'M' + n(pts[0][0]) + ' ' + n(pts[0][1]), k, p0, p1, p2, p3, c1, c2;
-    for (i = 0; i < N; i++) {
-      p0 = pts[(i - 1 + N) % N]; p1 = pts[i]; p2 = pts[(i + 1) % N]; p3 = pts[(i + 2) % N];
-      c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-      c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-      d += 'C' + n(c1[0]) + ' ' + n(c1[1]) + ' ' + n(c2[0]) + ' ' + n(c2[1]) + ' ' + n(p2[0]) + ' ' + n(p2[1]);
-      k = 0;
-    }
-    return d + 'Z';
-  }
-  /* Carte topographique : deux sommets, leurs courbes, la crête et le point coté. */
-  NV.topo = function (o) {
-    o = o || {};
-    var h = '', i, d, cl;
-    var A = { x: 950, y: 300, r: 282, g: 7 }, B = { x: 330, y: 414, r: 136, g: 23 };
-    h += '<g class="topo__fond">';
-    h += P(boucle(A.x, A.y, A.r * 1.02, .78, A.g, .1), { f: GLACIER_P, op: .55 });
-    h += P(boucle(B.x, B.y, B.r * 1.02, .8, B.g, .12), { f: GLACIER_P, op: .4 });
-    h += '</g>';
-    for (i = 0; i < 9; i++) {
-      d = boucle(A.x, A.y - i * 8, A.r * (1 - i * .105), .78 - i * .005, A.g, .1 - i * .006);
-      cl = 'topo__c' + (i % 5 === 4 ? ' topo__c--maitre' : '');
-      h += '<path class="' + cl + '" style="--i:' + i + '" pathLength="1" d="' + d + '" fill="none"/>';
-    }
-    for (i = 0; i < 6; i++) {
-      d = boucle(B.x, B.y - i * 7, B.r * (1 - i * .15), .8 - i * .006, B.g, .12 - i * .008);
-      cl = 'topo__c' + (i % 5 === 4 ? ' topo__c--maitre' : '');
-      h += '<path class="' + cl + '" style="--i:' + (i + 3) + '" pathLength="1" d="' + d + '" fill="none"/>';
-    }
-    h += '<g class="topo__tard">';
-    /* la crête qui relie les deux sommets */
-    h += '<path class="topo__crete" d="M' + n(B.x + 22) + ' ' + n(B.y - 40) + 'C470 326 600 290 ' + n(A.x - 48) + ' ' + n(A.y - 76) + '" fill="none"/>';
-    /* l\u2019itinéraire tracé en pointillé */
-    h += '<path class="topo__route" d="M70 510C260 500 400 470 540 452C690 432 790 364 912 272" fill="none"/>';
-    h += '</g>';
-    /* points cotés */
-    h += '<g class="topo__cote"><path d="M' + n(A.x) + ' ' + n(A.y - 84) + 'l9 15h-18Z"/>'
-      + '<text x="' + n(A.x + 20) + '" y="' + n(A.y - 70) + '">2 936</text></g>';
-    h += '<g class="topo__cote"><path d="M' + n(B.x) + ' ' + n(B.y - 44) + 'l8 13h-16Z"/>'
-      + '<text x="' + n(B.x + 18) + '" y="' + n(B.y - 32) + '">2 184</text></g>';
-    return '<svg class="topo" viewBox="0 0 1400 560" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">' + h + '</svg>';
-  };
-
-  /* Bandeau de courbes de niveau, pour séparer deux sections. */
-  NV.courbes = function (nb, g) {
-    var h = '', i, j, R = bruit(g || 11), ph = [], d, y;
-    nb = nb || 7;
-    for (j = 0; j < 4; j++) ph.push(R() * 6.28);
-    for (i = 0; i < nb; i++) {
-      y = 20 + i * (120 / nb);
-      d = 'M0 ' + n(y + 40);
-      for (j = 0; j <= 24; j++) {
-        d += 'L' + n(j * 50) + ' ' + n(y + 26 * Math.sin(j / 24 * 3.6 + ph[0] + i * .1) + 10 * Math.sin(j / 24 * 7.1 + ph[1]) + i * 2);
-      }
-      h += '<path class="courbes__l" style="--i:' + i + '" pathLength="1" d="' + d + '" fill="none"/>';
-    }
-    return '<svg class="courbes" viewBox="0 0 1200 170" aria-hidden="true" focusable="false" preserveAspectRatio="none">' + h + '</svg>';
   };
 
   /* Profil de pente avec le niveau marqué, pour les pictogrammes de niveau. */

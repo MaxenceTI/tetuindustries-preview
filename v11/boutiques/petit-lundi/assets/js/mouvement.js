@@ -85,7 +85,7 @@
       gO.setAttribute('transform', 'translate(' + CX + ' ' + SOL + ') scale(' + r1(sx) + ' 1) translate(' + (-CX) + ' ' + (-SOL) + ')');
       gR.setAttribute('transform', 'translate(0 ' + r1(SOL - s * PX) + ')');
       var n = Math.min(etapes.length - 1, Math.round(f));
-      tPas.textContent = etapes[n].a.stature + ' cm';
+      tPas.textContent = etapes[n].a.stature + '\u00a0cm';
       etat(n);
     }
     sec.classList.add('gr-pret');

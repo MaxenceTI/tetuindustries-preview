@@ -339,9 +339,17 @@
   /* ---------- Schéma : l'objet dans la boîte, et le jeu restant ---------- */
   function schema(bd, od, o) {
     o = o || {};
+    return rendu(traceSchema(bd, od), { w: o.w || 360, h: o.h || 280, px: o.px != null ? o.px : 84, py: o.py != null ? o.py : 30, cls: 'dessin--schema', titre: o.titre, k: o.k });
+  }
+  /* échelle à laquelle ce schéma remplirait son cadre : pour dessiner deux boîtes à la même échelle */
+  function echelleSchema(bd, od, o) {
+    o = o || {};
+    return echelle(traceSchema(bd, od), o.w || 360, o.h || 280, o.px != null ? o.px : 84, o.py != null ? o.py : 30);
+  }
+  function traceSchema(bd, od) {
     var L = bd[0], l = bd[1], h = bd[2], a = od[0], b = od[1], cc = od[2],
       x0 = (L - a) / 2, y0 = (l - b) / 2;
-    return rendu(function (c) {
+    return function (c) {
       var m, e = 12 / c.k;
       c.ombrePave(0, 0, L, l, h);
       c.poly([[0, 0, 0], [L, 0, 0], [L, l, 0], [0, l, 0]], 'd-kt');
@@ -364,7 +372,7 @@
       m = c.pt(L + e, l / 2, 0); c.texte([m[0] + 8, m[1] + 16], 'jeu ' + Math.round(l - b) + ' mm', 'd-c', 'start');
       m = c.pt(L + e, -e, h); c.texte([m[0] + 8, m[1] + 12], 'jeu ' + Math.round(h - cc) + ' mm', 'd-c', 'start');
       c.brut('</g>');
-    }, { w: o.w || 360, h: o.h || 280, px: o.px != null ? o.px : 84, py: o.py != null ? o.py : 30, cls: 'dessin--schema', titre: o.titre });
+    };
   }
 
   /* ---------- Scène d'accueil ---------- */
@@ -393,5 +401,5 @@
     }, { w: o.w || 640, h: o.h || 620, px: o.px != null ? o.px : 20, py: o.py != null ? o.py : 16, cls: 'dessin--scene', titre: 'Cartons, boîtes postales et rouleaux d’adhésif Calage' });
   }
 
-  return { picto: picto, PICTOS: PICTOS, produit: produit, vedette: vedette, schema: schema, scene: scene };
+  return { picto: picto, PICTOS: PICTOS, produit: produit, vedette: vedette, schema: schema, echelleSchema: echelleSchema, scene: scene };
 });

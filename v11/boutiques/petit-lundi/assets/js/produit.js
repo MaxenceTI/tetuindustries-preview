@@ -34,17 +34,27 @@
     { id: 'etendoir', nom: 'Étendoir', leg: 'Mise en situation\u00a0: sur l’étendoir' },
     { id: 'couleurs', nom: 'Couleurs', leg: 'Les ' + prod.couleurs.length + ' couleurs de la pièce' }
   ];
-  function scene(v) {
+  /* La Cour a aussi sa photo portée, la même qu'à l'accueil : premier visuel quand la couleur est la moutarde. */
+  var PHOTO = prod.id === 'veste-cour' ? 'moutarde' : '';
+  if (PHOTO) VUES.splice(1, 0, { id: 'porte', nom: 'Portée', leg: 'Photo : La Cour en moutarde, de dos, coudières tomate' });
+  function photo(sizes) {
+    return '<picture><source type="image/avif" srcset="assets/img/veste-moutarde-480.avif 480w, assets/img/veste-moutarde-800.avif 800w" sizes="' + sizes + '">'
+      + '<img src="assets/img/veste-moutarde-800.webp" srcset="assets/img/veste-moutarde-480.webp 480w, assets/img/veste-moutarde-800.webp 800w" sizes="' + sizes + '" width="800" height="1200" alt="" decoding="async"></picture>';
+  }
+  var vue0 = PHOTO && etat.c === PHOTO ? 'porte' : 'plat';
+  function scene(v, vignette) {
+    if (v === 'porte') return photo(vignette ? '120px' : '(max-width: 980px) 92vw, 620px');
     if (v === 'detail') return PL.vetement(prod, { cls: 'vet--detail' }).replace('viewBox="0 0 240 260"', 'viewBox="' + (CADRE[prod.dessin] || '40 0 160 150') + '"');
     if (v === 'etendoir') return '<svg class="corde__fil" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q300 58 600 10" vector-effect="non-scaling-stroke"/></svg><div class="pendu">' + PL.vetement(prod) + '</div>';
     if (v === 'couleurs') return '<ul class="nuancier">' + prod.couleurs.map(function (c) { return '<li style="' + PL.styleCouleur(c) + '">' + PL.vetement(prod) + '<span>' + esc(PL.couleur(c).nom) + '</span></li>'; }).join('') + '</ul>';
     return '<span class="forme forme--' + prod.forme + '"></span>' + PL.vetement(prod);
   }
-  zVis.innerHTML = '<div class="visuel" id="vis" role="img" aria-label="' + esc(prod.genre + ' ' + prod.nom) + ', dessin à plat"><div class="visuel__scene" id="vis-scene">' + scene('plat') + '</div>'
+  var d0 = VUES.filter(function (x) { return x.id === vue0; })[0];
+  zVis.innerHTML = '<div class="visuel visuel--' + vue0 + '" id="vis" role="img" aria-label="' + esc(prod.genre + ' ' + prod.nom) + ', ' + esc(d0.leg.charAt(0).toLowerCase() + d0.leg.slice(1)) + '"><div class="visuel__scene" id="vis-scene">' + scene(vue0) + '</div>'
     + '<p class="etq" id="vis-etq"></p><p class="visuel__ref">' + esc(prod.genre) + '</p></div>'
-    + '<p class="visuel__leg" id="vis-leg">' + VUES[0].leg + '</p>'
-    + '<div class="vues" role="group" aria-label="Vues de la pièce">' + VUES.map(function (v) {
-      return '<button type="button" class="vues__btn" data-vue="' + v.id + '" aria-pressed="' + (v.id === 'plat') + '"><span class="vues__vis vues__vis--' + v.id + '" aria-hidden="true">' + scene(v.id === 'couleurs' ? 'plat' : v.id) + '</span>' + v.nom + '</button>';
+    + '<p class="visuel__leg" id="vis-leg">' + d0.leg + '</p>'
+    + '<div class="vues' + (VUES.length > 4 ? ' vues--5' : '') + '" role="group" aria-label="Vues de la pièce">' + VUES.map(function (v) {
+      return '<button type="button" class="vues__btn" data-vue="' + v.id + '" aria-pressed="' + (v.id === vue0) + '"><span class="vues__vis vues__vis--' + v.id + '" aria-hidden="true">' + scene(v.id === 'couleurs' ? 'plat' : v.id, true) + '</span>' + v.nom + '</button>';
     }).join('') + '</div>'
     + '<ul class="points">' + prod.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
 
@@ -79,22 +89,27 @@
   h += '<div class="action"><p class="stock" id="stock" role="status"></p>'
     + '<button type="button" class="btn btn--large" id="ajouter"></button>'
     + '<form class="prevenir" id="prevenir" novalidate hidden></form></div>';
-  h += '<a class="astuce" href="lot.html?p=' + prod.id + '"><span class="astuce__pc" aria-hidden="true">−15 %</span><span><b>Moins cher à plusieurs</b><span>3 pièces : 10 % de remise. 5 pièces : 15 %. Une taille par pièce.</span></span>'
+  h += '<a class="astuce" href="lot.html?p=' + prod.id + '"><span class="astuce__pc" aria-hidden="true">−15 %</span><span><b>Moins cher à plusieurs</b><span>3\u00a0pièces : 10 % de remise. 5\u00a0pièces : 15 %. Une taille par pièce.</span></span>'
     + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>';
-  h += '<ul class="gages"><li><b>Livraison sous 2 à 4 jours ouvrés</b>Offerte dès 60 € d’achat, 4,90 € en dessous.</li>'
-    + '<li><b>Échange de taille gratuit pendant 30 jours</b>Étiquette de retour comprise, tant que le vêtement n’a été ni porté ni lavé.</li>'
+  h += '<ul class="gages"><li><b>Livraison sous 2 à 4\u00a0jours ouvrés</b>Offerte dès 60 € d’achat, 4,90 € en dessous. <a href="livraison-retours.html">Livraison et retours</a></li>'
+    + '<li><b>Échange de taille gratuit pendant 30\u00a0jours</b>Étiquette de retour comprise, tant que le vêtement n’a été ni porté ni lavé.</li>'
     + '<li><b>' + esc(prod.matiere) + '</b>Entretien détaillé sur l’étiquette, plus bas.</li></ul>';
   zAchat.innerHTML = h;
 
   var vis = $('#vis'), zStock = $('#stock'), bAjout = $('#ajouter'), fPrev = $('#prevenir');
-  zVis.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-vue]'); if (!b) return;
-    var v = b.getAttribute('data-vue'), d = VUES.filter(function (x) { return x.id === v; })[0];
+  var vueActive = vue0;
+  function montrerVue(v) {
+    var d = VUES.filter(function (x) { return x.id === v; })[0]; if (!d) return;
+    vueActive = v;
     $('#vis-scene').innerHTML = scene(v);
     vis.className = 'visuel visuel--' + v;
     $('#vis-leg').textContent = d.leg;
     vis.setAttribute('aria-label', prod.genre + ' ' + prod.nom + ', ' + d.leg.charAt(0).toLowerCase() + d.leg.slice(1));
-    $$('[data-vue]', zVis).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    $$('[data-vue]', zVis).forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-vue') === v)); });
+  }
+  zVis.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vue]'); if (!b) return;
+    montrerVue(b.getAttribute('data-vue'));
   });
   function taille() { return etat.t ? PL.tailleDe(prod, etat.t) : null; }
   function le(t) { return prod.bonnet ? 'la taille ' + t.nom : 'le ' + t.nom; }
@@ -117,7 +132,7 @@
   function peindreTaille() {
     var t = taille();
     $('#nom-taille').textContent = t ? t.nom : 'à choisir';
-    $('#cm-taille').textContent = t ? (prod.bonnet ? 'tour de tête ' + t.tete + ' cm' : 'stature ' + t.min + ' à ' + t.max + ' cm') : '';
+    $('#cm-taille').textContent = t ? (prod.bonnet ? 'tour de tête ' + t.tete + '\u00a0cm' : 'stature ' + t.min + ' à ' + t.max + '\u00a0cm') : '';
     $$('.taille', zAchat).forEach(function (l) {
       var tid = l.getAttribute('data-t'), flag = $('.taille__flag', l);
       l.classList.toggle('taille--conseil', tid === etat.conseil);
@@ -155,7 +170,7 @@
       return;
     }
     zStock.className = 'stock' + (n <= 3 ? ' stock--faible' : '');
-    zStock.textContent = n <= 3 ? (n === 1 ? 'Dernière pièce' : 'Plus que ' + n + ' pièces') + ' en ' + t.nom + ', ' + k.nom + '.' : 'En stock en ' + t.nom + ', ' + k.nom + '. Expédié sous 24 heures.';
+    zStock.textContent = n <= 3 ? (n === 1 ? 'Dernière pièce' : 'Plus que ' + n + '\u00a0pièces') + ' en ' + t.nom + ', ' + k.nom + '.' : 'En stock en ' + t.nom + ', ' + k.nom + '. Expédié sous 24 heures.';
     bAjout.textContent = 'Ajouter au panier, ' + PL.euros(prod.prix);
   }
   function adresse() {
@@ -169,7 +184,12 @@
   }
 
   zAchat.addEventListener('change', function (e) {
-    if (e.target.name === 'couleur') { etat.c = e.target.value; peindreCouleur(true); peindreAction(); adresse(); }
+    if (e.target.name === 'couleur') {
+      etat.c = e.target.value;
+      /* la photo ne montre que la moutarde : une autre couleur ramène au dessin, qui se recolore */
+      if (vueActive === 'porte' && etat.c !== PHOTO) montrerVue('plat');
+      peindreCouleur(true); peindreAction(); adresse();
+    }
     if (e.target.name === 'taille') { choisirTaille(e.target.value); }
   });
   bAjout.addEventListener('click', function () {
@@ -195,6 +215,7 @@
     var b = e.target.closest('[data-autre]'); if (!b) return;
     etat.c = b.getAttribute('data-autre');
     var r = $('input[name="couleur"][value="' + etat.c + '"]', zAchat); if (r) r.checked = true;
+    if (vueActive === 'porte' && etat.c !== PHOTO) montrerVue('plat');
     peindreCouleur(true); peindreAction(); adresse();
     bAjout.focus();
   });
@@ -232,12 +253,12 @@
     var hr = '<div class="reco"><div class="reco__haut"><p class="reco__taille"><span><small>Taille conseillée</small>' + esc(t.court) + '</span></p>'
       + '<p class="reco__txt">' + d.txt + '</p></div>'
       + '<div class="jauge" style="--pos:' + pos.toFixed(1) + '%;--dec:' + (pos < 16 ? '-14%' : pos > 84 ? '-86%' : '-50%') + '" aria-hidden="true">'
-      + '<div class="jauge__piste"></div><div class="jauge__rep"><span>' + r.s + ' cm' + (r.estime ? ' env.' : '') + '</span></div>'
-      + '<div class="jauge__bornes"><span>' + t.min + ' cm</span><span>' + esc(t.nom) + '</span><span>' + t.max + ' cm</span></div></div>'
+      + '<div class="jauge__piste"></div><div class="jauge__rep"><span>' + r.s + '\u00a0cm' + (r.estime ? ' env.' : '') + '</span></div>'
+      + '<div class="jauge__bornes"><span>' + t.min + '\u00a0cm</span><span>' + esc(t.nom) + '</span><span>' + t.max + '\u00a0cm</span></div></div>'
       + '<div class="reco__actions"><button type="button" class="btn btn--encre btn--petit" data-prendre="' + t.id + '">Choisir ' + esc(le(t)) + '</button>'
       + (r.tailleDessus ? '<button type="button" class="btn btn--trait btn--petit" data-prendre="' + r.tailleDessus.id + '">' + esc(Le(r.tailleDessus)) + ', pour durer</button>' : '') + '</div>'
       + (n === 0 ? '<p class="reco__durer"><b>' + esc(Le(t)) + ' est épuisé' + (prod.bonnet ? 'e' : '') + ' en ' + esc(PL.couleur(etat.c).nom) + '.</b> Choisissez-' + (prod.bonnet ? 'la' : 'le') + ' pour être prévenu de son retour, ou pour voir les couleurs disponibles.</p>' : '')
-      + (d.durer ? '<p class="reco__durer">' + d.durer + '</p>' : '') + '</div>';
+      + (d.durer ? '<p class="reco__durer">' + d.durer + '</p>' : '') + '<p class="regle">' + PL.REGLE + '</p></div>';
     gRes.innerHTML = hr;
     peindreCouleur(false);
     if (reporter) choisirTaille(t.id, false); else peindreTaille();
@@ -289,7 +310,7 @@
   $('#table').innerHTML = th + '</tbody></table>';
   $('#table-note').textContent = prod.bonnet
     ? 'Le bonnet se choisit à la stature. En cas de doute, mesurez le tour de tête juste au-dessus des sourcils.'
-    : (absents ? 'En gris : les tailles que ce modèle ne propose pas. ' : '') + 'Entre deux tailles, prenez celle du dessus.';
+    : (absents ? 'En gris : les tailles que ce modèle ne propose pas. ' : '') + 'Entre deux tailles\u00a0: celle qui va aujourd’hui, ou la suivante s’il ne reste qu’un centimètre.';
   function allumer(m, oui) {
     $$('#schema [data-m="' + m + '"], #table th[data-m="' + m + '"]').forEach(function (el) { el.classList.toggle('est-actif', oui); });
   }

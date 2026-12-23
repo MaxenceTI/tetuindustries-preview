@@ -33,26 +33,26 @@ window.NV = (function () {
   var TAUX = [1, .90, .85, .79, .75, .72, .60];
   var JOUR_SUP = .50; /* au-delà de sept jours, chaque journée en plus */
   var PALIERS = [
-    { nom: 'Tarif journée', court: '1 jour', taux: 1, de: 1, a: 1 },
-    { nom: 'Remise court séjour', court: '2 à 3 jours', taux: .85, de: 2, a: 3 },
-    { nom: 'Remise séjour', court: '4 à 6 jours', taux: .72, de: 4, a: 6 },
-    { nom: 'Tarif semaine', court: '7 jours et plus', taux: .60, de: 7, a: 0 }
+    { nom: 'Tarif journée', court: '1 jour', taux: 1, de: 1, a: 1 },
+    { nom: 'Remise court séjour', court: '2 à 3 jours', taux: .85, de: 2, a: 3 },
+    { nom: 'Remise séjour', court: '4 à 6 jours', taux: .72, de: 4, a: 6 },
+    { nom: 'Tarif semaine', court: '7 jours et plus', taux: .60, de: 7, a: 0 }
   ];
 
   var CAUTION = { texte: 'Empreinte bancaire prise au retrait, jamais débitée, effacée au retour du matériel.' };
   var ASSURANCE = { parJour: 2.5, plafond: 16, nom: 'Assurance casse et vol' };
-  var LIVRAISON = { prix: 18, seuil: 300, rayon: '45 minutes autour de Grenoble' };
-  var ATELIER = { nom: 'L’atelier Névé', lieu: 'Quartier Berriat, Grenoble', horaire: 'Du lundi au samedi, 8 h à 19 h' };
+  var LIVRAISON = { prix: 18, seuil: 300, rayon: '45 minutes autour de Grenoble' };
+  var ATELIER = { nom: 'L’atelier Névé', lieu: 'Quartier Berriat, Grenoble', horaire: 'Du lundi au samedi, 8 h à 19 h' };
   var CRENEAUX_RETRAIT = [
-    { id: 'veille', quand: -1, nom: '17 h à 19 h', detail: 'La veille au soir, sans journée de location en plus.' },
-    { id: 'tot', quand: 0, nom: '7 h à 8 h 30', detail: 'Pour prendre la première benne.' },
-    { id: 'matin', quand: 0, nom: '8 h 30 à 12 h', detail: 'Le créneau le plus calme de la journée.' },
-    { id: 'aprem', quand: 0, nom: '14 h à 19 h', detail: 'Réglages faits devant vous, sans attendre.' }
+    { id: 'veille', quand: -1, nom: '17 h à 19 h', detail: 'La veille au soir, sans journée de location en plus.' },
+    { id: 'tot', quand: 0, nom: '7 h à 8 h 30', detail: 'Pour prendre la première benne.' },
+    { id: 'matin', quand: 0, nom: '8 h 30 à 12 h', detail: 'Le créneau le plus calme de la journée.' },
+    { id: 'aprem', quand: 0, nom: '14 h à 19 h', detail: 'Réglages faits devant vous, sans attendre.' }
   ];
   var CRENEAUX_LIVRAISON = [
-    { id: 'liv-soir', quand: -1, nom: '17 h à 19 h', detail: 'La veille, à votre arrivée sur place.' },
-    { id: 'liv-tard', quand: -1, nom: '19 h à 21 h', detail: 'La veille, après le dîner.' },
-    { id: 'liv-matin', quand: 0, nom: '7 h à 9 h', detail: 'Le jour même, essayage et réglages devant vous.' }
+    { id: 'liv-soir', quand: -1, nom: '17 h à 19 h', detail: 'La veille, à votre arrivée sur place.' },
+    { id: 'liv-tard', quand: -1, nom: '19 h à 21 h', detail: 'La veille, après le dîner.' },
+    { id: 'liv-matin', quand: 0, nom: '7 h à 9 h', detail: 'Le jour même, essayage et réglages devant vous.' }
   ];
 
   /* ============================ LE MATÉRIEL ============================
@@ -69,8 +69,8 @@ window.NV = (function () {
       prixJ: 19, caution: 250, stock: 14, tendu: .92, tailles: cm([140, 148, 156, 163, 170]),
       accroche: 'Le ski court et tolérant qui pardonne les premières journées.',
       texte: 'Un patin étroit, un noyau souple et une spatule relevée : il tourne presque tout seul et ne part pas en travers à la moindre erreur de carre. C’est le ski que nous donnons à neuf clients sur dix qui débutent.',
-      detail: [['Largeur au patin', '76 mm'], ['Rayon', '13 m'], ['Noyau', 'Peuplier'], ['Fixations', 'Déclenchement réglé à votre poids']],
-      fourni: ['Fixations réglées à votre poids et à votre pointure', 'Semelles fartées la veille du retrait', 'Carres affûtées à 88 degrés'],
+      detail: [['Largeur au patin', '76 mm'], ['Rayon', '13 m'], ['Noyau', 'Peuplier'], ['Fixations', 'Déclenchement réglé à votre poids']],
+      fourni: ['Fixations réglées à votre poids et à votre pointure', 'Semelles fartées la veille du retrait', 'Carres affûtées à 88 degrés'],
       saisons: 1, usure: 'Deuxième hiver, semelles sans rayure traversante.',
       conseil: { base: -12, vers: [-14, -10, -8] }
     },
@@ -79,8 +79,8 @@ window.NV = (function () {
       prixJ: 26, caution: 320, stock: 10, tendu: 1.12, tailles: cm([156, 164, 172, 178, 185]),
       accroche: 'Un ski de tous les jours : la piste le matin, la neige froide l’après-midi.',
       texte: 'Quatre-vingt-quatre millimètres au patin, c’est la largeur qui tient encore la carre sur une piste gelée tout en flottant dans vingt centimètres de poudre. Notre modèle le plus demandé, et le premier à manquer les samedis.',
-      detail: [['Largeur au patin', '84 mm'], ['Rayon', '16 m'], ['Noyau', 'Peuplier et frêne'], ['Cambre', 'Classique, spatule relevée']],
-      fourni: ['Fixations réglées à votre poids et à votre pointure', 'Semelles fartées la veille du retrait', 'Carres affûtées à 88 degrés'],
+      detail: [['Largeur au patin', '84 mm'], ['Rayon', '16 m'], ['Noyau', 'Peuplier et frêne'], ['Cambre', 'Classique, spatule relevée']],
+      fourni: ['Fixations réglées à votre poids et à votre pointure', 'Semelles fartées la veille du retrait', 'Carres affûtées à 88 degrés'],
       saisons: 0, usure: 'Premier hiver, matériel neuf de la saison.',
       conseil: { base: -7, vers: [-10, -7, -4] }
     },
@@ -89,7 +89,7 @@ window.NV = (function () {
       prixJ: 34, caution: 420, stock: 6, tendu: 1.2, tailles: cm([172, 180, 187]),
       accroche: 'Large, long, fait pour les jours où il a neigé toute la nuit.',
       texte: 'Quatre-vingt-seize millimètres au patin et une spatule très relevée : il porte dans la neige profonde et encaisse la vitesse. Sur une piste dure, il demande des cuisses et de la technique. Nous ne le louons pas à la légère.',
-      detail: [['Largeur au patin', '96 mm'], ['Rayon', '19 m'], ['Noyau', 'Paulownia et carbone'], ['Cambre', 'Double spatule relevée']],
+      detail: [['Largeur au patin', '96 mm'], ['Rayon', '19 m'], ['Noyau', 'Paulownia et carbone'], ['Cambre', 'Double spatule relevée']],
       fourni: ['Fixations réglées à votre poids et à votre pointure', 'Semelles fartées la veille du retrait', 'Carres détalonnées pour la neige fraîche'],
       saisons: 0, usure: 'Premier hiver, matériel neuf de la saison.',
       conseil: { base: -2, vers: [-4, -4, -2] }
@@ -99,7 +99,7 @@ window.NV = (function () {
       prixJ: 14, caution: 150, stock: 18, tendu: .9, tailles: pointures(35, 47),
       accroche: 'Une coque large et un flex souple : on tient la journée sans y penser.',
       texte: 'Le chausson est thermoformable et le collier s’ouvre en grand, ce qui change tout quand on enfile des chaussures de ski pour la troisième fois de sa vie. Flex 70 : assez ferme pour transmettre, assez souple pour fléchir les genoux.',
-      detail: [['Flex', '70'], ['Largeur de coque', '102 mm'], ['Boucles', '4 micrométriques'], ['Chausson', 'Thermoformable']],
+      detail: [['Flex', '70'], ['Largeur de coque', '102 mm'], ['Boucles', '4 micrométriques'], ['Chausson', 'Thermoformable']],
       fourni: ['Chaussons séchés et désinfectés après chaque retour', 'Réglage du serrage au comptoir', 'Échange de pointure gratuit pendant le séjour'],
       saisons: 1, usure: 'Deuxième hiver, semelles et crochets vérifiés.',
       conseil: { pointure: 0 }
@@ -109,7 +109,7 @@ window.NV = (function () {
       prixJ: 18, caution: 200, stock: 8, tendu: 1.1, tailles: pointures(38, 47),
       accroche: 'Coque étroite, flex 110 : la chaussure de ceux qui appuient.',
       texte: 'Quatre-vingt-dix-huit millimètres de largeur, un chausson dense, un collier haut. Elle demande un pied fin et une bonne technique, et elle rend chaque mouvement de cheville directement à la carre.',
-      detail: [['Flex', '110'], ['Largeur de coque', '98 mm'], ['Boucles', '4 aluminium'], ['Chausson', 'Thermoformé, densité élevée']],
+      detail: [['Flex', '110'], ['Largeur de coque', '98 mm'], ['Boucles', '4 aluminium'], ['Chausson', 'Thermoformé, densité élevée']],
       fourni: ['Chaussons séchés et désinfectés après chaque retour', 'Thermoformage à la demande, sur rendez-vous', 'Échange de pointure gratuit pendant le séjour'],
       saisons: 0, usure: 'Premier hiver, matériel neuf de la saison.',
       conseil: { pointure: 0 }
@@ -119,14 +119,14 @@ window.NV = (function () {
       prixJ: 5, caution: 40, stock: 24, tendu: .8, tailles: cm([100, 105, 110, 115, 120, 125, 130]),
       accroche: 'Aluminium, rondelle de piste, poignée qui ne glisse pas sous le gant.',
       texte: 'Rien d’extraordinaire, et c’est exactement ce qu’on demande à une paire de bâtons : la bonne longueur, une dragonne réglable et une pointe qui accroche la glace du portillon.',
-      detail: [['Tube', 'Aluminium 7075'], ['Rondelle', 'Piste, 50 mm'], ['Poignée', 'Mousse bi-densité'], ['Dragonne', 'Réglable']],
+      detail: [['Tube', 'Aluminium 7075'], ['Rondelle', 'Piste, 50 mm'], ['Poignée', 'Mousse bi-densité'], ['Dragonne', 'Réglable']],
       fourni: ['Dragonnes réglées à votre poignet', 'Pointes carbure vérifiées'],
       saisons: 2, usure: 'Troisième hiver, tubes droits, pointes remplacées.',
       conseil: { ratio: .66 }
     },
     {
       id: 'dome', code: 'CA-001', nom: 'Dôme', famille: 'casque', cats: ['ski', 'rando'], niveaux: [1, 3],
-      prixJ: 7, caution: 60, stock: 20, tendu: .85, tailles: [{ v: 54, l: 'S, 54 à 56 cm' }, { v: 57, l: 'M, 56 à 59 cm' }, { v: 60, l: 'L, 59 à 62 cm' }],
+      prixJ: 7, caution: 60, stock: 20, tendu: .85, tailles: [{ v: 54, l: 'S, 54 à 56 cm' }, { v: 57, l: 'M, 56 à 59 cm' }, { v: 60, l: 'L, 59 à 62 cm' }],
       accroche: 'Coque ventilée, molette à l’arrière, masque fourni avec.',
       texte: 'Un casque se règle en deux secondes et se prête mal : nous le désinfectons après chaque location et nous changeons la mousse chaque saison. Le masque à écran photochromique part avec, sans supplément.',
       detail: [['Coque', 'Injectée, ventilation réglable'], ['Réglage', 'Molette occipitale'], ['Masque fourni', 'Écran photochromique'], ['Contrôle', 'À chaque retour']],
@@ -139,7 +139,7 @@ window.NV = (function () {
       prixJ: 39, caution: 480, stock: 7, tendu: 1.18, tailles: cm([157, 164, 171, 178, 184]),
       accroche: 'Mille cent grammes par ski, peaux découpées à votre longueur.',
       texte: 'Noyau de paulownia, fixations à inserts, couteaux compris : le kit complet pour une montée de mille mètres sans se faire mal aux cuisses. Les peaux sont ajustées à la longueur exacte du ski que vous emportez.',
-      detail: [['Largeur au patin', '88 mm'], ['Poids', '1 100 g par ski'], ['Fixations', 'À inserts, couteaux compris'], ['Peaux', 'Mohair et nylon, découpées sur mesure']],
+      detail: [['Largeur au patin', '88 mm'], ['Poids', '1 100 g par ski'], ['Fixations', 'À inserts, couteaux compris'], ['Peaux', 'Mohair et nylon, découpées sur mesure']],
       fourni: ['Peaux découpées à la longueur de vos skis', 'Couteaux de la bonne largeur', 'Fixations réglées et testées au comptoir'],
       saisons: 0, usure: 'Premier hiver, matériel neuf de la saison.',
       conseil: { base: -10, vers: [-12, -10, -7] }
@@ -149,7 +149,7 @@ window.NV = (function () {
       prixJ: 22, caution: 260, stock: 9, tendu: 1.05, tailles: pointures(37, 47),
       accroche: 'Mode marche à soixante degrés, deux boucles, un kilo deux.',
       texte: 'Le basculement du collier se fait d’une main, avec les gants. En descente, le flex se verrouille assez haut pour skier un couloir sans avoir l’impression d’être en pantoufles.',
-      detail: [['Poids', '1 200 g'], ['Débattement', '60 degrés'], ['Boucles', '2 plus un strap'], ['Semelle', 'Gomme crantée, inserts avant']],
+      detail: [['Poids', '1 200 g'], ['Débattement', '60 degrés'], ['Boucles', '2 plus un strap'], ['Semelle', 'Gomme crantée, inserts avant']],
       fourni: ['Chaussons séchés et désinfectés après chaque retour', 'Vérification des inserts avant le départ', 'Échange de pointure gratuit pendant le séjour'],
       saisons: 1, usure: 'Deuxième hiver, inserts et semelles contrôlés.',
       conseil: { pointure: 0 }
@@ -159,8 +159,8 @@ window.NV = (function () {
       prixJ: 16, caution: 300, stock: 12, tendu: 1.08, tailles: UNIQUE,
       accroche: 'Détecteur, pelle, sonde. Les trois, ou rien.',
       texte: 'Nous ne louons pas le détecteur seul : les trois objets servent ensemble ou ne servent à rien. Au comptoir, nous vérifions l’émission et la réception avec vous, et nous vous montrons le dépliage de la sonde. Cela prend cinq minutes.',
-      detail: [['Détecteur', '3 antennes, portée 55 m'], ['Pelle', 'Aluminium, manche télescopique'], ['Sonde', '240 cm, câble acier'], ['Piles', 'Neuves, testées devant vous']],
-      fourni: ['Piles neuves testées devant vous', 'Démonstration de recherche au comptoir', 'Housse de portage'],
+      detail: [['Détecteur', '3 antennes, portée 55 m'], ['Pelle', 'Aluminium, manche télescopique'], ['Sonde', '240 cm, câble acier'], ['Piles', 'Neuves, testées devant vous']],
+      fourni: ['Piles neuves testées devant vous', 'Mode recherche expliqué au comptoir', 'Housse de portage'],
       saisons: 1, usure: 'Deuxième hiver, électronique vérifiée chaque mois.',
       conseil: { unique: true }
     },
@@ -169,7 +169,7 @@ window.NV = (function () {
       prixJ: 8, caution: 70, stock: 14, tendu: .88, tailles: UNIQUE,
       accroche: 'Trente litres, accès dos, porte-skis diagonal.',
       texte: 'Le compartiment sécurité s’ouvre par devant sans vider le sac, ce qui compte le jour où il faut sortir la pelle vite. Dos réglable, poche à gourde isolée, et de quoi sangler les raquettes quand on marche avec.',
-      detail: [['Volume', '30 litres'], ['Poids', '1 050 g'], ['Accès', 'Dos complet et compartiment sécurité'], ['Portage', 'Skis en diagonale ou raquettes']],
+      detail: [['Volume', '30 litres'], ['Poids', '1 050 g'], ['Accès', 'Dos complet et compartiment sécurité'], ['Portage', 'Skis en diagonale ou raquettes']],
       fourni: ['Sangles de portage pour skis ou raquettes', 'Poche à gourde isolée, nettoyée'],
       saisons: 2, usure: 'Troisième hiver, coutures et boucles révisées.',
       conseil: { unique: true }
@@ -177,10 +177,10 @@ window.NV = (function () {
     {
       id: 'empreinte', code: 'RQ-025', nom: 'Empreinte 25', famille: 'raquettes', cats: ['raquettes'], niveaux: [1, 3],
       prixJ: 11, caution: 90, stock: 18, tendu: .95,
-      tailles: [{ v: 22, l: 'Modèle 22, jusqu’à 1,65 m' }, { v: 25, l: 'Modèle 25, de 1,65 à 1,85 m' }, { v: 28, l: 'Modèle 28, au-delà de 1,85 m' }],
+      tailles: [{ v: 22, l: 'Modèle 22, jusqu’à 1,65 m' }, { v: 25, l: 'Modèle 25, de 1,65 à 1,85 m' }, { v: 28, l: 'Modèle 28, au-delà de 1,85 m' }],
       accroche: 'Cale de montée, fixation à une sangle, crampon acier.',
       texte: 'On entre dedans avec des chaussures de randonnée et on serre une seule sangle, même avec des moufles. La cale de montée se relève du bout du bâton : dans une pente raide, elle économise les mollets.',
-      detail: [['Tamis', 'Composite, 22, 25 ou 28 pouces'], ['Fixation', 'Sangle unique à cliquet'], ['Crampon', 'Acier inoxydable, 8 dents'], ['Cale de montée', 'Deux hauteurs']],
+      detail: [['Tamis', 'Composite, 22, 25 ou 28 pouces'], ['Fixation', 'Sangle unique à cliquet'], ['Crampon', 'Acier inoxydable, 8 dents'], ['Cale de montée', 'Deux hauteurs']],
       fourni: ['Housse de transport', 'Réglage de la fixation à votre chaussure'],
       saisons: 1, usure: 'Deuxième hiver, sangles et crampons contrôlés.',
       conseil: { stature: true }
@@ -190,7 +190,7 @@ window.NV = (function () {
       prixJ: 5, caution: 40, stock: 20, tendu: .82, tailles: cm([105, 110, 115, 120, 125, 130]),
       accroche: 'Télescopiques, grande rondelle, poignée longue pour les traversées.',
       texte: 'Deux brins qui se rallongent de vingt-cinq centimètres : court en montée, long en descente, et on change au milieu du sentier sans enlever les gants. La grande rondelle empêche le bâton de s’enfoncer jusqu’au coude.',
-      detail: [['Tube', 'Aluminium, 2 brins'], ['Réglage', 'De 105 à 130 cm'], ['Rondelle', 'Neige profonde, 100 mm'], ['Poignée', 'Liège, prolongée en mousse']],
+      detail: [['Tube', 'Aluminium, 2 brins'], ['Réglage', 'De 105 à 130 cm'], ['Rondelle', 'Neige profonde, 100 mm'], ['Poignée', 'Liège, prolongée en mousse']],
       fourni: ['Rondelles neige profonde montées', 'Serrages vérifiés au comptoir'],
       saisons: 2, usure: 'Troisième hiver, serrages et pointes remplacés.',
       conseil: { ratio: .66 }
@@ -204,6 +204,7 @@ window.NV = (function () {
   function famille(id) { return de(FAMILLES, id); }
   function euros(v) {
     var s = (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+    s = s.replace(/^(-?\d+)(\d{3})(?=,)/, '$1' + ESP + '$2'); /* 1 269 € : les milliers séparés */
     return s.replace(/,00$/, '') + ESP + '€';
   }
   function liste(mots) { return mots.length < 2 ? mots.join('') : mots.slice(0, -1).join(', ') + ' et ' + mots[mots.length - 1]; }
@@ -248,7 +249,7 @@ window.NV = (function () {
     return [
       { id: 'we', nom: 'Ce week-end', debut: sam, fin: plus(sam, 1), aide: 'Samedi et dimanche' },
       { id: 'semaine', nom: 'Une semaine', debut: sam, fin: plus(sam, 6), aide: 'Du samedi au vendredi' },
-      { id: 'fevrier', nom: 'Vacances de février', debut: samFev, fin: plus(samFev, 7), aide: 'Du samedi au samedi, 8 jours' }
+      { id: 'fevrier', nom: 'Vacances de février', debut: samFev, fin: plus(samFev, 7), aide: 'Du samedi au samedi, 8 jours' }
     ];
   }
   function sejourParDefaut() { var r = raccourcis()[0]; return { debut: iso(r.debut), fin: iso(r.fin) }; }
@@ -359,7 +360,7 @@ window.NV = (function () {
   function pack(pers, activite) {
     var niv = pers && pers.niveau ? pers.niveau : 2;
     if (activite === 'raquettes') return ['empreinte', 'sente', 'combe'];
-    if (activite === 'rando') return niv >= 2 ? ['vire', 'cheminee', 'trilogie', 'combe'] : ['empreinte', 'sente', 'combe'];
+    if (activite === 'rando') return niv >= 2 ? ['vire', 'cheminee', 'sente', 'trilogie', 'combe'] : ['empreinte', 'sente', 'combe'];
     return niv === 1 ? ['brise', 'aplomb', 'aiguille', 'dome']
       : niv === 2 ? ['arolle', 'aplomb', 'aiguille', 'dome']
         : ['serac', 'etrier', 'aiguille', 'dome'];

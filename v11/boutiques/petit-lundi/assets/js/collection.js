@@ -75,7 +75,7 @@
       h += '</div>';
     }
     var a = PL.age(e.age);
-    h += '<div class="enfant__fiche"><p class="enfant__taille"><span><small>Sa taille</small>' + (r.cas === 'grand' ? '10 ans +' : esc(r.taille.nom)) + '</span></p>'
+    h += '<div class="enfant__fiche"><p class="enfant__taille"><span><small>Sa taille</small>' + (r.cas === 'grand' ? '10\u00a0ans +' : esc(r.taille.nom)) + '</span></p>'
       + '<b>' + esc(PL.nomEnfant(e, i)) + '</b><span>' + (a ? a.nom : '') + (r.estime ? ', environ ' : ', ') + r.s + ' cm'
       + (r.cas !== 'grand' && r.cas !== 'petit' ? '<br>Jusqu’à ' + r.taille.max + ' cm environ' : '') + '</span></div>'
       + '<label class="coche"><input type="checkbox" id="en-dispo"' + (etat.dispo ? ' checked' : '') + '><span>Seulement ce qui est disponible à sa taille</span></label>'

@@ -82,7 +82,7 @@
     lire();
   }
 
-  /* ---------- Relief : la carte topographique du héros ---------- */
+  /* ---------- Relief : parallaxe de l’ancien héros (sans effet si l’élément est absent) ---------- */
   function relief() {
     var c = $('.hero__carte');
     if (!c || calme) return;

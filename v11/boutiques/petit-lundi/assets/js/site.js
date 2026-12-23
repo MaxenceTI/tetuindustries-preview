@@ -57,6 +57,8 @@
   };
 
   /* ---------- Le conseil de taille, dit en phrases ---------- */
+  /* La règle, dite une fois, partout pareil (accueil, fiche, questions). */
+  PL.REGLE = 'Notre règle\u00a0: la taille qui va à sa stature aujourd’hui. S’il n’y reste qu’un centimètre ou moins, nous passons à la suivante, jamais deux au-dessus.';
   PL.direConseil = function (r, prenom) {
     var il = prenom ? esc(prenom) : 'votre enfant';
     var t = r.taille || PL.GAMME.tailles[r.i], bonnet = !!(t && t.tete);
@@ -75,7 +77,7 @@
     }
     if (r.cas === 'bout') {
       o.txt = debut + 'À ' + r.s + ' cm, ' + il + ' arrive au bout ' + du(r.tailleJuste) + ' (' + r.tailleJuste.max + ' cm). Prenez directement ' + le(t)
-        + ' : ' + pron.toLowerCase() + ' ira jusqu’à <b>' + t.max + ' cm environ</b>, soit ' + PL.direDuree(r.duree) + ' à cet âge.';
+        + ' : ' + pron.toLowerCase() + ' ira jusqu’à <b>' + t.max + ' cm environ</b>, soit ' + PL.direDuree(r.duree) + ' à cet âge.' + (bonnet ? ' Le revers se roule un peu plus en attendant.' : ' Un peu long les premières semaines\u00a0: manches et jambes se retroussent.');
     } else {
       o.txt = debut + 'À ' + r.s + ' cm, c’est ' + le(t) + '. ' + pron + ' ira jusqu’à <b>' + t.max + ' cm environ</b> : '
         + (r.marge > 0 ? 'il reste ' + r.marge + ' cm de marge, soit ' + PL.direDuree(r.duree) + ' à cet âge.' : 'c’est la limite haute de cette taille.');
@@ -279,7 +281,7 @@
     if (l.k === 'lot') {
       var brut = brutLot(l), taux = tauxLot(l.pieces.length), net = brut * (1 - taux);
       var h = '<li class="ligne ligne--lot' + (i === neuf ? ' est-neuf' : '') + '"><div class="ligne__tete"><div><p class="ligne__nom">Lot frères et sœurs</p>'
-        + '<p class="ligne__var">' + l.pieces.length + ' pièces<span class="remise">−' + Math.round(taux * 100) + ' %</span></p></div>'
+        + '<p class="ligne__var">' + l.pieces.length + '\u00a0pièces<span class="remise">−' + Math.round(taux * 100) + ' %</span></p></div>'
         + '<p class="ligne__prix"><s>' + PL.euros(brut * l.q) + '</s>' + PL.euros(net * l.q) + '</p></div>';
       (l.enfants || []).forEach(function (en, k) {
         var ps = l.pieces.filter(function (x) { return x.e === k; });
@@ -341,7 +343,7 @@
     var corps = $('[data-panier-corps]', tiroir), pied = $('[data-panier-pied]', tiroir);
     if (!lignes.length) {
       corps.innerHTML = '<div class="vide"><svg class="vide__cintre" viewBox="0 0 120 70" aria-hidden="true"><path d="M60 22c0-5 7-5 7-11a7 7 0 0 0-14 0M60 22L10 52c-4 3-2 8 3 8h94c5 0 7-5 3-8z"/></svg>'
-        + '<p class="vide__titre">Votre panier est vide.</p><p>Le vestiaire compte douze pièces, de 3 mois à 10 ans.</p>'
+        + '<p class="vide__titre">Votre panier est vide.</p><p>Le vestiaire compte douze pièces, de 3\u00a0mois à 10\u00a0ans.</p>'
         + '<a class="btn" href="collection.html">Voir le vestiaire</a></div>';
       pied.innerHTML = ''; pied.hidden = true; jaugeAvant = 0;
       return;
@@ -360,8 +362,8 @@
       + '<div><dt>Livraison</dt><dd>' + (offert ? 'Offerte' : PL.euros(port)) + '</dd></div>'
       + '<div class="comptes__total"><dt>Total TTC</dt><dd>' + PL.euros(st + port) + '</dd></div></dl>'
       + '<button type="button" class="btn btn--large" data-commander>Commander · ' + PL.euros(st + port) + '</button>'
-      + '<p class="tiroir__gages"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Paiement sécurisé · Échange de taille gratuit 30 jours</p>'
-      + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Vous recevez le récapitulatif par e-mail, puis le numéro de suivi au départ du colis. Démonstration : rien n’est réellement enregistré.</p>';
+      + '<p class="tiroir__gages"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Paiement sécurisé · Échange de taille gratuit 30\u00a0jours</p>'
+      + '<p class="tiroir__note" data-note-commande hidden><b>Commande confirmée.</b> Vous recevez le récapitulatif par e-mail, puis le numéro de suivi au départ du colis.</p>';
     /* la jauge part de son remplissage précédent */
     var barre = $('.port__jauge span', pied);
     void barre.offsetWidth; barre.style.width = jauge + '%';
@@ -411,6 +413,29 @@
       el.setAttribute('style', PL.styleCouleur(c) + (el.getAttribute('style') ? ';' + el.getAttribute('style') : ''));
       el.insertAdjacentHTML('beforeend', PL.vetement(pr, el.hasAttribute('data-titre') ? { titre: pr.genre + ' ' + pr.nom + ', ' + PL.couleur(c).nom } : null));
     });
+    /* Pied : sur téléphone, les trois colonnes de liens se replient (toutes fermées au départ).
+       Sur ordinateur, elles restent ouvertes et le titre n'est plus un bouton. Sans script, tout reste visible. */
+    var togs = $$('.pied__tog'), etroit = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+    if (togs.length && etroit) {
+      var regler = function () {
+        togs.forEach(function (b) {
+          var col = b.closest('.pied__col'), ouvert = col.classList.contains('est-ouvert');
+          b.setAttribute('aria-expanded', etroit.matches ? String(ouvert) : 'true');
+          if (etroit.matches) b.removeAttribute('tabindex'); else b.setAttribute('tabindex', '-1');
+        });
+      };
+      togs.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!etroit.matches) return;
+          var col = b.closest('.pied__col');
+          col.classList.toggle('est-ouvert');
+          regler();
+        });
+      });
+      if (etroit.addEventListener) etroit.addEventListener('change', regler); else if (etroit.addListener) etroit.addListener(regler);
+      regler();
+      document.documentElement.classList.add('pied-replie');
+    }
     PL.observer(document);
   });
 })();

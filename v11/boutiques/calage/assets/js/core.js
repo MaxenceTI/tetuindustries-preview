@@ -5,6 +5,7 @@
 (function () {
   'use strict';
   var C = window.Calage, D = window.Dessins;
+  document.documentElement.classList.add('a-js');
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -58,6 +59,22 @@
   /* Départ de l'entrepôt : sous 24 h ouvrées, donc au plus tard le prochain jour ouvré. */
   var FERIES = ['1-1', '5-1', '5-8', '7-14', '8-15', '11-1', '11-11', '12-25'];
   function ouvre(d) { return d.getDay() > 0 && d.getDay() < 6 && FERIES.indexOf((d.getMonth() + 1) + '-' + d.getDate()) < 0; }
+  /* Prochaine palette : arrivages le mardi et le jeudi, au moins trois jours ouvrés après aujourd'hui. */
+  function reassort() {
+    var d = new Date(), n = 0; d.setHours(12, 0, 0, 0);
+    while (n < 3) { d.setDate(d.getDate() + 1); if (ouvre(d)) n++; }
+    while (!((d.getDay() === 2 || d.getDay() === 4) && ouvre(d))) d.setDate(d.getDate() + 1);
+    return d;
+  }
+  function jourCourt(d) { return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er '); }
+  /* État du stock d'une référence pour une quantité donnée : texte court et classe. */
+  function etatStock(f, q) {
+    var s = C.stock(f), m = C.modele(f.modele), u = function (n) { return C.nombre(n) + '\u00a0' + C.unite(m, n); };
+    if (!s.bas && (!q || q <= s.qte)) return { cls: 'stock', txt: u(s.qte) + ' en stock, départ sous 24\u00a0h ouvrées' };
+    var j = jourCourt(reassort());
+    if (q && q > s.qte) return { cls: 'stock stock--bas', txt: u(s.qte) + ' en stock\u00a0: ' + u(q - s.qte) + ' partent après la palette du ' + j };
+    return { cls: 'stock stock--bas', txt: 'Plus que ' + u(s.qte) + ', palette attendue le ' + j };
+  }
   function departHtml() {
     var d = new Date(); d.setHours(12, 0, 0, 0);
     do { d.setDate(d.getDate() + 1); } while (!ouvre(d));
@@ -152,6 +169,7 @@
       '<p class="ligne__m">' + x.ref + ' · ' + esc(x.f.label) + '</p>' +
       '<div class="ligne__b">' + qteHtml(x.f, x.qte, { nom: nom }) +
       '<p class="ligne__p"><b>' + C.euro(x.prix.total) + '</b>' + C.euro(x.prix.unit) + ' l’unité</p></div>' +
+      (x.qte > C.stock(x.f).qte ? '<p class="ligne__stock">' + etatStock(x.f, x.qte).txt + '.</p>' : '') +
       (s ? '<p class="ligne__n">Encore ' + C.nombre(s.manque) + ' ' + (s.manque > 1 ? u : x.m.unite[0]) + ' pour passer à ' + C.euro(s.unit) + ' l’unité. <button type="button" data-monter="' + x.ref + '" data-q="' + s.min + '">Passer à ' + C.nombre(s.min) + '</button></p>' : '') +
       '</article>';
   }
@@ -188,7 +206,7 @@
         (t.economie > 0 ? '<div class="est-gain"><dt>Dont économie par quantité</dt><dd>-' + C.euro(t.economie) + '</dd></div>' : '') +
         '<div><dt>Livraison</dt><dd>' + (t.port ? C.euro(t.port) : 'Offerte') + '</dd></div>' +
         '<div class="totaux__t"><dt>Total</dt><dd>' + C.euro(t.total) + '</dd></div></dl>' +
-        '<p class="totaux__tva">TVA incluse</p>' +
+        '<p class="totaux__tva">TVA incluse. ' + C.PAIEMENT + '.</p>' +
         (t.sous >= C.SEUIL_DEVIS ? '<p class="tiroir__devis">Au-delà de ' + C.euro(C.SEUIL_DEVIS) + ', nous étudions un prix dédié. <button type="button" data-devis>Demander un devis pour ce panier</button></p>' : '') +
         '<button type="button" class="btn btn--plein btn--bloc" data-valider>Valider la commande' + ico('fleche', 'ico--fl') + '</button>' +
         '<p class="tiroir__liens"><a class="btn-texte" href="commande-rapide.html">Ajouter des références</a><button type="button" class="btn-texte" data-vider>Vider le panier</button></p>';
@@ -349,7 +367,7 @@
 
   /* ---------- Cartes produit ---------- */
   function carte(m) {
-    var f = D.vedette(m), n = m.formats.length, fam = C.famille(m.famille), meta, der = m.paliers[m.paliers.length - 1];
+    var f = D.vedette(m), n = m.formats.length, fam = C.famille(m.famille), meta, der = m.paliers[m.paliers.length - 1], rem = Math.round(m.remises[m.remises.length - 1] * 100);
     function long(x) { return Math.max.apply(null, x.dims); }
     if (m.formats[0].dims) meta = n + ' formats, ' + long(m.formats[0]) + ' à ' + long(m.formats[n - 1]) + ' mm';
     else if (n > 1) meta = n + ' formats : ' + m.formats.map(function (x) { return x.label.split(',')[0]; }).slice(0, 2).join(', ') + (n > 2 ? '…' : '');
@@ -357,7 +375,7 @@
     return '<a class="carte" href="produit.html?p=' + m.id + '">' +
       '<div class="carte__v trame"><span class="carte__f">' + esc(fam.nom) + '</span>' + D.produit(m, f, {}) + '</div>' +
       '<div class="carte__c"><h3>' + esc(m.court) + '</h3><p class="carte__m">' + esc(meta) + '</p>' +
-      '<p class="carte__p"><span>dès <b>' + C.euro(C.prixMini(m)) + '</b></span><span>l’unité par ' + C.nombre(der) + '</span></p></div></a>';
+      '<p class="carte__p"><span>dès <b>' + C.euro(C.prixDepart(m)) + '</b> l’unité</span><span>−' + rem + '\u00a0% par ' + C.nombre(der) + '</span></p></div></a>';
   }
 
   /* dernière commande : tout remettre au panier */
@@ -368,7 +386,7 @@
 
   /* ---------- Événements ---------- */
   function init() {
-    monter(); rendre();
+    monter(); rendre(); codesBarres(); rubriques();
     $$('[data-cartes]').forEach(function (n) { n.innerHTML = n.getAttribute('data-cartes').split(',').map(function (id) { return carte(C.modele(id)); }).join(''); });
 
     document.addEventListener('click', function (e) {
@@ -422,11 +440,51 @@
     }
   }
 
+  /* ---------- Code-barres ----------
+     Code 39, la symbologie des étiquettes de manutention : chaque caractère s'écrit
+     en neuf éléments (cinq barres, quatre espaces), dont trois larges. Le dessin
+     encode vraiment le texte imprimé dessous ; un lecteur de douchette le relirait. */
+  var C39 = {
+    '0': 'nnnwwnwnn', '1': 'wnnwnnnnw', '2': 'nnwwnnnnw', '3': 'wnwwnnnnn', '4': 'nnnwwnnnw', '5': 'wnnwwnnnn', '6': 'nnwwwnnnn', '7': 'nnnwnnwnw', '8': 'wnnwnnwnn', '9': 'nnwwnnwnn',
+    'A': 'wnnnnwnnw', 'B': 'nnwnnwnnw', 'C': 'wnwnnwnnn', 'D': 'nnnnwwnnw', 'E': 'wnnnwwnnn', 'F': 'nnwnwwnnn', 'G': 'nnnnnwwnw', 'H': 'wnnnnwwnn', 'I': 'nnwnnwwnn', 'J': 'nnnnwwwnn',
+    'K': 'wnnnnnnww', 'L': 'nnwnnnnww', 'M': 'wnwnnnnwn', 'N': 'nnnnwnnww', 'O': 'wnnnwnnwn', 'P': 'nnwnwnnwn', 'Q': 'nnnnnnwww', 'R': 'wnnnnnwwn', 'S': 'nnwnnnwwn', 'T': 'nnnnwnwwn',
+    'U': 'wwnnnnnnw', 'V': 'nwwnnnnnw', 'W': 'wwwnnnnnn', 'X': 'nwnnwnnnw', 'Y': 'wwnnwnnnn', 'Z': 'nwwnwnnnn', '-': 'nwnnnnwnw', '.': 'wwnnnnwnn', ' ': 'nwwnnnwnn', '*': 'nwnnwnwnn'
+  };
+  function codeBarres(txt, o) {
+    o = o || {};
+    var t = '*' + String(txt).toUpperCase().replace(/[^0-9A-Z. -]/g, '') + '*', x = 0, h = o.h || 40, bars = [], i, k, w;
+    for (i = 0; i < t.length; i++) {
+      for (k = 0; k < 9; k++) { w = C39[t[i]][k] === 'w' ? 3 : 1; if (k % 2 === 0) bars.push('M' + x + ' 0h' + w + 'v' + h + 'h-' + w + 'z'); x += w; }
+      x += 1; /* espace entre caractères */
+    }
+    x -= 1;
+    var u = o.u || 1;
+    return '<svg class="code39' + (o.cls ? ' ' + o.cls : '') + '" width="' + x * u + '" height="' + h + '" viewBox="0 0 ' + x + ' ' + h + '" preserveAspectRatio="none" shape-rendering="crispEdges" ' + (o.deco ? 'aria-hidden="true" focusable="false"' : 'role="img" aria-label="Code-barres ' + esc(String(txt)) + '"') + '><path d="' + bars.join('') + '"/></svg>';
+  }
+  function codesBarres(r) {
+    $$('[data-code39]', r).forEach(function (n) { n.innerHTML = codeBarres(n.getAttribute('data-code39'), { h: +n.getAttribute('data-h') || 40, u: +n.getAttribute('data-u') || 1, deco: n.hasAttribute('data-deco') }); });
+  }
+
+  /* ---------- Pied de page : rubriques repliées sur téléphone ---------- */
+  function rubriques() {
+    var mq = window.matchMedia('(max-width: 640px)');
+    $$('[data-rubrique]').forEach(function (r) {
+      var b = $('button', r), l = $('ul', r);
+      if (!b || !l) return;
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', v ? 'true' : 'false'); r.classList.toggle('est-ouvert', v);
+      });
+    });
+    function etat() { $$('[data-rubrique]').forEach(function (r) { if (!mq.matches) { r.classList.remove('est-ouvert'); $('button', r).setAttribute('aria-expanded', 'false'); } }); }
+    if (mq.addEventListener) mq.addEventListener('change', etat);
+  }
+
   window.Boutique = {
     $: $, $$: $$, esc: esc, ico: ico, auLot: auLot, qteHtml: qteHtml, colisage: colisage, carte: carte,
     paliersHtml: paliersHtml, pouce: pouce, ajouter: ajouter, envol: envol, lignes: lignes, totaux: totaux, francoHtml: francoHtml, ouvrirPanier: ouvrirPanier, recommander: recommander,
     ouvrirDevis: ouvrirDevis, ouvrirEchantillons: ouvrirEchantillons, annoncer: annoncer, surChangement: surChangement,
-    panier: function () { return panier; }
+    panier: function () { return panier; }, reassort: reassort, jourCourt: jourCourt, etatStock: etatStock, codeBarres: codeBarres, ouvre: ouvre
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

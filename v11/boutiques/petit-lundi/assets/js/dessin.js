@@ -286,8 +286,9 @@
     javel: '<path d="M16 6l11 19H5zM8 9l16 17M24 9L8 26"/>',
     sechoir: '<rect x="6" y="6" width="20" height="20" rx="1"/><circle cx="16" cy="16" r="7.4"/><circle class="plein" cx="16" cy="16" r="1.3"/>',
     plat: '<rect x="6" y="6" width="20" height="20" rx="1"/><path d="M11 16h10"/>',
-    fer: '<path d="M5 23h22c0-7-3-11-9-11h-7M5 23l3-7h18.4"/><circle class="plein" cx="16" cy="19.6" r="1.2"/>',
-    ferNon: '<path d="M5 23h22c0-7-3-11-9-11h-7M5 23l3-7h18.4M7 8l18 18M25 8L7 26"/>'
+    fer: '<path d="M4 23L8 14H22Q27 14 27 19V23ZM11 14V10H20Q23 10 23 14"/><circle class="plein" cx="16" cy="19" r="1.3"/>',
+    fer2: '<path d="M4 23L8 14H22Q27 14 27 19V23ZM11 14V10H20Q23 10 23 14"/><circle class="plein" cx="13.2" cy="19" r="1.3"/><circle class="plein" cx="18.8" cy="19" r="1.3"/>',
+    ferNon: '<path d="M4 23L8 14H22Q27 14 27 19V23ZM11 14V10H20Q23 10 23 14M6 7l20 20M26 7L6 27"/>'
   };
   PL.picto = function (id) { return '<svg class="picto" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' + (PICTOS[id] || '') + '</svg>'; };
 

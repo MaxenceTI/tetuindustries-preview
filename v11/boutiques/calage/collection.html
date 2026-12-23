@@ -101,43 +101,63 @@ if(/^https?:$/.test(location.protocol)){['BricolageGrotesque-Variable','IBMPlexS
 </div>
 </main>
 <footer class="pied">
+  <p class="pied__ruban" aria-hidden="true"><span>Calage · emballages d’expédition · départ sous 24 h ouvrées · Calage · emballages d’expédition · départ sous 24 h ouvrées · Calage · emballages d’expédition · départ sous 24 h ouvrées · Calage · emballages d’expédition · départ sous 24 h ouvrées · Calage · emballages d’expédition · départ sous 24 h ouvrées · Calage · emballages d’expédition · départ sous 24 h ouvrées · </span></p>
   <div class="conteneur pied__in">
-    <div class="pied__marque">
-      <a class="logo" href="index.html" aria-label="Calage, accueil"><svg class="logo__m" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect width="30" height="30" rx="2" fill="#1A44D9"/><path d="M9.5 21.5V9M5.5 13l4-4 4 4M20.5 21.5V9M16.5 13l4-4 4 4M5 25h20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Calage</span></a>
-      <p>Emballages d’expédition pour les boutiques en ligne et les ateliers. Du carton, du papier, des prix par quantité.</p>
-      <div class="pied__pictos" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 19.5V5.5M2.5 9L6 5.5 9.5 9M18 19.5V5.5M14.5 9L18 5.5 21.5 9M2 22.5h20"/></svg><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2.5h10l-.8 5.6a4.2 4.2 0 0 1-8.4 0zM12 12.4v7M8 21.5h8M12.6 2.5L11 5l2.2 1.6-1 2.2"/></svg><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 18 0zM12 12v7.2a2.2 2.2 0 0 1-4.4 0M12 3V1.5"/></svg><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 11a7.5 7.5 0 0 1 12.8-5.3L20 8.4M20 3.5v4.9h-4.9M19.5 13a7.5 7.5 0 0 1-12.8 5.3L4 15.6M4 20.5v-4.9h4.9"/></svg></div>
+    <div class="etiq">
+      <div class="etiq__haut">
+        <div class="etiq__exp">
+          <p class="etiq__l">Expéditeur</p>
+          <a class="logo" href="index.html" aria-label="Calage, accueil"><svg class="logo__m" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect width="30" height="30" rx="2" fill="#1A44D9"/><path d="M9.5 21.5V9M5.5 13l4-4 4 4M20.5 21.5V9M16.5 13l4-4 4 4M5 25h20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Calage</span></a>
+          <p class="etiq__adr">Entrepôt Calage, quai 3<br>45770 Saran</p>
+        </div>
+        <div class="etiq__code"><span data-code39="CALAGE-SARAN-Q3" data-h="58" data-deco></span><p>*CALAGE-SARAN-Q3*</p></div>
+      </div>
+      <dl class="etiq__cases">
+        <div><dt>Commandé avant</dt><dd>13 h</dd><dd class="etiq__s">parti le jour même</dd></div>
+        <div><dt>Enlèvement transporteur</dt><dd>16 h 30</dd><dd class="etiq__s">du lundi au vendredi</dd></div>
+        <div><dt>Livraison offerte</dt><dd>dès 250 €</dd><dd class="etiq__s">14,90 € en dessous</dd></div>
+        <div><dt>Paiement</dt><dd>carte ou virement</dd><dd class="etiq__s">facture jointe au colis</dd></div>
+      </dl>
+      <div class="etiq__aide">
+        <p><b>Service client</b> du lundi au vendredi, de 8 h 30 à 18 h. Une question de format ou de volume : réponse sous une demi-journée ouvrée.</p>
+        <button type="button" class="btn btn--encre btn--petit" data-devis>Demander un devis</button>
+      </div>
     </div>
-    <nav aria-labelledby="pied-1">
-      <h2 id="pied-1">Catalogue</h2>
-      <ul>
-        <li><a href="collection.html?famille=cartons">Cartons</a></li>
-        <li><a href="collection.html?famille=boites">Boîtes postales</a></li>
-        <li><a href="collection.html?famille=enveloppes">Enveloppes et pochettes</a></li>
-        <li><a href="collection.html?famille=calage">Calage papier</a></li>
-        <li><a href="collection.html?famille=adhesifs">Adhésifs</a></li>
-        <li><a href="collection.html?famille=etiquettes">Étiquettes</a></li>
-      </ul>
-    </nav>
-    <nav aria-labelledby="pied-2">
-      <h2 id="pied-2">Outils pro</h2>
-      <ul>
-        <li><a href="commande-rapide.html">Commande rapide</a></li>
-        <li><a href="index.html#taille">Trouver la bonne taille</a></li>
-        <li><a href="index.html#prix">Prix par quantité</a></li>
-        <li><a href="index.html#services">Échantillons et devis</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li>
-      </ul>
-    </nav>
-    <div class="pied__aide">
-      <h2>Service client</h2>
-      <p>Du lundi au vendredi, de 8 h 30 à 18 h.</p>
-      <p>Une question de format ou de volume&nbsp;: nous répondons sous une demi-journée ouvrée.</p>
-      <button type="button" class="btn btn--clair btn--petit" data-devis>Demander un devis</button>
+    <div class="pied__rubriques">
+      <div class="rubrique" data-rubrique>
+        <h2><span class="rubrique__t">Catalogue</span><button type="button" aria-expanded="false" aria-controls="pied-cat">Catalogue<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <ul id="pied-cat">
+          <li><a href="collection.html?famille=cartons">Cartons</a></li>
+          <li><a href="collection.html?famille=boites">Boîtes postales</a></li>
+          <li><a href="collection.html?famille=enveloppes">Enveloppes et pochettes</a></li>
+          <li><a href="collection.html?famille=calage">Calage papier</a></li>
+          <li><a href="collection.html?famille=adhesifs">Adhésifs</a></li>
+          <li><a href="collection.html?famille=etiquettes">Étiquettes</a></li>
+        </ul>
+      </div>
+      <div class="rubrique" data-rubrique>
+        <h2><span class="rubrique__t">Outils pro</span><button type="button" aria-expanded="false" aria-controls="pied-outils">Outils pro<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <ul id="pied-outils">
+          <li><a href="commande-rapide.html">Commande rapide</a></li>
+          <li><a href="index.html#air">Ce que pèse l’air</a></li>
+          <li><a href="index.html#taille">Trouver la bonne taille</a></li>
+          <li><a href="index.html#prix">Prix par quantité</a></li>
+        </ul>
+      </div>
+      <div class="rubrique" data-rubrique>
+        <h2><span class="rubrique__t">Expédier avec Calage</span><button type="button" aria-expanded="false" aria-controls="pied-exp">Expédier avec Calage<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+        <ul id="pied-exp">
+          <li><a href="livraison-retours.html">Livraison et retours</a></li>
+          <li><a href="livraison-retours.html#palette">Livraison sur palette</a></li>
+          <li><a href="index.html#services">Échantillons et devis</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </div>
     </div>
   </div>
   <div class="conteneur pied__bas">
-    <p>© 2026 Calage. Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
-    <p>Prix pro en euros, par quantité.</p>
+    <p>© 2026 Calage. Site réalisé par <span class="nw"><a href="../../index.html">TETU Industries</a>.</span></p>
+    <p><a href="livraison-retours.html">Livraison et retours</a><span aria-hidden="true"> · </span><a href="mentions-legales.html">Mentions légales</a></p>
   </div>
 </footer>
 <script src="assets/js/catalogue.js"></script>

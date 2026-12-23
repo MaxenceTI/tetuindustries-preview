@@ -73,7 +73,7 @@
     if (s.n === 6) {
       var base = lignes.length ? pSel - prixSelection(7) : prixPackRef(6) - prixPackRef(7);
       base = Math.round(base * 100) / 100;
-      if (base > 0) txt += '<p><b>6 jours au lieu de 7 : ' + NV.euros(base) + ' de plus pour une journée de moins.</b> Le tarif semaine démarre au septième jour.</p>';
+      if (base > 0) txt += '<p><b>6 jours au lieu de 7 : ' + NV.euros(base) + ' de plus pour une journée de moins.</b> Le tarif semaine démarre au septième jour.</p>';
     }
     if (s.n >= 8) txt += '<p>Au-delà de sept jours, chaque journée en plus est facturée à la moitié du tarif journée.</p>';
     zTarif.innerHTML = txt;

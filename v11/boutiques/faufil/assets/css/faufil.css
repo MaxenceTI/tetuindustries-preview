@@ -781,3 +781,121 @@ h3 { font: 500 1.14rem/1.2 var(--texte); letter-spacing: -.01em; }
 .at-cis .at-cis-v { fill: var(--encre); stroke: none; }
 .at-etapes .nw { white-space: nowrap; }
 .at-ru-n--v { text-anchor: end; }
+
+/* =========================== Refonte du 23/12 =========================== */
+/* Héros : la table de coupe. Quadrillage d'un tapis de découpe (un trait fin tous les 2 cm du dessin, un trait plus marqué tous les 10), la planche du patron posée dessus. */
+.hero--table { background-color: #EDE7F4;
+  background-image: linear-gradient(rgba(75, 50, 195, .15) 1px, transparent 1px), linear-gradient(90deg, rgba(75, 50, 195, .15) 1px, transparent 1px), linear-gradient(rgba(75, 50, 195, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(75, 50, 195, .06) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px; }
+@media (min-width: 901px) { .hero--table .hero__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.hero--table h1 { max-width: 11ch; }
+.hero--table .hero__vis { width: min(100%, 560px); }
+.hero--table .hero__planche { animation: ff-planche 1.1s var(--ease) .35s both; }
+.hero__nouveau { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 8px; padding: 10px 16px 10px 10px; max-width: 420px; background: var(--feuille); border: 1.5px solid var(--encre); text-decoration: none; box-shadow: 6px 6px 0 rgba(75, 50, 195, .2); transition: transform .3s var(--ease); animation: ff-monte .8s var(--ease) 1s backwards; }
+.hero__nouveau:hover { transform: translateY(-3px); }
+.hero__nouveau-plat { display: block; aspect-ratio: 4 / 5; padding: 6px; background: var(--t); }
+.hero__nouveau-plat svg { display: block; width: 100%; height: 100%; }
+.hero__nouveau-txt { display: grid; gap: 2px; font-size: .9rem; color: var(--encre-2); }
+.hero__nouveau-txt .mono { color: var(--carbone); }
+.hero__nouveau-txt b { font: 400 1.35rem/1.15 var(--titre); color: var(--encre); letter-spacing: -.01em; }
+@media (max-width: 640px) {
+  .hero--table { background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px; }
+  .hero--table .hero__vis { width: 84%; margin: 6px 0 22px 4%; }
+  .hero__nouveau { order: 6; max-width: none; width: 100%; grid-template-columns: 62px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .hero--table .hero__planche { animation: none; } }
+
+/* Scène « Du fichier au vêtement » : un lin rose pâle sur le tapis violet, et 3,5 écrans au lieu de 5 */
+.atelier { --at-tissu: #F0C9C5; --at-tissu-2: #D7A19D; }
+.atelier.bloc { padding-block: clamp(56px, 6vw, 84px) clamp(44px, 5vw, 64px); }
+.atelier .tete { margin-bottom: 6px; }
+.atelier.at-pret .at-piste { height: 310vh; }
+.at-a4n { font-size: 8.5px; }
+.at-nom { font-size: 8.5px; }
+.at-ru-n { font-size: 8.5px; }
+.at-tag-l { font-size: 9.5px; }
+@media (max-width: 900px) { .atelier.at-pret .at-piste { height: 280vh; } }
+.carte__pdf { font-size: .7rem; }
+@media (max-width: 640px) { .carte__pdf { font-size: .66rem; letter-spacing: .03em; } }
+
+/* Entre deux tailles : trois mesures, une ligne de coupe qui passe d'une taille à l'autre */
+.ed { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.ed__txt { display: grid; gap: 18px; align-content: start; }
+.ed__mes { display: grid; gap: 20px; margin-top: 6px; padding: clamp(18px, 2vw, 24px); background: var(--feuille); border: 1.5px solid var(--encre); }
+.ed__champ { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; }
+.ed__champ label { font-weight: 500; }
+.ed__champ output { font: 500 1rem var(--mono); font-variant-numeric: tabular-nums; color: var(--carbone); }
+.ed__champ input { grid-column: 1 / -1; width: 100%; height: 30px; margin: 0; accent-color: var(--carbone); cursor: pointer; }
+.ed__regle { padding-left: 14px; border-left: 3px solid var(--ruban); font-size: .95rem; color: var(--encre-2); }
+.ed__res { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px; align-items: start; padding: clamp(16px, 2vw, 24px); background: var(--feuille); border: 1.5px solid var(--encre); box-shadow: 8px 8px 0 rgba(75, 50, 195, .18); }
+.ed-svg { display: block; width: 100%; height: auto; }
+.ed__legende { margin-top: 10px; font-size: .82rem; line-height: 1.45; color: var(--encre-2); }
+.ed-rep { fill: none; stroke: var(--filet-2); stroke-width: 1; stroke-dasharray: 3 4; }
+.ed-nid { fill: none; stroke: var(--carbone); stroke-width: 1; opacity: .34; transition: opacity .25s; }
+.ed-nid.est-pris { opacity: .95; }
+.ed-fixe { fill: none; stroke: var(--encre); stroke-width: 1.6; stroke-linejoin: round; }
+.ed-milieu { fill: none; stroke: var(--carbone); stroke-width: 1.2; stroke-dasharray: 10 4 2 4; }
+.ed-fil path { fill: none; stroke: var(--encre); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.ed-t { font: 500 12px var(--mono); letter-spacing: .08em; fill: var(--encre-2); }
+.ed-t--p { font-size: 11px; }
+.ed-vous { fill: none; stroke: var(--craie); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.ed-mk circle { fill: var(--feuille); stroke: var(--craie); stroke-width: 2; }
+.ed-mk__l { fill: none; stroke: var(--craie); stroke-width: 1; }
+.ed-mk__t { font: 500 11.5px var(--mono); letter-spacing: .1em; fill: var(--encre-2); }
+.ed-mk__n { font: 600 16px var(--mono); fill: var(--craie); }
+.ed__dit { display: grid; gap: 14px; align-content: start; }
+.ed__tailles { display: flex; flex-wrap: wrap; gap: 8px; }
+.ed__tailles span { display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 10px; border: 1.5px solid var(--encre); font: 500 .78rem var(--mono); letter-spacing: .04em; }
+.ed__tailles b { font-size: 1.1rem; color: var(--craie); }
+.ed__calques { text-transform: none; letter-spacing: .02em; font-size: .8rem; color: var(--carbone); }
+@media (max-width: 1080px) { .ed__res { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .ed { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .ed__res { box-shadow: 5px 5px 0 rgba(75, 50, 195, .18); } }
+
+/* Pied : le dos de la pochette du patron (tableau des mesures, les huit dessins, les rubriques) */
+.pochette { background: var(--calque); }
+.pochette .boite { padding-block: clamp(32px, 4vw, 56px) clamp(32px, 4vw, 48px); }
+.poch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-areas: "tete plis" "plats plis" "bas bas"; gap: 24px clamp(28px, 4vw, 64px); padding: clamp(22px, 3vw, 40px); background: var(--feuille); border: 1.5px solid var(--encre); box-shadow: 10px 10px 0 rgba(75, 50, 195, .16); }
+.poch__tete { grid-area: tete; display: grid; gap: 14px; justify-items: start; align-content: start; color: var(--encre-2); max-width: 36ch; }
+.poch__plats { grid-area: plats; display: grid; grid-template-columns: repeat(4, minmax(0, 64px)); gap: 10px; align-content: start; list-style: none; padding: 0; margin: 0; }
+.poch__plats a { display: block; transition: transform .3s var(--ease); }
+.poch__plats a:hover { transform: translateY(-3px); }
+.poch__plats span { display: block; aspect-ratio: 4 / 5; padding: 5px; background: var(--t); }
+.poch__plats svg { display: block; width: 100%; height: 100%; }
+.poch__plis { grid-area: plis; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 32px; align-content: start; }
+.poch__pli--mesures { grid-column: 1 / -1; }
+.poch__pli summary { list-style: none; font: 500 .74rem/1.5 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--carbone); }
+.poch__pli summary::-webkit-details-marker { display: none; }
+.poch__pli ul { list-style: none; padding: 0; margin: 4px 0 0; }
+.poch__pli li a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
+.poch__pli li a:hover { text-decoration: underline; }
+.poch__table { margin-top: 8px; overflow-x: auto; }
+.poch__table table { width: 100%; border-collapse: collapse; font: 500 .8rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.poch__table caption { text-align: left; caption-side: top; padding-bottom: 6px; font: 400 .84rem var(--texte); color: var(--encre-2); }
+.poch__table th, .poch__table td { padding: 7px 4px; text-align: center; border-bottom: 1px dashed var(--filet-2); }
+.poch__table thead th { color: var(--carbone); border-bottom: 1.5px solid var(--encre); }
+.poch__table tbody th { text-align: left; font-weight: 500; color: var(--encre-2); padding-right: 10px; }
+.poch__table p { margin-top: 10px; }
+.poch__table p a { display: inline-flex; align-items: center; min-height: 40px; }
+.poch__bas { grid-area: bas; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding-top: 16px; border-top: 1px dashed var(--filet-2); font-size: .88rem; color: var(--encre-2); }
+.poch__liens { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.poch__bas a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 761px) {
+  .poch__pli summary { pointer-events: none; }
+}
+@media (max-width: 760px) {
+  .poch { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tete" "plis" "bas"; gap: 18px; box-shadow: 6px 6px 0 rgba(75, 50, 195, .16); }
+  .poch__plats { display: none; }
+  .poch__plis { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1.5px solid var(--encre); }
+  .poch__pli { border-bottom: 1px dashed var(--filet-2); }
+  .poch__pli summary { position: relative; display: flex; align-items: center; min-height: 50px; padding-right: 36px; cursor: pointer; color: var(--encre); }
+  .poch__pli summary::before, .poch__pli summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 13px; height: 1.6px; margin-top: -.8px; background: var(--carbone); transition: transform .3s var(--ease); }
+  .poch__pli summary::after { transform: rotate(90deg); }
+  .poch__pli[open] summary::after { transform: rotate(0deg); }
+  .poch__pli ul, .poch__table { padding-bottom: 12px; }
+  .poch__table table { font-size: .74rem; }
+  .poch__table th, .poch__table td { padding: 7px 2px; }
+  .poch__bas { flex-direction: column; align-items: flex-start; gap: 0; padding-top: 8px; border-top: 0; }
+}
+/* Annonce : sur papier jaune pâle, pour ne pas empiler deux bandeaux sombres sous celui du studio */
+.annonce { background: var(--ruban-2); color: var(--encre); border-bottom: 1px solid var(--filet-2); }
