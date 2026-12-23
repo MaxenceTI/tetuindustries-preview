@@ -61,7 +61,7 @@
   function filler(n) {
     var per = desk.matches ? 4 : 2, rest = (per - n % per) % per;
     if (!rest) return '';
-    return '<a class="filler" href="index.html#acces" style="grid-column: span ' + rest * 2 + '"><span class="meta">PROCHAIN · SAM. 19:00 CET</span><span class="typo-art">DROP 05<br><em>BIENTÔT.</em></span><span class="meta">ACCÈS ANTICIPÉ · LE LIEN 1 H AVANT →</span></a>';
+    return '<a class="filler" href="index.html#acces" style="grid-column: span ' + rest * 2 + '"><span class="meta">PROCHAIN · SAM. 19 H, HEURE DE PARIS</span><span class="typo-art">DROP 05<br><em>BIENTÔT.</em></span><span class="meta">ACCÈS ANTICIPÉ · LE LIEN 1 H AVANT →</span></a>';
   }
   var lastDesk = desk.matches;
   window.addEventListener('resize', function () { if (desk.matches !== lastDesk) { lastDesk = desk.matches; render(); } });

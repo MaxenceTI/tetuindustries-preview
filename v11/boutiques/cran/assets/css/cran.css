@@ -885,3 +885,26 @@ a.logo:hover b { color: var(--papier); }
   .drawer .overlay__panel { overflow-y: auto; overscroll-behavior: contain; }
   .drawer__body { flex: none; overflow: visible; }
 }
+
+/* ====== B6 (23/12) : pied de page, BOUTIQUE et AIDE repliées sur téléphone ====== */
+.fold__btn { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 0 var(--pad); background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; }
+.fold__ico { flex: none; color: var(--signal); }
+@keyframes foldIn { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 699.98px) {
+  .site-footer .fold { grid-column: 1 / -1; }
+  .site-footer .fold.is-fold { padding: 0; }
+  .site-footer .fold.is-fold h2.meta { margin: 0; color: var(--papier); font-size: 13px; }
+  .site-footer .fold.is-fold .foot-links { padding: 0 var(--pad) 18px; }
+  .site-footer .fold.is-open .foot-links { animation: foldIn .24s steps(3, end) both; }
+}
+@media (prefers-reduced-motion: reduce) { .site-footer .fold.is-open .foot-links { animation: none; } }
+
+/* ====== B6 (23/12) : page Livraison et retours ====== */
+.doc-body .cell h2.ship-k { margin: 0; font: 400 13px/1.4 var(--mono); font-stretch: 100%; letter-spacing: .06em; color: var(--beton); }
+.ship-steps { list-style: none; }
+.ship-steps > li { display: grid; gap: 10px; align-content: start; }
+.ship-steps__d { font-size: clamp(34px, 4.2vw, 60px); line-height: .85; }
+.ship-steps--signal .ship-steps__d { color: var(--signal); }
+.ship-steps p { max-width: 34ch; }
+@media (max-width: 699.98px) { .ship-steps > li { grid-column: 1 / -1; } }
+@media (min-width: 700px) and (max-width: 1023.98px) { .ship-steps > li:last-child { grid-column: 1 / -1; } }

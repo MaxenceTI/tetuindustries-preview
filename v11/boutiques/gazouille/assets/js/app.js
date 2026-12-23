@@ -574,6 +574,34 @@
     if (!mobile) doc.addEventListener('mouseout', onOut);
   }
 
+  /* ---------- pied de page : colonnes repliées sur téléphone (fermées par défaut) ----------
+     Sans JS ou sur ordinateur, tout reste ouvert : les boutons n'existent que sur téléphone. */
+  function initFold() {
+    var cols = $$('[data-fold]'); if (!cols.length || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 767px)');
+    function build(col) {
+      var h = $('h2', col), panel = h && h.nextElementSibling; if (!panel || col._fold) return;
+      var btn = doc.createElement('button'); btn.type = 'button'; btn.className = 'fold__btn';
+      btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', panel.id);
+      while (h.firstChild) btn.appendChild(h.firstChild);
+      var ico = doc.createElement('span'); ico.className = 'acc__ico'; ico.setAttribute('aria-hidden', 'true'); btn.appendChild(ico);
+      h.appendChild(btn); panel.hidden = true; col.classList.add('is-fold');
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; col.classList.toggle('is-open', open);
+      });
+      col._fold = { h: h, btn: btn, panel: panel, ico: ico };
+    }
+    function unbuild(col) {
+      var f = col._fold; if (!f) return;
+      f.btn.removeChild(f.ico); while (f.btn.firstChild) f.h.insertBefore(f.btn.firstChild, f.btn); f.h.removeChild(f.btn);
+      f.panel.hidden = false; col.classList.remove('is-fold', 'is-open'); col._fold = null;
+    }
+    function apply() { cols.forEach(function (c) { if (mq.matches) build(c); else unbuild(c); }); }
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
+  }
+
   /* ---------- lettres qui rebondissent (footer) ---------- */
   function splitBounce() {
     $$('[data-bounce]').forEach(function (el) {
@@ -596,7 +624,7 @@
 
   function boot() {
     renderCart(); bumpCount();
-    initAccordions(doc); reveal(doc); initNewsletterForms(doc); splitBounce(); initDemoForms();
+    initAccordions(doc); reveal(doc); initNewsletterForms(doc); splitBounce(); initDemoForms(); initFold();
     $$('[data-delivery]').forEach(function (el) { el.innerHTML = deliveryHTML(); });
     typo(doc.body);
     initPopup();

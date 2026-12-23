@@ -51,7 +51,7 @@
         '<span class="sticker sticker--star tastes__badge" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 2l9 19 20-8-3 21 21 6-15 15 15 15-21 6 3 21-20-8-9 19-9-19-20 8 3-21-21-6 15-15L3 40l21-6-3-21 20 8z" fill="#FFF6E9" stroke="#1B1446" stroke-width="3"/></svg><span>' + esc(f.highlight) + '</span></span></div>' +
         '<div class="tastes__info"><p class="eyebrow">Goût n°' + (GZ.flavors.indexOf(f) + 1) + ' sur 4</p><h3 class="tastes__name">' + esc(f.name) + '</h3>' +
         '<p class="tastes__tag">' + esc(f.tagline) + '</p><p class="tastes__mood">' + esc(f.mood) + '</p>' +
-        '<dl class="stats"><div><dt>Sucre</dt><dd><span data-c="' + f.sugar + '" data-s=" g">0 g</span></dd></div><div><dt>Calories</dt><dd><span data-c="' + f.kcal + '" data-s=" kcal">0 kcal</span></dd></div><div><dt>Caféine</dt><dd><span data-c="' + f.caffeine + '" data-s=" mg">0 mg</span></dd></div></dl>' +
+        '<dl class="stats"><div><dt>Sucre</dt><dd><span data-c="' + f.sugar + '" data-s=" g">0 g</span></dd></div><div><dt>Calories</dt><dd><span data-c="' + f.kcal + '" data-s=" kcal">0 kcal</span></dd></div><div><dt>Caféine</dt><dd><span data-c="' + f.caffeine + '" data-s=" mg">0 mg</span></dd></div></dl>' +
         '<p class="stats__note">Par canette de 33 cl.</p>' +
         '<div class="tastes__cta"><a class="btn" href="produit.html?p=' + f.handle + '">Découvrir ' + esc(f.short) + A.icon('arrow') + '</a>' +
         '<button type="button" class="btn btn--ghost" data-add data-handle="' + f.handle + '" data-pack="p12">Pack 12 · ' + A.moneyFixed(2790) + '</button></div></div>';

@@ -51,7 +51,7 @@
     var dd = $('#drop-date');
     if (dd) {
       var f = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'Europe/Paris' });
-      dd.textContent = f.format(target).toUpperCase().replace(/\./g, '.') + ' · 19:00 PARIS';
+      dd.textContent = f.format(target).toUpperCase().replace(/\./g, '.') + ' · 19 H, PARIS';
     }
   }
 
@@ -88,7 +88,7 @@
         simBtn.disabled = false;
         simBtn.textContent = 'REVOIR L’OUVERTURE DU DROP';
         simT.textContent = '';
-        simEtat.textContent = 'FIN DU REPLAY. LES STOCKS AFFICHÉS SONT CEUX DU MOMENT.';
+        simEtat.textContent = 'FIN DE LA REDIFFUSION. LES STOCKS AFFICHÉS SONT CEUX DU MOMENT.';
       }, 500);
     });
   }

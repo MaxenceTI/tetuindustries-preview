@@ -263,8 +263,8 @@
     var size = pick.sizes.find(function (s) { return C.stockLeft(pick.handle, s) > 0; });
     var unlocks = sub < S.freeShipping && sub + pick.price >= S.freeShipping;
     var k = pick.handle === 'bonnet-chantier'
-      ? (unlocks ? 'AJOUTE-LE, T’AS LA LIVRAISON' : (sub >= S.freeShipping ? 'LE BONNET QUI VA AVEC' : 'COMPLÈTE AVEC LE BONNET'))
-      : (unlocks ? 'AJOUTE ÇA, LIVRAISON OFFERTE' : 'ÇA MANQUE AU FIT');
+      ? (unlocks ? 'AJOUTE-LE : LIVRAISON OFFERTE' : (sub >= S.freeShipping ? 'LE BONNET QUI VA AVEC' : 'COMPLÈTE AVEC LE BONNET'))
+      : (unlocks ? 'AJOUTE ÇA, LIVRAISON OFFERTE' : 'ÇA MANQUE À LA TENUE');
     var img = pick.img ? C.imgTag(pick.img, '', { sizes: '72px' }) : '<span class="line__typo" style="width:72px" aria-hidden="true">×3</span>';
     return '<div class="upsell">' + img + '<div><p class="upsell__k">' + k + '</p><p class="line__name" style="margin-top:4px">' + C.esc(pick.name) + '</p>' +
       '<div class="upsell__row"><span class="meta">' + (pick.colors[0]) + ' · ' + (size === 'TU' ? 'TAILLE UNIQUE' : size) + '</span>' +
@@ -278,7 +278,7 @@
     if (!n) {
       bar.hidden = true; foot.hidden = true;
       body.innerHTML = '<div class="empty"><p class="wide empty__big">VIDE<span>.</span></p>' +
-        '<p class="up">Rien ici. Le drop 04, si\u00a0: 300 pièces par modèle, pas une de plus.</p>' +
+        '<p class="up">Rien ici. Le drop 04, si\u00a0: 300 pièces par modèle, pas une de plus.</p>' +
         '<a class="btn btn--signal btn--block" href="collection.html">VOIR LE DROP 04 →</a>' +
         '<ul class="empty__list">' + C.products.slice(0, 4).map(function (p) {
           return '<li><a href="produit.html?p=' + p.handle + '"><span>' + p.n + ' · ' + C.esc(p.name) + '</span><span>' + C.price(p.price) + '</span></a></li>';
@@ -294,12 +294,12 @@
       bar.innerHTML = '<p class="ship-bar__line"><span>LIVRAISON OFFERTE DÈS ' + C.price(S.freeShipping) + '</span>' + C.ascii(ratio, 10) + '</p>' +
         '<p class="ship-bar__line"><span>PLUS QUE <b class="signal-txt">' + C.price(S.freeShipping - sub) + '</b></span><span class="meta">' + Math.round(ratio * 100) + '' + NNBSP + '%</span></p>';
     } else if (!express) {
-      srText = 'Livraison offerte débloquée. Express 24 h offerte dès 250 €, plus que ' + C.price(S.expressTier - sub) + '.';
+      srText = 'Livraison offerte débloquée. Express 24 h offerte dès 250 €, plus que ' + C.price(S.expressTier - sub) + '.';
       bar.innerHTML = '<p class="ship-bar__line"><span class="ship-bar__ok">LIVRAISON OFFERTE ✓</span>' + C.ascii((sub - S.freeShipping) / (S.expressTier - S.freeShipping), 10, 'ascii--signal') + '</p>' +
-        '<p class="ship-bar__line"><span>EXPRESS 24 H OFFERTE DÈS ' + C.price(S.expressTier) + '</span><span>PLUS QUE <b class="signal-txt">' + C.price(S.expressTier - sub) + '</b></span></p>';
+        '<p class="ship-bar__line"><span>EXPRESS 24 H OFFERTE DÈS ' + C.price(S.expressTier) + '</span><span>PLUS QUE <b class="signal-txt">' + C.price(S.expressTier - sub) + '</b></span></p>';
     } else {
-      srText = 'Livraison express 24 h offerte.';
-      bar.innerHTML = '<p class="ship-bar__line"><span class="ship-bar__ok">EXPRESS 24 H OFFERTE ✓</span>' + C.ascii(1, 10, 'ascii--signal') + '</p><p class="meta">T’AS TOUT DÉBLOQUÉ. RESPECT.</p>';
+      srText = 'Livraison express 24 h offerte.';
+      bar.innerHTML = '<p class="ship-bar__line"><span class="ship-bar__ok">EXPRESS 24 H OFFERTE ✓</span>' + C.ascii(1, 10, 'ascii--signal') + '</p><p class="meta">TOUT EST DÉBLOQUÉ, MÊME L’EXPRESS.</p>';
     }
     bar.insertAdjacentHTML('beforeend', '<span class="sr-only">' + srText + '</span>');
     body.innerHTML = '<ul>' + Cart.items.map(lineHTML).join('') + '</ul>' + upsellHTML(sub);
@@ -309,9 +309,9 @@
       '<p class="sum"><span>Sous-total</span><span class="tnum">' + C.price(sub) + '</span></p>' +
       '<p class="sum"><span>Livraison</span><span>' + (express ? 'EXPRESS OFFERTE' : free ? 'OFFERTE' : C.price(S.shipping)) + '</span></p>' +
       '<p class="sum sum--total"><span>Total, TVA incluse</span><span class="tnum">' + C.price(sub + (free ? 0 : S.shipping)) + '</span></p>' +
-      '<p class="cutoff">' + (sh.sameDay ? 'COMMANDE AVANT <b>14:00</b> → EXPÉDIÉ AUJOURD’HUI' : 'EXPÉDIÉ ' + sh.shipLabel + ' → CHEZ TOI ' + sh.deliveryFull) + '</p>' +
+      '<p class="cutoff">' + (sh.sameDay ? 'COMMANDE AVANT <b>14 H</b> → EXPÉDIÉ AUJOURD’HUI' : 'EXPÉDIÉ ' + sh.shipLabel + ' → CHEZ TOI ' + sh.deliveryFull) + '</p>' +
       '<button type="button" class="btn btn--signal btn--block" data-checkout>COMMANDER · ' + C.price(sub + (free ? 0 : S.shipping)) + '</button>' +
-      '<p class="demo-note">Paiement sécurisé' + NNBSP + ': carte bancaire ou paiement mobile. Échange de taille gratuit sous 14 jours.</p>';
+      '<p class="demo-note">Paiement sécurisé' + NNBSP + ': carte bancaire ou paiement mobile. Échange de taille gratuit sous 14 jours.</p>';
   }
   C.openCart = function (returnTo) {
     renderDrawer();
@@ -585,7 +585,7 @@
           input.focus(); return;
         }
         input.removeAttribute('aria-invalid');
-        msg.textContent = allowPhone ? 'T' + AP + 'ES SUR LA LISTE. LE LIEN DU DROP 05 ARRIVE 1 H AVANT.' : 'C' + AP + 'EST NOTÉ. UN E-MAIL PAR DROP, PAS UN DE PLUS.';
+        msg.textContent = allowPhone ? 'TU ES SUR LA LISTE. LE LIEN DU DROP 05 ARRIVE 1 H AVANT.' : 'C' + AP + 'EST NOTÉ. UN E-MAIL PAR DROP, PAS UN DE PLUS.';
         input.value = ''; input.blur();
         try { localStorage.setItem(S.nlKey, JSON.stringify({ t: Date.now(), s: 'inscrit' })); } catch (e2) {}
       });
@@ -611,6 +611,35 @@
   }
   C.typewriter = typewriter;
 
+  /* ---------- Pied de page : BOUTIQUE et AIDE repliées sur téléphone, fermées par défaut ----------
+     Sans JS ou au-dessus de 700 px, les listes restent ouvertes : le bouton n'existe que sur téléphone. */
+  function initFold() {
+    var cols = $$('[data-fold]'); if (!cols.length || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 699.98px)');
+    function build(col) {
+      var h = $('h2', col), panel = h && h.nextElementSibling; if (!panel || col._fold) return;
+      var btn = doc.createElement('button'); btn.type = 'button'; btn.className = 'fold__btn';
+      btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', panel.id);
+      while (h.firstChild) btn.appendChild(h.firstChild);
+      var ico = doc.createElement('span'); ico.className = 'fold__ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = '[+]'; btn.appendChild(ico);
+      h.appendChild(btn); panel.hidden = true; col.classList.add('is-fold');
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; col.classList.toggle('is-open', open);
+        ico.textContent = open ? '[−]' : '[+]';
+      });
+      col._fold = { h: h, btn: btn, panel: panel, ico: ico };
+    }
+    function unbuild(col) {
+      var f = col._fold; if (!f) return;
+      f.btn.removeChild(f.ico); while (f.btn.firstChild) f.h.insertBefore(f.btn.firstChild, f.btn); f.h.removeChild(f.btn);
+      f.panel.hidden = false; col.classList.remove('is-fold', 'is-open'); col._fold = null;
+    }
+    function apply() { cols.forEach(function (c) { if (mq.matches) build(c); else unbuild(c); }); }
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
+  }
+
   /* ---------- Init ---------- */
   Cart.load();
   renderCount();
@@ -620,5 +649,6 @@
   initPopup();
   initSignupForms();
   initDemoForms();
+  initFold();
   window.addEventListener('storage', function (e) { if (e.key === S.storageKey) { Cart.load(); doc.dispatchEvent(new CustomEvent('cart:change')); } });
 })();

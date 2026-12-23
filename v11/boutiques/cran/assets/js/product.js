@@ -51,13 +51,13 @@
         dim(150, 300, 150, 380, ref[3] + ' CM', 138, 345, 'end') + dim(200, 420, 400, 420, 'TOUR ' + ref[1] + ' CM', 300, 450);
     } else {
       shape = '<path d="M260 60 L340 60 L340 330 L420 400 C440 420 420 460 390 460 L290 460 C265 460 260 440 260 420 Z" ' + L + '/><line x1="260" y1="100" x2="340" y2="100" ' + L + '/>';
-      dims = dim(220, 60, 220, 330, '22 CM', 208, 200, 'end') + '<text x="208" y="220" ' + T + ' text-anchor="end" fill="#8E8E88">TIGE</text>' +
+      dims = dim(220, 60, 220, 330, '22 CM', 208, 200, 'end') + '<text x="208" y="220" ' + T + ' text-anchor="end" fill="#8E8E88">TIGE</text>' +
         dim(260, 500, 440, 500, 'PIED ' + g.rows[0][2] + ' CM', 350, 530);
     }
     return '<svg viewBox="0 0 720 600" role="img" aria-label="' + C.esc(p.gallery.find(function (x) { return x.svg; }).alt) + '">' +
       '<defs><pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(242,242,238,.07)" stroke-width="1"/></pattern></defs>' +
       '<rect width="720" height="600" fill="url(#gr)"/><g transform="translate(40 0)">' + shape + dims + '</g>' +
-      '<text x="16" y="588" ' + T + ' fill="#8E8E88">FICHE DE MESURES · TAILLE ' + ref[0] + ' · CM · ±1 CM</text></svg>';
+      '<text x="16" y="588" ' + T + ' fill="#8E8E88">FICHE DE MESURES · TAILLE ' + ref[0] + ' · CM · ±1 CM</text></svg>';
   }
 
   /* ---------- Galerie ---------- */
@@ -65,7 +65,7 @@
   var gal = p.gallery.map(function (g, i) {
     var n = '<span class="gal-item__n">' + C.pad(i + 1) + '/' + C.pad(total) + '</span>';
     if (g.svg) return '<figure class="gal-item gal-item--wide measure">' + n + measureSVG(g.svg) + '</figure>';
-    if (g.type === 'typo') return '<figure class="gal-item gal-item--typo gal-item--wide" role="img" aria-label="' + C.esc(g.alt) + '">' + n + '<span class="meta">LOT DE 3 PAIRES · 39-42 / 43-46</span><span class="typo-art">CHAUS&shy;SETTES<br><em>×3</em></span><span class="meta">COTON PEIGNÉ 80\u00a0% · CÔTES HAUTES 22 CM · BARCELOS (PT)</span></figure>';
+    if (g.type === 'typo') return '<figure class="gal-item gal-item--typo gal-item--wide" role="img" aria-label="' + C.esc(g.alt) + '">' + n + '<span class="meta">LOT DE 3 PAIRES · 39-42 / 43-46</span><span class="typo-art">CHAUS&shy;SETTES<br><em>×3</em></span><span class="meta">COTON PEIGNÉ 80\u00a0% · CÔTES HAUTES 22 CM · BARCELOS (PT)</span></figure>';
     return '<figure class="gal-item">' + n + C.imgTag(g.img, g.alt, { pos: g.pos, zoom: g.zoom, eager: i === 0, sizes: '(min-width:1024px) 31vw, 100vw' }) + '</figure>';
   }).join('');
 
@@ -99,9 +99,9 @@
     '<button type="button" class="btn btn--signal" id="atc">AJOUTER · ' + C.price(p.price) + '</button></div>' +
     '<p class="meta" style="margin-top:10px">CARTE BANCAIRE · PAIEMENT MOBILE · SÉCURISÉ</p></div>' +
     '<div class="ship">' +
-    '<p class="ship__row"><span class="ico" aria-hidden="true">→</span><span>' + (sh.sameDay ? 'COMMANDE AVANT 14:00 → EXPÉDIÉ AUJOURD’HUI' : 'EXPÉDIÉ ' + sh.shipLabel + ' (' + sh.shipFull + ')') + '<br><b class="strong">CHEZ TOI ' + sh.deliveryFull + '</b> <span class="meta">· ENVOI SUIVI 48 H</span></span></p>' +
+    '<p class="ship__row"><span class="ico" aria-hidden="true">→</span><span>' + (sh.sameDay ? 'COMMANDE AVANT 14 H → EXPÉDIÉ AUJOURD’HUI' : 'EXPÉDIÉ ' + sh.shipLabel + ' (' + sh.shipFull + ')') + '<br><b class="strong">CHEZ TOI ' + sh.deliveryFull + '</b> <span class="meta">· ENVOI SUIVI 48 H</span></span></p>' +
     '<p class="ship__row"><span class="ico" aria-hidden="true">€</span><span>LIVRAISON ' + C.price(S.shipping) + ' · <b class="strong">OFFERTE DÈS ' + C.price(S.freeShipping) + '</b></span></p>' +
-    '<p class="ship__row"><span class="ico" aria-hidden="true">↺</span><span><a href="#acc-livraison" data-open-acc="livraison">RETOURS 14 J, ÉCHANGE DE TAILLE GRATUIT</a></span></p>' +
+    '<p class="ship__row"><span class="ico" aria-hidden="true">↺</span><span><a href="#acc-livraison" data-open-acc="livraison">RETOURS 14 J, ÉCHANGE DE TAILLE GRATUIT</a></span></p>' +
     '</div>' +
     '<div class="acc" id="acc">' +
     acc('details', 'DÉTAILS', p.acc.details) +
@@ -112,8 +112,8 @@
     '<div class="buy-col__fill" aria-hidden="true"><span class="meta">' + p.ref + ' · LOT 04</span><span class="wide">300<br>PIÈCES</span><span class="buy-col__stamp">FABRIQUÉ AU PORTUGAL · PAS DE RÉASSORT</span></div></div>';
 
   function RETOURS_HTML() {
-    return '<p>Expédition depuis Montreuil sous 24 h ouvrées (commande avant 14:00, du lundi au vendredi). Envoi suivi 48 h' + C.NNBSP + ': ' + C.price(S.shipping) + ', offerte dès ' + C.price(S.freeShipping) + '. Express 24 h offerte dès ' + C.price(S.expressTier) + '.</p>' +
-      '<p>Retours sous 14 jours, pièce non portée, étiquette en place. <strong>Échange de taille gratuit</strong>' + C.NNBSP + ': on t’envoie l’étiquette retour par e-mail, tu déposes en point relais. Remboursement sous 5 jours ouvrés après réception.</p>';
+    return '<p>Expédition depuis Montreuil sous 24 h ouvrées (commande avant 14 h, du lundi au vendredi). Envoi suivi 48 h' + C.NNBSP + ': ' + C.price(S.shipping) + ', offerte dès ' + C.price(S.freeShipping) + '. Express 24 h offerte dès ' + C.price(S.expressTier) + '.</p>' +
+      '<p>Retours sous 14 jours, pièce non portée, étiquette en place. <strong>Échange de taille gratuit</strong>' + C.NNBSP + ': on t’envoie l’étiquette retour par e-mail, tu déposes en point relais. Remboursement sous 5 jours ouvrés après réception.</p>';
   }
   function acc(id, title, body) {
     return '<div class="acc__item"><h2 class="mono" style="font:inherit;text-transform:none;letter-spacing:0;line-height:inherit;font-stretch:100%"><button type="button" class="acc__btn" id="acc-' + id + '" aria-expanded="false" aria-controls="accp-' + id + '"><span>' + title + '</span><span aria-hidden="true">[+]</span></button></h2>' +
@@ -134,7 +134,7 @@
   function ticketHTML(r) {
     var rp = C.byHandle(r.p);
     return '<article class="ticket span-4 d-4"><p class="ticket__head"><span>TICKET ' + r.t + '</span><span>' + r.d + ' · ' + r.h + '</span></p>' +
-      '<p class="ticket__txt">' + C.esc(r.txt) + '</p><p class="ticket__foot"><span>' + r.who + '<br><span class="meta">' + C.esc(rp.name) + ' · ' + r.v + '</span></span><span class="fit">FIT' + C.NNBSP + ': ' + r.fit + '</span></p></article>';
+      '<p class="ticket__txt">' + C.esc(r.txt) + '</p><p class="ticket__foot"><span>' + r.who + '<br><span class="meta">' + C.esc(rp.name) + ' · ' + r.v + '</span></span><span class="fit">TAILLE' + C.NNBSP + ': ' + r.fit + '</span></p></article>';
   }
 
   /* ---------- Stock par taille ---------- */
@@ -245,10 +245,10 @@
   }
   if (guide) {
     var g = C.sizeGuides[p.kind];
-    $('#guide-body').innerHTML = '<p class="up">' + C.esc(p.name) + ', mesures à plat, en cm (±1 cm).</p>' +
+    $('#guide-body').innerHTML = '<p class="up">' + C.esc(p.name) + ', mesures à plat, en cm (±1 cm).</p>' +
       '<div class="table-scroll"><table class="size-table"><thead><tr>' + g.cols.map(function (c) { return '<th scope="col">' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
       g.rows.map(function (r) { return '<tr data-s="' + r[0] + '">' + r.map(function (v, i) { return i ? '<td class="tnum">' + v + '</td>' : '<th scope="row" style="color:inherit;font-weight:600;font-size:13px">' + v + '</th>'; }).join('') + '</tr>'; }).join('') +
-      '</tbody></table></div><p class="meta">' + C.esc(p.model) + '. ' + (p.fit === 'ample' ? 'Coupe ample\u00a0: taille normalement pour le tombé voulu, une en dessous pour un fit classique.' : 'Coupe normale\u00a0: prends ta taille habituelle.') + '</p>';
+      '</tbody></table></div><p class="meta">' + C.esc(p.model) + '. ' + (p.fit === 'ample' ? 'Coupe ample\u00a0: taille normalement pour le tombé voulu, une en dessous pour un tombé classique.' : 'Coupe normale\u00a0: prends ta taille habituelle.') + '</p>';
     highlightGuide();
     root.addEventListener('click', function (e) { var b = e.target.closest('[data-guide]'); if (b) C.openOverlay(guide, { returnTo: b, focus: '.close-x' }); });
   }
