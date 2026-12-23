@@ -6,14 +6,14 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réserver un appel de 30 minutes · TETU Industries</title>
-<meta name="description" content="Un appel de 30 minutes avec Maxence Tetu, la personne qui fera le travail. Gratuit, sans engagement, de 8 h à 13 h en semaine et de 10 h à 12 h le samedi.">
+<meta name="description" content="Un appel de 30 minutes en visio ou au téléphone avec Maxence Tetu, la personne qui fera le travail. Gratuit, sans engagement, de 8 h à 13 h en semaine et de 10 h à 12 h le samedi.">
 <!-- partage -->
 <link rel="canonical" href="https://maxenceti.github.io/tetuindustries-preview/v11/rendez-vous.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TETU Industries">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Réserver un appel de 30 minutes · TETU Industries">
-<meta property="og:description" content="Un appel de 30 minutes avec Maxence Tetu, la personne qui fera le travail. Gratuit, sans engagement, de 8 h à 13 h en semaine et de 10 h à 12 h le samedi.">
+<meta property="og:description" content="Un appel de 30 minutes en visio ou au téléphone avec Maxence Tetu, la personne qui fera le travail. Gratuit, sans engagement, de 8 h à 13 h en semaine et de 10 h à 12 h le samedi.">
 <meta property="og:url" content="https://maxenceti.github.io/tetuindustries-preview/v11/rendez-vous.html">
 <meta property="og:image" content="https://maxenceti.github.io/tetuindustries-preview/v11/assets/partage/tetu-industries.jpg">
 <meta property="og:image:width" content="1200">
@@ -252,7 +252,6 @@ em { font-style: italic; }
 .btn-ico { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-right: -0.6rem; border-radius: 50%; background: var(--verm); color: var(--on-verm); transition: transform .45s var(--ease-out); }
 @media (hover: hover) and (pointer: fine){.btn:hover .btn-ico { transform: rotate(-45deg) scale(1.08); }}
 .btn-sm { min-height: 44px; padding: 0.6rem 1.1rem; font-size: var(--fs-2); }
-.btn-lg { min-height: 64px; padding: 1rem 1.7rem; font-size: var(--fs-3); }
 .hd { position: fixed; inset: 0px 0px auto; z-index: 80; padding: 14px var(--gut) 0; transition: transform .5s var(--ease-out); --read-c: var(--ink); }
 .hd-in { display: flex; align-items: center; gap: 1.4rem; max-width: var(--maxw); margin: 0px auto; padding: 10px 0px; border-radius: 999px; border: 1px solid transparent; transition: background .4s,border-color .4s,box-shadow .4s,padding .4s var(--ease-out); }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--f-display); font-weight: 600; font-size: var(--fs-2); letter-spacing: -0.02em; text-decoration: none; margin-right: auto; }
@@ -270,7 +269,6 @@ em { font-style: italic; }
 .rdv-grid { display: grid; grid-template-columns: minmax(0px, 1.15fr) minmax(0px, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
 .rdv-card .h2 { font-size: var(--fs-5); }
 .rdv-card p { margin-top: 0.9rem; max-width: 30em; }
-.rdv-card .btn { margin-top: var(--sp-3); }
 .rdv-list { display: grid; gap: 0.9rem; }
 .rdv-item { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding: 1.1rem 1.2rem; border-radius: var(--r-m); background: var(--paper-2); border: 1.5px solid var(--line); transition: border-color .3s,transform .4s var(--ease-out),background .3s; }
 @media (hover: hover) and (pointer: fine){.rdv-item:hover { border-color: var(--ink); transform: translateX(6px); background: var(--paper); }}
@@ -287,7 +285,6 @@ em { font-style: italic; }
 @media (min-width: 900px) and (max-width: 1180px){.hd-cta { margin-left: auto; margin-right: 12px; }}
 @media (max-width: 899px){.hd-in { position: relative; padding-inline: 8px; }}
 .lead, .sec-lead, .prose p, .fine, .demo-copy p, .note p { text-wrap: pretty; }
-@media (max-width: 520px){.rdv-card .btn { width: 100%; justify-content: space-between; padding-inline: 1.2rem; }}
 .rdv-objet { margin: var(--sp-3) 0 0; padding: 0px; border: 0px; min-width: 0px; }
 .rdv-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .rdv-pill { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.45rem 0.95rem 0.45rem 0.75rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper-2); color: var(--ink); font-size: var(--fs-2); font-weight: 500; line-height: 1.25; cursor: pointer; transition: background 0.25s, color 0.25s; }
@@ -372,10 +369,6 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 :root { --ouvre-x: 4%; --ouvre-r: 28px; }
 @media (max-width: 899px){:root { --ouvre-x: 2.5%; --ouvre-r: 18px; }}
 @media (max-width: 359px){.hd2 .brand-nom { max-width: 6.5em; white-space: normal; line-height: 1.1; }.btn { padding-inline: 1rem; }.btn-txt { height: auto; line-height: 1.25; text-align: center; text-wrap: balance; }.btn-txt > span { text-shadow: none; transform: none !important; }}
-.rdv-reco { display: grid; gap: 0.55rem; }
-.rdv-reco input { width: 100%; min-height: 44px; padding: 0.55rem 0.85rem; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: max(16px,var(--fs-2)); }
-.rdv-reco input::placeholder { color: var(--ink-3); }
-.rdv-reco input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 :root { --papier: #FCFAF6; --sable: #F3EDE3; --sable-fonce: #EAE1D3; --sable-2: var(--sable-fonce); --paper: var(--papier); --paper-2: var(--sable); --paper-3: var(--sable-fonce); --fondu: clamp(80px,4rem + 6vw,180px); --ink: #17140F; --ink-2: #4A443C; --ink-3: #6B645A; --sable-gris: var(--ink-2); --sable-gris-2: var(--ink-3); --line: rgba(74,52,28,.15); --edge: rgba(74,52,28,.20); --sable-trait: rgba(74,52,28,.14); --verm: #B8402B; --verm-fonce: #9C3422; --verm-ink: #A93A26; --verm-light: #B8402B; --on-verm: #FFFFFF; --f-mono: "DM Sans","DM Sans Fb",ui-sans-serif,sans-serif; --r-s: 6px; --r-m: 12px; --r-l: 20px; --r-2: var(--r-m); --r-btn: 999px; --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 64px; --sec-y: clamp(72px,3.5rem + 5vw,144px); --sp-4: clamp(32px,1.5rem + 2vw,48px); --sp-5: var(--sec-y); }
 body { background: var(--papier); color: var(--ink); }
 ::selection { background: rgba(184, 64, 43, 0.18); color: inherit; }
@@ -393,6 +386,12 @@ body { background: var(--papier); color: var(--ink); }
 :root .hd-fait span { font-weight: 600; letter-spacing: 0.01em; text-transform: none; }
 :root .skip { border-radius: var(--r-s); }
 :root .rdv-card { box-shadow: rgba(74, 52, 28, 0.38) 0px 34px 60px -46px; }
+.op-lots-b:not(:disabled):hover { background: var(--paper-3); }
+.rdv-format { margin: var(--sp-3) 0 0; }
+.rdv-format-d { margin: 0px; max-width: 36em; font-size: var(--fs-2); line-height: 1.5; color: var(--ink-2); }
+.rdv-tel { display: grid; gap: 0.45rem; max-width: 22rem; }
+.rdv-tel[hidden] { display: none; }
+.rdv-agenda[hidden] { display: none; }
 /* fin critique rendez-vous */
 </style>
 <link rel="preload" href="styles.css" as="style">
@@ -491,42 +490,63 @@ body { background: var(--papier); color: var(--ink); }
 
 <section class="sec" style="padding-top:0" aria-labelledby="rdv-book" data-hd-nom="Le créneau">
   <div class="wrap rdv-grid">
-    <div class="rdv-card" data-hero-in data-rdv data-cal-url="">
-      <h2 class="h2" id="rdv-book">Choisissez un créneau.</h2>
-      <p data-rdv-intro>Proposez le jour et l’heure qui vous arrangent, je confirme par e-&#8288;mail sous 24&nbsp;h ouvrées. Les appels ont lieu du lundi au samedi&nbsp;: de 8&nbsp;h à 13&nbsp;h en semaine, de 10&nbsp;h à 12&nbsp;h le samedi. Gratuit et sans engagement.</p>
+    <div class="rdv-card" data-hero-in data-rdv data-cal-url="" data-cal-audit="">
+      <h2 class="h2" id="rdv-book">Réservez votre appel.</h2>
+      <p data-rdv-intro>Trente minutes, gratuites et sans engagement. Les appels ont lieu du lundi au samedi&nbsp;: de 8&nbsp;h à 13&nbsp;h en semaine, de 10&nbsp;h à 12&nbsp;h le samedi. Je confirme par e-&#8288;mail sous 24&nbsp;h ouvrées.</p>
       <div data-rdv-form>
       <div class="rdv-objet cren" role="radiogroup" aria-labelledby="slot-objet-h">
-        <p class="cren-h" id="slot-objet-h">1. Objet de l’appel</p>
+        <p class="cren-h" id="slot-objet-h">1. La raison de l’appel</p>
         <div class="rdv-pills">
-          <label class="rdv-pill"><input type="radio" name="objet" value="Création de boutique">Création de boutique</label>
+          <label class="rdv-pill"><input type="radio" name="objet" value="Nouvelle boutique">Nouvelle boutique</label>
           <label class="rdv-pill"><input type="radio" name="objet" value="Refonte ou migration">Refonte ou migration</label>
           <label class="rdv-pill"><input type="radio" name="objet" value="Audit de boutique">Audit de boutique</label>
           <label class="rdv-pill"><input type="radio" name="objet" value="Accompagnement">Accompagnement</label>
+          <label class="rdv-pill"><input type="radio" name="objet" value="Autre chose">Autre chose</label>
+        </div>
+      </div>
+      <div class="rdv-format cren" role="radiogroup" aria-labelledby="slot-format-h">
+        <p class="cren-h" id="slot-format-h">2. Au téléphone ou en visio</p>
+        <div class="rdv-pills">
+          <label class="rdv-pill"><input type="radio" name="format" value="Visio">En visio</label>
+          <label class="rdv-pill"><input type="radio" name="format" value="Téléphone">Au téléphone</label>
+        </div>
+        <p class="rdv-format-d" data-rdv-format-d>En visio, je partage mon écran, vous n’avez pas besoin de caméra. Au téléphone, je vous appelle à l’heure choisie.</p>
+        <div class="rdv-tel" data-rdv-tel hidden>
+          <label class="rdv-tel-l" for="rdv-tel">Votre numéro <span>pour que je vous appelle</span></label>
+          <input type="tel" id="rdv-tel" name="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
         </div>
       </div>
       <div class="cren" data-slot hidden>
-        <p class="cren-h" id="slot-day-h">2. Le jour</p>
+        <p class="cren-h" id="slot-day-h">3. Le jour qui vous arrange</p>
         <div class="cren-days" data-slot-days role="radiogroup" aria-labelledby="slot-day-h"></div>
-        <p class="cren-h" id="slot-time-h">3. L’heure <span>heure de Paris</span></p>
+        <p class="cren-h" id="slot-time-h">4. L’heure <span>heure de Paris</span></p>
         <div class="cren-times" data-slot-times role="radiogroup" aria-labelledby="slot-time-h"></div>
+        <p class="rdv-prop">C’est une proposition&nbsp;: je confirme ce moment, ou je vous en propose un autre, sous 24&nbsp;h ouvrées.</p>
+      </div>
+      <div class="rdv-agenda cren" data-rdv-agenda hidden>
+        <p class="cren-h">3. Le créneau</p>
+        <button type="button" class="btn btn-line" data-rdv-agenda-btn><span class="btn-txt"><span>Voir les créneaux libres</span></span></button>
+        <div class="rdv-cal" data-rdv-cal hidden></div>
       </div>
       <div class="rdv-reco cren" data-rdv-reco hidden>
-        <label class="cren-h" for="rdv-reco">4. Qui vous a recommandé&nbsp;? <span>facultatif</span></label>
+        <label class="cren-h" for="rdv-reco">Qui vous a recommandé&nbsp;? <span>facultatif</span></label>
         <input type="text" id="rdv-reco" name="reco" maxlength="80" autocomplete="off" placeholder="Un nom, ou laissez vide">
       </div>
       <p class="rdv-status" id="cal-status" aria-live="polite"></p>
-      <a class="btn btn-verm btn-lg" id="cal-link" href="mailto:contact@tetuindustries.com?subject=Rendez-vous%2030%20minutes" data-cursor="Écrire"><span class="btn-txt"><span data-rdv-btn>Demander un créneau</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sr-only"> par e-mail à contact@tetuindustries.com</span></a>
-      <p class="rdv-note">Le bouton ouvre votre messagerie, avec l’objet et le créneau déjà écrits. Ajoutez deux lignes sur ce que vous vendez, puis envoyez.</p>
-      <p class="rdv-copy" data-rdv-copy hidden><button type="button" data-rdv-copy-btn>Copier le message</button><span data-rdv-copy-txt role="status">Rien ne s’ouvre&nbsp;? Copiez le message, puis collez-le dans un e-mail à <a href="mailto:contact@tetuindustries.com?subject=Rendez-vous%2030%20minutes">contact@tetuindustries.com</a>.</span></p>
+      <div data-rdv-mail>
+      <a class="btn btn-verm btn-lg" id="cal-link" href="mailto:contact@tetuindustries.com?subject=Rendez-vous%2030%20minutes" data-cursor="Écrire"><span class="btn-txt"><span data-rdv-btn>Demander un créneau</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <p class="rdv-note">Le bouton ouvre votre messagerie, avec la raison, le format et le moment déjà écrits. Ajoutez deux lignes sur ce que vous vendez, puis envoyez.</p>
+      <p class="rdv-copy" data-rdv-copy hidden><button type="button" data-rdv-copy-btn>Copier le message</button><span data-rdv-copy-txt role="status">Rien ne s’ouvre&nbsp;? Copiez le message, puis collez-le dans un e-&#8288;mail à <a href="mailto:contact@tetuindustries.com?subject=Rendez-vous%2030%20minutes">contact@tetuindustries.com</a>.</span></p>
       <p data-rdv-direct>Ou directement&nbsp;: <a href="mailto:contact@tetuindustries.com?subject=Rendez-vous%2030%20minutes">contact@tetuindustries.com</a></p>
       </div>
-      <div class="rdv-cal" data-rdv-cal hidden></div>
+      </div>
     </div>
     <div>
       <h2 class="sr-only">Comment se passe l’appel</h2>
       <ul class="rdv-list" data-hero-in>
         <li class="rdv-item"><span class="ic" aria-hidden="true">30</span><div><h3>Trente minutes</h3><p>Le temps de comprendre votre projet et de vous dire comment je m’y prendrais.</p></div></li>
         <li class="rdv-item"><span class="ic" aria-hidden="true">L-S</span><div><h3>Le matin, du lundi au samedi</h3><p>De 8&nbsp;h à 13&nbsp;h en semaine, de 10&nbsp;h à 12&nbsp;h le samedi.</p></div></li>
+        <li class="rdv-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3.5" y="5" width="17" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><h3>En visio ou au téléphone</h3><p>En visio, je partage mon écran et on regarde votre boutique ensemble&nbsp;: vous n’avez pas besoin de caméra. Au téléphone, je vous appelle.</p></div></li>
         <li class="rdv-item"><span class="ic" aria-hidden="true">1</span><div><h3>Avec moi</h3><p>Maxence. Celui qui dessine et code votre boutique. Pas d’intermédiaire.</p></div></li>
         <li class="rdv-item"><span class="ic" aria-hidden="true">€</span><div><h3>Ensuite, un devis</h3><p>Si cela vous convient, je vous envoie un devis à prix fixe après l’appel. Pour un audit, le prix est déjà fixé&nbsp;: 390&nbsp;€, réglés à la commande, et déduits si vous signez une refonte dans les 30&nbsp;jours.</p></div></li>
         <li class="rdv-item rdv-arret"><span class="ic" aria-hidden="true">↺</span><div><h3>Et vous pouvez vous arrêter</h3><p>Après la présentation des maquettes, si vous ne souhaitez pas continuer, vous gardez les maquettes et le solde n’est pas réclamé. Le premier versement reste acquis&nbsp;: il couvre le cadrage et le design déjà réalisés. C’est écrit à l’<a href="cgv.html#garantie">article 10 des CGV</a>.</p></div></li>

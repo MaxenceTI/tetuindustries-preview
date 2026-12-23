@@ -21,7 +21,7 @@
      le message et le lien de réservation. Il disparaît à la fermeture de l'onglet,
      ou avec « Effacer ». Le dernier fait (estimation ou diagnostic) remplace l'autre.
      Forme : { de: 'est' | 'diag' | 'compo' | 'pf', objet: code de TI.objets, ou '' si rien n'est à cocher, titre, lignes: [...] }. */
-  TI.objets = { creation: 'Création de boutique', refonte: 'Refonte ou migration', audit: 'Audit de boutique', accompagnement: 'Accompagnement' };
+  TI.objets = { creation: 'Nouvelle boutique', refonte: 'Refonte ou migration', audit: 'Audit de boutique', accompagnement: 'Accompagnement', autre: 'Autre chose' };
   TI.resume = {
     lire: function () {
       try {
@@ -688,7 +688,7 @@
             : 'Une refonte\u00a0: votre boutique actuelle reste en ligne pendant le travail, et bascule le jour de la mise en ligne.';
         } else {
           offre = 'Audit de boutique, puis refonte'; base = PRIX.sig; baseHaut = PRIX.sigp; delai = 'l’audit (rapport et 30 min de restitution), puis 3 à 4 semaines';
-          pourquoi = 'On commence par 390 €, un rapport écrit et 30 minutes ensemble. Les 390 € sont déduits si vous signez dans les 30 jours.';
+          pourquoi = 'On commence par 390 €, un rapport écrit et 30 minutes ensemble. Les 390\u00a0€ sont déduits si vous signez une refonte dans les 30\u00a0jours.';
         }
         lignes.push(ligne(offre === 'Signature' ? 'Signature' : offre === 'Signature+' ? 'Signature+' : 'Refonte, selon ce que dit l’audit',
           etat === 'doute' ? euros(base) + ' à ' + euros(baseHaut) : base, null));
@@ -698,7 +698,7 @@
         if (taille === 'moyen') {
           notes.push('Les 20\u00a0premières fiches produits sont comprises. Au-delà, chaque lot de dix fiches coûte 130\u00a0€, chiffré au devis selon votre nombre exact de produits.');
         } else if (taille === 'grand') {
-          notes.push('Les 20\u00a0premières fiches produits sont comprises. Au-delà de 100\u00a0produits, l’import se fait par fichier plutôt qu’à la main\u00a0: on le chiffre pendant l’appel.');
+          notes.push('Les 20\u00a0premières fiches produits sont comprises. Au-delà, chaque lot de dix fiches coûte 130\u00a0€, chiffré au devis selon votre nombre exact de produits.');
         }
 
         /* Les options utiles, proposées sans être cochées */
@@ -745,13 +745,13 @@
               + (optTotal ? '<p class="est-sous"><span>Options choisies</span><span>' + euros(optTotal) + '</span></p>' : '')
             : '<p class="est-opt-h">Aucune option à prévoir\u00a0: vous avez déjà tout ce qu’il faut.</p>')
           + '<p class="est-tot"><b>Estimation</b><span class="est-prix">' + prix + '</span></p>'
-          + '<p class="est-delai">Compter ' + delai + ', à partir du devis signé et de la réception de vos contenus. Paiement en deux fois&nbsp;: moitié à la commande, moitié à la mise en ligne.</p>'
+          + '<p class="est-delai">Compter ' + delai + ', à partir du devis signé et de la réception de vos contenus. ' + (etat === 'doute' ? 'L’audit se règle à la commande&nbsp;; la refonte, en deux fois&nbsp;: moitié à la commande, moitié à la mise en ligne.' : 'Paiement en deux fois&nbsp;: moitié à la commande, moitié à la mise en ligne.') + '</p>'
           + (notes.length ? '<p class="est-fine">' + notes.join(' ') + '</p>' : '')
           + '<div class="est-voir"><p>À regarder avant l’appel</p><ul>'
           + voir.map(function (c) { return '<li><a href="portfolio.html#' + c[0] + '">' + c[1] + ' <span aria-hidden="true">→</span></a></li>'; }).join('')
           + '</ul></div>'
           + '<p class="est-go"><a class="btn btn-verm btn-lg" href="' + hrefRdv + '"><span class="btn-txt"><span>Parler de mon estimation</span></span></a></p>'
-          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur\u00a0: rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est détaillée sur la <a href="offre.html#ajouts">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
+          + '<p class="est-fine">Estimation indicative, calculée dans votre navigateur\u00a0: rien n’est envoyé. Seul le devis écrit après l’appel engage les deux parties. Prix nets en euros, TVA non applicable, art. 293 B du CGI. Chaque option est détaillée sur la <a href="offre.html#options">page Offre</a>.</p>';        if (w.history && w.history.replaceState) {
           var q = etatQuery(); w.history.replaceState(null, "", (q ? "?" + q : w.location.pathname) + w.location.hash);
         }
         enCours = { prix: prix.replace(/ /g, ' '), href: hrefRdv };

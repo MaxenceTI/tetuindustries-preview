@@ -1,34 +1,30 @@
-/* Rendez-vous (v12, 12/12) : le visiteur choisit l'objet, un jour et une heure parmi les plages d'appel.
-   L'estimation ou le diagnostic faits avant suivent : objet présélectionné, résumé dans le message (TI.resume, v12.js).
-   Le bouton ouvre sa messagerie avec la demande déjà rédigée ; le créneau est confirmé par e-mail.
-   Réservation directe : renseigner data-cal-url sur .rdv-card (adresse https://cal.com/...) et l'agenda
-   s'affiche à la place du choix de créneau. Sans JS, le bouton reste un lien e-mail simple. */
+/* Rendez-vous (v12, 12/12 ; mission A3, 23/12) : le visiteur choisit la raison de l'appel, le format (téléphone ou
+   visio), puis propose un jour et une heure parmi les plages d'appel. L'estimation, le diagnostic ou la sélection
+   d'options faits avant suivent : raison présélectionnée, résumé dans le message (TI.resume, v12.js).
+   Le bouton ouvre sa messagerie avec la demande déjà rédigée ; le créneau est confirmé par e-mail sous 24 h ouvrées.
+   Agenda en ligne : renseigner data-cal-url sur .rdv-card (adresse https://cal.com/...), et data-cal-audit pour
+   un type d'appel propre à l'audit si besoin. Une fois la raison et le format choisis, « Voir les créneaux libres »
+   ouvre l'agenda à la place des jours proposés ; la raison, le format, le numéro et la recommandation lui sont
+   passés (questions de réservation Cal.com d'identifiants raison, format, telephone, recommande).
+   Sans JS, le bouton reste un lien e-mail simple. */
 (function () {
   var d = document, card = d.querySelector('[data-rdv]'), link = d.getElementById('cal-link');
   if (!card || !link) return;
-
-  /* Agenda en ligne, si une adresse est renseignée */
-  var cal = (card.getAttribute('data-cal-url') || '').trim();
-  if (/^https:\/\/(app\.)?cal\.com\/[\w\-./]+$/.test(cal)) {
-    var box = card.querySelector('[data-rdv-cal]'), form = card.querySelector('[data-rdv-form]'), intro = card.querySelector('[data-rdv-intro]');
-    var fr = d.createElement('iframe');
-    fr.src = cal + (cal.indexOf('?') > -1 ? '&' : '?') + 'embed=true&theme=light';
-    fr.title = 'Agenda de réservation, appel de 30 minutes';
-    fr.loading = 'lazy';
-    box.appendChild(fr); box.hidden = false;
-    if (form) form.hidden = true;
-    if (intro) intro.textContent = 'Choisissez un créneau dans l’agenda\u00a0: la confirmation arrive par e-mail. Gratuit et sans engagement.';
-    return;
-  }
+  var RE_CAL = /^https:\/\/(app\.)?cal\.com\/[\w\-./]+$/;
+  var cal = (card.getAttribute('data-cal-url') || '').trim(), calAudit = (card.getAttribute('data-cal-audit') || '').trim();
+  if (!RE_CAL.test(cal)) cal = '';
+  if (!RE_CAL.test(calAudit)) calAudit = '';
 
   var status = d.getElementById('cal-status'), btn = card.querySelector('[data-rdv-btn]');
-  var radios = card.querySelectorAll('input[name="objet"]');
+  var radios = card.querySelectorAll('input[name="objet"]'), formats = card.querySelectorAll('input[name="format"]');
+  var tel = card.querySelector('[data-rdv-tel]'), telIn = tel && tel.querySelector('input'), formatD = card.querySelector('[data-rdv-format-d]');
   var slot = card.querySelector('[data-slot]'), daysEl = card.querySelector('[data-slot-days]'), timesEl = card.querySelector('[data-slot-times]');
+  var agenda = card.querySelector('[data-rdv-agenda]'), agendaBtn = card.querySelector('[data-rdv-agenda-btn]'), calBox = card.querySelector('[data-rdv-cal]'), mailBox = card.querySelector('[data-rdv-mail]');
   var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   var COURT = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var MOISC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-  var state = { objet: '', day: null, time: '', reco: '' };
+  var state = { objet: '', format: '', tel: '', day: null, time: '', reco: '' };
   /* « Qui vous a recommandé ? » (facultatif) : le champ ne sert qu'avec ce script, il reste caché sans lui.
      La réponse part dans le message ; elle identifie un éventuel parrain (CGV, article 9). */
   var reco = card.querySelector('[data-rdv-reco]'), recoIn = reco && reco.querySelector('input');
@@ -67,6 +63,21 @@
     if (cible && cible.parentNode) cible.parentNode.insertBefore(note, cible);
   })();
   var message = '';
+  /* Le format : en visio, Max partage son écran (pas de caméra demandée) ; au téléphone, il appelle au numéro donné. */
+  var AIDE = {
+    '': 'En visio, je partage mon écran, vous n’avez pas besoin de caméra. Au téléphone, je vous appelle à l’heure choisie.',
+    'Visio': 'Je partage mon écran, vous n’avez pas besoin de caméra. Le lien de la visio arrive avec la confirmation.',
+    'Téléphone': 'Je vous appelle à l’heure choisie, au numéro que vous indiquez ici.'
+  };
+  function majFormat() {
+    if (formatD) formatD.textContent = AIDE[state.format] || AIDE[''];
+    if (tel) tel.hidden = state.format !== 'Téléphone';
+  }
+  if (telIn) {
+    var lireTel = function () { state.tel = telIn.value.replace(/[^\d+ .()-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); };
+    lireTel();
+    telIn.addEventListener('input', function () { lireTel(); update(); });
+  }
 
   function heures(day) {
     var sat = day.getDay() === 6, out = [], h = sat ? 10 : 8, end = sat ? 12 : 13;
@@ -96,7 +107,9 @@
     var lines = ['Bonjour Maxence,', ''];
     if (state.day && state.time) lines.push('Je vous propose un appel le ' + longDate(state.day) + ' à ' + state.time + ' (heure de Paris).');
     else lines.push('Je souhaite réserver un appel de 30 minutes.');
-    if (state.objet) lines.push('Objet\u00a0: ' + state.objet + '.');
+    if (state.objet) lines.push('Raison de l’appel\u00a0: ' + state.objet + '.');
+    if (state.format === 'Visio') lines.push('Format\u00a0: en visio.');
+    if (state.format === 'Téléphone') lines.push('Format\u00a0: au téléphone' + (state.tel ? ', au ' + state.tel : '') + '.');
     if (resume) lines = lines.concat(resume.lignes);
     if (state.reco) lines.push('Recommandé par\u00a0: ' + state.reco + '.');
     lines.push('', 'Ce que je vends\u00a0: ', 'Ce que je cherche\u00a0: ', '', 'Merci,');
@@ -104,10 +117,45 @@
     message = 'À\u00a0: contact@tetuindustries.com\nObjet\u00a0: ' + subject + '\n\n' + lines.join('\n');
     var parts = [];
     if (state.objet) parts.push(state.objet);
+    if (state.format) parts.push(state.format === 'Visio' ? 'en visio' : 'au téléphone');
     /* « à 8 h » ne quitte jamais la date : insécables dans le résumé affiché */
     if (state.day && state.time) parts.push(longDate(state.day).replace(/ (\S+)$/, ' $1') + ' à ' + state.time.replace(/ /g, ' '));
     if (status) status.textContent = parts.length ? 'Votre demande\u00a0: ' + parts.join(', ') + '.' : '';
-    if (btn) btn.textContent = state.day && state.time ? 'Envoyer ma demande' : 'Demander un créneau';
+    if (btn) btn.textContent = state.day && state.time ? 'Envoyer ma demande' : (cal ? 'Ou écrire plutôt' : 'Demander un créneau');
+    majAgenda();
+  }
+  /* L'agenda en ligne (si data-cal-url est renseignée) : il remplace les jours proposés une fois la raison et le
+     format choisis, et reçoit ces réponses. Le lien e-mail reste en dessous, pour qui préfère écrire. */
+  function calSrc() {
+    var base = state.objet === 'Audit de boutique' && calAudit ? calAudit : cal, p = ['embed=true', 'theme=light'];
+    if (state.objet) p.push('raison=' + encodeURIComponent(state.objet));
+    if (state.format) p.push('format=' + encodeURIComponent(state.format));
+    if (state.tel) p.push('telephone=' + encodeURIComponent(state.tel));
+    if (state.reco) p.push('recommande=' + encodeURIComponent(state.reco));
+    return base + (base.indexOf('?') > -1 ? '&' : '?') + p.join('&');
+  }
+  function majAgenda() {
+    if (!cal || !agenda) return;
+    var pret = !!(state.objet && state.format);
+    agenda.hidden = !pret;
+    if (agendaBtn) agendaBtn.disabled = !pret;
+    if (!pret && calBox) { calBox.hidden = true; calBox.textContent = ''; }
+  }
+  if (cal && agendaBtn && calBox) {
+    if (slot) slot.remove();
+    slot = null;
+    agendaBtn.addEventListener('click', function () {
+      calBox.textContent = '';
+      var fr = d.createElement('iframe');
+      fr.src = calSrc();
+      fr.title = 'Agenda de réservation, appel de 30 minutes';
+      fr.loading = 'lazy';
+      calBox.appendChild(fr); calBox.hidden = false;
+      agendaBtn.querySelector('.btn-txt span').textContent = 'Recharger l’agenda avec mes choix';
+      if (mailBox) mailBox.classList.add('rdv-mail-sec');
+    });
+    var intro = card.querySelector('[data-rdv-intro]');
+    if (intro) intro.innerHTML = 'Trente minutes, gratuites et sans engagement. Choisissez la raison et le format, puis un créneau libre dans l’agenda&nbsp;: la confirmation arrive par e-&#8288;mail.';
   }
   function group(el, sel) {
     /* Flèches du clavier dans un groupe de boutons radio */
@@ -133,7 +181,7 @@
       timesEl.appendChild(b);
     });
   }
-  if (slot && daysEl && timesEl) {
+  if (slot && daysEl && timesEl && !cal) {
     var day = new Date(); day.setHours(12, 0, 0, 0);
     var n = 0;
     while (n < 12) {
@@ -156,6 +204,11 @@
     r.addEventListener('change', function () { if (r.checked) { state.objet = r.value; update(); } });
     if (r.checked) state.objet = r.value; /* bouton Retour du navigateur : choix déjà coché */
   });
+  Array.prototype.forEach.call(formats, function (r) {
+    r.addEventListener('change', function () { if (r.checked) { state.format = r.value; majFormat(); update(); } });
+    if (r.checked) state.format = r.value;
+  });
+  majFormat();
   /* Secours : si la messagerie ne s'ouvre pas (pas de logiciel d'e-mail réglé sur l'appareil), le visiteur copie
      la demande déjà rédigée et la colle dans sa messagerie habituelle. */
   var copyBox = card.querySelector('[data-rdv-copy]'), copyBtn = card.querySelector('[data-rdv-copy-btn]'), copyTxt = card.querySelector('[data-rdv-copy-txt]'), direct = card.querySelector('[data-rdv-direct]');

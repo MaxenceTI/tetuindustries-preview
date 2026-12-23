@@ -388,6 +388,7 @@ body { background: var(--papier); color: var(--ink); }
 :root .skip { border-radius: var(--r-s); }
 :root .cmp thead th { overflow-wrap: normal; word-break: normal; hyphens: none; }
 @media (min-width: 900px) and (max-width: 1399px){:root .cmp thead th { font-size: clamp(.95rem,.18rem + 1.35vw,var(--fs-3)); }}
+.op-lots-b:not(:disabled):hover { background: var(--paper-3); }
 /* fin critique offre */
 </style>
 <link rel="preload" href="styles.css" as="style">
@@ -418,6 +419,7 @@ body { background: var(--papier); color: var(--ink); }
 <script src="js/v12.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/scroll.js" defer></script>
+<script src="js/offre.js" defer></script>
 </head>
 <body class="page-rdv">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -713,227 +715,137 @@ body { background: var(--papier); color: var(--ink); }
   </div>
 </section>
 
-<!-- ============ LE COMPOSEUR ============ -->
-<section class="sec cq-sec" id="composer" data-tone="light" aria-labelledby="cq-t">
+<!-- clair -->
+<section class="sec oc-sec" id="clair" data-tone="light" aria-labelledby="oc-titre">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">Ce que vous payez, montré</p>
-      <h2 class="h2" id="cq-t" data-split>Montez la boutique vous-&#8288;même. <em>Le devis s’écrit tout seul.</em></h2>
-      <p class="sec-lead" data-reveal>Un fichier produits de départ&nbsp;: photos de jours différents, titres pas encore harmonisés, prix à fixer. Ajoutez une option&nbsp;: la boutique change, le devis se remplit.</p>
+      <p class="kicker">Chaque offre, en clair</p>
+      <h2 class="h2" id="oc-titre">Ce que vous payez, <em>ce que vous recevez.</em></h2>
+      <p class="sec-lead">Pour chaque offre, les mêmes lignes&nbsp;: le prix, le délai, ce qui est compris et ce qui ne l’est pas, le paiement, la suite et les garanties.</p>
     </div>
-    <div class="cq-plan">
-            <div class="cq-gauche">
-
-              <div class="bq" data-bq data-manque="produits textes photos visuels logo surmesure">
-                <div class="bq-chrome">
-                  <span class="bq-feux" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <p class="bq-url"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>ondee-cosmetiques.myshopify.com</p>
-                  <p class="bq-etat" data-bq-etat data-dep="Ce que vous m’envoyez" data-mi="Ce qu’on monte ensemble" data-fin="Avec tout ce qui est montré">Ce que vous m’envoyez</p>
-                </div>
-
-                <div class="bq-vue" data-bq-vue>
-                  <div class="bq-bar">
-                    <p class="bq-marque">
-                      <span class="bq-goutte" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 3c3.6 4.3 6 7.4 6 10.2A6 6 0 0 1 6 13.2C6 10.4 8.4 7.3 12 3Z" fill="currentColor"/></svg></span>
-                      <b>Ondée</b>
-                    </p>
-                    <nav class="bq-nav" aria-label="Exemple de boutique"><a href="#ajouts">Les soins</a><a href="#ajouts">Le rituel</a><a href="#ajouts">Journal</a></nav>
-                    <span class="bq-panier" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M6 8h12l-1 11H7L6 8Zm3 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
-                  </div>
-
-                  <div class="bq-hero" data-bq-el="visuels">
-                    <img src="boutiques/ondee/assets/img/hero-1280.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-                    <div class="bq-hero-t">
-                      <p>Rituel d’hiver</p>
-                      <h4>La peau, au rythme de l’eau</h4>
-                      <span class="bq-hero-b">Découvrir les soins</span>
-                    </div>
-                  </div>
-
-                  <div class="bq-sur" data-bq-el="surmesure">
-                    <p class="bq-sur-k">Page sur mesure</p>
-                    <p class="bq-sur-h">Trouvez votre rituel en cinq questions</p>
-                    <div class="bq-sur-q" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-                  </div>
-
-                  <p class="bq-collk" data-bq-collk data-brut="4 produits" data-net="Les soins · 4 produits">4 produits</p>
-
-                  <div class="bq-grille" data-bq-el="produits">
-                    <article class="bq-f">
-                      <span class="bq-ph">
-                        <img class="bq-ph-brut" src="assets/composeur/brut-huile-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
-                        <img class="bq-ph-net" src="assets/composeur/net-huile-480.webp" alt="" width="480" height="600" loading="lazy" decoding="async">
-                      </span>
-                      <p class="bq-t" data-brut="HUILE LACTEE 50ML" data-net="Huile lactée">HUILE LACTEE 50ML</p>
-                      <p class="bq-d">Une huile qui devient lait au contact de l’eau. Visage et corps.</p>
-                      <p class="bq-p" data-brut="34,00 EUR" data-net="34&nbsp;€">34,00 EUR</p>
-                    </article>
-                    <article class="bq-f">
-                      <span class="bq-ph">
-                        <img class="bq-ph-brut" src="assets/composeur/brut-serum-480.webp" alt="" width="480" height="332" loading="lazy" decoding="async">
-                        <img class="bq-ph-net" src="assets/composeur/net-serum-480.webp" alt="" width="480" height="600" loading="lazy" decoding="async">
-                      </span>
-                      <p class="bq-t" data-brut="serum rosée (nouveau!!)" data-net="Sérum Rosée">serum rosée (nouveau!!)</p>
-                      <p class="bq-d">Neuf gouttes le soir, pour une peau reposée au réveil.</p>
-                      <p class="bq-p" data-brut="32€" data-net="32&nbsp;€">32€</p>
-                    </article>
-                    <article class="bq-f">
-                      <span class="bq-ph">
-                        <img class="bq-ph-brut" src="assets/composeur/brut-baume-480.webp" alt="" width="480" height="656" loading="lazy" decoding="async">
-                        <img class="bq-ph-net" src="assets/composeur/net-baume-480.webp" alt="" width="480" height="600" loading="lazy" decoding="async">
-                      </span>
-                      <p class="bq-t" data-brut="Baume nuit - EN STOCK" data-net="Baume Nuit">Baume nuit - EN STOCK</p>
-                      <p class="bq-d">Un baume épais qui fond à la chaleur de la main.</p>
-                      <p class="bq-p" data-brut="38" data-net="38&nbsp;€">38</p>
-                    </article>
-                    <article class="bq-f">
-                      <span class="bq-ph">
-                        <img class="bq-ph-brut" src="assets/composeur/brut-brume-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
-                        <img class="bq-ph-net" src="assets/composeur/net-brume-480.webp" alt="" width="480" height="600" loading="lazy" decoding="async">
-                      </span>
-                      <p class="bq-t" data-brut="brume" data-net="Brume Tonique">brume</p>
-                      <p class="bq-d">Trois pressions sur le visage, avant le sérum.</p>
-                      <p class="bq-p" data-brut="prix à définir" data-net="26&nbsp;€">prix à définir</p>
-                    </article>
-                  </div>
-
-                  <div class="bq-pied">
-                    <p class="bq-marque">
-                      <span class="bq-goutte" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 3c3.6 4.3 6 7.4 6 10.2A6 6 0 0 1 6 13.2C6 10.4 8.4 7.3 12 3Z" fill="currentColor"/></svg></span>
-                      <b>Ondée</b>
-                    </p>
-                    <p class="bq-pied-l"><a href="#ajouts">Les soins</a><a href="#ajouts">Livraison</a><a href="#ajouts">Contact</a><a href="#ajouts">Mentions légales</a></p>
-                    <p class="bq-pied-c">© 2026 Ondée Cosmétiques</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cq-dock">
-                <div class="cq-dock-h">
-                  <button class="cq-jouer" type="button" data-jouer data-t1="Monter la boutique" data-t2="Arrêter le montage" data-t3="Tout remonter depuis le début">
-                    <span class="cq-jouer-i" aria-hidden="true"></span><span data-jouer-t>Monter la boutique</span>
-                  </button>
-                  <div class="cq-jauge" aria-hidden="true"><i data-jauge></i></div>
-                  <p class="cq-pas"><b data-nb>0</b>&nbsp;/&nbsp;6</p>
-                </div>
-                <ul class="cq-tuiles">
-                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="produits" data-prix="0"
-                    data-on="Les fiches sont créées&nbsp;: titres propres, prix complets, rangement dans une collection qui porte un nom."
-                    data-off="Les 20&nbsp;premières fiches sont comprises dans Signature et Signature+. Ici, vous voyez votre fichier tel qu’il arrive.">
-                    <span class="cq-tu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                    <span class="cq-tu-n">Créer les fiches</span><span class="cq-tu-p">compris</span></button></li>
-                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="textes" data-prix="150"
-                    data-on="Chaque produit a sa phrase&nbsp;: ce que c’est, pour qui, comment s’en servir. C’est ce qui fait la différence entre regarder et acheter."
-                    data-off="Sans ça, la fiche garde les textes que vous m’envoyez, tels quels. Personne ne connaît vos produits mieux que vous.">
-                    <span class="cq-tu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-                    <span class="cq-tu-n">Écrire les fiches</span><span class="cq-tu-p">+150&nbsp;€</span></button></li>
-                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="photos" data-prix="140"
-                    data-on="Vos photos reprises&nbsp;: droites, au même cadrage, sur le même fond. Ce sont les vôtres, remises d’aplomb."
-                    data-off="Sans ça, vos photos gardent leur lumière et leur cadrage d’origine.">
-                    <span class="cq-tu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><rect x="3.5" y="6" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 6l1.2-2h4.6L15.5 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                    <span class="cq-tu-n">Retoucher vos photos</span><span class="cq-tu-p">+140&nbsp;€</span></button></li>
-                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="visuels" data-prix="150"
-                    data-on="Des images neuves faites à partir de vos photos&nbsp;: le premier écran, la bannière, les formats pour les réseaux."
-                    data-off="Sans ça, la boutique s’ouvre directement sur vos produits, avec vos propres photos.">
-                    <span class="cq-tu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><rect x="3.5" y="5" width="17" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12.5l4-3.4 4.2 3.6 3-2.4 5.8 4.3M6 19h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                    <span class="cq-tu-n">Mettre en scène</span><span class="cq-tu-p">+150&nbsp;€</span></button></li>
-                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="logo" data-prix="290"
-                    data-on="Le nom devient une marque&nbsp;: un dessin, une pastille, un filigrane, une étiquette. Les fichiers sources sont à vous."
-                    data-off="Sans ça, votre nom s’affiche en toutes lettres, sans dessin. C’est net, et le logo pourra venir plus tard.">
-                    <span class="cq-tu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M12 3.5c3.4 4 5.6 6.9 5.6 9.5a5.6 5.6 0 0 1-11.2 0c0-2.6 2.2-5.5 5.6-9.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                    <span class="cq-tu-n">Dessiner le logo</span><span class="cq-tu-p">+290&nbsp;€</span></button></li>
-                  <li><button class="cq-tu" type="button" aria-pressed="false" data-opt="surmesure" data-prix="0"
-                    data-on="La page qu’aucun thème ne prévoit&nbsp;: ici, cinq questions qui mènent le client vers le bon produit au lieu de le laisser chercher."
-                    data-off="Elle compte parmi les huit modèles de page compris dans Signature. Celle-ci répond à un besoin qu’aucun thème ne prévoit.">
-                    <span class="cq-tu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M4 19V8.5L12 4l8 4.5V19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 19v-5.5h5V19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                    <span class="cq-tu-n">Page sur mesure</span><span class="cq-tu-p">comprise</span></button></li>
-                </ul>
-                <p class="cq-dit" role="status" data-dit data-dep="Les titres, les prix et les photos arrivent comme ils sont dans votre fichier. C’est le point de départ de tout le monde, et c’est normal." data-fini="Voilà la boutique entière. Les lignes payantes du devis sont des options, et aucune n’est obligatoire.">Les titres, les prix et les photos arrivent comme ils sont dans votre fichier. C’est le point de départ de tout le monde, et c’est normal.</p>
-              </div>
-            </div>
-
-            <aside class="cq-devis" aria-label="Devis en cours d’écriture">
-              <div class="cq-devis-h">
-                <p class="cq-devis-k">Devis</p>
-                <p class="cq-devis-n">TI-2026-041</p>
-              </div>
-              <dl class="cq-devis-id">
-                <div><dt>Client</dt><dd>Ondée Cosmétiques</dd></div>
-                <div><dt>Objet</dt><dd>Boutique Shopify, création</dd></div>
-                <div><dt>Validité</dt><dd>30 jours</dd></div>
-              </dl>
-              <ul class="cq-devis-l">
-                <li class="cq-devis-li est-fixe"><span class="cq-devis-nom">Signature</span><span class="cq-devis-sub">Boutique complète, livrée à votre nom</span><b>2&nbsp;900&nbsp;€</b></li>
-                <li class="cq-devis-li" data-li="produits"><span class="cq-devis-nom">Création des fiches</span><span class="cq-devis-sub">4 produits, dans les 20 compris</span><b>compris</b></li>
-                <li class="cq-devis-li" data-li="textes"><span class="cq-devis-nom">Rédaction des fiches</span><span class="cq-devis-sub">10 fiches</span><b>150&nbsp;€</b></li>
-                <li class="cq-devis-li" data-li="photos"><span class="cq-devis-nom">Retouche des photos</span><span class="cq-devis-sub">10 photos</span><b>140&nbsp;€</b></li>
-                <li class="cq-devis-li" data-li="visuels"><span class="cq-devis-nom">Produits mis en scène</span><span class="cq-devis-sub">10 visuels</span><b>150&nbsp;€</b></li>
-                <li class="cq-devis-li" data-li="logo"><span class="cq-devis-nom">Création du logo</span><span class="cq-devis-sub">forfait, sources comprises</span><b>290&nbsp;€</b></li>
-                <li class="cq-devis-li" data-li="surmesure"><span class="cq-devis-nom">Page sur mesure</span><span class="cq-devis-sub">dans les 8 modèles</span><b>compris</b></li>
-              </ul>
-              <div class="cq-devis-t" aria-live="polite" aria-atomic="true"><p>Total</p><b data-total>2&nbsp;900&nbsp;€</b></div>
-              <p class="cq-devis-tva">TVA non applicable, art. 293 B du CGI. Prix fixe, écrit avant de commencer.</p>
-              <a class="cq-devis-go" href="rendez-vous.html?objet=creation">Parler de ce devis<span aria-hidden="true">→</span></a>
-            </aside>
-          </div>
-    <p class="cq-sous">Démonstration montée sur le concept Ondée et ses vraies photos. À gauche, les mêmes images, dégradées pour figurer un fichier de départ.</p>
+    <div class="oc" data-oc>
+      <div class="oc-tabs" data-oc-tabs hidden>
+        <button type="button" class="oc-tab" id="oc-tab-signature" data-oc-tab="signature" aria-controls="clair-signature" aria-selected="true" tabindex="0"><b>Signature</b><small>2&nbsp;900&nbsp;€</small></button>
+        <button type="button" class="oc-tab" id="oc-tab-plus" data-oc-tab="plus" aria-controls="clair-plus" aria-selected="false" tabindex="-1"><b>Signature+</b><small>3&nbsp;500&nbsp;€</small></button>
+        <button type="button" class="oc-tab" id="oc-tab-audit" data-oc-tab="audit" aria-controls="clair-audit" aria-selected="false" tabindex="-1"><b>Audit</b><small>390&nbsp;€</small></button>
+        <button type="button" class="oc-tab" id="oc-tab-accompagnement" data-oc-tab="accompagnement" aria-controls="clair-accompagnement" aria-selected="false" tabindex="-1"><b>Accompagnement</b><small>190&nbsp;€ / mois</small></button>
+      </div>
+      <div class="oc-ps">
+        <article class="oc-p" id="clair-signature" aria-labelledby="oc-signature-t" data-oc-p>
+          <header class="oc-h">
+            <p class="oc-tag">Nouvelle boutique</p>
+            <h3 class="oc-t" id="oc-signature-t">Signature</h3>
+            <p class="oc-prix">2&nbsp;900&nbsp;€</p>
+          </header>
+          <table class="oc-tbl">
+            <tbody>
+            <tr><th scope="row">Pour qui</th><td>Vous n’avez pas encore de boutique, et vos produits sont prêts à vendre.</td></tr>
+            <tr><th scope="row">Prix</th><td>2&nbsp;900&nbsp;€, prix fixe&nbsp;: le montant du devis est celui de la facture. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</td></tr>
+            <tr><th scope="row">Délai</th><td>3&nbsp;semaines, à compter du devis signé et de la réception de vos contenus. Plus vite&nbsp;: dites-le au premier appel, je vous réponds oui ou non tout de suite.</td></tr>
+            <tr><th scope="row">Compris</th><td><ul class="oc-l"><li>Jusqu’à 8&nbsp;modèles de page (accueil, collection, fiche produit, page sur mesure…), sur un thème dessiné pour vous</li><li>Les 20&nbsp;fiches produits</li><li>La maquette validée avant le code, avec 2&nbsp;allers-retours de retouches</li><li>Les <a href="#ajouts">façons de vendre de cette page</a>&nbsp;: abonnement, réservation, configurateur, location…</li><li>Une formation d’1&nbsp;h en visio, enregistrée, et un guide de prise en main</li><li>Votre espace client, pour suivre chaque étape</li></ul></td></tr>
+            <tr class="oc-non"><th scope="row">Pas compris</th><td><ul class="oc-l"><li>L’abonnement Shopify et le nom de domaine, à votre nom</li><li>Le thème et les applications payantes, si vous en voulez</li><li>La rédaction et la retouche des photos, proposées <a href="#options">en options</a></li><li>Ce qui n’est pas écrit au devis&nbsp;: un devis séparé, que vous acceptez ou non</li></ul></td></tr>
+            <tr><th scope="row">Paiement</th><td>50&nbsp;% à la commande, 50&nbsp;% à la mise en ligne.</td></tr>
+            <tr><th scope="row">Après la mise en ligne</th><td>30&nbsp;jours de corrections, pour ce qui ne fonctionne pas comme prévu. Mon accès est retiré à la fin de ces 30&nbsp;jours. Ensuite, vous gérez seul, ou vous prenez l’<a href="accompagnement.html">Accompagnement</a>, 190&nbsp;€ par mois.</td></tr>
+            <tr><th scope="row">Garanties</th><td><ul class="oc-l"><li>Vous pouvez vous arrêter après les maquettes&nbsp;: vous les gardez, le solde n’est pas réclamé, le premier versement reste acquis (<a href="cgv.html">CGV</a>, article&nbsp;10).</li><li>Je crée la boutique, puis je vous la transfère dès que le solde est réglé.</li><li>Jamais de mot de passe.</li></ul></td></tr>
+            </tbody>
+          </table>
+          <p class="oc-go"><a class="btn btn-verm" href="rendez-vous.html?objet=creation"><span class="btn-txt"><span>Réserver un appel</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
+        </article>
+        <article class="oc-p" id="clair-plus" aria-labelledby="oc-plus-t" data-oc-p>
+          <header class="oc-h">
+            <p class="oc-tag">Refonte ou migration</p>
+            <h3 class="oc-t" id="oc-plus-t">Signature+</h3>
+            <p class="oc-prix">3&nbsp;500&nbsp;€</p>
+          </header>
+          <table class="oc-tbl">
+            <tbody>
+            <tr><th scope="row">Pour qui</th><td>Votre boutique existe déjà, sur Shopify ou ailleurs, et elle est à refaire.</td></tr>
+            <tr><th scope="row">Prix</th><td>3&nbsp;500&nbsp;€, prix fixe&nbsp;: le montant du devis est celui de la facture. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</td></tr>
+            <tr><th scope="row">Délai</th><td>4&nbsp;semaines, à compter du devis signé et de la réception de vos contenus.</td></tr>
+            <tr><th scope="row">Compris</th><td><ul class="oc-l"><li>Tout ce que contient Signature, dont les 20&nbsp;fiches produits</li><li>La reprise de vos produits et de vos clients</li><li>Les redirections de vos anciennes adresses&nbsp;: les anciens liens mènent toujours à la bonne page</li><li>Votre boutique actuelle reste en ligne jusqu’à la bascule</li></ul></td></tr>
+            <tr class="oc-non"><th scope="row">Pas compris</th><td><ul class="oc-l"><li>L’abonnement Shopify et le nom de domaine, à votre nom</li><li>Le thème et les applications payantes, si vous en voulez</li><li>La rédaction et la retouche des photos, proposées <a href="#options">en options</a></li><li>Ce qui n’est pas écrit au devis&nbsp;: un devis séparé, que vous acceptez ou non</li></ul></td></tr>
+            <tr><th scope="row">Paiement</th><td>50&nbsp;% à la commande, 50&nbsp;% à la mise en ligne.</td></tr>
+            <tr><th scope="row">Accès</th><td>Une invitation collaborateur Shopify, retirée après les 30&nbsp;jours de corrections. Aucun mot de passe.</td></tr>
+            <tr><th scope="row">Après la mise en ligne</th><td>30&nbsp;jours de corrections, pour ce qui ne fonctionne pas comme prévu. Mon accès est retiré à la fin de ces 30&nbsp;jours. Ensuite, vous gérez seul, ou vous prenez l’<a href="accompagnement.html">Accompagnement</a>, 190&nbsp;€ par mois.</td></tr>
+            <tr><th scope="row">Garanties</th><td><ul class="oc-l"><li>Vous pouvez vous arrêter après les maquettes, comme pour Signature (<a href="cgv.html">CGV</a>, article&nbsp;10).</li><li>Votre boutique reste la vôtre du début à la fin, et vos clients continuent d’acheter pendant le travail.</li></ul></td></tr>
+            <tr><th scope="row">Options réservées</th><td>Les pages de l’ancien site, 290&nbsp;€ jusqu’à 10&nbsp;pages, et les avis de l’ancien site, 190&nbsp;€, non facturés s’ils ne sont pas récupérables.</td></tr>
+            </tbody>
+          </table>
+          <p class="oc-go"><a class="btn btn-verm" href="rendez-vous.html?objet=refonte"><span class="btn-txt"><span>Réserver un appel</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
+        </article>
+        <article class="oc-p" id="clair-audit" aria-labelledby="oc-audit-t" data-oc-p>
+          <header class="oc-h">
+            <p class="oc-tag">Avant de décider</p>
+            <h3 class="oc-t" id="oc-audit-t">Audit de boutique</h3>
+            <p class="oc-prix">390&nbsp;€</p>
+          </header>
+          <table class="oc-tbl">
+            <tbody>
+            <tr><th scope="row">Pour qui</th><td>Votre boutique est en ligne et vous vous demandez s’il faut la refaire.</td></tr>
+            <tr><th scope="row">Prix</th><td>390&nbsp;€, déduits si vous signez une refonte dans les 30&nbsp;jours. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</td></tr>
+            <tr><th scope="row">Délai</th><td>Le rapport écrit sous 5&nbsp;jours ouvrés après l’ouverture de l’accès, puis 30&nbsp;minutes ensemble pour en parler.</td></tr>
+            <tr><th scope="row">Compris</th><td><p>Un rapport écrit en dix parties, une capture pour chaque problème, et la restitution de 30&nbsp;minutes.</p><ol class="oc-dix"><li>L’essentiel en une page</li><li>Vitesse sur téléphone</li><li>Parcours d’achat</li><li>Fiches produits</li><li>Confiance et mentions légales</li><li>Google et partage</li><li>Applications et thème</li><li>Chiffres de la boutique</li><li>Accessibilité</li><li>Plan d’action</li></ol><p><a class="link-arrow" href="essai-extrait-audit.html">Lire un extrait d’audit</a></p></td></tr>
+            <tr class="oc-non"><th scope="row">Pas compris</th><td>Les corrections elles-mêmes&nbsp;: Signature+ ou Accompagnement, si vous le souhaitez.</td></tr>
+            <tr><th scope="row">Paiement</th><td>À la commande.</td></tr>
+            <tr><th scope="row">Accès</th><td>Une invitation collaborateur&nbsp;: lecture, plus Thèmes et Code. Je ne modifie rien sur votre boutique en ligne. Aucun mot de passe.</td></tr>
+            <tr><th scope="row">Après le rapport</th><td>Le rapport est à vous. Vous corrigez seul en suivant l’ordre du plan d’action, ou vous me confiez les corrections.</td></tr>
+            <tr><th scope="row">Garanties</th><td>Prix fixe. Les 390&nbsp;€ sont déduits si vous signez une refonte dans les 30&nbsp;jours.</td></tr>
+            </tbody>
+          </table>
+          <p class="oc-go"><a class="btn btn-verm" href="rendez-vous.html?objet=audit"><span class="btn-txt"><span>Commander l’audit</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
+        </article>
+        <article class="oc-p" id="clair-accompagnement" aria-labelledby="oc-accompagnement-t" data-oc-p>
+          <header class="oc-h">
+            <p class="oc-tag">Après la mise en ligne</p>
+            <h3 class="oc-t" id="oc-accompagnement-t">Accompagnement</h3>
+            <p class="oc-prix">190&nbsp;€ / mois</p>
+          </header>
+          <table class="oc-tbl">
+            <tbody>
+            <tr><th scope="row">Pour qui</th><td>Votre boutique est en ligne et vous voulez quelqu’un pour la faire évoluer.</td></tr>
+            <tr><th scope="row">Prix</th><td>190&nbsp;€ par mois. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</td></tr>
+            <tr><th scope="row">Temps</th><td>3&nbsp;h par mois&nbsp;: modifications, conseils ou un appel. Décompte au quart d’heure supérieur, 15&nbsp;minutes au minimum par demande.</td></tr>
+            <tr><th scope="row">Durée</th><td>Engagement de 3&nbsp;mois. Les heures non utilisées sont reportées sur le mois suivant seulement, 3&nbsp;h au plus.</td></tr>
+            <tr><th scope="row">Paiement</th><td>Mensuel.</td></tr>
+            <tr><th scope="row">Délai de réponse</th><td>Sous 24&nbsp;h ouvrées.</td></tr>
+            <tr><th scope="row">Suivi</th><td>Un compte rendu écrit après chaque demande, avec le décompte des heures.</td></tr>
+            </tbody>
+          </table>
+          <p class="oc-go"><a class="btn btn-line" href="accompagnement.html#ac-in"><span class="btn-txt"><span>Tout le détail de l’Accompagnement</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
+<!-- /clair -->
 
+<!-- ajouts -->
 <section class="sec aj-sec" id="ajouts" data-tone="light" aria-labelledby="aj-t">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">Dans une boutique</p>
-      <h2 class="h2" id="aj-t" data-split>Vingt-cinq façons de vendre, comprises. <em>Des options, si vous en avez besoin.</em></h2>
-      <p class="aj-regle" data-reveal>La boutique est complète <b>sans aucune des lignes payantes</b>, avec ses 20&nbsp;fiches produits comprises. Les options existent pour ceux qui n’ont ni le temps ni le matériel.</p>
-      <p class="sec-lead" data-reveal>Tout ce qui suit existe déjà et fonctionne&nbsp;: cliquez une ligne, la démonstration s’affiche aussitôt.</p>
+      <p class="kicker">Compris dans le prix</p>
+      <h2 class="h2" id="aj-t" data-split>Vingt-six façons de vendre, comprises. <em>Sans supplément.</em></h2>
+      <p class="aj-regle" data-reveal>Tout ce qui suit est compris dans Signature et Signature+, <b>sans aucune ligne en plus au devis</b>. Si une application payante est nécessaire, son abonnement reste à votre charge, et je vous le dis avant.</p>
+      <p class="sec-lead" data-reveal>Chaque ligne existe déjà dans un concept du portfolio&nbsp;: cliquez-la, la page s’affiche aussitôt.</p>
     </div>
     <div class="aj-grid">
       <div class="aj-vue">
         <div class="aj-sticky">
           <figure class="aj-fig">
-            <img data-aj-img src="assets/options/opt-produits.webp" width="900" height="525" alt="La collection du concept Ouvrée&nbsp;: huit fiches produits au même format, avec photo, titre et prix." loading="lazy" decoding="async">
+            <img data-aj-img src="assets/preuves/ysaure-produit.webp" width="900" height="525" alt="Ysaure, concept : la fiche produit. Faire graver un texte, avec l’aperçu en direct." loading="lazy" decoding="async">
             <video data-aj-vid class="aj-vid" muted playsinline loop preload="none" hidden></video>
-            <figcaption class="aj-leg" data-aj-leg>Ouvrée, concept&nbsp;: huit fiches, toutes au même format</figcaption>
+            <figcaption class="aj-leg" data-aj-leg>Ysaure, concept : la fiche produit</figcaption>
           </figure>
           <div class="aj-det" aria-live="polite">
-            <p class="aj-det-k" data-aj-k>Compris jusqu’à 20 fiches</p>
-            <h3 class="aj-det-t" data-aj-t>Créer vos fiches produits</h3>
-            <p class="aj-det-d" data-aj-d>Vous m’envoyez vos produits, je crée les fiches une par une&nbsp;: titre, prix, variantes, stock, photo placée, rangement dans les bonnes collections. Les 20&nbsp;premières fiches sont comprises dans Signature et Signature+. Au-delà, chaque lot de dix fiches de plus coûte 130&nbsp;€.</p>
-            <p class="aj-det-p" data-aj-p><b>130&nbsp;€</b><span>les dix fiches suivantes, au-delà des 20 comprises</span></p>
-            <p class="aj-det-go" data-aj-go hidden><a class="btn btn-line" href="#" target="_blank" rel="noopener" data-aj-a><span class="btn-txt"><span>Ouvrir la démonstration</span></span></a></p>
+            <p class="aj-det-k" data-aj-k>Compris dans le prix</p>
+            <h3 class="aj-det-t" data-aj-t>Faire graver un texte, avec l’aperçu en direct</h3>
+            <p class="aj-det-d" data-aj-d>Construit sur le concept <b>Ysaure</b>. Vous pouvez l’essayer tout de suite&nbsp;: c’est la même chose qui sera dans votre boutique.</p>
+            <p class="aj-det-p" data-aj-p hidden></p>
+            <p class="aj-det-go" data-aj-go><a class="btn btn-line" href="boutiques/ysaure/produit.html" target="_blank" rel="noopener" data-aj-a><span class="btn-txt"><span>Ouvrir cette page</span></span></a></p>
           </div>
         </div>
       </div>
       <div class="aj-liste" data-aj-liste>
-        <div class="aj-grp">
-          <h3 class="aj-grp-t">Pour remplir la boutique</h3>
-          <p class="aj-grp-s">Ce qu’il faut avant de pouvoir vendre quoi que ce soit.</p>
-          <ul class="aj-ul">
-          <li><button type="button" class="aj-li aj-li-plus" id="aj1" data-aj-kicker="Compris jusqu’à 20 fiches" data-aj-img="assets/options/opt-produits.webp" data-aj-alt="La collection du concept Ouvrée&nbsp;: huit fiches produits au même format, avec photo, titre et prix." data-aj-leg="Ouvrée, concept&nbsp;: huit fiches, toutes au même format" data-aj-t="Créer vos fiches produits" data-aj-d="Vous m’envoyez vos produits, je crée les fiches une par une&nbsp;: titre, prix, variantes, stock, photo placée, rangement dans les bonnes collections. Les 20&nbsp;premières fiches sont comprises dans Signature et Signature+. Au-delà, chaque lot de dix fiches de plus coûte 130&nbsp;€." data-aj-prix="130&nbsp;€" data-aj-unite="les dix fiches suivantes, au-delà des 20 comprises"><span class="aj-li-n">Créer vos fiches produits</span><span class="aj-li-p">20 comprises</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj2" data-aj-img="assets/options/opt-textes.webp" data-aj-alt="La fiche d’une bague sur le concept Ysaure&nbsp;: accroche, matière, options et guide des tailles." data-aj-leg="Ysaure, concept&nbsp;: la fiche du Jonc Sillon" data-aj-t="Rédiger vos fiches produits" data-aj-d="Vos notes deviennent une fiche qui se lit et qui vend&nbsp;: une accroche, un paragraphe utile, les caractéristiques rangées au même endroit sur toutes les fiches, et les mentions qui rassurent au bon moment. Vous relisez, vous tranchez." data-aj-prix="150&nbsp;€" data-aj-unite="par lot de 10 fiches"><span class="aj-li-n">Rédiger vos fiches produits</span><span class="aj-li-p">150&nbsp;€</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj3" data-aj-img="assets/options/opt-photos.webp" data-aj-alt="Une fiche du concept Ouvrée&nbsp;: la photo occupe toute la colonne, cadrée au même format que les autres." data-aj-leg="Ouvrée, concept&nbsp;: un cadrage tenu d’une fiche à l’autre" data-aj-t="Retoucher vos photos produits" data-aj-d="Vos photos au même format, droites, recadrées pareil, sur un fond tenu, avec une ombre régulière. C’est ce qui fait qu’une grille de produits a l’air d’une boutique et pas d’un album. Vous envoyez les fichiers d’origine, je rends les versions prêtes à poser." data-aj-prix="140&nbsp;€" data-aj-unite="par lot de 10 photos"><span class="aj-li-n">Retoucher vos photos produits</span><span class="aj-li-p">140&nbsp;€</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj4" data-aj-img="assets/options/opt-visuels.webp" data-aj-alt="Le premier écran du concept Ondée&nbsp;: trois flacons posés sur une pierre, avec des fleurs séchées." data-aj-leg="Ondée, concept&nbsp;: le visuel du premier écran" data-aj-t="Mettre vos produits en scène" data-aj-d="Au-delà du fond uni&nbsp;: des visuels neufs, faits à partir de vos photos, pour le premier écran, les bannières de collection et les réseaux. Ce n’est pas une séance photo." data-aj-prix="150&nbsp;€" data-aj-unite="par lot de 10 visuels"><span class="aj-li-n">Mettre vos produits en scène</span><span class="aj-li-p">150&nbsp;€</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj5" data-aj-img="assets/options/opt-logo.webp" data-aj-alt="Le logo d’Ondée décliné en six usages : le logo complet, la pastille ronde, le favicon dans un onglet, la version d’une seule couleur, le filigrane et l’étiquette produit." data-aj-leg="Un dessin, puis tous ses usages livrés en fichiers" data-aj-t="Dessiner votre logo" data-aj-d="Un dessin, puis tous ses usages livrés en fichiers&nbsp;: favicon, pastille pour les réseaux, version d’une seule couleur, filigrane, étiquette. Vous repartez avec les sources, elles sont à vous. Ce n’est pas une identité de marque complète." data-aj-prix="290&nbsp;€" data-aj-unite="forfait, sources comprises"><span class="aj-li-n">Dessiner votre logo</span><span class="aj-li-p">290&nbsp;€</span></button></li>
-          </ul>
-        </div>
-        <div class="aj-grp">
-          <h3 class="aj-grp-t">Pour aller plus loin</h3>
-          <p class="aj-grp-s">Utile selon votre boutique, jamais obligatoire.</p>
-          <ul class="aj-ul">
-          <li><button type="button" class="aj-li aj-li-plus" id="aj40" data-aj-img="assets/options/opt-blog.webp" data-aj-alt="Trois articles du journal du concept Ondée, mis en page avec le même gabarit&nbsp;: titre, visuel, texte et citation." data-aj-leg="Ondée, concept&nbsp;: trois articles, un seul gabarit" data-aj-t="Un gabarit d’article de blog" data-aj-d="Une mise en page pour vos articles&nbsp;: vous écrivez, l’article sort propre à chaque fois. La rédaction reste la vôtre." data-aj-prix="190&nbsp;€" data-aj-unite="la mise en page, pas la rédaction"><span class="aj-li-n">Un gabarit d’article de blog</span><span class="aj-li-p">190&nbsp;€</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj41" data-aj-img="assets/options/opt-anglais.webp" data-aj-alt="La même page d’accueil du concept Ondée en français et en anglais, avec le choix de la langue dans l’en-tête." data-aj-leg="Ondée, concept&nbsp;: la même page en français et en anglais" data-aj-t="La boutique en anglais" data-aj-d="Les pages du site en anglais, avec le choix de la langue dans l’en-tête. Les fiches produits n’en font pas partie." data-aj-prix="390&nbsp;€" data-aj-unite="les pages du site, pas les fiches produits"><span class="aj-li-n">La boutique en anglais</span><span class="aj-li-p">390&nbsp;€</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj42" data-aj-img="assets/options/opt-email.webp" data-aj-alt="Un e-&#8288;mail de commande envoyé depuis bonjour@ondee.fr, et les adresses reliées au nom de domaine ondee.fr." data-aj-leg="Ondée, concept&nbsp;: une adresse reliée au nom de domaine" data-aj-t="Une adresse e-&#8288;mail à votre nom" data-aj-d="Une adresse du type bonjour@votre-boutique.fr, reliée à votre nom de domaine, à la place d’une adresse Gmail. L’abonnement reste à votre nom." data-aj-prix="90&nbsp;€" data-aj-unite="l’abonnement reste à votre nom"><span class="aj-li-n">Une adresse e-&#8288;mail à votre nom</span><span class="aj-li-p">90&nbsp;€</span></button></li>
-          </ul>
-        </div>
-        <div class="aj-grp">
-          <h3 class="aj-grp-t">Pour une refonte</h3>
-          <p class="aj-grp-s">Réservé à Signature+, quand vous avez déjà un site.</p>
-          <ul class="aj-ul">
-          <li><button type="button" class="aj-li aj-li-plus" id="aj43" data-aj-img="assets/options/opt-pages.webp" data-aj-alt="Une page d’un ancien site, à gauche, reprise à droite au dessin de la nouvelle boutique Ondée." data-aj-leg="Ondée, concept&nbsp;: une page d’avant, remise au dessin" data-aj-t="Les pages de l’ancien site" data-aj-d="Vos pages d’avant, jusqu’à dix, reprises dans la nouvelle boutique et remises à son dessin. Rien à réécrire de votre côté." data-aj-prix="290&nbsp;€" data-aj-unite="jusqu’à 10 pages, Signature+ seulement"><span class="aj-li-n">Les pages de l’ancien site</span><span class="aj-li-p">290&nbsp;€</span></button></li>
-          <li><button type="button" class="aj-li aj-li-plus" id="aj44" data-aj-img="assets/options/opt-avis.webp" data-aj-alt="La fiche de l’huile lactée du concept Ondée, avec sa note et trois avis repris de l’ancienne boutique." data-aj-leg="Ondée, concept&nbsp;: les avis repris sur la bonne fiche" data-aj-t="Les avis de l’ancien site" data-aj-d="Vos avis clients repris sur les bonnes fiches, pour ne pas repartir de zéro. S’ils ne sont pas récupérables, l’option n’est pas facturée." data-aj-prix="190&nbsp;€" data-aj-unite="Signature+ seulement, non facturé si non récupérable"><span class="aj-li-n">Les avis de l’ancien site</span><span class="aj-li-p">190&nbsp;€</span></button></li>
-          </ul>
-        </div>
         <div class="aj-grp">
           <h3 class="aj-grp-t">Sur la fiche produit</h3>
           <ul class="aj-ul">
@@ -982,11 +894,452 @@ body { background: var(--papier); color: var(--ink); }
         </div>
       </div>
     </div>
-    <p class="aj-pied" data-reveal>25 comprises. Les options se décident après l’appel, quand on sait ce qui vous manque. Prix nets en euros, TVA non applicable, art. 293 B du CGI.</p>
+    <p class="aj-pied" data-reveal>26 façons de vendre comprises. Les options payantes sont juste en dessous, et aucune n’est obligatoire. <a class="link-arrow" href="#options">Voir les options</a></p>
   </div>
 </section>
 
-
+<!-- options -->
+<section class="sec op-sec" id="options" data-tone="light" aria-labelledby="op-titre" data-op>
+  <span class="op-ancre" id="composer" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Options, toutes facultatives</p>
+      <h2 class="h2" id="op-titre">La boutique est complète sans elles. <em>Voici ce que chacune change.</em></h2>
+      <p class="sec-lead">Dix options, rangées selon ce qui vous manque, chacune montrée sans et avec. Ajoutez celles qui vous servent&nbsp;: le devis suit, à partir de Signature à 2&nbsp;900&nbsp;€. Rien n’est ajouté sans votre choix.</p>
+    </div>
+    <div class="op">
+      <div class="op-groupes">
+        <article class="op-grp" data-op-grp="g1" aria-labelledby="op-g1-t">
+          <div class="op-grp-tete">
+            <p class="op-grp-r"><span aria-hidden="true">01</span>Pour remplir la boutique</p>
+            <h3 class="op-grp-t" id="op-g1-t">«&nbsp;Je n’ai pas le temps de tout saisir ni de tout écrire.&nbsp;»</h3>
+            <p class="op-grp-s">Vous avez les produits et les informations, pas les soirées pour tout recopier et tout rédiger.</p>
+            <label class="op-grp-tout"><input type="checkbox" class="op-cb" data-op-tout="g1" data-membres="produits textes"><span class="op-sw" aria-hidden="true"><i></i></span><span class="op-grp-tout-t">Prendre les deux<b>+280&nbsp;€</b></span><span class="sr-only">&nbsp;: Fiches au-delà des 20 comprises et Rédaction des fiches produits</span></label>
+          </div>
+          <ul class="op-cartes">
+            <li class="op-carte" data-op-opt="produits" data-prix="130" data-nom="Fiches au-delà des 20 comprises" data-unite="les dix fiches suivantes" data-lot-n="10" data-lot-u="fiches">
+              <div class="op-av" role="img" aria-label="Sans l’option&nbsp;: Un tableur de produits, avec des cases vides. Avec&nbsp;: Des fiches rangées en grille, au même format.">
+                <div class="op-av-p"><span class="op-av-k">Sans</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="14" width="140" height="84" rx="4" fill="#fff" stroke="#C9C9CE"/><rect x="10.5" y="14.5" width="139" height="12" rx="3.5" fill="#E4E4E7"/><path d="M56 14.5V97.5" stroke="#E4E4E7"/><path d="M98 14.5V97.5" stroke="#E4E4E7"/><path d="M124 14.5V97.5" stroke="#E4E4E7"/><path d="M10.5 40H149.5" stroke="#E4E4E7"/><path d="M10.5 52H149.5" stroke="#E4E4E7"/><path d="M10.5 64H149.5" stroke="#E4E4E7"/><path d="M10.5 76H149.5" stroke="#E4E4E7"/><path d="M10.5 88H149.5" stroke="#E4E4E7"/><rect x="15" y="19" width="26" height="3" rx="1.5" fill="#9C9CA3"/><rect x="61" y="19" width="22" height="3" rx="1.5" fill="#9C9CA3"/><rect x="103" y="19" width="14" height="3" rx="1.5" fill="#9C9CA3"/><rect x="129" y="19" width="14" height="3" rx="1.5" fill="#9C9CA3"/><rect x="15" y="31" width="30" height="3" rx="1.5" fill="#C9C9CE"/><rect x="61" y="31" width="24" height="3" rx="1.5" fill="#C9C9CE"/><rect x="103" y="31" width="12" height="3" rx="1.5" fill="#C9C9CE"/><rect x="129" y="31" width="8" height="3" rx="1.5" fill="#C9C9CE"/><rect x="15" y="43" width="38" height="3" rx="1.5" fill="#C9C9CE"/><rect x="61" y="43" width="16" height="3" rx="1.5" fill="#C9C9CE"/><rect x="103" y="43" width="10" height="3" rx="1.5" fill="#C9C9CE"/><rect x="129" y="43" width="14" height="3" rx="1.5" fill="#C9C9CE"/><rect x="15" y="55" width="20" height="3" rx="1.5" fill="#C9C9CE"/><rect x="61" y="55" width="30" height="3" rx="1.5" fill="#C9C9CE"/><rect x="103" y="55" width="6" height="3" rx="1.5" fill="#C9C9CE"/><rect x="129" y="55" width="12" height="3" rx="1.5" fill="#F0C9BF"/><rect x="15" y="67" width="34" height="3" rx="1.5" fill="#C9C9CE"/><rect x="61" y="67" width="18" height="3" rx="1.5" fill="#C9C9CE"/><rect x="103" y="67" width="12" height="3" rx="1.5" fill="#C9C9CE"/><rect x="129" y="67" width="10" height="3" rx="1.5" fill="#C9C9CE"/><rect x="15" y="79" width="26" height="3" rx="1.5" fill="#C9C9CE"/><rect x="61" y="79" width="22" height="3" rx="1.5" fill="#C9C9CE"/><rect x="103" y="79" width="10" height="3" rx="1.5" fill="#C9C9CE"/><rect x="129" y="79" width="6" height="3" rx="1.5" fill="#C9C9CE"/></svg></div>
+                <span class="op-av-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="op-av-p op-avec"><span class="op-av-k">Avec</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="8" width="66" height="46" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="14" y="12" width="58" height="24" rx="2" fill="#F3EFE8"/><path d="M31.799999999999997 23.2h22.400000000000002a11.200000000000001 8.8 0 0 1-22.400000000000002 0z" fill="#C0603F"/><rect x="15" y="41" width="30" height="3.2" rx="1.6" fill="#26262A"/><rect x="15" y="47" width="14" height="3" rx="1.5" fill="#B8402B"/><rect x="84" y="8" width="66" height="46" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="88" y="12" width="58" height="24" rx="2" fill="#F3EFE8"/><rect x="112.5" y="16" width="9" height="18" rx="4.5" fill="#7E9682"/><rect x="89" y="41" width="30" height="3.2" rx="1.6" fill="#26262A"/><rect x="89" y="47" width="14" height="3" rx="1.5" fill="#B8402B"/><rect x="10" y="58" width="66" height="46" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="14" y="62" width="58" height="24" rx="2" fill="#F3EFE8"/><circle cx="43" cy="74.4" r="9.600000000000001" fill="#E9DFD0"/><circle cx="43" cy="74.4" r="6.800000000000001" fill="#F6F2EB"/><rect x="15" y="91" width="30" height="3.2" rx="1.6" fill="#26262A"/><rect x="15" y="97" width="14" height="3" rx="1.5" fill="#B8402B"/><rect x="84" y="58" width="66" height="46" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="88" y="62" width="58" height="24" rx="2" fill="#F3EFE8"/><rect x="110.6" y="71.8" width="11.200000000000001" height="11.200000000000001" rx="1.6" fill="#26262A"/><path d="M121.8 74.2h2.4000000000000004a2.4000000000000004 2.4000000000000004 0 0 1 0 5.6000000000000005h-2.4000000000000004" fill="none" stroke="#26262A" stroke-width="1.2800000000000002"/><rect x="89" y="91" width="30" height="3.2" rx="1.6" fill="#26262A"/><rect x="89" y="97" width="14" height="3" rx="1.5" fill="#B8402B"/></svg></div>
+              </div>
+              <div class="op-carte-c">
+                <h4 class="op-carte-t">Fiches au-delà des 20 comprises</h4>
+                <p class="op-prix"><b>+130&nbsp;€</b><span>les dix fiches suivantes</span></p>
+                <p class="op-carte-d">Les 20&nbsp;premières fiches sont comprises dans Signature et Signature+. Au-delà, je crée les suivantes de la même façon, à partir de votre fichier produits.</p>
+                <ul class="op-compris"><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Titre, prix, variantes et stock saisis</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Photo placée sur chaque fiche</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rangement dans les bonnes collections</span></li></ul>
+                <div class="op-carte-pied">
+                  <button type="button" class="op-add" aria-pressed="false" data-op-add="produits"><span class="op-add-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="op-add-t">Ajouter au devis</span><span class="op-add-ok">Dans le devis</span><span class="sr-only">&nbsp;: Fiches au-delà des 20 comprises</span></button>
+                  <div class="op-lots" data-op-lots="produits" hidden><button type="button" class="op-lots-b" data-op-moins="produits" aria-label="Un lot de moins&nbsp;: Fiches au-delà des 20 comprises"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><output class="op-lots-n" data-op-n="produits">10 fiches</output><button type="button" class="op-lots-b" data-op-plus="produits" aria-label="Un lot de plus&nbsp;: Fiches au-delà des 20 comprises"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+                </div>
+              </div>
+            </li>
+            <li class="op-carte" data-op-opt="textes" data-prix="150" data-nom="Rédaction des fiches produits" data-unite="le lot de 10 fiches" data-lot-n="10" data-lot-u="fiches">
+              <div class="op-av" role="img" aria-label="Sans l’option&nbsp;: Des notes en vrac. Avec&nbsp;: Une fiche rédigée et rangée.">
+                <div class="op-av-p"><span class="op-av-k">Sans</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><g transform="rotate(-3 80 55)"><rect x="20" y="10" width="120" height="90" rx="3" fill="#FBF8F1" stroke="#E2DACB"/><path d="M30 26q6-3 12 0t12 0 12 0 8 0" fill="none" stroke="#8D8D95" stroke-width="1.6" stroke-linecap="round"/><path d="M30 40q5-2 10 0t10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#A9A9B0" stroke-width="1.4" stroke-linecap="round"/><path d="M30 52q5-2 10 0t10 0 10 0" fill="none" stroke="#A9A9B0" stroke-width="1.4" stroke-linecap="round"/><path d="M68 51h22" stroke="#B8402B" stroke-width="1.2" opacity=".7"/><path d="M30 64q5-2 10 0t10 0 10 0 10 0 10 0" fill="none" stroke="#A9A9B0" stroke-width="1.4" stroke-linecap="round"/><path d="M30 78q5-2 10 0t10 0" fill="none" stroke="#A9A9B0" stroke-width="1.4" stroke-linecap="round"/><circle cx="62" cy="78" r="1.4" fill="#A9A9B0"/><circle cx="68" cy="78" r="1.4" fill="#A9A9B0"/></g></svg></div>
+                <span class="op-av-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="op-av-p op-avec"><span class="op-av-k">Avec</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="8" y="8" width="144" height="94" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="15" y="15" width="50" height="50" rx="3" fill="#F3EFE8"/><path d="M25.299999999999997 36.45h29.400000000000002a14.700000000000001 11.55 0 0 1-29.400000000000002 0z" fill="#C0603F"/><ellipse cx="40" cy="49" rx="15" ry="2.2" fill="#000" opacity=".08"/><rect x="73" y="17" width="58" height="5" rx="2.5" fill="#26262A"/><rect x="73" y="27" width="30" height="3" rx="1.5" fill="#B8402B"/><rect x="73" y="37" width="70" height="2.6" rx="1.3" fill="#C9C9CE"/><rect x="73" y="43" width="64" height="2.6" rx="1.3" fill="#C9C9CE"/><rect x="73" y="49" width="68" height="2.6" rx="1.3" fill="#C9C9CE"/><rect x="73" y="55" width="40" height="2.6" rx="1.3" fill="#C9C9CE"/><circle cx="18" cy="75" r="1.7" fill="#B8402B"/><rect x="24" y="73.6" width="44" height="2.8" rx="1.4" fill="#A5A5AC"/><rect x="100" y="73.6" width="30" height="2.8" rx="1.4" fill="#E4E4E7"/><circle cx="18" cy="83.5" r="1.7" fill="#B8402B"/><rect x="24" y="82.1" width="52" height="2.8" rx="1.4" fill="#A5A5AC"/><rect x="100" y="82.1" width="22" height="2.8" rx="1.4" fill="#E4E4E7"/><circle cx="18" cy="92" r="1.7" fill="#B8402B"/><rect x="24" y="90.6" width="36" height="2.8" rx="1.4" fill="#A5A5AC"/><rect x="100" y="90.6" width="34" height="2.8" rx="1.4" fill="#E4E4E7"/></svg></div>
+              </div>
+              <div class="op-carte-c">
+                <h4 class="op-carte-t">Rédaction des fiches produits</h4>
+                <p class="op-prix"><b>+150&nbsp;€</b><span>le lot de 10 fiches</span></p>
+                <p class="op-carte-d">Vos notes deviennent une fiche qui se lit et qui vend. Vous relisez, vous tranchez.</p>
+                <ul class="op-compris"><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Une accroche et un paragraphe utile</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les détails au même endroit sur chaque fiche</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les mentions qui rassurent au bon moment</span></li></ul>
+                <div class="op-carte-pied">
+                  <button type="button" class="op-add" aria-pressed="false" data-op-add="textes"><span class="op-add-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="op-add-t">Ajouter au devis</span><span class="op-add-ok">Dans le devis</span><span class="sr-only">&nbsp;: Rédaction des fiches produits</span></button>
+                  <div class="op-lots" data-op-lots="textes" hidden><button type="button" class="op-lots-b" data-op-moins="textes" aria-label="Un lot de moins&nbsp;: Rédaction des fiches produits"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><output class="op-lots-n" data-op-n="textes">10 fiches</output><button type="button" class="op-lots-b" data-op-plus="textes" aria-label="Un lot de plus&nbsp;: Rédaction des fiches produits"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </article>
+        <article class="op-grp" data-op-grp="g2" aria-labelledby="op-g2-t">
+          <div class="op-grp-tete">
+            <p class="op-grp-r"><span aria-hidden="true">02</span>Pour remplir la boutique</p>
+            <h3 class="op-grp-t" id="op-g2-t">«&nbsp;Mes photos ne font pas encore boutique.&nbsp;»</h3>
+            <p class="op-grp-s">Prises à des jours différents, sur des fonds différents. On les remet d’aplomb, puis on en tire des images qui donnent envie.</p>
+            <label class="op-grp-tout"><input type="checkbox" class="op-cb" data-op-tout="g2" data-membres="photos scene"><span class="op-sw" aria-hidden="true"><i></i></span><span class="op-grp-tout-t">Prendre les deux<b>+290&nbsp;€</b></span><span class="sr-only">&nbsp;: Retouche des photos produits et Produits mis en scène</span></label>
+          </div>
+          <ul class="op-cartes">
+            <li class="op-carte" data-op-opt="photos" data-prix="140" data-nom="Retouche des photos produits" data-unite="le lot de 10 photos" data-lot-n="10" data-lot-u="photos">
+              <div class="op-av" role="img" aria-label="Sans l’option&nbsp;: Trois photos, trois fonds, trois angles. Avec&nbsp;: Trois photos au même fond et au même cadrage.">
+                <div class="op-av-p"><span class="op-av-k">Sans</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="24" width="44" height="58" rx="2" fill="#D8CBB5"/><g transform="rotate(-9 32 60)"><path d="M18 55h28a14 11 0 0 1-28 0z" fill="#C0603F"/></g><rect x="58" y="24" width="44" height="58" rx="2" fill="#B8C3CC"/><g transform="rotate(7 80 60)"><rect x="81.2" y="46.8" width="9.600000000000001" height="19.200000000000003" rx="4.800000000000001" fill="#7E9682"/></g><rect x="106" y="24" width="44" height="58" rx="2" fill="#F2E8D8"/><g transform="rotate(-4 128 60)"><rect x="114.4" y="49.2" width="16.8" height="16.8" rx="2.4" fill="#26262A"/><path d="M131.2 52.8h3.5999999999999996a3.5999999999999996 3.5999999999999996 0 0 1 0 8.4h-3.5999999999999996" fill="none" stroke="#26262A" stroke-width="1.92"/></g></svg></div>
+                <span class="op-av-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="op-av-p op-avec"><span class="op-av-k">Avec</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="24" width="44" height="58" rx="2" fill="#F3EFE8"/><ellipse cx="32" cy="65" rx="12" ry="2.2" fill="#000" opacity=".08"/><path d="M18 53h28a14 11 0 0 1-28 0z" fill="#C0603F"/><rect x="58" y="24" width="44" height="58" rx="2" fill="#F3EFE8"/><ellipse cx="80" cy="65" rx="12" ry="2.2" fill="#000" opacity=".08"/><rect x="74.6" y="42.4" width="10.8" height="21.6" rx="5.4" fill="#7E9682"/><rect x="106" y="24" width="44" height="58" rx="2" fill="#F3EFE8"/><ellipse cx="128" cy="65" rx="12" ry="2.2" fill="#000" opacity=".08"/><rect x="120" y="50" width="14" height="14" rx="2" fill="#26262A"/><path d="M134 53h3a3 3 0 0 1 0 7h-3" fill="none" stroke="#26262A" stroke-width="1.6"/></svg></div>
+              </div>
+              <div class="op-carte-c">
+                <h4 class="op-carte-t">Retouche des photos produits</h4>
+                <p class="op-prix"><b>+140&nbsp;€</b><span>le lot de 10 photos</span></p>
+                <p class="op-carte-d">Vos photos remises d’aplomb&nbsp;: même format, même cadrage, même fond, ombre régulière. Ce sont les vôtres, pas une séance photo.</p>
+                <ul class="op-compris"><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Même format et même cadrage</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fond uni et ombre régulière</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Faites à partir de vos photos</span></li></ul>
+                <div class="op-carte-pied">
+                  <button type="button" class="op-add" aria-pressed="false" data-op-add="photos"><span class="op-add-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="op-add-t">Ajouter au devis</span><span class="op-add-ok">Dans le devis</span><span class="sr-only">&nbsp;: Retouche des photos produits</span></button>
+                  <div class="op-lots" data-op-lots="photos" hidden><button type="button" class="op-lots-b" data-op-moins="photos" aria-label="Un lot de moins&nbsp;: Retouche des photos produits"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><output class="op-lots-n" data-op-n="photos">10 photos</output><button type="button" class="op-lots-b" data-op-plus="photos" aria-label="Un lot de plus&nbsp;: Retouche des photos produits"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+                </div>
+              </div>
+            </li>
+            <li class="op-carte" data-op-opt="scene" data-prix="150" data-nom="Produits mis en scène" data-unite="le lot de 10 visuels" data-lot-n="10" data-lot-u="visuels">
+              <div class="op-av" role="img" aria-label="Sans l’option&nbsp;: Un produit seul sur un fond. Avec&nbsp;: Le même produit posé dans un décor, prêt pour l’accueil.">
+                <div class="op-av-p"><span class="op-av-k">Sans</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="34" y="14" width="92" height="84" rx="3" fill="#F3EFE8"/><ellipse cx="80" cy="71" rx="16" ry="2.2" fill="#000" opacity=".08"/><path d="M64.6 57.9h30.800000000000004a15.400000000000002 12.100000000000001 0 0 1-30.800000000000004 0z" fill="#C0603F"/></svg></div>
+                <span class="op-av-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="op-av-p op-avec"><span class="op-av-k">Avec</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="8" y="8" width="144" height="94" rx="4" fill="#E8D9C6"/><circle cx="120" cy="34" r="15" fill="#F3CFA6" opacity=".9"/><path d="M24 76c4-18 10-30 20-40" fill="none" stroke="#5E7563" stroke-width="1.4"/><ellipse cx="30" cy="58" rx="6.5" ry="2.6" transform="rotate(-40 30 58)" fill="#7E9682"/><ellipse cx="36" cy="48" rx="6.5" ry="2.6" transform="rotate(-25 36 48)" fill="#7E9682"/><ellipse cx="41" cy="40" rx="6.5" ry="2.6" transform="rotate(-10 41 40)" fill="#7E9682"/><ellipse cx="27" cy="66" rx="6.5" ry="2.6" transform="rotate(-55 27 66)" fill="#7E9682"/><rect x="8" y="76" width="144" height="26" fill="#CDB89C"/><rect x="8" y="76" width="144" height="3" fill="#BCA587"/><ellipse cx="76" cy="77" rx="17" ry="2.2" fill="#000" opacity=".08"/><path d="M59.2 62.8h33.6a16.8 13.2 0 0 1-33.6 0z" fill="#C0603F"/><ellipse cx="108" cy="77" rx="8" ry="2.2" fill="#000" opacity=".08"/><rect x="101.7" y="50.8" width="12.600000000000001" height="25.200000000000003" rx="6.300000000000001" fill="#7E9682"/><rect x="18" y="16" width="42" height="4.5" rx="2.25" fill="#26262A"/><rect x="18" y="25" width="28" height="3" rx="1.5" fill="#7D6F60"/></svg></div>
+              </div>
+              <div class="op-carte-c">
+                <h4 class="op-carte-t">Produits mis en scène</h4>
+                <p class="op-prix"><b>+150&nbsp;€</b><span>le lot de 10 visuels</span></p>
+                <p class="op-carte-d">Des images neuves de vos produits mis en scène, faites à partir de vos photos&nbsp;: le premier écran, les bannières, les formats pour vos réseaux.</p>
+                <ul class="op-compris"><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Le visuel du premier écran</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les bannières de collection</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les formats pour vos réseaux</span></li></ul>
+                <div class="op-carte-pied">
+                  <button type="button" class="op-add" aria-pressed="false" data-op-add="scene"><span class="op-add-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="op-add-t">Ajouter au devis</span><span class="op-add-ok">Dans le devis</span><span class="sr-only">&nbsp;: Produits mis en scène</span></button>
+                  <div class="op-lots" data-op-lots="scene" hidden><button type="button" class="op-lots-b" data-op-moins="scene" aria-label="Un lot de moins&nbsp;: Produits mis en scène"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><output class="op-lots-n" data-op-n="scene">10 visuels</output><button type="button" class="op-lots-b" data-op-plus="scene" aria-label="Un lot de plus&nbsp;: Produits mis en scène"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </article>
+        <article class="op-grp" data-op-grp="g3" aria-labelledby="op-g3-t">
+          <div class="op-grp-tete">
+            <p class="op-grp-r"><span aria-hidden="true">03</span>Pour aller plus loin</p>
+            <h3 class="op-grp-t" id="op-g3-t">«&nbsp;Je veux qu’on me fasse confiance du premier coup.&nbsp;»</h3>
+            <p class="op-grp-s">Un vrai logo et une adresse à votre nom&nbsp;: deux détails qu’un client remarque avant de payer.</p>
+            <label class="op-grp-tout"><input type="checkbox" class="op-cb" data-op-tout="g3" data-membres="logo mail"><span class="op-sw" aria-hidden="true"><i></i></span><span class="op-grp-tout-t">Prendre les deux<b>+380&nbsp;€</b></span><span class="sr-only">&nbsp;: Logo et déclinaisons et Adresse e-&#8288;mail à votre nom</span></label>
+          </div>
+          <ul class="op-cartes">
+            <li class="op-carte" data-op-opt="logo" data-prix="290" data-nom="Logo et déclinaisons" data-unite="forfait, fichiers sources compris">
+              <div class="op-av" role="img" aria-label="Sans l’option&nbsp;: Un nom tapé en toutes lettres. Avec&nbsp;: Un logo et ses usages&nbsp;: onglet, pastille, filigrane, étiquette.">
+                <div class="op-av-p"><span class="op-av-k">Sans</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="14" y="30" width="132" height="50" rx="3" fill="#fff" stroke="#C9C9CE"/><text x="80" y="59" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#55555C">faubourg ceramique</text></svg></div>
+                <span class="op-av-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="op-av-p op-avec"><span class="op-av-k">Avec</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><circle cx="38" cy="40" r="22" fill="#26262A"/><text x="38" y="49" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="27" fill="#F6F2EB">F</text><text x="68" y="38" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="17" fill="#26262A">Faubourg</text><text x="69" y="49" font-family="DM Sans,Arial,sans-serif" font-size="6.2" letter-spacing="2" fill="#6A6A72">CÉRAMIQUE</text><rect x="14" y="74" width="40" height="22" rx="4" fill="#E4E4E7"/><circle cx="23" cy="85" r="5" fill="#26262A"/><rect x="31" y="83.5" width="17" height="3" rx="1.5" fill="#A5A5AC"/><circle cx="72" cy="85" r="11" fill="#B8402B"/><text x="72" y="89.5" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="13" fill="#fff">F</text><circle cx="100" cy="85" r="11" fill="none" stroke="#C9C9CE" stroke-width="1.2"/><text x="100" y="89.5" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="13" fill="#C9C9CE">F</text><path d="M120 76h22l4 9-4 9h-22z" fill="#EDE5D8"/><circle cx="125" cy="85" r="1.6" fill="#fff"/><rect x="129" y="83.5" width="11" height="3" rx="1.5" fill="#26262A"/></svg></div>
+              </div>
+              <div class="op-carte-c">
+                <h4 class="op-carte-t">Logo et déclinaisons</h4>
+                <p class="op-prix"><b>+290&nbsp;€</b><span>forfait, fichiers sources compris</span></p>
+                <p class="op-carte-d">Un dessin, puis tous ses usages livrés en fichiers. Vous repartez avec les sources, elles sont à vous. Ce n’est pas une identité de marque complète.</p>
+                <ul class="op-compris"><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Le logo et sa pastille pour les réseaux</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Favicon, version d’une couleur, filigrane, étiquette</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les fichiers sources, à vous</span></li></ul>
+                <div class="op-carte-pied">
+                  <button type="button" class="op-add" aria-pressed="false" data-op-add="logo"><span class="op-add-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="op-add-t">Ajouter au devis</span><span class="op-add-ok">Dans le devis</span><span class="sr-only">&nbsp;: Logo et déclinaisons</span></button>
+                  
+                </div>
+              </div>
+            </li>
+            <li class="op-carte" data-op-opt="mail" data-prix="90" data-nom="Adresse e-&#8288;mail à votre nom" data-unite="reliée à votre nom de domaine">
+              <div class="op-av" role="img" aria-label="Sans l’option&nbsp;: Une adresse Gmail. Avec&nbsp;: Une adresse à votre nom de domaine.">
+                <div class="op-av-p"><span class="op-av-k">Sans</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="44" y="18" width="72" height="46" rx="4" fill="#fff" stroke="#C9C9CE"/><path d="M45 20l35 25 35-25" fill="none" stroke="#C9C9CE" stroke-width="1.2"/><text x="80" y="84" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="7.4" fill="#6A6A72">faubourg.ceramique83@gmail.com</text></svg></div>
+                <span class="op-av-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="op-av-p op-avec"><span class="op-av-k">Avec</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="44" y="18" width="72" height="46" rx="4" fill="#26262A"/><path d="M45 20l35 25 35-25" fill="none" stroke="#F6F2EB" stroke-width="1.2"/><circle cx="110" cy="22" r="6" fill="#B8402B"/><text x="80" y="84" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="7.6" font-weight="600" fill="#26262A">bonjour@faubourg-ceramique.fr</text></svg></div>
+              </div>
+              <div class="op-carte-c">
+                <h4 class="op-carte-t">Adresse e-&#8288;mail à votre nom</h4>
+                <p class="op-prix"><b>+90&nbsp;€</b><span>reliée à votre nom de domaine</span></p>
+                <p class="op-carte-d">Une adresse du type bonjour@votre-boutique.fr à la place d’une adresse Gmail. L’abonnement reste à votre nom.</p>
+                <ul class="op-compris"><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>L’adresse reliée à votre nom de domaine</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>L’abonnement à votre nom</span></li></ul>
+                <div class="op-carte-pied">
+                  <button type="button" class="op-add" aria-pressed="false" data-op-add="mail"><span class="op-add-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="op-add-t">Ajouter au devis</span><span class="op-add-ok">Dans le devis</span><span class="sr-only">&nbsp;: Adresse e-&#8288;mail à votre nom</span></button>
+                  
+                </div>
+              </div>
+            </li>
+          </ul>
+        </article>
+        <article class="op-grp" data-op-grp="g4" aria-labelledby="op-g4-t">
+          <div class="op-grp-tete">
+            <p class="op-grp-r"><span aria-hidden="true">04</span>Pour aller plus loin</p>
+            <h3 class="op-grp-t" id="op-g4-t">«&nbsp;Je veux toucher plus de monde.&nbsp;»</h3>
+            <p class="op-grp-s">Des clients qui lisent l’anglais, des articles qui font revenir.</p>
+            <label class="op-grp-tout"><input type="checkbox" class="op-cb" data-op-tout="g4" data-membres="anglais blog"><span class="op-sw" aria-hidden="true"><i></i></span><span class="op-grp-tout-t">Prendre les deux<b>+580&nbsp;€</b></span><span class="sr-only">&nbsp;: Boutique en anglais et Gabarit d’article de blog</span></label>
+          </div>
+          <ul class="op-cartes">
+            <li class="op-carte" data-op-opt="anglais" data-prix="390" data-nom="Boutique en anglais" data-unite="les pages du site, pas les fiches produits">
+              <div class="op-av" role="img" aria-label="Sans l’option&nbsp;: Une boutique en français seulement. Avec&nbsp;: Un choix de langue, la page en anglais.">
+                <div class="op-av-p"><span class="op-av-k">Sans</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="10" width="140" height="90" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="17" y="18" width="26" height="4" rx="2" fill="#26262A"/><rect x="122" y="15" width="20" height="11" rx="5.5" fill="#E4E4E7"/><text x="132" y="23" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="6.4" font-weight="700" fill="#26262A">FR</text><path d="M10.5 30H149.5" stroke="#E4E4E7"/><text x="18" y="52" font-family="Newsreader,Georgia,serif" font-size="13" fill="#26262A">La table qui ne</text><text x="18" y="67" font-family="Newsreader,Georgia,serif" font-size="13" fill="#26262A">se range pas</text><rect x="18" y="77" width="40" height="11" rx="5.5" fill="#26262A"/></svg></div>
+                <span class="op-av-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="op-av-p op-avec"><span class="op-av-k">Avec</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="10" width="140" height="90" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="17" y="18" width="26" height="4" rx="2" fill="#26262A"/><rect x="106" y="15" width="38" height="11" rx="5.5" fill="#E4E4E7"/><rect x="125" y="15" width="19" height="11" rx="5.5" fill="#26262A"/><text x="115.5" y="23" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="6.4" font-weight="700" fill="#6A6A72">FR</text><text x="134.5" y="23" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="6.4" font-weight="700" fill="#fff">EN</text><path d="M10.5 30H149.5" stroke="#E4E4E7"/><text x="18" y="52" font-family="Newsreader,Georgia,serif" font-size="13" fill="#26262A">A table you</text><text x="18" y="67" font-family="Newsreader,Georgia,serif" font-size="13" fill="#26262A">never put away</text><rect x="18" y="77" width="40" height="11" rx="5.5" fill="#26262A"/></svg></div>
+              </div>
+              <div class="op-carte-c">
+                <h4 class="op-carte-t">Boutique en anglais</h4>
+                <p class="op-prix"><b>+390&nbsp;€</b><span>les pages du site, pas les fiches produits</span></p>
+                <p class="op-carte-d">Les pages du site en anglais, avec le choix de la langue dans l’en-tête. Les fiches produits n’en font pas partie.</p>
+                <ul class="op-compris"><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les pages du site en anglais</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Le choix de la langue dans l’en-tête</span></li></ul>
+                <div class="op-carte-pied">
+                  <button type="button" class="op-add" aria-pressed="false" data-op-add="anglais"><span class="op-add-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="op-add-t">Ajouter au devis</span><span class="op-add-ok">Dans le devis</span><span class="sr-only">&nbsp;: Boutique en anglais</span></button>
+                  
+                </div>
+              </div>
+            </li>
+            <li class="op-carte" data-op-opt="blog" data-prix="190" data-nom="Gabarit d’article de blog" data-unite="la mise en page, pas la rédaction">
+              <div class="op-av" role="img" aria-label="Sans l’option&nbsp;: Pas encore de journal. Avec&nbsp;: Un article mis en page, image et texte.">
+                <div class="op-av-p"><span class="op-av-k">Sans</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="10" width="140" height="90" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="17" y="18" width="26" height="4" rx="2" fill="#26262A"/><rect x="102" y="19" width="18" height="2.6" rx="1.3" fill="#8D8D95"/><rect x="124" y="19" width="18" height="2.6" rx="1.3" fill="#8D8D95"/><path d="M10.5 30H149.5" stroke="#E4E4E7"/><rect x="22" y="42" width="116" height="44" rx="4" fill="none" stroke="#C9C9CE" stroke-dasharray="3 3"/><text x="80" y="67" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="7.4" fill="#8D8D95">Pas encore de journal</text></svg></div>
+                <span class="op-av-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="op-av-p op-avec"><span class="op-av-k">Avec</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="10" width="140" height="90" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="16" y="16" width="128" height="34" rx="3" fill="#E8D9C6"/><circle cx="122" cy="28" r="8" fill="#F3CFA6"/><rect x="16" y="42" width="128" height="8" fill="#CDB89C"/><path d="M47.4 32.1h25.2a12.6 9.9 0 0 1-25.2 0z" fill="#C0603F"/><rect x="79.5" y="24" width="9" height="18" rx="4.5" fill="#7E9682"/><text x="16" y="60" font-family="DM Sans,Arial,sans-serif" font-size="5.6" letter-spacing="1.6" fill="#B8402B">JOURNAL</text><rect x="16" y="64" width="96" height="4.4" rx="2.2" fill="#26262A"/><rect x="16" y="74" width="124" height="2.4" rx="1.2" fill="#C9C9CE"/><rect x="16" y="80" width="118" height="2.4" rx="1.2" fill="#C9C9CE"/><rect x="16" y="86" width="122" height="2.4" rx="1.2" fill="#C9C9CE"/><rect x="16" y="92" width="70" height="2.4" rx="1.2" fill="#C9C9CE"/></svg></div>
+              </div>
+              <div class="op-carte-c">
+                <h4 class="op-carte-t">Gabarit d’article de blog</h4>
+                <p class="op-prix"><b>+190&nbsp;€</b><span>la mise en page, pas la rédaction</span></p>
+                <p class="op-carte-d">Une mise en page pour vos articles&nbsp;: vous écrivez, l’article sort propre à chaque fois. La rédaction reste la vôtre.</p>
+                <ul class="op-compris"><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un gabarit pour tous vos articles</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Modifiable depuis Shopify</span></li></ul>
+                <div class="op-carte-pied">
+                  <button type="button" class="op-add" aria-pressed="false" data-op-add="blog"><span class="op-add-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="op-add-t">Ajouter au devis</span><span class="op-add-ok">Dans le devis</span><span class="sr-only">&nbsp;: Gabarit d’article de blog</span></button>
+                  
+                </div>
+              </div>
+            </li>
+          </ul>
+        </article>
+        <article class="op-grp" data-op-grp="g5" aria-labelledby="op-g5-t">
+          <div class="op-grp-tete">
+            <p class="op-grp-r"><span aria-hidden="true">05</span>Pour une refonte, avec Signature+</p>
+            <h3 class="op-grp-t" id="op-g5-t">«&nbsp;Je quitte un ancien site.&nbsp;»</h3>
+            <p class="op-grp-s">Vos pages et vos avis d’avant suivent. Vous ne repartez pas de zéro.</p>
+            <label class="op-grp-tout"><input type="checkbox" class="op-cb" data-op-tout="g5" data-membres="pages avis"><span class="op-sw" aria-hidden="true"><i></i></span><span class="op-grp-tout-t">Prendre les deux<b>+480&nbsp;€</b></span><span class="sr-only">&nbsp;: Pages de l’ancien site et Avis de l’ancien site</span></label>
+          </div>
+          <ul class="op-cartes">
+            <li class="op-carte" data-op-opt="pages" data-prix="290" data-nom="Pages de l’ancien site" data-unite="jusqu’à 10 pages" data-refonte>
+              <div class="op-av" role="img" aria-label="Sans l’option&nbsp;: Un ancien site et ses pages. Avec&nbsp;: Les mêmes pages, reprises dans la nouvelle boutique.">
+                <div class="op-av-p"><span class="op-av-k">Sans</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="10" width="140" height="90" rx="2" fill="#fff" stroke="#BDBDC4"/><rect x="10.5" y="10.5" width="139" height="13" fill="#D3D3DA"/><text x="16" y="20" font-family="Times New Roman,serif" font-size="8" fill="#444">Mon site</text><rect x="10.5" y="23.5" width="40" height="76" fill="#EFEFF2"/><text x="15" y="36" font-family="Times New Roman,serif" font-size="7.4" fill="#3550A0" text-decoration="underline">Accueil</text><text x="15" y="48" font-family="Times New Roman,serif" font-size="7.4" fill="#3550A0" text-decoration="underline">Nos ateliers</text><text x="15" y="60" font-family="Times New Roman,serif" font-size="7.4" fill="#3550A0" text-decoration="underline">Livraison</text><text x="15" y="72" font-family="Times New Roman,serif" font-size="7.4" fill="#3550A0" text-decoration="underline">Questions</text><text x="15" y="84" font-family="Times New Roman,serif" font-size="7.4" fill="#3550A0" text-decoration="underline">Contact</text><rect x="60" y="32" width="60" height="4" rx="2" fill="#A5A5AC"/><rect x="60" y="44" width="80" height="2.4" rx="1.2" fill="#C9C9CE"/><rect x="60" y="50" width="74" height="2.4" rx="1.2" fill="#C9C9CE"/><rect x="60" y="56" width="78" height="2.4" rx="1.2" fill="#C9C9CE"/><rect x="60" y="62" width="50" height="2.4" rx="1.2" fill="#C9C9CE"/></svg></div>
+                <span class="op-av-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="op-av-p op-avec"><span class="op-av-k">Avec</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="10" width="140" height="90" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="17" y="18" width="26" height="4" rx="2" fill="#26262A"/><rect x="84" y="19" width="14" height="2.6" rx="1.3" fill="#8D8D95"/><rect x="102" y="19" width="18" height="2.6" rx="1.3" fill="#8D8D95"/><rect x="124" y="19" width="18" height="2.6" rx="1.3" fill="#8D8D95"/><path d="M10.5 30H149.5" stroke="#E4E4E7"/><rect x="18" y="37" width="124" height="12" rx="3" fill="#F3EFE8"/><circle cx="26" cy="43" r="3.6" fill="#B8402B"/><path d="M24.4 43l1.2 1.3 2.2-2.6" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="45.6" font-family="DM Sans,Arial,sans-serif" font-size="7.2" fill="#26262A">Nos ateliers</text><rect x="18" y="52" width="124" height="12" rx="3" fill="#F3EFE8"/><circle cx="26" cy="58" r="3.6" fill="#B8402B"/><path d="M24.4 58l1.2 1.3 2.2-2.6" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="60.6" font-family="DM Sans,Arial,sans-serif" font-size="7.2" fill="#26262A">Livraison</text><rect x="18" y="67" width="124" height="12" rx="3" fill="#F3EFE8"/><circle cx="26" cy="73" r="3.6" fill="#B8402B"/><path d="M24.4 73l1.2 1.3 2.2-2.6" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="75.6" font-family="DM Sans,Arial,sans-serif" font-size="7.2" fill="#26262A">Questions</text><rect x="18" y="82" width="124" height="12" rx="3" fill="#F3EFE8"/><circle cx="26" cy="88" r="3.6" fill="#B8402B"/><path d="M24.4 88l1.2 1.3 2.2-2.6" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="90.6" font-family="DM Sans,Arial,sans-serif" font-size="7.2" fill="#26262A">Contact</text></svg></div>
+              </div>
+              <div class="op-carte-c">
+                <h4 class="op-carte-t">Pages de l’ancien site</h4>
+                <p class="op-prix"><b>+290&nbsp;€</b><span>jusqu’à 10 pages</span></p>
+                <p class="op-carte-d">Vos pages d’avant, jusqu’à dix, reprises dans la nouvelle boutique et remises à son dessin. Rien à réécrire de votre côté.</p>
+                <ul class="op-compris"><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jusqu’à 10 pages reprises</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Remises au dessin de la nouvelle boutique</span></li></ul>
+                <div class="op-carte-pied">
+                  <button type="button" class="op-add" aria-pressed="false" data-op-add="pages"><span class="op-add-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="op-add-t">Ajouter au devis</span><span class="op-add-ok">Dans le devis</span><span class="sr-only">&nbsp;: Pages de l’ancien site</span></button>
+                  
+                </div>
+              </div>
+            </li>
+            <li class="op-carte" data-op-opt="avis" data-prix="190" data-nom="Avis de l’ancien site" data-unite="non facturé s’ils ne sont pas récupérables" data-refonte>
+              <div class="op-av" role="img" aria-label="Sans l’option&nbsp;: Une fiche sans aucun avis. Avec&nbsp;: La même fiche avec ses avis d’avant.">
+                <div class="op-av-p"><span class="op-av-k">Sans</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="10" width="140" height="90" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="16" y="16" width="46" height="46" rx="3" fill="#F3EFE8"/><ellipse cx="39" cy="51" rx="14" ry="2.2" fill="#000" opacity=".08"/><path d="M25 39h28a14 11 0 0 1-28 0z" fill="#C0603F"/><rect x="70" y="20" width="50" height="4.4" rx="2.2" fill="#26262A"/><rect x="70" y="30" width="22" height="3" rx="1.5" fill="#B8402B"/><path d="M74.0 42.0L75.1 44.5L77.8 44.8L75.7 46.6L76.4 49.2L74.0 47.8L71.6 49.2L72.3 46.6L70.2 44.8L72.9 44.5z" fill="none" stroke="#C9C9CE" stroke-width=".9"/><path d="M84.0 42.0L85.1 44.5L87.8 44.8L85.7 46.6L86.4 49.2L84.0 47.8L81.6 49.2L82.3 46.6L80.2 44.8L82.9 44.5z" fill="none" stroke="#C9C9CE" stroke-width=".9"/><path d="M94.0 42.0L95.1 44.5L97.8 44.8L95.7 46.6L96.4 49.2L94.0 47.8L91.6 49.2L92.3 46.6L90.2 44.8L92.9 44.5z" fill="none" stroke="#C9C9CE" stroke-width=".9"/><path d="M104.0 42.0L105.1 44.5L107.8 44.8L105.7 46.6L106.4 49.2L104.0 47.8L101.6 49.2L102.3 46.6L100.2 44.8L102.9 44.5z" fill="none" stroke="#C9C9CE" stroke-width=".9"/><path d="M114.0 42.0L115.1 44.5L117.8 44.8L115.7 46.6L116.4 49.2L114.0 47.8L111.6 49.2L112.3 46.6L110.2 44.8L112.9 44.5z" fill="none" stroke="#C9C9CE" stroke-width=".9"/><text x="70" y="62" font-family="DM Sans,Arial,sans-serif" font-size="6.8" fill="#8D8D95">Aucun avis</text><path d="M16 72H144" stroke="#E4E4E7"/><rect x="16" y="80" width="90" height="2.4" rx="1.2" fill="#E4E4E7"/><rect x="16" y="87" width="70" height="2.4" rx="1.2" fill="#E4E4E7"/></svg></div>
+                <span class="op-av-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="op-av-p op-avec"><span class="op-av-k">Avec</span><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><rect x="10" y="10" width="140" height="90" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="16" y="16" width="46" height="46" rx="3" fill="#F3EFE8"/><ellipse cx="39" cy="51" rx="14" ry="2.2" fill="#000" opacity=".08"/><path d="M25 39h28a14 11 0 0 1-28 0z" fill="#C0603F"/><rect x="70" y="20" width="50" height="4.4" rx="2.2" fill="#26262A"/><rect x="70" y="30" width="22" height="3" rx="1.5" fill="#B8402B"/><path d="M74.0 42.0L75.1 44.5L77.8 44.8L75.7 46.6L76.4 49.2L74.0 47.8L71.6 49.2L72.3 46.6L70.2 44.8L72.9 44.5z" fill="#B8402B" stroke="#B8402B" stroke-width=".9"/><path d="M84.0 42.0L85.1 44.5L87.8 44.8L85.7 46.6L86.4 49.2L84.0 47.8L81.6 49.2L82.3 46.6L80.2 44.8L82.9 44.5z" fill="#B8402B" stroke="#B8402B" stroke-width=".9"/><path d="M94.0 42.0L95.1 44.5L97.8 44.8L95.7 46.6L96.4 49.2L94.0 47.8L91.6 49.2L92.3 46.6L90.2 44.8L92.9 44.5z" fill="#B8402B" stroke="#B8402B" stroke-width=".9"/><path d="M104.0 42.0L105.1 44.5L107.8 44.8L105.7 46.6L106.4 49.2L104.0 47.8L101.6 49.2L102.3 46.6L100.2 44.8L102.9 44.5z" fill="#B8402B" stroke="#B8402B" stroke-width=".9"/><path d="M114.0 42.0L115.1 44.5L117.8 44.8L115.7 46.6L116.4 49.2L114.0 47.8L111.6 49.2L112.3 46.6L110.2 44.8L112.9 44.5z" fill="#B8402B" stroke="#B8402B" stroke-width=".9"/><text x="70" y="62" font-family="DM Sans,Arial,sans-serif" font-size="6.4" fill="#55555C">Repris de l’ancien site</text><rect x="16" y="70" width="62" height="24" rx="4" fill="#F3EFE8"/><rect x="21" y="76" width="48" height="2.4" rx="1.2" fill="#A5A5AC"/><rect x="21" y="82" width="40" height="2.4" rx="1.2" fill="#A5A5AC"/><rect x="21" y="88" width="20" height="2.4" rx="1.2" fill="#26262A"/><rect x="82" y="70" width="62" height="24" rx="4" fill="#F3EFE8"/><rect x="87" y="76" width="50" height="2.4" rx="1.2" fill="#A5A5AC"/><rect x="87" y="82" width="34" height="2.4" rx="1.2" fill="#A5A5AC"/><rect x="87" y="88" width="22" height="2.4" rx="1.2" fill="#26262A"/></svg></div>
+              </div>
+              <div class="op-carte-c">
+                <h4 class="op-carte-t">Avis de l’ancien site</h4>
+                <p class="op-prix"><b>+190&nbsp;€</b><span>non facturé s’ils ne sont pas récupérables</span></p>
+                <p class="op-carte-d">Vos avis clients repris sur les bonnes fiches, pour ne pas repartir de zéro. S’ils ne sont pas récupérables, l’option n’est pas facturée.</p>
+                <ul class="op-compris"><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les avis replacés sur les bonnes fiches</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Non facturé s’ils ne sont pas récupérables</span></li></ul>
+                <div class="op-carte-pied">
+                  <button type="button" class="op-add" aria-pressed="false" data-op-add="avis"><span class="op-add-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="op-add-t">Ajouter au devis</span><span class="op-add-ok">Dans le devis</span><span class="sr-only">&nbsp;: Avis de l’ancien site</span></button>
+                  
+                </div>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+      <aside class="op-cote" aria-label="Votre devis" data-op-cote>
+        <div class="op-barre">
+          <button type="button" class="op-barre-b" aria-expanded="false" aria-controls="op-corps"><span class="op-barre-k">Votre devis<small data-op-resume>Signature seule</small></span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="op-barre-tot"><output data-op-total>2&nbsp;900&nbsp;€</output></p>
+        </div>
+        <div class="op-corps" id="op-corps">
+          <div class="op-devis">
+            <p class="op-devis-k">Votre devis</p>
+            <fieldset class="op-base">
+              <legend class="sr-only">Votre offre</legend>
+              <label><input type="radio" name="op-base" value="sig" data-op-base checked><span><b>Signature</b><small>Nouvelle boutique</small></span><em>2&nbsp;900&nbsp;€</em></label>
+              <label><input type="radio" name="op-base" value="plus" data-op-base><span><b>Signature+</b><small>Refonte ou migration</small></span><em>3&nbsp;500&nbsp;€</em></label>
+            </fieldset>
+            <ul class="op-devis-l" data-op-lignes></ul>
+            <p class="op-devis-vide" data-op-vide>Aucune option pour l’instant. La boutique est complète sans elles.</p>
+            <p class="op-devis-msg" data-op-msg hidden></p>
+            <div class="op-devis-t"><span>Total</span><output data-op-total>2&nbsp;900&nbsp;€</output></div>
+            <p class="op-devis-tva">Prix fixe, écrit au devis avant de commencer. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
+            <a class="btn btn-verm op-go" href="rendez-vous.html?objet=creation" data-op-go><span class="btn-txt"><span>Parler de ce devis</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <p class="op-devis-n">Les options se décident après l’appel, quand on sait ce qui vous manque.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="op-esp">
+      <div class="op-esp-tete">
+        <p class="kicker">Dans votre espace client</p>
+        <h3 class="op-esp-t">Une option choisie, <em>c’est une ligne que vous suivez.</em></h3>
+        <p class="op-esp-l">Chaque option a sa carte dans votre espace&nbsp;: où elle en est, ce qu’il me faut de vous, ce que je vous ai déjà remis. Choisissez une option pour voir sa carte, puis l’écran où vous la suivrez.</p>
+        <div class="op-esp-choix" role="group" aria-label="Voir la carte d’une option">
+          <button type="button" class="op-esp-b" data-op-esp="produits" aria-pressed="false"><i aria-hidden="true"></i>Fiches au-delà des 20 comprises</button>
+          <button type="button" class="op-esp-b" data-op-esp="textes" aria-pressed="false"><i aria-hidden="true"></i>Rédaction des fiches produits</button>
+          <button type="button" class="op-esp-b" data-op-esp="photos" aria-pressed="false"><i aria-hidden="true"></i>Retouche des photos produits</button>
+          <button type="button" class="op-esp-b" data-op-esp="scene" aria-pressed="true"><i aria-hidden="true"></i>Produits mis en scène</button>
+          <button type="button" class="op-esp-b" data-op-esp="logo" aria-pressed="false"><i aria-hidden="true"></i>Logo et déclinaisons</button>
+          <button type="button" class="op-esp-b" data-op-esp="mail" aria-pressed="false"><i aria-hidden="true"></i>Adresse e-&#8288;mail à votre nom</button>
+          <button type="button" class="op-esp-b" data-op-esp="anglais" aria-pressed="false"><i aria-hidden="true"></i>Boutique en anglais</button>
+          <button type="button" class="op-esp-b" data-op-esp="blog" aria-pressed="false"><i aria-hidden="true"></i>Gabarit d’article de blog</button>
+          <button type="button" class="op-esp-b" data-op-esp="pages" aria-pressed="false"><i aria-hidden="true"></i>Pages de l’ancien site</button>
+          <button type="button" class="op-esp-b" data-op-esp="avis" aria-pressed="false"><i aria-hidden="true"></i>Avis de l’ancien site</button>
+        </div>
+        <p class="op-esp-lien"><a class="link-arrow" href="espace-client.html">Ce que contient l’espace client</a></p>
+      </div>
+      <div class="op-esp-vue">
+          <article class="op-vig op-cours" data-op-vig="produits" hidden aria-labelledby="op-vig-produits">
+            <div class="op-vig-chrome" aria-hidden="true"><span class="op-dots"><i></i><i></i><i></i></span><span>Votre espace · Votre commande</span></div>
+            <div class="op-vig-in">
+              <div class="op-vig-tete">
+                <div><p class="op-vig-n" id="op-vig-produits">Fiches au-delà des 20 comprises</p><p class="op-vig-u">10 fiches · 130&nbsp;€</p></div>
+                <span class="op-etat"><i class="op-pt" aria-hidden="true"></i>En cours</span>
+              </div>
+              <div class="op-vig-prog"><span class="op-vig-jauge" aria-hidden="true"><i style="--p:60%"></i></span><span class="op-vig-c">6&nbsp;sur&nbsp;10 fiches en ligne</span></div>
+              <dl class="op-vig-dl">
+                <div><dt>À fournir par vous</dt><dd><span class="op-vig-f op-ok"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Votre fichier produits&nbsp;: titres, prix, variantes, stock. Reçu.</span></span></dd></div>
+                <div><dt>Déjà livré</dt><dd>Six fiches en ligne, rangées dans leur collection.</dd></div>
+                <div><dt>Prochaine étape</dt><dd>Je crée les quatre dernières, puis vous vérifiez les prix.</dd></div>
+              </dl>
+              <p class="op-vig-go"><a class="link-arrow" href="espace/commande.html#t-opts" target="_blank" rel="noopener">Voir l’écran «&nbsp;Votre commande&nbsp;»<span class="sr-only"> de l’espace client (nouvel onglet)</span></a></p>
+            </div>
+          </article>
+          <article class="op-vig op-cours" data-op-vig="textes" hidden aria-labelledby="op-vig-textes">
+            <div class="op-vig-chrome" aria-hidden="true"><span class="op-dots"><i></i><i></i><i></i></span><span>Votre espace · Rédaction des fiches</span></div>
+            <div class="op-vig-in">
+              <div class="op-vig-tete">
+                <div><p class="op-vig-n" id="op-vig-textes">Rédaction des fiches produits</p><p class="op-vig-u">10 fiches · 150&nbsp;€</p></div>
+                <span class="op-etat"><i class="op-pt" aria-hidden="true"></i>En cours</span>
+              </div>
+              <div class="op-vig-prog"><span class="op-vig-jauge" aria-hidden="true"><i style="--p:60%"></i></span><span class="op-vig-c">6&nbsp;sur&nbsp;10 fiches écrites</span></div>
+              <dl class="op-vig-dl">
+                <div><dt>À fournir par vous</dt><dd><span class="op-vig-f op-ok"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vos notes sur chaque produit. Reçues.</span></span></dd></div>
+                <div><dt>Déjà livré</dt><dd>Les textes de six fiches, à relire.</dd></div>
+                <div><dt>Prochaine étape</dt><dd>Je dépose ici les quatre derniers textes.</dd></div>
+              </dl>
+              <p class="op-vig-go"><a class="link-arrow" href="espace/option-redaction.html" target="_blank" rel="noopener">Voir l’écran «&nbsp;Rédaction des fiches&nbsp;»<span class="sr-only"> de l’espace client (nouvel onglet)</span></a></p>
+            </div>
+          </article>
+          <article class="op-vig op-fournir" data-op-vig="photos" hidden aria-labelledby="op-vig-photos">
+            <div class="op-vig-chrome" aria-hidden="true"><span class="op-dots"><i></i><i></i><i></i></span><span>Votre espace · Fichiers et documents</span></div>
+            <div class="op-vig-in">
+              <div class="op-vig-tete">
+                <div><p class="op-vig-n" id="op-vig-photos">Retouche des photos produits</p><p class="op-vig-u">10 photos · 140&nbsp;€</p></div>
+                <span class="op-etat"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v4h14v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>À fournir</span>
+              </div>
+              <div class="op-vig-prog"><span class="op-vig-jauge" aria-hidden="true"><i style="--p:0%"></i></span><span class="op-vig-c">0&nbsp;sur&nbsp;10 photos prêtes</span></div>
+              <dl class="op-vig-dl">
+                <div><dt>À fournir par vous</dt><dd><span class="op-vig-f op-att"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Vos photos d’origine, en pleine taille, une par produit.</span></span></dd></div>
+                <div><dt>Déjà livré</dt><dd>Rien pour l’instant&nbsp;: tout part de vos fichiers.</dd></div>
+                <div><dt>Prochaine étape</dt><dd>Dès réception, je vous montre deux photos pour valider le fond.</dd></div>
+              </dl>
+              <p class="op-vig-go"><a class="link-arrow" href="espace/fichiers.html" target="_blank" rel="noopener">Voir l’écran «&nbsp;Fichiers et documents&nbsp;»<span class="sr-only"> de l’espace client (nouvel onglet)</span></a></p>
+            </div>
+          </article>
+          <article class="op-vig op-fournir" data-op-vig="scene" aria-labelledby="op-vig-scene">
+            <div class="op-vig-chrome" aria-hidden="true"><span class="op-dots"><i></i><i></i><i></i></span><span>Votre espace · Produits mis en scène</span></div>
+            <div class="op-vig-in">
+              <div class="op-vig-tete">
+                <div><p class="op-vig-n" id="op-vig-scene">Produits mis en scène</p><p class="op-vig-u">10 visuels · 150&nbsp;€</p></div>
+                <span class="op-etat"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v4h14v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>À fournir</span>
+              </div>
+              <div class="op-vig-prog"><span class="op-vig-jauge" aria-hidden="true"><i style="--p:70%"></i></span><span class="op-vig-c">7&nbsp;sur&nbsp;10 visuels livrés</span></div>
+              <dl class="op-vig-dl">
+                <div><dt>À fournir par vous</dt><dd><span class="op-vig-f op-att"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Les photos de vos trois nouveautés&nbsp;: une vue d’ensemble et deux détails chacune.</span></span></dd></div>
+                <div><dt>Déjà livré</dt><dd>Sept visuels&nbsp;: l’accueil, les bannières, la collection.</dd></div>
+                <div><dt>Prochaine étape</dt><dd>Je livre les trois derniers dès que vos photos sont là.</dd></div>
+              </dl>
+              <p class="op-vig-go"><a class="link-arrow" href="espace/option-scene.html" target="_blank" rel="noopener">Voir l’écran «&nbsp;Produits mis en scène&nbsp;»<span class="sr-only"> de l’espace client (nouvel onglet)</span></a></p>
+            </div>
+          </article>
+          <article class="op-vig op-cours" data-op-vig="logo" hidden aria-labelledby="op-vig-logo">
+            <div class="op-vig-chrome" aria-hidden="true"><span class="op-dots"><i></i><i></i><i></i></span><span>Votre espace · Votre commande</span></div>
+            <div class="op-vig-in">
+              <div class="op-vig-tete">
+                <div><p class="op-vig-n" id="op-vig-logo">Logo et déclinaisons</p><p class="op-vig-u">forfait · 290&nbsp;€</p></div>
+                <span class="op-etat"><i class="op-pt" aria-hidden="true"></i>En cours</span>
+              </div>
+              <div class="op-vig-prog"><span class="op-vig-jauge" aria-hidden="true"><i style="--p:50%"></i></span><span class="op-vig-c">1&nbsp;sur&nbsp;2 étapes</span></div>
+              <dl class="op-vig-dl">
+                <div><dt>À fournir par vous</dt><dd><span class="op-vig-f op-ok"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Votre nom tel que vous l’écrivez, et deux ou trois marques que vous aimez. Reçu.</span></span></dd></div>
+                <div><dt>Déjà livré</dt><dd>Deux pistes de logo, à comparer.</dd></div>
+                <div><dt>Prochaine étape</dt><dd>Vous choisissez une piste, je décline tous les usages.</dd></div>
+              </dl>
+              <p class="op-vig-go"><a class="link-arrow" href="espace/commande.html#t-opts" target="_blank" rel="noopener">Voir l’écran «&nbsp;Votre commande&nbsp;»<span class="sr-only"> de l’espace client (nouvel onglet)</span></a></p>
+            </div>
+          </article>
+          <article class="op-vig op-fournir" data-op-vig="mail" hidden aria-labelledby="op-vig-mail">
+            <div class="op-vig-chrome" aria-hidden="true"><span class="op-dots"><i></i><i></i><i></i></span><span>Votre espace · Votre commande</span></div>
+            <div class="op-vig-in">
+              <div class="op-vig-tete">
+                <div><p class="op-vig-n" id="op-vig-mail">Adresse e-&#8288;mail à votre nom</p><p class="op-vig-u">une adresse · 90&nbsp;€</p></div>
+                <span class="op-etat"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v4h14v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>À fournir</span>
+              </div>
+              <div class="op-vig-prog"><span class="op-vig-jauge" aria-hidden="true"><i style="--p:0%"></i></span><span class="op-vig-c">0&nbsp;sur&nbsp;1 adresse reliée</span></div>
+              <dl class="op-vig-dl">
+                <div><dt>À fournir par vous</dt><dd><span class="op-vig-f op-att"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>L’accès à votre nom de domaine, et l’adresse que vous voulez (bonjour@, contact@).</span></span></dd></div>
+                <div><dt>Déjà livré</dt><dd>Rien pour l’instant.</dd></div>
+                <div><dt>Prochaine étape</dt><dd>Je relie l’adresse et vous envoie un message d’essai.</dd></div>
+              </dl>
+              <p class="op-vig-go"><a class="link-arrow" href="espace/commande.html#t-opts" target="_blank" rel="noopener">Voir l’écran «&nbsp;Votre commande&nbsp;»<span class="sr-only"> de l’espace client (nouvel onglet)</span></a></p>
+            </div>
+          </article>
+          <article class="op-vig op-fournir" data-op-vig="anglais" hidden aria-labelledby="op-vig-anglais">
+            <div class="op-vig-chrome" aria-hidden="true"><span class="op-dots"><i></i><i></i><i></i></span><span>Votre espace · Votre commande</span></div>
+            <div class="op-vig-in">
+              <div class="op-vig-tete">
+                <div><p class="op-vig-n" id="op-vig-anglais">Boutique en anglais</p><p class="op-vig-u">pages du site · 390&nbsp;€</p></div>
+                <span class="op-etat"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v4h14v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>À fournir</span>
+              </div>
+              <div class="op-vig-prog"><span class="op-vig-jauge" aria-hidden="true"><i style="--p:0%"></i></span><span class="op-vig-c">0&nbsp;sur&nbsp;1 version relue</span></div>
+              <dl class="op-vig-dl">
+                <div><dt>À fournir par vous</dt><dd><span class="op-vig-f op-att"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Votre relecture de la version anglaise, page par page.</span></span></dd></div>
+                <div><dt>Déjà livré</dt><dd>Les pages du site en anglais, en brouillon.</dd></div>
+                <div><dt>Prochaine étape</dt><dd>Après votre relecture, je mets l’anglais en ligne.</dd></div>
+              </dl>
+              <p class="op-vig-go"><a class="link-arrow" href="espace/commande.html#t-opts" target="_blank" rel="noopener">Voir l’écran «&nbsp;Votre commande&nbsp;»<span class="sr-only"> de l’espace client (nouvel onglet)</span></a></p>
+            </div>
+          </article>
+          <article class="op-vig op-livre" data-op-vig="blog" hidden aria-labelledby="op-vig-blog">
+            <div class="op-vig-chrome" aria-hidden="true"><span class="op-dots"><i></i><i></i><i></i></span><span>Votre espace · Votre commande</span></div>
+            <div class="op-vig-in">
+              <div class="op-vig-tete">
+                <div><p class="op-vig-n" id="op-vig-blog">Gabarit d’article de blog</p><p class="op-vig-u">un gabarit · 190&nbsp;€</p></div>
+                <span class="op-etat"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Livré</span>
+              </div>
+              <div class="op-vig-prog"><span class="op-vig-jauge" aria-hidden="true"><i style="--p:100%"></i></span><span class="op-vig-c">1&nbsp;sur&nbsp;1 gabarit</span></div>
+              <dl class="op-vig-dl">
+                <div><dt>À fournir par vous</dt><dd><span class="op-vig-f op-ok"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un premier article, texte et photos, pour essayer le gabarit. Reçu.</span></span></dd></div>
+                <div><dt>Déjà livré</dt><dd>Le gabarit, avec votre premier article en place.</dd></div>
+                <div><dt>Prochaine étape</dt><dd>Vous publiez les suivants vous-même, depuis Shopify.</dd></div>
+              </dl>
+              <p class="op-vig-go"><a class="link-arrow" href="espace/commande.html#t-opts" target="_blank" rel="noopener">Voir l’écran «&nbsp;Votre commande&nbsp;»<span class="sr-only"> de l’espace client (nouvel onglet)</span></a></p>
+            </div>
+          </article>
+          <article class="op-vig op-cours" data-op-vig="pages" hidden aria-labelledby="op-vig-pages">
+            <div class="op-vig-chrome" aria-hidden="true"><span class="op-dots"><i></i><i></i><i></i></span><span>Votre espace · Votre commande</span></div>
+            <div class="op-vig-in">
+              <div class="op-vig-tete">
+                <div><p class="op-vig-n" id="op-vig-pages">Pages de l’ancien site</p><p class="op-vig-u">jusqu’à 10 pages · 290&nbsp;€</p></div>
+                <span class="op-etat"><i class="op-pt" aria-hidden="true"></i>En cours</span>
+              </div>
+              <div class="op-vig-prog"><span class="op-vig-jauge" aria-hidden="true"><i style="--p:50%"></i></span><span class="op-vig-c">4&nbsp;sur&nbsp;8 pages reprises</span></div>
+              <dl class="op-vig-dl">
+                <div><dt>À fournir par vous</dt><dd><span class="op-vig-f op-ok"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>L’adresse de l’ancien site et la liste des pages à garder. Reçues.</span></span></dd></div>
+                <div><dt>Déjà livré</dt><dd>Quatre pages reprises, à relire.</dd></div>
+                <div><dt>Prochaine étape</dt><dd>Je reprends les quatre suivantes.</dd></div>
+              </dl>
+              <p class="op-vig-go"><a class="link-arrow" href="espace/commande.html#t-opts" target="_blank" rel="noopener">Voir l’écran «&nbsp;Votre commande&nbsp;»<span class="sr-only"> de l’espace client (nouvel onglet)</span></a></p>
+            </div>
+          </article>
+          <article class="op-vig op-cours" data-op-vig="avis" hidden aria-labelledby="op-vig-avis">
+            <div class="op-vig-chrome" aria-hidden="true"><span class="op-dots"><i></i><i></i><i></i></span><span>Votre espace · Votre commande</span></div>
+            <div class="op-vig-in">
+              <div class="op-vig-tete">
+                <div><p class="op-vig-n" id="op-vig-avis">Avis de l’ancien site</p><p class="op-vig-u">reprise · 190&nbsp;€</p></div>
+                <span class="op-etat"><i class="op-pt" aria-hidden="true"></i>En cours</span>
+              </div>
+              <div class="op-vig-prog"><span class="op-vig-jauge" aria-hidden="true"><i style="--p:50%"></i></span><span class="op-vig-c">1&nbsp;sur&nbsp;2 étapes</span></div>
+              <dl class="op-vig-dl">
+                <div><dt>À fournir par vous</dt><dd><span class="op-vig-f op-ok"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un accès à l’ancien site, ou l’export de vos avis. Reçu.</span></span></dd></div>
+                <div><dt>Déjà livré</dt><dd>Les avis récupérés, prêts à placer.</dd></div>
+                <div><dt>Prochaine étape</dt><dd>Je les place sur les fiches correspondantes.</dd></div>
+              </dl>
+              <p class="op-vig-go"><a class="link-arrow" href="espace/commande.html#t-opts" target="_blank" rel="noopener">Voir l’écran «&nbsp;Votre commande&nbsp;»<span class="sr-only"> de l’espace client (nouvel onglet)</span></a></p>
+            </div>
+          </article>
+        <p class="op-esp-note">Exemple de suivi. Les dates et les étapes sont celles de votre projet, écrites avec vous.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /options -->
 
 <section class="sec risq-sec" id="risque" data-tone="light" aria-labelledby="risq-t">
   <div class="wrap">
