@@ -1,0 +1,15 @@
+/* Grande image d'une démo, posée par outils-site/visuels/poser.js. Le texte vit dans la moitié gauche, laissée vide par l'image. */
+.vis{position:relative;overflow:hidden;background:var(--vis-fond);color:var(--vis-encre)}
+.vis picture,.vis img{display:block;width:100%}
+.vis img{height:clamp(480px,52vw,820px);object-fit:cover;object-position:right center}
+.vis__txt{position:absolute;inset:0 auto 0 0;display:grid;align-content:center;justify-items:start;gap:18px;width:min(44%,620px);padding-left:max(24px,calc((100vw - 1320px)/2),var(--vis-gauche,0px));margin:0}
+.vis__txt h2{margin:0;color:inherit;font-size:clamp(2rem,3.6vw,3.7rem);line-height:1.06;text-wrap:balance;max-width:var(--vis-titre,none)}
+.vis__txt p{margin:0;color:inherit;font-size:1.0625rem;line-height:1.55;max-width:34ch}
+.vis a{display:inline-flex;align-items:center;min-height:48px;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.vis a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+/* l'affiche ajoutée dans le cadre vide de Premier Tirage */
+.vis__cadre{position:absolute;display:grid;place-items:center;text-align:center;pointer-events:none}
+@media (max-width:760px){
+  .vis img{height:auto;aspect-ratio:5/4;object-position:right center}
+  .vis__txt{position:static;width:auto;padding:44px 20px 32px;gap:14px}
+}

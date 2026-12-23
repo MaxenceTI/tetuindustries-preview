@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../commun/votre-nom.css?v=20261223">
 <script src="assets/js/table-nom.js?v=20261223"></script>
 <script src="../commun/votre-nom.js?v=20261223"></script>
+<link rel="stylesheet" href="../commun/visuel.css?v=20261223">
 </head>
 <body class="page-accueil">
 <style data-retour-ti-css>[data-retour-ti] .rt-c{display:none}@media (max-width:640px){[data-retour-ti]{display:grid!important;grid-template-columns:1fr auto;column-gap:12px!important;row-gap:0!important;padding:6px 16px!important}[data-retour-ti]>:nth-child(1){grid-column:1;grid-row:1}[data-retour-ti]>:nth-child(3){grid-column:2;grid-row:1;text-align:right}[data-retour-ti]>:nth-child(2){grid-column:1/-1;grid-row:2}[data-retour-ti] .rt-l{display:none}[data-retour-ti] .rt-c{display:inline}}</style><p data-retour-ti style="margin:0;padding:9px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;background:#0d0d0d;color:#f4f1ea;font:500 13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><span>Concept réalisé par TETU Industries</span><a data-essai-ti href="coffret.html" style="color:#f4f1ea;text-decoration:underline;text-underline-offset:3px;padding:6px 0">À essayer&nbsp;: composer un coffret de trois</a><a href="../../portfolio.html#cire-et-sel" target="_top" style="color:#f4f1ea;text-decoration:underline;text-underline-offset:3px;padding:6px 0"><span aria-hidden="true">← </span><span class="rt-l">Retour au portfolio</span><span class="rt-c">Portfolio</span></a></p>
@@ -63,6 +64,13 @@
   </div>
 </section>
 
+<!-- visuel -->
+<section class="vis" aria-labelledby="vis-t" style="--vis-fond:#1B1317;--vis-encre:#F4EADB">
+  <div class="vis__txt"><h2 class="h2" id="vis-t">Le soir commence ici.</h2><p>Une mèche de coton, une cire végétale, un pot de grès qu’on garde et qu’on recharge.</p><a href="collection.html">Voir les neuf senteurs</a></div>
+  <picture><source type="image/avif" srcset="assets/img/vis-hero-800.avif 800w, assets/img/vis-hero-1400.avif 1400w" sizes="100vw"><img src="assets/img/vis-hero-1400.webp" srcset="assets/img/vis-hero-800.webp 800w, assets/img/vis-hero-1400.webp 1400w" sizes="100vw" width="1280" height="720" alt="Trois bougies allumées dans des pots de grès, sur une table en bois sombre." loading="lazy" decoding="async"></picture>
+</section>
+<!-- /visuel -->
+
 <section class="faits" aria-label="Ce que contient chaque bougie">
   <div class="conteneur">
     <ul>
@@ -97,6 +105,19 @@
     <p class="etagere__suite"><a class="lien" href="collection.html">Toute la gamme, avec les filtres par ambiance<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
+
+<!-- gamme -->
+<section class="section soiree" id="soiree" aria-labelledby="soiree-titre">
+  <div class="conteneur">
+    <header class="tete tete--duo" data-vu><div><p class="cote">Une soirée</p><h2 id="soiree-titre" class="h2">Trois heures, <em>trois lumières.</em></h2></div><p class="tete__texte">On n’allume pas la même bougie pour cuisiner et pour s’endormir. Suivez la soirée, pièce par pièce.</p></header>
+    <ol class="soiree__liste" data-vu>
+      <li><a class="soiree__p" href="produit.html?bougie=pain-d-epices"><span class="soiree__h">19 h, la cuisine</span><span class="soiree__vis" data-bougie="pain-d-epices" data-taille="120" data-cadre="serre" data-allumee></span><b>Pain d’épices</b><span class="soiree__t">Pendant que le four chauffe et que tout le monde passe goûter.</span></a></li>
+      <li><a class="soiree__p" href="produit.html?bougie=feu-de-varech"><span class="soiree__h">21 h, le salon</span><span class="soiree__vis" data-bougie="feu-de-varech" data-taille="400" data-cadre="serre" data-allumee></span><b>Feu de varech</b><span class="soiree__t">La fumée de la dune, pour les conversations qui durent.</span></a></li>
+      <li><a class="soiree__p" href="produit.html?bougie=lavande-grise"><span class="soiree__h">23 h, la chambre</span><span class="soiree__vis" data-bougie="lavande-grise" data-taille="220" data-cadre="serre" data-allumee></span><b>Lavande grise</b><span class="soiree__t">Une heure, puis on souffle. Le parfum reste.</span></a></li>
+    </ol>
+  </div>
+</section>
+<!-- /gamme -->
 
 <section class="section section--suie duo" id="coffret" aria-labelledby="coffret-titre">
   <div class="conteneur duo__grille">

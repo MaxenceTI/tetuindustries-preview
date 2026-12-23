@@ -1020,3 +1020,16 @@ html.est-en-glisse, html.est-en-glisse * { cursor: grabbing !important; -webkit-
 .tarifs dt { color: var(--ivoire); }
 .tarifs dd { margin: 0; color: var(--sable); }
 @media (max-width: 520px) { .tarifs div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* gamme */
+.soiree { background: linear-gradient(var(--nuit), var(--suie)); }
+.soiree__liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 64px); }
+.soiree__p { display: grid; justify-items: center; text-align: center; gap: 8px; height: 100%; align-content: start; color: inherit; text-decoration: none; }
+.soiree__h { width: 100%; padding-bottom: 14px; border-bottom: 1px solid var(--prune-2); color: var(--flamme); font-size: 1rem; }
+.soiree__vis { display: grid; place-items: end center; width: 100%; height: 300px; margin: 10px 0 14px; background: radial-gradient(closest-side at 50% 45%, rgba(245, 179, 92, .2), transparent); }
+.soiree__vis svg { display: block; width: 100%; height: 300px; transition: transform .6s ease; }
+.soiree__p:hover .soiree__vis svg { transform: translateY(-6px); }
+.soiree__p b { font: 400 1.7rem/1.15 var(--serif); }
+.soiree__t { max-width: 30ch; color: var(--sable); line-height: 1.55; }
+@media (max-width: 760px) { .soiree__liste { grid-template-columns: minmax(0, 1fr); gap: 48px; } .soiree__vis, .soiree__vis svg { height: 230px; } }
+/* /gamme */

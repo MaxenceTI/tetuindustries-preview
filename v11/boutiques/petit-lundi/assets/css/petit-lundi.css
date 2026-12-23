@@ -1214,3 +1214,17 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
 
 /* très petits téléphones : un lot par ligne */
 @media (max-width: 359px) { .format { grid-template-columns: minmax(0, 1fr); } }
+
+/* gamme */
+.cabane { background: var(--ciel); }
+.cabane__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
+.cabane__vis { position: relative; display: grid; place-items: center; aspect-ratio: 1 / .92; --f: var(--moutarde); }
+.cabane__vis .forme { inset: 6%; }
+.cabane__vet { position: relative; width: 62%; }
+.cabane__txt { display: grid; gap: 18px; justify-items: start; }
+.cabane__txt > p:not(.etq) { font-size: 1.1rem; max-width: 46ch; }
+.cabane__pts { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 2px solid var(--encre); }
+.cabane__pts li { padding: 12px 0; border-bottom: 1px solid var(--filet-2); }
+.cabane__pts b { display: inline-block; min-width: 5.4em; font-family: var(--rond); }
+@media (max-width: 860px) { .cabane__in { grid-template-columns: minmax(0, 1fr); } .cabane__vis { max-width: 420px; width: 100%; margin-inline: auto; } }
+/* /gamme */

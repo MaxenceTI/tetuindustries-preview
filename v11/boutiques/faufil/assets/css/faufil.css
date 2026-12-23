@@ -899,3 +899,14 @@ h3 { font: 500 1.14rem/1.2 var(--texte); letter-spacing: -.01em; }
 }
 /* Annonce : sur papier jaune pâle, pour ne pas empiler deux bandeaux sombres sous celui du studio */
 .annonce { background: var(--ruban-2); color: var(--encre); border-bottom: 1px solid var(--filet-2); }
+
+/* gamme */
+.premier__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
+.premier__vis { display: grid; place-items: center; min-height: 480px; padding: 40px; background: var(--t-paille); }
+.premier__vis svg { width: min(100%, 420px); height: auto; max-height: 420px; }
+.premier__txt { display: grid; gap: 18px; justify-items: start; }
+.premier__heures { list-style: none; margin: 4px 0 8px; padding: 0; width: 100%; border-top: 1px solid var(--calque); }
+.premier__heures li { display: grid; grid-template-columns: 72px 1fr; padding: 13px 0; border-bottom: 1px solid var(--calque); }
+.premier__heures b { color: var(--carbone); font-weight: 600; }
+@media (max-width: 860px) { .premier__in { grid-template-columns: minmax(0, 1fr); } .premier__vis { min-height: 300px; padding: 24px; } .premier__vis svg { max-height: 260px; } }
+/* /gamme */

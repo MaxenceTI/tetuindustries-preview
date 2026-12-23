@@ -233,3 +233,11 @@
     });
   }
 })();
+
+/* gamme : le plan de la Colonne */
+(function () {
+  var T = window.Travee, svg = document.getElementById('cinquante-plan');
+  if (!T || !svg) return;
+  var mo = T.modele('colonne');
+  if (mo) T.dessiner(svg, T.normaliser(mo.cfg).cfg, { w: 560, h: 560, cotes: 'simples', silhouette: true, livres: true });
+})();
