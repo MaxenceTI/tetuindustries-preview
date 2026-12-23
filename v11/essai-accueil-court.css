@@ -1,0 +1,271 @@
+/* =========================================================
+   Accueil court (essai du 23/12) : 8 sections, page essai-accueil-court.html seulement.
+   Chargée après styles.css ; tout est sous .page-court.
+   Fonds : papier et sable, en aplats francs, puis le pied gravé. Pas d'autre teinte.
+   Une mise en page par section :
+     2 image dominante, pleine largeur, sur sable     6 citation géante, puis liste nue
+     3 liste nue et une image                         7 colonne étroite, texte seul, sur sable
+     4 prix en grand                                  8 questions pleine largeur, puis deux portes
+     5 grand chiffre collant, sur sable
+   Italique vermillon : le titre du premier écran et celui de la fin, nulle part ailleurs.
+   Animations : transform et opacity.
+   ========================================================= */
+
+/* ---------- Commun ---------- */
+.page-court{--cr-y:clamp(72px,3rem + 5.2vw,136px)}
+.page-home.page-court main>section.cr-sec{padding-block:var(--cr-y)}
+.page-court main>section{border:0}
+.page-court .cr-h{margin:0;font-family:var(--f-display);font-weight:560;font-size:clamp(1.7rem,1.05rem + 2.1vw,3rem);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.page-court .cr-h-xl{font-size:clamp(1.9rem,.75rem + 4.1vw,4.25rem);line-height:1.04;letter-spacing:-.032em}
+.page-court .cr-h-m{font-size:clamp(1.35rem,1rem + 1.2vw,2rem);line-height:1.18;letter-spacing:-.02em}
+.page-court .cr-h em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.005em;font-size:1.04em;color:var(--verm-ink)}
+.page-court :is(.cr-build,.cr-meth,.cr-qui){background:var(--sable)}
+.page-court main .link-arrow{font-size:var(--fs-2);white-space:nowrap;color:var(--ink)}
+.page-court .cr-liens{display:flex;flex-wrap:wrap;gap:1.1rem 1.8rem}
+.page-court main h3{margin:0;font-family:var(--f-display);font-weight:560;letter-spacing:-.02em}
+
+/* ---------- 1. Premier écran : seuls le chapô et les repères changent ---------- */
+.page-court .hero2 .lead{max-width:41em}
+.page-court .hero2-facts.cr-bas{display:grid;justify-items:center;gap:clamp(12px,2.2svh,22px);color:var(--ink-2)}
+.page-court .cr-rep{display:flex;justify-content:center;margin:0;padding:0;list-style:none;text-align:left}
+.page-court .hero2-facts .cr-rep li{display:flex;align-items:center;gap:.7rem;padding:0 clamp(12px,1.7vw,28px);border:0}
+.page-court .hero2-facts .cr-rep li+li{border-left:1px solid var(--edge)}
+.page-court .cr-rep b{flex:none;font-family:var(--f-display);font-weight:560;font-size:var(--fs-4);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.page-court .cr-rep span{white-space:nowrap;font-size:var(--fs-1);line-height:1.35}
+@media (min-width:900px) and (max-height:740px){.page-court .cr-bas>p{display:none}}
+
+/* ---------- 2. Construction : l'image domine ---------- */
+.page-court .cr-build{padding-block:clamp(64px,3rem + 3.6vw,112px) clamp(48px,2rem + 3vw,88px)}
+.page-court .cr-build .build-pin{display:block;padding:0}
+.page-court .cr-build-tete{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(24px,5vw,96px);align-items:end}
+.page-court .cr-build-tete p{color:var(--ink-2)}
+.page-court .cr-build-tete .cr-liens{margin-top:1.1rem}
+.page-court .cr-build-scene{margin-top:clamp(32px,2rem + 1.6vw,56px)}
+.page-court .cr-build .build-bar{height:2px;margin:0;border-radius:0;background:rgba(74,52,28,.18)}
+.page-court .cr-pieces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(14px,1.6vw,26px);margin:0;padding:14px 0 0}
+.page-court .cr-pieces li{display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-weight:400;color:var(--ink);transition:color .4s}
+.page-court .cr-pieces b{display:block;margin-bottom:.2rem;font-weight:600;font-size:var(--fs-3);transition:color .4s}
+.page-court .cr-pieces span{display:block;font-size:var(--fs-2);line-height:1.42;color:var(--ink-2)}
+.page-court .build.is-scrubbed .cr-pieces li.is-cur{background:none;box-shadow:none}
+.page-court .build.is-scrubbed .cr-pieces li.is-cur b{color:var(--verm-ink)}
+@media (prefers-reduced-motion:no-preference){
+  .page-court .build.is-scrubbed .cr-pieces span{transition:opacity .5s var(--ease-out),transform .6s var(--ease-out)}
+  .page-court .build.is-scrubbed .cr-pieces li:not(.is-on) span{opacity:0;transform:translateY(8px)}
+}
+.page-court .cr-build .build-stage,.page-court .cr-build.is-scrubbed .build-stage{width:min(100%,calc((100svh - 300px) * 1.5));min-width:min(100%,560px);margin:clamp(20px,2vw,28px) auto 0}
+/* l'ombre du panier rangé hors du cadre salissait le bord droit de la boutique */
+.page-court .cr-build .br-cart{box-shadow:none}
+.page-court .cr-build .build-cap{color:var(--ink-3)}
+
+/* ---------- 3. Façons de vendre : une liste nue, une image ---------- */
+.page-court .cr-chapo{max-width:36em;margin-top:clamp(16px,1.6vw,24px);font-size:var(--fs-4);line-height:1.5;color:var(--ink-2)}
+.page-court .fv{margin:clamp(32px,1.5rem + 2.4vw,64px) 0 0;padding:0;list-style:none}
+.page-court .fv-t{font-size:clamp(1.15rem,1rem + .5vw,1.4rem);line-height:1.15}
+.page-court .fv-im{display:block;overflow:hidden;border-radius:var(--r-m,14px);background:var(--sable);aspect-ratio:16/10}
+.page-court .fv-im img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.page-court .fv-cadre img{transform:scale(1.12);transform-origin:50% 100%}
+.page-court .fv-v>p{margin:.9rem 0 .7rem;color:var(--ink-2)}
+.page-court .fv-v>p b{color:var(--ink);font-weight:600}
+@media (min-width:900px){
+  .page-court .fv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
+  .page-court .fv-i .fv-t{margin-bottom:.9rem}
+  /* js/essai-accueil-court.js : l'index */
+  .page-court .fv.is-index{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(32px,5vw,88px)}
+  .page-court .fv.is-index .fv-i{display:contents}
+  .page-court .fv.is-index .fv-t{grid-column:1;display:flex;margin:0;border-top:1px solid var(--line);font-size:clamp(1.35rem,.7rem + 1.55vw,2.15rem);letter-spacing:-.03em}
+  .page-court .fv.is-index .fv-i:last-child .fv-t{border-bottom:1px solid var(--line)}
+  .page-court .fv-t button{position:relative;display:flex;align-items:center;width:100%;min-height:64px;margin:0;padding:.5rem 0;border:0;background:none;font:inherit;letter-spacing:inherit;text-align:left;color:var(--ink-3);cursor:pointer;transition:color .3s,transform .5s var(--ease-out)}
+  .page-court .fv-t button::before{content:"";position:absolute;left:-26px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--verm);transform:scale(0);transition:transform .4s var(--ease-out)}
+  .page-court .fv-i.is-on .fv-t button{color:var(--ink);transform:translateX(26px)}
+  .page-court .fv-i.is-on .fv-t button::before{transform:scale(1)}
+  .page-court .fv-t button:focus-visible{outline:2px solid var(--verm);outline-offset:4px;border-radius:4px}
+  .page-court .fv.is-index .fv-v{grid-column:2;grid-row:1/span 6;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s var(--ease-out),transform .6s var(--ease-out),visibility 0s .35s}
+  .page-court .fv.is-index .is-on .fv-v{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .page-court .fv.is-index .fv-v>p{font-size:var(--fs-3)}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.page-court .fv-t button:hover{color:var(--ink)}}
+.page-court .cr-fv-pied{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px clamp(24px,5vw,96px);align-items:end;margin-top:clamp(28px,1.5rem + 1.6vw,48px)}
+.page-court .cr-fv-pied p{max-width:44em;font-size:var(--fs-2);color:var(--ink-2)}
+
+/* ---------- 4. Offre : deux cartes, deux lignes, les prix en grand ---------- */
+.page-home.page-court main>section.cr-offre{padding-top:0}
+.page-court .cr-offre .cr-h{max-width:19em}
+.page-court .cr-offres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.8vw,26px);margin-top:clamp(32px,1.5rem + 2vw,56px)}
+.page-court .cr-offres .o-card{grid-area:auto;gap:0;padding:clamp(24px,3vw,44px);box-shadow:none}
+.page-court .cr-offres .o-sig{box-shadow:inset 0 0 0 2px var(--verm)}
+.page-court .cr-offres .o-name{font-size:var(--fs-4)}
+.page-court .cr-offres .o-price{margin:.9rem 0 .8rem;font-size:clamp(3.1rem,1.2rem + 4.6vw,5.9rem);letter-spacing:-.055em;line-height:.95}
+.page-court .cr-offres .o-delay{font-size:var(--fs-3)}
+.page-court .cr-offres .o-list{gap:.6rem;margin:1.5rem 0 1.9rem}
+.page-court .cr-offres .o-list li{font-size:var(--fs-3);line-height:1.45}
+.page-court .cr-offres .o-list li::before{top:.44em;color:var(--verm)}
+.page-court .cr-lignes{margin:clamp(20px,2.4vw,36px) 0 0;padding:0;list-style:none}
+.page-court .cr-lignes li{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,3fr) minmax(0,5fr) auto;gap:6px clamp(20px,2.4vw,40px);align-items:baseline;padding:clamp(20px,1.8vw,28px) 0;border-top:1px solid var(--line)}
+.page-court .cr-lignes li:last-child{border-bottom:1px solid var(--line)}
+.page-court .cr-lignes h3{font-size:var(--fs-4)}
+.page-court .cr-lignes p{color:var(--ink-2);font-size:var(--fs-2);line-height:1.5}
+.page-court .cr-lignes .cr-ligne-prix{font-family:var(--f-display);font-weight:560;font-size:clamp(1.6rem,1.1rem + 1vw,2.2rem);line-height:1.1;letter-spacing:-.04em;white-space:nowrap;color:var(--ink)}
+.page-court .cr-ligne-prix small{font-family:var(--f-body);font-weight:500;font-size:var(--fs-2);letter-spacing:0}
+.page-court .cr-lignes .link-arrow{min-width:12.2em}
+.page-court .cr-offre-pied{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px clamp(32px,7vw,120px);align-items:start;margin-top:clamp(24px,2.2vw,36px);font-size:var(--fs-2);color:var(--ink-2)}
+.page-court .cr-offre-pied>p{max-width:46em}
+.page-court .cr-offre-pied .cr-liens{margin-top:.9rem}
+
+/* ---------- 5. Méthode : le grand chiffre suit la lecture ---------- */
+.page-court .cr-meth .meth-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,110px)}
+.page-court .cr-meth .meth-num{font-size:clamp(9rem,6vw + 16svh,19rem);letter-spacing:-.07em}
+.page-court .cr-meth .meth-count{display:block;max-width:440px;margin-top:clamp(8px,3svh,40px)}
+.page-court .cr-meth .meth-bar{margin-top:14px;background:rgba(74,52,28,.18)}
+.page-court .cr-meth .mstep{display:block;padding:clamp(24px,4.4svh,44px) 0;border-color:rgba(74,52,28,.2)}
+.page-court .cr-meth .mstep:first-child{border-top:0;padding-top:0}
+.page-court .cr-meth .mstep:last-child{border-bottom:0;padding-bottom:0}
+.page-court .cr-meth .mstep::before{display:none}
+.page-court .cr-meth .mstep h3{margin:0 0 .5rem;font-size:clamp(1.3rem,1rem + 1vw,1.85rem);line-height:1.12}
+.page-court .cr-meth .mstep p{max-width:32em;color:var(--ink-2)}
+.page-court .cr-meth .mstep .cr-part{margin-top:.7rem;color:var(--ink)}
+.page-court .cr-part b{font-weight:600;color:var(--verm-ink)}
+.page-court .cr-meth-pied{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px clamp(24px,5vw,96px);align-items:end;margin-top:clamp(40px,2rem + 2.4vw,72px);padding-top:clamp(22px,2vw,32px);border-top:1px solid rgba(74,52,28,.3)}
+.page-court .cr-meth-pied.wrap{padding-inline:0}
+.page-court .cr-meth-pied p{max-width:44em}
+
+/* ---------- 6. Preuves : la citation, puis ce qui se lit ---------- */
+.page-court .cr-avis .cr-h{max-width:26em}
+.page-court .cr-cit{margin:clamp(36px,1.5rem + 3.4vw,80px) 0 0}
+.page-court .cr-cit blockquote{margin:0}
+.page-court .cr-cit blockquote p{max-width:13em;font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(2.6rem,1rem + 6.6vw,7.2rem);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+.page-court .cr-cit figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:.8rem 1.8rem;margin-top:clamp(20px,2.2vw,34px);color:var(--ink-2)}
+.page-court .cr-preuves{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,110px);align-items:start;margin-top:clamp(56px,3rem + 4vw,120px)}
+.page-court .cr-extrait>a:first-child{display:block;overflow:hidden;border-radius:var(--r-m,14px)}
+.page-court .cr-extrait img{width:100%;aspect-ratio:1200/700;object-fit:cover;object-position:50% 100%}
+.page-court .cr-extrait p{margin:1.1rem 0 .9rem;color:var(--ink-2)}
+.page-court .cr-extrait p b{color:var(--ink);font-weight:600}
+.page-court .cr-engage ul{margin:0 0 1.5rem;padding:0;list-style:none}
+.page-court .cr-engage li{padding:clamp(16px,1.5vw,22px) 0;border-top:1px solid var(--line)}
+.page-court .cr-engage li:first-child{padding-top:0;border-top:0}
+.page-court .cr-engage h3{font-family:var(--f-body);font-weight:600;font-size:var(--fs-4);line-height:1.3;letter-spacing:-.01em}
+.page-court .cr-engage p{margin-top:.25rem;color:var(--ink-2)}
+
+/* ---------- 7. Qui : une colonne étroite ---------- */
+.page-home.page-court #a-propos{background:var(--sable)}
+.page-court .cr-qui .wrap{width:min(100% - 2*var(--gut),760px)}
+.page-court .cr-qui h2{margin:0;font-family:var(--f-serif);font-weight:400;font-size:clamp(2.1rem,1.3rem + 2.9vw,3.9rem);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+.page-court .cr-qui-moi{margin-top:clamp(22px,2vw,32px);font-size:var(--fs-4);line-height:1.55;color:var(--ink-2)}
+.page-court .cr-qui-deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,44px);margin:clamp(28px,2.6vw,40px) 0;color:var(--ink-2)}
+.page-court .cr-qui-deux b{display:block;margin-bottom:.35rem;font-weight:600;color:var(--ink)}
+
+/* ---------- 8. Questions, puis deux portes ---------- */
+.page-court .cr-faq-tete{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end}
+.page-court .cr-faq-tete .cr-h{max-width:17em}
+.page-court .cr-qr{margin-top:clamp(28px,1.5rem + 1.8vw,52px);border-bottom:1px solid var(--line)}
+.page-court .cr-qr details{border-top:1px solid var(--line)}
+.page-court .cr-qr summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px;padding:clamp(16px,1.6vw,26px) 0;font-size:clamp(1.1rem,.95rem + .75vw,1.6rem);font-weight:500;line-height:1.28;letter-spacing:-.015em;list-style:none;cursor:pointer;transition:color .25s}
+.page-court .cr-qr summary::-webkit-details-marker{display:none}
+.page-court .cr-qr summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.5px 100% no-repeat;transition:transform .45s var(--ease-out)}
+.page-court .cr-qr details[open] summary{color:var(--verm-ink)}
+.page-court .cr-qr details[open] summary::after{transform:rotate(45deg)}
+.page-court .cr-qr summary:focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.page-court .cr-qr summary:hover{color:var(--verm-ink)}}
+.page-court .cr-qr .faq-a p{max-width:44em;padding:0 0 1.7rem;font-size:var(--fs-3);line-height:1.6;color:var(--ink-2)}
+.page-court .cr-fin{margin-top:var(--cr-y);scroll-margin-top:110px}
+.page-court .cr-portes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(32px,1.5rem + 2.4vw,64px)}
+.page-court .cr-portes>div{display:grid;justify-items:start;align-content:start;padding-right:clamp(24px,4vw,64px)}
+.page-court .cr-portes>div+div{padding:0 0 0 clamp(24px,4vw,64px);border-left:1px solid var(--edge)}
+.page-court .cr-portes h3{font-size:clamp(1.25rem,1rem + .8vw,1.6rem)}
+.page-court .cr-portes p{max-width:27em;margin:.6rem 0 1.5rem;color:var(--ink-2)}
+.page-court .cr-portes .btn{align-self:end}
+/* le pied gravé, sans sa bande d'appel : un peu d'air au-dessus du premier rang */
+.page-court .foot-grave .foot-rang{padding-top:clamp(28px,4vh,44px)}
+
+/* ---------- Tablette ---------- */
+@media (max-width:1099px){
+  .page-court .cr-lignes li{grid-template-columns:minmax(0,1fr) auto}
+  .page-court .cr-lignes .cr-ligne-prix{text-align:right}
+  .page-court .cr-lignes li>p:not(.cr-ligne-prix){grid-column:1/-1;max-width:46em}
+  .page-court .cr-lignes .link-arrow{grid-column:1/-1;justify-self:start;min-width:0;margin-top:.6rem}
+  .page-court .cr-offre-pied{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:900px) and (max-width:1099px){
+  .page-court .hero2-facts .cr-rep li{gap:.55rem;padding-inline:14px}
+  .page-court .cr-pieces{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px}
+  .page-court .cr-build .build-stage,.page-court .cr-build.is-scrubbed .build-stage{width:min(100%,calc((100svh - 390px) * 1.5))}
+}
+
+/* ---------- Téléphone et petite tablette ---------- */
+@media (max-width:899px){
+  .page-court{--cr-y:clamp(56px,9vw,88px)}
+  .page-court .hero2 .lead{font-size:var(--fs-3);line-height:1.5}
+  .page-court .hero2 .hero2-copy{gap:16px}
+  .page-court .cr-build-tete,.page-court .cr-fv-pied,.page-court .cr-meth-pied,.page-court .cr-preuves,.page-court .cr-faq-tete{grid-template-columns:minmax(0,1fr)}
+  .page-court .cr-build{padding-block:var(--cr-y) 40px}
+  .page-court .cr-build-tete{gap:14px}
+  .page-court .cr-build-scene{margin-top:26px}
+  .page-court .cr-pieces{display:block;padding-top:10px}
+  .page-court .cr-pieces li{padding:.32rem 0;font-size:var(--fs-2);line-height:1.42}
+  .page-court .cr-pieces b{display:inline;margin:0;font-size:inherit}
+  .page-court .cr-pieces b::after{content:"."}
+  .page-court .cr-pieces span{display:inline;font-size:inherit}
+  .page-court .cr-build .build-stage,.page-court .cr-build.is-scrubbed .build-stage{width:100%;margin-top:16px}
+  .page-court .build-revoir{margin-top:.2rem;background:transparent}
+  /* les six boutiques : un rail, une carte et le bord de la suivante */
+  .page-court .fv{display:flex;gap:16px;margin:26px calc(-1 * var(--gut)) 0;padding:0 var(--gut);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .page-court .fv::-webkit-scrollbar{display:none}
+  .page-court .fv-i{display:flex;flex:0 0 min(80%,400px);flex-direction:column-reverse;justify-content:flex-end;scroll-snap-align:start}
+  .page-court .fv-v{display:contents}
+  .page-court .fv-im{order:3}
+  .page-court .fv-t{order:2;margin:.95rem 0 0}
+  .page-court .fv-v>p{order:1;margin:.3rem 0 .8rem}
+  .page-court .fv-v>.link-arrow{order:0;align-self:flex-start}
+  .page-court .cr-fv-pied{margin-top:26px;gap:16px}
+  .page-court .cr-fv-pied .link-arrow,.page-court .cr-meth-pied .link-arrow,.page-court .cr-faq-tete .link-arrow{justify-self:start}
+  .page-court .cr-offres{grid-template-columns:minmax(0,1fr);gap:0;margin-top:24px}
+  .page-court .cr-offres .o-card{padding:24px 22px}
+  /* un seul cadre sur téléphone : Signature ; la suite se lit en lignes */
+  .page-court .cr-offres .o-plus{padding:26px 0 26px;border:0;border-radius:0;background:none;overflow:visible}
+  .page-court .cr-offres .o-price{margin:.5rem 0 .6rem;font-size:clamp(2.9rem,14.4vw,4.4rem)}
+  .page-court .cr-offres .o-list{gap:.45rem;margin:1rem 0 1.3rem}
+  .page-court .cr-offres .o-list li{font-size:var(--fs-2)}
+  .page-court .cr-lignes{margin-top:0}
+  .page-court .cr-lignes li{padding:18px 0 20px}
+  .page-court .cr-lignes h3{font-size:1.125rem}
+  .page-court .cr-lignes .cr-ligne-prix{font-size:1.45rem}
+  .page-court .cr-ligne-prix small{display:block;font-size:var(--fs-1);line-height:1.3}
+  .page-court .cr-meth .meth-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .page-court .cr-meth .meth-count{display:none}
+  .page-court .cr-meth .mstep{display:grid;grid-template-columns:3.4rem minmax(0,1fr);grid-template-rows:auto;column-gap:12px;padding-block:18px}
+  .page-court .cr-meth .mstep::before{display:block;font-size:2.1rem;line-height:1;color:#B9A88F}
+  .page-court .cr-meth .mstep>div:last-child{grid-row:1}
+  .page-court .cr-meth .mstep h3{font-size:1.2rem;line-height:1.3;margin-bottom:.25rem}
+  .page-court .cr-meth .mstep p{font-size:var(--fs-2);line-height:1.5}
+  .page-court .cr-meth .mstep .cr-part{margin-top:.35rem}
+  .page-court .cr-meth-pied{gap:16px;margin-top:28px}
+  .page-court .cr-cit{margin-top:28px}
+  .page-court .cr-cit figcaption{font-size:var(--fs-2)}
+  .page-court .cr-preuves{gap:44px;margin-top:52px}
+  .page-court .cr-engage li{padding:14px 0}
+  .page-court .cr-engage h3{font-size:var(--fs-3)}
+  .page-court .cr-engage p,.page-court .cr-extrait p{font-size:var(--fs-2)}
+  .page-court .cr-qui-moi{font-size:var(--fs-3)}
+  .page-court .cr-qr summary{min-height:56px;padding:15px 0;gap:18px}
+  .page-court .cr-qr summary::after{width:15px;height:15px}
+  .page-court .cr-qr .faq-a p{font-size:var(--fs-2)}
+}
+@media (max-width:640px){
+  .page-court .hero2-facts.cr-bas{width:100%}
+  .page-court .cr-bas>p{max-width:20em;text-wrap:balance}
+  .page-court .cr-rep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:0;border-top:1px solid var(--edge)}
+  .page-court .hero2-facts .cr-rep li{display:block;padding:12px 0 0 14px}
+  .page-court .hero2-facts .cr-rep li:first-child{padding-left:0}
+  .page-court .cr-rep b,.page-court .cr-rep span{display:block;white-space:normal}
+  .page-court .hero2-facts .cr-rep li:last-child{grid-column:1/-1;margin-top:12px;padding:10px 0 0;border-left:0;border-top:1px solid var(--edge);text-align:center}
+  .page-court .cr-rep br{display:none}
+  .page-court .cr-rep li:last-child :is(b,span){display:inline;font-family:var(--f-body);font-size:var(--fs-1);font-weight:400;letter-spacing:0}
+  .page-court .cr-qui-deux{grid-template-columns:minmax(0,1fr);gap:16px;margin:22px 0 26px}
+  .page-court .cr-portes{grid-template-columns:minmax(0,1fr)}
+  .page-court .cr-portes>div{padding:0 0 28px}
+  .page-court .cr-portes>div+div{padding:26px 0 0;border-left:0;border-top:1px solid var(--edge)}
+  .page-court .cr-portes p{margin:.35rem 0 1rem}
+  .page-court .cr-portes .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.page-court :is(.fv-v,.fv-t button,.fv-t button::before,.cr-qr summary::after){transition:none!important}}
+/* sans animation : les étiquettes posées pendant le montage et le compteur d'étapes n'ont plus d'objet */
+.page-court .cr-build:not(.is-scrubbed) .cote,.page-court .cr-meth:not(.is-live) .meth-count{display:none}
