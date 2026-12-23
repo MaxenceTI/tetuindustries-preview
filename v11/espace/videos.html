@@ -9,19 +9,25 @@
 <link rel="icon" href="../assets/logos/favicon.png" type="image/png">
 <link rel="preload" href="../assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="espace.css">
 </head>
-<body class="es-body">
+<body class="es-body" data-projet="ondee">
 <a class="es-skip" href="#contenu">Aller au contenu</a>
-<p class="es-demo"><span class="es-demo-p">Démonstration</span><span class="es-demo-x">Ondée est un projet fictif. Rien de ce que vous faites ici n’est envoyé.</span><a href="../index.html">Retour au site</a></p>
+<div class="es-demo" role="region" aria-label="Démonstration">
+  <p><b>Démonstration.</b> Projets fictifs, rien n’est envoyé.</p>
+  <nav class="es-mom" aria-label="Le moment du projet à regarder">
+    <a href="proposition.html">Après l’appel</a>
+    <a href="index.html" aria-current="true">Pendant le projet</a>
+    <a href="accompagnement.html">Une fois en ligne</a>
+  </nav>
+  <a class="es-demo-r" href="../index.html">Retour au site</a>
+</div>
 
 <header class="es-top">
   <a class="es-top-m" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="24" height="26" alt=""><span><b>Ondée</b><i>Étape 3 sur 6 · Design</i></span></a>
   <div class="es-top-a">
-    <a class="es-top-q" href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20une%20question&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%C3%89tape%20%3A%20Design%0A%0AMa%20question%20%3A%0A"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>M’écrire</span></a>
+    <a class="es-top-q" href="messages.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>M’écrire</span></a>
     <a class="es-top-s" href="connexion.html" aria-label="Se déconnecter"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg></a>
   </div>
 </header>
@@ -48,7 +54,7 @@
       <div class="es-cote-aide">
         <p class="es-cote-t">Une question&nbsp;?</p>
         <p class="es-cote-x">Je vous réponds sous 24&nbsp;h ouvrées.</p>
-        <a class="es-btn es-btn-ink es-btn-bloc" href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20une%20question&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%C3%89tape%20%3A%20Design%0A%0AMa%20question%20%3A%0A"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>M’écrire</a>
+        <a class="es-btn es-btn-ink es-btn-bloc" href="messages.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>M’écrire</a>
       </div>
       <a class="es-sortie" href="connexion.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>Se déconnecter</a>
     </div>
@@ -59,452 +65,105 @@
     <header class="es-tete">
       <p class="es-sur">Vidéos</p>
       <h1 class="es-h">Votre boutique, <em>à votre main.</em></h1>
-      <p class="es-x">Une vidéo par geste, à regarder quand vous voulez. Les huit de la prise en main sont comprises avec votre boutique&nbsp;: regardez-les avant notre formation, elle n’en sera que plus utile.</p>
+      <p class="vx-cours"><span class="es-chip es-chip-cours"><span class="es-vif" aria-hidden="true"></span>Bibliothèque en cours</span></p>
+      <p class="es-x">Une vidéo par geste, à regarder quand vous voulez. Je les tourne une à une&nbsp;: chacune apparaît ici dès qu’elle est prête. Huit sont comprises avec votre boutique, les 25 autres viennent avec l’Accompagnement.</p>
     </header>
-
-    <div class="vl">
-      <section class="vl-g" aria-labelledby="t-vl">
-        <div class="vd-lecteur" data-vl>
-          <img class="vd-poster" src="img/ondee-mega.webp" width="720" height="450" alt="" data-vl-poster>
-          <button class="vd-play" type="button" data-vl-play aria-label="Lire la vidéo"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg></button>
-          <div class="vl-verrou" data-vl-verrou hidden>
-            <p class="vl-verrou-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
-            <p class="vl-verrou-t">Avec l’Accompagnement</p>
-            <p class="vl-verrou-x">Cette vidéo fait partie des 25 réservées aux clients en Accompagnement.</p>
-            <a class="es-btn es-btn-verm" href="#accompagnement">Voir ce qu’il comprend<svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
-          </div>
-          <div class="vd-legende">
-            <p class="vd-k" data-vl-k>Prise en main · 1 sur 8</p>
-            <h2 class="vd-t" id="t-vl" data-vl-t>Faire le tour de votre administration</h2>
-            <p class="vd-d" data-vl-x>Où trouver vos commandes, vos produits, vos clients et vos réglages.</p>
-          </div>
-          <p class="vd-msg" data-vl-msg role="status" hidden>Démonstration&nbsp;: dans votre espace, la vidéo se lance ici.</p>
-        </div>
-        <div class="vl-barre">
-          <button class="es-btn es-btn-ligne" type="button" data-vl-vu aria-pressed="false"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-vl-vu-t>Marquer comme vue</span></button>
-          <button class="es-btn es-btn-ligne" type="button" data-vl-suite>Vidéo suivante<svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
-        </div>
-      </section>
-
-      <aside class="vp" aria-labelledby="t-vp">
-        <div class="vp-tete">
-          <h2 class="es-carte-t" id="t-vp">Votre prise en main</h2>
-          <p class="vp-n" data-vp-n><b>0</b> sur 8 vues</p>
-        </div>
-        <p class="es-jauge" aria-hidden="true"><span class="es-jauge-vert vp-jauge" data-vp-jauge></span></p>
-        <ol class="vp-l">
-          <li><button class="vp-o" type="button" data-vp="tour"><span class="vp-p" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="vp-o-t">Faire le tour de votre administration</span><span class="es-sr" data-vp-sr></span></button></li>
-          <li><button class="vp-o" type="button" data-vp="mobile"><span class="vp-p" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="vp-o-t">Gérer votre boutique depuis votre téléphone</span><span class="es-sr" data-vp-sr></span></button></li>
-          <li><button class="vp-o" type="button" data-vp="produit"><span class="vp-p" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="vp-o-t">Ajouter un produit avec ses variantes</span><span class="es-sr" data-vp-sr></span></button></li>
-          <li><button class="vp-o" type="button" data-vp="commande"><span class="vp-p" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="vp-o-t">Traiter une commande jusqu’à l’expédition</span><span class="es-sr" data-vp-sr></span></button></li>
-          <li><button class="vp-o" type="button" data-vp="rembourser"><span class="vp-p" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="vp-o-t">Rembourser une commande, en tout ou en partie</span><span class="es-sr" data-vp-sr></span></button></li>
-          <li><button class="vp-o" type="button" data-vp="code"><span class="vp-p" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="vp-o-t">Créer un code de réduction</span><span class="es-sr" data-vp-sr></span></button></li>
-          <li><button class="vp-o" type="button" data-vp="accueil"><span class="vp-p" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="vp-o-t">Changer un texte ou une photo de votre accueil</span><span class="es-sr" data-vp-sr></span></button></li>
-          <li><button class="vp-o" type="button" data-vp="deuxetapes"><span class="vp-p" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="vp-o-t">Activer la validation en deux étapes</span><span class="es-sr" data-vp-sr></span></button></li>
-        </ol>
-        <p class="vp-fin" data-vp-fin>Comprises avec votre boutique. Votre progression reste sur cet appareil.</p>
-      </aside>
-    </div>
-
-    <section class="es-bloc vb" aria-labelledby="t-vb">
-      <div class="es-bloc-tete">
-        <h2 class="es-bloc-t" id="t-vb">Toute la bibliothèque</h2>
-        <p class="es-bloc-n">33 vidéos, 10 thèmes</p>
-      </div>
-
-      <div class="vb-outils">
-        <div class="vb-cherche">
-          <svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
-          <label class="es-sr" for="vb-q">Chercher une vidéo</label>
-          <input id="vb-q" type="search" placeholder="Chercher : stock, retour, Google…" autocomplete="off" spellcheck="false" data-vb-q>
-        </div>
-        <div class="vb-acces" role="group" aria-label="Accès">
-          <button class="vb-a" type="button" data-vb-a="tout" aria-pressed="true">Toutes</button>
-          <button class="vb-a" type="button" data-vb-a="inclus" aria-pressed="false">Comprises<span class="vb-ch-n">8</span></button>
-          <button class="vb-a" type="button" data-vb-a="plus" aria-pressed="false"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement<span class="vb-ch-n">25</span></button>
-        </div>
-      </div>
-
-      <div class="vb-themes" role="group" aria-label="Thèmes">
-        <button class="vb-ch" type="button" data-vb-th="tout" aria-pressed="true">Tous les thèmes<span class="vb-ch-n">33</span></button>
-        <button class="vb-ch" type="button" data-vb-th="main" aria-pressed="false">Prendre en main<span class="vb-ch-n">3</span></button>
-        <button class="vb-ch" type="button" data-vb-th="catalogue" aria-pressed="false">Catalogue et produits<span class="vb-ch-n">4</span></button>
-        <button class="vb-ch" type="button" data-vb-th="commandes" aria-pressed="false">Commandes et clients<span class="vb-ch-n">4</span></button>
-        <button class="vb-ch" type="button" data-vb-th="livraison" aria-pressed="false">Livraison et retours<span class="vb-ch-n">3</span></button>
-        <button class="vb-ch" type="button" data-vb-th="promo" aria-pressed="false">Promotions et ventes<span class="vb-ch-n">4</span></button>
-        <button class="vb-ch" type="button" data-vb-th="contenus" aria-pressed="false">Contenus et pages<span class="vb-ch-n">4</span></button>
-        <button class="vb-ch" type="button" data-vb-th="stats" aria-pressed="false">Statistiques<span class="vb-ch-n">3</span></button>
-        <button class="vb-ch" type="button" data-vb-th="seo" aria-pressed="false">Référencement<span class="vb-ch-n">3</span></button>
-        <button class="vb-ch" type="button" data-vb-th="securite" aria-pressed="false">Sécurité et comptes<span class="vb-ch-n">3</span></button>
-        <button class="vb-ch" type="button" data-vb-th="apps" aria-pressed="false">Applications<span class="vb-ch-n">2</span></button>
-      </div>
-
-      <p class="vb-n" data-vb-n aria-live="polite">33 vidéos</p>
-
-      <section class="vb-g" data-vb-g="main" aria-labelledby="vb-g-main">
-        <h3 class="vb-g-t" id="vb-g-main">Prendre en main<span data-vb-gn>3</span></h3>
-        <ul class="vb-l">
-          <li class="vb-c" data-vb data-id="tour" data-th="main" data-acces="inclus" data-k="faire le tour de votre administration ou trouver vos commandes, vos produits, vos clients et vos reglages. prendre en main admin tableau de bord menu debut">
-            <button class="vb-o" type="button" data-vb-o data-t="Faire le tour de votre administration" data-x="Où trouver vos commandes, vos produits, vos clients et vos réglages." data-i="img/ondee-mega.webp" data-thn="Prendre en main">
-              <span class="vb-img"><img src="img/ondee-mega.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Faire le tour de votre administration</span>
-              <span class="vb-c-x">Où trouver vos commandes, vos produits, vos clients et vos réglages.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-in">Comprise<span class="es-sr"> avec votre boutique</span></span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="mobile" data-th="main" data-acces="inclus" data-k="gerer votre boutique depuis votre telephone l'application shopify : voir une commande et l'expedier, ou que vous soyez. prendre en main application mobile iphone android smartphone">
-            <button class="vb-o" type="button" data-vb-o data-t="Gérer votre boutique depuis votre téléphone" data-x="L’application Shopify&nbsp;: voir une commande et l’expédier, où que vous soyez." data-i="../assets/portfolio/ondee-produit-desktop-720.webp" data-thn="Prendre en main">
-              <span class="vb-img"><img src="../assets/portfolio/ondee-produit-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Gérer votre boutique depuis votre téléphone</span>
-              <span class="vb-c-x">L’application Shopify&nbsp;: voir une commande et l’expédier, où que vous soyez.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-in">Comprise<span class="es-sr"> avec votre boutique</span></span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="semaine" data-th="main" data-acces="plus" data-k="faire votre point de la semaine commandes en attente, stocks bas, nouveaux avis : ce qu'il faut regarder, dans l'ordre. prendre en main routine habitude organisation hebdomadaire">
-            <button class="vb-o" type="button" data-vb-o data-t="Faire votre point de la semaine" data-x="Commandes en attente, stocks bas, nouveaux avis&nbsp;: ce qu’il faut regarder, dans l’ordre." data-i="../assets/portfolio/ondee-accueil-desktop-720.webp" data-thn="Prendre en main">
-              <span class="vb-img"><img src="../assets/portfolio/ondee-accueil-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Faire votre point de la semaine</span>
-              <span class="vb-c-x">Commandes en attente, stocks bas, nouveaux avis&nbsp;: ce qu’il faut regarder, dans l’ordre.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-        </ul>
-      </section>
-      <section class="vb-g" data-vb-g="catalogue" aria-labelledby="vb-g-catalogue">
-        <h3 class="vb-g-t" id="vb-g-catalogue">Catalogue et produits<span data-vb-gn>4</span></h3>
-        <ul class="vb-l">
-          <li class="vb-c" data-vb data-id="produit" data-th="catalogue" data-acces="inclus" data-k="ajouter un produit avec ses variantes photos, prix, tailles ou couleurs, stock : de la fiche vide a la fiche en ligne. catalogue et produits fiche produit variante taille couleur photo prix creer">
-            <button class="vb-o" type="button" data-vb-o data-t="Ajouter un produit avec ses variantes" data-x="Photos, prix, tailles ou couleurs, stock&nbsp;: de la fiche vide à la fiche en ligne." data-i="img/ondee-huile-lactee.webp" data-thn="Catalogue et produits">
-              <span class="vb-img"><img src="img/ondee-huile-lactee.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Ajouter un produit avec ses variantes</span>
-              <span class="vb-c-x">Photos, prix, tailles ou couleurs, stock&nbsp;: de la fiche vide à la fiche en ligne.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-in">Comprise<span class="es-sr"> avec votre boutique</span></span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="stocks" data-th="catalogue" data-acces="plus" data-k="tenir vos stocks a jour corriger une quantite, enregistrer un reassort, ne plus vendre ce que vous n'avez plus. catalogue et produits stock inventaire quantite rupture reassort">
-            <button class="vb-o" type="button" data-vb-o data-t="Tenir vos stocks à jour" data-x="Corriger une quantité, enregistrer un réassort, ne plus vendre ce que vous n’avez plus." data-i="img/ondee-brume-ondee.webp" data-thn="Catalogue et produits">
-              <span class="vb-img"><img src="img/ondee-brume-ondee.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Tenir vos stocks à jour</span>
-              <span class="vb-c-x">Corriger une quantité, enregistrer un réassort, ne plus vendre ce que vous n’avez plus.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="collections" data-th="catalogue" data-acces="plus" data-k="ranger vos produits en collections automatiques une regle, et chaque nouveau produit trouve sa place tout seul. catalogue et produits collection categorie rayon classement condition">
-            <button class="vb-o" type="button" data-vb-o data-t="Ranger vos produits en collections automatiques" data-x="Une règle, et chaque nouveau produit trouve sa place tout seul." data-i="img/ondee-collection-0.webp" data-thn="Catalogue et produits">
-              <span class="vb-img"><img src="img/ondee-collection-0.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Ranger vos produits en collections automatiques</span>
-              <span class="vb-c-x">Une règle, et chaque nouveau produit trouve sa place tout seul.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="masse" data-th="catalogue" data-acces="plus" data-k="modifier plusieurs produits d'un coup changer des prix ou des stocks en serie, sans ouvrir chaque fiche. catalogue et produits modification groupee masse prix plusieurs tableau">
-            <button class="vb-o" type="button" data-vb-o data-t="Modifier plusieurs produits d’un coup" data-x="Changer des prix ou des stocks en série, sans ouvrir chaque fiche." data-i="img/ondee-collection-400.webp" data-thn="Catalogue et produits">
-              <span class="vb-img"><img src="img/ondee-collection-400.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Modifier plusieurs produits d’un coup</span>
-              <span class="vb-c-x">Changer des prix ou des stocks en série, sans ouvrir chaque fiche.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-        </ul>
-      </section>
-      <section class="vb-g" data-vb-g="commandes" aria-labelledby="vb-g-commandes">
-        <h3 class="vb-g-t" id="vb-g-commandes">Commandes et clients<span data-vb-gn>4</span></h3>
-        <ul class="vb-l">
-          <li class="vb-c" data-vb data-id="commande" data-th="commandes" data-acces="inclus" data-k="traiter une commande jusqu'a l'expedition preparer le colis, ajouter le numero de suivi, prevenir votre client. commandes et clients expedier colis envoi suivi traiter preparer">
-            <button class="vb-o" type="button" data-vb-o data-t="Traiter une commande jusqu’à l’expédition" data-x="Préparer le colis, ajouter le numéro de suivi, prévenir votre client." data-i="img/video-commandes.webp" data-thn="Commandes et clients">
-              <span class="vb-img"><img src="img/video-commandes.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Traiter une commande jusqu’à l’expédition</span>
-              <span class="vb-c-x">Préparer le colis, ajouter le numéro de suivi, prévenir votre client.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-in">Comprise<span class="es-sr"> avec votre boutique</span></span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="rembourser" data-th="commandes" data-acces="inclus" data-k="rembourser une commande, en tout ou en partie un article, les frais de port ou toute la commande : rembourser sans erreur. commandes et clients remboursement rembourser annuler partiel argent">
-            <button class="vb-o" type="button" data-vb-o data-t="Rembourser une commande, en tout ou en partie" data-x="Un article, les frais de port ou toute la commande&nbsp;: rembourser sans erreur." data-i="img/ondee-baume-nuit.webp" data-thn="Commandes et clients">
-              <span class="vb-img"><img src="img/ondee-baume-nuit.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Rembourser une commande, en tout ou en partie</span>
-              <span class="vb-c-x">Un article, les frais de port ou toute la commande&nbsp;: rembourser sans erreur.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-in">Comprise<span class="es-sr"> avec votre boutique</span></span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="brouillon" data-th="commandes" data-acces="plus" data-k="creer une commande pour un client une vente par telephone ou en direct : le brouillon de commande, puis le paiement. commandes et clients brouillon commande manuelle telephone devis">
-            <button class="vb-o" type="button" data-vb-o data-t="Créer une commande pour un client" data-x="Une vente par téléphone ou en direct&nbsp;: le brouillon de commande, puis le paiement." data-i="img/ondee-carte-rituel.webp" data-thn="Commandes et clients">
-              <span class="vb-img"><img src="img/ondee-carte-rituel.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Créer une commande pour un client</span>
-              <span class="vb-c-x">Une vente par téléphone ou en direct&nbsp;: le brouillon de commande, puis le paiement.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="clients" data-th="commandes" data-acces="plus" data-k="retrouver un client et ses achats sa fiche, ses commandes, et des groupes de clients pour vos envois. commandes et clients client fiche historique segment fidele">
-            <button class="vb-o" type="button" data-vb-o data-t="Retrouver un client et ses achats" data-x="Sa fiche, ses commandes, et des groupes de clients pour vos envois." data-i="img/ondee-contact.webp" data-thn="Commandes et clients">
-              <span class="vb-img"><img src="img/ondee-contact.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Retrouver un client et ses achats</span>
-              <span class="vb-c-x">Sa fiche, ses commandes, et des groupes de clients pour vos envois.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-        </ul>
-      </section>
-      <section class="vb-g" data-vb-g="livraison" aria-labelledby="vb-g-livraison">
-        <h3 class="vb-g-t" id="vb-g-livraison">Livraison et retours<span data-vb-gn>3</span></h3>
-        <ul class="vb-l">
-          <li class="vb-c" data-vb data-id="tarifs" data-th="livraison" data-acces="plus" data-k="changer vos tarifs de livraison ajouter un pays, modifier un prix, proposer un envoi plus rapide. livraison et retours livraison frais de port expedition zone transporteur tarif">
-            <button class="vb-o" type="button" data-vb-o data-t="Changer vos tarifs de livraison" data-x="Ajouter un pays, modifier un prix, proposer un envoi plus rapide." data-i="img/ondee-index-800.webp" data-thn="Livraison et retours">
-              <span class="vb-img"><img src="img/ondee-index-800.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Changer vos tarifs de livraison</span>
-              <span class="vb-c-x">Ajouter un pays, modifier un prix, proposer un envoi plus rapide.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="retrait" data-th="livraison" data-acces="plus" data-k="proposer le retrait sur place vos clients commandent en ligne et passent chercher leur colis. livraison et retours retrait magasin click collect atelier">
-            <button class="vb-o" type="button" data-vb-o data-t="Proposer le retrait sur place" data-x="Vos clients commandent en ligne et passent chercher leur colis." data-i="img/ondee-suivre-commande.webp" data-thn="Livraison et retours">
-              <span class="vb-img"><img src="img/ondee-suivre-commande.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Proposer le retrait sur place</span>
-              <span class="vb-c-x">Vos clients commandent en ligne et passent chercher leur colis.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="retour" data-th="livraison" data-acces="plus" data-k="gerer un retour ou un echange approuver la demande, recevoir l'article, rembourser ou echanger. livraison et retours retour echange renvoi taille">
-            <button class="vb-o" type="button" data-vb-o data-t="Gérer un retour ou un échange" data-x="Approuver la demande, recevoir l’article, rembourser ou échanger." data-i="img/ondee-faq.webp" data-thn="Livraison et retours">
-              <span class="vb-img"><img src="img/ondee-faq.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Gérer un retour ou un échange</span>
-              <span class="vb-c-x">Approuver la demande, recevoir l’article, rembourser ou échanger.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-        </ul>
-      </section>
-      <section class="vb-g" data-vb-g="promo" aria-labelledby="vb-g-promo">
-        <h3 class="vb-g-t" id="vb-g-promo">Promotions et ventes<span data-vb-gn>4</span></h3>
-        <ul class="vb-l">
-          <li class="vb-c" data-vb data-id="code" data-th="promo" data-acces="inclus" data-k="creer un code de reduction un pourcentage ou un montant, une date de fin, une limite d'utilisation. promotions et ventes code promo reduction remise pourcentage coupon">
-            <button class="vb-o" type="button" data-vb-o data-t="Créer un code de réduction" data-x="Un pourcentage ou un montant, une date de fin, une limite d’utilisation." data-i="img/ondee-faq-1400.webp" data-thn="Promotions et ventes">
-              <span class="vb-img"><img src="img/ondee-faq-1400.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Créer un code de réduction</span>
-              <span class="vb-c-x">Un pourcentage ou un montant, une date de fin, une limite d’utilisation.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-in">Comprise<span class="es-sr"> avec votre boutique</span></span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="port" data-th="promo" data-acces="plus" data-k="offrir la livraison a partir d'un montant livraison offerte des un certain panier, pour donner envie d'ajouter un article. promotions et ventes livraison gratuite offerte seuil panier minimum">
-            <button class="vb-o" type="button" data-vb-o data-t="Offrir la livraison à partir d’un montant" data-x="Livraison offerte dès un certain panier, pour donner envie d’ajouter un article." data-i="img/ondee-panier2.webp" data-thn="Promotions et ventes">
-              <span class="vb-img"><img src="img/ondee-panier2.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Offrir la livraison à partir d’un montant</span>
-              <span class="vb-c-x">Livraison offerte dès un certain panier, pour donner envie d’ajouter un article.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="soldes" data-th="promo" data-acces="plus" data-k="programmer vos soldes a l'avance une reduction automatique qui demarre et s'arrete toute seule, a la date choisie. promotions et ventes soldes promo automatique programmer date black friday">
-            <button class="vb-o" type="button" data-vb-o data-t="Programmer vos soldes à l’avance" data-x="Une réduction automatique qui démarre et s’arrête toute seule, à la date choisie." data-i="img/ondee-coffret-matin.webp" data-thn="Promotions et ventes">
-              <span class="vb-img"><img src="img/ondee-coffret-matin.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Programmer vos soldes à l’avance</span>
-              <span class="vb-c-x">Une réduction automatique qui démarre et s’arrête toute seule, à la date choisie.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="paniers" data-th="promo" data-acces="plus" data-k="relancer les paniers abandonnes l'e-mail automatique qui rappelle a un client ce qu'il a laisse. promotions et ventes panier abandonne relance email automatique">
-            <button class="vb-o" type="button" data-vb-o data-t="Relancer les paniers abandonnés" data-x="L’e‑mail automatique qui rappelle à un client ce qu’il a laissé." data-i="img/ondee-panier.webp" data-thn="Promotions et ventes">
-              <span class="vb-img"><img src="img/ondee-panier.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Relancer les paniers abandonnés</span>
-              <span class="vb-c-x">L’e‑mail automatique qui rappelle à un client ce qu’il a laissé.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-        </ul>
-      </section>
-      <section class="vb-g" data-vb-g="contenus" aria-labelledby="vb-g-contenus">
-        <h3 class="vb-g-t" id="vb-g-contenus">Contenus et pages<span data-vb-gn>4</span></h3>
-        <ul class="vb-l">
-          <li class="vb-c" data-vb data-id="accueil" data-th="contenus" data-acces="inclus" data-k="changer un texte ou une photo de votre accueil dans l'editeur de votre theme, sans rien casser. contenus et pages theme editeur image photo texte bandeau accueil modifier">
-            <button class="vb-o" type="button" data-vb-o data-t="Changer un texte ou une photo de votre accueil" data-x="Dans l’éditeur de votre thème, sans rien casser." data-i="img/ondee-index-0.webp" data-thn="Contenus et pages">
-              <span class="vb-img"><img src="img/ondee-index-0.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Changer un texte ou une photo de votre accueil</span>
-              <span class="vb-c-x">Dans l’éditeur de votre thème, sans rien casser.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-in">Comprise<span class="es-sr"> avec votre boutique</span></span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="page" data-th="contenus" data-acces="plus" data-k="ajouter une page et la mettre dans le menu une page a propos ou une faq, puis son lien dans le menu. contenus et pages page menu navigation faq a propos lien">
-            <button class="vb-o" type="button" data-vb-o data-t="Ajouter une page et la mettre dans le menu" data-x="Une page À propos ou une FAQ, puis son lien dans le menu." data-i="img/ondee-a-propos.webp" data-thn="Contenus et pages">
-              <span class="vb-img"><img src="img/ondee-a-propos.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Ajouter une page et la mettre dans le menu</span>
-              <span class="vb-c-x">Une page À propos ou une FAQ, puis son lien dans le menu.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="blog" data-th="contenus" data-acces="plus" data-k="publier un article de blog ecrire, illustrer et publier un article sur votre boutique. contenus et pages blog article actualite ecrire">
-            <button class="vb-o" type="button" data-vb-o data-t="Publier un article de blog" data-x="Écrire, illustrer et publier un article sur votre boutique." data-i="img/ondee-index-3600.webp" data-thn="Contenus et pages">
-              <span class="vb-img"><img src="img/ondee-index-3600.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Publier un article de blog</span>
-              <span class="vb-c-x">Écrire, illustrer et publier un article sur votre boutique.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="mails" data-th="contenus" data-acces="plus" data-k="personnaliser les e-mails envoyes a vos clients confirmation de commande, expedition : vos mots et votre logo. contenus et pages notification email confirmation expedition modele">
-            <button class="vb-o" type="button" data-vb-o data-t="Personnaliser les e‑mails envoyés à vos clients" data-x="Confirmation de commande, expédition&nbsp;: vos mots et votre logo." data-i="img/ondee-produit-2100.webp" data-thn="Contenus et pages">
-              <span class="vb-img"><img src="img/ondee-produit-2100.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Personnaliser les e‑mails envoyés à vos clients</span>
-              <span class="vb-c-x">Confirmation de commande, expédition&nbsp;: vos mots et votre logo.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-        </ul>
-      </section>
-      <section class="vb-g" data-vb-g="stats" aria-labelledby="vb-g-stats">
-        <h3 class="vb-g-t" id="vb-g-stats">Statistiques<span data-vb-gn>3</span></h3>
-        <ul class="vb-l">
-          <li class="vb-c" data-vb data-id="chiffres" data-th="stats" data-acces="plus" data-k="lire vos chiffres de la semaine ventes, visites, taux de conversion : ce qui compte et ce qui peut attendre. statistiques statistiques analyse chiffre vente conversion rapport">
-            <button class="vb-o" type="button" data-vb-o data-t="Lire vos chiffres de la semaine" data-x="Ventes, visites, taux de conversion&nbsp;: ce qui compte et ce qui peut attendre." data-i="img/ondee-index-2000.webp" data-thn="Statistiques">
-              <span class="vb-img"><img src="img/ondee-index-2000.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Lire vos chiffres de la semaine</span>
-              <span class="vb-c-x">Ventes, visites, taux de conversion&nbsp;: ce qui compte et ce qui peut attendre.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="sources" data-th="stats" data-acces="plus" data-k="savoir d'ou viennent vos visiteurs google, instagram, un e-mail : ce qui vous amene vraiment du monde. statistiques trafic visiteurs source provenance instagram google rapport">
-            <button class="vb-o" type="button" data-vb-o data-t="Savoir d’où viennent vos visiteurs" data-x="Google, Instagram, un e‑mail&nbsp;: ce qui vous amène vraiment du monde." data-i="img/ondee-index-4400.webp" data-thn="Statistiques">
-              <span class="vb-img"><img src="img/ondee-index-4400.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Savoir d’où viennent vos visiteurs</span>
-              <span class="vb-c-x">Google, Instagram, un e‑mail&nbsp;: ce qui vous amène vraiment du monde.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="meilleurs" data-th="stats" data-acces="plus" data-k="reperer les produits qui se vendent le mieux le rapport des ventes par produit, et quoi en faire. statistiques meilleures ventes produit rapport classement">
-            <button class="vb-o" type="button" data-vb-o data-t="Repérer les produits qui se vendent le mieux" data-x="Le rapport des ventes par produit, et quoi en faire." data-i="img/ondee-index-2800.webp" data-thn="Statistiques">
-              <span class="vb-img"><img src="img/ondee-index-2800.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Repérer les produits qui se vendent le mieux</span>
-              <span class="vb-c-x">Le rapport des ventes par produit, et quoi en faire.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-        </ul>
-      </section>
-      <section class="vb-g" data-vb-g="seo" aria-labelledby="vb-g-seo">
-        <h3 class="vb-g-t" id="vb-g-seo">Référencement<span data-vb-gn>3</span></h3>
-        <ul class="vb-l">
-          <li class="vb-c" data-vb data-id="google" data-th="seo" data-acces="plus" data-k="soigner l'apercu de vos pages sur google le titre et la description qui s'affichent dans les resultats de recherche. referencement seo referencement google titre description meta">
-            <button class="vb-o" type="button" data-vb-o data-t="Soigner l’aperçu de vos pages sur Google" data-x="Le titre et la description qui s’affichent dans les résultats de recherche." data-i="img/ondee-index-1200.webp" data-thn="Référencement">
-              <span class="vb-img"><img src="img/ondee-index-1200.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Soigner l’aperçu de vos pages sur Google</span>
-              <span class="vb-c-x">Le titre et la description qui s’affichent dans les résultats de recherche.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="alt" data-th="seo" data-acces="plus" data-k="decrire vos images pour google le texte alternatif : utile a google et aux personnes malvoyantes. referencement seo image texte alternatif alt accessibilite">
-            <button class="vb-o" type="button" data-vb-o data-t="Décrire vos images pour Google" data-x="Le texte alternatif&nbsp;: utile à Google et aux personnes malvoyantes." data-i="img/ondee-index-3200.webp" data-thn="Référencement">
-              <span class="vb-img"><img src="img/ondee-index-3200.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Décrire vos images pour Google</span>
-              <span class="vb-c-x">Le texte alternatif&nbsp;: utile à Google et aux personnes malvoyantes.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="redirection" data-th="seo" data-acces="plus" data-k="rediriger une ancienne adresse une page change d'adresse : vos visiteurs et google suivent. referencement seo redirection url lien casse 404">
-            <button class="vb-o" type="button" data-vb-o data-t="Rediriger une ancienne adresse" data-x="Une page change d’adresse&nbsp;: vos visiteurs et Google suivent." data-i="img/ondee-404.webp" data-thn="Référencement">
-              <span class="vb-img"><img src="img/ondee-404.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Rediriger une ancienne adresse</span>
-              <span class="vb-c-x">Une page change d’adresse&nbsp;: vos visiteurs et Google suivent.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-        </ul>
-      </section>
-      <section class="vb-g" data-vb-g="securite" aria-labelledby="vb-g-securite">
-        <h3 class="vb-g-t" id="vb-g-securite">Sécurité et comptes<span data-vb-gn>3</span></h3>
-        <ul class="vb-l">
-          <li class="vb-c" data-vb data-id="deuxetapes" data-th="securite" data-acces="inclus" data-k="activer la validation en deux etapes un code sur votre telephone en plus du mot de passe, a chaque connexion. securite et comptes securite mot de passe code connexion 2fa">
-            <button class="vb-o" type="button" data-vb-o data-t="Activer la validation en deux étapes" data-x="Un code sur votre téléphone en plus du mot de passe, à chaque connexion." data-i="img/ondee-produit-1400.webp" data-thn="Sécurité et comptes">
-              <span class="vb-img"><img src="img/ondee-produit-1400.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Activer la validation en deux étapes</span>
-              <span class="vb-c-x">Un code sur votre téléphone en plus du mot de passe, à chaque connexion.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-in">Comprise<span class="es-sr"> avec votre boutique</span></span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="acces" data-th="securite" data-acces="plus" data-k="donner un acces a un prestataire, sans votre mot de passe accepter une demande d'acces collaborateur, choisir ce qu'il voit, la retirer a la fin. securite et comptes collaborateur acces prestataire agence mot de passe">
-            <button class="vb-o" type="button" data-vb-o data-t="Donner un accès à un prestataire, sans votre mot de passe" data-x="Accepter une demande d’accès collaborateur, choisir ce qu’il voit, la retirer à la fin." data-i="img/ondee-contact-600.webp" data-thn="Sécurité et comptes">
-              <span class="vb-img"><img src="img/ondee-contact-600.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Donner un accès à un prestataire, sans votre mot de passe</span>
-              <span class="vb-c-x">Accepter une demande d’accès collaborateur, choisir ce qu’il voit, la retirer à la fin.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="facture" data-th="securite" data-acces="plus" data-k="comprendre votre facture shopify abonnement, applications, frais : ce que vous payez chaque mois. securite et comptes facture abonnement shopify frais paiement">
-            <button class="vb-o" type="button" data-vb-o data-t="Comprendre votre facture Shopify" data-x="Abonnement, applications, frais&nbsp;: ce que vous payez chaque mois." data-i="img/ondee-cgv.webp" data-thn="Sécurité et comptes">
-              <span class="vb-img"><img src="img/ondee-cgv.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Comprendre votre facture Shopify</span>
-              <span class="vb-c-x">Abonnement, applications, frais&nbsp;: ce que vous payez chaque mois.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-        </ul>
-      </section>
-      <section class="vb-g" data-vb-g="apps" aria-labelledby="vb-g-apps">
-        <h3 class="vb-g-t" id="vb-g-apps">Applications<span data-vb-gn>2</span></h3>
-        <ul class="vb-l">
-          <li class="vb-c" data-vb data-id="avis" data-th="apps" data-acces="plus" data-k="gerer les avis de vos clients publier ou masquer un avis depuis l'application installee sur votre boutique. applications avis note etoiles commentaire application">
-            <button class="vb-o" type="button" data-vb-o data-t="Gérer les avis de vos clients" data-x="Publier ou masquer un avis depuis l’application installée sur votre boutique." data-i="img/ondee-produit-0.webp" data-thn="Applications">
-              <span class="vb-img"><img src="img/ondee-produit-0.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Gérer les avis de vos clients</span>
-              <span class="vb-c-x">Publier ou masquer un avis depuis l’application installée sur votre boutique.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-          <li class="vb-c" data-vb data-id="desinstaller" data-th="apps" data-acces="plus" data-k="desinstaller une application la retirer, arreter son abonnement, verifier que vos pages s'affichent bien. applications application app desinstaller supprimer abonnement">
-            <button class="vb-o" type="button" data-vb-o data-t="Désinstaller une application" data-x="La retirer, arrêter son abonnement, vérifier que vos pages s’affichent bien." data-i="img/ondee-collection-1600.webp" data-thn="Applications">
-              <span class="vb-img"><img src="img/ondee-collection-1600.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span>
-              <span class="vb-c-t">Désinstaller une application</span>
-              <span class="vb-c-x">La retirer, arrêter son abonnement, vérifier que vos pages s’affichent bien.</span>
-              <span class="vb-etat"><span class="vb-acc vb-acc-plus"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accompagnement</span><span class="vb-vu" data-vb-vu hidden><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vue</span></span>
-            </button>
-          </li>
-        </ul>
-      </section>
-
-      <div class="vb-vide" data-vb-vide hidden>
-        <p class="vb-vide-t">Aucune vidéo ne correspond.</p>
-        <p class="vb-vide-x">Essayez un mot plus court, comme «&nbsp;commande&nbsp;», «&nbsp;stock&nbsp;» ou «&nbsp;livraison&nbsp;». Un sujet vous manque&nbsp;? <a href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20une%20question&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%C3%89tape%20%3A%20Design%0A%0AMa%20question%20%3A%0A">Dites-le-moi</a>.</p>
-        <button class="es-btn es-btn-ligne" type="button" data-vb-raz>Tout afficher</button>
-      </div>
+    <section class="es-bloc vx-g" aria-labelledby="vx-0">
+      <h2 class="es-bloc-t" id="vx-0">Prendre en main</h2>
+      <ul class="vx-l">
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Faire le tour de votre administration</h3><p>Où trouver vos commandes, vos produits, vos clients et vos réglages.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Comprise avec votre boutique</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Gérer votre boutique depuis votre téléphone</h3><p>L’application Shopify&nbsp;: voir une commande et l’expédier, où que vous soyez.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Comprise avec votre boutique</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Faire votre point de la semaine</h3><p>Commandes en attente, stocks bas, nouveaux avis&nbsp;: ce qu’il faut regarder, dans l’ordre.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+      </ul>
+    </section>
+    <section class="es-bloc vx-g" aria-labelledby="vx-1">
+      <h2 class="es-bloc-t" id="vx-1">Catalogue et produits</h2>
+      <ul class="vx-l">
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Ajouter un produit avec ses variantes</h3><p>Photos, prix, tailles ou couleurs, stock&nbsp;: de la fiche vide à la fiche en ligne.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Comprise avec votre boutique</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Tenir vos stocks à jour</h3><p>Corriger une quantité, enregistrer un réassort, ne plus vendre ce que vous n’avez plus.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Ranger vos produits en collections automatiques</h3><p>Une règle, et chaque nouveau produit trouve sa place tout seul.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Modifier plusieurs produits d’un coup</h3><p>Changer des prix ou des stocks en série, sans ouvrir chaque fiche.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+      </ul>
+    </section>
+    <section class="es-bloc vx-g" aria-labelledby="vx-2">
+      <h2 class="es-bloc-t" id="vx-2">Commandes et clients</h2>
+      <ul class="vx-l">
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Traiter une commande jusqu’à l’expédition</h3><p>Préparer le colis, ajouter le numéro de suivi, prévenir votre client.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Comprise avec votre boutique</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Rembourser une commande, en tout ou en partie</h3><p>Un article, les frais de port ou toute la commande&nbsp;: rembourser sans erreur.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Comprise avec votre boutique</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Créer une commande pour un client</h3><p>Une vente par téléphone ou en direct&nbsp;: le brouillon de commande, puis le paiement.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Retrouver un client et ses achats</h3><p>Sa fiche, ses commandes, et des groupes de clients pour vos envois.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+      </ul>
+    </section>
+    <section class="es-bloc vx-g" aria-labelledby="vx-3">
+      <h2 class="es-bloc-t" id="vx-3">Livraison et retours</h2>
+      <ul class="vx-l">
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Changer vos tarifs de livraison</h3><p>Ajouter un pays, modifier un prix, proposer un envoi plus rapide.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Proposer le retrait sur place</h3><p>Vos clients commandent en ligne et passent chercher leur colis.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Gérer un retour ou un échange</h3><p>Approuver la demande, recevoir l’article, rembourser ou échanger.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+      </ul>
+    </section>
+    <section class="es-bloc vx-g" aria-labelledby="vx-4">
+      <h2 class="es-bloc-t" id="vx-4">Promotions et ventes</h2>
+      <ul class="vx-l">
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Créer un code de réduction</h3><p>Un pourcentage ou un montant, une date de fin, une limite d’utilisation.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Comprise avec votre boutique</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Offrir la livraison à partir d’un montant</h3><p>Livraison offerte dès un certain panier, pour donner envie d’ajouter un article.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Programmer vos soldes à l’avance</h3><p>Une réduction automatique qui démarre et s’arrête toute seule, à la date choisie.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Relancer les paniers abandonnés</h3><p>L’e‑mail automatique qui rappelle à un client ce qu’il a laissé.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+      </ul>
+    </section>
+    <section class="es-bloc vx-g" aria-labelledby="vx-5">
+      <h2 class="es-bloc-t" id="vx-5">Contenus et pages</h2>
+      <ul class="vx-l">
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Changer un texte ou une photo de votre accueil</h3><p>Dans l’éditeur de votre thème, sans rien casser.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Comprise avec votre boutique</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Ajouter une page et la mettre dans le menu</h3><p>Une page À propos ou une FAQ, puis son lien dans le menu.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Publier un article de blog</h3><p>Écrire, illustrer et publier un article sur votre boutique.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Personnaliser les e‑mails envoyés à vos clients</h3><p>Confirmation de commande, expédition&nbsp;: vos mots et votre logo.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+      </ul>
+    </section>
+    <section class="es-bloc vx-g" aria-labelledby="vx-6">
+      <h2 class="es-bloc-t" id="vx-6">Statistiques</h2>
+      <ul class="vx-l">
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Lire vos chiffres de la semaine</h3><p>Ventes, visites, taux de conversion&nbsp;: ce qui compte et ce qui peut attendre.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Savoir d’où viennent vos visiteurs</h3><p>Google, Instagram, un e‑mail&nbsp;: ce qui vous amène vraiment du monde.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Repérer les produits qui se vendent le mieux</h3><p>Le rapport des ventes par produit, et quoi en faire.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+      </ul>
+    </section>
+    <section class="es-bloc vx-g" aria-labelledby="vx-7">
+      <h2 class="es-bloc-t" id="vx-7">Référencement</h2>
+      <ul class="vx-l">
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Soigner l’aperçu de vos pages sur Google</h3><p>Le titre et la description qui s’affichent dans les résultats de recherche.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Décrire vos images pour Google</h3><p>Le texte alternatif&nbsp;: utile à Google et aux personnes malvoyantes.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Rediriger une ancienne adresse</h3><p>Une page change d’adresse&nbsp;: vos visiteurs et Google suivent.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+      </ul>
+    </section>
+    <section class="es-bloc vx-g" aria-labelledby="vx-8">
+      <h2 class="es-bloc-t" id="vx-8">Sécurité et comptes</h2>
+      <ul class="vx-l">
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Activer la validation en deux étapes</h3><p>Un code sur votre téléphone en plus du mot de passe, à chaque connexion.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Comprise avec votre boutique</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Donner un accès à un prestataire, sans votre mot de passe</h3><p>Accepter une demande d’accès collaborateur, choisir ce qu’il voit, la retirer à la fin.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Comprendre votre facture Shopify</h3><p>Abonnement, applications, frais&nbsp;: ce que vous payez chaque mois.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+      </ul>
+    </section>
+    <section class="es-bloc vx-g" aria-labelledby="vx-9">
+      <h2 class="es-bloc-t" id="vx-9">Applications</h2>
+      <ul class="vx-l">
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Gérer les avis de vos clients</h3><p>Publier ou masquer un avis depuis l’application installée sur votre boutique.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+        <li class="vx-c"><span class="vx-c-i" aria-hidden="true"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>Désinstaller une application</h3><p>La retirer, arrêter son abonnement, vérifier que vos pages s’affichent bien.</p><p class="vx-c-m"><span class="es-chip">En préparation</span><span>Avec l’Accompagnement</span></p></div></li>
+      </ul>
     </section>
 
-    <section class="vc" id="accompagnement" aria-labelledby="t-vc">
-      <h2 class="es-sr" id="t-vc">Ce qui est compris, et ce que l’Accompagnement ajoute</h2>
-      <div class="vc-g">
-        <p class="vc-k">Compris avec votre boutique</p>
-        <p class="vc-t">De quoi être autonome <em>dès le <span data-j="8" data-f="l">17 décembre</span>.</em></p>
-        <ul class="vc-l">
-          <li><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span><b>Les huit vidéos de la prise en main</b>Ajouter un produit, traiter une commande, rembourser, créer un code de réduction…</span></li>
-          <li><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><span><b>Une formation d’1&nbsp;h en visio</b>Enregistrée, pour la revoir quand vous voulez.</span></li>
-          <li><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7m-7 4h5"/></svg><span><b>Un guide écrit pour votre boutique</b>Ajouter un produit, modifier une page, suivre les commandes.</span></li>
-          <li><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>30 jours de corrections</b>Après la mise en ligne, ce qui ne fonctionne pas comme prévu est corrigé&nbsp;: écrivez-moi.</span></li>
-        </ul>
+    <footer class="es-pied">
+      <div class="es-pied-aide">
+        <p class="es-pied-t">Une question&nbsp;?</p>
+        <p class="es-pied-x">Écrivez-moi, je vous réponds sous 24&nbsp;h ouvrées.</p>
+        <a class="es-btn es-btn-ink" href="messages.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>M’écrire</a>
       </div>
-      <div class="vc-d">
-        <p class="vc-k">Avec l’Accompagnement</p>
-        <p class="vc-t">Les 25 autres vidéos, <em>et trois heures par mois avec moi.</em></p>
-        <ul class="vc-l">
-          <li><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><span><b>3&nbsp;h par mois</b>Des modifications, des conseils ou un appel, comme vous préférez.</span></li>
-          <li><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7m-7 4h5"/></svg><span><b>Un compte rendu écrit après chaque demande</b>Ce que j’ai fait, et ce qu’il vous reste sur vos 3&nbsp;h.</span></li>
-          <li><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>Une réponse sous 24&nbsp;h ouvrées</b>Si une demande dépasse, je vous le dis avant, avec un prix.</span></li>
-          <li><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span><b>Toute la bibliothèque</b>Les 33 vidéos, du stock aux statistiques.</span></li>
-        </ul>
-        <p class="vc-p"><b>190&nbsp;€</b> par mois<span>Engagement 3&nbsp;mois. Montant net, TVA non applicable, art. 293&nbsp;B du CGI.</span></p>
-        <div class="vc-cta">
-          <a class="es-btn es-btn-verm" href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20l%E2%80%99Accompagnement&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%0AJe%20voudrais%20en%20savoir%20plus%20sur%20l%E2%80%99Accompagnement.%0A"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>En parler avec moi</a>
-          <a class="vc-lien" href="../accompagnement.html">Tout savoir sur l’Accompagnement<svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-
-  <footer class="es-pied">
-    <div class="es-pied-aide">
-      <p class="es-pied-t">Une question&nbsp;?</p>
-      <p class="es-pied-x">Écrivez-moi, je vous réponds sous 24&nbsp;h ouvrées.</p>
-      <a class="es-btn es-btn-ink" href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20une%20question&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%C3%89tape%20%3A%20Design%0A%0AMa%20question%20%3A%0A"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>M’écrire</a>
-    </div>
-    <p class="es-pied-f">TETU Industries · Entrepreneur individuel · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a></p>
-  </footer>
+      <p class="es-pied-f">TETU Industries · Entrepreneur individuel · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a></p>
+    </footer>
   </main>
 </div>
 
-<nav class="es-tab" aria-label="Rubriques">
+<nav class="es-tab" aria-label="Rubriques, en bas de l’écran">
   <a class="es-tab-o" href="index.html"><span class="es-tab-i"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg></span>Suivi</a>
   <a class="es-tab-o" href="commande.html"><span class="es-tab-i"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6m-6 4h6m-6 4h3"/></svg></span>Commande</a>
   <a class="es-tab-o" href="remarques.html"><span class="es-tab-i"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h5m-5 3h8"/></svg><em class="es-badge" data-badge="maq">1<span class="es-sr"> à valider</span></em></span>Maquettes</a>

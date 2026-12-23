@@ -9,19 +9,25 @@
 <link rel="icon" href="../assets/logos/favicon.png" type="image/png">
 <link rel="preload" href="../assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="espace.css">
 </head>
-<body class="es-body">
+<body class="es-body" data-projet="ondee">
 <a class="es-skip" href="#contenu">Aller au contenu</a>
-<p class="es-demo"><span class="es-demo-p">Démonstration</span><span class="es-demo-x">Ondée est un projet fictif. Rien de ce que vous faites ici n’est envoyé.</span><a href="../index.html">Retour au site</a></p>
+<div class="es-demo" role="region" aria-label="Démonstration">
+  <p><b>Démonstration.</b> Projets fictifs, rien n’est envoyé.</p>
+  <nav class="es-mom" aria-label="Le moment du projet à regarder">
+    <a href="proposition.html">Après l’appel</a>
+    <a href="index.html" aria-current="true">Pendant le projet</a>
+    <a href="accompagnement.html">Une fois en ligne</a>
+  </nav>
+  <a class="es-demo-r" href="../index.html">Retour au site</a>
+</div>
 
 <header class="es-top">
   <a class="es-top-m" href="index.html"><img src="../assets/logo/logo-ti-noir.svg" width="24" height="26" alt=""><span><b>Ondée</b><i>Étape 3 sur 6 · Design</i></span></a>
   <div class="es-top-a">
-    <a class="es-top-q" href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20une%20question&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%C3%89tape%20%3A%20Design%0A%0AMa%20question%20%3A%0A"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>M’écrire</span></a>
+    <a class="es-top-q" href="messages.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>M’écrire</span></a>
     <a class="es-top-s" href="connexion.html" aria-label="Se déconnecter"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg></a>
   </div>
 </header>
@@ -48,7 +54,7 @@
       <div class="es-cote-aide">
         <p class="es-cote-t">Une question&nbsp;?</p>
         <p class="es-cote-x">Je vous réponds sous 24&nbsp;h ouvrées.</p>
-        <a class="es-btn es-btn-ink es-btn-bloc" href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20une%20question&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%C3%89tape%20%3A%20Design%0A%0AMa%20question%20%3A%0A"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>M’écrire</a>
+        <a class="es-btn es-btn-ink es-btn-bloc" href="messages.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>M’écrire</a>
       </div>
       <a class="es-sortie" href="connexion.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>Se déconnecter</a>
     </div>
@@ -58,14 +64,18 @@
 
     <header class="es-tete">
       <h1 class="es-h">Bonjour Camille. <em>Voici où en est votre boutique.</em></h1>
-      <p class="es-maj">Mis à jour par Maxence le <span data-j="0" data-f="jl">lundi 7 décembre</span> à 9&nbsp;h&nbsp;20.</p>
+      <p class="es-maj"><span><span class="es-vif" aria-hidden="true"></span> Dernière mise à jour&nbsp;: <b><span data-j="0" data-f="aujl">aujourd’hui</span>, 9&nbsp;h&nbsp;20</b>, par Max.</span><a href="historique.html">Tout l’historique</a></p>
     </header>
 
     <section class="es-etat" aria-labelledby="t-etat">
       <div class="es-etat-g">
         <p class="es-lib"><span class="es-vif" aria-hidden="true"></span>Étape 3 sur 6</p>
         <h2 class="es-etat-t" id="t-etat">Design</h2>
-        <p class="es-etat-x">Votre page d’accueil est validée, je l’intègre déjà. Pour coder la fiche produit, il me manque votre accord sur sa maquette.</p>
+        <p class="es-etat-x" data-etat-x>Votre page d’accueil est validée, je l’intègre déjà. Pour coder la fiche produit, il me manque votre accord sur sa maquette.</p>
+        <dl class="es-qui">
+          <div class="est-vous"><dt>À vous</dt><dd data-vous><b>Valider la maquette de la fiche produit</b>, avant <span data-j="2" data-f="jj">mercredi 9&nbsp;déc.</span> Puis deux envois.</dd></div>
+          <div><dt>À moi</dt><dd><b>La page Les soins</b>, en cours d’intégration.</dd></div>
+        </dl>
       </div>
       <div class="es-etat-d">
         <p class="es-lib">Mise en ligne prévue</p>
@@ -87,19 +97,19 @@
     <section class="es-bloc" aria-labelledby="t-faire">
       <div class="es-bloc-tete">
         <h2 class="es-bloc-t" id="t-faire">Ce que j’attends de vous</h2>
-        <p class="es-bloc-n">3 choses d’ici <span data-j="4" data-f="jour">vendredi</span></p>
+        <p class="es-bloc-n" data-taches-n>3 choses d’ici <span data-j="4" data-f="jour">vendredi</span></p>
       </div>
-      <ol class="es-taches">
-        <li class="es-tache">
+      <ol class="es-taches" data-taches>
+        <li class="es-tache" data-tache="maq" data-jour="2">
           <span class="es-tache-n" aria-hidden="true">1</span>
           <div class="es-tache-c">
             <h3>Validez la maquette de la fiche produit</h3>
-            <p>Un détail vous gêne&nbsp;? Cliquez dessus et écrivez-le, directement sur l’image.</p>
+            <p>Un détail vous gêne&nbsp;? <span class="es-souris">Cliquez</span><span class="es-doigt">Touchez l’image</span> à cet endroit et écrivez-le, directement dessus.</p>
           </div>
           <p class="es-tache-q"><span>Avant <span data-j="2" data-f="jj">mercredi 9 déc.</span></span><span class="es-chip es-chip-chaud"><span data-j="2" data-f="dans">dans 2 jours</span></span></p>
           <a class="es-btn es-btn-ink" href="remarques.html">Ouvrir la maquette<svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
         </li>
-        <li class="es-tache">
+        <li class="es-tache" data-tache="photos" data-jour="3">
           <span class="es-tache-n" aria-hidden="true">2</span>
           <div class="es-tache-c">
             <h3>Envoyez les photos des trois coffrets</h3>
@@ -108,7 +118,7 @@
           <p class="es-tache-q"><span>Avant <span data-j="3" data-f="jj">jeudi 10 déc.</span></span><span class="es-chip"><span data-j="3" data-f="dans">dans 3 jours</span></span></p>
           <a class="es-btn es-btn-ligne" href="fichiers.html#a-envoyer">Déposer les photos<svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
         </li>
-        <li class="es-tache">
+        <li class="es-tache" data-tache="mentions" data-jour="4">
           <span class="es-tache-n" aria-hidden="true">3</span>
           <div class="es-tache-c">
             <h3>Envoyez vos mentions légales</h3>
@@ -118,8 +128,8 @@
           <a class="es-btn es-btn-ligne" href="fichiers.html#a-envoyer">Déposer le document<svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
         </li>
       </ol>
-      <p class="es-note es-note-delai">Votre date de mise en ligne tient tant que ces éléments arrivent à temps. Un empêchement&nbsp;? <a href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20une%20question&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%C3%89tape%20%3A%20Design%0A%0AMa%20question%20%3A%0A">Dites-le-moi</a>, on ajuste ensemble.</p>
-      <details class="es-deja">
+      <p class="es-note es-note-delai">Votre date de mise en ligne tient tant que ces éléments arrivent à temps. Un empêchement&nbsp;? <a href="messages.html">Dites-le-moi</a>, on ajuste ensemble.</p>
+      <details class="es-deja" data-deja>
         <summary>Déjà fait de votre côté <span>3</span></summary>
         <ul>
           <li><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Valider l’accueil, sur ordinateur et sur téléphone</span><time datetime="2026-12-03" data-j="-2" data-f="j">3 déc.</time></li>
@@ -134,14 +144,15 @@
       <section class="es-carte" aria-labelledby="t-journal">
         <div class="es-bloc-tete">
           <h2 class="es-bloc-t" id="t-journal">Ce que je fais en ce moment</h2>
-          <p class="es-auteur"><span aria-hidden="true">M</span>Maxence</p>
+          <p class="es-auteur"><span aria-hidden="true">M</span>Max</p>
         </div>
         <ol class="es-fil">
           <li class="est-neuf"><time datetime="2026-12-07T09:20"><span data-j="0" data-f="auj">Aujourd’hui</span>, 9&nbsp;h&nbsp;20</time><p>Je monte la page Les soins, sur la base de l’accueil que vous avez validé. La fiche produit attend votre accord&nbsp;: je ne code jamais une page avant.</p></li>
-          <li><time datetime="2026-12-04T17:45"><span data-j="-1" data-f="JJ">Vendredi 4 déc.</span>, 17&nbsp;h&nbsp;45</time><p>L’accueil est intégré, vous pouvez le voir sur votre lien de prévisualisation. J’ai déposé la maquette de la fiche produit, avec le choix du format et l’achat tous les deux mois.</p></li>
+          <li><time datetime="2026-12-04T17:45"><span data-j="-1" data-f="JJ">Vendredi 4 déc.</span>, 17&nbsp;h&nbsp;45</time><p>L’accueil est intégré, vous pouvez le voir sur votre lien privé. J’ai déposé la maquette de la fiche produit, avec le choix du format et l’achat tous les deux mois.</p></li>
           <li><time datetime="2026-12-03T10:05"><span data-j="-2" data-f="JJ">Jeudi 3 déc.</span>, 10&nbsp;h&nbsp;05</time><p>Merci pour votre validation. Je commence l’intégration de l’accueil dès aujourd’hui.</p></li>
           <li><time datetime="2026-12-02T12:30"><span data-j="-3" data-f="JJ">Mercredi 2 déc.</span>, 12&nbsp;h&nbsp;30</time><p>Accueil, version&nbsp;2&nbsp;: le coffret se voit dès l’arrivée et le bouton reprend le vert de vos étiquettes.</p></li>
         </ol>
+        <a class="es-lien" href="historique.html">Tout l’historique, daté<svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
       </section>
 
         <section class="es-carte" aria-labelledby="t-paie">
@@ -165,18 +176,18 @@
             <p class="es-cal" aria-hidden="true"><span data-j="3" data-f="cj">jeu.</span><b><span data-j="3" data-f="cn">10</span></b><i><span data-j="3" data-f="cm">déc.</span></i></p>
             <div>
               <p class="es-rdv-t"><span data-j="3" data-f="JL">Jeudi 10 décembre</span>, 9&nbsp;h&nbsp;30</p>
-              <p class="es-rdv-x">30&nbsp;minutes. On regarde ensemble la fiche produit, vos options et le calendrier des tests.</p>
+              <p class="es-rdv-x">30&nbsp;minutes, en visio. On regarde ensemble la fiche produit, vos options et le calendrier des tests.</p>
             </div>
           </div>
-          <p class="es-liens"><a class="es-lien" href="commande.html#appel">Les points à regarder ensemble<svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a><a class="es-lien" href="../rendez-vous.html">Choisir un autre créneau<svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></p>
+          <p class="es-liens"><a class="es-lien" href="appel.html">Les points à regarder ensemble<svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a><a class="es-lien" href="../rendez-vous.html">Choisir un autre créneau<svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></p>
         </section>
 
         <section class="es-carte" aria-labelledby="t-apercu">
           <h2 class="es-carte-t" id="t-apercu">Votre boutique en construction</h2>
           <p class="es-carte-x">Visible seulement avec votre lien privé.</p>
           <a class="es-apercu" href="../boutiques/ondee/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <span class="es-apercu-b"><i></i><i></i><i></i><span>ondee.fr</span></span>
-            <img src="../assets/boutiques/ondee-desktop-720.webp" width="720" height="450" alt="">
+            <span class="es-apercu-b"><i></i><i></i><i></i><span>Aperçu privé</span></span>
+            <img src="../assets/portfolio/ondee-accueil-desktop-720.webp" width="720" height="450" alt="">
           </a>
           <ul class="es-pages">
             <li class="est-faite"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Accueil<span class="es-sr">, intégré</span></li>
@@ -188,19 +199,18 @@
       </div>
     </div>
 
-
-  <footer class="es-pied">
-    <div class="es-pied-aide">
-      <p class="es-pied-t">Une question&nbsp;?</p>
-      <p class="es-pied-x">Écrivez-moi, je vous réponds sous 24&nbsp;h ouvrées.</p>
-      <a class="es-btn es-btn-ink" href="mailto:contact@tetuindustries.com?subject=Ond%C3%A9e%20%C2%B7%20une%20question&amp;body=Projet%20%3A%20Ond%C3%A9e%0A%C3%89tape%20%3A%20Design%0A%0AMa%20question%20%3A%0A"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>M’écrire</a>
-    </div>
-    <p class="es-pied-f">TETU Industries · Entrepreneur individuel · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a></p>
-  </footer>
+    <footer class="es-pied">
+      <div class="es-pied-aide">
+        <p class="es-pied-t">Une question&nbsp;?</p>
+        <p class="es-pied-x">Écrivez-moi, je vous réponds sous 24&nbsp;h ouvrées.</p>
+        <a class="es-btn es-btn-ink" href="messages.html"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>M’écrire</a>
+      </div>
+      <p class="es-pied-f">TETU Industries · Entrepreneur individuel · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a></p>
+    </footer>
   </main>
 </div>
 
-<nav class="es-tab" aria-label="Rubriques">
+<nav class="es-tab" aria-label="Rubriques, en bas de l’écran">
   <a class="es-tab-o" href="index.html" aria-current="page"><span class="es-tab-i"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg></span>Suivi</a>
   <a class="es-tab-o" href="commande.html"><span class="es-tab-i"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6m-6 4h6m-6 4h3"/></svg></span>Commande</a>
   <a class="es-tab-o" href="remarques.html"><span class="es-tab-i"><svg class="es-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h5m-5 3h8"/></svg><em class="es-badge" data-badge="maq">1<span class="es-sr"> à valider</span></em></span>Maquettes</a>

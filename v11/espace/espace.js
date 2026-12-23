@@ -1,6 +1,7 @@
 /* ==========================================================================
    espace.js · espace client de démonstration
-   Connexion par lien, dépôt de fichiers, remarques sur la maquette, vidéos.
+   Connexion par code, suivi, dépôt de fichiers, remarques sur la maquette,
+   messages, demandes d'Accompagnement, proposition.
    Aucun script inline dans les pages (CSP) : tout le comportement est ici.
    Rien n'est envoyé : c'est une démonstration.
    Règle d'écriture : aucun innerHTML. Tout texte (et surtout tout texte saisi
@@ -50,10 +51,30 @@
   var maintenant = new Date();
   var AUJ = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate());
   var ANCRE = new Date(AUJ);
+  /* La dernière mise à jour est datée de 9 h 20 : avant cette heure, l'histoire en reste à la veille. */
+  if (maintenant.getHours() * 60 + maintenant.getMinutes() < 560) { ANCRE.setDate(ANCRE.getDate() - 1); }
   while (!ouvre(ANCRE)) { ANCRE.setDate(ANCRE.getDate() - 1); }
   function decale(n) {
     var d = new Date(ANCRE), pas = n < 0 ? -1 : 1, r = Math.abs(n);
     while (r > 0) { d.setDate(d.getDate() + pas); if (ouvre(d)) { r--; } }
+    return d;
+  }
+  /* Accompagnement : les mois vont de date à date. Le mois en cours a commencé douze jours ouvrés
+     plus tôt (jamais après le 28, pour que chaque mois ait ce jour-là).
+     data-p : numéro du mois (0 = en cours, -1 = le précédent) ; data-b="fin" : son dernier jour ;
+     data-k : tant de jours après son début, ramené à un jour ouvré ; data-plus : jours ajoutés ensuite. */
+  var MOIS0 = decale(-12);
+  if (MOIS0.getDate() > 28) { MOIS0.setDate(28); }
+  function mois(n) { return new Date(MOIS0.getFullYear(), MOIS0.getMonth() + n, MOIS0.getDate()); }
+  function dateDe(e) {
+    if (!e.hasAttribute('data-p')) { return decale(+e.getAttribute('data-j')); }
+    var n = +e.getAttribute('data-p'), k = e.getAttribute('data-k'), d;
+    if (e.getAttribute('data-b') === 'fin') { d = mois(n + 1); d.setDate(d.getDate() - 1); } else { d = mois(n); }
+    if (k !== null) {
+      d.setDate(d.getDate() + (+k));
+      while (!ouvre(d)) { d.setDate(d.getDate() + (+k < 0 ? -1 : 1)); }
+    }
+    d.setDate(d.getDate() + (+e.getAttribute('data-plus') || 0));
     return d;
   }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -67,6 +88,11 @@
       case 'jl': return JOURS[d.getDay()] + ' ' + num(d) + NB + MOIS_L[d.getMonth()];
       case 'JL': return cap(fmt(d, 'jl'));
       case 'l': return num(d) + NB + MOIS_L[d.getMonth()];
+      case 'la': return fmt(d, 'l') + ' ' + d.getFullYear();
+      case 'jla': return fmt(d, 'jl') + ' ' + d.getFullYear();
+      case 'JLA': return cap(fmt(d, 'jla'));
+      case 'an': return String(d.getFullYear());
+      case 'aujl': return ecartJours(d) === 0 ? 'aujourd’hui' : fmt(d, 'jl');
       case 'jour': return JOURS[d.getDay()];
       case 'cj': return JOURS[d.getDay()].slice(0, 3) + '.';
       case 'cn': return String(d.getDate());
@@ -82,8 +108,8 @@
   function iso(d) {
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
-  $$('[data-j]').forEach(function (e) {
-    var d = decale(+e.getAttribute('data-j'));
+  $$('[data-j], [data-p]').forEach(function (e) {
+    var d = dateDe(e);
     var f = e.getAttribute('data-f');
     if (f === 'plage') {
       var d2 = decale(+e.getAttribute('data-j2'));
@@ -116,6 +142,52 @@
     toastT = setTimeout(function () { toastEl.classList.remove('est-vu'); }, 3200);
   }
 
+  /* ------------------------------------------------------ ÉTAT GARDÉ ---- */
+  /* Ce que le visiteur fait (valider, déposer, écrire) se retrouve d'un écran à
+     l'autre, dans cet onglet seulement. « Se déconnecter » remet tout à zéro. */
+  var CLE = 'ti-espace-demo';
+  function lire() {
+    try { return JSON.parse(sessionStorage.getItem(CLE)) || {}; } catch (e) { return {}; }
+  }
+  function garder(cle, valeur) {
+    var s = lire();
+    s[cle] = valeur;
+    try { sessionStorage.setItem(CLE, JSON.stringify(s)); } catch (e) { /* stockage indisponible */ }
+  }
+  function ajouter(cle, valeur) { garder(cle, (lire()[cle] || []).concat([valeur])); }
+  function heure(d) { return d.getHours() + NB + 'h' + NB + ('0' + d.getMinutes()).slice(-2); }
+  function coche() {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('class', 'es-ic');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('aria-hidden', 'true');
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'm5 12.5 4.5 4.5L19 7.5');
+    s.appendChild(p);
+    return s;
+  }
+  /* Bandeau « c'est fait », posé juste avant un élément. */
+  function bandeau(avant, txt, muet) {
+    var p = el('p', 'ok-bandeau');
+    p.setAttribute('role', 'status');
+    p.tabIndex = -1;
+    p.appendChild(coche());
+    p.appendChild(el('span', '', txt));
+    avant.parentNode.insertBefore(p, avant);
+    if (!muet) { p.focus({ preventScroll: true }); p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    return p;
+  }
+  function badges(nom, n) {
+    $$('[data-badge="' + nom + '"]').forEach(function (b) {
+      if (n > 0) { b.firstChild.nodeValue = n; } else { b.remove(); }
+    });
+  }
+  (function () {
+    var s = lire();
+    if (s.maq) { badges('maq', 0); }
+    badges('dossier', 2 - (s.photos ? 1 : 0) - (s.mentions ? 1 : 0));
+  })();
+
   /* Les documents qui n'existent pas en vrai dans la démonstration. */
   $$('[data-demo]').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -141,6 +213,12 @@
     var vu = $('[data-cx-mail]', cx);
     var ret = $('[data-cx-retour]', cx);
     var champ = $('#cx-mail', cx);
+    var formC = $('[data-cx-code]', cx);
+    var code = $('#cx-code', cx);
+    var errC = $('[data-cx-err-code]', cx);
+    var CODE = '482913';
+    var essais = 5;
+    try { sessionStorage.removeItem(CLE); } catch (e) { /* rien */ }
 
     function valide(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
 
@@ -169,6 +247,23 @@
       champ.removeAttribute('aria-invalid');
     });
 
+    code.addEventListener('input', function () {
+      var v = code.value.replace(/\D/g, '').slice(0, 6);
+      code.value = v.length > 3 ? v.slice(0, 3) + ' ' + v.slice(3) : v;
+      errC.hidden = true;
+      code.removeAttribute('aria-invalid');
+    });
+    formC.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (code.value.replace(/\D/g, '') === CODE) { location.href = 'index.html'; return; }
+      essais = Math.max(1, essais - 1);
+      errC.textContent = 'Ce code ne correspond pas. Vérifiez les 6' + NB + 'chiffres (encore ' + essais + (essais > 1 ? ' essais).' : ' essai).');
+      errC.hidden = false;
+      code.setAttribute('aria-invalid', 'true');
+      code.setAttribute('aria-describedby', 'cx-err-code');
+      code.focus();
+    });
+
     ret.addEventListener('click', function () {
       deux.hidden = true;
       un.hidden = false;
@@ -182,7 +277,6 @@
     var zones = $$('[data-dz]');
     if (!zones.length) { return; }
 
-    var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
     var total = 6;
     var recus = 4;
     var compte = $('[data-fx-compte]');
@@ -192,9 +286,9 @@
     var general = $('[data-dz-general]');
 
     function poids(o) {
-      if (o < 1024) { return o + ' o'; }
-      if (o < 1024 * 1024) { return Math.round(o / 1024) + ' Ko'; }
-      return (o / 1024 / 1024).toFixed(1).replace('.', ',') + ' Mo';
+      if (o < 1024) { return o + NB + 'o'; }
+      if (o < 1024 * 1024) { return Math.round(o / 1024) + NB + 'Ko'; }
+      return (o / 1024 / 1024).toFixed(1).replace('.', ',') + NB + 'Mo';
     }
     function genre(nom) {
       var e = (nom.split('.').pop() || '').toLowerCase();
@@ -206,7 +300,7 @@
     }
     function date() {
       var d = new Date();
-      return d.getDate() + ' ' + MOIS[d.getMonth()];
+      return fmt(d, 'j');
     }
     function ligne(f) {
       var g = genre(f.name);
@@ -226,9 +320,12 @@
       if (jauge) { jauge.style.width = Math.round(recus / total * 100) + '%'; }
       var r = total - recus;
       if (reste) { reste.textContent = r; reste.hidden = r === 0; }
-      $$('[data-badge="dossier"]').forEach(function (b) {
-        if (r === 0) { b.remove(); } else { b.firstChild.nodeValue = r; }
-      });
+      if (compte) { badges('dossier', r); }
+      var titre = $('[data-fx-titre]');
+      if (titre) {
+        titre.firstChild.nodeValue = r === 0 ? 'Tout est arrivé, ' : 'Il me manque ';
+        titre.lastChild.textContent = r === 0 ? 'merci.' : (r === 1 ? 'une chose.' : 'deux choses.');
+      }
     }
 
     zones.forEach(function (dz) {
@@ -236,13 +333,15 @@
       var liste = dz.parentNode.querySelector('[data-dz-liste]');
       var attendu = dz.closest('[data-fx-a]');
 
-      function avaler(fichiers) {
+      function avaler(fichiers, muet) {
         var l = Array.prototype.slice.call(fichiers || []);
         if (!l.length) { return; }
         l.forEach(function (f) {
+          if (!muet) { ajouter(attendu ? attendu.getAttribute('data-fx-a') : 'autre-' + document.body.getAttribute('data-projet'), { name: f.name, size: f.size }); }
           liste.appendChild(ligne(f));
           if (general && !attendu && totalG) {
-            totalG.textContent = (general.children.length + liste.children.length) + ' fichiers';
+            var nf = general.children.length + liste.children.length;
+            totalG.textContent = nf + (nf > 1 ? ' fichiers' : ' fichier');
           }
         });
         if (attendu && !attendu.classList.contains('est-recu')) {
@@ -250,13 +349,17 @@
           var q = $('[data-fx-q]', attendu);
           if (q) {
             q.className = 'es-chip es-chip-ok';
-            q.textContent = 'Reçu, merci';
+            q.textContent = 'Reçu, je vérifie';
           }
           recus = Math.min(total, recus + 1);
           majCompte();
         }
+        if (muet) { return; }
         message(l.length > 1 ? l.length + ' fichiers déposés. Merci, c’est bien reçu.' : 'Fichier déposé. Merci, c’est bien reçu.');
       }
+
+      var deja = lire()[attendu ? attendu.getAttribute('data-fx-a') : 'autre-' + document.body.getAttribute('data-projet')];
+      if (deja) { avaler(deja, true); }
 
       dz.addEventListener('click', function () { input.click(); });
       dz.addEventListener('keydown', function (e) {
@@ -277,9 +380,6 @@
     });
 
     majCompte();
-
-    /* lecture pour les captures */
-    window.__fx = function () { return { recus: recus, zones: zones.length }; };
   })();
 
   /* =========================================================== MAQUETTES ==== */
@@ -366,7 +466,7 @@
         if (r.quand) { li.appendChild(el('p', 'rq-r-q', r.quand)); }
         if (r.rep) {
           var rep = el('p', 'rq-r-rep');
-          rep.appendChild(el('b', '', 'Maxence'));
+          rep.appendChild(el('b', '', 'Max'));
           rep.appendChild(el('span', '', r.rep));
           li.appendChild(rep);
         }
@@ -456,7 +556,7 @@
       });
     }
 
-    function terminer(titre, texte) {
+    function terminer(titre, texte, muet) {
       fini = true;
       neuf = null;
       ecran.classList.add('est-fini');
@@ -467,14 +567,21 @@
       merci.appendChild(el('p', 'rq-merci-t', titre));
       merci.appendChild(el('p', '', texte));
       merci.hidden = false;
-      merci.focus();
-      $$('[data-badge="maq"]').forEach(function (b) { b.remove(); });
+      if (!muet) { merci.focus(); }
+      badges('maq', 0);
+      var et = $('[data-rq-etat]');
+      if (et) { et.className = 'est-ok'; et.textContent = lire().maq && lire().maq.t === 'validee' ? 'Validée par vous' : 'Remarques envoyées'; }
+      var tt = $('[data-rq-titre]');
+      if (tt) { tt.textContent = lire().maq && lire().maq.t === 'validee' ? 'est validée.' : 'est entre mes mains.'; }
+      var ar = $('[data-rq-ar]');
+      if (ar && lire().maq && lire().maq.t === 'remarques') { ar.textContent = '2 allers-retours utilisés sur les 2 inclus'; }
     }
 
-    function valider() {
+    function valider(muet) {
+      if (muet !== true) { garder('maq', { t: 'validee', q: Date.now(), l: remarques.filter(function (r) { return r.etat === 'brouillon'; }) }); }
       remarques.forEach(function (r) { if (r.etat === 'brouillon') { r.etat = 'envoyee'; } });
       terminer('C’est validé, merci.',
-        'Je commence à coder la fiche produit. Vous la verrez sur votre lien de prévisualisation dès qu’elle est prête.');
+        'Je commence à coder la fiche produit. Vous la verrez sur votre lien privé dès qu’elle est prête.', muet === true);
     }
 
     /* Valider engage : on le fait en deux temps, et on dit ce que deviennent les brouillons. */
@@ -492,278 +599,210 @@
     if (bOui) { bOui.addEventListener('click', valider); }
     if (bNon) { bNon.addEventListener('click', function () { fermerConf(); bValider.focus(); }); }
 
+    function finRemarques(nb, muet) {
+      remarques.forEach(function (r) { if (r.etat === 'brouillon') { r.etat = 'envoyee'; } });
+      terminer(nb > 1 ? 'Vos ' + nb + ' remarques sont envoyées.' : 'Votre remarque est envoyée.',
+        'Je vous réponds sous 24' + NB + 'h ouvrées, puis je vous dépose la version 2 de la maquette.', muet);
+    }
+
     bEnvoyer.addEventListener('click', function () {
       var nb = brouillons();
       if (!nb) {
         message('Touchez d’abord la maquette à l’endroit à changer, ou écrivez une remarque générale.');
         return;
       }
-      remarques.forEach(function (r) { if (r.etat === 'brouillon') { r.etat = 'envoyee'; } });
-      terminer(nb > 1 ? 'Vos ' + nb + ' remarques sont envoyées.' : 'Votre remarque est envoyée.',
-        'Je vous réponds sous 24 h ouvrées, avec la version 2 de la maquette.');
+      garder('maq', { t: 'remarques', n: nb, q: Date.now(), l: remarques.filter(function (r) { return r.etat === 'brouillon'; }) });
+      finRemarques(nb);
     });
 
     dessiner();
 
-    window.__es = function () {
-      return {
-        n: remarques.length,
-        epingles: ecran.querySelectorAll('.rq-ep').length,
-        brouillons: brouillons(),
-        fini: fini
-      };
-    };
+    /* Déjà validée, ou remarques déjà envoyées, dans cet onglet : on retrouve l'écran comme on l'a laissé. */
+    var avant = lire().maq;
+    if (avant) {
+      remarques = remarques.concat(avant.l || []);
+      if (avant.t === 'validee') { valider(true); } else { finRemarques(avant.n, true); }
+    }
+
   })();
 
-  /* ============================================================== VIDEOS ==== */
+  /* =============================================================== SUIVI ==== */
   (function () {
-    var lecteur = $('[data-vl]');
-    if (!lecteur) { return; }
+    var taches = $('[data-taches]');
+    if (!taches) { return; }
+    var s = lire();
+    var faites = $('[data-deja]');
 
-    var CLE = 'ti-espace-videos-vues';
-    var poster = $('[data-vl-poster]', lecteur);
-    var lk = $('[data-vl-k]', lecteur);
-    var lt = $('[data-vl-t]', lecteur);
-    var lx = $('[data-vl-x]', lecteur);
-    var msg = $('[data-vl-msg]', lecteur);
-    var play = $('[data-vl-play]', lecteur);
-    var verrou = $('[data-vl-verrou]', lecteur);
-    var bVu = $('[data-vl-vu]');
-    var bVuT = $('[data-vl-vu-t]');
-    var bSuite = $('[data-vl-suite]');
-    var cartes = $$('[data-vb]');
-    var inclus = cartes.filter(function (c) { return c.getAttribute('data-acces') === 'inclus'; });
-    var parId = {};
-    cartes.forEach(function (c) { parId[c.getAttribute('data-id')] = c; });
-
-    /* Progression : gardée dans ce navigateur. Dans la démonstration, Camille
-       a déjà vu deux vidéos ; tant que rien n'est enregistré, on part de là. */
-    var vues = (function () {
-      try {
-        var s = localStorage.getItem(CLE);
-        if (s !== null) {
-          var l = JSON.parse(s);
-          if (Array.isArray(l)) { return l.filter(function (id) { return parId[id]; }); }
-        }
-      } catch (e) { /* stockage indisponible : on reste en mémoire */ }
-      return ['tour', 'produit'];
-    })();
-    function garder() {
-      try { localStorage.setItem(CLE, JSON.stringify(vues)); } catch (e) { /* rien */ }
+    /* La maquette validée passe dans « Déjà fait » ; un dépôt reste là le temps que je vérifie. */
+    var tMaq = $('[data-tache="maq"]', taches);
+    if (s.maq) {
+      tMaq.remove();
+      var li = el('li');
+      li.appendChild(coche());
+      li.appendChild(el('span', '', s.maq.t === 'validee' ? 'Valider la fiche produit, version 1' : 'Envoyer vos remarques sur la fiche produit, version 1'));
+      li.appendChild(el('time', '', fmt(new Date(s.maq.q), 'j')));
+      $('ul', faites).insertBefore(li, $('ul', faites).firstChild);
+      $('summary span', faites).textContent = $$('li', faites).length;
+      $('[data-etat-x]').textContent = s.maq.t === 'validee'
+        ? 'Votre page d’accueil et votre fiche produit sont validées, merci. Je passe à leur intégration.'
+        : 'Votre page d’accueil est validée, je l’intègre déjà. Vos remarques sur la fiche produit sont arrivées : je prépare la version 2.';
     }
-    function estVue(id) { return vues.indexOf(id) !== -1; }
+    ['photos', 'mentions'].forEach(function (cle) {
+      if (!s[cle]) { return; }
+      var t = $('[data-tache="' + cle + '"]', taches);
+      t.classList.add('est-recu');
+      var r = el('p', 't-recu');
+      r.appendChild(coche());
+      r.appendChild(el('span', '', 'Reçu, je vérifie et je vous dis.'));
+      $('.es-tache-c', t).appendChild(r);
+      $('.es-tache-q', t).textContent = '';
+      $('.es-btn', t).firstChild.nodeValue = 'Voir l’envoi';
+    });
+    $$('.es-tache', taches).forEach(function (t, i) { $('.es-tache-n', t).textContent = i + 1; });
 
-    var courant = null;
-    var tMsg = null;
-
-    /* ---- progression de la prise en main ---- */
-    var vpN = $('[data-vp-n]');
-    var vpJ = $('[data-vp-jauge]');
-    var vpFin = $('[data-vp-fin]');
-    var vpBoutons = $$('[data-vp]');
-
-    function majProgression() {
-      var n = inclus.filter(function (c) { return estVue(c.getAttribute('data-id')); }).length;
-      if (vpN) {
-        vpN.textContent = '';
-        vpN.appendChild(el('b', '', String(n)));
-        vpN.appendChild(document.createTextNode(' sur ' + inclus.length + (n > 1 ? ' vues' : ' vue')));
-      }
-      if (vpJ) { vpJ.style.width = Math.round(n / inclus.length * 100) + '%'; }
-      if (vpFin) {
-        vpFin.textContent = n === inclus.length
-          ? 'Prise en main terminée. Pour aller plus loin, les ' + (cartes.length - inclus.length) + ' autres vidéos viennent avec l’Accompagnement.'
-          : 'Comprises avec votre boutique. Votre progression reste sur cet appareil.';
-      }
-      vpBoutons.forEach(function (b) {
-        var id = b.getAttribute('data-vp');
-        var v = estVue(id);
-        b.classList.toggle('est-vue', v);
-        b.classList.toggle('est-la', courant && courant.getAttribute('data-id') === id);
-        var sr = $('[data-vp-sr]', b);
-        if (sr) { sr.textContent = v ? ', vue' : ', à voir'; }
-      });
-      cartes.forEach(function (c) {
-        var vu = $('[data-vb-vu]', c);
-        if (vu) { vu.hidden = !estVue(c.getAttribute('data-id')); }
-        c.classList.toggle('est-vue', estVue(c.getAttribute('data-id')));
-      });
+    var reste = $$('.es-tache:not(.est-recu)', taches);
+    var nb = $('[data-taches-n]');
+    var vous = $('[data-vous]');
+    if (reste.length === 3) { return; }
+    if (!taches.children.length) { taches.hidden = true; }
+    if (!reste.length) {
+      nb.textContent = 'tout est arrivé';
+      vous.parentNode.className = 'est-ok';
+      vous.textContent = 'Rien à faire pour l’instant. Dès que j’ai besoin de vous, c’est écrit ici.';
+      return;
     }
+    nb.firstChild.nodeValue = (reste.length > 1 ? '2 choses' : 'Une chose') + ' d’ici ';
+    nb.lastChild.textContent = fmt(decale(+reste[reste.length - 1].getAttribute('data-jour')), 'jour');
+    vous.textContent = '';
+    vous.appendChild(el('b', '', $('h3', reste[0]).textContent));
+    vous.appendChild(document.createTextNode(', avant ' + fmt(decale(+reste[0].getAttribute('data-jour')), 'jj') + (reste.length > 1 ? ' Puis un autre envoi.' : '')));
+  })();
 
-    function marquer(id, oui) {
-      var i = vues.indexOf(id);
-      if (oui && i === -1) { vues.push(id); }
-      if (!oui && i !== -1) { vues.splice(i, 1); }
-      garder();
-      majProgression();
-      majBarre();
+  /* ========================================================== HISTORIQUE ==== */
+  (function () {
+    var fil = $('[data-historique]');
+    if (!fil) { return; }
+    var s = lire();
+    if (!s.maq) { return; }
+    var q = new Date(s.maq.q);
+    var li = el('li', 'est-client est-neuf');
+    var t = el('time', '', fmt(q, 'JLA') + ', ' + heure(q));
+    t.setAttribute('datetime', q.toISOString());
+    var p = el('p');
+    p.appendChild(el('b', '', 'Vous'));
+    p.appendChild(document.createTextNode(s.maq.t === 'validee'
+      ? ' avez validé « Fiche produit », version 1.'
+      : ' avez envoyé ' + (s.maq.n > 1 ? s.maq.n + ' remarques' : 'une remarque') + ' sur « Fiche produit », version 1.'));
+    li.appendChild(t);
+    li.appendChild(p);
+    fil.insertBefore(li, fil.firstChild);
+  })();
+
+  /* ============================================================ MESSAGES ==== */
+  (function () {
+    var form = $('[data-ms-form]');
+    if (!form) { return; }
+    var liste = $('[data-ms-liste]');
+    var champ = $('textarea', form);
+    var cle = 'ms-' + document.body.getAttribute('data-projet');
+
+    function poser(m) {
+      var q = new Date(m.q);
+      var li = el('li', 'ms-m ms-client');
+      li.appendChild(el('p', 'ms-q', form.getAttribute('data-prenom') + ' · ' + (ecartJours(new Date(q.getFullYear(), q.getMonth(), q.getDate())) === 0 ? 'Aujourd’hui' : fmt(q, 'JJ')) + ', ' + heure(q)));
+      li.appendChild(el('p', '', m.t));                    /* texte saisi par le client */
+      liste.appendChild(li);
     }
+    (lire()[cle] || []).forEach(poser);
 
-    /* ---- lecteur ---- */
-    function majBarre() {
-      if (!courant) { return; }
-      var ferme = courant.getAttribute('data-acces') !== 'inclus';
-      var v = estVue(courant.getAttribute('data-id'));
-      bVu.hidden = ferme;
-      bVu.setAttribute('aria-pressed', v ? 'true' : 'false');
-      bVuT.textContent = v ? 'Vue' : 'Marquer comme vue';
+    var sujet = /[?&]sujet=(\w+)/.exec(location.search);
+    var amorce = { appel: 'Un point à ajouter pour notre appel : ', proposition: 'Une question sur la proposition : ' };
+    if (sujet && amorce[sujet[1]]) {
+      champ.value = amorce[sujet[1]];
+      champ.focus({ preventScroll: true });
+      champ.setSelectionRange(champ.value.length, champ.value.length);
     }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = champ.value.trim();
+      if (!v) { champ.focus(); return; }
+      var m = { t: v, q: Date.now() };
+      ajouter(cle, m);
+      poser(m);
+      champ.value = '';
+      liste.lastChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      message('Message envoyé. Je vous réponds sous 24' + NB + 'h ouvrées.');
+    });
+  })();
 
-    function choisir(c, defiler) {
-      courant = c;
-      var b = $('[data-vb-o]', c);
-      var ferme = c.getAttribute('data-acces') !== 'inclus';
-      poster.src = b.getAttribute('data-i');
-      lt.textContent = b.getAttribute('data-t');
-      lx.textContent = b.getAttribute('data-x');
-      if (ferme) {
-        lk.textContent = b.getAttribute('data-thn') + ' · avec l’Accompagnement';
-      } else {
-        lk.textContent = 'Prise en main · ' + (inclus.indexOf(c) + 1) + ' sur ' + inclus.length;
-      }
-      play.hidden = ferme;
-      play.setAttribute('aria-label', 'Lire la vidéo : ' + b.getAttribute('data-t'));
-      verrou.hidden = !ferme;
-      lecteur.classList.toggle('est-ferme', ferme);
-      msg.hidden = true;
-      cartes.forEach(function (o) { o.classList.toggle('est-choisie', o === c); });
-      lecteur.classList.remove('est-change');
-      void lecteur.offsetWidth;
-      lecteur.classList.add('est-change');
-      majBarre();
-      majProgression();
-      if (defiler) {
-        var r = lecteur.getBoundingClientRect();
-        if (r.top < 0 || r.bottom > window.innerHeight) {
-          lecteur.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        }
-      }
+  /* ====================================================== ACCOMPAGNEMENT ==== */
+  (function () {
+    var form = $('[data-ac-form]');
+    if (!form) { return; }
+    var liste = $('[data-ac-liste]');
+    var nb = $('[data-ac-n]');
+    var titre = $('#d-titre', form);
+    var detail = $('#d-detail', form);
+
+    function poser(d) {
+      var li = el('li', 'ac-d est-neuf');
+      var t = el('div');
+      t.appendChild(el('h3', '', d.t));                    /* texte saisi par le client */
+      t.appendChild(el('p', 'ac-d-m', 'Depuis votre espace · Aujourd’hui, ' + heure(new Date(d.q))));
+      li.appendChild(t);
+      li.appendChild(el('span', 'es-chip', 'Reçue'));
+      if (d.d) { li.appendChild(el('p', 'ac-d-x', d.d)); }
+      li.appendChild(el('p', 'ac-d-x', 'Je vous réponds sous 24' + NB + 'h ouvrées, avec le temps que cela prend.'));
+      liste.insertBefore(li, liste.firstChild);
+      nb.textContent = liste.children.length + ' demandes';
     }
+    (lire().demandes || []).forEach(poser);
 
-    play.addEventListener('click', function () {
-      msg.hidden = false;
-      clearTimeout(tMsg);
-      tMsg = setTimeout(function () { msg.hidden = true; }, 3600);
-      if (courant) { marquer(courant.getAttribute('data-id'), true); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = titre.value.trim();
+      if (!v) { titre.setAttribute('aria-invalid', 'true'); titre.focus(); return; }
+      var d = { t: v, d: detail.value.trim(), q: Date.now() };
+      ajouter('demandes', d);
+      poser(d);
+      form.reset();
+      message('Demande enregistrée. Je vous réponds sous 24' + NB + 'h ouvrées.');
+      liste.firstChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
+    titre.addEventListener('input', function () { titre.removeAttribute('aria-invalid'); });
+  })();
 
-    bVu.addEventListener('click', function () {
-      if (!courant) { return; }
-      var id = courant.getAttribute('data-id');
-      marquer(id, !estVue(id));
-    });
+  /* ========================================================= PROPOSITION ==== */
+  (function () {
+    var form = $('[data-pp]');
+    if (!form) { return; }
+    var cases = $$('input[type="checkbox"]', form);
+    var total = $('[data-pp-total]', form);
+    var fin = $('[data-pp-fin]', form);
+    var question = $('[data-pp-question]');
+    var base = +form.getAttribute('data-pp');
 
-    /* Suivante : la prochaine vidéo comprise pas encore vue, sinon la suivante de la bibliothèque. */
-    bSuite.addEventListener('click', function () {
-      var aVoir = inclus.filter(function (c) { return c !== courant && !estVue(c.getAttribute('data-id')); });
-      var c = aVoir.length ? aVoir[0] : cartes[(cartes.indexOf(courant) + 1) % cartes.length];
-      choisir(c, true);
-      lt.setAttribute('tabindex', '-1');
-      lt.focus({ preventScroll: true });
-    });
-
-    cartes.forEach(function (c) {
-      $('[data-vb-o]', c).addEventListener('click', function () { choisir(c, true); });
-    });
-    vpBoutons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var c = parId[b.getAttribute('data-vp')];
-        if (c) { choisir(c, window.matchMedia('(max-width: 1100px)').matches); }
-      });
-    });
-
-    /* ---- recherche et filtres ---- */
-    var q = $('[data-vb-q]');
-    var nbEl = $('[data-vb-n]');
-    var vide = $('[data-vb-vide]');
-    var groupes = $$('[data-vb-g]');
-    var puces = $$('[data-vb-th]');
-    var acces = $$('[data-vb-a]');
-    var raz = $('[data-vb-raz]');
-    var theme = 'tout';
-    var acc = 'tout';
-    var tq = null;
-
-    function norm(s) {
-      return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’]/g, '\'').toLowerCase();
+    function compter() {
+      var t = cases.reduce(function (s, c) { return s + (c.checked ? +c.getAttribute('data-prix') : 0); }, base);
+      total.textContent = String(t).replace(/(\d)(\d{3})$/, '$1' + NB + '$2') + NB + '€';
     }
-
-    function filtrer() {
-      var mots = norm(q.value).split(/\s+/).filter(Boolean);
-      var n = 0;
-      cartes.forEach(function (c) {
-        var k = c.getAttribute('data-k');
-        var ok = (theme === 'tout' || c.getAttribute('data-th') === theme) &&
-          (acc === 'tout' || c.getAttribute('data-acces') === acc) &&
-          mots.every(function (m) { return k.indexOf(m) !== -1; });
-        c.hidden = !ok;
-        if (ok) { n++; }
-      });
-      groupes.forEach(function (g) {
-        var v = $$('[data-vb]', g).filter(function (c) { return !c.hidden; }).length;
-        g.hidden = v === 0;
-        var gn = $('[data-vb-gn]', g);
-        if (gn) { gn.textContent = v; }
-      });
-      vide.hidden = n > 0;
-      var t = n + (n > 1 ? ' vidéos' : ' vidéo');
-      if (mots.length) { t += ' pour « ' + q.value.trim() + ' »'; }
-      if (theme !== 'tout') {
-        var p = puces.filter(function (b) { return b.getAttribute('data-vb-th') === theme; })[0];
-        if (p) { t += ' · ' + p.firstChild.nodeValue; }
-      }
-      if (acc === 'inclus') { t += ' · comprises'; }
-      if (acc === 'plus') { t += ' · avec l’Accompagnement'; }
-      nbEl.textContent = n ? t : 'Aucune vidéo';
+    function accepte(a, muet) {
+      cases.forEach(function (c, i) { c.checked = a.o.indexOf(i) !== -1; c.disabled = true; });
+      compter();
+      var q = new Date(a.q);
+      bandeau(fin, 'Vous avez donné votre accord le ' + fmt(q, 'jl') + ' à ' + heure(q) + '. Le devis à signer suit sous 24' + NB + 'h ouvrées.', muet);
+      fin.remove();
+      if (question) { question.hidden = true; }
     }
-
-    function presser(liste, attr, val) {
-      liste.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false'); });
-    }
-
-    q.addEventListener('input', function () {
-      clearTimeout(tq);
-      tq = setTimeout(filtrer, 120);
+    cases.forEach(function (c) { c.addEventListener('change', compter); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var a = { o: cases.map(function (c, i) { return c.checked ? i : -1; }).filter(function (i) { return i >= 0; }), q: Date.now() };
+      garder('accord', a);
+      accepte(a);
     });
-    q.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; filtrer(); }
-    });
-    puces.forEach(function (b) {
-      b.addEventListener('click', function () {
-        theme = b.getAttribute('data-vb-th');
-        presser(puces, 'data-vb-th', theme);
-        filtrer();
-      });
-    });
-    acces.forEach(function (b) {
-      b.addEventListener('click', function () {
-        acc = b.getAttribute('data-vb-a');
-        presser(acces, 'data-vb-a', acc);
-        filtrer();
-      });
-    });
-    raz.addEventListener('click', function () {
-      q.value = '';
-      theme = 'tout';
-      acc = 'tout';
-      presser(puces, 'data-vb-th', theme);
-      presser(acces, 'data-vb-a', acc);
-      filtrer();
-      q.focus();
-    });
-
-    /* Au départ : la première vidéo comprise pas encore vue. */
-    var depart = inclus.filter(function (c) { return !estVue(c.getAttribute('data-id')); })[0] || inclus[0];
-    choisir(depart, false);
-    filtrer();
-
-    window.__vd = function () {
-      return {
-        vues: vues.slice(),
-        visibles: cartes.filter(function (c) { return !c.hidden; }).length,
-        courant: courant && courant.getAttribute('data-id')
-      };
-    };
+    compter();
+    if (lire().accord) { accepte(lire().accord, true); }
   })();
 
 })();
