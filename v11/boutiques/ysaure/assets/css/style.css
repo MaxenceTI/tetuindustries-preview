@@ -123,7 +123,7 @@ table { border-collapse: collapse; }
 /* ---------- Barre d'annonce ---------- */
 .announce { background: var(--ivory); color: var(--ink); border-bottom: 1px solid var(--rule); font-size: 13px; letter-spacing: .08em; position: relative; z-index: 60; }
 .announce__in { display: flex; justify-content: center; align-items: center; min-height: 38px; gap: 18px; }
-.announce__track { position: relative; display: grid; text-align: center; }
+.announce__track { position: relative; display: grid; align-items: center; text-align: center; }
 .announce__msg { grid-area: 1 / 1; opacity: 0; transition: opacity 900ms var(--ease); pointer-events: none; }
 .announce__msg.is-on { opacity: 1; pointer-events: auto; }
 .announce__msg a, .announce__msg button { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; letter-spacing: inherit; font-size: inherit; }
@@ -1440,3 +1440,6 @@ table { border-collapse: collapse; }
 
 /* bouton d’achat jamais coupé sur petit écran d’ordinateur, liens assez hauts au doigt */
 @media (min-width: 900px) and (max-width: 1360px) { .buy__actions { grid-template-columns: 1fr; } }
+
+/* téléphones : un titre d’un seul long mot tient dans l’écran */
+@media (max-width: 430px) { .page-doc h1 { font-size: min(11.2vw, 46px); overflow-wrap: break-word; } }

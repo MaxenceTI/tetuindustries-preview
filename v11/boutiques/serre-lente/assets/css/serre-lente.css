@@ -748,3 +748,6 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
   .pied--plie .pied__pli .picto { transition: none; }
 }
 /* === fin nuit du 23/12 === */
+
+/* téléphones : la scène du tri ne pousse jamais la page */
+@media (max-width: 640px) { .tri-piste--actif .tri-colle { grid-template-columns: minmax(0, 1fr); } .tri, .tri-scene { min-width: 0; max-width: 100%; } }

@@ -1104,3 +1104,6 @@ html.io .rev:focus-within{opacity:1!important;transform:none!important;filter:no
 
 /* le bouton du menu ne se laisse plus comprimer */
 .entete__menu { flex: none; min-width: 44px; }
+
+/* très petits téléphones : le compte reste dans le menu, l’en-tête tient sur une ligne */
+@media (max-width: 359px) { .compte-btn { display: none; } .entete__in { gap: 6px; } }

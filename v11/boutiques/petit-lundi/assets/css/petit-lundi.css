@@ -1211,3 +1211,6 @@ h3 { font-weight: 600; font-size: 1.25rem; letter-spacing: -.015em; line-height:
 @media (prefers-reduced-motion: reduce) {
   .patere__vet .vet, .bottes { animation: none; transition: none; }
 }
+
+/* très petits téléphones : un lot par ligne */
+@media (max-width: 359px) { .format { grid-template-columns: minmax(0, 1fr); } }

@@ -1014,3 +1014,6 @@ body.a-barre { padding-bottom: 84px; }
   .pied__pli svg { transition: none; }
 }
 /* === fin nuit du 23/12 === */
+
+/* très petits téléphones : le choix de transmission tient dans l’écran */
+@media (max-width: 359px) { .segments { max-width: 100%; } .segments span { padding: 7px 9px; font-size: .82rem; } }
