@@ -119,9 +119,9 @@
         var deja = o.cfg && o.cfg().t === r.taille;
         actions.innerHTML = deja
           ? '<p class="report">La taille ' + r.taille + ' est déjà sélectionnée sur la fiche.</p>'
-          : '<button type="button" class="btn" data-reporter>Choisir la taille ' + r.taille + ' pour mon ' + P.esc(m.nom) + P.FLECHE + '</button>';
+          : '<button type="button" class="btn" data-reporter>Choisir la taille ' + r.taille + ' pour ' + P.esc(P.mon(m)) + P.FLECHE + '</button>';
       } else {
-        actions.innerHTML = '<a class="btn" href="produit.html?modele=' + m.id + '&amp;taille=' + r.taille + '">Composer un ' + P.esc(m.nom) + ' en taille ' + r.taille + P.FLECHE + '</a>';
+        actions.innerHTML = '<a class="btn" href="produit.html?modele=' + m.id + '&amp;taille=' + r.taille + '">Composer ' + P.esc(P.un(m)) + ' en taille ' + r.taille + P.FLECHE + '</a>';
       }
       legende.innerHTML = '<li><b>A</b><span>Hauteur de selle <strong>' + P.cm(r.selle, true) + '</strong></span></li>'
         + '<li><b>B</b><span>Enjambement <strong>' + P.cm(r.enj) + '</strong></span></li>'

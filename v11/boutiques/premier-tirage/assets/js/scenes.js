@@ -39,7 +39,7 @@
     var colle = $('.tirage-colle', piste), etapes = $$('.etape', piste);
     var V = { prenom: 'Louise', date: '2026-03-14', heure: '06:42', lieu: 'Lyon', poids: '3420', taille: '50' };
     /* la fiche du bon à tirer reprend mot pour mot ce qui sera imprimé */
-    var fiche = [['Prénom', V.prenom], ['Date', PT.fr.dateLongue(V.date)], ['Heure', PT.fr.heure(V.heure)], ['Poids', PT.fr.poids(V.poids)], ['Taille', PT.fr.taille(V.taille)], ['Format', '50 × 70 cm']]
+    var fiche = [['Prénom', V.prenom], ['Date', PT.fr.dateLongue(V.date)], ['Heure', PT.fr.heure(V.heure)], ['Poids', PT.fr.poids(V.poids)], ['Taille', PT.fr.taille(V.taille)], ['Format', '50 × 70\u00a0cm']]
       .map(function (l, i) { return '<div' + (i > 2 && i < 5 ? ' class="tirage__bat-option"' : '') + '><dt>' + l[0] + '</dt><dd>' + PT.util.esc(l[1]) + '</dd></div>'; }).join('');
     zone.innerHTML = '<div class="tirage" aria-hidden="true">'
       + '<div class="tirage__table"></div>'

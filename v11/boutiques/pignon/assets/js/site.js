@@ -246,6 +246,51 @@
     if (retour && retour.focus) retour.focus();
   };
 
+  /* ---------- Pied de page ----------
+     Sur téléphone, les trois colonnes de liens se replient (fermées au départ) ; l'adresse et les horaires restent visibles.
+     Sans script, tout reste déplié. L'atelier dit s'il est ouvert en ce moment. */
+  function pied() {
+    var f = $('.pied');
+    if (!f) return;
+    var ouvert = $('[data-ouvert]', f);
+    if (ouvert) {
+      var d = new Date(), j = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
+      var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+      if (j >= 2 && !P.ferie(d) && h >= 10 && h < 18.5) ouvert.textContent = 'Ouvert jusqu’à 18\u00a0h\u00a030';
+      else {
+        var n = new Date(d); if (j >= 2 && h < 10 && !P.ferie(d)) n.setDate(n.getDate() - 1);
+        do { n.setDate(n.getDate() + 1); } while (n.getDay() < 2 || P.ferie(n));
+        var demain = new Date(d); demain.setDate(d.getDate() + 1);
+        var memeJour = n.toDateString() === d.toDateString(), lendemain = n.toDateString() === demain.toDateString();
+        ouvert.textContent = 'Fermé, réouverture ' + (memeJour ? 'à 10\u00a0h' : lendemain ? 'demain à 10\u00a0h' : JOURS[n.getDay()] + ' à 10\u00a0h');
+      }
+    }
+    if (!window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 640px)');
+    var boutons = $$('[data-pli]', f).map(function (nav, i) {
+      var h = $('h3', nav), corps = $('[data-pli-corps]', nav), b = document.createElement('button');
+      corps.id = corps.id || 'pied-pli-' + (i + 1);
+      b.type = 'button'; b.className = 'pied__pli'; b.setAttribute('aria-controls', corps.id);
+      b.innerHTML = '<span>' + h.innerHTML + '</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>';
+      h.innerHTML = ''; h.appendChild(b);
+      b.addEventListener('click', function () {
+        var o = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', String(o));
+        nav.classList.toggle('est-ouvert', o);
+      });
+      return b;
+    });
+    function regler() {
+      boutons.forEach(function (b) {
+        if (mq.matches) { b.disabled = false; b.setAttribute('aria-expanded', String(b.closest('[data-pli]').classList.contains('est-ouvert'))); }
+        else { b.disabled = true; b.removeAttribute('aria-expanded'); }
+      });
+    }
+    if (mq.addEventListener) mq.addEventListener('change', regler); else if (mq.addListener) mq.addListener(regler);
+    regler();
+    f.classList.add('pied--plie');
+  }
+
   /* ---------- Mise en route ---------- */
   function init() {
     construireTiroir();
@@ -253,6 +298,7 @@
     Panier.rendre();
     P.observer(document);
     $$('[data-annee]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+    pied();
 
     /* Menu mobile */
     var bMenu = $('[data-menu]'), menu = $('#menu');

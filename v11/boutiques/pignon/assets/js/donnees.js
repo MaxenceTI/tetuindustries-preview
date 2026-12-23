@@ -84,7 +84,7 @@
       prix: 1290, poids: 11.2, cadre: 'ouvert', pneu: 42, flanc: true, pentePlus: 55,
       terrain: 'Bitume, pavés', distance: 'Jusqu’à 10 km par trajet', charge: 25, positionNote: 'Tranquille',
       cfg: { c: 'creme', tr: 'moyeu', g: 'releve', o: ['gb', 'bq'] } },
-    { id: 'navette', nom: 'Navette', usages: ['quotidien', 'ville'], usage: 'Trajets quotidiens',
+    { id: 'navette', nom: 'Navette', fem: true, usages: ['quotidien', 'ville'], usage: 'Trajets quotidiens',
       accroche: 'Aller au travail tous les jours, par tous les temps.',
       texte: 'Pensé pour celles et ceux qui roulent en janvier comme en juin. Vitesses dans le moyeu, éclairage qui ne tombe jamais en panne, garde-boue de série dans notre composition.',
       prix: 1390, poids: 10.3, cadre: 'ferme', pneu: 35, flanc: false,
@@ -96,7 +96,7 @@
       prix: 1490, poids: 10.1, cadre: 'ferme', pneu: 45, flanc: true, pentePlus: 15,
       terrain: 'Route, gravier, chemins', distance: 'Sorties de 40 à 100 km', charge: 20, positionNote: 'Sportive',
       cfg: { c: 'bouteille', tr: 'derailleur', g: 'course', o: [] } },
-    { id: 'etape', nom: 'Étape', usages: ['voyage', 'quotidien'], usage: 'Voyage léger',
+    { id: 'etape', nom: 'Étape', fem: true, usages: ['voyage', 'quotidien'], usage: 'Voyage léger',
       accroche: 'Une semaine sur la route, deux sacoches, pas plus.',
       texte: 'La randonneuse telle qu’on l’aime : tube horizontal presque droit, garde-boue, porte-bagages et lumière par dynamo. Elle fait le tour de la Bretagne et la tournée du marché.',
       prix: 1590, poids: 10.6, cadre: 'ferme', pneu: 38, flanc: true, pentePlus: -30, tubePlus: 30,
@@ -179,10 +179,13 @@
     return t.slice(0, -1).join(', ') + ' et ' + t[t.length - 1];
   };
 
-  /* Article devant un nom de modèle : le Faubourg, l'Étape, du Canal, de l'Étape */
+  /* Article devant un nom de modèle : le Faubourg, la Navette, l'Étape, du Canal, de la Navette, de l'Étape,
+     un Canal, une Navette, mon Faubourg, ma Navette, mon Étape */
   function voyelle(nom) { return /^[aeiouyéèêàâîôû]/i.test(nom); }
-  P.le = function (m) { return (voyelle(m.nom) ? 'l’' : 'le ') + m.nom; };
-  P.du = function (m) { return (voyelle(m.nom) ? 'de l’' : 'du ') + m.nom; };
+  P.le = function (m) { return (voyelle(m.nom) ? 'l’' : m.fem ? 'la ' : 'le ') + m.nom; };
+  P.du = function (m) { return (voyelle(m.nom) ? 'de l’' : m.fem ? 'de la ' : 'du ') + m.nom; };
+  P.un = function (m) { return (m.fem ? 'une ' : 'un ') + m.nom; };
+  P.mon = function (m) { return (m.fem && !voyelle(m.nom) ? 'ma ' : 'mon ') + m.nom; };
 
   P.equipement = function (c) {
     return c.o.map(function (id) { return P.option(id).nom; });

@@ -852,3 +852,55 @@ main:focus, .tiroir:focus, .menu:focus, .bat:focus { outline: none; }
   .hero__piece img { transform: none; }
   .hero__mur .hero__f--2 .affiche::after { display: none; }
 }
+
+/* === Nuit du 23/12 : le bon format pour le mur, pied en colophon === */
+.mur-outil { background: var(--table); }
+.mur-outil__grille { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.mur-outil__reglages { display: grid; gap: 28px; }
+.mur-outil__reglages fieldset { border: 0; padding: 0; margin: 0; }
+.mur-outil__reglages legend { margin-bottom: 14px; }
+.mur-outil__largeur { display: grid; gap: 10px; }
+.mur-outil__curseur { display: flex; align-items: center; gap: 16px; }
+.mur-outil__curseur input { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--bleu); }
+.mur-outil__curseur output { flex: none; min-width: 5.4em; text-align: right; font: 400 26px/1 var(--serif); }
+.mur-outil__verdict { display: grid; gap: 10px; justify-items: start; padding: 22px 22px 18px; background: var(--papier); border: 1px solid var(--filet-fort); }
+.mur-outil__format { font: 400 clamp(24px, 2.2vw, 30px)/1.1 var(--serif); letter-spacing: -.01em; }
+.mur-outil__verdict p:not(.mur-outil__format) { color: var(--gris); font-size: 15.5px; }
+.mur-outil__plan { margin: 0; display: grid; gap: 12px; }
+.mur-outil__dessin { background: #F1F0EB; border: 1px solid var(--filet); }
+.mur-outil__dessin svg { display: block; width: 100%; height: auto; }
+.mur-outil__plan figcaption { font-size: 13.5px; color: var(--gris); }
+
+.pied__fiche { display: grid; gap: 8px; margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(251, 250, 246, .2); max-width: 34ch; }
+.pied__fiche div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.pied__fiche dt { font: 400 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(251, 250, 246, .6); }
+.pied__fiche dd { font-size: 14.5px; }
+.pied__colophon { margin: clamp(40px, 5vw, 64px) auto 0; max-width: 52ch; text-align: center; font: italic 400 clamp(17px, 1.5vw, 20px)/1.45 var(--serif); color: rgba(251, 250, 246, .86); text-wrap: balance; }
+.pied__pli { all: unset; display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; }
+.pied__pli svg { display: none; }
+
+@media (max-width: 960px) {
+  .mur-outil__grille { grid-template-columns: minmax(0, 1fr); }
+  .mur-outil__plan { order: -1; }
+}
+@media (max-width: 600px) {
+  .pied--plie .pied__grille { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pied--plie .pied__marque { grid-column: auto; }
+  .pied--plie .pied__marque { margin-bottom: 28px; }
+  .pied--plie [data-pli] { border-top: 1px solid rgba(251, 250, 246, .2); }
+  .pied--plie [data-pli]:last-child { border-bottom: 1px solid rgba(251, 250, 246, .2); }
+  .pied--plie [data-pli] h2 { margin: 0; }
+  .pied--plie .pied__pli { min-height: 54px; cursor: pointer; font: 400 21px/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--papier); }
+  .pied--plie .pied__pli svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .3s var(--doux); }
+  .pied--plie .pied__pli[aria-expanded="true"] svg { transform: rotate(45deg); }
+  .pied--plie .pied__pli:focus-visible { outline: 2px solid var(--papier); outline-offset: 2px; }
+  .pied--plie [data-pli-corps] { display: none; padding-bottom: 16px; }
+  .pied--plie .est-deplie [data-pli-corps] { display: block; animation: pt-pli .35s var(--doux) both; }
+  .pied__colophon { text-align: left; }
+}
+@keyframes pt-pli { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pied--plie .est-deplie [data-pli-corps] { animation: none; }
+  .pied--plie .pied__pli svg { transition: none; }
+}
+/* === fin nuit du 23/12 === */

@@ -190,17 +190,17 @@ window.SL = (function () {
     },
     {
       id: 'philodendron', nom: 'Philodendron', latin: 'Philodendron hederaceum', famille: 'Aracées', origine: 'Sous-bois d’Amérique centrale',
-      accroche: 'Celle qui pousse dans un couloir sombre et qu’on oublie d’arroser sans conséquence.',
-      texte: 'Sous les arbres d’Amérique centrale, elle grimpe dans la pénombre. Chez vous, c’est la même chose : un coin sans fenêtre proche lui suffit, et ses feuilles panachées s’allongent sans qu’on s’en occupe. Elle pardonne les oublis d’arrosage, et elle se bouture en trois minutes dans un verre d’eau.',
-      lum: [1, 2], ideal: 1, eau: 1, diff: 1, sure: false, adulte: 70, places: ['meuble', 'sol'],
-      eauTxt: 'Toutes les 3 semaines. Elle préfère manquer d’eau qu’en avoir trop.',
-      lumTxt: 'L’ombre lui convient. C’est la seule de la serre à se plaire vraiment dans une entrée sans fenêtre proche.',
-      toxTxt: 'Toxique si on la mâche : à tenir hors de portée des chats, des chiens et des enfants.',
+      accroche: 'Des feuilles en cœur qui retombent d’un meuble, même loin de la fenêtre.',
+      texte: 'Sous les arbres d’Amérique centrale, elle grimpe à l’ombre des troncs. Chez vous, elle se contente d’une pièce peu éclairée, mais pousse plus vite à deux mètres d’une fenêtre. Ses tiges s’allongent en guirlande&nbsp;; coupées sous un nœud, elles prennent racine en deux à trois semaines dans un verre d’eau.',
+      lum: [1, 3], ideal: 2, eau: 2, diff: 1, sure: false, adulte: 70, places: ['meuble', 'sol'],
+      eauTxt: 'Tous les 8 à 10 jours au printemps et en été, quand la terre est sèche sur deux ou trois centimètres. Deux fois moins en hiver, sans laisser la motte sécher tout à fait.',
+      lumTxt: 'Elle supporte une pièce peu éclairée, mais pousse mieux à mi-ombre, à deux ou trois mètres d’une fenêtre. Jamais de soleil direct.',
+      toxTxt: 'Toxique si on la mâche (cristaux d’oxalate de calcium) : à tenir hors de portée des chats, des chiens et des enfants.',
       pots: [{ d: 14, h: 40, prix: 29 }, { d: 19, h: 55, prix: 52 }, { d: 24, h: 70, prix: 86 }],
       signes: [
-        ['Les feuilles se décolorent', 'Trop de soleil. Elle veut de l’ombre, vraiment.'],
-        ['Une feuille se fend', 'Un passage trop fréquent contre elle. Sans gravité.'],
-        ['Deux feuilles neuves par an', 'C’est son rythme normal. La patience fait partie du charme.']
+        ['Les feuilles jaunissent, la terre reste humide', 'Trop d’eau. Laissez sécher les premiers centimètres avant d’arroser de nouveau.'],
+        ['Les feuilles pendent, molles', 'Elle a soif. Arrosez à fond : elle se redresse dans la journée.'],
+        ['De longues tiges presque sans feuilles', 'Elle manque de lumière. Rapprochez-la d’une fenêtre et pincez les tiges pour qu’elle se ramifie.']
       ]
     },
     {
@@ -219,7 +219,11 @@ window.SL = (function () {
       ]
     }
   ];
-  PLANTES.forEach(function (p, i) { p.n = i + 1; });
+  var RYTHMES = {
+    monstera: [9, 16], pilea: [9, 14], sanseviere: [24, 45], calathea: [4, 7], pothos: [10, 15], caoutchouc: [10, 15],
+    zamioculcas: [24, 35], chlorophytum: [9, 14], fougere: [4, 6], kentia: [10, 15], philodendron: [9, 18], echeveria: [21, 30]
+  };
+  PLANTES.forEach(function (p, i) { p.n = i + 1; p.rythme = RYTHMES[p.id]; });
 
   /* ---------- Petits outils ---------- */
   function plante(id) { for (var i = 0; i < PLANTES.length; i++) if (PLANTES[i].id === id) return PLANTES[i]; return null; }

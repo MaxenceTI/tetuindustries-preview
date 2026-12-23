@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Premier Tirage&nbsp;: affiches personnalisées, composées par vous, imprimées à Angers</title>
+<title>Premier Tirage&nbsp;: affiches personnalisées, composées par vous, imprimées à Nancy</title>
 <meta name="description" content="Affiche de naissance à taille réelle, ciel d’une date, prénoms de la famille, coordonnées d’un lieu. Vous composez, l’aperçu se dessine en direct, nous imprimons dès deux jours ouvrés.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#E8E8E3">
@@ -41,7 +41,6 @@
 <section class="hero" aria-labelledby="hero-titre">
   <div class="conteneur hero__grille">
     <div class="hero__texte">
-      <p class="cote">Atelier d’impression · Angers</p>
       <h1 id="hero-titre" class="hero__titre">Les premières fois, <em>tirées sur beau papier.</em></h1>
       <p class="hero__chapo">Une naissance à taille réelle, le ciel d’une date, les prénoms de la maison, les coordonnées d’un lieu. Vous composez, l’affiche se dessine sous vos yeux, nous l’imprimons dès deux jours ouvrés.</p>
       <form class="essai" action="produit.html" method="get" data-essai>
@@ -213,6 +212,42 @@
   </div>
 </section>
 
+<section class="section mur-outil" id="mur" aria-labelledby="mur-titre">
+  <div class="conteneur">
+    <header class="tete" data-vu>
+      <p class="cote">Le bon format</p>
+      <h2 id="mur-titre" class="h2">Au-dessus du canapé, <em>quelle taille&nbsp;?</em></h2>
+      <p class="tete__texte">La règle des encadreurs&nbsp;: l’affiche, ou le groupe d’affiches, couvre à peu près les deux tiers de la largeur du meuble, et le bas du cadre se tient une vingtaine de centimètres au-dessus.</p>
+    </header>
+    <div class="mur-outil__grille">
+      <form class="mur-outil__reglages" data-mur>
+        <fieldset>
+          <legend class="cote">Le meuble</legend>
+          <div class="choix choix--2">
+            <label><input type="radio" name="meuble" value="canape" checked><span class="choix__face"><span class="choix__nom">Canapé</span><span class="choix__detail">Dossier vers 85&nbsp;cm</span></span></label>
+            <label><input type="radio" name="meuble" value="lit"><span class="choix__face"><span class="choix__nom">Tête de lit</span><span class="choix__detail">Vers 110&nbsp;cm</span></span></label>
+            <label><input type="radio" name="meuble" value="buffet"><span class="choix__face"><span class="choix__nom">Buffet</span><span class="choix__detail">Plateau vers 90&nbsp;cm</span></span></label>
+            <label><input type="radio" name="meuble" value="bureau"><span class="choix__face"><span class="choix__nom">Bureau</span><span class="choix__detail">Plateau vers 75&nbsp;cm</span></span></label>
+          </div>
+        </fieldset>
+        <div class="mur-outil__largeur">
+          <label class="cote" for="mur-l">Sa largeur</label>
+          <div class="mur-outil__curseur"><input type="range" id="mur-l" name="largeur" min="60" max="300" step="10" value="200"><output id="mur-l-v" for="mur-l">200&nbsp;cm</output></div>
+        </div>
+        <div class="mur-outil__verdict" aria-live="polite">
+          <p class="mur-outil__format" id="mur-format">Deux affiches 50 × 70&nbsp;cm, côte à côte</p>
+          <p id="mur-detail">Encadrées en chêne, elles occupent 115&nbsp;cm, un peu plus de la moitié de la largeur. Bas des cadres à 105&nbsp;cm du sol.</p>
+          <a class="lien" id="mur-lien" href="produit.html?modele=disque&amp;format=50x70&amp;cadre=chene">Composer en 50 × 70<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </form>
+      <figure class="mur-outil__plan">
+        <div class="mur-outil__dessin" id="mur-dessin"></div>
+        <figcaption>Dessiné à l’échelle, cadres en chêne compris. Le mur représente 3,60&nbsp;m de large.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="cadeaux" aria-labelledby="cadeaux-titre">
   <div class="conteneur">
     <header class="tete" data-vu>
@@ -235,7 +270,7 @@
       </a>
       <a class="cadeau cadeau--brique" href="collection.html?occasion=parents" data-vu style="--d:80ms">
         <div class="affiche" data-affiche="initiales" data-cadre="chene"></div>
-        <div><p class="cote">Fête des parents</p><h3>Toute la tribu sur une seule feuille</h3><p>Les prénoms des enfants, des petits-enfants, du chien s’il le faut. Jusqu’à six personnes, chacune avec sa grande initiale.</p><span class="cadeau__lien">Les modèles pour les parents<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+        <div><p class="cote">Fête des mères et des pères</p><h3>Toute la tribu sur une seule feuille</h3><p>Les prénoms des enfants, des petits-enfants, du chien s’il le faut. Jusqu’à six personnes, chacune avec sa grande initiale.</p><span class="cadeau__lien">Les modèles pour leur fête<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
       </a>
     </div>
   </div>
@@ -258,29 +293,35 @@
     <div class="pied__grille">
       <div class="pied__marque">
         <a class="logo" href="index.html" aria-label="Premier Tirage, accueil"><svg class="logo__repere" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 1v22M1 12h22"/></svg><span class="logo__mot">Premier <em>Tirage</em></span></a>
-        <p>Atelier d’impression à Angers. Des affiches composées par vous, tirées par nous, une par une.</p>
+        <p>Atelier d’impression à Nancy. Des affiches composées par vous, tirées par nous, une par une.</p>
+        <dl class="pied__fiche">
+          <div><dt>Tirage</dt><dd>Dès deux jours ouvrés, cinq à six avec un cadre</dd></div>
+          <div><dt>Envoi</dt><dd>5,90&nbsp;€, offert dès 60&nbsp;€ d’achat</dd></div>
+        </dl>
       </div>
-      <nav aria-labelledby="pied-1"><h2 id="pied-1">Les modèles</h2><ul>
+      <nav aria-labelledby="pied-1" data-pli><h2 id="pied-1">Les modèles</h2><ul data-pli-corps>
         <li><a href="produit.html?modele=toise">Affiche de naissance</a></li>
         <li><a href="produit.html?modele=disque">Carte du ciel</a></li>
         <li><a href="produit.html?modele=justifiee">Affiche des prénoms</a></li>
         <li><a href="produit.html?modele=globe">Affiche d’un lieu</a></li>
         <li><a href="collection.html">Tout le catalogue</a></li>
       </ul></nav>
-      <nav aria-labelledby="pied-2"><h2 id="pied-2">Les occasions</h2><ul>
+      <nav aria-labelledby="pied-2" data-pli><h2 id="pied-2">Les occasions</h2><ul data-pli-corps>
         <li><a href="collection.html?occasion=naissance">Naissance</a></li>
         <li><a href="collection.html?occasion=mariage">Mariage</a></li>
         <li><a href="collection.html?occasion=anniversaire">Anniversaire</a></li>
         <li><a href="collection.html?occasion=parents">Fête des mères et des pères</a></li>
         <li><a href="collection.html?occasion=cremaillere">Crémaillère</a></li>
       </ul></nav>
-      <nav aria-labelledby="pied-3"><h2 id="pied-3">L’atelier</h2><ul>
-        <li><a href="index.html#deroule">Comment ça se passe</a></li>
+      <nav aria-labelledby="pied-3" data-pli><h2 id="pied-3">Avant de commander</h2><ul data-pli-corps>
+        <li><a href="index.html#deroule">Le bon à tirer</a></li>
+        <li><a href="index.html#mur">Le bon format pour votre mur</a></li>
         <li><a href="index.html#papier">Papier et cadres</a></li>
-        <li><a href="produit.html">Composer une affiche</a></li>
+        <li><a href="livraison-retours.html">Livraison et retours</a></li>
         <li><a href="mentions-legales.html">Mentions légales</a></li>
       </ul></nav>
     </div>
+    <p class="pied__colophon">Achevé d’imprimer à Nancy, sur papier mat de 230&nbsp;g, aux encres pigmentaires. Le texte est le vôtre&nbsp;: nous n’en tirons qu’un exemplaire, après votre bon à tirer.</p>
     <div class="pied__bas">
       <p>© 2026 Premier Tirage. Prix en euros, TVA incluse.</p>
       <p class="pied__concept">Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
@@ -294,5 +335,6 @@
 <script src="assets/js/core.js"></script>
 <script src="assets/js/accueil.js"></script>
 <script src="assets/js/scenes.js"></script>
+<script src="assets/js/mur.js"></script>
 </body>
 </html>

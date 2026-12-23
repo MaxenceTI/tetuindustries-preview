@@ -150,7 +150,7 @@
       '<li><a href="index.html#deroule"><span>03</span>Comment ça se passe</a></li>' +
       '<li><a href="index.html#papier"><span>04</span>Papier et cadres</a></li>' +
       '<li><a href="index.html#cadeaux"><span>05</span>Idées cadeaux</a></li>' +
-      '</ul></nav><p class="menu__pied">Atelier d’impression à Angers. Tirage dès deux jours ouvrés, livraison offerte dès 60 €.</p>';
+      '</ul></nav><p class="menu__pied">Atelier d’impression à Nancy. Tirage dès deux jours ouvrés, livraison offerte dès 60 €.</p>';
     document.body.appendChild(menu);
 
     document.addEventListener('click', function (ev) {
@@ -243,8 +243,33 @@
     document.documentElement.classList.add('pt-arme');
   }
 
+  function plis() {
+    var pied = $('.pied'); if (!pied || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 600px)');
+    var bs = $$('[data-pli]', pied).map(function (nav, i) {
+      var h = $('h2', nav), corps = $('[data-pli-corps]', nav), b = document.createElement('button');
+      corps.id = corps.id || 'pied-corps-' + (i + 1);
+      b.type = 'button'; b.className = 'pied__pli'; b.setAttribute('aria-controls', corps.id);
+      b.innerHTML = '<span>' + h.innerHTML + '</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>';
+      h.innerHTML = ''; h.appendChild(b);
+      b.addEventListener('click', function () {
+        var o = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', String(o)); nav.classList.toggle('est-deplie', o);
+      });
+      return b;
+    });
+    function regler() {
+      bs.forEach(function (b) {
+        if (mq.matches) { b.disabled = false; b.setAttribute('aria-expanded', String(b.closest('[data-pli]').classList.contains('est-deplie'))); }
+        else { b.disabled = true; b.removeAttribute('aria-expanded'); }
+      });
+    }
+    if (mq.addEventListener) mq.addEventListener('change', regler); else if (mq.addListener) mq.addListener(regler);
+    regler(); pied.classList.add('pied--plie');
+  }
+
   function demarrer() {
-    monter(); majCompteur(false); apparitions();
+    monter(); majCompteur(false); apparitions(); plis();
     PT.pret().then(function () {
       PT.rendre();
       document.dispatchEvent(new CustomEvent('pt:pret'));

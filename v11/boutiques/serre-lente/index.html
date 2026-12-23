@@ -43,16 +43,16 @@
 <section class="hero" aria-labelledby="hero-titre">
   <div class="boite hero__in">
     <div class="hero__txt">
-      <p class="etq etq--prune">Plantes d’intérieur · Angers</p>
-      <h1 id="hero-titre"><span class="hero__l1">Décrivez la pièce.</span> <em class="hero__l2">Nous trouvons la plante.</em></h1>
-      <p class="hero__chapo">Une plante ne meurt pas par malchance&nbsp;: elle était au mauvais endroit. Répondez à cinq questions, nous vous proposons les trois qui se plairont chez vous, et nous vous disons pourquoi.</p>
-      <div class="amorce">
+      <h1 id="hero-titre"><span class="hero__l1">Décrivez la pièce.</span> <span class="hero__l2">Nous trouvons la plante.</span></h1>
+      <p class="hero__chapo">Une plante ne meurt pas par malchance&nbsp;: elle était au mauvais endroit. Cinq questions sur votre pièce, et nous vous proposons les trois qui s’y plairont, avec leurs raisons.</p>
+      <div class="amorce amorce--ombre">
         <p class="amorce__q"><span>Question 1 sur 5</span>Quelle lumière reçoit la pièce&nbsp;?</p>
+        <p class="amorce__test">Le test du pépiniériste&nbsp;: vers midi, tendez la main là où ira la plante, et regardez son ombre.</p>
         <div class="amorce__choix">
-          <a href="diagnostic.html?l=nord" data-picto="lum-1">Peu de lumière</a>
-          <a href="diagnostic.html?l=mi" data-picto="lum-2">Mi-ombre</a>
-          <a href="diagnostic.html?l=clair" data-picto="lum-3">Lumineux</a>
-          <a href="diagnostic.html?l=soleil" data-picto="lum-4">Plein soleil</a>
+          <a href="diagnostic.html?l=nord"><svg class="ombre" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path class="ombre__sol" d="M6 41h52"/><g class="ombre__plante"><path d="M25 30h14l-2 11H27z"/><path d="M32 30V17"/><path d="M32 23c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M32 20c5 0 8-3 8-8-5 0-8 3-8 8z"/></g></svg><b>Peu de lumière</b><small>Pas d’ombre</small></a>
+          <a href="diagnostic.html?l=mi"><svg class="ombre" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><defs><filter id="sl-flou-2" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g class="ombre__portee" opacity=".16" filter="url(#sl-flou-2)"><g transform="matrix(1 0 -.7 .42 28.7 23.78)"><path d="M25 30h14l-2 11H27z"/><path d="M32 30V17"/><path d="M32 23c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M32 20c5 0 8-3 8-8-5 0-8 3-8 8z"/></g></g><path class="ombre__sol" d="M6 41h52"/><g class="ombre__plante"><path d="M25 30h14l-2 11H27z"/><path d="M32 30V17"/><path d="M32 23c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M32 20c5 0 8-3 8-8-5 0-8 3-8 8z"/></g></svg><b>Mi-ombre</b><small>Ombre à peine visible</small></a>
+          <a href="diagnostic.html?l=clair"><svg class="ombre" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><defs><filter id="sl-flou-3" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="1.4"/></filter></defs><g class="ombre__portee" opacity=".32" filter="url(#sl-flou-3)"><g transform="matrix(1 0 -.7 .42 28.7 23.78)"><path d="M25 30h14l-2 11H27z"/><path d="M32 30V17"/><path d="M32 23c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M32 20c5 0 8-3 8-8-5 0-8 3-8 8z"/></g></g><path class="ombre__sol" d="M6 41h52"/><g class="ombre__plante"><path d="M25 30h14l-2 11H27z"/><path d="M32 30V17"/><path d="M32 23c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M32 20c5 0 8-3 8-8-5 0-8 3-8 8z"/></g></svg><b>Lumineux</b><small>Ombre floue</small></a>
+          <a href="diagnostic.html?l=soleil"><svg class="ombre" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><g class="ombre__portee" opacity=".5"><g transform="matrix(1 0 -.7 .42 28.7 23.78)"><path d="M25 30h14l-2 11H27z"/><path d="M32 30V17"/><path d="M32 23c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M32 20c5 0 8-3 8-8-5 0-8 3-8 8z"/></g></g><path class="ombre__sol" d="M6 41h52"/><g class="ombre__plante"><path d="M25 30h14l-2 11H27z"/><path d="M32 30V17"/><path d="M32 23c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M32 20c5 0 8-3 8-8-5 0-8 3-8 8z"/></g></svg><b>Plein soleil</b><small>Ombre nette</small></a>
         </div>
         <p class="amorce__note">Deux minutes, sans inscription. Ou <a href="collection.html">parcourez les douze plantes</a>.</p>
       </div>
@@ -89,8 +89,8 @@
     <header class="tete tete--large">
       <div>
         <p class="etq">L’herbier</p>
-        <h2 id="t-plantes">Douze plantes, pas une de plus.</h2>
-        <p>Nous ne vendons que celles que nous savons faire vivre longtemps dans un appartement.</p>
+        <h2 id="t-plantes">Celles que nous savons faire durer.</h2>
+        <p>Douze espèces seulement&nbsp;: celles qui vivent longtemps dans un appartement, pas celles qui font une belle photo et tombent en trois mois.</p>
       </div>
       <a class="lien" href="collection.html">Voir les douze plantes<span data-picto="fleche"></span></a>
     </header>
@@ -121,10 +121,11 @@
       <h2 id="t-serre">Pourquoi <em>lente&nbsp;?</em></h2>
       <p>Une plante qui sort d’une serre de production n’a connu que la lumière zénithale et l’arrosage automatique. Posée dans un salon, elle perd ses feuilles.</p>
       <p>Les nôtres passent leurs six dernières semaines à Angers sous une lumière réduite de moitié, arrosées à la main, comme chez vous. Elles arrivent déjà habituées à la vie d’intérieur.</p>
-      <dl class="chiffres">
-        <div><dt>6</dt><dd>semaines d’acclimatation avant l’expédition</dd></div>
-        <div><dt>12</dt><dd>espèces, choisies pour durer en appartement</dd></div>
-        <div><dt>30</dt><dd>jours pour nous écrire si elle ne reprend pas</dd></div>
+      <dl class="culture">
+        <div><dt>Acclimatation</dt><dd>Six semaines sous une lumière réduite de moitié</dd></div>
+        <div><dt>Arrosage</dt><dd>À la main, quand la terre le demande</dd></div>
+        <div><dt>Expédition</dt><dd>Le lundi et le mardi, motte emballée</dd></div>
+        <div><dt>Reprise</dt><dd>Trente jours pour nous écrire si elle ne repart pas</dd></div>
       </dl>
     </div>
   </div>
@@ -134,13 +135,14 @@
   <div class="boite">
     <header class="tete">
       <p class="etq">Questions</p>
-      <h2 id="t-questions">Ce qu’on nous demande avant d’acheter.</h2>
+      <h2 id="t-questions">Lumière, arrosage, <em>chat de la maison.</em></h2>
     </header>
     <div class="faq">
-      <details open><summary>Comment savoir quelle lumière j’ai chez moi&nbsp;?</summary><p>À midi, tendez la main à l’endroit prévu pour la plante. Une ombre nette&nbsp;: plein soleil. Une ombre floue&nbsp;: lumineux. Une ombre à peine visible&nbsp;: mi-ombre. Pas d’ombre&nbsp;: peu de lumière.</p></details>
-      <details><summary>Les plantes voyagent-elles bien&nbsp;?</summary><p>Elles partent le lundi ou le mardi, calées dans un carton à leur taille, la motte emballée. En dessous de 3&nbsp;°C, nous ajoutons une protection thermique ou nous décalons l’envoi et vous prévenons.</p></details>
+      <details><summary>Comment savoir quelle lumière j’ai chez moi&nbsp;?</summary><p>À midi, tendez la main à l’endroit prévu pour la plante. Une ombre nette&nbsp;: plein soleil. Une ombre floue&nbsp;: lumineux. Une ombre à peine visible&nbsp;: mi-ombre. Pas d’ombre&nbsp;: peu de lumière.</p></details>
+      <details><summary>Les plantes voyagent-elles bien&nbsp;?</summary><p>Elles partent le lundi ou le mardi, calées dans un carton à leur taille, la motte emballée. En dessous de 3&nbsp;°C, nous ajoutons une protection thermique ou nous décalons l’envoi et vous prévenons. Le détail est sur la page <a href="livraison-retours.html">Livraison et retours</a>.</p></details>
       <details><summary>Que se passe-t-il si la plante dépérit&nbsp;?</summary><p>Écrivez-nous dans les 30&nbsp;jours avec une photo. Nous cherchons d’abord la cause avec vous. Si elle ne repart pas, nous la remplaçons.</p></details>
       <details><summary>J’ai un chat. Que dois-je éviter&nbsp;?</summary><p>Six de nos douze plantes sont sans danger pour les chats, les chiens et les enfants. Le diagnostic les isole dès que vous signalez un animal, et chaque fiche indique clairement la toxicité.</p></details>
+      <details><summary>À quel rythme l’arroser&nbsp;?</summary><p>Au toucher plutôt qu’au calendrier&nbsp;: la plupart de nos plantes s’arrosent quand la terre est sèche sur deux ou trois centimètres, et deux fois moins en hiver. Chaque fiche donne un carnet d’arrosage, saison par saison, à ajouter à votre agenda.</p></details>
       <details><summary>Faut-il rempoter à la réception&nbsp;?</summary><p>Non. Laissez-la tranquille dans son pot de terre cuite pendant au moins six mois. Elle vient de voyager&nbsp;: un changement à la fois.</p></details>
     </div>
   </div>
@@ -161,26 +163,35 @@
   <div class="boite">
     <div class="pied__haut">
       <div class="pied__marque">
-        <a class="logo" href="index.html" aria-label="Serre Lente, accueil"><svg viewBox="0 0 22 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 27V11a9.500 9.500 0 0 1 19 0v16z"/><path d="M11 27V13M11 18c-3.200 0-5-1.800-5-5 3.200 0 5 1.800 5 5zM11 22c3.200 0 5-1.800 5-5-3.200 0-5 1.800-5 5z" stroke="#7A2E4F"/></svg><span>Serre <em>Lente</em></span></a>
-        <p>Douze plantes d’intérieur élevées sans hâte à Angers, et un diagnostic pour trouver celle qui se plaira chez vous.</p>
+        <div class="pied__etiquette">
+          <a class="logo" href="index.html" aria-label="Serre Lente, accueil"><svg viewBox="0 0 22 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 27V11a9.500 9.500 0 0 1 19 0v16z"/><path d="M11 27V13M11 18c-3.200 0-5-1.800-5-5 3.200 0 5 1.800 5 5zM11 22c3.200 0 5-1.800 5-5-3.200 0-5 1.800-5 5z" stroke="#7A2E4F"/></svg><span>Serre <em>Lente</em></span></a>
+          <p>Pépinière d’intérieur à Angers. Douze plantes élevées sans hâte, et un diagnostic pour trouver celle qui se plaira chez vous.</p>
+          <dl>
+            <div><dt>La serre</dt><dd>Ouverte le samedi, de 9&nbsp;h à 13&nbsp;h</dd></div>
+            <div><dt>Les envois</dt><dd>Le lundi et le mardi seulement</dd></div>
+            <div><dt>Par grand froid</dt><dd>Sous 3&nbsp;°C, protection thermique ou envoi décalé</dd></div>
+          </dl>
+        </div>
       </div>
-      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">Les plantes</h3><ul>
+      <nav class="pied__col" data-pli aria-labelledby="pc1"><h3 id="pc1">Les plantes</h3><ul data-pli-corps>
         <li><a href="collection.html">Les douze plantes</a></li>
         <li><a href="collection.html?lumiere=nord">Pour une pièce au nord</a></li>
         <li><a href="collection.html?animaux=1">Sans danger pour les animaux</a></li>
         <li><a href="collection.html?facilite=1">Les increvables</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">Le conseil</h3><ul>
+      <nav class="pied__col" data-pli aria-labelledby="pc2"><h3 id="pc2">Le conseil</h3><ul data-pli-corps>
         <li><a href="diagnostic.html">Faire le diagnostic</a></li>
-        <li><a href="index.html#methode">Comment ça marche</a></li>
-        <li><a href="index.html#questions">Questions fréquentes</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">La maison</h3><ul>
+        <li><a href="produit.html?p=philodendron#arrosage">Le carnet d’arrosage</a></li>
         <li><a href="index.html#serre">La serre d’Angers</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="index.html#questions">Vos questions</a></li></ul></nav>
+      <nav class="pied__col" data-pli aria-labelledby="pc3"><h3 id="pc3">Commander</h3><ul data-pli-corps>
+        <li><a href="livraison-retours.html">Livraison et retours</a></li>
+        <li><a href="livraison-retours.html#reprise">Reprise garantie 30&nbsp;jours</a></li>
         <li><a href="cgv.html">CGV</a></li>
-        <li><a href="confidentialite.html">Confidentialité</a></li></ul></nav>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
     </div>
     <div class="pied__bas">
-      <p>© <span data-annee>2026</span> Serre Lente, Angers. Prix TTC.</p>
+      <p>© <span data-annee>2026</span> Serre Lente, Angers. Prix TTC, pot de terre cuite compris.</p>
       <p class="pied__concept">Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
     </div>
   </div>

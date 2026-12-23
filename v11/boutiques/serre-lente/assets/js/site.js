@@ -252,6 +252,33 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bm.getAttribute('aria-expanded') === 'true') { basculer(false); bm.focus(); } });
     }
     $$('[data-annee]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+    /* Pied : sur téléphone, les trois colonnes de liens se replient, fermées au départ. Sans script, tout reste déplié. */
+    var pied = $('.pied');
+    if (pied && window.matchMedia) {
+      var mq = window.matchMedia('(max-width: 700px)');
+      var plis = $$('[data-pli]', pied).map(function (nav, i) {
+        var h = $('h3', nav), corps = $('[data-pli-corps]', nav), b = document.createElement('button');
+        corps.id = corps.id || 'pied-pli-' + (i + 1);
+        b.type = 'button'; b.className = 'pied__pli'; b.setAttribute('aria-controls', corps.id);
+        b.innerHTML = '<span>' + h.innerHTML + '</span>' + SL.picto('plus');
+        h.innerHTML = ''; h.appendChild(b);
+        b.addEventListener('click', function () {
+          var o = b.getAttribute('aria-expanded') !== 'true';
+          b.setAttribute('aria-expanded', String(o));
+          nav.classList.toggle('est-ouvert', o);
+        });
+        return b;
+      });
+      var regler = function () {
+        plis.forEach(function (b) {
+          if (mq.matches) { b.disabled = false; b.setAttribute('aria-expanded', String(b.closest('[data-pli]').classList.contains('est-ouvert'))); }
+          else { b.disabled = true; b.removeAttribute('aria-expanded'); }
+        });
+      };
+      if (mq.addEventListener) mq.addEventListener('change', regler); else if (mq.addListener) mq.addListener(regler);
+      regler();
+      pied.classList.add('pied--plie');
+    }
     /* Plantes et pictogrammes posés dans le HTML. */
     $$('[data-plante]').forEach(function (el) {
       var p = SL.plante(el.getAttribute('data-plante'));

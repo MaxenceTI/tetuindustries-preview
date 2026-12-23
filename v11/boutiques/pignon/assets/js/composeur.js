@@ -108,7 +108,7 @@
       $('#recap-total').textContent = P.euros(ch.prix);
       var e = P.echeancier(ch.prix, 4);
       $('#recap-fois').innerHTML = 'Ou 4 paiements de ' + P.euros(e.mensualite, e.mensualite % 1 !== 0) + ' sans frais. <a href="#paiement">Choisir un autre rythme</a>';
-      $('#recap-delai').textContent = 'Assemblé à Roubaix en ' + P.jours(ch.jours) + ', puis 2 à 4 jours de transport';
+      $('#recap-delai').textContent = 'Assemblé à Strasbourg en ' + P.jours(ch.jours) + ', puis 2 à 4 jours de transport';
       $('#annonce').textContent = m.nom + '\u00a0: ' + P.euros(ch.prix) + ', ' + P.kg(ch.poids) + ', assemblage en ' + P.jours(ch.jours) + '.';
       if (simu) simu.fixer(ch.prix);
     }

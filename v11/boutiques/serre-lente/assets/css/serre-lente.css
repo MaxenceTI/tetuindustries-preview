@@ -652,3 +652,99 @@ h1 em, h2 em { font-style: italic; color: var(--prune); }
 @media (prefers-reduced-motion: reduce) {
   .hero__fen::after { display: none; }
 }
+
+/* === Nuit du 23/12 : test de l'ombre, fiche de culture, carnet d'arrosage, pied en étiquette === */
+.hero__l2 { color: var(--prune); }
+.amorce__test { font-size: .95rem; color: var(--encre-2); max-width: 54ch; margin-top: -4px; }
+.amorce--ombre .amorce__choix a { gap: 4px; min-height: 0; padding: 10px 12px 13px; }
+.amorce--ombre .amorce__choix b { font-weight: 500; font-size: .94rem; line-height: 1.25; }
+.amorce--ombre .amorce__choix small { font: 400 .68rem/1.35 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--encre-2); transition: color .25s; }
+.amorce--ombre .amorce__choix a:hover small { color: rgba(251, 249, 243, .72); }
+.ombre { width: 100%; max-width: 112px; height: auto; aspect-ratio: 4 / 3; margin-bottom: 4px; overflow: visible; }
+.ombre__plante { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ombre__plante path:first-child { fill: var(--planche); transition: fill .25s; }
+.amorce__choix a:hover .ombre__plante path:first-child { fill: var(--encre); }
+.ombre__portee path { fill: var(--encre); stroke: var(--encre); stroke-width: 2; stroke-linejoin: round; }
+.amorce__choix a:hover .ombre__portee path { fill: var(--planche); stroke: var(--planche); }
+.ombre__sol { stroke: var(--filet-2); stroke-width: 1; }
+.amorce__choix a:hover .ombre__sol { stroke: rgba(251, 249, 243, .4); }
+
+.culture { display: grid; gap: 0; width: 100%; max-width: 560px; margin-top: 6px; border-top: 1px solid var(--filet-2); }
+.culture > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--filet); }
+.culture dt { font: 500 .72rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--prune); }
+.culture dd { font: 400 1.16rem/1.3 var(--serif); }
+
+/* Carnet d'arrosage */
+.arrosage { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.arrosage__txt { display: grid; gap: 18px; justify-items: start; }
+.arrosage__txt > p:not(.etq) { color: var(--encre-2); max-width: 52ch; }
+.saisons { border: 0; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.saisons legend { margin-bottom: 10px; }
+.saisons label { position: relative; cursor: pointer; }
+.saisons input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.saisons span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--filet-2); border-radius: 999px; font-size: .95rem; transition: background-color .2s, color .2s, border-color .2s; }
+.saisons input:checked + span { background: var(--encre); color: var(--planche); border-color: var(--encre); }
+.saisons input:focus-visible + span { outline: 2px solid var(--prune); outline-offset: 3px; }
+.arrosage__txt .arrosage__rythme { font: 400 clamp(1.9rem, 3vw, 2.5rem)/1.05 var(--serif); color: var(--encre); display: grid; gap: 6px; }
+.arrosage__rythme small { font: 500 .72rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--prune); }
+.arrosage__txt .arrosage__eau { padding-left: 14px; border-left: 1px solid var(--prune); font-size: .98rem; }
+.arrosage__txt .arrosage__note { font-size: .86rem; max-width: 44ch; margin-top: -6px; }
+.arrosage__vue { background: var(--planche); border: 1px solid var(--filet-2); padding: clamp(18px, 2.4vw, 32px); display: grid; gap: 18px; }
+.calendrier__tete, .calendrier__grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.calendrier__tete span { font: 500 .7rem var(--mono); letter-spacing: .09em; color: var(--encre-2); text-align: center; padding-bottom: 6px; }
+.jour { position: relative; display: grid; place-items: center; align-content: center; gap: 1px; aspect-ratio: 1 / .86; border: 1px solid var(--filet); font: 400 .9rem/1 var(--sans); }
+.jour b { font-weight: 400; }
+.jour i { position: absolute; left: 5px; top: 4px; font: 500 .56rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; font-style: normal; color: var(--prune); }
+.jour--passe { color: rgba(46, 39, 49, .38); border-color: transparent; }
+.jour--auj { border-color: var(--encre); }
+.jour .picto { width: 15px; height: 15px; }
+.jour--eau { background: var(--prune-p); border-color: rgba(122, 46, 79, .35); color: var(--prune-2); }
+.jour--eau b { font-weight: 600; }
+.jour--eau:not(.jour--passe) { animation: sl-goutte .5s var(--ease) backwards; animation-delay: calc(var(--k, 0) * 90ms); }
+@keyframes sl-goutte { from { opacity: 0; transform: translateY(-6px); } }
+.calendrier__lecture { font-size: .95rem; color: var(--encre-2); }
+.vacances { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid var(--filet); }
+.vacances__curseur { display: flex; align-items: center; gap: 16px; }
+.vacances__curseur input { flex: 1; min-width: 0; accent-color: var(--prune); min-height: 44px; }
+.vacances__curseur output { flex: none; min-width: 4.4em; text-align: right; font: 400 1.5rem/1 var(--serif); }
+.vacances__conseil { font-size: .98rem; }
+
+/* Pied : la marque posée comme une étiquette de pépinière, piquée au bout */
+.pied__etiquette { position: relative; display: grid; gap: 14px; justify-items: start; padding: 26px 26px 22px 44px; background: var(--planche); border: 1px solid var(--filet-2); border-radius: 4px 60px 60px 4px; max-width: 460px; }
+.pied__etiquette::before { content: ""; position: absolute; left: 16px; top: 50%; width: 11px; height: 11px; margin-top: -6px; border-radius: 50%; border: 1px solid var(--filet-2); background: var(--bis); }
+.pied__etiquette p { font-size: .94rem; }
+.pied__etiquette dl { display: grid; gap: 8px; width: 100%; padding-top: 14px; border-top: 1px dashed var(--filet-2); }
+.pied__etiquette dl div { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.pied__etiquette dt { font: 500 .68rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--prune); }
+.pied__etiquette dd { font-size: .9rem; }
+.pied__pli { all: unset; display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; cursor: default; }
+.pied__pli .picto { display: none; }
+
+@media (max-width: 900px) {
+  .arrosage { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .pied--plie .pied__haut { gap: 0; }
+  .pied--plie .pied__marque { margin-bottom: 26px; }
+  .pied--plie .pied__col { border-top: 1px solid var(--filet-2); }
+  .pied--plie .pied__col:last-of-type { border-bottom: 1px solid var(--filet-2); }
+  .pied--plie .pied__col h3 { margin: 0; }
+  .pied--plie .pied__pli { min-height: 54px; cursor: pointer; font: 400 1.3rem/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--encre); }
+  .pied--plie .pied__pli .picto { display: block; width: 18px; height: 18px; transition: transform .3s var(--ease); }
+  .pied--plie .pied__pli[aria-expanded="true"] .picto { transform: rotate(45deg); }
+  .pied--plie .pied__pli:focus-visible { outline: 2px solid var(--prune); outline-offset: 2px; }
+  .pied--plie [data-pli-corps] { display: none; padding-bottom: 12px; }
+  .pied--plie .est-ouvert [data-pli-corps] { display: block; animation: sl-monte .35s var(--ease) both; }
+  .pied__etiquette { padding: 22px 22px 20px 38px; border-radius: 4px 44px 44px 4px; }
+  .pied__etiquette::before { left: 13px; }
+  .pied__etiquette dl div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .culture > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .jour { font-size: .82rem; }
+  .jour .picto { width: 12px; height: 12px; }
+  .jour i { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jour--eau:not(.jour--passe), .pied--plie .est-ouvert [data-pli-corps] { animation: none; }
+  .pied--plie .pied__pli .picto { transition: none; }
+}
+/* === fin nuit du 23/12 === */

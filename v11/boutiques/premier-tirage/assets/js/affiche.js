@@ -359,7 +359,7 @@
       I: ty.ital ? { fam: ty.fam, w: ty.w, it: 1 } : { fam: ty.fam, w: ty.wLeger || ty.w },
       L: { fam: ty.lab, w: ty.labW }
     };
-    /* en vignette, un texte qui ferait moins de 3 px à l’écran n’est pas dessiné : il ne ferait qu’une tache grise */
+    /* en vignette, un texte qui ferait moins de 5 px à l’écran n’est pas dessiné : il ne ferait qu’une tache grise */
     c.t = function (x, y, s, f2, corps, o) {
       if (!s || corps < c.seuil) return;
       o = o || {};
@@ -774,7 +774,7 @@
     opts = opts || {};
     var cad = PT.cadre(e.cadre), avecCadre = opts.cadre && cad.larg > 0;
     var fw = avecCadre ? cad.larg * 1000 / PT.format(e.format).l : 0;
-    var comp = PT.compose(e, opts.px > 0 ? 3 * (1000 + 2 * fw) / opts.px : 0), TW = comp.W + 2 * fw, TH = comp.H + 2 * fw;
+    var comp = PT.compose(e, opts.px > 0 ? 5 * (1000 + 2 * fw) / opts.px : 0), TW = comp.W + 2 * fw, TH = comp.H + 2 * fw;
     var dedans = avecCadre
       ? moulure(cad, TW, TH, fw) + '<g transform="translate(' + r1(fw) + ' ' + r1(fw) + ')">' + comp.corps + '<rect width="' + comp.W + '" height="' + comp.H + '" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="5"/></g>'
       : comp.corps;

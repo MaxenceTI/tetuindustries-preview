@@ -94,9 +94,9 @@
         var taille = memo ? (m.cadre === 'ouvert' ? memo.ouvert : memo.ferme) : null;
         boite.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#FF5A2E" stroke="#0F231D" stroke-width="1.5"/><path d="M19 33l9 9 17-19" fill="none" stroke="#0F231D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
           + '<h3 tabindex="-1">C’est noté, ' + P.esc(prenom) + '.</h3>'
-          + '<p>Un ' + P.esc(m.nom) + (taille ? ' en taille ' + taille : '') + ' vous attendra, réglé à votre hauteur de selle. Comptez une demi-heure, tour du quartier compris.</p>'
+          + '<p>' + P.esc(P.un(m)).replace(/^u/, 'U') + (taille ? ' en taille ' + taille : '') + ' vous attendra, réglé à votre hauteur de selle. Comptez une demi-heure, tour du quartier compris.</p>'
           + '<dl><div><dt>Quand</dt><dd>' + P.esc(selJ.value) + ', ' + P.esc(heure) + '</dd></div>'
-          + '<div><dt>Où</dt><dd>Atelier Pignon, Roubaix</dd></div>'
+          + '<div><dt>Où</dt><dd>Atelier Pignon, Strasbourg</dd></div>'
           + '<div><dt>À apporter</dt><dd>Les chaussures avec lesquelles vous roulez</dd></div></dl>'
           + '<button type="button" class="btn btn--trait btn--petit" id="essai-autre">Choisir un autre créneau</button>';
         form.hidden = true; boite.hidden = false;

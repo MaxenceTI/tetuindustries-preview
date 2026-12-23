@@ -9,7 +9,7 @@
     { prenom: 'Augustin', date: '2026-01-09', heure: '23:15', lieu: 'Nantes', poids: '3780', taille: '52' },
     { prenom: 'Louise', date: '2026-03-14', heure: '06:42', lieu: 'Lyon', poids: '3420', taille: '50' },
     { prenom: 'Maël', date: '2025-11-27', heure: '14:08', lieu: 'Rennes', poids: '3150', taille: '49' },
-    { prenom: 'Joséphine', date: '2026-04-21', heure: '09:03', lieu: 'Angers', poids: '3310', taille: '48.5' }
+    { prenom: 'Joséphine', date: '2026-04-21', heure: '09:03', lieu: 'Nancy', poids: '3310', taille: '48.5' }
   ];
   var i = 0, auto = true, visible = true, minuterie = null;
   var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
