@@ -35,12 +35,17 @@
       var p = el.getAttribute('data-cachet').split('|');
       el.innerHTML = D.cachet(p[0], p[1], p[2]);
     });
-    var torref = BN.prochaineTorref();
-    var reperes = { cloture: -1, torref: 0, envoi: 1, livraison: 3, repos: 7, fin: 35 };
+    var sem = BN.prochaineSemaine(), torref = sem.torref;
+    var reperes = { cloture: sem.cloture, torref: torref, envoi: sem.envoi, livraison: sem.livraison, repos: BN.plus(torref, 7), fin: BN.plus(torref, 35) };
     $$('[data-date]', racine).forEach(function (el) {
-      var d = BN.plus(torref, reperes[el.getAttribute('data-date')] || 0);
+      var d = reperes[el.getAttribute('data-date')] || torref;
       var f = el.getAttribute('data-format');
-      el.textContent = f === 'courte' ? BN.dateCourte(d) : f === 'moyenne' ? BN.dateMoyenne(d) : BN.dateLongue(d);
+      el.textContent = f === 'jourc' ? BN.jour(d).charAt(0).toUpperCase() + BN.jour(d).slice(1, 3) + '.\u00a0' + (d.getDate() === 1 ? '1er' : d.getDate()) : f === 'courte' ? BN.dateCourte(d) : f === 'moyenne' ? BN.dateMoyenne(d) : BN.dateLongue(d);
+    });
+    /* semaine à lundi férié : on le dit là où la date s'affiche */
+    $$('[data-ferie]', racine).forEach(function (el) {
+      el.textContent = !sem.decale ? '' : el.getAttribute('data-ferie') === 'court' ? ', le lundi est férié' : ' (' + sem.decale + ', jour férié)';
+      el.hidden = !sem.decale;
     });
     $$('[data-lot]', racine).forEach(function (el) {
       var s = BN.semaineIso(torref);
@@ -173,7 +178,7 @@
     titreNb.textContent = etat === 'panier' && t.nb ? BN.pluriel(t.nb, 'sachet', 'sachets') : '';
 
     if (etat === 'merci') {
-      var m = '<div class="tiroir__merci">' + D.cachet('COMMANDE NOTÉE · BRÛLERIE NORD · ROUBAIX ·', 'Merci') + '<h3>C’est noté.</h3>';
+      var m = '<div class="tiroir__merci">' + D.cachet('COMMANDE NOTÉE · BRÛLERIE NORD · TOURCOING ·', 'Merci') + '<h3>C’est noté.</h3>';
       m += '<p>Le paiement n’est pas ouvert sur cette boutique\u00a0: rien n’est débité, rien n’est expédié.</p>';
       if (dernierAbo) {
         m += '<p>Votre abonnement vous attend dans votre espace. Vous pouvez déjà le décaler, le mettre en pause ou l’arrêter.</p>';
@@ -217,8 +222,8 @@
 
   /* Le calendrier de la maison : torréfié le lundi, expédié le mardi, chez vous sous 48 h. */
   function quand() {
-    var t = BN.prochaineTorref(), e = BN.prochainEnvoi();
-    return '<p class="tiroir__quand">' + BN.ico('colis') + '<span>Torréfié le <b>' + BN.dateLongue(t) + '</b>, expédié le lendemain, chez vous vers le <b>' + BN.dateLongue(BN.plus(e, 2)) + '</b>.</span></p>';
+    var s = BN.prochaineSemaine();
+    return '<p class="tiroir__quand">' + BN.ico('colis') + '<span>Torréfié le <b>' + BN.dateLongue(s.torref) + '</b>' + (s.decale ? ' (le lundi est férié)' : '') + ', expédié le lendemain, chez vous vers le <b>' + BN.dateLongue(s.livraison) + '</b>.</span></p>';
   }
   /* Un café de la carte qui n'est pas encore dans le panier, en sachet de 250 g. */
   function suggestion(lignes) {
@@ -301,6 +306,15 @@
         P.ajouter({ type: 'unite', cafe: r.getAttribute('data-ajout-rapide'), mouture: 'grains', taille: 250, qte: 1 });
       }
     });
+
+    /* pied de page : colonnes ouvertes sur grand écran, repliées (et fermées) sur téléphone */
+    var accs = $$('.pied__acc'), pLarge = window.matchMedia('(min-width: 721px)');
+    if (accs.length) {
+      var reglerPied = function () { accs.forEach(function (d) { d.open = pLarge.matches; }); };
+      reglerPied();
+      if (pLarge.addEventListener) pLarge.addEventListener('change', reglerPied);
+      accs.forEach(function (d) { d.querySelector('summary').addEventListener('click', function (e) { if (pLarge.matches) e.preventDefault(); }); });
+    }
 
     /* menu mobile */
     var bMenu = $('[data-menu]'), menu = $('#menu-mobile');

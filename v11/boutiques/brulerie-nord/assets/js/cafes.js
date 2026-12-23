@@ -212,7 +212,9 @@
   var MOIS_C = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   BN.MOIS = MOIS; BN.MOIS_C = MOIS_C; BN.JOURS = JOURS;
 
-  BN.aujourdhui = function () { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); };
+  /* ?jour=AAAA-MM-JJ force la date du jour, pour revoir le calendrier d'une semaine à lundi férié. */
+  var JOUR_FORCE = (function () { var m = /[?&]jour=(\d{4})-(\d{2})-(\d{2})/.exec(location.search); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : null; })();
+  BN.aujourdhui = function () { if (JOUR_FORCE) return new Date(JOUR_FORCE); var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); };
   BN.plus = function (d, jours) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + jours, 12); };
   BN.iso = function (d) {
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
@@ -220,17 +222,49 @@
   BN.deIso = function (s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); };
   BN.ecartJours = function (a, b) { return Math.round((b - a) / 864e5); };
 
-  /* La torréfaction a lieu le lundi : les commandes sont arrêtées le dimanche à minuit. */
-  BN.prochaineTorref = function (depuis) {
-    var d = depuis || BN.aujourdhui();
-    var j = d.getDay();
-    var n = (8 - j) % 7; if (n === 0) n = 7;
-    return BN.plus(d, n);
+  /* ---------- Jours fériés français, y compris ceux qui bougent avec Pâques ---------- */
+  function paques(an) {
+    var a = an % 19, b = Math.floor(an / 100), c = an % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+      g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+      l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mois = Math.floor((h + l - 7 * m + 114) / 31);
+    return new Date(an, mois - 1, ((h + l - 7 * m + 114) % 31) + 1, 12);
+  }
+  var FIXES = { '0-1': 'jour de l’an', '4-1': 'fête du Travail', '4-8': '8 mai', '6-14': '14 juillet', '7-15': 'Assomption', '10-1': 'Toussaint', '10-11': '11 novembre', '11-25': 'Noël' };
+  /* le nom du jour férié, ou null */
+  BN.ferie = function (d) {
+    var f = FIXES[d.getMonth() + '-' + d.getDate()];
+    if (f) return f;
+    var j = BN.ecartJours(paques(d.getFullYear()), new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12));
+    return j === 1 ? 'lundi de Pâques' : j === 39 ? 'Ascension' : j === 50 ? 'lundi de Pentecôte' : null;
   };
-  BN.prochainEnvoi = function (depuis) { return BN.plus(BN.prochaineTorref(depuis), 1); };
+  /* jour ouvré pour l'atelier et le transporteur : ni dimanche, ni férié */
+  function ouvre(d) { while (d.getDay() === 0 || BN.ferie(d)) d = BN.plus(d, 1); return d; }
+
+  /* La semaine de l'atelier, pour n'importe quel jour de cette semaine :
+     clôture le dimanche d'avant à minuit, torréfaction le lundi (le mardi si le lundi est férié),
+     expédition le lendemain, chez vous deux jours ouvrés plus tard. */
+  BN.lundi = function (d) { return BN.plus(d, -((d.getDay() + 6) % 7)); };
+  BN.semaine = function (d) {
+    var lun = BN.lundi(d), tor = lun;
+    while (BN.ferie(tor)) tor = BN.plus(tor, 1);
+    var env = ouvre(BN.plus(tor, 1));
+    return { cloture: BN.plus(lun, -1), lundi: lun, torref: tor, envoi: env, livraison: ouvre(BN.plus(env, 2)), decale: tor > lun ? BN.ferie(lun) : null };
+  };
+  BN.torrefDe = function (d) { return BN.semaine(d).torref; };
+  BN.envoiDe = function (d) { return BN.semaine(d).envoi; };
+  BN.clotureDe = function (d) { return BN.semaine(d).cloture; };
+
+  /* La prochaine torréfaction : celle de la semaine qui suit la prochaine clôture (dimanche minuit). */
+  BN.prochaineSemaine = function (depuis) {
+    var d = depuis || BN.aujourdhui();
+    var n = (8 - d.getDay()) % 7; if (n === 0) n = 7;
+    return BN.semaine(BN.plus(d, n));
+  };
+  BN.prochaineTorref = function (depuis) { return BN.prochaineSemaine(depuis).torref; };
+  BN.prochainEnvoi = function (depuis) { return BN.prochaineSemaine(depuis).envoi; };
   BN.envois = function (premier, rythme, nb) {
     var l = [];
-    for (var i = 0; i < nb; i++) l.push(BN.plus(premier, i * rythme * 7));
+    for (var i = 0; i < nb; i++) l.push(BN.envoiDe(BN.plus(premier, i * rythme * 7)));
     return l;
   };
   BN.jour = function (d) { return JOURS[d.getDay()]; };

@@ -127,7 +127,7 @@
     s += '<circle r="29" fill="' + PAPIER + '"/>';
     s += '<circle r="26.5" fill="none" stroke="' + c.accent + '" stroke-width="1.2"/>';
     s += '<circle r="14.5" fill="none" stroke="' + c.accent + '" stroke-width=".7"/>';
-    s += '<text font-family="\'IBM Plex Mono\',monospace" font-weight="500" font-size="5.6" fill="' + c.accent + '"><textPath href="#' + k + 'c" textLength="124" lengthAdjust="spacing">TORRÉFIÉ LE LUNDI · ROUBAIX ·</textPath></text>';
+    s += '<text font-family="\'IBM Plex Mono\',monospace" font-weight="500" font-size="5.6" fill="' + c.accent + '"><textPath href="#' + k + 'c" textLength="124" lengthAdjust="spacing">TORRÉFIÉ LE ' + BN.jour(torref).toUpperCase() + ' · TOURCOING ·</textPath></text>';
     s += '<text y="3.2" text-anchor="middle" font-family="\'IBM Plex Mono\',monospace" font-weight="500" font-size="8.4" fill="' + c.accent + '">' + BN.dateTampon(torref) + '</text>';
     s += '</g></g>';
     s += '</svg>';

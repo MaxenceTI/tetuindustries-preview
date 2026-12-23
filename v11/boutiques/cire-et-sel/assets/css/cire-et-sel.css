@@ -914,7 +914,7 @@ html.est-en-glisse, html.est-en-glisse * { cursor: grabbing !important; -webkit-
 .coulee__n { grid-row: 1 / 3; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--filet-fort); border-radius: 50%; font: italic 400 19px/1 var(--serif); color: var(--flamme); transition: background-color .3s, color .3s, transform .4s var(--doux); }
 .coulee__pas h3 { font: 400 23px/1.2 var(--serif); margin-bottom: 4px; }
 .coulee__pas p { font-size: 15.5px; line-height: 1.5; color: var(--sable); }
-.coulee.est-scene { height: 250vh; }
+.coulee.est-scene { height: 180vh; }
 .coulee.est-scene .coulee__colle { position: sticky; top: var(--entete); height: calc(100vh - var(--entete)); align-content: center; }
 .est-scene .coulee__pas li { opacity: .42; transition: opacity .4s; }
 .est-scene .coulee__pas li.est-fait { opacity: .7; }
@@ -935,3 +935,88 @@ html.est-en-glisse, html.est-en-glisse * { cursor: grabbing !important; -webkit-
   /* les retards de l'ouverture laisseraient le héros vide une seconde : rien ne bouge, tout est là */
   .hero__mot, .hero__texte > .cote, .hero__chapo, .hero__actions, .hero__note, .hero__legende, .hero__pot, .hero__photo, .hero__fond { animation: none !important; }
 }
+
+/* =========================================================================
+   Nuit du 23/12 : le bon format pour la pièce, la composition, le pied de page
+   ========================================================================= */
+.taille { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 72px); padding: 28px 0; border-block: 1px solid var(--filet); }
+.taille__reglages { display: grid; gap: 22px; align-content: start; }
+.glisse { display: grid; gap: 10px; }
+.glisse__l { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 500 12px/1.3 var(--sans); letter-spacing: .17em; text-transform: uppercase; color: var(--bronze); }
+.glisse output { font: italic 400 26px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ivoire); }
+.glisse input { width: 100%; height: 30px; margin: 0; accent-color: var(--flamme); cursor: pointer; }
+.glisse input:focus-visible { outline: 2px solid var(--flamme); outline-offset: 4px; }
+.puces--serrees legend { margin-bottom: 10px; }
+.puces--serrees .puce span { min-height: 40px; padding: 0 14px; font-size: 14.5px; }
+.taille__res { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.taille__pots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 4px; padding: 22px 18px 16px; border: 1px solid var(--filet); border-radius: 14px; background: radial-gradient(70% 60% at 50% 78%, rgba(245, 179, 92, .1), transparent 70%); }
+.taille__pot { text-align: center; opacity: .42; transition: opacity .45s var(--doux); }
+.taille__pot.est-choisi { opacity: 1; }
+.taille__pot p { margin-top: 6px; font: 500 12px/1.3 var(--sans); letter-spacing: .12em; color: var(--cendre); }
+.taille__pot.est-choisi p { color: var(--flamme); }
+.taille__sur { font: 500 12px/1.3 var(--sans); letter-spacing: .15em; text-transform: uppercase; color: var(--cendre); }
+.taille__nom { margin: 8px 0 16px; font: italic 400 clamp(28px, 3vw, 40px)/1.1 var(--serif); color: var(--ivoire); }
+.taille__l div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 14px; padding: 10px 0; border-top: 1px solid var(--filet); }
+.taille__l dt { font: 500 12px/1.55 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--bronze); }
+.taille__l dd { margin: 0; font-size: 15.5px; color: var(--sable); }
+.taille__mot { margin: 18px 0 12px; font: italic 300 20px/1.3 var(--serif); color: var(--lueur); }
+.taille__senteurs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.taille__senteurs a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 16px 6px 8px; border: 1px solid var(--filet-fort); border-radius: 999px; text-decoration: none; color: var(--ivoire); transition: border-color .25s, background-color .25s; }
+.taille__senteurs a:hover { border-color: var(--ivoire); background: rgba(244, 234, 219, .06); }
+.taille__pastille { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--c); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .22); }
+.taille__senteurs strong { display: block; font-size: 15px; font-weight: 500; line-height: 1.2; }
+.taille__senteurs small { display: block; font-size: 12.5px; color: var(--cendre); }
+.taille__res.est-change .taille__fiche { animation: entre .5s var(--doux) both; }
+@media (max-width: 900px) {
+  .taille, .taille__res { grid-template-columns: minmax(0, 1fr); }
+  .taille__pots { max-width: 460px; }
+}
+@media (max-width: 520px) {
+  .taille__l div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .taille__pots { padding: 16px 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .taille__res.est-change .taille__fiche { animation: none; } }
+/* Pied de page : l'étiquette qu'on trouve sous le pot, puis les liens */
+.pied__etiquette { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 0; border: 1px solid var(--filet-fort); border-radius: 6px; outline: 1px solid var(--filet); outline-offset: 5px; margin: 6px 6px clamp(40px, 5vw, 64px); }
+.pied__etiquette > div { padding: 24px clamp(18px, 2.4vw, 32px) 26px; }
+.pied__etiquette > div + div { border-left: 1px dashed var(--filet-fort); }
+.pied__etiquette h2, .pied__acc summary h2 { font: 500 12px/1.3 var(--sans); letter-spacing: .17em; text-transform: uppercase; color: var(--bronze); margin-bottom: 12px; }
+.pied__compo p { color: var(--sable); font-size: 14.5px; line-height: 1.55; }
+.pied__soins ul { display: grid; gap: 7px; }
+.pied__soins li { position: relative; padding-left: 18px; color: var(--sable); font-size: 14.5px; line-height: 1.45; }
+.pied__soins li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 6px; height: 6px; border: 1px solid var(--flamme); transform: rotate(45deg); }
+.pied__liens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); padding-bottom: 48px; }
+.pied__acc summary { list-style: none; }
+.pied__acc summary::-webkit-details-marker { display: none; }
+.pied__acc li + li { margin-top: 9px; }
+.pied__acc a { display: inline-block; padding-block: 4px; margin-block: -4px; text-decoration: none; color: var(--sable); font-size: 15px; transition: color .25s; }
+.pied__acc a:hover { color: var(--flamme); }
+@media (min-width: 721px) { .pied__acc summary { pointer-events: none; } }
+@media (max-width: 980px) {
+  .pied__etiquette { grid-template-columns: 1fr 1fr; }
+  .pied__marque { grid-column: 1 / -1; border-bottom: 1px dashed var(--filet-fort); }
+  .pied__etiquette > .pied__compo { border-left: 0; }
+}
+@media (max-width: 720px) {
+  .pied__etiquette { grid-template-columns: 1fr; margin-inline: 5px; }
+  .pied__etiquette > div + div { border-left: 0; border-top: 1px dashed var(--filet-fort); }
+  .pied__marque { border-bottom: 0; }
+  .pied__etiquette > div { padding: 18px 16px 20px; }
+  .pied__liens { display: block; padding-bottom: 28px; }
+  .pied__acc { border-top: 1px solid var(--filet); }
+  .pied__acc:last-child { border-bottom: 1px solid var(--filet); }
+  .pied__acc summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; cursor: pointer; }
+  .pied__acc summary h2 { margin: 0; color: var(--ivoire); }
+  .pied__acc summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border-right: 1px solid var(--ivoire); border-bottom: 1px solid var(--ivoire); transform: translateY(-2px) rotate(45deg); transition: transform .25s var(--doux); }
+  .pied__acc[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .pied__acc ul { padding: 0 0 18px; }
+  .pied__acc[open] ul { animation: entre .35s var(--doux); }
+  .pied__acc li + li { margin-top: 2px; }
+  .pied__acc a { padding-block: 10px; margin-block: 0; }
+}
+/* Livraison et retours */
+.tarifs { margin: 18px 0 6px; border-top: 1px solid var(--filet-fort); }
+.tarifs div { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--filet); }
+.tarifs dt { color: var(--ivoire); }
+.tarifs dd { margin: 0; color: var(--sable); }
+@media (max-width: 520px) { .tarifs div { grid-template-columns: 1fr; gap: 2px; } }

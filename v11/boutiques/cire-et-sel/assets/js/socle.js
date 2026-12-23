@@ -366,6 +366,15 @@
   document.addEventListener('cs:panier', dessinerPanier);
   document.addEventListener('cs:cadeau', dessinerPied);
 
+  /* ---------- Pied de page : colonnes ouvertes sur grand écran, repliées sur téléphone ---------- */
+  var accs = $$('.pied__acc'), pLarge = window.matchMedia('(min-width: 721px)');
+  if (accs.length) {
+    var reglerPied = function () { accs.forEach(function (d) { d.open = pLarge.matches; }); };
+    reglerPied();
+    if (pLarge.addEventListener) pLarge.addEventListener('change', reglerPied);
+    accs.forEach(function (d) { d.querySelector('summary').addEventListener('click', function (e) { if (pLarge.matches) e.preventDefault(); }); });
+  }
+
   /* ---------- Menu mobile ---------- */
   var burger = $('[data-ouvrir-menu]'), nav = $('#menu');
   if (burger && nav) {

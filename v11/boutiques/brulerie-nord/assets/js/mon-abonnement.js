@@ -37,7 +37,7 @@
   (function () {
     var min = BN.prochainEnvoi(), p = BN.deIso(etat.prochain);
     while (p < min) p = BN.plus(p, etat.rythme * 7);
-    etat.prochain = BN.iso(p);
+    etat.prochain = BN.iso(BN.envoiDe(p));
   })();
   function garder() { BN.memoire.ecrire(CLE, etat); }
   garder();
@@ -64,18 +64,18 @@
     zProchain.setAttribute('data-etat', etat.statut);
     zProchain.style.setProperty('--c', ce.sac);
 
-    h += '<div class="prochain__vis"><span class="mono">' + (etat.statut === 'actif' ? 'Lot ' + BN.lot(ce, BN.plus(d, -1)) : etat.statut === 'pause' ? 'En pause' : 'Arrêté') + '</span>' + D.sachet(ce, { taille: etat.taille, mouture: etat.mouture, torref: BN.plus(d, -1) }) + '</div>';
+    h += '<div class="prochain__vis"><span class="mono">' + (etat.statut === 'actif' ? 'Lot ' + BN.lot(ce, BN.torrefDe(d)) : etat.statut === 'pause' ? 'En pause' : 'Arrêté') + '</span>' + D.sachet(ce, { taille: etat.taille, mouture: etat.mouture, torref: BN.torrefDe(d) }) + '</div>';
 
     if (etat.statut === 'actif') {
       corps += '<p class="prochain__sur">Prochain envoi</p>';
       corps += '<h2 class="prochain__date' + (anime ? ' bouge' : '') + '" id="prochain-t">' + BN.dateLongue(d) + '</h2>';
       corps += '<ul class="prochain__contenu" aria-label="Contenu de l’envoi"><li>' + (c.id === 'selection' ? 'Sélection : ' : '') + 'N° ' + ce.n + ' ' + esc(ce.nom) + '</li><li>' + (etat.qte > 1 ? etat.qte + ' × ' : '') + BN.taille(etat.taille).nom + '</li><li>' + moutureTexte() + '</li><li>' + BN.euro(prix()) + '</li></ul>';
-      corps += '<p class="prochain__detail">Torréfié le <strong>' + BN.dateLongue(BN.plus(d, -1)) + '</strong>, notes de ' + esc(ce.notes.join(', ')) + '. Tout reste modifiable jusqu’au ' + BN.dateLongue(BN.plus(d, -2)) + ', minuit.</p>';
+      corps += '<p class="prochain__detail">Torréfié le <strong>' + BN.dateLongue(BN.torrefDe(d)) + '</strong>' + (BN.semaine(d).decale ? ' (le lundi est férié)' : '') + ', notes de ' + esc(ce.notes.join(', ')) + '. Tout reste modifiable jusqu’au ' + BN.dateLongue(BN.clotureDe(d)) + ', minuit.</p>';
       actions = bouton('decaler', 'decaler', 'Décaler d’une semaine') + bouton('sauter', 'sauter', 'Sauter cet envoi') + bouton('changer', 'echanger', 'Changer de café') + bouton('pause', 'pause', 'Mettre en pause') + bouton('arreter', 'arret', 'Arrêter');
     } else if (etat.statut === 'pause') {
       corps += '<p class="prochain__sur">Abonnement en pause</p>';
       corps += '<h2 class="prochain__date' + (anime ? ' bouge' : '') + '" id="prochain-t">' + (etat.reprise ? 'Reprise le ' + BN.dateLongue(d) : 'Sans date de reprise') + '</h2>';
-      corps += '<p class="prochain__detail">' + (etat.reprise ? 'D’ici là, rien ne part et rien n’est prélevé. Le premier sachet de la reprise sera torréfié le <strong>' + BN.dateLongue(BN.plus(d, -1)) + '</strong>.' : 'Rien ne part et rien n’est prélevé tant que vous ne reprenez pas. Votre formule est gardée telle quelle.') + '</p>';
+      corps += '<p class="prochain__detail">' + (etat.reprise ? 'D’ici là, rien ne part et rien n’est prélevé. Le premier sachet de la reprise sera torréfié le <strong>' + BN.dateLongue(BN.torrefDe(d)) + '</strong>.' : 'Rien ne part et rien n’est prélevé tant que vous ne reprenez pas. Votre formule est gardée telle quelle.') + '</p>';
       actions = bouton('reprendre', 'lecture', 'Reprendre', 'btn--plein') + bouton('changer', 'echanger', 'Changer de café') + bouton('arreter', 'arret', 'Arrêter');
     } else {
       corps += '<p class="prochain__sur">Abonnement arrêté</p>';
@@ -93,9 +93,9 @@
   function rendreCalendrier(anime) {
     var debut = BN.plus(auj, -((auj.getDay() + 6) % 7));
     var envois = {}, torrefs = {}, sautes = {};
-    prochains(8).forEach(function (d) { envois[BN.iso(d)] = 1; torrefs[BN.iso(BN.plus(d, -1))] = 1; });
+    prochains(8).forEach(function (d) { envois[BN.iso(d)] = 1; torrefs[BN.iso(BN.torrefDe(d))] = 1; });
     etat.sautes.forEach(function (s) { sautes[s] = 1; });
-    var pauseFin = etat.statut === 'pause' ? (etat.reprise ? BN.plus(BN.deIso(etat.prochain), -1) : BN.plus(debut, SEMAINES * 7)) : null;
+    var pauseFin = etat.statut === 'pause' ? (etat.reprise ? BN.torrefDe(BN.deIso(etat.prochain)) : BN.plus(debut, SEMAINES * 7)) : null;
 
     var h = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(function (j) { return '<span class="cal__j">' + j + '</span>'; }).join('');
     for (var i = 0; i < SEMAINES * 7; i++) {
@@ -227,7 +227,7 @@
     if (dlgPause) dlgPause.remove();
     var p = BN.deIso(etat.prochain);
     var o = [4, 8].map(function (n, i) {
-      return '<label class="opt opt--rythme"><input type="radio" name="duree" value="' + n + '"' + (i === 0 ? ' checked' : '') + '><span class="opt__c"><span class="opt__s">Pause de</span><span class="opt__t">' + n + ' semaines</span><span class="opt__d">Reprise le ' + BN.dateCourte(BN.plus(p, n * 7)) + '</span></span></label>';
+      return '<label class="opt opt--rythme"><input type="radio" name="duree" value="' + n + '"' + (i === 0 ? ' checked' : '') + '><span class="opt__c"><span class="opt__s">Pause de</span><span class="opt__t">' + n + ' semaines</span><span class="opt__d">Reprise le ' + BN.dateCourte(BN.envoiDe(BN.plus(p, n * 7))) + '</span></span></label>';
     }).join('');
     o += '<label class="opt opt--rythme"><input type="radio" name="duree" value="0"><span class="opt__c"><span class="opt__s">Pause</span><span class="opt__t">Sans date</span><span class="opt__d">Vous reprenez quand vous voulez</span></span></label>';
     dlgPause = fenetre('dlg-pause', 'Mettre en pause', '<p>Pendant la pause, rien ne part et rien n’est prélevé. Votre formule est gardée, et vous pouvez reprendre à tout moment.</p><div class="opts opts--3" role="radiogroup" aria-labelledby="dlg-pause-t">' + o + '</div><div class="modale__bas"><button type="button" class="btn" data-fermer>Annuler</button><button type="submit" class="btn btn--plein">Mettre en pause</button></div>');
@@ -237,7 +237,7 @@
       BN.fermer(dlgPause);
       etat.statut = 'pause';
       if (n) {
-        etat.prochain = BN.iso(BN.plus(p, n * 7));
+        etat.prochain = BN.iso(BN.envoiDe(BN.plus(p, n * 7)));
         etat.reprise = etat.prochain;
         appliquer('Abonnement en pause ' + n + ' semaines. Reprise le ' + BN.dateLongue(BN.deIso(etat.prochain)) + '.', 'reprendre');
       } else {
@@ -255,12 +255,13 @@
     if (!b) return;
     var a = b.getAttribute('data-action'), p = BN.deIso(etat.prochain);
     if (a === 'decaler') {
-      etat.prochain = BN.iso(BN.plus(p, 7));
-      appliquer('Envoi décalé d’une semaine\u00a0: il partira le ' + BN.dateLongue(BN.plus(p, 7)) + '.', a);
+      var decale = BN.envoiDe(BN.plus(p, 7));
+      etat.prochain = BN.iso(decale);
+      appliquer('Envoi décalé d’une semaine\u00a0: il partira le ' + BN.dateLongue(decale) + '.', a);
     } else if (a === 'sauter') {
       etat.sautes.push(etat.prochain);
       etat.sautes = etat.sautes.slice(-6);
-      var suivant = BN.plus(p, etat.rythme * 7);
+      var suivant = BN.envoiDe(BN.plus(p, etat.rythme * 7));
       etat.prochain = BN.iso(suivant);
       appliquer('Envoi du ' + BN.dateMoyenne(p) + ' sauté. Prochain envoi le ' + BN.dateLongue(suivant) + '.', a);
     } else if (a === 'changer') {

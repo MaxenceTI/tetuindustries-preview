@@ -126,7 +126,7 @@
       $('[data-p-taille="' + t.g + '"]', form).textContent = BN.euro(abo ? BN.prixAbo(cafe, t.g) : BN.prixUnite(cafe, t.g));
     });
     $('[data-g-rythme]', form).hidden = !abo;
-    var envois = BN.envois(BN.plus(torref, 1), etat.rythme, 2);
+    var envois = BN.envois(BN.envoiDe(torref), etat.rythme, 2);
     $('[data-rythme-detail]', form).textContent = 'Premier envoi le ' + BN.dateMoyenne(envois[0]) + ', puis le ' + BN.dateMoyenne(envois[1]);
 
     $('output', form).textContent = etat.qte;
@@ -137,7 +137,7 @@
     bp.textContent = BN.euro(prix * etat.qte) + (abo ? ' par envoi' : '');
     if (anime) { bp.classList.remove('bouge'); void bp.offsetWidth; bp.classList.add('bouge'); }
 
-    $('[data-fraicheur]', form).innerHTML = '<strong>Torréfié le ' + BN.dateLongue(torref) + ', expédié le ' + BN.dateLongue(BN.plus(torref, 1)) + '.</strong> Date calculée\u00a0: nous torréfions chaque lundi ce qui a été commandé avant le dimanche minuit. Lot <span class="nb">' + BN.lot(cafe, torref) + '</span>.';
+    $('[data-fraicheur]', form).innerHTML = '<strong>Torréfié le ' + BN.dateLongue(torref) + ', expédié le ' + BN.dateLongue(BN.envoiDe(torref)) + '.</strong> ' + (BN.semaine(torref).decale ? 'Le lundi est férié cette semaine-là\u00a0: le feu passe au mardi. ' : '') + 'Nous torréfions chaque lundi ce qui a été commandé avant le dimanche minuit. Lot <span class="nb">' + BN.lot(cafe, torref) + '</span>.';
 
     dessinerSachet();
     majRecette();
@@ -158,8 +158,8 @@
     h += '</dl></div>';
     h += '<div class="profil__col"><h3>Fraîcheur, pour une commande aujourd’hui</h3><ol class="frise">';
     h += '<li class="fort"><span class="mono">' + BN.dateLongue(torref) + '</span><strong>Torréfaction</strong><span>Lot <span class="nb">' + BN.lot(cafe, torref) + '</span>, inscrit sur l’étiquette.</span></li>';
-    h += '<li><span class="mono">' + BN.dateLongue(BN.plus(torref, 1)) + '</span><strong>Expédition</strong><span>Mouture à la demande, mise en sachet, départ.</span></li>';
-    h += '<li><span class="mono">' + BN.dateLongue(BN.plus(torref, 3)) + '</span><strong>Chez vous</strong><span>Sous 48\u00a0h, en point relais ou à domicile.</span></li>';
+    h += '<li><span class="mono">' + BN.dateLongue(BN.envoiDe(torref)) + '</span><strong>Expédition</strong><span>Mouture à la demande, mise en sachet, départ.</span></li>';
+    h += '<li><span class="mono">' + BN.dateLongue(BN.semaine(torref).livraison) + '</span><strong>Chez vous</strong><span>Sous 48\u00a0h, en point relais ou à domicile.</span></li>';
     h += '<li><span class="mono">Du ' + BN.dateMoyenne(BN.plus(torref, 7)) + ' au ' + BN.dateMoyenne(BN.plus(torref, 35)) + '</span><strong>Au meilleur</strong><span>Après une semaine de repos, et pendant quatre semaines.</span></li>';
     h += '</ol></div>';
     $('[data-profil]').innerHTML = h;

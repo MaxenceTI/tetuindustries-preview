@@ -1,31 +1,80 @@
 /* =========================================================================
-   Cire et Sel : accueil. Le guide « Quelle senteur pour quelle pièce ? »
+   Cire et Sel : accueil. Le bon format pour la pièce.
+   La surface donne le pot (une mèche jusqu'à 28 m², deux au-delà), le rythme
+   des soirées donne la durée, la première combustion se règle sur le diamètre.
+   Trois senteurs que nous allumons dans cette pièce, à la bonne intensité.
    ========================================================================= */
 (function () {
   'use strict';
-  var CS = window.CS, $ = CS.$;
-  var form = $('[data-guide]'), zone = $('[data-guide-resultat]');
+  var CS = window.CS, $ = CS.$, $$ = CS.$$, D = CS.dessin;
+  var form = $('[data-taille-form]'), zone = $('[data-taille-res]');
   if (!form || !zone) return;
-  var MOTS = { discrete: 'discrète', presente: 'présente', enveloppante: 'enveloppante' };
+  var NB = ' ';
+  var m2 = $('[data-taille-m2]', form), curseur = form.querySelector('input[name="surface"]');
+  /* première combustion : jusqu'à ce que toute la surface soit liquide, environ une heure par 2,5 cm de diamètre */
+  var PREMIERE = { 120: 2, 220: 3, 400: 3 };
+  var DIAMETRE = { 120: 7, 220: 8.5, 400: 11 };
+  var CHIFFRES = ['zéro', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze'];
+  var LIEU = { entree: 'une entrée', salon: 'un salon', cuisine: 'une cuisine', chambre: 'une chambre', bain: 'une salle de bain', bureau: 'un bureau' };
+  var dernier = '';
 
-  function lire(nom) { var el = form.querySelector('input[name="' + nom + '"]:checked'); return el ? el.value : ''; }
-  function convient(b, pres) {
-    return pres === 'toutes' || (pres === 'discrete' && b.intensite <= 2) || (pres === 'presente' && b.intensite === 3) || (pres === 'enveloppante' && b.intensite >= 4);
+  function lire(nom) { var el = form.querySelector('input[name="' + nom + '"]:checked'); return el ? +el.value || el.value : ''; }
+  function format(surface) { return surface <= 12 ? 120 : surface <= 28 ? 220 : 400; }
+  function semaines(heures, parSemaine) {
+    var n = heures / parSemaine;
+    if (n < 1) return 'moins d’une semaine';
+    if (n >= 9) { var mo = Math.round(n / 4.35); return 'environ ' + CHIFFRES[mo] + NB + 'mois'; }
+    var a = Math.floor(n), b = Math.ceil(n);
+    if (n - a < .25) b = a; else if (b - n < .25) a = b;
+    return a === b ? 'environ ' + CHIFFRES[a] + ' semaine' + (a > 1 ? 's' : '') : CHIFFRES[a] + ' à ' + CHIFFRES[b] + ' semaines';
   }
+  function heures(n) { return CHIFFRES[n] + ' heure' + (n > 1 ? 's' : ''); }
+
   function dessiner() {
-    var piece = lire('piece'), pres = lire('presence'), p = CS.pieces[piece];
-    var liste = CS.bougies.filter(function (b) { return b.pieces.indexOf(piece) >= 0; });
-    var choix = liste.filter(function (b) { return convient(b, pres); }), note = '';
-    if (!choix.length) {
-      choix = liste;
-      note = 'Aucune senteur ' + MOTS[pres] + ' dans nos choix pour cette pièce. Voici celles que nous y allumons.';
-    }
-    zone.innerHTML =
-      '<div class="guide__tete"><p class="guide__mot">' + p.mot + '</p>' +
-      '<p class="guide__compte">' + p.nom + '\u00a0: ' + CS.pluriel(choix.length, 'bougie', 'bougies') + '</p></div>' +
-      (note ? '<p class="guide__note">' + note + '</p>' : '') +
-      '<div class="grille grille--guide">' + choix.map(function (b) { return CS.carteBougie(b); }).join('') + '</div>';
+    var piece = lire('piece') || 'salon', surface = +curseur.value, soirs = lire('soirs') || 4, duree = lire('duree') || 2;
+    var g = format(surface), f = CS.formats[g], p = CS.pieces[piece];
+    m2.textContent = surface + NB + 'm²';
+    /* l'intensité qui convient à la surface, puis les senteurs que nous allumons dans cette pièce */
+    var cible = surface <= 12 ? 2 : surface <= 28 ? 3 : 4;
+    var choix = CS.bougies.filter(function (b) { return b.pieces.indexOf(piece) >= 0; })
+      .sort(function (a, b) { return Math.abs(a.intensite - cible) - Math.abs(b.intensite - cible) || a.n - b.n; }).slice(0, 3);
+    var tete = choix[0];
+    var cle = g + '|' + tete.id;
+
+    var h = '<div class="taille__pots" aria-hidden="true">';
+    [120, 220, 400].forEach(function (t) {
+      h += '<div class="taille__pot' + (t === g ? ' est-choisi' : '') + '">' + D.bougie(tete, { taille: t, allumee: t === g }) + '<p>' + t + NB + 'g</p></div>';
+    });
+    h += '</div>';
+    h += '<div class="taille__fiche">';
+    h += '<p class="taille__sur">Pour ' + LIEU[piece] + ' de ' + surface + NB + 'm²</p>';
+    h += '<p class="taille__nom">' + f.nom + ', ' + g + NB + 'g</p>';
+    h += '<dl class="taille__l">';
+    h += '<div><dt>Mèche</dt><dd>' + (f.meches > 1 ? 'Deux mèches, pour que la cire fonde d’un bord à l’autre' : 'Une seule mèche suffit à cette surface') + '</dd></div>';
+    h += '<div><dt>Durée</dt><dd>Environ ' + f.heures + NB + 'heures de flamme, soit ' + semaines(f.heures, soirs * duree) + ' à votre rythme</dd></div>';
+    h += '<div><dt>Premier allumage</dt><dd>' + (duree < PREMIERE[g]
+      ? 'Laissez-la ' + heures(PREMIERE[g]) + ' la première fois, même si vos soirées sont plus courtes&nbsp;: toute la surface doit fondre, sinon la cire se creuse en puits.'
+      : heures(PREMIERE[g]).charAt(0).toUpperCase() + heures(PREMIERE[g]).slice(1) + ', jusqu’à ce que toute la surface soit liquide (' + String(DIAMETRE[g]).replace('.', ',') + NB + 'cm de diamètre).') + '</dd></div>';
+    h += '<div><dt>Prix</dt><dd>' + CS.euro(f.prix) + ' le pot garni, ' + CS.euro(f.recharge) + ' la recharge quand il est vide</dd></div>';
+    h += '</dl>';
+    h += '<p class="taille__mot">' + p.mot + '</p>';
+    h += '<ul class="taille__senteurs">' + choix.map(function (b) {
+      return '<li><a href="produit.html?bougie=' + b.id + '&amp;taille=' + g + '" style="--c:' + b.couleur + '"><span class="taille__pastille" aria-hidden="true"></span><span><strong>' + CS.esc(b.nom) + '</strong><small>' + CS.intensites[b.intensite] + '</small></span></a></li>';
+    }).join('') + '</ul>';
+    h += '<button type="button" class="btn btn--plein btn--petit" data-taille-ajout="' + tete.id + '" data-g="' + g + '">Ajouter ' + CS.esc(tete.nom) + ', ' + g + NB + 'g<span class="sr"> au panier</span></button>';
+    h += '</div>';
+    zone.innerHTML = h;
+    if (cle !== dernier) { zone.classList.remove('est-change'); void zone.offsetWidth; zone.classList.add('est-change'); dernier = cle; }
   }
+
+  zone.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-taille-ajout]');
+    if (!b) return;
+    var id = b.getAttribute('data-taille-ajout'), g = +b.getAttribute('data-g');
+    CS.panier.ajouter({ type: 'bougie', id: id, taille: g, recharge: false, q: 1 });
+    CS.dire(CS.parId[id].nom + ', ' + g + ' g, ajoutée au panier.');
+  });
+  form.addEventListener('input', dessiner);
   form.addEventListener('change', dessiner);
   form.addEventListener('submit', function (ev) { ev.preventDefault(); });
   dessiner();

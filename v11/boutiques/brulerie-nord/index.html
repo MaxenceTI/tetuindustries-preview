@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brûlerie Nord, café torréfié le lundi, à l’unité ou par abonnement</title>
-<meta name="description" content="Torréfacteur artisan à Roubaix. Huit cafés torréfiés chaque lundi et expédiés le mardi, en sachets ou par abonnement sans engagement, arrêt en un clic.">
+<meta name="description" content="Torréfacteur artisan à Tourcoing. Huit cafés torréfiés chaque lundi et expédiés le mardi, en sachets ou par abonnement sans engagement, arrêt en un clic.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1F1A17">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <style data-retour-ti-css>[data-retour-ti] .rt-c{display:none}@media (max-width:640px){[data-retour-ti]{display:grid!important;grid-template-columns:1fr auto;column-gap:12px!important;row-gap:0!important;padding:6px 16px!important}[data-retour-ti]>:nth-child(1){grid-column:1;grid-row:1}[data-retour-ti]>:nth-child(3){grid-column:2;grid-row:1;text-align:right}[data-retour-ti]>:nth-child(2){grid-column:1/-1;grid-row:2}[data-retour-ti] .rt-l{display:none}[data-retour-ti] .rt-c{display:inline}}</style><p data-retour-ti style="margin:0;padding:9px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;background:#0d0d0d;color:#f4f1ea;font:500 13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none"><span>Concept réalisé par TETU Industries</span><a data-essai-ti href="abonnement.html" style="color:#f4f1ea;text-decoration:underline;text-underline-offset:3px;padding:6px 0">À essayer&nbsp;: composer l’abonnement en quatre choix</a><a href="../../portfolio.html#brulerie-nord" target="_top" style="color:#f4f1ea;text-decoration:underline;text-underline-offset:3px;padding:6px 0"><span aria-hidden="true">← </span><span class="rt-l">Retour au portfolio</span><span class="rt-c">Portfolio</span></a></p>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="bandeau"><div class="conteneur bandeau__in">
-  <p>Prochaine torréfaction&nbsp;: <span data-date="torref">lundi</span></p>
+  <p><span>Prochaine torréfaction&nbsp;: <span data-date="torref">lundi</span><span data-ferie="court" hidden></span></span></p>
   <p class="bandeau__c">Livraison offerte en abonnement et dès 35 € d’achat</p>
   <p class="bandeau__d">Sans engagement, arrêt en un clic</p>
 </div></div>
@@ -53,7 +53,7 @@
 <section class="hero sur-rouge">
   <div class="conteneur hero__in">
     <div class="hero__texte">
-      <p class="sur sur--clair"><span class="sur__n">Roubaix</span>Torréfacteur artisan, en sachets et par abonnement</p>
+      <p class="cloture" data-cloture><span class="cloture__point" aria-hidden="true"></span><span data-cloture-txt>Commandes de la semaine jusqu’au dimanche minuit</span></p>
       <h1 class="t1 hero__titre"><span class="hero__l">Torréfié lundi.</span> <span class="hero__l">Expédié mardi.</span> <span class="hero__l"><em>Bu frais.</em><svg class="hero__trait" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 12C60 5 120 4 178 8s84 5 119-3"/></svg></span></h1>
       <p class="chapo">Nous torréfions une fois par semaine, à la commande, et tout part le lendemain. Huit cafés à la carte, à l’unité ou par abonnement&nbsp;: vous choisissez le rythme, vous l’arrêtez en un clic.</p>
       <div class="hero__actions">
@@ -69,12 +69,12 @@
       </div>
       <div class="etagere__planche"></div>
       <div class="etagere__dessous">
-        <div class="fiche-torref">
-          <p>Prochaine torréfaction</p>
-          <strong data-date="torref">lundi</strong>
-          <p>Commandes jusqu’au dimanche minuit, départ le <span data-date="envoi">mardi</span>.</p>
-        </div>
-        <p class="etagere__lot">Lot <span data-lot>en cours</span><br>Sachets de 250 g, 500 g, 1 kg</p>
+        <ol class="etagere__jours" aria-label="La semaine en cours">
+          <li><b data-date="cloture" data-format="jourc">Dimanche</b>Clôture à minuit</li>
+          <li class="fort"><b data-date="torref" data-format="jourc">Lundi</b>Torréfaction</li>
+          <li><b data-date="envoi" data-format="jourc">Mardi</b>Départ</li>
+        </ol>
+        <p class="etagere__lot">Lot <span data-lot>en cours</span><br>Torréfié à Tourcoing</p>
       </div>
     </div>
   </div>
@@ -93,7 +93,7 @@
   <div class="conteneur">
     <div class="sec-tete sec-tete--large rev">
       <p class="sur">La carte</p>
-      <h2 class="t2" id="cafes-t">Huit cafés, <em>huit étiquettes.</em></h2>
+      <h2 class="t2" id="cafes-t">La carte, <em>étiquette par étiquette.</em></h2>
       <a class="lien-fl" href="collection.html">Toute la carte<svg class="ico ico--fl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="cafes rev" data-cafes-accueil></div>
@@ -104,7 +104,7 @@
   <div class="conteneur abo">
     <div class="abo__texte rev">
       <p class="sur">L’abonnement</p>
-      <h2 class="t2" id="abo-t">Quatre choix, <em>et le café arrive tout seul.</em></h2>
+      <h2 class="t2" id="abo-t">Réglé une fois, <em>le café arrive tout seul.</em></h2>
       <p class="chapo">Dix pour cent de moins qu’à l’unité, la livraison offerte, et aucune durée minimale. Le prix par envoi et par tasse s’affiche pendant que vous composez.</p>
       <ol class="quatre">
         <li><span class="num">1</span><strong>Le café</strong><span>Un des huit, ou la sélection du torréfacteur</span></li>
@@ -124,8 +124,8 @@
   <div class="conteneur">
     <div class="sec-tete rev">
       <p class="sur">Trouver mon café</p>
-      <h2 class="t2" id="trouver-t">Trois questions, <em>un sachet.</em></h2>
-      <p class="chapo">Dites-nous comment vous le préparez, ce que vous aimez et quand vous le buvez. Nous vous disons lequel prendre.</p>
+      <h2 class="t2" id="trouver-t">Dites-nous comment <em>vous le buvez.</em></h2>
+      <p class="chapo">Votre cafetière, ce que vous aimez dans la tasse, le moment de la journée&nbsp;: nous vous disons lequel prendre, et comment le moudre.</p>
     </div>
     <div class="quiz rev">
       <form class="quiz__q" data-quiz novalidate>
@@ -184,6 +184,40 @@
   </div>
 </section>
 
+<section class="section sur-ecru lot-sec" id="lot" aria-labelledby="lot-t">
+  <div class="conteneur lot">
+    <div class="lot__texte rev">
+      <p class="sur">Le dos du sachet</p>
+      <h2 class="t2" id="lot-t">Un numéro de lot, <em>et le sachet dit son âge.</em></h2>
+      <p class="chapo">Il est imprimé au dos de chaque sachet, sous la date. Tapez-le&nbsp;: vous saurez quel jour ce café est passé au feu, s’il est encore au repos, et jusqu’à quand il est au meilleur.</p>
+      <form class="lot__form" data-lot-form novalidate>
+        <label for="lot-n">Numéro de lot</label>
+        <div class="lot__champ">
+          <input id="lot-n" name="lot" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="12" value="L2652-03" aria-describedby="lot-aide">
+          <button type="submit" class="btn btn--encre">Lire le lot</button>
+        </div>
+        <p class="lot__aide" id="lot-aide">L, l’année, la semaine du feu, puis le numéro du café&nbsp;: L2652-03.</p>
+        <div class="lot__essais" role="group" aria-label="Essayer avec un sachet">
+          <button type="button" class="puce-btn" data-lot-essai="1">Le dernier lot sorti</button>
+          <button type="button" class="puce-btn" data-lot-essai="3">Reçu il y a quinze jours</button>
+          <button type="button" class="puce-btn" data-lot-essai="7">Oublié au placard</button>
+        </div>
+      </form>
+    </div>
+    <div class="lot__res rev" data-d="1" data-lot-res aria-live="polite">
+      <div class="dos">
+        <p class="dos__tete"><span>Brûlerie Nord</span><span>Tourcoing</span></p>
+        <dl class="dos__l">
+          <div><dt>Lot</dt><dd>L2652-03</dd></div>
+          <div><dt>Café</dt><dd>N° 03 Estaminet</dd></div>
+          <div><dt>Torréfié le</dt><dd>Lundi de la semaine 52</dd></div>
+        </dl>
+      </div>
+      <p class="lot__verdict">Au meilleur de la deuxième à la cinquième semaine après le feu.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="libre-t">
   <div class="conteneur libre">
     <div class="libre__texte rev">
@@ -208,12 +242,12 @@
   <div class="conteneur atelier">
     <figure class="atelier__photo rev">
       <img src="assets/img/tambour-800.webp" alt="Une main remue les grains dans le bac de refroidissement, à la sortie du tambour." width="800" height="1000" loading="lazy" decoding="async">
-      <div class="atelier__tampon" data-cachet="BRÛLERIE NORD · TORRÉFACTEUR ARTISAN · ROUBAIX ·|Nord|ATELIER"></div>
+      <div class="atelier__tampon" data-cachet="BRÛLERIE NORD · TORRÉFACTEUR ARTISAN · TOURCOING ·|Nord|ATELIER"></div>
     </figure>
     <div class="atelier__texte rev" data-d="1">
       <p class="sur">L’atelier</p>
       <h2 class="t2" id="atelier-t">De la brique, un tambour, <em>et de la patience.</em></h2>
-      <p>La Brûlerie Nord tient dans un ancien atelier de teinturerie, à Roubaix. Un torréfacteur à tambour, une table de dégustation, des sacs de café vert rangés par origine. Rien de plus.</p>
+      <p>La Brûlerie Nord tient dans un ancien atelier de teinturerie, à Tourcoing. Un torréfacteur à tambour, une table de dégustation, des sacs de café vert rangés par origine. Rien de plus.</p>
       <p>Nous achetons peu de cafés, et nous les gardons longtemps à la carte&nbsp;: le temps de les connaître, de régler la cuisson, de savoir dans quelle cafetière chacun se plaît. C’est pour cela que chaque sachet porte une étiquette qui dit tout, et un numéro de lot qui dit quand.</p>
     </div>
     <div class="fiche rev" data-d="2">
@@ -234,43 +268,51 @@
 
 </main>
 <footer class="pied">
-  <div class="conteneur pied__in">
-    <div class="pied__marque">
-      <a class="logo" href="index.html" aria-label="Brûlerie Nord, accueil"><svg class="logo__m" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19.2" fill="#A4241D"/><circle cx="20" cy="20" r="15.8" fill="none" stroke="#F6EEDC" stroke-width="1"/><path d="M14.2 27.5V15l11.6 12.5V15" fill="none" stroke="#F6EEDC" stroke-width="2.7" stroke-linejoin="miter"/><path d="M20 6.2l2.6 4.2h-5.2z" fill="#F6EEDC"/></svg><span class="logo__t">Brûlerie <em>Nord</em></span></a>
-      <p>Torréfacteur artisan à Roubaix. Huit cafés à la carte, torréfiés une fois par semaine, à l’unité ou par abonnement.</p>
+  <div class="conteneur">
+    <ol class="pied__semaine" aria-label="La semaine à l’atelier">
+      <li><b>Dimanche</b><span>Clôture des commandes à minuit</span></li>
+      <li><b>Lundi</b><span>Torréfaction, café par café</span></li>
+      <li><b>Mardi</b><span>Mouture, mise en sachet, départ</span></li>
+      <li><b>Samedi</b><span>Comptoir ouvert de 9&nbsp;h à 13&nbsp;h</span></li>
+    </ol>
+    <div class="pied__in">
+      <div class="pied__marque">
+        <a class="logo" href="index.html" aria-label="Brûlerie Nord, accueil"><svg class="logo__m" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19.2" fill="#A4241D"/><circle cx="20" cy="20" r="15.8" fill="none" stroke="#F6EEDC" stroke-width="1"/><path d="M14.2 27.5V15l11.6 12.5V15" fill="none" stroke="#F6EEDC" stroke-width="2.7" stroke-linejoin="miter"/><path d="M20 6.2l2.6 4.2h-5.2z" fill="#F6EEDC"/></svg><span class="logo__t">Brûlerie <em>Nord</em></span></a>
+        <p>Torréfacteur artisan à Tourcoing, dans une ancienne teinturerie. Huit cafés à la carte, passés au feu une fois par semaine.</p>
+        <p class="pied__lot">Lot en cours&nbsp;: <span data-lot>de la semaine</span></p>
+      </div>
+      <details class="pied__acc">
+        <summary><h2>Les cafés</h2></summary>
+        <ul>
+          <li><a href="collection.html">Toute la carte</a></li>
+          <li><a href="collection.html?cafetiere=filtre">Pour le filtre</a></li>
+          <li><a href="collection.html?cafetiere=expresso">Pour l’expresso</a></li>
+          <li><a href="collection.html?profil=fruite">Les fruités</a></li>
+          <li><a href="produit.html?cafe=dimanche">Le décaféiné</a></li>
+        </ul>
+      </details>
+      <details class="pied__acc">
+        <summary><h2>L’abonnement</h2></summary>
+        <ul>
+          <li><a href="abonnement.html">Composer le mien</a></li>
+          <li><a href="mon-abonnement.html">Gérer mon abonnement</a></li>
+          <li><a href="index.html#trouver">Trouver mon café</a></li>
+          <li><a href="index.html#lot">Lire un numéro de lot</a></li>
+        </ul>
+      </details>
+      <details class="pied__acc">
+        <summary><h2>Commander</h2></summary>
+        <ul>
+          <li><a href="livraison.html">Livraison et retours</a></li>
+          <li><a href="livraison.html#sachets">Un sachet abîmé</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </details>
     </div>
-    <nav aria-labelledby="pied-1">
-      <h2 id="pied-1">Les cafés</h2>
-      <ul>
-        <li><a href="collection.html">Toute la carte</a></li>
-        <li><a href="collection.html?cafetiere=filtre">Pour le filtre</a></li>
-        <li><a href="collection.html?cafetiere=expresso">Pour l’expresso</a></li>
-        <li><a href="collection.html?profil=fruite">Les fruités</a></li>
-        <li><a href="produit.html?cafe=dimanche">Le décaféiné</a></li>
-      </ul>
-    </nav>
-    <nav aria-labelledby="pied-2">
-      <h2 id="pied-2">L’abonnement</h2>
-      <ul>
-        <li><a href="abonnement.html">Composer le mien</a></li>
-        <li><a href="mon-abonnement.html">Gérer mon abonnement</a></li>
-        <li><a href="index.html#trouver">Trouver mon café</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li>
-      </ul>
-    </nav>
-    <div class="pied__semaine">
-      <h2>La semaine à l’atelier</h2>
-      <dl class="pied__sem">
-        <div><dt>Dimanche</dt><dd>Clôture des commandes à minuit</dd></div>
-        <div><dt>Lundi</dt><dd>Torréfaction</dd></div>
-        <div><dt>Mardi</dt><dd>Mise en sachet, expédition</dd></div>
-        <div><dt>Ensuite</dt><dd>On goûte, on règle, on recommence</dd></div>
-      </dl>
+    <div class="pied__bas">
+      <p>© 2026 Brûlerie Nord. Prix en euros, taxes comprises.</p>
+      <p>Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
     </div>
-  </div>
-  <div class="conteneur pied__bas">
-    <p>© 2026 Brûlerie Nord. Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
-    <p>Prix en euros, taxes comprises.</p>
   </div>
 </footer>
 <script src="assets/js/cafes.js"></script>

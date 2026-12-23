@@ -288,9 +288,14 @@ window.LR = (function () {
      Le jeudi de déballage le plus récent (aujourd'hui si l'on est jeudi) ou le prochain.
      Pas de déballage les soirs de réveillon (24 et 31 décembre) ni un jeudi férié (l'Ascension
      tombe toujours un jeudi) : on passe au jeudi d'après, ou d'avant. */
-  function jeudi(suivant) {
-    var d = new Date(), j = d.getDay(), ecart;
+  /* ?jour=AAAA-MM-JJ force la date du jour, pour revoir les jeudis d'une semaine fériée. */
+  function aujourdhui() {
+    var m = /[?&]jour=(\d{4})-(\d{2})-(\d{2})/.exec(location.search), d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
     d.setHours(12, 0, 0, 0);
+    return d;
+  }
+  function jeudi(suivant) {
+    var d = aujourdhui(), j = d.getDay(), ecart;
     if (suivant) { ecart = (4 - j + 7) % 7; if (ecart === 0) ecart = 7; }
     else ecart = -((j - 4 + 7) % 7);
     d.setDate(d.getDate() + ecart);

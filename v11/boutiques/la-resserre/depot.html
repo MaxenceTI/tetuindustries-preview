@@ -79,28 +79,45 @@
 <footer class="pied">
   <div class="boite">
     <div class="pied__haut">
-      <div class="pied__marque">
+      <div class="pied__lot">
+        <span class="pied__oeillet" aria-hidden="true"></span>
         <a class="logo" href="index.html" aria-label="La Resserre, accueil"><svg viewBox="0 0 26 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5.2 1.4h15.6a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H5.2a3 3 0 0 1-3-3v-19a3 3 0 0 1 3-3z"/><circle cx="13" cy="7" r="2.2"/><path d="M6.8 14.6h12.4M6.8 19.6h7.6" stroke="#0D5E60"/></svg><span>La <em>Resserre</em></span></a>
-        <p>Meubles et objets chinés dans le Sud-Ouest, réparés à l’atelier et vendus en un seul exemplaire. Bordeaux, rive droite.</p>
-        <p class="cote">Ouvert du mardi au samedi, de 10&nbsp;h à 18&nbsp;h&nbsp;30.</p>
+        <dl>
+          <div><dt>L’atelier</dt><dd>Bordeaux, rive droite</dd></div>
+          <div><dt>Ouvert</dt><dd>Du mardi au samedi, de 10&nbsp;h à 18&nbsp;h&nbsp;30</dd></div>
+          <div><dt>Déballage</dt><dd>Le jeudi matin, sauf jour férié</dd></div>
+          <div><dt>Registre</dt><dd>Chaque lot est inscrit au registre des objets mobiliers, le livre de police des brocanteurs.</dd></div>
+        </dl>
       </div>
-      <nav class="pied__col" aria-labelledby="pc1"><h3 id="pc1">L’inventaire</h3><ul>
-        <li><a href="collection.html">Toutes les pièces</a></li>
-        <li><a href="collection.html?piece=salon">Pour le salon</a></li>
-        <li><a href="collection.html?budget=b1">Moins de 100 €</a></li>
-        <li><a href="collection.html?epoque=atelier">Mobilier d’atelier</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc2"><h3 id="pc2">La maison</h3><ul>
-        <li><a href="index.html#reservation">La réservation</a></li>
-        <li><a href="depot.html">Déposer une pièce</a></li>
-        <li><a href="index.html#atelier">L’atelier</a></li>
-        <li><a href="index.html#questions">Questions fréquentes</a></li></ul></nav>
-      <nav class="pied__col" aria-labelledby="pc3"><h3 id="pc3">Le concept</h3><ul>
-        <li><a href="mentions-legales.html">Mentions légales</a></li>
-        <li><a href="../../portfolio.html#la-resserre">Le portfolio du studio</a></li></ul></nav>
+      <details class="pied__acc">
+        <summary><h2>L’inventaire</h2></summary>
+        <ul>
+          <li><a href="collection.html">Toutes les pièces</a></li>
+          <li><a href="collection.html?piece=salon">Pour le salon</a></li>
+          <li><a href="collection.html?budget=b1">Moins de 100&nbsp;€</a></li>
+          <li><a href="collection.html?epoque=atelier">Mobilier d’atelier</a></li>
+        </ul>
+      </details>
+      <details class="pied__acc">
+        <summary><h2>Acheter ici</h2></summary>
+        <ul>
+          <li><a href="index.html#reservation">La réservation de vingt minutes</a></li>
+          <li><a href="livraison.html">Livraison et retours</a></li>
+          <li><a href="piece.html?p=buffet-compas#passe">Ça passe chez vous&nbsp;?</a></li>
+          <li><a href="index.html#questions">Avant d’acheter</a></li>
+        </ul>
+      </details>
+      <details class="pied__acc">
+        <summary><h2>Vendre ici</h2></summary>
+        <ul>
+          <li><a href="depot.html">Déposer une pièce</a></li>
+          <li><a href="index.html#atelier">L’atelier</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </details>
     </div>
     <div class="pied__bas">
-      <p>© <span data-annee>2026</span> La Resserre, Bordeaux. Prix TTC.</p>
-      <p><button type="button" class="rejouer" data-remettre-pied>Remettre les pièces en vente</button></p>
+      <p>© <span data-annee>2026</span> La Resserre, Bordeaux. Prix TTC, pièces vendues en l’état décrit.</p>
       <p class="pied__concept">Site réalisé par <a href="../../index.html">TETU Industries</a>.</p>
     </div>
   </div>

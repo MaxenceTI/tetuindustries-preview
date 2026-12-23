@@ -424,6 +424,14 @@
       nav.addEventListener('click', function (e) { if (e.target.closest('a')) basculer(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bm.getAttribute('aria-expanded') === 'true') { basculer(false); bm.focus(); } });
     }
+    /* pied de page : colonnes ouvertes sur grand écran, repliées (et fermées) sur téléphone */
+    var accs = $$('.pied__acc'), pLarge = window.matchMedia('(min-width: 721px)');
+    if (accs.length) {
+      var reglerPied = function () { accs.forEach(function (d) { d.open = pLarge.matches; }); };
+      reglerPied();
+      if (pLarge.addEventListener) pLarge.addEventListener('change', reglerPied);
+      accs.forEach(function (d) { d.querySelector('summary').addEventListener('click', function (e) { if (pLarge.matches) e.preventDefault(); }); });
+    }
     $$('[data-annee]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
     $$('[data-jeudi]').forEach(function (e) { e.textContent = LR.dateCourte(LR.jeudi(true)); });
     $$('[data-jeudi-passe]').forEach(function (e) { e.textContent = LR.dateCourte(LR.jeudi(false)); });

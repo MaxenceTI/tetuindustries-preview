@@ -77,7 +77,7 @@
       $('[data-prix="' + x.g + '"]', form).textContent = BN.euro(BN.prixAbo(c, x.g)) + ' par envoi';
     });
     BN.RYTHMES.forEach(function (r) {
-      $('[data-suite="' + r + '"]', form).textContent = 'Deuxième envoi le ' + BN.dateCourte(BN.plus(premier, r * 7));
+      $('[data-suite="' + r + '"]', form).textContent = 'Deuxième envoi le ' + BN.dateCourte(BN.envoiDe(BN.plus(premier, r * 7)));
     });
     etiquetteConseil();
 
@@ -95,7 +95,7 @@
     h += '<p class="ticket__eco">' + BN.ico('coche') + '<span><strong>' + BN.euro(eco) + ' de moins à chaque envoi</strong>, soit environ ' + Math.round(parAn) + ' € sur un an.</span></p>';
     h += '<div class="ticket__dates"><h3>Vos quatre premiers envois</h3><ol>';
     dates.forEach(function (d, i) {
-      var quoi = c.id === 'selection' ? BN.cafeSelection(d).nom : (i === 0 ? 'torréfié le ' + BN.dateTampon(BN.plus(d, -1)).replace('.', '/') : '');
+      var quoi = c.id === 'selection' ? BN.cafeSelection(d).nom : (i === 0 ? 'torréfié le ' + BN.dateTampon(BN.torrefDe(d)).replace('.', '/') : '');
       h += '<li><span>' + BN.jour(d).slice(0, 3) + '. ' + BN.dateCourte(d) + '</span><span>' + esc(quoi) + '</span></li>';
     });
     h += '</ol></div>';

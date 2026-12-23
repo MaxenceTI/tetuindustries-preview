@@ -45,8 +45,8 @@
   var banc = $('[data-banc]'), secSem = $('.semaine-sec');
   if (banc && secSem) {
     var NS = ' xmlns="http://www.w3.org/2000/svg"';
-    var tor = BN.prochaineTorref(), env = BN.plus(tor, 1);
-    var jours = [BN.plus(tor, -1), tor, env, BN.plus(tor, 3), BN.plus(tor, 7)], finBon = BN.plus(tor, 35);
+    var semBN = BN.prochaineSemaine(), tor = semBN.torref, env = semBN.envoi;
+    var jours = [semBN.cloture, tor, env, semBN.livraison, BN.plus(tor, 7)], finBon = BN.plus(tor, 35);
     var sem = BN.semaineIso(tor), lotTxt = 'L' + String(sem.an).slice(-2) + ('0' + sem.sem).slice(-2);
     var cafeSem = BN.cafeSelection(env);
     var maj1 = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
@@ -54,7 +54,7 @@
       'Du ' + BN.dateMoyenne(jours[4]) + ' au ' + BN.dateMoyenne(finBon)];
     var LEGENDES = [
       'Minuit sonne&nbsp;: la liste de la semaine est close.',
-      'Café par café, le grain passe du vert au brun.',
+      (semBN.decale ? 'Le lundi est férié : le feu passe au mardi. ' : '') + 'Café par café, le grain passe du vert au brun.',
       'Une nuit de repos, la mouture à la demande, le sachet, le carton.',
       'Chez vous ou en point relais, deux jours après le départ.',
       'Au meilleur jusqu’au ' + BN.dateMoyenne(finBon) + '. Avec l’abonnement, le sachet suivant arrive avant.'
@@ -100,7 +100,7 @@
     var t2 = '<g transform="translate(-52 0)"><path d="M112 128L94 92L226 92L240 128Z" fill="#B88A55" stroke="#1F1A17" stroke-width="2"/>';
     t2 += '<g class="banc__sac">' + sachetIn(131, 4, 90) + '</g>';
     t2 += '<path d="M90 128H262V236H90Z" fill="#C99A62" stroke="#1F1A17" stroke-width="2.4"/><path d="M90 128L64 104L66 140L90 160ZM262 128L292 100L290 138L262 160Z" fill="#B88A55" stroke="#1F1A17" stroke-width="2"/>';
-    t2 += '<g transform="translate(176 190) rotate(-3)"><g class="banc__etiq-in"><rect x="-72" y="-28" width="144" height="54" fill="#FCF7EB" stroke="#1F1A17" stroke-width="1.4"/><text x="-62" y="-8" class="banc__mono" font-size="9">BRÛLERIE NORD, ROUBAIX</text><text x="-62" y="14" class="banc__mono" font-size="13" font-weight="600">' + D.esc(BN.dateCourte(env).toUpperCase()) + '</text></g></g></g>';
+    t2 += '<g transform="translate(176 190) rotate(-3)"><g class="banc__etiq-in"><rect x="-72" y="-28" width="144" height="54" fill="#FCF7EB" stroke="#1F1A17" stroke-width="1.4"/><text x="-62" y="-8" class="banc__mono" font-size="9">BRÛLERIE NORD, TOURCOING</text><text x="-62" y="14" class="banc__mono" font-size="13" font-weight="600">' + D.esc(BN.dateCourte(env).toUpperCase()) + '</text></g></g></g>';
     ['Une nuit de repos', 'Moulu à la demande', 'Mis en sachet', 'Posté'].forEach(function (l, j) {
       t2 += '<g transform="translate(264 ' + (62 + j * 38) + ')"><g class="banc__coche" style="--j:' + j + '"><circle cx="9" r="9" fill="#A4241D"/><path d="M4.5 0.5l3 3 6-6.5" fill="none" stroke="#FCF7EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="5" font-size="15" class="banc__nom">' + l + '</text></g></g>';
     });
@@ -286,4 +286,141 @@
   form.addEventListener('change', maj);
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   maj();
+})();
+
+/* =========================================================================
+   Brûlerie Nord : la clôture de la semaine et le dos du sachet
+   En haut de page, le temps qui reste avant la clôture du dimanche minuit.
+   Plus bas, un numéro de lot lu comme le ferait l'atelier : la semaine du feu,
+   le café, le repos, la fenêtre où il est au meilleur. Tout part du calendrier
+   de la maison (BN.semaine), lundis fériés compris.
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  var BN = window.BN, D = BN.dessin, $ = BN.$, $$ = BN.$$, esc = D.esc;
+  var NB = ' ';
+
+  /* l'heure qu'il est, posée sur le jour du site (le jour peut être forcé par ?jour=) */
+  function maintenant() {
+    var a = BN.aujourdhui(), n = new Date();
+    return new Date(a.getFullYear(), a.getMonth(), a.getDate(), n.getHours(), n.getMinutes(), n.getSeconds());
+  }
+
+  /* ---------- Clôture des commandes ---------- */
+  var cl = $('[data-cloture-txt]');
+  if (cl) {
+    var tic = function () {
+      var sem = BN.prochaineSemaine(), l = sem.lundi;
+      var ms = new Date(l.getFullYear(), l.getMonth(), l.getDate(), 0, 0, 0) - maintenant();
+      if (ms < 0) ms = 0;
+      var j = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+      var reste = j ? j + NB + 'j ' + h + NB + 'h' : h ? h + NB + 'h ' + ('0' + m).slice(-2) + NB + 'min' : m + NB + 'min';
+      var txt = 'Semaine ' + BN.semaineIso(sem.torref).sem + NB + ': clôture des commandes dans ' + reste;
+      if (cl.textContent !== txt) cl.textContent = txt;
+    };
+    tic();
+    setInterval(tic, 20000);
+  }
+
+  /* ---------- Le dos du sachet ---------- */
+  var form = $('[data-lot-form]'), res = $('[data-lot-res]');
+  if (!form || !res) return;
+  var champ = $('input', form);
+  var REPOS = 7, MIEUX = 35, FIN = 49;
+
+  function lundiDeSemaine(an, sem) { return BN.plus(BN.lundi(new Date(an, 0, 4, 12)), (sem - 1) * 7); }
+  function semainesDans(an) { return BN.semaineIso(new Date(an, 11, 28, 12)).sem; }
+  function code(d, c) { var s = BN.semaineIso(d); return 'L' + String(s.an).slice(-2) + ('0' + s.sem).slice(-2) + (c ? '-' + c.n : ''); }
+  function maj1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function an(d) { return BN.dateLongue(d) + ' ' + d.getFullYear(); }
+  function jours(n) { return n + NB + (n > 1 ? 'jours' : 'jour'); }
+
+  /* « L2652-03 », « l2652 3 », « 2652-03 » : la semaine est obligatoire, le café facultatif */
+  function lire(v) {
+    var m = /^\s*L?\s*(\d{2})\s*(\d{2})\s*(?:[-\s/.]\s*)?(\d{1,2})?\s*$/i.exec(v || '');
+    if (!m) return { erreur: 'Un lot s’écrit L, deux chiffres pour l’année, deux pour la semaine du feu, puis le numéro du café. Par exemple L2652-03.' };
+    var a = 2000 + +m[1], s = +m[2];
+    if (s < 1 || s > semainesDans(a)) return { erreur: 'L’année ' + a + ' compte ' + semainesDans(a) + ' semaines. Vérifiez les deux chiffres qui suivent l’année.' };
+    var c = null;
+    if (m[3]) {
+      BN.CAFES.forEach(function (x) { if (+x.n === +m[3]) c = x; });
+      if (!c) return { erreur: 'Il n’y a pas de café N° ' + ('0' + +m[3]).slice(-2) + ' à la carte. Les numéros vont de 01 à 08.' };
+    }
+    return { sem: BN.semaine(lundiDeSemaine(a, s)), cafe: c };
+  }
+
+  function verdict(r) {
+    var auj = BN.aujourdhui(), tor = r.sem.torref, age = BN.ecartJours(tor, auj);
+    var debut = BN.plus(tor, REPOS), fin = BN.plus(tor, MIEUX);
+    if (age < 0) {
+      var prochain = BN.ecartJours(BN.prochaineTorref(), tor) <= 0;
+      return { cle: 'avenir', t: prochain ? 'Pas encore torréfié.' : 'Ce lot n’existe pas encore.',
+        p: prochain ? 'Il passe au feu le ' + BN.dateLongue(tor) + '. Commandé avant dimanche minuit, il part le ' + BN.dateLongue(r.sem.envoi) + '.'
+          : 'Cette semaine-là passera au feu le ' + an(tor) + '. Un numéro de sachet se lit toujours au passé.' };
+    }
+    if (age < REPOS) {
+      var attente = REPOS - age;
+      return { cle: 'repos', t: 'Au repos.', p: 'Torréfié il y a ' + (age ? jours(age) : 'quelques heures') + '. Le grain rend encore son gaz : au filtre, il se boit déjà, pour l’expresso attendez encore ' + jours(attente) + ', jusqu’au ' + BN.dateLongue(debut) + '.' };
+    }
+    if (age <= MIEUX) {
+      var reste = MIEUX - age;
+      return { cle: 'mieux', t: 'Au meilleur.', p: reste ? 'Encore ' + jours(reste) + ', jusqu’au ' + BN.dateLongue(fin) + '. Gardez le sachet bien fermé, valve en haut, loin de la plaque de cuisson.' : 'C’est son dernier jour au sommet. Demain, il commence doucement à s’aplatir.' };
+    }
+    if (age <= 120) {
+      return { cle: 'apres', t: 'Passé son meilleur.', p: 'Depuis ' + jours(age - MIEUX) + '. Il ne se périme pas, il s’aplatit : au piston ou à l’italienne, plus indulgents, il fera encore de bonnes tasses.' };
+    }
+    return { cle: 'apres', t: 'Bien au-delà.', p: 'Torréfié il y a plus de quatre mois. Rien de dangereux, mais les arômes sont partis. Il est temps d’ouvrir un sachet neuf.' };
+  }
+
+  function rendre(texte, anime) {
+    var r = lire(texte);
+    if (r.erreur) {
+      champ.setAttribute('aria-invalid', 'true');
+      res.innerHTML = '<p class="lot__erreur">' + esc(r.erreur) + '</p>';
+      return;
+    }
+    champ.removeAttribute('aria-invalid');
+    var c = r.cafe, tor = r.sem.torref, v = verdict(r), age = BN.ecartJours(tor, BN.aujourdhui());
+    var h = '<div class="dos' + (anime ? ' est-neuf' : '') + '"' + (c ? ' style="--c:' + c.sac + '"' : '') + '>';
+    h += '<p class="dos__tete"><span>Brûlerie Nord</span><span>Tourcoing</span></p>';
+    h += '<dl class="dos__l">';
+    h += '<div><dt>Lot</dt><dd>' + code(tor, c) + '</dd></div>';
+    if (c) {
+      h += '<div><dt>Café</dt><dd>N° ' + c.n + ' ' + esc(c.nom) + '</dd></div>';
+      h += '<div><dt>Origine</dt><dd>' + esc(c.pays) + (c.region ? ', ' + esc(c.region) : '') + '</dd></div>';
+      if (c.altitude) h += '<div><dt>Altitude</dt><dd>' + esc(c.altitude) + '</dd></div>';
+      if (c.procede) h += '<div><dt>Procédé</dt><dd>' + esc(c.procede) + '</dd></div>';
+    }
+    h += '<div><dt>Torréfié le</dt><dd>' + maj1(an(tor)) + (r.sem.decale ? ' <small>(' + esc(r.sem.decale) + ' férié)</small>' : '') + '</dd></div>';
+    h += '<div><dt>Au meilleur</dt><dd>Du ' + BN.dateCourte(BN.plus(tor, REPOS)) + ' au ' + BN.dateCourte(BN.plus(tor, MIEUX)) + '</dd></div>';
+    h += '</dl>';
+    /* la frise : sept jours de repos, quatre semaines au meilleur, puis la suite */
+    var p = Math.max(0, Math.min(FIN, age)) / FIN * 100;
+    h += '<div class="frise" data-etat="' + v.cle + '" aria-hidden="true"><div class="frise__piste"><i class="frise__repos"></i><i class="frise__mieux"></i><i class="frise__apres"></i></div>';
+    if (age >= 0) h += '<div class="frise__curseur' + (p > 72 ? ' frise__curseur--g' : p < 14 ? ' frise__curseur--d' : '') + '" style="transform:translateX(' + p.toFixed(1) + '%)"><b>' + (age === 0 ? 'Aujourd’hui' : 'J+' + age) + '</b></div>';
+    h += '<p class="frise__grad"><span>Le feu</span><span>Au meilleur</span><span>Après</span></p></div>';
+    h += '</div>';
+    h += '<p class="lot__verdict" data-etat="' + v.cle + '"><strong>' + v.t + '</strong> ' + v.p + '</p>';
+    if (c) h += '<a class="lien-fl" href="produit.html?cafe=' + c.id + '">La fiche du N° ' + c.n + ' ' + esc(c.nom) + BN.ico('fleche', 'ico--fl') + '</a>';
+    res.innerHTML = h;
+  }
+
+  /* trois sachets pour essayer : un lot au repos, un au meilleur, un oublié */
+  function lotEssai(n) {
+    var auj = BN.aujourdhui(), cafes = { 1: 'beffroi', 3: 'estaminet', 7: 'pave' };
+    var sem = BN.semaine(BN.plus(auj, n === 1 ? 0 : -7 * (n === 3 ? 2 : 9)));
+    if (sem.torref > auj) sem = BN.semaine(BN.plus(auj, -7));
+    return code(sem.torref, BN.cafe(cafes[n]));
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); rendre(champ.value, true); });
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-lot-essai]');
+    if (!b) return;
+    champ.value = lotEssai(+b.getAttribute('data-lot-essai'));
+    rendre(champ.value, true);
+  });
+  champ.value = lotEssai(3);
+  rendre(champ.value, false);
 })();

@@ -212,3 +212,80 @@
     LR.observer(document);
   });
 })();
+
+/* « Ça passe ? » : la porte, le couloir et le virage, comparés aux cotes du lot.
+   À la porte, on présente la plus petite section de la pièce (épaisseur × largeur intermédiaire),
+   avec deux centimètres de marge. Au virage à angle droit, une pièce d'épaisseur a et de longueur L
+   tourne dans deux couloirs de largeur w si L ≤ w (elle glisse sans pivoter) ou si L ≤ 2(√2·w − a). */
+(function () {
+  'use strict';
+  var LR = window.LR;
+  var MARGE = 2, PLAFOND = 250;
+
+  function tourne(L, a, w) { return L + MARGE <= w || L + MARGE <= 2 * (Math.SQRT2 * w - a); }
+  function couloirMin(L, a) { return Math.min(L + MARGE, Math.ceil(((L + MARGE) / 2 + a) / Math.SQRT2)); }
+  function nb(v) { return String(Math.round(v)).replace('.', ','); }
+  function cm(v) { return nb(v) + ' cm'; }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var bloc = document.querySelector('[data-passe]');
+    if (!bloc) return;
+    var l = LR.lot(LR.params().p) || LR.LOTS[0];
+    var d = [l.dim.l, l.dim.p, l.dim.h].sort(function (x, y) { return x - y; });
+    var a = d[0], b = d[1], c = d[2];
+    var form = bloc.querySelector('[data-passe-form]'), dessin = bloc.querySelector('[data-passe-dessin]'), verdict = bloc.querySelector('[data-passe-verdict]');
+    var virage = form.querySelector('[data-passe-virage]'), champC = bloc.querySelector('[data-passe-c]');
+    var demonte = /d[ée]monte/i.test(l.note || '');
+
+    function lire(nom) { var v = parseFloat(String(form.elements[nom].value).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; }
+
+    function peindre(W, H, large, haut, ok) {
+      var k = Math.min(200 / Math.max(H, haut), 220 / Math.max(W, large)), x0 = 160, sol = 236;
+      var pw = W * k, ph = H * k, mw = large * k, mh = haut * k;
+      var s = '<svg viewBox="0 0 320 262" role="img" aria-label="Le passage de ' + cm(W) + ' sur ' + cm(H) + ' et la section de la pièce, ' + cm(large) + ' sur ' + cm(haut) + '">';
+      s += '<line class="passe__sol" x1="16" y1="' + sol + '" x2="304" y2="' + sol + '"/>';
+      s += '<rect class="passe__baie" x="' + (x0 - pw / 2).toFixed(1) + '" y="' + (sol - ph).toFixed(1) + '" width="' + pw.toFixed(1) + '" height="' + ph.toFixed(1) + '"/>';
+      s += '<rect class="passe__piece' + (ok ? '' : ' est-bloque') + '" x="' + (x0 - mw / 2).toFixed(1) + '" y="' + (sol - mh).toFixed(1) + '" width="' + mw.toFixed(1) + '" height="' + mh.toFixed(1) + '"/>';
+      s += '<text class="passe__txt" x="' + x0 + '" y="' + (sol - ph - 8).toFixed(1) + '" text-anchor="middle">passage ' + nb(W) + ' × ' + nb(H) + '</text>';
+      s += '<text class="passe__txt passe__txt--piece" x="' + x0 + '" y="' + (sol + 18) + '" text-anchor="middle">pièce ' + nb(large) + ' × ' + nb(haut) + '</text>';
+      dessin.innerHTML = s + '</svg>';
+    }
+
+    function calculer() {
+      champC.hidden = !virage.checked;
+      var W = lire('l'), H = lire('h'), C = lire('c');
+      if (W < 20 || H < 40) { verdict.innerHTML = '<p class="passe__verdict">Entrez la largeur et la hauteur du passage, en centimètres.</p>'; dessin.innerHTML = ''; return; }
+      /* deux façons de la présenter à la porte : à plat ou sur le chant */
+      var o1 = { large: a, haut: b, m: Math.min(W - a, H - b) }, o2 = { large: b, haut: a, m: Math.min(W - b, H - a) };
+      var o = o1.m >= o2.m ? o1 : o2, porte = o.m >= MARGE;
+      var lignes = [], titre, cls;
+      if (porte) {
+        titre = o.m < 6 ? 'Elle passe la porte, de justesse.' : 'Elle passe la porte.';
+        cls = o.m < 6 ? 'est-juste' : 'est-ok';
+        lignes.push('Passée sur ' + cm(o.large) + ' de large et ' + cm(o.haut) + ' de haut, il reste ' + cm(o.m) + ' de marge.' + (o.m < 6 ? ' Démonter le battant de ses gonds fait gagner trois ou quatre centimètres.' : ''));
+      } else {
+        titre = 'Elle ne passe pas cette porte.';
+        cls = 'est-non';
+        var manque = Math.ceil(Math.min(Math.max(a + MARGE - W, b + MARGE - H, 0) || Infinity, Math.max(b + MARGE - W, a + MARGE - H, 0) || Infinity));
+        lignes.push('Il manque ' + cm(manque) + '. Sa plus petite section mesure ' + cm(a) + ' sur ' + cm(b) + '.');
+        lignes.push(demonte ? 'Bonne nouvelle : ' + l.note.charAt(0).toLowerCase() + l.note.slice(1) : 'Les deux porteurs peuvent passer par une fenêtre ou un balcon : dites-le-nous en réservant, nous venons voir avant.');
+      }
+      if (virage.checked) {
+        if (C < 20) lignes.push('Entrez la largeur du couloir au virage.');
+        else if (tourne(c, a, C)) lignes.push('Au virage, elle tourne à plat, portée sur sa longueur de ' + cm(c) + '.');
+        else if (c + MARGE <= PLAFOND && tourne(b, a, C)) lignes.push('Au virage, à plat elle bloque ; debout, sur sa longueur de ' + cm(c) + ', elle tourne.');
+        else {
+          if (porte) { titre = 'La porte, oui. Le virage, non.'; cls = 'est-non'; }
+          lignes.push('Au virage, elle ne tourne pas dans ' + cm(C) + ' : il faudrait un couloir de ' + cm(couloirMin(c, a)) + '.');
+        }
+      }
+      peindre(W, H, o.large, o.haut, porte);
+      verdict.innerHTML = '<p class="passe__verdict ' + cls + '">' + titre + '</p>' + lignes.map(function (t) { return '<p>' + t + '</p>'; }).join('')
+        + '<p class="passe__cotes">Lot ' + l.lot + ' · ' + nb(l.dim.l) + ' × ' + nb(l.dim.p) + ' × ' + nb(l.dim.h) + ' cm</p>';
+    }
+    form.addEventListener('input', calculer);
+    form.addEventListener('change', calculer);
+    form.addEventListener('submit', function (e) { e.preventDefault(); calculer(); });
+    calculer();
+  });
+})();

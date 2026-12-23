@@ -141,6 +141,7 @@
       +       '<span class="pastille" data-e="0">En vente</span>'
       +       '<span class="pastille pastille--mienne" data-e="1">Réservée pour vous</span>'
       +       '<span class="pastille" data-e="2">Repartie en vente</span>'
+      +       '<span class="pastille pastille--vendue" data-e="3">Vendue, elle est à vous</span>'
       +     '</div>'
       +     '<p class="resa__compte"><span class="resa__dit">Réservée pour vous encore</span> <b class="resa__reste"></b></p>'
       +     '<span class="jauge resa__jauge"><span></span></span>'
@@ -161,8 +162,10 @@
       +     '<span class="pastille" data-e="0">En vente</span>'
       +     '<span class="pastille pastille--retenue" data-e="1">Retenue par un autre visiteur</span>'
       +     '<span class="pastille" data-e="2">En vente</span>'
+      +     '<span class="pastille pastille--vendue" data-e="3">Vendue</span>'
       +   '</div>'
       + '</div>'
+      + '<p class="resa__direct"><span class="resa__point"></span><span data-resa-direct></span></p>'
       + '</div>';
 
     var sc = zone.querySelector('.resa__plateau');
@@ -172,6 +175,7 @@
     var jauge = zone.querySelector('.resa__jauge'), jb = jauge.firstChild;
     var ruban = zone.querySelector('.resa__ruban'), fil = zone.querySelectorAll('.resa__fil i');
     var pas = LR.$$('.resa .pas li');
+    var direct = zone.querySelector('[data-resa-direct]');
 
     function compte(s) {
       s = Math.max(0, Math.round(s));
@@ -224,11 +228,61 @@
       pas.forEach(function (li, i) { li.classList.toggle('est-actif', i === k); li.classList.toggle('est-fait', i < k); });
     }
 
+    /* ---------- Le vrai statut du buffet ----------
+       Si le visiteur a déjà retenu ce buffet (ou l'a acheté, ou laissé filer), la scène ne joue plus
+       l'histoire : elle montre sa réservation à lui, avec le vrai temps qui reste. */
+    var tic = 0;
+    function reel() { var e = LR.etat(l); return e === 'mienne' || e === 'expiree' || e === 'vendue' ? e : ''; }
+    function poserReel(e) {
+      var prol = LR.panier.prolongee(l.id), total = (MINU + (prol ? PROL : 0)) * 60;
+      var s = e === 'mienne' ? Math.max(0, LR.reste(l.id) / 1000) : 0;
+      var etat = e === 'mienne' ? 1 : e === 'expiree' ? 2 : 3;
+      var bouton = e === 'mienne' ? (prol ? 'deja' : 'pro') : e === 'expiree' ? 're' : 'aucun';
+      var cle = 'r' + etat + bouton + (prol ? 'l' : '');
+      if (cle !== dernier) {
+        sc.setAttribute('data-etat', etat);
+        sc.setAttribute('data-bouton', bouton);
+        sc.classList.remove('est-presse');
+        sc.classList.toggle('est-prolongee', prol);
+        sc.classList.toggle('est-mesure', e === 'mienne');
+        dernier = cle;
+      }
+      var txt = e === 'mienne' ? compte(s) : '';
+      if (tReste.nodeValue !== txt) tReste.nodeValue = txt;
+      var d = e === 'mienne' ? 'Réservée pour vous encore' : e === 'expiree' ? 'Le temps est écoulé.' : 'Commande passée.';
+      if (tDit.nodeValue !== d) tDit.nodeValue = d;
+      jb.style.transform = 'scaleX(' + (e === 'mienne' ? s / total : 0).toFixed(4) + ')';
+      jauge.classList.toggle('jauge--fin', e === 'mienne' && s < 5 * 60);
+      ruban.style.transform = 'scaleX(' + (e === 'mienne' ? 1 : 0) + ')';
+      fil[0].style.transform = 'scaleX(' + (e === 'mienne' ? 1 : 0) + ')';
+      fil[0].style.opacity = e === 'mienne' ? 1 : 0;
+      fil[1].style.transform = 'scaleX(0)';
+      fil[1].style.opacity = 0;
+      direct.textContent = e === 'mienne' ? 'C’est votre réservation, en direct.' : e === 'expiree' ? 'Votre réservation est tombée : le buffet est de nouveau en vente.' : 'Vous l’avez acheté : il n’est plus en vente pour personne.';
+      var k = e === 'mienne' ? 1 : e === 'expiree' ? 2 : 3;
+      pas.forEach(function (li, i) { li.classList.toggle('est-actif', i === k); li.classList.toggle('est-fait', i < k); });
+    }
+    function suivreReel() {
+      var e = reel();
+      sc.classList.toggle('est-reel', !!e);
+      if (e) {
+        if (lecture) { cancelAnimationFrame(lecture); lecture = 0; }
+        poserReel(e);
+        if (e === 'mienne' && !tic) tic = setInterval(function () { var e2 = reel(); if (e2) poserReel(e2); if (e2 !== 'mienne') { clearInterval(tic); tic = 0; } }, 1000);
+      } else {
+        if (tic) { clearInterval(tic); tic = 0; }
+        dernier = '';
+        if (enScene) progres(); else poser(2, 1);
+      }
+      return !!e;
+    }
+
     var mq = window.matchMedia('(min-width: 1024px) and (min-height: 800px) and (hover: hover) and (pointer: fine)');
     var enScene = false, prevu = 0, lecture = 0;
 
     function progres() {
       prevu = 0;
+      if (reel()) return;
       var r = sec.getBoundingClientRect(), haut = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--entete-h')) || 72;
       var course = sec.offsetHeight - (window.innerHeight - haut);
       var p = course > 0 ? Math.min(1, Math.max(0, (haut - r.top) / course)) : 0;
@@ -238,6 +292,7 @@
     function auDefilement() { if (!prevu) prevu = requestAnimationFrame(progres); }
 
     function jouer() {
+      if (reel()) return;
       var PAS = 2600, t0 = 0;
       sec.classList.add('est-joue');
       function image(t) {
@@ -262,18 +317,20 @@
       } else {
         window.removeEventListener('scroll', auDefilement);
         window.removeEventListener('resize', auDefilement);
-        poser(2, 1);
+        if (!reel()) poser(2, 1);
       }
     }
+    LR.surChangement(suivreReel);
 
     if (LR.calme) {
       /* Mouvement réduit : une seule image, la plus parlante, la pièce retenue et mesurée. */
       sec.classList.add('est-fixe');
-      poser(1, 0.4);
+      if (reel()) suivreReel(); else poser(1, 0.4);
       return;
     }
     poser(0, 0);
     regler();
+    if (reel()) { suivreReel(); return; }
     if (mq.addEventListener) mq.addEventListener('change', regler); else if (mq.addListener) mq.addListener(regler);
     if (!enScene) {
       if ('IntersectionObserver' in window) {

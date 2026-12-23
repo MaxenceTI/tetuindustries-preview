@@ -26,7 +26,7 @@
       <ul>
         <li><a href="collection.html">La gamme</a></li>
         <li><a href="coffret.html">Composer un coffret</a></li>
-        <li><a href="index.html#guide">Choisir sa senteur</a></li>
+        <li><a href="index.html#guide">Le bon format</a></li>
         <li><a href="index.html#atelier">L’atelier</a></li>
       </ul>
     </nav>
@@ -41,9 +41,8 @@
 <section class="hero" aria-labelledby="hero-titre">
   <div class="conteneur hero__grille">
     <div class="hero__texte">
-      <p class="cote">Bougies parfumées · Batz-sur-Mer</p>
       <h1 id="hero-titre" class="hero__titre"><span class="hero__mot">Une</span> <span class="hero__mot">flamme,</span> <em><span class="hero__mot">et</span> <span class="hero__mot">la</span> <span class="hero__mot">pièce</span> <span class="hero__mot">change</span> <span class="hero__mot">d’heure.</span></em></h1>
-      <p class="hero__chapo">Neuf senteurs coulées à la main dans des pots de grès, entre l’océan et les marais salants. À choisir une par une, ou par trois dans un coffret.</p>
+      <p class="hero__chapo">Neuf senteurs coulées à la main dans des pots de grès, à <span class="insec">Batz-sur-Mer</span>, entre l’océan et les marais salants. À choisir une par une, ou par trois dans un coffret.</p>
       <div class="hero__actions">
         <a class="btn btn--plein" href="coffret.html">Composer un coffret de trois<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn--trait" href="collection.html">Voir les neuf senteurs</a>
@@ -61,7 +60,7 @@
   </div>
 </section>
 
-<section class="faits" aria-label="Ce qui ne change jamais">
+<section class="faits" aria-label="Ce que contient chaque bougie">
   <div class="conteneur">
     <ul>
       <li><strong>Cire de colza et de soja</strong><span>Végétale, sans paraffine, coulée par petites séries</span></li>
@@ -77,7 +76,7 @@
     <header class="tete tete--duo" data-vu>
       <div>
         <p class="cote">La gamme</p>
-        <h2 id="gamme-titre" class="h2">Neuf senteurs, <em>neuf émaux.</em></h2>
+        <h2 id="gamme-titre" class="h2">Une couleur d’émail <em>par senteur.</em></h2>
       </div>
       <p class="tete__texte">Chaque senteur a sa couleur : on la reconnaît de loin sur une étagère, et le pot se recharge quand la cire est finie.</p>
     </header>
@@ -103,8 +102,8 @@
     </div>
     <div class="duo__texte" data-vu>
       <p class="cote">Le coffret de trois</p>
-      <h2 id="coffret-titre" class="h2">Trois bougies, <em>une boîte, 49 €.</em></h2>
-      <p class="duo__chapo">Vous choisissez trois senteurs parmi les neuf, le coffret se remplit sous vos yeux. On peut retirer, échanger, changer d’avis.</p>
+      <h2 id="coffret-titre" class="h2">Le coffret se garnit <em>sous vos yeux.</em></h2>
+      <p class="duo__chapo">Trois senteurs parmi les neuf, 49&nbsp;€ la boîte de petits pots. On peut retirer, échanger, changer d’avis jusqu’au dernier moment.</p>
       <ol class="pas-a-pas">
         <li><strong>Trois senteurs</strong><span>Trois différentes, ou trois fois la même.</span></li>
         <li><strong>Deux formats</strong><span>Petits pots de 120 g, ou pots d’atelier de 220 g.</span></li>
@@ -119,12 +118,12 @@
   <div class="conteneur">
     <header class="tete tete--duo" data-vu>
       <div>
-        <p class="cote">Le guide</p>
-        <h2 id="guide-titre" class="h2">Quelle senteur <em>pour quelle pièce ?</em></h2>
+        <p class="cote">Le bon format</p>
+        <h2 id="guide-titre" class="h2">À la taille <em>de la pièce.</em></h2>
       </div>
-      <p class="tete__texte">On ne sent rien à travers un écran. Dites-nous où vous l’allumerez et la présence que vous cherchez : nous vous montrons celles que nous y mettrions.</p>
+      <p class="tete__texte">Un petit pot se perd dans un séjour, un grand étouffe une salle de bain. Dites-nous la pièce, sa surface et vos soirées&nbsp;: nous vous disons quel pot prendre, et combien de semaines il vous tiendra compagnie.</p>
     </header>
-    <form class="guide__form" data-guide>
+    <form class="taille" data-taille-form>
       <fieldset class="puces">
         <legend>La pièce</legend>
         <div class="puces__liste">
@@ -136,17 +135,36 @@
           <label class="puce"><input type="radio" name="piece" value="bureau"><span>Le bureau</span></label>
         </div>
       </fieldset>
-      <fieldset class="puces">
-        <legend>La présence</legend>
-        <div class="puces__liste">
-          <label class="puce"><input type="radio" name="presence" value="toutes" checked><span>Peu importe</span></label>
-          <label class="puce"><input type="radio" name="presence" value="discrete"><span>Discrète</span></label>
-          <label class="puce"><input type="radio" name="presence" value="presente"><span>Présente</span></label>
-          <label class="puce"><input type="radio" name="presence" value="enveloppante"><span>Enveloppante</span></label>
-        </div>
-      </fieldset>
+      <div class="taille__reglages">
+        <label class="glisse">
+          <span class="glisse__l">La surface<output data-taille-m2>25&nbsp;m²</output></span>
+          <input type="range" name="surface" min="6" max="60" step="1" value="25">
+        </label>
+        <fieldset class="puces puces--serrees">
+          <legend>Soirées par semaine</legend>
+          <div class="puces__liste">
+            <label class="puce"><input type="radio" name="soirs" value="2"><span>Deux</span></label>
+            <label class="puce"><input type="radio" name="soirs" value="4" checked><span>Quatre</span></label>
+            <label class="puce"><input type="radio" name="soirs" value="7"><span>Chaque soir</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="puces puces--serrees">
+          <legend>À chaque fois</legend>
+          <div class="puces__liste">
+            <label class="puce"><input type="radio" name="duree" value="1"><span>Une heure</span></label>
+            <label class="puce"><input type="radio" name="duree" value="2" checked><span>Deux heures</span></label>
+            <label class="puce"><input type="radio" name="duree" value="3"><span>Trois heures</span></label>
+          </div>
+        </fieldset>
+      </div>
     </form>
-    <div class="guide__resultat" data-guide-resultat aria-live="polite"></div>
+    <div class="taille__res" data-taille-res aria-live="polite">
+      <div class="taille__fiche">
+        <p class="taille__sur">Pour un salon de 25&nbsp;m²</p>
+        <p class="taille__nom">Le pot d’atelier, 220&nbsp;g</p>
+        <p>Environ 45&nbsp;heures de flamme, soit cinq à six semaines à raison de quatre soirées de deux heures.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -224,28 +242,53 @@
 
 <footer class="pied">
   <div class="conteneur">
-    <div class="pied__grille">
+    <div class="pied__etiquette">
       <div class="pied__marque">
         <a class="logo" href="index.html" aria-label="Cire et Sel, accueil"><svg class="logo__signe" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><path d="M10 2C6 8 4.5 11 4.5 14.5a5.5 5.5 0 0 0 11 0C15.5 11 14 8 10 2z"/><rect x="8.4" y="13" width="3.2" height="3.2" transform="rotate(45 10 14.6)"/></svg><span class="logo__mot">Cire <em>et</em> Sel</span></a>
-        <p>Bougies parfumées coulées à la main à <span class="insec">Batz-sur-Mer</span>, entre l’océan et les marais salants.</p>
+        <p>Bougies parfumées coulées à la main, par petites séries, dans une ancienne salorge de <span class="insec">Batz-sur-Mer</span>.</p>
       </div>
-      <nav aria-labelledby="pied-1"><h2 id="pied-1">La gamme</h2><ul>
-        <li><a href="collection.html">Les neuf senteurs</a></li>
-        <li><a href="collection.html?famille=marin">Marin et frais</a></li>
-        <li><a href="collection.html?famille=vert">Vert et agrume</a></li>
-        <li><a href="collection.html?famille=floral">Floral et aromatique</a></li>
-        <li><a href="collection.html?famille=boise">Boisé et épicé</a></li>
-      </ul></nav>
-      <nav aria-labelledby="pied-2"><h2 id="pied-2">Offrir</h2><ul>
-        <li><a href="coffret.html">Composer un coffret de trois</a></li>
-        <li><a href="coffret.html#offrir">Préparer un cadeau</a></li>
-        <li><a href="index.html#guide">Choisir sans sentir</a></li>
-      </ul></nav>
-      <nav aria-labelledby="pied-3"><h2 id="pied-3">La maison</h2><ul>
-        <li><a href="index.html#atelier">L’atelier</a></li>
-        <li><a href="produit.html#premiere-combustion">La première combustion</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li>
-      </ul></nav>
+      <div class="pied__compo">
+        <h2>Composition</h2>
+        <p>Cire de colza et de soja, parfum composé à Grasse et dosé à 10&nbsp;%, mèche de coton tressé sans plomb, une pincée de sel gris des marais de Guérande. Pot de grès tourné à Herbignac.</p>
+      </div>
+      <div class="pied__soins">
+        <h2>Précautions d’emploi</h2>
+        <ul>
+          <li>Ne jamais laisser une bougie allumée sans surveillance.</li>
+          <li>Tenir hors de portée des enfants et des animaux.</li>
+          <li>Pas plus de quatre heures d’affilée.</li>
+          <li>Recouper la mèche à 5&nbsp;mm avant chaque allumage.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__liens">
+      <details class="pied__acc">
+        <summary><h2>La gamme</h2></summary>
+        <ul>
+          <li><a href="collection.html">Les neuf senteurs</a></li>
+          <li><a href="collection.html?famille=marin">Marin et frais</a></li>
+          <li><a href="collection.html?famille=vert">Vert et agrume</a></li>
+          <li><a href="collection.html?famille=floral">Floral et aromatique</a></li>
+          <li><a href="collection.html?famille=boise">Boisé et épicé</a></li>
+        </ul>
+      </details>
+      <details class="pied__acc">
+        <summary><h2>Offrir</h2></summary>
+        <ul>
+          <li><a href="coffret.html">Composer un coffret de trois</a></li>
+          <li><a href="coffret.html#offrir">Préparer un cadeau</a></li>
+          <li><a href="index.html#guide">Le bon format pour la pièce</a></li>
+        </ul>
+      </details>
+      <details class="pied__acc">
+        <summary><h2>L’atelier</h2></summary>
+        <ul>
+          <li><a href="index.html#atelier">La coulée</a></li>
+          <li><a href="produit.html#premiere-combustion">La première combustion</a></li>
+          <li><a href="livraison.html">Livraison et retours</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </details>
     </div>
     <div class="pied__bas">
       <p>© 2026 Cire et Sel. Prix en euros, TVA incluse.</p>
