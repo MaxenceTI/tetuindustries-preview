@@ -1823,3 +1823,6 @@ body {
 .hero__blob { animation: breathe-sm 12s var(--ease) infinite alternate; transform-origin: 50% 50%; will-change: transform; }
 .cycle__ring { animation: none; }
 @media (prefers-reduced-motion: reduce) { .hero__blob { animation: none; } }
+
+/* étiquette : lignes plus hautes au doigt */
+@media (pointer: coarse) { .etiq__ing { padding-block: 5px; } }

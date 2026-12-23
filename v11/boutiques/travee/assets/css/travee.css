@@ -254,7 +254,7 @@ p { text-wrap: pretty; }
 .hero__faits div { padding: 11px 18px 10px 14px; border-right: 1px solid var(--trait-2); border-bottom: 1px solid var(--trait-2); }
 .hero__faits div:nth-child(2n) { border-right: 0; }
 .hero__faits div:nth-last-child(-n+2) { border-bottom: 0; }
-.hero__faits dt, .essai__cases dt, .cartouche__cases dt { font: 400 .68rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--encre-2); }
+.hero__faits dt, .essai__cases dt, .cartouche__cases dt { font: 400 .7rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--encre-2); }
 .hero__faits dd { font: 600 .9rem/1.4 var(--mono); }
 
 .feuille { border: 1.5px solid var(--encre); background: var(--feuille); }
@@ -748,7 +748,7 @@ circle.leg-trait { fill: var(--feuille); }
 .nomenclature { width: 100%; border-collapse: collapse; border: 1.5px solid var(--encre); background: var(--feuille); }
 .nomenclature caption { caption-side: top; text-align: left; padding-bottom: 14px; font-size: 1.4rem; font-weight: 500; letter-spacing: -.02em; }
 .nomenclature th, .nomenclature td { padding: 11px 14px; border-bottom: 1px solid var(--trait-2); text-align: left; font-size: .95rem; }
-.nomenclature thead th { font: 400 .68rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--encre-2); border-bottom: 1px solid var(--encre); }
+.nomenclature thead th { font: 400 .7rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--encre-2); border-bottom: 1px solid var(--encre); }
 .nomenclature tbody th { font-weight: 500; }
 .nomenclature td { font-family: var(--mono); font-size: .86rem; white-space: nowrap; }
 .nomenclature td:nth-child(2), .nomenclature thead th:nth-child(2) { text-align: right; }
@@ -783,7 +783,7 @@ circle.leg-trait { fill: var(--feuille); }
   .barre-achat.est-cachee { transform: translateY(110%); }
   .barre-achat__prix { display: grid; gap: 2px; }
   .barre-achat__prix strong { font: 500 1.4rem/1 var(--sans); letter-spacing: -.03em; }
-  .barre-achat__prix span { font: 400 .68rem/1.2 var(--mono); color: var(--encre-2); text-transform: uppercase; letter-spacing: .04em; }
+  .barre-achat__prix span { font: 400 .7rem/1.2 var(--mono); color: var(--encre-2); text-transform: uppercase; letter-spacing: .04em; }
   .barre-achat .btn { min-height: 48px; padding: 10px 18px; }
   .p-produit .bulle { bottom: 88px; }
 }
@@ -875,7 +875,7 @@ circle.leg-trait { fill: var(--feuille); }
   .ruban__plein { position: absolute; left: 0; right: 0; top: 14px; height: 6px; background: var(--jaune); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
   .ruban__curseur { position: absolute; left: 0; top: 0; transform: translateX(calc(var(--p, 0) * var(--w, 0px))); }
   .ruban__curseur::before { content: ''; position: absolute; left: -1px; top: 6px; width: 2px; height: 22px; background: var(--jaune); }
-  .ruban__curseur span { position: absolute; left: 8px; top: -6px; padding: 2px 6px; background: var(--jaune); color: var(--encre); font: 600 .68rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .ruban__curseur span { position: absolute; left: 8px; top: -6px; padding: 2px 6px; background: var(--jaune); color: var(--encre); font: 600 .7rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
   .ruban__curseur.a-droite span { left: auto; right: 8px; }
   .etapes.ruban-actif .etape__ico, .etapes.ruban-actif .etape h3 { transition: transform .6s var(--ease), opacity .5s var(--ease); }
   .etapes.ruban-actif .etape:not(.est-atteinte) .etape__ico { opacity: .35; transform: translateY(8px); }
@@ -914,7 +914,7 @@ circle.leg-trait { fill: var(--feuille); }
 .feuille__cartouche { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); border-bottom: 1.5px solid var(--encre); }
 .feuille__cartouche div { display: grid; gap: 3px; padding: 9px 16px 8px; border-right: 1px solid var(--trait-2); }
 .feuille__cartouche div:last-child { border-right: 0; }
-.feuille__cartouche dt { font: 400 .68rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--encre-2); }
+.feuille__cartouche dt { font: 400 .7rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--encre-2); }
 .feuille__cartouche dt sup { font-size: .8em; text-transform: none; }
 .feuille__cartouche dd { font: 600 .86rem/1.3 var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fc__atelier { background: var(--papier); }
@@ -976,7 +976,7 @@ circle.leg-trait { fill: var(--feuille); }
 .pied__cartouche div:nth-child(4), .pied__cartouche div:nth-child(7) { border-right: 0; }
 .pied__cartouche div:nth-child(n+5) { border-bottom: 0; }
 .pied__cartouche .pc__nom { grid-row: span 2; align-content: center; border-bottom: 0; background: rgba(250, 250, 246, .06); }
-.pied__cartouche dt { font: 400 .68rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--jaune); }
+.pied__cartouche dt { font: 400 .7rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--jaune); }
 .pied__cartouche dd { font: 400 .86rem/1.4 var(--mono); color: rgba(250, 250, 246, .9); }
 .pied__cartouche .pc__nom dd { font: 500 1.15rem/1.25 var(--sans); letter-spacing: -.01em; color: var(--feuille); }
 @media (max-width: 900px) {

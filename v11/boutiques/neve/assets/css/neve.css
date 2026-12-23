@@ -214,7 +214,7 @@ b, strong { font-weight: 600; }
 .hero__pack { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 5%; padding: 20px 7% 40px; border: 1px solid var(--filet-2);
   background: linear-gradient(180deg, rgba(250, 252, 253, 0) 46%, rgba(250, 252, 253, .94) 82%), url("../img/montagne-800.webp") 50% 30% / cover no-repeat; }
 .hero__pack > span { display: block; aspect-ratio: 320 / 400; }
-.hero__pack figcaption { position: absolute; left: 14px; right: 14px; bottom: 11px; color: var(--ardoise-2); font-size: .66rem; }
+.hero__pack figcaption { position: absolute; left: 14px; right: 14px; bottom: 11px; color: var(--ardoise-2); font-size: .7rem; }
 .js .hero__pack > span { opacity: 0; transform: translateY(14px); animation: pose .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
 .hero__pack > span:nth-child(2) { --i: 1; } .hero__pack > span:nth-child(3) { --i: 2; } .hero__pack > span:nth-child(4) { --i: 3; }
 @keyframes pose { to { opacity: 1; transform: none; } }
@@ -223,7 +223,7 @@ b, strong { font-weight: 600; }
 .amorce__t h2 { font-size: 1.3rem; }
 .amorce__jours { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
 .amorce__jours button { min-height: 62px; display: grid; gap: 2px; align-content: center; justify-items: center; border: 1px solid var(--filet); background: var(--neige); font: 500 1.06rem var(--titre); transition: background-color .2s, color .2s, border-color .2s; }
-.amorce__jours button span { font: 400 .66rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ardoise-3); }
+.amorce__jours button span { font: 400 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ardoise-3); }
 .amorce__jours button:hover { border-color: var(--ardoise); }
 .amorce__jours button[aria-pressed="true"] { background: var(--glacier); color: var(--page); border-color: var(--glacier); }
 .amorce__jours button[aria-pressed="true"] span { color: var(--glacier-p); }
@@ -693,7 +693,7 @@ b, strong { font-weight: 600; }
   .pied__haut { grid-template-columns: 1fr; }
   .faq summary { font-size: 1.04rem; }
   .bareme th, .bareme td { padding: 11px 10px; font-size: .9rem; }
-  .ligne-jours__j { font-size: .58rem; padding: 6px 1px 5px; }
+  .ligne-jours__j { font-size: .7rem; padding: 6px 1px 5px; }
   .ligne-jours__j b { font-size: .78rem; }
   .hero__alt { grid-template-columns: 1fr 1fr; gap: 10px 18px; }
   .hero__alt b { font-size: 1.04rem; }

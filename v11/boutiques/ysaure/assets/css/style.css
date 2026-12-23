@@ -1437,3 +1437,6 @@ table { border-collapse: collapse; }
 }
 @media (prefers-reduced-motion: reduce) { .bon__or, .bon__etat::before { transition: none; } }
 @media (min-width: 961px) { .refonte__tete { position: sticky; top: calc(var(--header-h) + 32px); } }
+
+/* bouton d’achat jamais coupé sur petit écran d’ordinateur, liens assez hauts au doigt */
+@media (min-width: 900px) and (max-width: 1360px) { .buy__actions { grid-template-columns: 1fr; } }

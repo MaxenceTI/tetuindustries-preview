@@ -452,7 +452,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 .carte { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; background: var(--blanc); border: 1px solid var(--filet); border-radius: var(--r); text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .25s var(--ease); min-width: 0; }
 .carte:hover { border-color: var(--encre); box-shadow: 4px 4px 0 var(--encre); transform: translate(-2px, -2px); }
 .carte__v { position: relative; border-bottom: 1px solid var(--filet); padding: 4px 8% 0; }
-.carte__f { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 4px 7px; background: var(--blanc); border: 1px solid var(--encre); font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.carte__f { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 4px 7px; background: var(--blanc); border: 1px solid var(--encre); font: 500 11.2px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .carte__c { display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 14px; }
 .carte__c h3 { font: 800 22px/1.02 var(--titre); font-stretch: 75%; text-transform: uppercase; }
 .carte__m { font: 400 12px/1.35 var(--mono); color: var(--encre-2); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -464,7 +464,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 @media (max-width: 520px) {
   .carte__c { padding: 10px 10px 12px; }
   .carte__c h3 { font-size: 18px; }
-  .carte__f { left: 6px; top: 6px; font-size: 9.5px; padding: 3px 5px; }
+  .carte__f { left: 6px; top: 6px; font-size: 11.2px; padding: 3px 5px; }
   .carte__p b { font-size: 16px; }
   .carte__m { font-size: 11px; white-space: normal; }
 }
@@ -782,7 +782,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 .mini { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(58px, auto); border: 1px solid var(--filet); border-radius: 2px; }
 .mini span { display: grid; gap: 1px; padding: 4px 7px; font: 500 12.5px/1.2 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; transition: background .2s, color .2s; }
 .mini span + span { border-left: 1px solid var(--filet); }
-.mini small { font-weight: 400; font-size: 10.5px; color: var(--gris); }
+.mini small { font-weight: 400; font-size: 11.2px; color: var(--gris); }
 .mini .est-actif { background: var(--bleu); color: #fff; }
 .mini .est-actif small { color: #fff; }
 .tab .c-t { font: 500 14.5px/1 var(--mono); white-space: nowrap; min-width: 96px; font-variant-numeric: tabular-nums; }

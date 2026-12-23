@@ -676,7 +676,7 @@ body.a-barre { padding-bottom: 84px; }
   .vue__plaque { position: absolute; left: 12px; right: 12px; top: 8px; }
   .vue__plaque .puce:last-child { display: none; }
   .vue__chiffres div { padding: 7px 12px 8px; }
-  .vue__chiffres dt { font-size: .64rem; }
+  .vue__chiffres dt { font-size: .7rem; }
   .vue__chiffres dd { margin-top: 2px; font-size: 1.2rem; }
   .vue__chiffres .est-prix dd { font-size: 1.5rem; }
   .fiche__sous { display: none; }
@@ -739,7 +739,7 @@ body.a-barre { padding-bottom: 84px; }
 .cmp tr.est-different th { color: var(--encre); }
 .cmp tr.est-different th::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--minium); border: 1.5px solid var(--encre); }
 .cmp td.est-mieux { background: var(--eau); }
-.cmp td .mieux { display: block; width: fit-content; margin-top: 9px; padding: 2px 9px 1px; border: 1.5px solid var(--encre); border-radius: 999px; background: var(--minium); font: 600 .68rem/1.3 var(--titre); font-stretch: 88%; letter-spacing: .09em; text-transform: uppercase; color: var(--encre); white-space: nowrap; }
+.cmp td .mieux { display: block; width: fit-content; margin-top: 9px; padding: 2px 9px 1px; border: 1.5px solid var(--encre); border-radius: 999px; background: var(--minium); font: 600 .7rem/1.3 var(--titre); font-stretch: 88%; letter-spacing: .09em; text-transform: uppercase; color: var(--encre); white-space: nowrap; }
 .cmp.que-differences tr.est-pareil { display: none; }
 .cmp__equip { display: grid; gap: 4px; font-size: .95rem; }
 .cmp__equip li { display: flex; gap: 8px; align-items: baseline; }
@@ -764,7 +764,7 @@ body.a-barre { padding-bottom: 84px; }
   .cmp__modele .btn { min-height: 40px; padding: .4em .5em; font-size: .82rem; }
   .cmp__modele .btn .fl { display: none; }
   .cmp__equip { font-size: .84rem; }
-  .cmp td .mieux { font-size: .6rem; padding-inline: 6px; letter-spacing: .05em; }
+  .cmp td .mieux { font-size: .7rem; padding-inline: 6px; letter-spacing: .05em; }
 }
 
 /* ---------- Mentions légales ---------- */
@@ -880,7 +880,7 @@ body.a-barre { padding-bottom: 84px; }
   .atelier__plateau { padding-top: 46px; border-radius: 22px; box-shadow: 5px 5px 0 var(--minium); }
   .atelier__releve > div { padding: 8px 10px; }
 }
-@media (max-width: 400px) { .atelier__releve dt { font-size: .64rem; letter-spacing: .06em; } .atelier__releve dd { font-size: 1.15rem; } }
+@media (max-width: 400px) { .atelier__releve dt { font-size: .7rem; letter-spacing: .06em; } .atelier__releve dd { font-size: 1.15rem; } }
 
 /* Apparitions au défilement (armées par scenes.js) */
 .pg-arme [data-pg] { transition: opacity .7s var(--ease), transform .85s var(--ease); transition-delay: var(--pg-d, 0ms); }
@@ -976,7 +976,7 @@ body.a-barre { padding-bottom: 84px; }
 @media (max-width: 640px) {
   .carnet__ligne { grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: 'n quand prix' 'n quoi quoi'; column-gap: 12px; }
   .carnet__n { grid-area: n; } .carnet__quand { grid-area: quand; } .carnet__quoi { grid-area: quoi; } .carnet__prix { grid-area: prix; }
-  .carnet__etq { font-size: .62rem; letter-spacing: .06em; }
+  .carnet__etq { font-size: .7rem; letter-spacing: .06em; }
   .carnet__point { width: 22px; height: 22px; font-size: .72rem; line-height: 19px; }
 }
 

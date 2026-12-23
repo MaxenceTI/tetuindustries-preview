@@ -769,7 +769,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .pied__etiq-b { padding-top: 8px; border-top: 1.5px dashed var(--encre); font-size: .86rem; color: var(--encre-2); }
 .pied__cols { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; }
 .pied__col a { white-space: nowrap; }
-@media (max-width: 1000px) { .pied__haut { grid-template-columns: 1fr 1fr; } .pied__cols { grid-column: 1 / -1; } }
+@media (max-width: 1000px) { .pied__haut { grid-template-columns: 1fr 1fr; } .pied__haut > :first-child { align-content: start; align-self: start; } .pied__cols { grid-column: 1 / -1; } }
 @media (max-width: 700px) {
   .pied__haut { grid-template-columns: 1fr; gap: 28px; padding-bottom: 28px; }
   .pied__cols { grid-template-columns: 1fr; gap: 0; border-top: 1.5px solid rgba(237, 243, 234, .3); }
@@ -799,3 +799,6 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .hero .ardoise, .hero .ardoise__l div, .pied--replie [data-repli].est-ouvert [data-repli-corps] { animation: none; }
   .repli__bt i::before, .repli__bt i::after { transition: none; }
 }
+
+/* tablette large : les trois colonnes de liens passent sous la présentation */
+@media (min-width: 1001px) and (max-width: 1180px) { .pied__haut { grid-template-columns: 1fr 1fr; } .pied__haut > :first-child { align-content: start; align-self: start; } .pied__cols { grid-column: 1 / -1; } }
