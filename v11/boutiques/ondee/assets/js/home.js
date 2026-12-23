@@ -436,3 +436,123 @@
     }).observe(panneau, { childList: true });
   }
 })();
+/* ====== Nuit du 23/12 : l'étiquette en clair ======
+   La liste INCI de chaque soin (lue dans le catalogue), chaque nom expliqué,
+   et la durée après ouverture (pictogramme du pot ouvert) calculée à partir de la date d'ouverture.
+   Sans ce script, la section garde son texte et renvoie aux fiches. */
+(function () {
+  'use strict';
+  var O = window.Ondee;
+  if (!O) return;
+  var $ = O.$, $$ = O.$$, NN = O.NNBSP, calme = O.reduceMotion;
+  var scene = $('[data-etiq]'), choix = $('[data-etiq-choix]');
+  if (!scene || !choix) return;
+
+  /* nom courant, rôle dans la formule, provenance */
+  var DICO = {
+    'Helianthus Annuus Seed Oil': ['Huile de tournesol', 'La base de l’huile. Elle dissout le maquillage et l’écran solaire sans décaper.', 'Graines de tournesol, pression à froid.'],
+    'Polyglyceryl-4 Oleate': ['Émulsionnant végétal', 'C’est lui qui change l’huile en lait au contact de l’eau, puis l’emporte au rinçage.', 'Glycérine et acide oléique d’origine végétale.'],
+    'Avena Sativa Kernel Oil': ['Huile d’avoine', 'Apaise et protège la barrière de la peau.', 'Avoine cultivée dans la vallée de la Drôme.'],
+    'Caprylic/Capric Triglyceride': ['Triglycérides de coco', 'Une huile très fluide qui allège la texture et évite l’effet gras.', 'Fractionnée à partir de l’huile de coco.'],
+    'Avena Sativa Kernel Extract': ['Extrait d’avoine', 'Calme les sensations de tiraillement.', 'Grains d’avoine, extraction à l’eau.'],
+    'Tocopherol': ['Vitamine E', 'Protège les huiles du rancissement, flacon après flacon.', 'Issue d’huiles végétales.'],
+    'Parfum (huiles essentielles)': ['Parfum', 'Ici, uniquement des huiles essentielles, jamais de parfum de synthèse.', 'Lavande et petit grain.'],
+    'Linalool': ['Linalol', 'Une molécule présente dans les huiles essentielles. La loi impose de la nommer, car elle peut gêner les peaux allergiques.', 'Apportée par la lavande.'],
+    'Rosa Damascena Flower Water': ['Eau de rose de Damas', 'La base du sérum, à la place de l’eau. Elle hydrate et apaise les rougeurs passagères.', 'Pétales distillés à la vapeur.'],
+    'Aqua': ['Eau', 'Complète l’eau florale pour ajuster la texture.', 'Eau purifiée à l’atelier.'],
+    'Glycerin': ['Glycérine végétale', 'Retient l’eau dans la peau et adoucit le toucher.', 'Issue d’huiles végétales.'],
+    'Sodium Hyaluronate': ['Acide hyaluronique', 'Repulpe et désaltère la surface de la peau.', 'Obtenu par fermentation, sans origine animale.'],
+    'Xanthan Gum': ['Gomme de xanthane', 'Donne au sérum sa tenue de gel.', 'Fermentation de sucres végétaux.'],
+    'Sodium Levulinate': ['Lévulinate de sodium', 'Un conservateur doux, admis en cosmétique biologique.', 'Dérivé de l’amidon de maïs.'],
+    'Sodium Anisate': ['Anisate de sodium', 'Le second conservateur doux. À deux, ils protègent la formule à faible dose.', 'Issu de l’anis.'],
+    'Citric Acid': ['Acide citrique', 'Règle le pH au plus près de celui de la peau.', 'Fermentation de sucres végétaux.'],
+    'Butyrospermum Parkii Butter': ['Beurre de karité', 'Le cœur fondant du baume : il nourrit les peaux sèches.', 'Filière équitable du Burkina Faso.'],
+    'Chamaemelum Nobile Flower Extract': ['Camomille romaine', 'Calme les sensations d’inconfort.', 'Fleurs cueillies près de Dieulefit.'],
+    'Simmondsia Chinensis Seed Oil': ['Huile de jojoba', 'Proche du sébum, elle pénètre sans laisser de film.', 'Graines de jojoba, pression à froid.'],
+    'Euphorbia Cerifera Cera': ['Cire de candelilla', 'Tient le baume solide dans son pot, sans cire d’abeille.', 'Cire végétale.'],
+    'Kaolin': ['Kaolin', 'Une argile blanche qui donne au baume son toucher velouté.', 'Massif central.'],
+    'Illite': ['Illite', 'Une argile qui teinte le baume d’un rose très pâle.', 'Massif central.'],
+    'Bisabolol': ['Bisabolol', 'L’actif apaisant que l’on trouve dans la camomille.', 'D’origine végétale.'],
+    'Citrus Aurantium Amara Flower Water': ['Eau de fleur d’oranger', 'La base de la brume : elle rafraîchit et parfume, sans alcool.', 'Fleurs de bigaradier distillées.'],
+    'Aloe Barbadensis Leaf Juice': ['Jus d’aloe vera', 'Hydrate et rafraîchit.', 'Feuilles d’aloe, jus stabilisé.'],
+    'Lactic Acid': ['Acide lactique', 'Règle le pH au plus près de celui de la peau.', 'Fermentation de sucres végétaux.']
+  };
+  var MOIS = { 'huile-lactee': 12, 'serum-rosee': 6, 'baume-nuit': 12, 'brume-ondee': 6 };
+  var LOT = { 'huile-lactee': '2609', 'serum-rosee': '2611', 'baume-nuit': '2604', 'brume-ondee': '2612' };
+  var SOINS = ['serum-rosee', 'huile-lactee', 'baume-nuit', 'brume-ondee'].filter(function (h) { return O.byHandle(h); });
+  var NOMS_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var pao = function (n) {
+    return '<svg class="pao__ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M6 12.5h16v9.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 6 22z"/><path d="M5.6 9.6l15.6-4.4"/><path d="M7.5 9.1l-.6-2.2 11.4-3.2.6 2.2"/><text class="pao__txt" x="14" y="21.4">' + n + 'M</text></svg>';
+  };
+
+  var nom = $('[data-etiq-nom]'), vol = $('[data-etiq-vol]'), liste = $('[data-etiq-liste]'), def = $('[data-etiq-def]');
+  var picto = $('[data-etiq-pao]'), lot = $('[data-etiq-lot]'), date = $('[data-etiq-date]'), fin = $('[data-etiq-fin]');
+  var courant = null, items = [];
+
+  choix.innerHTML = SOINS.map(function (h) {
+    var p = O.byHandle(h);
+    return '<button type="button" class="etiq__btn" aria-pressed="false" data-h="' + h + '"><span class="etiq__vign">' + O.img(p.image, { sizes: '48px', alt: '' }) + '</span><span>' + p.name + '</span></button>';
+  }).join('');
+  choix.hidden = false;
+  scene.hidden = false;
+
+  var expliquer = function (i) {
+    var it = items[i];
+    if (!it) return;
+    $$('.etiq__ing', liste).forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    var d = DICO[it.cle] || [it.cle, 'Ingrédient de la formule.', ''];
+    def.innerHTML = '<p class="etiq__def-rang">' + (i === 0 ? '1<sup>er</sup>' : (i + 1) + '<sup>e</sup>') + ' de la liste</p>' +
+      '<p class="etiq__def-nom">' + d[0] + '</p>' +
+      '<p class="etiq__def-inci">' + O.esc(it.cle) + '</p>' +
+      '<p>' + d[1].replace(' :', NN + ':') + '</p>' +
+      (d[2] ? '<p class="etiq__def-orig"><span>Provenance</span>' + d[2] + '</p>' : '') +
+      (it.fort ? '<p class="etiq__def-cle">Ingrédient clé du soin</p>' : '');
+    if (!calme.matches && def.animate) def.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+  };
+
+  var echeance = function () {
+    if (!courant) return;
+    var n = MOIS[courant] || 6, v = date.value, m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m) { fin.innerHTML = 'Indiquez la date d’ouverture.'; return; }
+    var a = +m[1], mo = +m[2] - 1 + n, j = +m[3];
+    var der = new Date(a, mo + 1, 0).getDate();
+    var d = new Date(a, mo, Math.min(j, der));
+    var jour = d.getDate() === 1 ? '1er' : d.getDate();
+    fin.innerHTML = 'À finir avant le <strong>' + jour + ' ' + NOMS_MOIS[d.getMonth()] + ' ' + d.getFullYear() + '</strong>, soit ' + n + ' mois après ouverture. Ensuite, renvoyez le flacon vide avec l’étiquette prépayée' + NN + ': 2' + NN + '€ vous sont rendus.';
+  };
+
+  var montrer = function (h) {
+    var p = O.byHandle(h);
+    if (!p || h === courant) return;
+    courant = h;
+    $$('.etiq__btn', choix).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-h') === h ? 'true' : 'false'); });
+    var v = p.variants && p.variants[0];
+    nom.textContent = p.name;
+    vol.textContent = v ? '℮\u00a0' + v.label.replace(' ', '\u00a0') : '';
+    items = p.inci.replace(/\.\s*$/, '').split(/,\s*/).map(function (s) {
+      return { cle: s.replace(/<[^>]+>/g, '').trim(), fort: /<strong>/.test(s) };
+    });
+    liste.innerHTML = items.map(function (it, i) {
+      return '<li style="--i:' + i + '"><button type="button" class="etiq__ing' + (it.fort ? ' est-cle' : '') + '" aria-pressed="false" data-i="' + i + '">' + O.esc(it.cle) + '</button>' + (i < items.length - 1 ? ',' : '.') + '</li>';
+    }).join('');
+    picto.innerHTML = pao(MOIS[h] || 6);
+    picto.setAttribute('role', 'img');
+    picto.setAttribute('aria-label', 'À utiliser dans les ' + (MOIS[h] || 6) + ' mois après ouverture');
+    lot.textContent = 'Lot\u00a0' + (LOT[h] || '2610');
+    if (!calme.matches) { liste.classList.remove('est-neuf'); void liste.offsetWidth; liste.classList.add('est-neuf'); }
+    expliquer(0);
+    echeance();
+  };
+
+  choix.addEventListener('click', function (e) { var b = e.target.closest('.etiq__btn'); if (b) montrer(b.getAttribute('data-h')); });
+  liste.addEventListener('click', function (e) { var b = e.target.closest('.etiq__ing'); if (b) expliquer(+b.getAttribute('data-i')); });
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    liste.addEventListener('mouseover', function (e) { var b = e.target.closest('.etiq__ing'); if (b && b.getAttribute('aria-pressed') !== 'true') expliquer(+b.getAttribute('data-i')); });
+  }
+  var auj = new Date(), deux = function (n) { return (n < 10 ? '0' : '') + n; };
+  date.value = auj.getFullYear() + '-' + deux(auj.getMonth() + 1) + '-' + deux(auj.getDate());
+  date.addEventListener('change', echeance);
+  date.addEventListener('input', echeance);
+  montrer(SOINS[0]);
+  O.reveal();
+})();

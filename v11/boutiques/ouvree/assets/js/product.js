@@ -65,8 +65,8 @@
 
   /* Galerie : les photos de la pièce, puis une vue de détail (recadrage agrandi de la première photo, légendé comme tel) */
   var FOCUS = { bols: '50% 40%', pots: '32% 60%', tasse: '45% 78%', vase: '50% 52%', clay: '52% 66%', hero: '30% 82%', serviettes: '58% 42%', table: '48% 58%', bowls: '52% 30%', mug: '45% 80%', plates: '45% 40%', workshop: '50% 70%' };
-  var views = p.gallery.map(function (g, i) { return { g: g, label: 'Photo ' + (i + 1) }; });
-  views.push({ g: p.gallery[0], detail: true, label: 'Détail' });
+  /* Nuit du 23/12 : la pièce est dessinée à ses cotes (demi-vue émaillée, demi-coupe), puis la photo de l'atelier */
+  var views = p.gallery.map(function (g, i) { return { g: g, label: O.DATA.IMAGES[g] && O.DATA.IMAGES[g].svg ? 'Dessin à l’échelle' : 'À l’atelier' }; });
   function mainHTML(i) {
     var v = views[i];
     if (v.detail) {
@@ -75,13 +75,13 @@
     return O.picture(v.g, { w: 1280, sizes: '(min-width:900px) 50vw, 100vw', alt: O.DATA.IMAGES[v.g].alt, eager: i === 0 });
   }
   function legend(i) {
-    return views[i].detail ? 'Vue de détail&#8239;: la photo agrandie, pour voir l’émail et la matière.' : 'Photo ' + (i + 1) + ' sur ' + (views.length - 1) + '.';
+    return views[i].label === 'Dessin à l’échelle' ? 'Dessin à l’échelle&#8239;: à gauche l’émail, à droite la coupe et l’épaisseur de la terre.' : 'À l’atelier&#8239;: chaque pièce est tournée à la main, puis cuite à 1&#8239;280&nbsp;°C.';
   }
   function gallery() {
     return '<div class="gallery"><div class="gallery__main" id="gal-main">' + mainHTML(0) + '</div>' +
       '<p class="gallery__legende" id="gal-leg">' + legend(0) + '</p>' +
-      '<div class="gallery__thumbs">' + views.map(function (v, i) {
-        return '<button type="button" data-v="' + i + '" aria-current="' + (i === 0) + '" aria-label="' + (v.detail ? 'Vue de détail' : 'Photo ' + (i + 1)) + '"' + (v.detail ? ' class="is-detail" style="--focus:' + (FOCUS[v.g] || '50% 50%') + '"' : '') + '>' + O.picture(v.g, { w: 480, sizes: '80px', alt: '' }) + (v.detail ? '<span>Détail</span>' : '') + '</button>';
+      '<div class="gallery__thumbs"' + (views.length < 2 ? ' hidden' : '') + '>' + views.map(function (v, i) {
+        return '<button type="button" data-v="' + i + '" aria-current="' + (i === 0) + '" aria-label="' + v.label + '"' + (v.detail ? ' class="is-detail" style="--focus:' + (FOCUS[v.g] || '50% 50%') + '"' : '') + '>' + O.picture(v.g, { w: 480, sizes: '80px', alt: '' }) + (v.detail ? '<span>Détail</span>' : '') + '</button>';
       }).join('') + '</div></div>';
   }
 
@@ -119,7 +119,7 @@
     (artisan ? '<aside class="artisan-card"><p class="eyebrow">L’atelier</p><h2>' + O.esc(artisan.name) + '</h2><p>' + O.esc(artisan.role) + ' · ' + O.esc(artisan.place) + '</p><p>' + O.esc(artisan.text) + '</p></aside>' : '') +
     '<div class="acc"><details><summary>Matière et composition</summary><div class="acc-body"><p>' + O.esc(p.desc) + '</p><p>' + O.esc(p.composition) + '</p></div></details>' +
     '<details><summary>Livraison et retours</summary><div class="acc-body"><p>Livraison 6,90' + O.DATA.NB + '€, offerte dès 120' + O.DATA.NB + '€. Retours sous 30&nbsp;jours, pièce intacte, dans son emballage d’origine.</p></div></details>' +
-    (p.set && p.set.length ? '<details open><summary>Assortir le service</summary>' + setHTML() + '</details>' : '') +
+    (p.set && p.set.length ? '<details><summary>Assortir le service</summary>' + setHTML() + '</details>' : '') +
     '</div></div></div>';
 
   var sticky = d.getElementById('sticky-atc');

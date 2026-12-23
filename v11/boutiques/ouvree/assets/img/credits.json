@@ -1,0 +1,18 @@
+[
+ {
+  "fichier": "tournage",
+  "titre": "Black and white pottery (Unsplash)",
+  "source": "Unsplash, via Wikimedia Commons",
+  "auteur": "Quino Al",
+  "licence": "CC0 (licence Unsplash d’origine)",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_and_white_pottery_(Unsplash).jpg",
+  "recadrage": "4:5, centré sur les mains"
+ },
+ {
+  "fichier": "dessins/*.svg",
+  "titre": "Pièces dessinées à l’échelle (élévation, demi-coupe, cotes) et compositions par pièce de la maison",
+  "source": "Dessins en code pour ce concept",
+  "auteur": "TETU Industries",
+  "licence": "Propriété de TETU Industries"
+ }
+]

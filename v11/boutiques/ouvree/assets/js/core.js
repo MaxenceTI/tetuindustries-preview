@@ -355,9 +355,19 @@
     input.addEventListener('input', run);
   }
 
+  /* Pied : colonnes ouvertes sur ordinateur, repliées sur téléphone (nuit du 23/12) */
+  function initPied() {
+    var cols = $$('.tp__col');
+    if (!cols.length) return;
+    var large = w.matchMedia('(min-width: 768px)');
+    var regler = function () { cols.forEach(function (x) { x.open = large.matches; }); };
+    regler();
+    if (large.addEventListener) large.addEventListener('change', regler);
+    cols.forEach(function (x) { var s = x.querySelector('summary'); if (s) s.addEventListener('click', function (e) { if (large.matches) e.preventDefault(); }); });
+  }
   function boot() {
     $$('#cart-drawer [data-cart-body]').forEach(function (el) { var x = d.createElement('div'); x.setAttribute('data-cart-extra', ''); el.parentNode.appendChild(x); });
-    bump(); renderCart(); initMega(); initMotion(); initVideo(); initForms(); initSearch();
+    bump(); renderCart(); initMega(); initMotion(); initVideo(); initForms(); initSearch(); initPied();
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 

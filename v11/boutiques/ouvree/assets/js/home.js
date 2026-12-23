@@ -1,29 +1,7 @@
-/* Ouvrée, accueil : set builder */
-(function (w, d) {
-  'use strict';
-  var O = w.Ouvree;
-  var root = d.getElementById('set-root');
-  if (!root) return;
-  var picks = O.DATA.PRODUCTS.filter(function (p) {
-    return ['assiette-lisiere', 'bols-ligne-claire', 'tasse-bolee', 'serviettes-jour'].indexOf(p.handle) >= 0;
-  });
-  root.innerHTML = picks.map(function (p) {
-    return '<li><label><input type="checkbox" data-set="' + p.handle + '">' +
-      O.picture(p.img, { w: 480, sizes: '(min-width:900px) 20vw, 45vw', alt: p.name }) +
-      '<span>' + O.esc(p.name) + ' · ' + O.money(p.price) + '</span></label></li>';
-  }).join('');
-  var btn = d.getElementById('set-add');
-  var live = d.getElementById('set-live');
-  if (btn) btn.addEventListener('click', function () {
-    var boxes = root.querySelectorAll('input[data-set]:checked');
-    if (!boxes.length) { if (live) live.textContent = 'Choisissez au moins une pièce.'; return; }
-    Array.prototype.forEach.call(boxes, function (b, i) { O.addToCart(b.getAttribute('data-set'), {}, 1, i ? null : b.parentNode); });
-    if (live) live.textContent = boxes.length + ' pièce' + (boxes.length > 1 ? 's' : '') + ' ajoutée' + (boxes.length > 1 ? 's' : '') + ' au panier.';
-  });
-})(window, document);
-
-/* ====== Nuit du 22/12 : ouverture, la table dressée à l'échelle ======
-   transform et opacity seulement ; l'état final de chaque animation est l'état de base. */
+/* Ouvrée, accueil.
+   Nuit du 23/12 : le composeur de service et la table à l'échelle ne font plus qu'un.
+   On choisit le nombre de couverts et les pièces ; elles se posent sur la nappe à leurs vraies cotes (données du catalogue).
+   Animations : transform et opacity seulement ; l'état final de chaque animation est l'état de base. */
 (function (w, d) {
   'use strict';
   var O = w.Ouvree;
@@ -56,154 +34,158 @@
     }
   }
 
-  /* ---------- La table, à l'échelle ----------
-     Les pièces se posent sur la nappe à leurs vraies cotes (données du catalogue).
-     Grand écran : la section se fixe et le défilement pose les pièces une à une.
-     Ailleurs : elles se posent seules quand le plan arrive à l'écran. */
-  var section = $('[data-plan]'), svg = section && $('[data-plan-svg]', section);
-  if (section && svg) {
+  /* ---------- Votre table, à l'échelle ---------- */
+  var fig = $('[data-plan]'), svg = fig && $('[data-plan-svg]', fig), racine = d.getElementById('set-root');
+  if (fig && svg && racine) {
     var P = function (h) { return O.byHandle(h); };
     var num = function (n) { return String(n).replace('.', ','); };
     var cm = function (n) { return num(n) + NB + 'cm'; };
+    var f = function (n) { return (Math.round(n * 10) / 10).toString(); };
     var nappe = P('nappe-toile-brute');
     var NW = nappe ? nappe.dims.h : 250, NH = nappe ? nappe.dims.w : 170; /* posée en long */
-    /* emplacements sur la nappe, en centimètres ; tailles lues dans les données */
-    var POSE = [
-      { h: 'nappe-toile-brute' },
-      { h: 'serviettes-jour', x: 40, y: 118, r: -4 },
-      { h: 'assiette-lisiere', x: 92, y: 124 },
-      { h: 'bols-ligne-claire', x: 124, y: 98 },
-      { h: 'tasse-bolee', x: 126, y: 142 },
-      { h: 'plat-courbe', x: 178, y: 96 },
-      { h: 'vase-galet', x: 206, y: 44 }
+    /* les pièces du service : par couvert (quantité = couverts), ou une seule pour la table */
+    var PIECES = [
+      { h: 'assiette-lisiere', par: 'couvert' },
+      { h: 'tasse-bolee', par: 'couvert' },
+      { h: 'serviettes-jour', par: 'lot4' },
+      { h: 'plat-courbe', par: 'table' },
+      { h: 'bols-ligne-claire', par: 'table' },
+      { h: 'vase-galet', par: 'table' },
+      { h: 'nappe-toile-brute', par: 'table' }
     ].filter(function (o) { return P(o.h); });
+    var DEFAUT = { 'assiette-lisiere': 1, 'serviettes-jour': 1, 'plat-courbe': 1, 'nappe-toile-brute': 1 };
     var COUL = {
-      'serviettes-jour': ['#6E4250', '#5A3441'], 'assiette-lisiere': ['#D8CDBE', '#B9AC9A'], 'bols-ligne-claire': ['#4F6B55', '#3B5442'],
-      'tasse-bolee': ['#E8E0D4', '#7A5B47'], 'plat-courbe': ['#3E3632', '#2B2522'], 'vase-galet': ['#F4F0E8', '#CFC6B8']
+      'serviettes-jour': ['#7A4B5A', '#5A3441'], 'assiette-lisiere': ['#DED4C6', '#B9AC9A'], 'bols-ligne-claire': ['#5F7B64', '#3B5442'],
+      'tasse-bolee': ['#EEE7DC', '#7A5B47'], 'plat-courbe': ['#4A403B', '#2B2522'], 'vase-galet': ['#F4F0E8', '#CFC6B8']
     };
-    var f = function (n) { return (Math.round(n * 10) / 10).toString(); };
+    var qte = function (o, n) { return o.par === 'couvert' ? n : o.par === 'lot4' ? Math.ceil(n / 4) : 1; };
+    var detail = function (o, n) {
+      var q = qte(o, n);
+      if (o.par === 'couvert') return q + NB + '×' + NB + O.money(P(o.h).price);
+      if (o.par === 'lot4') return q + NB + 'lot' + (q > 1 ? 's' : '') + ' de quatre';
+      return 'une pour la table';
+    };
+
+    racine.innerHTML = PIECES.map(function (o) {
+      var p = P(o.h);
+      return '<li><label><input type="checkbox" data-set="' + p.handle + '"' + (DEFAUT[p.handle] ? ' checked' : '') + '>' +
+        '<span class="set-vign"><img src="assets/img/dessins/' + p.img + '.svg" width="800" height="1000" alt="" loading="lazy" decoding="async"></span>' +
+        '<span class="set-nom">' + O.esc(p.name) + '</span><span class="set-qte" data-qte="' + p.handle + '"></span></label></li>';
+    }).join('');
+
+    var couverts = function () { var r = $('input[name="couverts"]:checked', fig.parentNode); return r ? +r.value : 4; };
+    var coches = function () { var o = {}; $$('input[data-set]:checked', racine).forEach(function (b) { o[b.getAttribute('data-set')] = 1; }); return o; };
+
+    /* emplacements des couverts : la moitié de chaque côté de la longueur */
+    var places = function (n) {
+      var cote = Math.ceil(n / 2), l = [];
+      for (var k = 0; k < cote; k++) l.push({ x: NW * (k + 0.5) / cote, y: 30, haut: true });
+      for (k = 0; k < n - cote; k++) l.push({ x: NW * (k + 0.5) / (n - cote), y: NH - 30, haut: false });
+      return l;
+    };
     var cote = function (x1, x2, y, txt) {
       return '<g class="plan__cote"><path d="M' + f(x1) + ' ' + f(y) + 'H' + f(x2) + 'M' + f(x1) + ' ' + f(y - 2.2) + 'v4.4M' + f(x2) + ' ' + f(y - 2.2) + 'v4.4"/>' +
         '<text x="' + f((x1 + x2) / 2) + '" y="' + f(y - 3.6) + '">' + txt + '</text></g>';
     };
-    var html = '<defs><pattern id="plan-carreau" width="10" height="10" patternUnits="userSpaceOnUse"><path class="plan__grille" d="M10 0H0V10"/></pattern></defs>';
-    POSE.forEach(function (o, i) {
-      var p = P(o.h), dm = p.dims, c = COUL[o.h] || ['#ccc', '#999'], g = '';
-      if (o.h === 'nappe-toile-brute') {
-        g = '<rect class="plan__nappe" x="0" y="0" width="' + NW + '" height="' + NH + '"/>' +
-          '<rect class="plan__carreaux" x="0" y="0" width="' + NW + '" height="' + NH + '" fill="url(#plan-carreau)"/>' +
-          '<rect class="plan__ourlet" x="3" y="3" width="' + (NW - 6) + '" height="' + (NH - 6) + '"/>' +
-          cote(0, NW, -9, cm(NW)) +
-          '<g class="plan__cote"><path d="M-9 0V' + NH + 'M-11.2 0h4.4M-11.2 ' + NH + 'h4.4"/><text transform="translate(-12.6 ' + (NH / 2) + ') rotate(-90)">' + cm(NH) + '</text></g>';
-      } else if (dm.kind === 'cloth') {
-        var s = dm.w;
-        g = '<g transform="translate(' + o.x + ' ' + o.y + ') rotate(' + (o.r || 0) + ')"><rect class="plan__piece" x="' + (-s / 2) + '" y="' + (-s / 2) + '" width="' + s + '" height="' + s + '" style="fill:' + c[0] + ';stroke:' + c[1] + '"/>' +
-          '<rect x="' + (-s / 2 + 2.5) + '" y="' + (-s / 2 + 2.5) + '" width="' + (s - 5) + '" height="' + (s - 5) + '" class="plan__couture"/></g>' +
-          cote(o.x - s / 2, o.x + s / 2, o.y - s / 2 - 5, num(dm.w) + NB + '×' + NB + cm(dm.h));
-      } else {
-        var r = dm.d / 2;
-        g = '<circle class="plan__piece" cx="' + o.x + '" cy="' + o.y + '" r="' + r + '" style="fill:' + c[0] + ';stroke:' + c[1] + '"/>';
-        if (o.h === 'bols-ligne-claire') g += '<circle class="plan__creux" cx="' + o.x + '" cy="' + o.y + '" r="' + f(r * 0.74) + '"/><circle class="plan__creux" cx="' + o.x + '" cy="' + o.y + '" r="' + f(r * 0.48) + '"/>';
-        else if (dm.kind === 'plate') g += '<circle class="plan__creux" cx="' + o.x + '" cy="' + o.y + '" r="' + f(r * 0.66) + '"/>';
-        else if (dm.kind === 'cup') g = '<path class="plan__anse" d="M' + f(o.x + r - 0.6) + ' ' + f(o.y - 2.4) + 'h3.6a2.4 2.4 0 0 1 0 4.8h-3.6" style="stroke:' + c[1] + '"/>' + g + '<circle class="plan__creux" cx="' + o.x + '" cy="' + o.y + '" r="' + f(r * 0.72) + '" style="fill:' + c[1] + '"/>';
-        else if (dm.kind === 'vase') g += '<circle class="plan__creux" cx="' + o.x + '" cy="' + o.y + '" r="' + f(r * 0.3) + '"/><path class="plan__tige" d="M' + o.x + ' ' + o.y + 'q8 -10 20 -12"/>';
-        g += cote(o.x - r, o.x + r, o.y - r - 4, 'Ø' + NB + cm(dm.d));
-      }
-      html += '<g class="plan__pose" style="--i:' + i + '">' + g + '</g>';
+    var rond = function (h, x, y, extra) {
+      var p = P(h), r = p.dims.d / 2, c = COUL[h] || ['#ccc', '#999'];
+      var g = '<circle class="plan__piece" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" style="fill:' + c[0] + ';stroke:' + c[1] + '"/>';
+      if (h === 'bols-ligne-claire') g += '<circle class="plan__creux" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r * 0.74) + '"/><circle class="plan__creux" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r * 0.48) + '"/>';
+      else if (p.dims.kind === 'plate') g += '<circle class="plan__creux" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r * 0.62) + '"/>';
+      else if (p.dims.kind === 'cup') g = '<path class="plan__anse" d="M' + f(x + r - 0.6) + ' ' + f(y - 2.4) + 'h3.6a2.4 2.4 0 0 1 0 4.8h-3.6" style="stroke:' + c[1] + '"/>' + g + '<circle class="plan__creux" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r * 0.72) + '" style="fill:' + c[1] + '"/>';
+      else if (p.dims.kind === 'vase') g += '<circle class="plan__creux" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r * 0.3) + '"/><path class="plan__tige" d="M' + f(x) + ' ' + f(y) + 'q8 -10 20 -12"/>';
+      return g + (extra || '');
+    };
+    var serviette = function (x, y, rot) {
+      var s = 22.5, c = COUL['serviettes-jour'];
+      return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + rot + ')"><rect class="plan__piece" x="' + f(-s / 2) + '" y="' + f(-s / 2) + '" width="' + s + '" height="' + s + '" style="fill:' + c[0] + ';stroke:' + c[1] + '"/>' +
+        '<rect class="plan__couture" x="' + f(-s / 2 + 2) + '" y="' + f(-s / 2 + 2) + '" width="' + f(s - 4) + '" height="' + f(s - 4) + '"/></g>';
+    };
+
+    var avant = {};
+    var dessiner = function (anime) {
+      var n = couverts(), on = coches(), html = '', k = 0, cle;
+      var poser = function (id, g) { var neuf = anime && !avant[id]; html += '<g class="plan__pose' + (neuf ? ' est-neuf' : '') + '" data-id="' + id + '" style="--i:' + (neuf ? k++ : 0) + '">' + g + '</g>'; vus[id] = 1; };
+      var vus = {};
+      html += '<defs><pattern id="plan-carreau" width="10" height="10" patternUnits="userSpaceOnUse"><path class="plan__grille" d="M10 0H0V10"/></pattern></defs>';
+      /* la table (bois clair) toujours là ; la nappe si elle est choisie */
+      html += '<rect class="plan__table" x="-4" y="-4" width="' + (NW + 8) + '" height="' + (NH + 8) + '" rx="2"/>';
+      if (on['nappe-toile-brute']) poser('nappe', '<rect class="plan__nappe" x="0" y="0" width="' + NW + '" height="' + NH + '"/><rect class="plan__carreaux" x="0" y="0" width="' + NW + '" height="' + NH + '" fill="url(#plan-carreau)"/><rect class="plan__ourlet" x="3" y="3" width="' + (NW - 6) + '" height="' + (NH - 6) + '"/>');
+      html += cote(0, NW, -8, cm(NW)) + '<g class="plan__cote"><path d="M-9 0V' + NH + 'M-11.2 0h4.4M-11.2 ' + NH + 'h4.4"/><text transform="translate(-12.4 ' + (NH / 2) + ') rotate(-90)">' + cm(NH) + '</text></g>';
+      /* couverts */
+      places(n).forEach(function (pl, i) {
+        var dy = pl.haut ? 1 : -1;
+        if (on['serviettes-jour']) poser('serv' + i, serviette(pl.x - 26, pl.y, pl.haut ? -4 : 4));
+        if (on['assiette-lisiere']) poser('ass' + i, rond('assiette-lisiere', pl.x, pl.y));
+        if (on['tasse-bolee']) poser('tas' + i, rond('tasse-bolee', pl.x + 19, pl.y + dy * 13));
+      });
+      /* milieu de table */
+      if (on['plat-courbe']) poser('plat', rond('plat-courbe', NW / 2, NH / 2, cote(NW / 2 - 16, NW / 2 + 16, NH / 2 - 19, 'Ø' + NB + cm(32))));
+      if (on['bols-ligne-claire']) poser('bols', rond('bols-ligne-claire', NW / 2 + (on['plat-courbe'] ? 32 : 0), NH / 2 + (on['plat-courbe'] ? 6 : 0)));
+      if (on['vase-galet']) poser('vase', rond('vase-galet', NW / 2 - (on['plat-courbe'] ? 30 : 0), NH / 2 - (on['plat-courbe'] ? 6 : 0)));
+      svg.innerHTML = html;
+      avant = vus;
+      ecrire(n, on);
+    };
+
+    var total = $('[data-plan-total]'), bouton = d.getElementById('set-add'), libelle = bouton ? bouton.textContent : '';
+    var somme = function (n, on) {
+      var t = 0, nb = 0;
+      PIECES.forEach(function (o) { if (on[o.h]) { t += P(o.h).price * qte(o, n); nb += qte(o, n); } });
+      return { t: t, nb: nb };
+    };
+    var ecrire = function (n, on) {
+      PIECES.forEach(function (o) { var s = $('[data-qte="' + o.h + '"]', racine); if (s) s.textContent = detail(o, n); });
+      var s = somme(n, on);
+      total.innerHTML = s.nb ? 'Pour ' + n + ' couverts' + NN + ': <strong>' + s.nb + ' pièce' + (s.nb > 1 ? 's' : '') + ', ' + O.money(s.t) + '</strong>' : 'Cochez au moins une pièce.';
+      if (bouton) bouton.textContent = s.nb ? libelle + ' · ' + O.money(s.t) : libelle;
+    };
+
+    fig.parentNode.addEventListener('change', function (e) {
+      if (!e.target.matches('input[data-set], input[name="couverts"]')) return;
+      dessiner(!calme.matches);
+      var li = e.target.closest && e.target.closest('li');
+      if (li && li.animate && !calme.matches) li.animate([{ transform: 'scale(.97)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22, 1, .36, 1)' });
     });
-    svg.innerHTML = html;
-    var poses = $$('.plan__pose', svg);
+    var live = d.getElementById('set-live');
+    if (bouton) bouton.addEventListener('click', function () {
+      var n = couverts(), on = coches(), premier = true, nb = 0;
+      PIECES.forEach(function (o) {
+        if (!on[o.h]) return;
+        var p = P(o.h), q = qte(o, n), opts = {};
+        if (p.variants) p.variants.forEach(function (v) { opts[v.k] = v.opts[0]; });
+        O.addToCart(o.h, opts, q, premier ? $('input[data-set="' + o.h + '"]', racine).parentNode : null);
+        premier = false; nb += q;
+      });
+      if (live) live.textContent = nb ? nb + ' pièce' + (nb > 1 ? 's' : '') + ' ajoutée' + (nb > 1 ? 's' : '') + ' au panier.' : 'Choisissez au moins une pièce.';
+    });
 
-    var liste = $('[data-plan-liste]', section), total = $('[data-plan-total]', section);
-    liste.innerHTML = POSE.map(function (o) {
-      var p = P(o.h), dm = p.dims;
-      var dims = dm.kind === 'cloth' ? num(dm.w) + NB + '×' + NB + cm(dm.h) : 'Ø' + NB + cm(dm.d);
-      return '<li><a href="produit.html?p=' + p.handle + '">' + O.esc(p.name) + '</a><span class="plan__dim">' + dims + '</span><span class="plan__prix">' + O.money(p.price) + '</span></li>';
-    }).join('');
-    var lis = $$('li', liste);
-    var somme = function (n) { var t = 0; for (var i = 0; i < n; i++) t += P(POSE[i].h).price; return t; };
-    var ecrireTotal = function (n) {
-      total.innerHTML = n ? 'Sur la table' + NN + ': <strong>' + n + ' pièce' + (n > 1 ? 's' : '') + ', ' + O.money(somme(n)) + '</strong>' : '&nbsp;';
-    };
-    section.hidden = false;
-
-    var deja = -1;
-    var poser = function (n) {
-      n = Math.max(0, Math.min(POSE.length, n));
-      if (n === deja) return;
-      var monte = n > deja;
-      deja = n;
-      poses.forEach(function (g, i) { g.classList.toggle('est-pose', i < n); });
-      lis.forEach(function (li, i) { li.classList.toggle('est-pose', i < n); li.classList.toggle('est-actif', i === n - 1); });
-      ecrireTotal(n);
-      if (monte && n && total.animate && !calme.matches) total.lastChild && total.lastChild.animate && total.lastChild.animate([{ transform: 'translateY(.4em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-    };
-
-    if (calme.matches || !('IntersectionObserver' in w)) {
-      section.classList.add('plan--fixe');
-      poser(POSE.length);
-    } else {
-      section.classList.add('plan--vivant');
-      poser(0);
-      var grand = w.matchMedia('(min-width: 1024px) and (min-height: 720px) and (hover: hover)');
-      var scene = false, prevu = 0, haut = 64, course = 1, entete = $('.site-header');
-      var mesures = function () { haut = entete ? entete.offsetHeight : 64; course = Math.max(1, section.offsetHeight - (w.innerHeight - haut)); };
-      var lire = function () {
-        prevu = 0;
-        var p = (haut - section.getBoundingClientRect().top) / course;
-        poser(Math.floor(p * (POSE.length + 0.6) + 0.35));
-      };
-      var auDefilement = function () { if (!prevu) prevu = requestAnimationFrame(lire); };
-      var auRedim = function () { mesures(); auDefilement(); };
-      var minuterie = 0, joue = false;
-      var jouer = function () {
-        if (joue || scene) return;
-        joue = true;
-        var k = 0;
-        (function suivant() { if (scene) return; poser(++k); if (k < POSE.length) minuterie = setTimeout(suivant, k === 1 ? 650 : 420); })();
-      };
-      var regler = function () {
-        var oui = grand.matches;
-        if (oui === scene) return;
-        scene = oui;
-        section.classList.toggle('est-scene', oui);
-        section.style.setProperty('--entete', (entete ? entete.offsetHeight : 64) + 'px');
-        if (oui) {
-          clearTimeout(minuterie);
-          mesures(); lire();
-          w.addEventListener('scroll', auDefilement, { passive: true });
-          w.addEventListener('resize', auRedim);
-        } else {
-          w.removeEventListener('scroll', auDefilement);
-          w.removeEventListener('resize', auRedim);
-          poser(joue ? POSE.length : 0);
-        }
-      };
-      regler();
-      if (grand.addEventListener) grand.addEventListener('change', regler);
+    /* première pose : les pièces arrivent une à une quand la table entre à l'écran */
+    if (calme.matches || !('IntersectionObserver' in w) || location.hash === '#table') dessiner(false);
+    else {
+      dessiner(false);
+      fig.classList.add('plan--attente');
       var vu = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting && !scene) { vu.disconnect(); jouer(); }
-      }, { threshold: 0.4 });
+        if (!en[0].isIntersecting) return;
+        vu.disconnect();
+        avant = {};
+        fig.classList.remove('plan--attente');
+        dessiner(true);
+      }, { threshold: 0.35 });
       vu.observe(svg);
-      /* arrivée par l'ancre #table sur petit écran : tout est déjà posé */
-      if (location.hash === '#table' && !scene) poser(POSE.length);
     }
   }
 
-  /* ---------- Composer votre table : le bouton dit ce qu'il va ajouter ---------- */
-  var racine = d.getElementById('set-root'), bouton = d.getElementById('set-add');
-  if (racine && bouton) {
-    var libelle = bouton.textContent;
-    var maj = function (e) {
-      var coches = $$('input[data-set]:checked', racine), t = 0;
-      coches.forEach(function (b) { var p = O.byHandle(b.getAttribute('data-set')); if (p) t += p.price; });
-      bouton.textContent = coches.length ? libelle + ' · ' + O.money(t) : libelle;
-      if (e && e.target && e.target.closest) {
-        var li = e.target.closest('li');
-        if (li && !calme.matches && li.animate) li.animate([{ transform: 'scale(.97)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-      }
-      if (!calme.matches && bouton.animate && coches.length) bouton.animate([{ transform: 'translateY(2px)' }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
-    };
-    racine.addEventListener('change', maj);
+  /* ---------- La courbe de cuisson se trace quand elle arrive à l'écran ---------- */
+  var cuisson = $('[data-cuisson]');
+  if (cuisson && !calme.matches && 'IntersectionObserver' in w) {
+    cuisson.classList.add('cuisson--attente');
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      cuisson.classList.remove('cuisson--attente');
+      cuisson.classList.add('cuisson--trace');
+    }, { threshold: 0.45 });
+    io.observe(cuisson);
   }
 })(window, document);

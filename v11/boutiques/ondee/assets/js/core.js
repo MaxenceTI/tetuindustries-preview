@@ -568,8 +568,15 @@
     var mobile = window.matchMedia('(max-width: 768px)').matches;
     if (mobile && views <= 2) return;
     var start = Date.now(), fired = false, scrolledEnough = false;
+    /* jamais au milieu d'une scène (la consigne, l'étiquette, le diagnostic) : on attend qu'elle soit passée */
+    function enScene() {
+      return $$('.est-scene, #etiquette, #diagnostic').some(function (s) {
+        var r = s.getBoundingClientRect();
+        return r.top < window.innerHeight * 0.85 && r.bottom > window.innerHeight * 0.15;
+      });
+    }
     function fire() {
-      if (fired || Overlay.top()) return;
+      if (fired || Overlay.top() || enScene()) return;
       fired = true; cleanup();
       openNewsletter();
     }
@@ -580,10 +587,10 @@
     }
     function exitIntent(e) { if (e.clientY <= 0 && !e.relatedTarget && Date.now() - start > 4000) fire(); }
     var timer = setInterval(check, 1000);
-    var hardTimer = setTimeout(function () { if (scrolledEnough) fire(); }, 20000);
+    var hardTimer = setInterval(function () { if (scrolledEnough && Date.now() - start >= 20000) fire(); }, 2000);
     window.addEventListener('scroll', check, { passive: true });
     if (!mobile) document.addEventListener('mouseout', exitIntent);
-    function cleanup() { clearInterval(timer); clearTimeout(hardTimer); window.removeEventListener('scroll', check); document.removeEventListener('mouseout', exitIntent); }
+    function cleanup() { clearInterval(timer); clearInterval(hardTimer); window.removeEventListener('scroll', check); document.removeEventListener('mouseout', exitIntent); }
   }
   function openNewsletter() {
     if (!nlEl) return;
@@ -593,6 +600,17 @@
         if (!s) store(KEY_NL, { at: Date.now(), status: 'dismissed' });
       }
     });
+  }
+
+  /* ---------- Pied : colonnes ouvertes sur ordinateur, repliées sur téléphone ---------- */
+  function initFootCols() {
+    var cols = $$('.dos__col');
+    if (!cols.length) return;
+    var large = window.matchMedia('(min-width: 768px)');
+    var regler = function () { cols.forEach(function (d) { d.open = large.matches; }); };
+    regler();
+    if (large.addEventListener) large.addEventListener('change', regler);
+    cols.forEach(function (d) { var s = $('summary', d); if (s) s.addEventListener('click', function (e) { if (large.matches) e.preventDefault(); }); });
   }
 
   /* ---------- Boot ---------- */
@@ -618,6 +636,7 @@
     initReveal();
     initNewsletterTrigger();
     initDemoForms();
+    initFootCols();
     var y = $('[data-year]'); if (y) y.textContent = new Date().getFullYear();
   }
 

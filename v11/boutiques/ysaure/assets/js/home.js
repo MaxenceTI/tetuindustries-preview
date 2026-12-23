@@ -331,3 +331,104 @@
     }
   }
 })();
+
+/* ====== La refonte (nuit du 23/12) ======
+   Le client indique ses vieux bijoux (poids, titre) ; on calcule l'or fin, l'or 18 k obtenu après fonte
+   et les pièces du catalogue qu'il permet de faire (poids des fiches produit), façon seule.
+   Sans script : le texte de repli invite au rendez-vous, le bon reste caché. */
+(function () {
+  'use strict';
+  var bon = document.querySelector('[data-refonte]');
+  if (!bon) return;
+  var D = window.YSAURE_DATA;
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NB = ' ', FINE = ' ';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var TYPES = ['Alliance', 'Bague', 'Chaîne', 'Boucles d’oreilles', 'Bracelet', 'Médaille', 'Autre bijou'];
+  var TITRES = [['750', '18' + NB + 'k'], ['585', '14' + NB + 'k'], ['375', '9' + NB + 'k'], ['916', '22' + NB + 'k'], ['?', 'Inconnu']];
+  var PERTE = 0.05, ECHELLE = 10;
+  /* poids : ceux des fiches produit ; façon : main-d'œuvre seule */
+  var PIECES = [
+    { h: 'collier-fil-d-or', g: 2.1, facon: 220, d: '45' + NB + 'cm' },
+    { h: 'creoles-lune', g: 3.8, facon: 280, d: '14' + NB + 'mm, la paire' },
+    { h: 'jonc-sillon', g: 4.2, facon: 290, d: 'taille 54' },
+    { h: 'bracelet-maille-fine', g: 6.4, facon: 380, d: '18' + NB + 'cm' },
+    { h: 'chevaliere-heritage', g: 8.5, facon: 540, d: 'taille 56' }
+  ].filter(function (p) { return !D || !D.get || D.get(p.h); });
+  var nom = function (h) { var p = D && D.get && D.get(h); return p ? p.name : h; };
+  var g = function (n) { return n.toFixed(1).replace('.', ',') + NB + 'g'; };
+  var eur = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, FINE) + NB + '€'; };
+
+  var lignes = $('[data-refonte-lignes]', bon), n = 0;
+  function ligne(type, poids, titre) {
+    var id = 'rf' + (++n), li = document.createElement('li');
+    li.className = 'bon__ligne';
+    li.innerHTML =
+      '<label class="bon__champ"><span class="label">Bijou</span><select id="' + id + 't" data-type>' + TYPES.map(function (t) { return '<option' + (t === type ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></label>' +
+      '<label class="bon__champ bon__champ--poids"><span class="label">Poids</span><span class="bon__unite"><input id="' + id + 'p" type="number" inputmode="decimal" min="0" max="500" step="0.1" value="' + poids + '" data-poids><span aria-hidden="true">g</span></span></label>' +
+      '<label class="bon__champ"><span class="label">Titre</span><select id="' + id + 'k" data-titre>' + TITRES.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === titre ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></label>' +
+      '<button type="button" class="bon__retirer" data-retirer aria-label="Retirer ce bijou"><span aria-hidden="true">×</span></button>';
+    lignes.appendChild(li);
+    return li;
+  }
+  ligne('Alliance', '3.2', '750');
+  ligne('Chaîne', '2.6', '750');
+
+  var barre = $('[data-refonte-barre]', bon), ddFin = $('[data-refonte-fin]', bon), dd18 = $('[data-refonte-18]', bon), note = $('[data-refonte-note]', bon), liste = $('[data-refonte-pieces]', bon);
+  liste.innerHTML = PIECES.map(function (p) {
+    return '<li class="bon__piece" data-h="' + p.h + '"><a href="produit.html?p=' + p.h + '"><span class="bon__nom">' + nom(p.h) + '</span><span class="bon__detail">' + g(p.g) + ' · ' + p.d + '</span></a>' +
+      '<span class="bon__etat" data-etat></span><span class="bon__facon">Façon ' + eur(p.facon) + '</span></li>';
+  }).join('');
+
+  function calcule() {
+    var fin = 0, inconnu = false, bas = false, vide = true;
+    Array.prototype.forEach.call(lignes.children, function (li) {
+      var w = parseFloat(String($('[data-poids]', li).value).replace(',', '.'));
+      var t = $('[data-titre]', li).value;
+      if (!(w > 0)) return;
+      vide = false;
+      if (t === '?') { inconnu = true; t = '375'; }
+      if (t === '375') bas = true;
+      fin += w * (+t) / 1000;
+    });
+    var or18 = fin / 0.75 * (1 - PERTE);
+    ddFin.textContent = g(fin);
+    dd18.textContent = g(or18);
+    barre.style.transform = 'scaleX(' + Math.min(1, or18 / ECHELLE).toFixed(3) + ')';
+    note.textContent = vide ? 'Indiquez le poids d’au moins un bijou, pesé sur une balance de cuisine.'
+      : inconnu ? 'Un titre inconnu est compté en 9' + NB + 'k, le plus bas&#8239;: l’atelier le mesure à la pierre de touche.'.replace('&#8239;', FINE)
+      : bas ? 'Un bijou en 9' + NB + 'k contient deux fois moins d’or fin qu’un 18' + NB + 'k du même poids.'
+      : 'Soudures retirées et 5' + NB + '% de perte à la fonte déjà comptés.';
+    Array.prototype.forEach.call(liste.children, function (li) {
+      var p = PIECES.filter(function (x) { return x.h === li.getAttribute('data-h'); })[0];
+      var ok = or18 >= p.g, etat = $('[data-etat]', li);
+      li.classList.toggle('est-possible', ok);
+      etat.textContent = ok ? 'Votre or suffit' + (or18 - p.g >= 0.1 ? ', il en reste ' + g(or18 - p.g) : '')
+        : 'Il manque ' + g(p.g - or18) + FINE + ': l’atelier complète avec son or recyclé';
+    });
+  }
+  bon.addEventListener('input', calcule);
+  bon.addEventListener('change', calcule);
+  bon.addEventListener('submit', function (e) { e.preventDefault(); });
+  bon.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-retirer]');
+    if (r) {
+      var li = r.closest('li'), suivant = li.nextElementSibling || li.previousElementSibling;
+      if (lignes.children.length > 1) li.remove(); else { $('[data-poids]', li).value = ''; }
+      calcule();
+      var cible = suivant && suivant.parentNode ? $('[data-retirer]', suivant) : $('[data-refonte-ajout]', bon);
+      if (cible) cible.focus();
+      return;
+    }
+    if (e.target.closest('[data-refonte-ajout]')) {
+      var neuf = ligne('Bague', '', '750');
+      if (!calme && neuf.animate) neuf.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+      $('[data-poids]', neuf).focus();
+      calcule();
+    }
+  });
+  bon.hidden = false;
+  var repli = document.querySelector('.refonte__repli');
+  if (repli) repli.hidden = true;
+  calcule();
+})();

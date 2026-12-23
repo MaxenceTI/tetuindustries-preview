@@ -633,3 +633,133 @@ main .nl-consent { color: #6B5A4E; }
   .hero--ouvre .eyebrow, .hero--ouvre h1 .mot, .hero--ouvre .hero__actions > *, .hero--ouvre .hero__numero, .hero--ouvre ~ .reassure-wrap li { animation: none !important; }
   .plan__liste li, .plan__pose { transition: none !important; }
 }
+
+/* =========================================================================
+   Nuit du 23/12 : pièces dessinées à l'échelle, composeur et table réunis,
+   courbe de cuisson, pied au tampon de l'atelier
+   ========================================================================= */
+.hero__boutons { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+
+.pieces__tete { display: flex; justify-content: space-between; align-items: end; gap: 16px 48px; flex-wrap: wrap; margin-bottom: 28px; }
+.pieces__tete .display { font-size: clamp(36px, 5vw, 64px); margin: 0; }
+.pieces__note { max-width: 46ch; margin: 0; color: var(--encre-2); font-size: 15px; }
+.pieces__note .lien-suite { margin-left: 4px; color: var(--encre); }
+.feature-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.feature-card__media img[src$=".svg"] { background: var(--ivoire); }
+
+/* Votre table, à l'échelle */
+.compo { background: var(--ivoire); border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+.compo__in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "tete fig" "regl fig"; gap: 8px clamp(24px, 5vw, 72px); padding: 0 var(--pad); max-width: var(--max); margin: 0 auto; align-items: start; }
+.compo__tete { grid-area: tete; }
+.compo__tete .display { font-size: clamp(36px, 5vw, 64px); }
+.compo__fig { grid-area: fig; margin: 0; position: sticky; top: calc(var(--header) + 24px); }
+.compo__reglages { grid-area: regl; }
+.compo__couverts { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0 0 18px; }
+.compo__couverts legend { float: left; margin-right: 12px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--encre-2); }
+.compo__couverts label { position: relative; }
+.compo__couverts input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.compo__couverts span { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--filet); border-radius: 50%; font-family: var(--serif); font-size: 22px; transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+.compo__couverts input:checked + span { background: var(--encre); border-color: var(--encre); color: var(--chaux); }
+.compo__couverts input:focus-visible + span { box-shadow: var(--focus); }
+.compo .set-list { grid-template-columns: 1fr; gap: 0; margin: 0 0 16px; border-top: 1px solid var(--filet); }
+.compo .set-list li { border-bottom: 1px solid var(--filet); }
+.compo .set-list label { grid-template-columns: 20px 48px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 8px 0; min-height: 60px; }
+.compo .set-list img { aspect-ratio: 4 / 5; width: 48px; object-fit: cover; outline: 0; }
+.compo .set-list label:has(input:checked) img { outline: 0; }
+.set-vign { display: block; width: 48px; border: 1px solid var(--filet); background: var(--ivoire); transition: border-color .3s var(--ease); }
+.set-list label:has(input:checked) .set-vign { border-color: var(--terre); }
+.set-nom { font-family: var(--serif); font-size: 21px; line-height: 1.1; }
+.set-qte { font-size: 14px; color: var(--encre-2); white-space: nowrap; text-align: right; }
+.set-list label:has(input:not(:checked)) .set-nom, .set-list label:has(input:not(:checked)) .set-qte { color: #8A7F76; }
+.compo__total { min-height: 1.6em; margin: 0 0 14px; font-size: 15px; color: var(--encre-2); }
+.compo__total strong { font-weight: 500; color: var(--encre); }
+#set-live { min-height: 1.4em; margin: 8px 0 0; font-size: 15px; }
+.plan__table { fill: #D9C6AA; stroke: #BFA886; stroke-width: .6; }
+.plan__pose { transform-box: fill-box; transform-origin: center; }
+.plan__pose.est-neuf { animation: plan-pose .6s var(--ease) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes plan-pose { from { opacity: 0; transform: translateY(-5px) scale(1.12); } to { opacity: 1; transform: none; } }
+.plan--attente .plan__pose { opacity: 0; }
+
+/* courbe de cuisson */
+.cuisson { margin: 0; padding: clamp(18px, 2.4vw, 28px); background: var(--ivoire); border: 1px solid var(--filet); }
+.cuisson svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cuisson__grille path { fill: none; stroke: var(--filet); stroke-width: 1; }
+.cuisson__axes path { fill: none; stroke: var(--encre-2); stroke-width: 1.2; }
+.cuisson__graduations text { font: 13px var(--sans); fill: var(--encre-2); text-anchor: end; }
+.cuisson__graduations .cuisson__x { text-anchor: middle; }
+.cuisson__graduations .cuisson__unite { text-anchor: start; }
+.cuisson__courbe { fill: none; stroke: var(--terre); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.cuisson__cache { fill: var(--ivoire); transform-box: fill-box; transform-origin: 100% 50%; transform: scaleX(0); }
+.cuisson__rep circle { fill: var(--ivoire); stroke: var(--terre); stroke-width: 2.4; }
+.cuisson__rep text { font: 14px var(--sans); fill: var(--encre); }
+.cuisson figcaption { margin-top: 12px; font-size: 14px; color: var(--encre-2); }
+.cuisson--attente .cuisson__cache { transform: scaleX(1); }
+.cuisson--attente .cuisson__rep { opacity: 0; }
+.cuisson--trace .cuisson__cache { transition: transform 2.2s cubic-bezier(.45, 0, .25, 1); }
+.cuisson--trace .cuisson__rep { animation: cuisson-rep .6s var(--ease) both; animation-delay: calc(.5s + var(--r) * .7s); }
+@keyframes cuisson-rep { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* pied : le tampon de l'atelier */
+.site-footer.tp { background: var(--chaux-2); color: var(--encre); padding: clamp(48px, 6vw, 80px) var(--pad) 28px; border-top: 1px solid var(--filet); }
+.tp__grille { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; max-width: var(--max); margin: 0 auto; }
+.tp__marque { display: flex; gap: 24px; align-items: flex-start; }
+.tp__marque .logo { color: var(--encre); font-size: 36px; }
+.tp__marque p { margin: 8px 0 0; max-width: 34ch; color: var(--encre-2); font-size: 15px; }
+.tp__marque .tp__info { font-size: 14px; }
+.tp__tampon { flex: none; width: 128px; height: 128px; transform: rotate(-8deg); color: var(--terre-d); }
+.tp__tampon circle { fill: none; stroke: currentColor; stroke-width: 2.2; }
+.tp__tampon circle + circle { stroke-width: 1.2; }
+.tp__tampon text { fill: currentColor; stroke: none; font-family: var(--sans); text-anchor: middle; }
+.tp__ronde { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; text-anchor: start !important; }
+.tp__no { font-family: var(--serif) !important; font-size: 34px; }
+.tp__fournee { font-size: 12px; letter-spacing: .08em; }
+.tp__col > summary { list-style: none; cursor: pointer; }
+.tp__col > summary::-webkit-details-marker { display: none; }
+.tp__col h2 { margin: 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--encre-2); font-weight: 500; }
+.tp__col ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.tp__col li { margin: 0 0 8px; }
+.tp__col a { display: inline-block; padding-block: 4px; margin-block: -4px; text-decoration: none; color: var(--encre); }
+.tp__col a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.site-footer.tp .footer__bottom { max-width: var(--max); margin: 40px auto 0; color: var(--encre-2); border-top-color: var(--filet); }
+.site-footer.tp a:focus-visible { box-shadow: var(--focus); outline: 0; }
+@media (min-width: 768px) {
+  .tp__col > summary { cursor: default; pointer-events: none; }
+  .tp__col::details-content { content-visibility: visible; }
+}
+@media (max-width: 1099px) {
+  .feature-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tp__grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tp__marque { grid-column: 1 / -1; }
+}
+@media (max-width: 899px) {
+  .compo__in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tete" "fig" "regl"; }
+  .compo__fig { position: static; margin: 8px 0 20px; }
+  .atelier .cuisson { order: 2; }
+}
+@media (max-width: 767px) {
+  .tp__grille { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .tp__marque { padding-bottom: 24px; }
+  .tp__tampon { width: 96px; height: 96px; }
+  .tp__col { border-top: 1px solid var(--filet); }
+  .tp__col > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
+  .tp__col > summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border-right: 1.5px solid var(--encre); border-bottom: 1.5px solid var(--encre); transform: translateY(-3px) rotate(45deg); transition: transform .35s var(--ease); }
+  .tp__col[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+  .tp__col ul { margin: 0; padding-bottom: 12px; }
+  .tp__col li { margin: 0; }
+  .tp__col a { padding-block: 10px; margin: 0; }
+  .site-footer.tp .footer__bottom { margin-top: 0; }
+}
+@media (max-width: 520px) {
+  .feature-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .feature-grid--4 .feature-card h3 { font-size: 22px; }
+  .feature-grid--4 .feature-card p { font-size: 13px; }
+  .compo .set-list label { grid-template-columns: 20px 40px minmax(0, 1fr); }
+  .compo .set-list img, .set-vign { width: 40px; }
+  .set-qte { grid-column: 3; text-align: left; margin-top: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan__pose.est-neuf, .cuisson--trace .cuisson__rep { animation: none !important; }
+  .cuisson--attente .cuisson__cache { transform: scaleX(0); }
+  .cuisson--attente .cuisson__rep { opacity: 1; }
+}
+.cuisson__fil { fill: none; stroke: var(--encre-2); stroke-width: 1; }

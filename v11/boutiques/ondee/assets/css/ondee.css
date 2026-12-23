@@ -1676,3 +1676,150 @@ body {
   .hero__mots .mot, .faits--pose .fact, .cycle__center.est-rendu { animation: none !important; }
   .chute { display: none; }
 }
+
+/* =========================================================================
+   Nuit du 23/12 : l'étiquette en clair, pied « dos de flacon »
+   ========================================================================= */
+/* pictogramme du pot ouvert (durée après ouverture) */
+.pao { display: inline-flex; align-items: center; }
+.pao__ico { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.pao__ico .pao__txt { fill: currentColor; stroke: none; font: 600 7.4px/1 var(--sans); text-anchor: middle; letter-spacing: .02em; }
+
+/* héros : un coin d'étiquette à la place des trois chiffres */
+.hero__etiq { display: grid; gap: 10px; max-width: 470px; padding: 16px 18px 14px; background: var(--rosee); border: 1px solid var(--line-strong); border-radius: 6px; text-decoration: none; color: var(--encre); transition: transform .6s var(--ease), border-color .4s var(--ease); }
+.hero__etiq:hover { transform: translateY(-2px); border-color: var(--mousse); }
+.hero__etiq-tete { display: flex; justify-content: space-between; gap: 12px; font: 400 1.0625rem/1.2 var(--serif); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.hero__etiq-inci { font-size: .8125rem; line-height: 1.5; color: var(--muted); }
+.hero__etiq-inci b { font-weight: 600; color: var(--encre); }
+.hero__etiq-pied { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; font-size: .8125rem; color: var(--muted); }
+.hero__etiq-go { margin-left: auto; color: var(--terra); font-weight: 500; }
+.hero__etiq-go span { display: inline-block; transition: transform .5s var(--ease); }
+.hero__etiq:hover .hero__etiq-go span { transform: translateX(3px); }
+.hero__etiq .pao { color: var(--encre); }
+
+/* section */
+.etiq__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.etiq__intro .lead { margin-top: 20px; color: var(--mousse); }
+.etiq__repli { margin-top: 14px; font-size: .9375rem; color: var(--muted); }
+.js .etiq__repli { display: none; }
+.etiq__choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; max-width: 460px; }
+.etiq__btn { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 14px 6px 6px; text-align: left; background: var(--rosee); border: 1px solid var(--line-strong); border-radius: 8px; font-size: .9375rem; color: var(--encre); transition: border-color .3s var(--ease), background-color .3s var(--ease); }
+.etiq__btn:hover { border-color: var(--mousse); }
+.etiq__btn[aria-pressed="true"] { background: var(--mousse); border-color: var(--mousse); color: var(--lait); }
+.etiq__btn:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
+.etiq__vign { width: 40px; height: 48px; flex: none; border-radius: 4px; overflow: hidden; background: var(--argile-l); }
+.etiq__vign img { width: 100%; height: 100%; object-fit: cover; }
+
+.etiq__scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 20px; }
+.etiq__papier { grid-column: 1 / -1; position: relative; padding: clamp(22px, 3vw, 34px); background: #FDFBF7; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--encre); }
+.etiq__papier::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--line); border-radius: 2px; pointer-events: none; }
+.etiq__tete { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line-strong); }
+.etiq__nom { font: 400 clamp(22px, 2vw, 28px)/1.1 var(--serif); }
+.etiq__vol { font-size: .9375rem; color: var(--muted); white-space: nowrap; }
+.etiq__titre { font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 8px; }
+.etiq__liste { display: flex; flex-wrap: wrap; gap: 2px 6px; font-size: .9375rem; line-height: 1.7; }
+.etiq__liste li { display: inline-flex; align-items: baseline; }
+.etiq__ing { padding: 0 2px; border-radius: 3px; color: inherit; text-decoration: underline dotted rgba(78, 91, 70, .5); text-underline-offset: .25em; transition: background-color .25s var(--ease), color .25s var(--ease); }
+.etiq__ing.est-cle { font-weight: 600; }
+.etiq__ing:hover { background: var(--sable-l); }
+.etiq__ing[aria-pressed="true"] { background: var(--mousse); color: var(--lait); text-decoration-color: transparent; }
+.etiq__ing:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+.etiq__liste.est-neuf li { animation: etiq-li .5s var(--ease) both; animation-delay: calc(var(--i) * 35ms); }
+@keyframes etiq-li { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.etiq__pied { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-strong); font-size: .8125rem; color: var(--muted); }
+.etiq__pied .pao { color: var(--encre); }
+
+.etiq__def { padding: 22px 24px; background: var(--sable-l); border-radius: 8px; min-height: 196px; }
+.etiq__def-rang { font-size: .8125rem; color: var(--muted); }
+.etiq__def-nom { font: 400 1.5rem/1.15 var(--serif); margin-top: 4px; color: var(--encre); }
+.etiq__def-inci { font-size: .8125rem; color: var(--muted); font-style: italic; margin: 2px 0 10px; }
+.etiq__def p:not([class]) { color: var(--encre); }
+.etiq__def-orig { margin-top: 10px; font-size: .875rem; color: var(--muted); }
+.etiq__def-orig span { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mousse); }
+.etiq__def-cle { display: inline-block; margin-top: 12px; padding: 3px 10px; border-radius: 99px; background: var(--rosee); font-size: .8125rem; color: var(--terra); }
+
+.etiq__pao-calc { padding: 22px 24px; background: var(--eau); border-radius: 8px; color: var(--eau-d); }
+.etiq__pao-calc label { display: block; font-size: .9375rem; font-weight: 500; margin-bottom: 8px; }
+.etiq__pao-calc input { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid rgba(47, 94, 99, .35); border-radius: 6px; background: #fff; color: var(--encre); }
+.etiq__pao-calc input:focus-visible { outline: 2px solid var(--eau-d); outline-offset: 2px; }
+.etiq__fin { margin-top: 12px; font-size: .9375rem; line-height: 1.55; }
+.etiq__fin strong { font-weight: 600; }
+
+@media (max-width: 899px) {
+  .etiq__grid { grid-template-columns: 1fr; }
+  .etiq__scene { grid-template-columns: 1fr; }
+  .etiq__def { min-height: 0; }
+}
+@media (max-width: 400px) {
+  .etiq__choix { grid-template-columns: 1fr; }
+  .hero__etiq-go { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .etiq__liste.est-neuf li { animation: none; }
+}
+
+/* pied « dos de flacon » : papier clair, filets d'étiquette, colonnes repliées sur téléphone */
+.site-footer.dos { background: var(--rosee); color: var(--encre); margin-top: 0; padding: clamp(40px, 5vw, 72px) 0 28px; border-top: 1px solid var(--line-strong); }
+.dos__etiquette { position: relative; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 32px; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line-strong); border-radius: 4px; background: #FDFBF7; }
+.dos__etiquette::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--line); border-radius: 2px; pointer-events: none; }
+.dos__marque { position: relative; }
+.dos__marque .logo { color: var(--mousse); }
+.dos__marque > p { margin-top: 12px; font-size: .9375rem; color: var(--muted); max-width: 34ch; }
+.dos__pictos { display: grid; gap: 10px; margin-top: 20px; font-size: .875rem; color: var(--mousse); }
+.dos__pictos li { display: flex; align-items: center; gap: 10px; }
+.dos__pictos .ico { width: 26px; height: 26px; stroke-width: 1.3; }
+.dos__pictos .pao__ico { width: 28px; height: 28px; }
+.dos__pictos .pao, .dos__pictos .ico, .dos__lot { flex: none; width: 30px; display: inline-grid; place-items: center; }
+.dos__lot { height: 18px; border: 1.2px solid currentColor; border-radius: 3px; font-size: .625rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.dos__col { position: relative; }
+.dos__col > summary { list-style: none; cursor: pointer; }
+.dos__col > summary::-webkit-details-marker { display: none; }
+.dos__h { font: 600 .8125rem/1.3 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--mousse); }
+.dos__col ul { margin-top: 12px; }
+.dos__col li a { display: inline-block; padding: 6px 0; font-size: .9375rem; text-decoration: none; color: var(--encre); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .6s var(--ease); }
+.dos__col li a:hover { background-size: 100% 1px; }
+.dos__adr { margin-top: 12px; font-size: .9375rem; color: var(--muted); display: grid; gap: 10px; }
+.dos__adr p:first-child { color: var(--encre); }
+.dos__bas { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; padding-top: 22px; font-size: .8125rem; color: var(--muted); }
+.dos__bas a { color: var(--encre); }
+.dos__bas .foot-legal { display: flex; gap: 20px; flex-wrap: wrap; }
+.site-footer.dos :focus-visible { outline-color: var(--terra); }
+@media (min-width: 768px) {
+  .dos__col > summary { cursor: default; pointer-events: none; }
+  .dos__col::details-content { content-visibility: visible; }
+}
+@media (max-width: 1099px) and (min-width: 768px) {
+  .dos__etiquette { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dos__marque { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .dos__etiquette { grid-template-columns: 1fr; gap: 0; padding: 22px 20px 8px; }
+  .dos__marque { padding-bottom: 18px; }
+  .dos__col { border-top: 1px solid var(--line); }
+  .dos__col > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
+  .dos__col > summary::after { content: ""; width: 10px; height: 10px; margin-right: 4px; border-right: 1.5px solid var(--mousse); border-bottom: 1.5px solid var(--mousse); transform: translateY(-3px) rotate(45deg); transition: transform .4s var(--ease); }
+  .dos__col[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+  .dos__col ul, .dos__adr { margin-top: 0; padding-bottom: 14px; }
+  .dos__col li a { padding: 9px 0; }
+  .dos__bas { flex-direction: column; }
+}
+@media (max-width: 700px) { .hero__etiq { order: 5; margin-top: 28px; } }
+.etiq__ing { padding: 0; margin: 0; }
+.etiq__ing[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--mousse); border-radius: 2px; }
+
+/* ===== Nuit du 23/12 : fluidité à CPU x4 sur grand écran =====
+   La goutte du hero animait son tracé (d: path) en continu : repeinte à chaque image sur 600 px.
+   Les révélations et panneaux passaient par filter: blur, et l'en-tête collant floutait l'arrière-plan à chaque défilement.
+   Tout passe en transform et opacity, l'en-tête devient presque opaque. */
+.blob-path { animation-name: breathe-sm; }
+.io [data-reveal] { filter: none; transition: opacity .9s var(--ease) var(--d, 0ms), transform .9s var(--ease) var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.io .geste__quote .w { filter: none; transition: opacity 1s var(--ease); transition-delay: var(--wd); }
+.mega__in, .modal, .toast, .quick, .hotspot__bubble, .quiz__stage.is-out { filter: none; }
+.site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(243, 238, 230, .97); }
+/* Les animations sans fin d'éléments internes à un SVG repeignent tout le dessin à chaque image :
+   la goutte du hero respire désormais d'un bloc (le SVG entier, composité), l'anneau pointillé de la consigne ne tourne plus. */
+.hero .blob-path { animation: none; }
+.hero__blob { animation: breathe-sm 12s var(--ease) infinite alternate; transform-origin: 50% 50%; will-change: transform; }
+.cycle__ring { animation: none; }
+@media (prefers-reduced-motion: reduce) { .hero__blob { animation: none; } }

@@ -9,7 +9,7 @@
   var state = { room: params.get('piece') || params.get('room') || 'all', matter: params.get('matiere') || 'all', sort: params.get('tri') || 'featured' };
 
   function card(p) {
-    var hover = p.gallery && p.gallery[1] ? p.gallery[1] : null;
+    var hover = null; /* les dessins se suffisent : pas de seconde image au survol */
     var badge = p.unique ? '<span class="badge">Pièce unique</span>' : '';
     return '<article class="card"><a href="produit.html?p=' + p.handle + '">' +
       '<div class="card__media">' + badge +

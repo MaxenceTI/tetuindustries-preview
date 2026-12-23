@@ -577,7 +577,18 @@
     });
   }
 
+  /* Pied : colonnes ouvertes sur ordinateur, repliées sur téléphone (nuit du 23/12) */
+  function initPied() {
+    var cols = $$('.ecrin__col');
+    if (!cols.length) return;
+    var large = window.matchMedia('(min-width: 768px)');
+    var regle = function () { cols.forEach(function (c) { c.open = large.matches; }); };
+    regle();
+    if (large.addEventListener) large.addEventListener('change', regle);
+    cols.forEach(function (c) { var s = c.querySelector('summary'); if (s) s.addEventListener('click', function (e) { if (large.matches) e.preventDefault(); }); });
+  }
   function boot() {
+    initPied();
     renderCart(); bumpCount();
     $$('.cart-count').forEach(function (c) { c.classList.remove('is-bump'); });
     observeReveals(doc); initCursor(); initQuick(doc); initDemoForms();
