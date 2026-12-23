@@ -1,0 +1,39 @@
+/* =========================================================
+   TETU Industries : les mots de Shopify expliqués au survol (essai du 23/12/2026)
+   Va avec js/mots-shopify.js. Réutilisable : le mot repéré garde la police et la couleur du texte,
+   seul un pointillé le signale. La bulle est en position fixe, déplacée en transform.
+   ========================================================= */
+.mot{
+  display:inline;margin:0;padding:0;border:0;border-radius:2px;background:none;
+  font:inherit;color:inherit;letter-spacing:inherit;text-align:inherit;text-transform:inherit;
+  cursor:help;
+  text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);
+  text-decoration-thickness:1.5px;text-underline-offset:.22em;
+  -webkit-tap-highlight-color:transparent
+}
+@supports not (text-decoration-color:color-mix(in srgb,red 50%,transparent)){.mot{text-decoration-color:currentColor}}
+.mot:hover,.mot.is-ouvert{text-decoration-style:solid;text-decoration-color:var(--verm,#B8402B)}
+.mot:focus-visible{outline:2px solid var(--ink,#17140F);outline-offset:2px}
+@media (hover:none){.mot{cursor:pointer}}
+
+.mot-bulle{
+  position:fixed;left:0;top:0;z-index:120;
+  width:max-content;max-width:min(300px,calc(100vw - 16px));
+  padding:12px 14px 13px;border-radius:12px;
+  background:#fff;color:var(--ink,#17140F);
+  box-shadow:0 0 0 1px rgba(74,52,28,.16),0 18px 40px -18px rgba(42,33,24,.5);
+  font-family:var(--f-body);font-size:15px;line-height:1.45;text-align:left;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .16s var(--ease-out,ease),visibility 0s .16s
+}
+.mot-bulle.is-on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s var(--ease-out,ease),visibility 0s}
+.mot-bulle-t{display:block;margin-bottom:3px;font-family:var(--f-display);font-weight:560;font-size:13.5px;letter-spacing:-.01em;color:var(--verm-ink,#A93A26)}
+.mot-bulle-d{display:block;color:var(--ink-2,#4A443C)}
+/* petite pointe vers le mot (au-dessus ou au-dessous) */
+.mot-bulle::after{content:"";position:absolute;left:var(--fl,50%);bottom:-6px;width:12px;height:12px;margin-left:-6px;background:#fff;box-shadow:1px 1px 0 rgba(74,52,28,.16);transform:rotate(45deg)}
+.mot-bulle.is-dessous::after{bottom:auto;top:-6px;box-shadow:-1px -1px 0 rgba(74,52,28,.16)}
+@media (prefers-reduced-motion:no-preference){
+  .mot-bulle>*{transition:transform .35s var(--ease-out,ease)}
+  .mot-bulle:not(.is-on)>*{transform:translate3d(0,3px,0)}
+}
+.mot-defs{display:none}

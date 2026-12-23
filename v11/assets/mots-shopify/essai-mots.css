@@ -1,0 +1,36 @@
+/* =========================================================
+   TETU Industries : page d'essai des mots de Shopify (23/12/2026)
+   Mise en page de l'extrait de l'offre et du lexique. Le système lui-même est dans mots-shopify.css.
+   ========================================================= */
+.mx{position:relative;z-index:2;padding:var(--sp-5) 0;background:var(--papier,#fff);color:var(--ink,#17140F)}
+.mx-tete{max-width:56rem;margin-bottom:clamp(28px,4vw,48px)}
+.mx-tete .h2 em{display:block;font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--verm-ink,#A93A26)}
+.mx-lede{margin:18px 0 0;max-width:48ch;font-size:var(--fs-4);line-height:1.5;color:var(--ink-2,#4A443C)}
+.mx-aide{display:none;margin:14px 0 0;font-size:15px;font-weight:600;color:var(--ink,#17140F)}
+.mots-pret .mx-aide{display:block}
+.mx-doigt{display:none}
+@media (hover:none){.mx-souris{display:none}.mx-doigt{display:inline}}
+
+.mx-extrait{display:grid;gap:16px;padding:clamp(18px,2.4vw,32px);border-radius:var(--r-l,20px);background:var(--sable,#F3EDE3)}
+.mx-source{margin:0;font-size:14px;font-weight:600;color:var(--ink-3,#6B645A)}
+.mx-cartes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mx-carte{padding:clamp(18px,2vw,26px);border-radius:var(--r-m,12px);background:var(--papier,#fff);box-shadow:0 0 0 1px var(--sable-trait,rgba(74,52,28,.14))}
+.mx-carte h3{margin:2px 0 0;font-family:var(--f-display);font-weight:560;font-size:clamp(20px,1rem + .8vw,26px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.mx-carte p,.mx-carte li{font-size:16px;line-height:1.55;color:var(--ink-2,#4A443C)}
+.mx-carte p{margin:10px 0 0}
+.mx-carte ul{margin:6px 0 0;padding:0;list-style:none}
+.mx-carte li{position:relative;padding:5px 0 5px 18px}
+.mx-carte li::before{content:"";position:absolute;left:2px;top:.95em;width:6px;height:6px;border-radius:50%;background:var(--verm,#B8402B)}
+.mx-carte .mx-sur{margin:0;font-size:14px;font-weight:600;color:var(--verm-ink,#A93A26)}
+.mx-prix{margin:6px 0 0!important;font-family:var(--f-display);font-weight:560;font-size:22px!important;color:var(--ink,#17140F)!important}
+.mx-etq{margin:18px 0 0!important;font-size:13px!important;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink,#17140F)!important}
+.mx-note{margin:4px 2px 0;font-size:15px;line-height:1.55;color:var(--ink-2,#4A443C)}
+
+.mx-lex{margin-top:clamp(40px,5vw,72px)}
+.mx-lex-t{margin:0 0 18px;font-family:var(--f-display);font-weight:560;font-size:clamp(20px,1rem + .8vw,26px);letter-spacing:-.02em}
+.mx-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin:0}
+.mx-dl div{padding:14px 0;border-top:1px solid var(--line,rgba(74,52,28,.15))}
+.mx-dl dt{font-weight:700;font-size:16px}
+.mx-dl dd{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--ink-2,#4A443C)}
+@media (max-width:899px){.mx-cartes{grid-template-columns:1fr}.mx-dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.mx-dl{grid-template-columns:1fr}}
