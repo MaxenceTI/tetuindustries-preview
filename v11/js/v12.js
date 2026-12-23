@@ -379,7 +379,12 @@
     (function () {
       var vids = $$('video[data-poster]');
       if (!vids.length) return;
-      function pose(v) { v.poster = v.getAttribute('data-poster'); v.removeAttribute('data-poster'); }
+      /* 23/12 (A4) : l affiche à la taille affichée (480, 960 ou 1440 px de large), plus toujours la grande */
+      function pose(v) {
+        var p = v.getAttribute('data-poster'), px = (v.clientWidth || 0) * (w.devicePixelRatio || 1);
+        if (/\/films\/[a-z-]+\.webp$/.test(p) && px > 0) p = px <= 480 ? p.replace(/\.webp$/, '-480.webp') : px <= 960 ? p.replace(/\.webp$/, '-960.webp') : p;
+        v.poster = p; v.removeAttribute('data-poster');
+      }
       if (!hasIO) { vids.forEach(pose); return; }
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { pose(e.target); io.unobserve(e.target); } });
@@ -406,22 +411,51 @@
         });
         return;
       }
-      function lance(v) { var j = v.play(); if (j && j.catch) j.catch(function () { v.setAttribute('controls', ''); }); }
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          var v = e.target;
-          if (e.isIntersecting) { if (!v.__pause) lance(v); }
-          else if (!v.paused) v.pause();
-        });
-      }, { threshold: 0.35 });
+      /* 23/12 (A4) : la page restait lente parce que chaque film partait dès qu'il passait à l'écran :
+         descendre le portfolio téléchargeait les douze films (17 Mo) et en décodait plusieurs pendant le
+         défilement. Maintenant un seul film joue à la fois, et jamais pendant qu'on fait défiler :
+         - à la souris, il part quand le pointeur reste un quart de seconde sur la boutique, et s'arrête en la quittant ;
+         - au doigt, il part quand il est aux trois cinquièmes à l'écran depuis 0,7 s, et s'arrête en sortant.
+         Avant, l'affiche reste (même allure), avec un bouton lecture au survol sur ordinateur. */
+      var enCours = null;
+      function lance(v) {
+        if (enCours && enCours !== v && !enCours.paused) enCours.pause();
+        enCours = v;
+        if (v.preload !== 'auto') v.preload = 'auto';
+        var j = v.play(); if (j && j.catch) j.catch(function () { v.setAttribute('controls', ''); });
+      }
+      function arrete(v) { clearTimeout(v.__t); if (!v.paused) v.pause(); }
       films.forEach(function (v) {
-        io.observe(v);
-        var sec = v.closest('section'), ti = sec ? $('h2', sec) : null;
-        TI.pause(v.parentNode, 'le film' + (ti ? ' de ' + ti.textContent.trim() : ''), function (p) {
-          v.__pause = p;
-          if (p) v.pause(); else lance(v);
-        });
+        var fig = v.parentNode;
+        v.addEventListener('playing', function () { fig.classList.add('film-joue'); });
+        v.addEventListener('pause', function () { fig.classList.remove('film-joue'); });
       });
+      var souris = w.matchMedia && w.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (souris) {
+        films.forEach(function (v) {
+          var zone = v.closest('.demo-scene') || v.parentNode;
+          v.parentNode.classList.add('film-survol');
+          zone.addEventListener('pointerenter', function () { clearTimeout(v.__t); v.__t = setTimeout(function () { lance(v); }, 250); });
+          zone.addEventListener('pointerleave', function () { arrete(v); });
+        });
+      } else {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            var v = e.target;
+            clearTimeout(v.__t);
+            if (e.isIntersecting && e.intersectionRatio >= 0.6) v.__t = setTimeout(function () { if (!v.__pause) lance(v); }, 700);
+            else arrete(v);
+          });
+        }, { threshold: [0, 0.6] });
+        films.forEach(function (v) {
+          io.observe(v);
+          var sec = v.closest('section'), ti = sec ? $('h2', sec) : null;
+          TI.pause(v.parentNode, 'le film' + (ti ? ' de ' + ti.textContent.trim() : ''), function (p) {
+            v.__pause = p;
+            if (p) arrete(v); else lance(v);
+          });
+        });
+      }
     })();
 
     /* ---------- Options : trois exemples de page sur mesure ----------
@@ -794,7 +828,11 @@
       if (!barre) return;
       /* --read n est pose que sur les elements qui le lisent (main.css, critical.css) : pose sur
          l en-tete, il etait herite par ses 41 descendants, tous recalcules a chaque image du defilement */
-      var lisent = $$('.hd-cta-fond, .hd-cta-voile, [data-hd-ou] b', barre);
+      var lisent = $$('.hd-cta-fond, .hd-cta-voile', barre), teinte = $$('[data-hd-ou] b', barre), anneau = $$('.brand-rond', barre), luA = -1;
+      /* 23/12 (A4) : --read n est réécrit que quand le bouton gagne un pixel (pas = 1 / sa largeur),
+         et la couleur de la partie lue par vingtièmes. Réécrit à chaque image, il relançait les transitions
+         du bouton et de la couleur à chaque image du défilement. */
+      var pas = .01, luT = -1;
 
       /* le bouton qui se remplit pendant qu on lit, puis change de phrase */
       var cta = $('[data-hd-cta]'), ctaT = $('[data-hd-cta-t]'), ctaC = $('[data-hd-cta-c]'), ctaPlein = false;
@@ -892,16 +930,20 @@
         fin = Math.min(max, pied ? TI.haut(pied) - w.innerHeight * .8 : max);
         /* une partie masquee (parcours non choisi, bloc replie) n a pas de hauteur : on la saute */
         parts.forEach(function (p) { var r = p.el.getBoundingClientRect(); p.h = r.height; p.haut = r.top + (w.scrollY || 0); });
-        lu = -1;
+        var lw = cta ? cta.offsetWidth : 0;
+        pas = lw > 40 ? 1 / lw : .01;
+        lu = -1; luT = -1; luA = -1;
         upd();
       }
       var upd = raf(function () {
         var y = TI.y();
         var part = fin > 0 ? Math.min(1, y / fin) : 0;
-        if (Math.abs(part - lu) < .0005) return;
-        lu = part;
-        var v = part.toFixed(4);
-        lisent.forEach(function (el) { el.style.setProperty('--read', v); });
+        var q = part > .999 ? 1 : Math.round(part / pas) * pas, qt = Math.round(part * 20) / 20;
+        if (q !== lu) { lu = q; var v = q.toFixed(4); lisent.forEach(function (el) { el.style.setProperty('--read', v); }); }
+        if (qt !== luT) { luT = qt; teinte.forEach(function (el) { el.style.setProperty('--read', qt); }); }
+        /* l anneau du logo, par pas de 3 degrés */
+        var qa = Math.round(part * 120) / 120;
+        if (qa !== luA) { luA = qa; anneau.forEach(function (el) { el.style.setProperty('--read', qa); }); }
         ctaPhrase(part > .999);
         if (!ou || !parts.length) return;
         var seuil = y + 110, vue = null;
@@ -1068,81 +1110,7 @@
     libelleJouer();
   }
 
-  /* =====================================================================
-     Version 2 : le curseur avant / apres
-     ===================================================================== */
-  /* La poignée glisse seule une fois à l'arrivée (50, 30, 68 puis 50 %, 1,4 s) pour montrer qu'elle
-     bouge. Ensuite on tire l'image n'importe où : à la souris dès l'appui, au doigt dès que le geste
-     part de côté (un geste vertical reste un défilement de la page : touch-action pan-y), et un appui
-     bref sans bouger pose la poignée. Le curseur natif reste la commande du clavier et des lecteurs
-     d'écran ; il ne capte plus le pointeur (main.css). */
-  var cu = $('[data-cu]');
-  var rg = cu && cu.querySelector('[data-cu-range]');
-  if (cu && rg) {
-    var anim = 0, guet = null, tire = null;
-    var poser = function (v) {
-      v = Math.max(0, Math.min(100, v));
-      cu.style.setProperty('--x', v + '%');
-      cu.style.setProperty('--xn', v);
-    };
-    var arret = function () {
-      if (anim) { w.cancelAnimationFrame(anim); anim = 0; poser(+rg.value); }
-      if (guet) { guet.disconnect(); guet = null; }
-    };
-    var bouge = function () { arret(); poser(+rg.value); };
-    rg.addEventListener('input', bouge);
-    rg.addEventListener('change', bouge);
-    rg.addEventListener('keydown', arret);
-    poser(+rg.value);
-
-    var regler = function (e) {
-      var r = cu.getBoundingClientRect(), v = (e.clientX - r.left) / r.width * 100;
-      rg.value = Math.round(v);
-      poser(v);
-    };
-    cu.addEventListener('pointerdown', function (e) {
-      if (e.button) return;
-      arret();
-      tire = { id: e.pointerId, x: e.clientX, y: e.clientY, actif: e.pointerType === 'mouse' };
-      if (tire.actif) { e.preventDefault(); cu.setPointerCapture(e.pointerId); cu.classList.add('is-tire'); regler(e); }
-    });
-    cu.addEventListener('pointermove', function (e) {
-      if (!tire || e.pointerId !== tire.id) return;
-      if (!tire.actif) {
-        var dx = Math.abs(e.clientX - tire.x), dy = Math.abs(e.clientY - tire.y);
-        if (dx < 6 || dx <= dy) return;
-        tire.actif = true;
-        try { cu.setPointerCapture(e.pointerId); } catch (er) { }
-      }
-      regler(e);
-    });
-    var lacher = function (e) {
-      if (!tire || e.pointerId !== tire.id) return;
-      if (e.type === 'pointerup' && !tire.actif && Math.abs(e.clientX - tire.x) < 6 && Math.abs(e.clientY - tire.y) < 6) regler(e);
-      tire = null;
-      cu.classList.remove('is-tire');
-    };
-    cu.addEventListener('pointerup', lacher);
-    cu.addEventListener('pointercancel', lacher);
-
-    if (!reduce && hasIO) {
-      var glisse = function () {
-        var t0 = w.performance.now(), pts = [50, 30, 68, 50];
-        (function pas(t) {
-          var p = Math.min(1, (t - t0) / 1400), s = p * 3, i = Math.min(2, Math.floor(s)), f = s - i;
-          f = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
-          poser(pts[i] + (pts[i + 1] - pts[i]) * f);
-          anim = p < 1 ? w.requestAnimationFrame(pas) : 0;
-        })(t0);
-      };
-      guet = new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) return;
-        guet.disconnect(); guet = null;
-        glisse();
-      }, { threshold: 0.6 });
-      guet.observe(cu);
-    }
-  }
+  /* Le curseur avant / après a été retiré le 23/12 (A4), avec sa section. */
 
     })();
 

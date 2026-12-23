@@ -975,8 +975,8 @@ html.menu-open .hd .hd-in{background:transparent;border-color:transparent;box-sh
 .pf-desc b{font-weight:600;color:var(--ink)}
 
 /* ---------- Pied de page (23/12) ----------
-   Clair, d'un seul sable, sans filet en haut : la dernière section s'y fond. L'appel, l'identité et trois
-   colonnes de liens, puis « TETU INDUSTRIES » en filigrane sur toute la largeur, puis les deux lignes légales. */
+   Clair, d'un seul sable, sans filet en haut : la dernière section s'y fond. Le pied « gravé » (A4, 23/12)
+   reprend ces règles de base et pose sa mise en page dans le bloc A4, en fin de fichier. */
 .foot{position:relative;z-index:3;background:var(--sable);color:var(--ink);--f-dim:var(--ink-2);--f-line:rgba(74,52,28,.18);--f-acc:var(--verm-ink)}
 .foot a{color:inherit;text-decoration:none}
 .foot :focus-visible{outline-color:var(--verm)}
@@ -988,32 +988,12 @@ html.menu-open .hd .hd-in{background:transparent;border-color:transparent;box-sh
 .foot .btn-verm{background:var(--verm);border-color:var(--verm);color:#fff}
 .foot .btn-verm .btn-ico{background:#fff;color:var(--verm)}
 
-/* l'identité et les trois colonnes */
-.foot-grille{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding-block:clamp(36px,6svh,60px) clamp(20px,3svh,32px)}
+/* l'identité (le pied gravé la met en page : bloc A4 plus bas) */
 .foot-id{display:grid;gap:.7rem;align-content:start;min-width:0}
-.foot-nom{margin:0;line-height:0}
-.foot-nom img{display:block;width:auto;height:clamp(24px,1.1rem + .6vw,30px);max-width:100%}
-.foot-sous{margin:0;font-size:var(--fs-2);color:var(--ink-3)}
 .foot-contact{display:grid;gap:.1rem;margin:0;font-size:var(--fs-2)}
 .foot-contact span{font-size:var(--fs-1);color:var(--ink-3)}
 .foot a.mail{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere;transition:color .25s}
 .foot a.mail:focus-visible{color:var(--verm-ink)}@media (hover:hover) and (pointer:fine){.foot a.mail:hover{color:var(--verm-ink)}}
-.foot-col{min-width:0}
-.foot-h{margin:0 0 .5rem;font-size:var(--fs-1);font-weight:600;color:var(--ink-3)}
-.foot-col ul{display:grid;margin:0;padding:0;list-style:none}
-.foot-col a{position:relative;display:inline-flex;align-items:center;min-height:36px;font-size:var(--fs-2);line-height:1.3;transition:color .25s}
-.foot-col a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
-.foot-col a:focus-visible,.foot-col a[aria-current="page"]{color:var(--verm-ink)}
-.foot-col a:focus-visible::after,.foot-col a[aria-current="page"]::after{transform:scaleX(1)}
-@media (hover:hover) and (pointer:fine){.foot-col a:hover{color:var(--verm-ink)}.foot-col a:hover::after{transform:scaleX(1)}}
-
-/* le filigrane : le nom dessiné du logo, à la largeur de la page, à peine plus foncé que le sable */
-.foot-mot{width:min(100% - 2*var(--gut),var(--maxw));margin:clamp(8px,2vw,24px) auto clamp(12px,1.8vw,26px);line-height:0;overflow:hidden}
-.foot-mot img{display:block;width:100%;height:auto}
-@media (prefers-reduced-motion:no-preference){
-  .foot-mot img{transition:transform 1.3s var(--ease-out),opacity .9s var(--ease-out)}
-  html.js .foot-mot.is-wait img{transform:translateY(40%);opacity:0}
-}
 
 /* le colophon */
 .foot-bas{display:grid;gap:.35rem;padding-block:clamp(14px,2.5svh,22px) clamp(22px,3.5svh,34px);border-top:1px solid var(--f-line)}
@@ -1033,18 +1013,12 @@ html.menu-open .hd .hd-in{background:transparent;border-color:transparent;box-sh
 .foot-legal a{color:inherit;border-bottom:1px solid var(--f-line);overflow-wrap:anywhere}
 @media (max-width:900px){
   .foot-cta{grid-template-columns:1fr;align-items:start}
-  .foot-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
   .foot-id{grid-column:1/-1}
-  .foot-col:last-child{grid-column:1/-1}
-  .foot-col:last-child ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
 }
 @media (max-width:520px){
   .foot-cta-side .btn{width:100%}
   .foot-cta-side p{max-width:none}
-  .foot-col a{min-height:44px}
-  .foot-col a::after{bottom:11px}
 }
-@media (pointer:coarse){.foot-col a{min-height:44px}.foot-col a::after{bottom:11px}}
 
 /* ---------- Rendez-vous : choix du créneau ---------- */
 .cren{display:grid;gap:.7rem;margin:1.3rem 0 1rem}
@@ -1619,7 +1593,7 @@ html.menu-open .pfn,body:has(.vw.is-open) .pfn{opacity:0;visibility:hidden}
 /* La section est en ton sombre : le site bascule alors ses jetons de couleur
    sur tout le document. L'apercu de boutique et le devis sont du papier
    blanc dans tous les cas, donc ils repinnent leurs jetons pour eux. */
-.bq,.cq-devis,.cu{
+.bq,.cq-devis{
   --ink:#0A0A0B;--ink-2:#3B3B40;--ink-3:#606068;
   --paper:#FFFFFF;--paper-2:#F4F4F5;--paper-3:#E6E6E9;
   --line:rgba(10,10,11,.12);--edge:rgba(10,10,11,.16);
@@ -1744,49 +1718,6 @@ html.menu-open .pfn,body:has(.vw.is-open) .pfn{opacity:0;visibility:hidden}
   @media (hover:hover) and (pointer:fine){.cq-tu:hover,.cq-jouer:hover,.cq-devis-go:hover{transform:none}}
 }
 
-/* ======================================================================
-   Le curseur avant / apres : la mecanique la plus immediate du site. On
-   attrape la poignee ronde, et on voit l'ecart sans rien lire.
-   ====================================================================== */
-.cu-sec{background:#0B0B0D;color:#F6F6F7;position:relative;isolation:isolate;overflow:hidden;--cq-verm:#E0604A;--cq-gris:rgba(246,246,247,.60)}
-.cu-sec::before{content:"";position:absolute;inset:-30% -10% auto -10%;height:80%;z-index:-1;pointer-events:none;background:radial-gradient(56% 70% at 22% 0%,rgba(224,96,74,.18),transparent 68%)}
-.cu-sec .kicker{color:var(--cq-gris)}
-.cu-sec .h2 em{color:var(--cq-verm)}
-.cu-sec .sec-lead{color:var(--cq-gris)}
-.cu{position:relative;isolation:isolate;height:clamp(440px,48vw,572px);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 2px 6px rgba(0,0,0,.4),0 30px 70px -34px #000;cursor:ew-resize;touch-action:pan-y;color:var(--ink);margin-top:var(--sp-4)}
-.cu-plan{position:absolute;inset:0}
-.cu-net{clip-path:inset(0 0 0 var(--x,50%))}
-.cu-ph{position:absolute;inset:0;display:block;overflow:hidden}
-.cu-ph img{width:100%;height:100%}
-.cu-brut .cu-ph{background:#E4E0D9}
-.cu-brut .cu-ph img{object-fit:contain;object-position:50% 40%}
-.cu-net .cu-ph img{object-fit:cover}
-/* Chaque fiche écrit dans sa moitié : la brute à gauche, la livrée à droite. Au repos,
-   aucune ligne n est coupée par la poignée, et la fiche livrée se lit sans la tirer. */
-.cu-txt{--cu-pad:clamp(22px,3.2vw,46px);position:absolute;left:0;right:0;bottom:0;min-height:172px;padding:14px var(--cu-pad);display:flex;flex-direction:column;justify-content:center}
-.cu-brut .cu-txt{padding-right:calc(50% + var(--cu-pad));background:#fff;color:#1A1A1C;border-top:1px solid #E3E0DA}
-.cu-net .cu-txt{padding-left:calc(50% + var(--cu-pad));background:linear-gradient(to bottom,rgba(16,13,11,0),rgba(16,13,11,.62) 26%,rgba(16,13,11,.90));color:#fff}
-.cu-t{margin:0;font-size:clamp(17px,1.9vw,25px);line-height:1.15}
-.cu-brut .cu-t{font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#1A1A1C}
-.cu-net .cu-t{font-family:var(--f-serif);font-weight:400;color:#fff}
-.cu-p{margin:8px 0 0;font-size:15px;font-variant-numeric:tabular-nums}
-.cu-brut .cu-p{font-family:Arial,Helvetica,sans-serif;color:#1A1A1C}
-.cu-net .cu-p{color:#fff}
-.cu-x{margin:11px 0 0;font-size:13px;font-style:italic;color:#8E8779}
-.cu-d{margin:11px 0 0;max-width:46ch;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.88)}
-.cu-b{display:inline-block;align-self:flex-start;margin:14px 0 0;padding:10px 20px;border-radius:999px;background:#fff;color:#15100E;font-size:12.5px}
-.cu-et{position:absolute;top:16px;z-index:4;margin:0;padding:6px 13px;border-radius:999px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.cu-et-g{left:16px;background:rgba(28,26,24,.84);color:#fff}
-.cu-et-d{right:16px;background:var(--verm);color:#fff}
-.cu-poignee{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(0,0,0,.22);z-index:6;pointer-events:none}
-.cu-rond{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--cq-verm);color:#fff;box-shadow:0 6px 20px -6px rgba(0,0,0,.7),0 0 0 5px rgba(255,255,255,.22)}
-.cu:focus-within .cu-rond{box-shadow:0 0 0 4px #fff,0 6px 20px -6px rgba(0,0,0,.7)}
-.cu-r{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:7;-webkit-appearance:none;appearance:none;background:transparent}
-.cu-r::-webkit-slider-thumb{-webkit-appearance:none;width:60px;height:100%}
-.cu-r::-moz-range-thumb{width:60px;height:400px;border:0}
-.cu-note{margin:14px 0 0;font-size:var(--fs-1);line-height:1.6;color:var(--cq-gris);max-width:78ch}
-@media (max-width:899px){.cu{height:clamp(420px,68vw,510px)}.cu-txt{min-height:158px}}
-@media (max-width:620px){.cu-t{font-size:16px}.cu-d,.cu-x{font-size:12px}.cu-txt{--cu-pad:14px;min-height:146px}.cu-b{display:none}.cu-et{font-size:11px;letter-spacing:.04em;padding:5px 9px}.cu-et-g{left:10px}.cu-et-d{right:10px}.cu-rond{width:38px;height:38px}}
 
 /* la regle en tete de la liste des options */
 .aj-regle{margin:0 0 .9rem;padding:.9rem 1.1rem;border-left:2px solid var(--verm);background:var(--paper-2);border-radius:0 8px 8px 0;font-size:var(--fs-3);line-height:1.5}
@@ -1900,11 +1831,16 @@ html.menu-open .pfn,body:has(.vw.is-open) .pfn{opacity:0;visibility:hidden}
 .hd2 .hd-cta::before{background:var(--ink)}
 .hd2 .hd-cta:focus-visible{color:var(--paper)}@media (hover:hover) and (pointer:fine){.hd2 .hd-cta:hover{color:var(--paper)}}
 .hd-cta-fond{position:absolute;left:0;top:0;bottom:0;z-index:-2;width:100%;transform:scaleX(var(--read,0));transform-origin:left;background:var(--verm);transition:transform .14s linear;pointer-events:none}
-.hd-cta-voile{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding-inline:var(--px);background:var(--verm);color:var(--on-verm);white-space:nowrap;line-height:1.2;clip-path:inset(0 calc(100% - var(--read,0) * 100%) 0 0);transition:clip-path .14s linear,opacity .3s;pointer-events:none}
+/* 23/12 (A4) : le voile n est plus découpé en clip-path. Un clip-path animé se repeint à chaque image :
+   relancé à chaque écriture de --read, il coûtait plus de la moitié des images du défilement sur téléphone
+   (22,7 images/s au lieu de 46,7 sans lui, CPU x4). Le voile glisse depuis la gauche et son libellé glisse
+   en sens inverse du même pas : deux translations, composées hors du fil principal, même rendu lettre sur lettre. */
+.hd-cta-voile{position:absolute;inset:0;z-index:1;overflow:hidden;background:var(--verm);color:var(--on-verm);white-space:nowrap;line-height:1.2;transform:translateX(calc((var(--read,0) - 1) * 100%));transition:transform .14s linear,opacity .3s;will-change:transform;pointer-events:none}
+.hd-cta-voile>span{position:absolute;inset:0;display:flex;align-items:center;padding-inline:var(--px);transform:translateX(calc((1 - var(--read,0)) * 100%));transition:transform .14s linear;will-change:transform}
 .hd2 .hd-cta:focus-visible .hd-cta-voile{opacity:0}@media (hover:hover) and (pointer:fine){.hd2 .hd-cta:hover .hd-cta-voile{opacity:0}}
 .hd2 .hd-cta.est-plein{color:var(--on-verm);border-color:var(--verm);animation:hd-cta-bat .7s var(--ease-out)}
 .hd2 .hd-cta.est-plein .hd-cta-fond{transform:none}
-.hd2 .hd-cta.est-plein .hd-cta-voile{clip-path:none}
+.hd2 .hd-cta.est-plein .hd-cta-voile,.hd2 .hd-cta.est-plein .hd-cta-voile>span{transform:none}
 @keyframes hd-cta-bat{0%,100%{transform:none}42%{transform:scale(1.045)}}
 /* en bas de page, les faits se rangent : la phrase longue prend leur place */
 .hd2.est-fin .hd-tick,html.menu-open .hd2 .hd-tick{max-width:0;margin-left:calc(var(--gap) * -1);opacity:0}
@@ -1917,7 +1853,7 @@ html.menu-open .hd2 .brand-nom{max-width:12em;opacity:1}
 html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd-cta{visibility:hidden}
 
 @media (prefers-reduced-motion:reduce){
-  .hd2 .brand,.hd2 .brand-nom,.hd-tick,.hd-fait,.hd-fait.is-on,.hd-cta-fond,.hd-cta-voile{transition:none}
+  .hd2 .brand,.hd2 .brand-nom,.hd-tick,.hd-fait,.hd-fait.is-on,.hd-cta-fond,.hd-cta-voile,.hd-cta-voile>span{transition:none}
   .hd2 .hd-cta{transition:color .35s,border-color .35s}
   .hd2 .hd-cta.est-plein{animation:none}
 }
@@ -2014,13 +1950,6 @@ html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd
 @media (max-width:899px){.build.is-scrubbed .build-stage{width:100%}}
 @media (prefers-reduced-motion:reduce){.build-revoir{display:none}}
 
-/* I6. Avant / après : la poignée glisse seule une fois à l'arrivée, puis on tire l'image n'importe où
-   (js/v12.js). Le curseur natif reste pour le clavier et les lecteurs d'écran, mais ne capte plus le
-   pointeur. La poignée avance en transform (--xn, sans unité), plus en left. */
-.cu{container-type:inline-size}
-.cu-poignee{left:0;transform:translateX(calc(var(--xn,50) * 1cqw))}
-.cu-r{pointer-events:none}
-.cu.is-tire{cursor:grabbing}
 
 /* I7. Vignettes de projets, souris seulement : la pastille « Le détail » quitte son coin et suit la
    flèche (qui reste celle du système), avec un léger retard ; elle y retourne à la sortie. js/v12.js
@@ -2134,17 +2063,6 @@ html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd
 body{background:var(--papier);color:var(--ink)}
 ::selection{background:rgba(184,64,43,.18);color:inherit}
 
-/* ---------- 1. Plus de noir : avant / après (accueil) ---------- */
-:root .cu-sec{
-  background:var(--sable);color:var(--ink);
-  --cq-verm:var(--verm-ink);--cq-gris:var(--sable-gris);
-  border-block:0
-}
-:root .cu-sec::before{display:none}
-:root .cu-sec .h2{color:var(--ink)}
-:root .cu{box-shadow:0 0 0 1px var(--sable-trait),0 30px 60px -36px rgba(74,52,28,.45);border-radius:var(--r-m);overflow:hidden}
-:root .cu-et-g{background:rgba(255,255,255,.92);color:var(--ink)}
-:root .cu-rond{box-shadow:0 0 0 4px #fff,0 6px 20px -8px rgba(74,52,28,.55)}
 
 /* ---------- 1. Plus de noir : le composeur (offre) ---------- */
 :root .cq-sec{
@@ -2220,7 +2138,7 @@ body{background:var(--papier);color:var(--ink)}
    sans filet dur ni halo coloré au bord. La dernière section glisse dans le sable du pied de page. */
 
 /* les bandes sable : fondu en entrée et en sortie */
-:root #avant-apres,:root #composer,
+:root #composer,
 :root #le-test,:root #ma-boutique,:root #perche{
   background:linear-gradient(180deg,var(--papier) 0,var(--sable) var(--fondu),var(--sable) calc(100% - var(--fondu)),var(--papier) 100%);
   border-block:0
@@ -2231,7 +2149,7 @@ body{background:var(--papier);color:var(--ink)}
 :root #risque~.sec{background:var(--sable)}
 
 /* sur le sable, les cartes secondaires passent au papier (sinon elles disparaissent sur leur fond) */
-:root :is(#avant-apres,#composer,#le-test,#ma-boutique,#perche,#risque,#risque~.sec,main>section.proof:last-of-type,.foot){--paper-2:var(--papier)}
+:root :is(#composer,#le-test,#ma-boutique,#perche,#risque,#risque~.sec,main>section.proof:last-of-type,.foot){--paper-2:var(--papier)}
 :root main>section.proof:last-of-type .quote{background:var(--papier)}
 /* dans une carte papier posée sur le sable, l'encart reste sable */
 :root #risque .risq-c{background:var(--sable)}
@@ -2250,10 +2168,10 @@ body{background:var(--papier);color:var(--ink)}
 
 /* Étiquettes (anciens surtitres en mono capitales) : DM Sans, en minuscules, vermillon */
 :root .kicker{display:flex;align-items:center;gap:10px;margin:0 0 var(--e-4);font-family:var(--f-body);font-size:var(--fs-2);font-weight:600;letter-spacing:0;text-transform:none;color:var(--verm-ink)}
-:root .kicker::before{content:"";flex:none;width:11px;height:12.7px;background:url("assets/logos/signe-vermillon.svg") center/contain no-repeat}
+:root .kicker::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--verm)}
 
 /* Toutes les petites étiquettes en mono capitales passent en DM Sans, casse normale */
-:root :is(.o-tag,.ph-k,.piece-n,.mstep-k,.mstep-dl dt,.meth-of,.ac-when,.opts-t,.pf-tag,.cmp-tag,.cmp tbody th,.cmp-card dt,.crumb,.bring b,.cote b,.ac-steps .k,.ac-tbl th,.pf-index-h,.menu-h,.menu-shops small,.demo-why dt,.foot-sous,.cren-h,.plan-ty,.pfn-ty,.est-r h3,.est-tot b,.est-voir p,.aj-det-k,.est-opt-h,.aud-sous,.parc-k,.hd-fait span,.bq-etat,.bq-collk,.cq-devis-t p,.cq-devis-id dt,.cu-et,.hb-cote,.vw-t span){font-family:var(--f-body);letter-spacing:.01em;text-transform:none}
+:root :is(.o-tag,.ph-k,.piece-n,.mstep-k,.mstep-dl dt,.meth-of,.ac-when,.opts-t,.pf-tag,.cmp-tag,.cmp tbody th,.cmp-card dt,.crumb,.bring b,.cote b,.ac-steps .k,.ac-tbl th,.pf-index-h,.menu-h,.menu-shops small,.demo-why dt,.foot-sous,.cren-h,.plan-ty,.pfn-ty,.est-r h3,.est-tot b,.est-voir p,.aj-det-k,.est-opt-h,.aud-sous,.parc-k,.hd-fait span,.bq-etat,.bq-collk,.cq-devis-t p,.cq-devis-id dt,.hb-cote,.vw-t span){font-family:var(--f-body);letter-spacing:.01em;text-transform:none}
 :root :is(.o-tag,.ph-k,.piece-n,.mstep-k,.meth-of,.opts-t,.pf-index-h,.menu-h,.cmp-tag){font-weight:600;font-size:var(--fs-1)}
 :root :is(.pf-n,.pf-go,.menu-n,.plan-n,.est-n,.aud-n,.aud-reco-n,.pfn-n,.cq-pas,.cq-tu-p,.cq-devis-n,.cq-devis-li b,.test-b-l span,.faq2-f sup,.pf-f sup,.opts-list small,.aj-leg,.aj-det-p span,.aj-li-c,.aj-li-p,.aud-note span,.aud-reste,.foot-legal,.piece-l li::before,.ac-lanc span,.film-cap){font-family:var(--f-body);font-variant-numeric:tabular-nums;letter-spacing:0}
 
@@ -2267,16 +2185,16 @@ body{background:var(--papier);color:var(--ink)}
    « Pour qui » reprend B sans chapô ; la bande finale du pied garde l'italique vermillon (A). */
 
 /* B « Filet » */
-:root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head{
+:root :is(#offre,#avis,#accompagnement,#pour-qui) .sec-head{
   display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,5vw,96px);align-items:end;
   max-width:none;margin-bottom:clamp(32px,2rem + 1.5vw,56px);padding-top:var(--e-4);border-top:1px solid var(--ink)
 }
-:root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .kicker{grid-column:1/-1;margin-bottom:clamp(20px,1rem + 1.5vw,40px)}
-:root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .h2{grid-column:1;max-width:15em}
-:root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .sec-lead{grid-column:2;margin:0;max-width:30em;padding-bottom:.35em;font-size:var(--fs-3);color:var(--ink-2)}
+:root :is(#offre,#avis,#accompagnement,#pour-qui) .sec-head .kicker{grid-column:1/-1;margin-bottom:clamp(20px,1rem + 1.5vw,40px)}
+:root :is(#offre,#avis,#accompagnement,#pour-qui) .sec-head .h2{grid-column:1;max-width:15em}
+:root :is(#offre,#avis,#accompagnement,#pour-qui) .sec-head .sec-lead{grid-column:2;margin:0;max-width:30em;padding-bottom:.35em;font-size:var(--fs-3);color:var(--ink-2)}
 @media (max-width:899px){
-  :root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head{grid-template-columns:minmax(0,1fr)}
-  :root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .sec-lead{grid-column:1;margin-top:var(--e-4)}
+  :root :is(#offre,#avis,#accompagnement,#pour-qui) .sec-head{grid-template-columns:minmax(0,1fr)}
+  :root :is(#offre,#avis,#accompagnement,#pour-qui) .sec-head .sec-lead{grid-column:1;margin-top:var(--e-4)}
 }
 
 /* C « Colonne » : titre compact, l'italique devient Unbounded légère, à l'encre secondaire */
@@ -2296,7 +2214,7 @@ body{background:var(--papier);color:var(--ink)}
 :root .hero2 .h1 em,:root .page-hero .h1 em{color:var(--verm-ink);letter-spacing:-.005em}
 /* la pastille « Studio Shopify indépendant · Paris » devient une ligne de texte signée de l'hexagone */
 :root .hero-chip{gap:9px;padding:0;border:0;border-radius:0;background:none;font-size:var(--fs-2);font-weight:500;color:var(--ink-2)}
-:root .hero-chip .dot{width:12px;height:13.9px;border-radius:0;box-shadow:none;animation:none;background:url("assets/logos/signe-vermillon.svg") center/contain no-repeat}
+:root .hero-chip .dot{width:7px;height:7px;border-radius:50%;box-shadow:none;animation:none;background:var(--verm)}
 /* les trois repères sous les boutons : DM Sans, séparés par des filets au lieu de points vermillon */
 :root .hero2-facts{gap:.3rem 0;font-family:var(--f-body);font-size:var(--fs-2);letter-spacing:0;text-transform:none;color:var(--ink-3)}
 :root .hero2-facts li{padding:0 1rem}
@@ -2319,7 +2237,6 @@ body{background:var(--papier);color:var(--ink)}
 :root :is(.pf-f,.faq2-f):focus-visible{outline:2px solid var(--verm);outline-offset:3px}
 
 /* étiquettes posées sur l'avant / après : petits cartouches à angles nets */
-:root .cu-et{padding:5px 9px;border-radius:var(--r-s);font-size:12px;font-weight:600}
 
 /* « Réalisation · en ligne » : plus de point vermillon */
 :root .pf-tag{font-size:var(--fs-1);color:var(--ink-3)}
@@ -2380,7 +2297,7 @@ body{background:var(--papier);color:var(--ink)}
 :root #le-test .h2 em{display:block}
 :root .skip{border-radius:var(--r-s)}
 /* « Filet » : l'italique part à la ligne (c'était déjà le cas sur quatre titres sur cinq), à l'encre, jamais coupé en milieu de ligne */
-:root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .h2 em{display:block;margin-top:.04em}
+:root :is(#offre,#avis,#accompagnement,#pour-qui) .sec-head .h2 em{display:block;margin-top:.04em}
 
 /* ---------- Défauts relevés par A1 (23/12) ---------- */
 /* Comparatif de l'offre : les intitulés de colonnes ne se coupent plus au milieu d'un mot.
@@ -2663,4 +2580,98 @@ html:not(.js) .rdv-format{display:none}
 .rdv-agenda[hidden]{display:none}
 .rdv-agenda .btn{justify-self:start}
 .rdv-mail-sec .btn{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* ---- A4 (23/12) : accueil et portfolio ---- */
+/* Méthode : plus lisible, plus rythmée. Repris du « spectacle » : le grand numéro de chaque étape,
+   en filet, qui se remplit de vermillon quand l'étape est la vôtre. Les titres restent noirs (plus de
+   titres grisés), les étapes sont plus serrées, et sur téléphone « Vous recevez / Votre part » tiennent
+   sur deux colonnes. Seules la couleur et l'opacité changent : rien ne se recalcule au défilement. */
+:root .meth-list{counter-reset:m}
+:root .mstep{position:relative;counter-increment:m;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(18px,2.6vw,40px);padding:clamp(22px,4svh,40px) 0}
+:root .mstep::before{content:counter(m,decimal-leading-zero);content:counter(m,decimal-leading-zero) / "";grid-column:1;grid-row:1;display:block;font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,1.6rem + 2.6vw,4.4rem);line-height:.9;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#CDBFA9;transition:color .5s var(--ease-out)}
+:root .mstep>.mstep-ico{grid-column:1;grid-row:2;align-self:start;justify-self:start;margin-top:clamp(12px,1.4vw,18px);width:48px;height:48px}
+:root .mstep>.mstep-ico svg{width:26px;height:26px}
+:root .mstep>div:last-child{grid-column:2;grid-row:1/span 2;min-width:0}
+:root .mstep-k{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+:root .mstep h3{margin-top:.1em}
+:root .mstep-dl{margin-top:1rem;padding-top:.9rem}
+/* l'étape en cours : numéro plein, icône pleine. Sans JavaScript, toutes les étapes restent en filet, lisibles. */
+:root .meth.is-live .mstep.is-on::before{color:var(--verm)}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  :root .meth.is-live .mstep:not(.is-on) h3{color:var(--ink)}
+  :root .meth.is-live .mstep:not(.is-on) .mstep-ico{opacity:.7}
+}
+@media (max-width:899px){
+  :root .mstep{column-gap:16px}
+  :root .mstep::before{font-size:2.5rem}
+  :root .mstep>.mstep-ico{width:44px;height:44px;border-radius:12px}
+  :root .mstep>.mstep-ico svg{width:24px;height:24px}
+  :root .mstep p{font-size:var(--fs-2);line-height:1.55}
+}
+@media (min-width:360px) and (max-width:899px){
+  :root .mstep-dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 14px}
+  :root .mstep-dl dd{font-size:.875rem;line-height:1.4}
+}
+@media (prefers-reduced-motion:reduce){:root .mstep::before{transition:none}}
+
+/* Pages d essai à l allure « A2 » (essai-cout-shopify, essai-extrait-audit) : le logo de Max reprend son écart */
+:root .essai-da-a2 .hd2 .brand{gap:.65rem;padding-left:0}
+
+/* Portfolio : les films ne partent plus seuls à la souris. Tant qu'il est arrêté, un bouton lecture
+   discret au centre de l'affiche dit qu'il y a un film ; il s'efface dès que le film joue. */
+@media (hover:hover) and (pointer:fine){
+  .ds-film.film-survol::after{content:"";position:absolute;left:50%;top:50%;z-index:2;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(252,250,246,.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%2317140F'/%3E%3C/svg%3E") 55% 50%/24px no-repeat;box-shadow:0 10px 26px -12px rgba(23,20,15,.55);pointer-events:none;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+  .ds-film.film-survol.film-joue::after{opacity:0;transform:scale(.8)}
+}
+@media (prefers-reduced-motion:reduce){.ds-film.film-survol::after{transition:none}}
+
+/* ---- Pied gravé (coordination, 23/12) ---- */
+/* pied gravé, clair et compact : TETU INDUSTRIES creusé dans le sable sur toute la largeur */
+.foot-grave{background:#EFE7DA;color:var(--ink);overflow:hidden;--f-dim:#5A5247;--f-line:rgba(74,52,28,.2);--f-acc:var(--verm-ink)}
+.foot-grave .foot-cta{align-items:center;padding-block:clamp(30px,4.6vh,48px) clamp(22px,3vh,30px)}
+.foot-grave .foot-cta h2{font-size:clamp(1.5rem,1.05rem + 1.7vw,2.35rem);max-width:none}
+.foot-grave .foot-cta-side{justify-items:end;gap:.5rem;text-align:right}
+.foot-grave .foot-cta-side p{font-size:var(--fs-1)}
+.foot-grave .foot-rang{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px clamp(20px,2.4vw,48px);align-items:start;padding-block:clamp(20px,2.8vh,28px) 0}
+.foot-grave .foot-marque{display:flex;align-items:center;gap:.65rem;margin:0 0 .3rem;font-family:var(--f-display);font-weight:600;font-size:var(--fs-3);line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.foot-grave .foot-marque img{width:30px;height:auto;flex:none}
+.foot-grave .foot-contact{display:block;font-size:var(--fs-2)}
+.foot-grave .foot-contact span{display:block;color:var(--f-dim)}
+.foot-grave .foot-liens{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 clamp(14px,1.55vw,26px);margin:0;padding:0;list-style:none}
+.foot-grave .foot-liens a,.foot-grave .foot-petits a{display:inline-flex;align-items:center;min-height:36px;font-size:var(--fs-2);transition:color .25s}
+.foot-grave .foot-liens a:focus-visible,.foot-grave .foot-liens a[aria-current="page"],.foot-grave .foot-petits a[aria-current="page"]{color:var(--f-acc)}
+@media (hover:hover) and (pointer:fine){.foot-grave .foot-liens a:hover,.foot-grave .foot-petits a:hover{color:var(--f-acc)}}
+.foot-gravure{margin:clamp(14px,1.8vw,26px) 0 clamp(8px,1vw,14px);padding-inline:clamp(12px,1.2vw,20px);line-height:0}
+.foot-gravure svg{display:block;width:100%;height:auto;overflow:visible}
+.foot-gravure text{font-family:var(--f-display);font-weight:700}
+.foot-gravure .gr-bas{fill:#fff}
+.foot-gravure .gr-haut{fill:rgba(74,52,28,.42)}
+.foot-gravure .gr-fond{fill:#E4D9C8}
+@media (prefers-reduced-motion:no-preference){
+  .foot-gravure svg{transition:transform 1.3s var(--ease-out),opacity .9s var(--ease-out)}
+  html.js .foot-gravure.is-wait svg{transform:translateY(24%);opacity:0}
+}
+.foot-grave .foot-bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;border-top:0;padding-block:0 clamp(14px,2vh,20px)}
+.foot-grave .foot-petits{display:flex;flex-wrap:wrap;gap:0 20px;margin:0;padding:0;list-style:none}
+.foot-grave .foot-petits a{font-size:var(--fs-1);min-height:32px}
+.foot-grave .foot-legal{font-size:var(--fs-1);line-height:1.6;color:var(--f-dim)}
+.foot-grave .foot-legal span{white-space:nowrap}
+.foot-grave .foot-legal i{font-style:normal}
+@media (max-width:900px) and (min-width:641px){.foot-grave .foot-cta{grid-template-columns:minmax(0,1fr) auto}.foot-grave .foot-cta-side p{max-width:24ch}}
+@media (max-width:1100px){
+  .foot-grave .foot-rang{grid-template-columns:1fr}
+  .foot-grave .foot-liens{justify-content:flex-start}
+}
+@media (max-width:640px){
+  .foot-gravure .gr-bas{transform:translateY(1.4px)}
+  .foot-gravure .gr-haut{transform:translateY(-1.6px);fill:rgba(74,52,28,.55)}
+  .foot-gravure .gr-fond{fill:#DDD0BC}
+  .foot-grave .foot-legal span{display:block;white-space:normal}
+  .foot-grave .foot-legal i{display:none}
+  .foot-grave .foot-cta{gap:16px}
+  .foot-grave .foot-cta-side{justify-items:stretch;text-align:left}
+  .foot-grave .foot-liens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .foot-grave .foot-petits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;width:100%;margin-bottom:8px}
+}
+@media (pointer:coarse){.foot-grave .foot-liens a,.foot-grave .foot-petits a{min-height:44px}}
+/* ---- fin A4 ---- */
 /* === /v12 === */

@@ -26,9 +26,7 @@
 <!-- /donnees -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FCFAF6">
-<link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/logos/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="assets/logos/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="assets/logos/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -90,11 +88,12 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
    la lecture (anneau, bouton qui se remplit) et la fin de page sont dans main.css.
    Les sélecteurs commencent par .hd2 pour passer devant les anciennes règles de styles.css. */
 .hd2 .hd-in{--gap:12px;gap:var(--gap);padding:6px 6px 6px 8px;border:1px solid transparent;border-radius:999px}
-.hd2 .brand{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;margin-right:0;padding-left:6px;color:var(--ink)}
-/* le logo dessiné : le signe, puis TETU / INDUSTRIES ; dans la barre repliée, le signe reste seul */
-.hd2 .brand-signe{display:block;flex:none;width:auto;height:36px}
-.hd2 .brand-nom{display:block;min-width:0;max-width:6em;overflow:hidden;white-space:nowrap}
-.hd2 .brand-nom img{display:block;width:auto;height:36px;max-width:none}
+.hd2 .brand{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:.65rem;min-height:44px;margin-right:0;color:var(--ink)}
+/* A4 (23/12) : retour au logo de Max, l'hexagone dans son cercle (l'anneau suit la lecture), puis « TETU Industries » */
+.hd2 .brand-rond{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--read-c,var(--ink)) calc(var(--read,0) * 360deg),color-mix(in srgb,var(--ink) 16%,transparent) 0)}
+.hd2 .brand-rond::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--paper)}
+.hd2 .brand-rond img{position:relative;z-index:1;width:22px;height:auto}
+.hd2 .brand-nom{display:block;min-width:0;max-width:12em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 /* Avant l arrivée de styles.css, la barre a déjà sa hauteur finale : les faits tiennent dans leur ligne,
    le bouton d appel a sa taille de bouton et son voile est posé par-dessus (sans cela : 196 px, puis 58).
    Les faits prennent la place libre (flex 1 1 0) au lieu de la largeur de leur texte : l arrivée de
@@ -109,7 +108,9 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hd2 .hd-cta{--px:1.1rem;position:relative;display:inline-flex;align-items:center;justify-content:flex-start;flex:none;min-height:44px;margin:0;padding-block:.6rem;padding-inline:var(--px);border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:600;font-size:var(--fs-2);line-height:1.2;text-decoration:none;white-space:nowrap;overflow:hidden;isolation:isolate}
 .hd-cta .btn-txt{display:block;overflow:hidden;height:1.2em;line-height:1.2}
 .hd-cta-fond{position:absolute;left:0;top:0;bottom:0;z-index:-2;width:100%;transform:scaleX(var(--read,0));transform-origin:left;background:var(--verm);pointer-events:none}
-.hd-cta-voile{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding-inline:var(--px);background:var(--verm);color:var(--on-verm);white-space:nowrap;line-height:1.2;clip-path:inset(0 calc(100% - var(--read,0) * 100%) 0 0);pointer-events:none}
+.hd-cta-voile{position:absolute;inset:0;z-index:1;overflow:hidden;background:var(--verm);color:var(--on-verm);white-space:nowrap;line-height:1.2;transform:translateX(calc((var(--read,0) - 1) * 100%));pointer-events:none}
+.hd-cta-voile>span{position:absolute;inset:0;display:flex;align-items:center;padding-inline:var(--px);transform:translateX(calc((1 - var(--read,0)) * 100%))}
+.hd-cta-voile .hd-cta-plus{white-space:pre}
 .menu-btn{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;flex:none;height:44px;padding:0 1rem 0 1.1rem;border-radius:999px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:600 var(--fs-2)/1 var(--f-body);cursor:pointer}
 .menu-btn-ico{position:relative;display:block;width:18px;height:10px}
 .menu-btn-ico i{position:absolute;left:0;right:0;height:1.5px;border-radius:2px;background:currentColor;transition:transform .45s var(--ease-out),top .45s var(--ease-out)}
@@ -133,8 +134,7 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
   .hd2 .menu-btn{width:44px;padding:0}
   .hd2 .menu-btn .t-open,.hd2 .menu-btn .t-close{display:none}
 }
-@media (max-width:640px){.hd2 .brand{gap:8px;padding-left:4px}.hd2 .brand-signe,.hd2 .brand-nom img{height:32px}}
-@media (max-width:374px){.hd2 .brand-signe,.hd2 .brand-nom img{height:28px}.hd2 .hd-cta{--px:.8rem}}
+@media (max-width:374px){.hd2 .brand{gap:.5rem}.hd2 .brand-rond{width:36px;height:36px}.hd2 .brand-nom{font-size:.8125rem}.hd2 .hd-cta{--px:.8rem}}
 
 .hero2{--peek:clamp(170px,29svh,290px);position:relative;z-index:2;background:var(--paper)}
 .hero2-pin{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center}
@@ -150,7 +150,7 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hero2-facts b{font-weight:600;color:var(--ink)}
 .hero2 .h1 em{color:var(--verm-ink);letter-spacing:-.005em}
 .hero2 .hero-chip{display:inline-flex;align-items:center;gap:9px;padding:0;border:0;border-radius:0;background:none;font-size:var(--fs-2);font-weight:500;color:var(--ink-2)}
-.hero2 .hero-chip .dot{flex:none;width:12px;height:13.9px;border-radius:0;box-shadow:none;animation:none;background:url("assets/logos/signe-vermillon.svg") center/contain no-repeat}
+.hero2 .hero-chip .dot{flex:none;width:7px;height:7px;border-radius:50%;box-shadow:none;animation:none;background:var(--verm)}
 @media (max-width:599px){.hero2-facts{flex-direction:column;align-items:center;gap:.15rem}.hero2-facts li+li{border-left:0}}
 .hero2-stage{position:relative;width:100%;pointer-events:none}
 .hs{position:absolute;margin:0;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 40px 70px -40px rgba(0,0,0,.45);will-change:transform}
@@ -278,6 +278,7 @@ em { font-style: italic; }
 @media (min-width: 900px) and (max-width: 1180px){.hd-cta { margin-left: auto; margin-right: 12px; }}
 @media (max-width: 899px){.hd-in { position: relative; padding-inline: 8px; }}
 .lead, .sec-lead, .prose p, .fine, .demo-copy p, .note p { text-wrap: pretty; }
+img[src*="logo-ti-noir"] { transition: filter 0.7s; }
 .mbar, .o-sig, .quote, .ac-ph.ac-3, .never-card:nth-child(1), .kn { --verm: var(--verm-light); --on-verm: var(--ink); }
 main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; background: linear-gradient(180deg,color-mix(in srgb,var(--ink) 0%,transparent) 0%,color-mix(in srgb,var(--ink) 2.5%,transparent) 16%,color-mix(in srgb,var(--ink) 9%,transparent) 34%,color-mix(in srgb,var(--ink) 22%,transparent) 52%,color-mix(in srgb,var(--ink) 45%,transparent) 70%,color-mix(in srgb,var(--ink) 74%,transparent) 86%,#0A0A0B 100%); content: none; display: none; }
 .btn-verm { border-color: var(--verm); }
@@ -323,27 +324,16 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 .foot-cta-side p { margin: 0px; max-width: 34ch; color: var(--f-dim); font-size: var(--fs-2); }
 .foot .btn-verm { background: var(--verm); border-color: var(--verm); color: rgb(255, 255, 255); }
 .foot .btn-verm .btn-ico { background: rgb(255, 255, 255); color: var(--verm); }
-.foot-grille { display: grid; grid-template-columns: minmax(0px, 1.4fr) repeat(3, minmax(0px, 1fr)); gap: clamp(24px, 4vw, 56px); padding-block: clamp(36px, 6svh, 60px) clamp(20px, 3svh, 32px); }
 .foot-id { display: grid; gap: 0.7rem; align-content: start; min-width: 0px; }
-.foot-nom { margin: 0px; line-height: 0; }
-.foot-nom img { display: block; width: auto; height: clamp(24px, 1.1rem + 0.6vw, 30px); max-width: 100%; }
-.foot-sous { margin: 0px; font-size: var(--fs-2); color: var(--ink-3); }
 .foot-contact { display: grid; gap: 0.1rem; margin: 0px; font-size: var(--fs-2); }
 .foot-contact span { font-size: var(--fs-1); color: var(--ink-3); }
 .foot a.mail { text-decoration: underline 1px; text-underline-offset: 0.22em; overflow-wrap: anywhere; transition: color 0.25s; }
 .foot a.mail:focus-visible { color: var(--verm-ink); }
 @media (hover: hover) and (pointer: fine){.foot a.mail:hover { color: var(--verm-ink); }}
-.foot-col { min-width: 0px; }
-.foot-h { margin: 0px 0px 0.5rem; font-size: var(--fs-1); font-weight: 600; color: var(--ink-3); }
-.foot-col ul { display: grid; margin: 0px; padding: 0px; list-style: none; }
-.foot-col a { position: relative; display: inline-flex; align-items: center; min-height: 36px; font-size: var(--fs-2); line-height: 1.3; transition: color 0.25s; }
-.foot-col a::after { content: ""; position: absolute; left: 0px; right: 0px; bottom: 7px; height: 1px; background: currentcolor; transform: scaleX(0); transform-origin: left center; transition: transform .45s var(--ease-out); }
-.foot-col a:focus-visible, .foot-col a[aria-current="page"] { color: var(--verm-ink); }
-.foot-col a:focus-visible::after, .foot-col a[aria-current="page"]::after { transform: scaleX(1); }
-@media (hover: hover) and (pointer: fine){.foot-col a:hover { color: var(--verm-ink); }.foot-col a:hover::after { transform: scaleX(1); }}
-@media (max-width: 900px){.foot-cta { grid-template-columns: 1fr; align-items: start; }.foot-grille { grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 28px 20px; }.foot-id { grid-column: 1 / -1; }.foot-col:last-child { grid-column: 1 / -1; }.foot-col:last-child ul { grid-template-columns: repeat(2, minmax(0px, 1fr)); column-gap: 20px; }}
-@media (max-width: 520px){.foot-cta-side .btn { width: 100%; }.foot-cta-side p { max-width: none; }.foot-col a { min-height: 44px; }.foot-col a::after { bottom: 11px; }}
-@media (pointer: coarse){.foot-col a { min-height: 44px; }.foot-col a::after { bottom: 11px; }}
+.foot-bas { display: grid; gap: 0.35rem; padding-block: clamp(14px, 2.5svh, 22px) clamp(22px, 3.5svh, 34px); border-top: 1px solid var(--f-line); }
+.foot-legal { margin: 0px; font-size: var(--fs-1); line-height: 1.7; color: var(--ink-3); }
+@media (max-width: 900px){.foot-cta { grid-template-columns: 1fr; align-items: start; }.foot-id { grid-column: 1 / -1; }}
+@media (max-width: 520px){.foot-cta-side .btn { width: 100%; }.foot-cta-side p { max-width: none; }}
 @media print{html, body { background: rgb(255, 255, 255) !important; color: rgb(0, 0, 0) !important; }body { font-size: 11pt; line-height: 1.45; }.hd, .menu, .mbar, .pfn, .foot-cta, .vw, .demo-band, .hs, .br-cart, .scene-cta, .est-go, .btn .btn-ico, .sr-only, .mv-pause { display: none !important; }.foot { border-top: 1px solid rgb(0, 0, 0); background: rgb(255, 255, 255) !important; color: rgb(0, 0, 0) !important; }.foot a, .foot p { color: rgb(0, 0, 0) !important; }[data-reveal], [data-hero-in], [data-stagger] > *, .mani p, .mstep { opacity: 1 !important; transform: none !important; filter: none !important; }main { padding-top: 0px !important; }.sec, .page-hero { padding-block: 10pt !important; }.wrap { max-width: none !important; padding-inline: 0px !important; }h1, h2, h3 { break-after: avoid-page; color: rgb(0, 0, 0) !important; }h1 { font-size: 20pt; line-height: 1.1; }h2 { font-size: 15pt; }p, li, tr, figure, .est-r, .cmp-card { break-inside: avoid-page; }img { max-width: 100% !important; }.foot, .foot * { background-image: none !important; background-color: transparent !important; }.foot::before, .foot::after, .sec::before, .sec::after { display: none !important; }.btn { display: none !important; }main::after { content: "TETU Industries · tetuindustries.com · contact@tetuindustries.com · Prix nets en euros, TVA non applicable, art. 293 B du CGI."; display: block; margin-top: 14pt; padding-top: 7pt; border-top: 1px solid rgb(0, 0, 0); font-size: 9pt; color: rgb(51, 51, 51); }a { text-decoration: underline; color: rgb(0, 0, 0) !important; }}
 @supports (color:color-mix(in oklab,red,blue)){.hd2 .brand-rond, .hd-fait[data-hd-ou] b { --read-c: color-mix(in oklab,var(--verm) calc(var(--read,0) * 100%),var(--ink)); }}
 .hd2 .hd-in { transition: background .4s,border-color .4s,box-shadow .4s,padding .45s var(--ease-out); }
@@ -363,10 +353,11 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 .hd2 .hd-cta:focus-visible { color: var(--paper); }
 @media (hover: hover) and (pointer: fine){.hd2 .hd-cta:hover { color: var(--paper); }}
 .hd-cta-fond { position: absolute; left: 0px; top: 0px; bottom: 0px; z-index: -2; width: 100%; transform: scaleX(var(--read,0)); transform-origin: left center; background: var(--verm); transition: transform 0.14s linear; pointer-events: none; }
-.hd-cta-voile { position: absolute; inset: 0px; z-index: 1; display: flex; align-items: center; padding-inline: var(--px); background: var(--verm); color: var(--on-verm); white-space: nowrap; line-height: 1.2; clip-path: inset(0 calc(100% - var(--read,0) * 100%) 0 0); transition: clip-path 0.14s linear, opacity 0.3s; pointer-events: none; }
+.hd-cta-voile { position: absolute; inset: 0px; z-index: 1; overflow: hidden; background: var(--verm); color: var(--on-verm); white-space: nowrap; line-height: 1.2; transform: translateX(calc((var(--read,0) - 1) * 100%)); transition: transform 0.14s linear, opacity 0.3s; will-change: transform; pointer-events: none; }
+.hd-cta-voile > span { position: absolute; inset: 0px; display: flex; align-items: center; padding-inline: var(--px); transform: translateX(calc((1 - var(--read,0)) * 100%)); transition: transform 0.14s linear; will-change: transform; }
 .hd2 .hd-cta:focus-visible .hd-cta-voile { opacity: 0; }
 @media (hover: hover) and (pointer: fine){.hd2 .hd-cta:hover .hd-cta-voile { opacity: 0; }}
-@media (prefers-reduced-motion: reduce){.hd2 .brand, .hd2 .brand-nom, .hd-tick, .hd-fait, .hd-fait.is-on, .hd-cta-fond, .hd-cta-voile { transition: none; }.hd2 .hd-cta { transition: color 0.35s, border-color 0.35s; }}
+@media (prefers-reduced-motion: reduce){.hd2 .brand, .hd2 .brand-nom, .hd-tick, .hd-fait, .hd-fait.is-on, .hd-cta-fond, .hd-cta-voile, .hd-cta-voile > span { transition: none; }.hd2 .hd-cta { transition: color 0.35s, border-color 0.35s; }}
 .parc-choix { padding-top: 0px; }
 .parc-l { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin: 0px; padding: 0px; list-style: none; }
 .parc-l li { display: flex; }
@@ -393,9 +384,9 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 body { background: var(--papier); color: var(--ink); }
 ::selection { background: rgba(184, 64, 43, 0.18); color: inherit; }
 :root .mbar { background: rgb(255, 255, 255); color: var(--ink); border: 1px solid rgba(10, 10, 11, 0.1); box-shadow: rgba(10, 10, 11, 0.45) 0px 16px 36px -18px; --verm: #B8402B; --on-verm: #fff; }
-:root :is(#avant-apres, #composer, #le-test, #ma-boutique, #perche, #risque, #risque ~ .sec, main > section.proof:last-of-type, .foot) { --paper-2: var(--papier); }
+:root :is(#composer, #le-test, #ma-boutique, #perche, #risque, #risque ~ .sec, main > section.proof:last-of-type, .foot) { --paper-2: var(--papier); }
 :root :is(.h1, .h2, .o-name, .o-price, .ac-ph h3, .piece-t, .mstep h3, .fact-n, .pf-card h3, .cmp-price td, .foot-cta h2) { font-weight: 560; letter-spacing: -0.022em; }
-:root :is(.o-tag, .ph-k, .piece-n, .mstep-k, .mstep-dl dt, .meth-of, .ac-when, .opts-t, .pf-tag, .cmp-tag, .cmp tbody th, .cmp-card dt, .crumb, .bring b, .cote b, .ac-steps .k, .ac-tbl th, .pf-index-h, .menu-h, .menu-shops small, .demo-why dt, .foot-sous, .cren-h, .plan-ty, .pfn-ty, .est-r h3, .est-tot b, .est-voir p, .aj-det-k, .est-opt-h, .aud-sous, .parc-k, .hd-fait span, .bq-etat, .bq-collk, .cq-devis-t p, .cq-devis-id dt, .cu-et, .hb-cote, .vw-t span) { font-family: var(--f-body); letter-spacing: 0.01em; text-transform: none; }
+:root :is(.o-tag, .ph-k, .piece-n, .mstep-k, .mstep-dl dt, .meth-of, .ac-when, .opts-t, .pf-tag, .cmp-tag, .cmp tbody th, .cmp-card dt, .crumb, .bring b, .cote b, .ac-steps .k, .ac-tbl th, .pf-index-h, .menu-h, .menu-shops small, .demo-why dt, .foot-sous, .cren-h, .plan-ty, .pfn-ty, .est-r h3, .est-tot b, .est-voir p, .aj-det-k, .est-opt-h, .aud-sous, .parc-k, .hd-fait span, .bq-etat, .bq-collk, .cq-devis-t p, .cq-devis-id dt, .hb-cote, .vw-t span) { font-family: var(--f-body); letter-spacing: 0.01em; text-transform: none; }
 :root :is(.o-tag, .ph-k, .piece-n, .mstep-k, .meth-of, .opts-t, .pf-index-h, .menu-h, .cmp-tag) { font-weight: 600; font-size: var(--fs-1); }
 :root :is(.pf-n, .pf-go, .menu-n, .plan-n, .est-n, .aud-n, .aud-reco-n, .pfn-n, .cq-pas, .cq-tu-p, .cq-devis-n, .cq-devis-li b, .test-b-l span, .faq2-f sup, .pf-f sup, .opts-list small, .aj-leg, .aj-det-p span, .aj-li-c, .aj-li-p, .aud-note span, .aud-reste, .foot-legal, .ac-lanc span, .film-cap) { font-family: var(--f-body); font-variant-numeric: tabular-nums; letter-spacing: 0px; }
 :root .hero2 .h1 em, :root .page-hero .h1 em { color: var(--verm-ink); letter-spacing: -0.005em; }
@@ -408,6 +399,37 @@ body { background: var(--papier); color: var(--ink); }
 :root .hd-fait span { font-weight: 600; letter-spacing: 0.01em; text-transform: none; }
 :root .skip { border-radius: var(--r-s); }
 .op-lots-b:not(:disabled):hover { background: var(--paper-3); }
+.foot-grave { background: rgb(239, 231, 218); color: var(--ink); overflow: hidden; --f-dim: #5A5247; --f-line: rgba(74,52,28,.2); --f-acc: var(--verm-ink); }
+.foot-grave .foot-cta { align-items: center; padding-block: clamp(30px, 4.6vh, 48px) clamp(22px, 3vh, 30px); }
+.foot-grave .foot-cta h2 { font-size: clamp(1.5rem, 1.05rem + 1.7vw, 2.35rem); max-width: none; }
+.foot-grave .foot-cta-side { justify-items: end; gap: 0.5rem; text-align: right; }
+.foot-grave .foot-cta-side p { font-size: var(--fs-1); }
+.foot-grave .foot-rang { display: grid; grid-template-columns: auto minmax(0px, 1fr); gap: 18px clamp(20px, 2.4vw, 48px); align-items: start; padding-block: clamp(20px, 2.8vh, 28px) 0px; }
+.foot-grave .foot-marque { display: flex; align-items: center; gap: 0.65rem; margin: 0px 0px 0.3rem; font-family: var(--f-display); font-weight: 600; font-size: var(--fs-3); line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+.foot-grave .foot-marque img { width: 30px; height: auto; flex: 0 0 auto; }
+.foot-grave .foot-contact { display: block; font-size: var(--fs-2); }
+.foot-grave .foot-contact span { display: block; color: var(--f-dim); }
+.foot-grave .foot-liens { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0px clamp(14px, 1.55vw, 26px); margin: 0px; padding: 0px; list-style: none; }
+.foot-grave .foot-liens a, .foot-grave .foot-petits a { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--fs-2); transition: color 0.25s; }
+.foot-grave .foot-liens a:focus-visible, .foot-grave .foot-liens a[aria-current="page"], .foot-grave .foot-petits a[aria-current="page"] { color: var(--f-acc); }
+@media (hover: hover) and (pointer: fine){.foot-grave .foot-liens a:hover, .foot-grave .foot-petits a:hover { color: var(--f-acc); }}
+.foot-gravure { margin: clamp(14px, 1.8vw, 26px) 0px clamp(8px, 1vw, 14px); padding-inline: clamp(12px, 1.2vw, 20px); line-height: 0; }
+.foot-gravure svg { display: block; width: 100%; height: auto; overflow: visible; }
+.foot-gravure text { font-family: var(--f-display); font-weight: 700; }
+.foot-gravure .gr-bas { fill: rgb(255, 255, 255); }
+.foot-gravure .gr-haut { fill: rgba(74, 52, 28, 0.42); }
+.foot-gravure .gr-fond { fill: rgb(228, 217, 200); }
+@media (prefers-reduced-motion: no-preference){.foot-gravure svg { transition: transform 1.3s var(--ease-out),opacity .9s var(--ease-out); }html.js .foot-gravure.is-wait svg { transform: translateY(24%); opacity: 0; }}
+.foot-grave .foot-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0px 28px; border-top: 0px; padding-block: 0px clamp(14px, 2vh, 20px); }
+.foot-grave .foot-petits { display: flex; flex-wrap: wrap; gap: 0px 20px; margin: 0px; padding: 0px; list-style: none; }
+.foot-grave .foot-petits a { font-size: var(--fs-1); min-height: 32px; }
+.foot-grave .foot-legal { font-size: var(--fs-1); line-height: 1.6; color: var(--f-dim); }
+.foot-grave .foot-legal span { white-space: nowrap; }
+.foot-grave .foot-legal i { font-style: normal; }
+@media (max-width: 900px) and (min-width: 641px){.foot-grave .foot-cta { grid-template-columns: minmax(0px, 1fr) auto; }.foot-grave .foot-cta-side p { max-width: 24ch; }}
+@media (max-width: 1100px){.foot-grave .foot-rang { grid-template-columns: 1fr; }.foot-grave .foot-liens { justify-content: flex-start; }}
+@media (max-width: 640px){.foot-gravure .gr-bas { transform: translateY(1.4px); }.foot-gravure .gr-haut { transform: translateY(-1.6px); fill: rgba(74, 52, 28, 0.55); }.foot-gravure .gr-fond { fill: rgb(221, 208, 188); }.foot-grave .foot-legal span { display: block; white-space: normal; }.foot-grave .foot-legal i { display: none; }.foot-grave .foot-cta { gap: 16px; }.foot-grave .foot-cta-side { justify-items: stretch; text-align: left; }.foot-grave .foot-liens { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 0px 16px; }.foot-grave .foot-petits { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 0px 16px; width: 100%; margin-bottom: 8px; }}
+@media (pointer: coarse){.foot-grave .foot-liens a, .foot-grave .foot-petits a { min-height: 44px; }}
 /* fin critique estimation */
 </style>
 <link rel="preload" href="styles.css" as="style">
@@ -444,7 +466,7 @@ body { background: var(--papier); color: var(--ink); }
 
 <header class="hd hd2" data-hd>
   <div class="hd-in">
-    <a class="brand" href="index.html" aria-label="TETU Industries, accueil"><img class="brand-signe" src="assets/logos/signe.svg" width="35" height="40" alt=""><span class="brand-nom"><img src="assets/logos/logo-mots.svg" width="80" height="40" alt=""></span></a>
+    <a class="brand" href="index.html" aria-label="TETU Industries, accueil"><span class="brand-rond" aria-hidden="true"><img src="assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""></span><span class="brand-nom">TETU Industries</span></a>
     <div class="hd-tick" data-hd-tick aria-hidden="true">
       <ul data-hd-tick-l>
         <li class="hd-fait" data-hd-ou><span>Vous lisez</span><b></b></li>
@@ -780,7 +802,7 @@ body { background: var(--papier); color: var(--ink); }
 </section>
 </main>
 
-<footer class="foot" id="pied">
+<footer class="foot foot-grave" id="pied">
   <div class="wrap foot-cta" id="rdv">
     <h2>Une boutique à&nbsp;lancer ou à&nbsp;refaire&nbsp;? <em>Parlons-&#8288;en 30&nbsp;minutes.</em></h2>
     <div class="foot-cta-side">
@@ -788,20 +810,17 @@ body { background: var(--papier); color: var(--ink); }
       <p>Gratuit, sans engagement. Avec moi, la personne qui fera le travail.</p>
     </div>
   </div>
-  <div class="wrap foot-grille">
+  <div class="wrap foot-rang">
     <div class="foot-id">
-      <p class="foot-nom"><img src="assets/logos/logo.svg" width="250" height="30" alt="TETU Industries" loading="lazy" decoding="async"></p>
-      <p class="foot-sous">Studio Shopify · Paris</p>
-      <p class="foot-contact"><a class="mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a><span>Réponse sous 24&nbsp;h ouvrées</span></p>
+      <p class="foot-marque"><img src="assets/logo/logo-ti-noir.svg" width="30" height="32" alt="" loading="lazy" decoding="async">TETU Industries</p>
+      <p class="foot-contact"><a class="mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a><span>Studio Shopify à Paris, réponse sous 24&nbsp;h ouvrées</span></p>
     </div>
-    <nav class="foot-col" aria-label="Le studio, pied de page"><p class="foot-h">Le studio</p><ul><li><a href="offre.html">Offre et prix</a></li><li><a href="index.html#methode">Méthode</a></li><li><a href="accompagnement.html">Accompagnement</a></li><li><a href="estimation.html" aria-current="page">Où en êtes-&#8288;vous&nbsp;?</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
-    <nav class="foot-col" aria-label="Voir, pied de page"><p class="foot-h">Voir</p><ul><li><a href="portfolio.html">Portfolio</a></li><li><a href="espace-client.html">Espace client</a></li><li><a href="espace-client/login.html">Connexion client</a></li><li><a href="rendez-vous.html">Réserver un appel</a></li></ul></nav>
-    <nav class="foot-col" aria-label="Informations, pied de page"><p class="foot-h">Informations</p><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">CGV prestations</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="plan-du-site.html">Plan du site</a></li></ul></nav>
+    <nav aria-label="Pied de page"><ul class="foot-liens"><li><a href="offre.html">Offre et prix</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="index.html#methode">Méthode</a></li><li><a href="accompagnement.html">Accompagnement</a></li><li><a href="estimation.html" aria-current="page">Où en êtes-vous&nbsp;?</a></li><li><a href="espace-client.html">Espace client</a></li><li><a href="espace-client/login.html">Connexion client</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
   </div>
-  <div class="foot-mot" aria-hidden="true" data-foot-word><img src="assets/logos/filigrane.svg" width="714" height="50" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-gravure" aria-hidden="true" data-foot-word><svg viewBox="0 0 1000 96" focusable="false"><g font-size="126"><text class="gr-bas" x="0" y="92.8" textLength="1000" lengthAdjust="spacingAndGlyphs">TETU INDUSTRIES</text><text class="gr-haut" x="0" y="90.4" textLength="1000" lengthAdjust="spacingAndGlyphs">TETU INDUSTRIES</text><text class="gr-fond" x="0" y="91.6" textLength="1000" lengthAdjust="spacingAndGlyphs">TETU INDUSTRIES</text></g></svg></div>
   <div class="wrap foot-bas">
-    <p class="foot-legal">Entrepreneur individuel (EI), micro-&#8288;entreprise&nbsp;· SIRET&nbsp;993&nbsp;357&nbsp;805&nbsp;00015&nbsp;· 61&nbsp;rue de&nbsp;Lyon, 75012&nbsp;Paris</p>
-    <p class="foot-legal foot-legal-2">TVA non applicable, art. 293&nbsp;B du CGI&nbsp;· © 2026 TETU Industries, dessiné et codé à Paris</p>
+    <ul class="foot-petits" aria-label="Informations légales"><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">CGV</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="plan-du-site.html">Plan du site</a></li></ul>
+    <p class="foot-legal"><span>© 2026 Maxence Tetu, EI</span><i> · </i><span>SIRET 993&nbsp;357&nbsp;805&nbsp;00015</span><i> · </i><span>61 rue de Lyon, 75012 Paris</span><i> · </i><span>TVA non applicable, art.&nbsp;293&nbsp;B du CGI</span></p>
   </div>
 </footer>
 <div class="mbar" data-mbar><p><b>Signature 2&nbsp;900&nbsp;€</b>Appel gratuit de 30&nbsp;min</p><a href="rendez-vous.html">Réserver un appel</a></div>

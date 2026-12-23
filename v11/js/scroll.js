@@ -143,19 +143,20 @@
       }, 0);
 
       // 2 — titres
-      tl.fromTo(L('title1'), { yPercent: 14, opacity: 0, rotation: -2 }, { yPercent: 0, opacity: 1, rotation: 0, duration: 0.9 }, 0.8);
-      tl.fromTo(L('title2'), { yPercent: 16, opacity: 0, rotation: 2 }, { yPercent: 0, opacity: 1, rotation: 0, duration: 0.9 }, 1.05);
+      /* 23/12 (A4) : les pièces arrivent de la table, écartées et inclinées (repris du « spectacle ») */
+      tl.fromTo(L('title1'), { xPercent: -12, yPercent: 20, opacity: 0, rotation: -7, scale: 0.94 }, { xPercent: 0, yPercent: 0, opacity: 1, rotation: 0, scale: 1, duration: 1, ease: 'expo.out' }, 0.8);
+      tl.fromTo(L('title2'), { xPercent: 12, yPercent: 22, opacity: 0, rotation: 6, scale: 0.94 }, { xPercent: 0, yPercent: 0, opacity: 1, rotation: 0, scale: 1, duration: 1, ease: 'expo.out' }, 1.05);
 
       // 3 — photos qui poussent derrière les titres
-      tl.fromTo(L('photo1'), { scale: 0.55, opacity: 0, rotation: -3 }, { scale: 1, opacity: 1, rotation: 0, duration: 1.1, ease: 'expo.out' }, 2.2);
-      tl.fromTo(L('photo2'), { scale: 0.55, opacity: 0, rotation: 3 }, { scale: 1, opacity: 1, rotation: 0, duration: 1.1, ease: 'expo.out' }, 2.45);
+      tl.fromTo(L('photo1'), { xPercent: -20, yPercent: 14, scale: 0.8, opacity: 0, rotation: -8 }, { xPercent: 0, yPercent: 0, scale: 1, opacity: 1, rotation: 0, duration: 1.2, ease: 'expo.out' }, 2.2);
+      tl.fromTo(L('photo2'), { xPercent: 18, yPercent: -10, scale: 0.8, opacity: 0, rotation: 9 }, { xPercent: 0, yPercent: 0, scale: 1, opacity: 1, rotation: 0, duration: 1.2, ease: 'expo.out' }, 2.45);
       tl.to(blue, { opacity: 0, duration: 0.6, ease: 'none' }, 3.1);
 
       // 4 — la page défile, la grille arrive
       tl.fromTo(page, { yPercent: 0 }, { yPercent: -50, duration: 1.6, ease: 'power2.inOut' }, 4.9);
       tl.fromTo(L('ctop'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8 }, 5.6);
       ['card1', 'card2', 'card3'].forEach(function (n, i) {
-        tl.fromTo(L(n), { yPercent: 18, opacity: 0, rotation: i === 1 ? 0 : (i ? 3 : -3) }, { yPercent: 0, opacity: 1, rotation: 0, duration: 0.9, ease: 'back.out(1.4)' }, 6 + i * 0.18);
+        tl.fromTo(L(n), { xPercent: (i - 1) * 10, yPercent: 26, opacity: 0, rotation: [-6, 3, 7][i] }, { xPercent: 0, yPercent: 0, opacity: 1, rotation: 0, duration: 1, ease: 'back.out(1.3)' }, 6 + i * 0.18);
       });
 
       // 5 — pointeur, clic, panier
