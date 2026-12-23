@@ -2708,5 +2708,12 @@ html:not(.js) .rdv-format{display:none}
   .page-home .opts-list li{display:grid;gap:.2rem;align-content:start;padding:.7rem 0}
   .page-home .opts-list b{font-size:var(--fs-2)}
 }
+/* portfolio sur PC : moins de vide entre deux projets (288 px avant à 1440) */
+@media (min-width:900px){
+  .page-portfolio .demo{padding-block:clamp(56px,5.6vw,88px)}
+}
 /* ---- fin A4 ---- */
 /* === /v12 === */
+/* 23/12 : plus de carte noire sur la page Espace client (site tout en clair) */
+:root .never-card:nth-child(1){background:var(--papier);color:var(--ink);border-color:var(--verm);--verm:#B8402B}
+:root .never-card:nth-child(1) p{color:var(--ink-2)}

@@ -362,8 +362,6 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 .hd2 .hd-cta:focus-visible .hd-cta-voile { opacity: 0; }
 @media (hover: hover) and (pointer: fine){.hd2 .hd-cta:hover .hd-cta-voile { opacity: 0; }}
 @media (prefers-reduced-motion: reduce){.hd2 .brand, .hd2 .brand-nom, .hd-tick, .hd-fait, .hd-fait.is-on, .hd-cta-fond, .hd-cta-voile, .hd-cta-voile > span { transition: none; }.hd2 .hd-cta { transition: color 0.35s, border-color 0.35s; }}
-@supports (animation-timeline:view()){@media (prefers-reduced-motion: no-preference){[data-reveal].ti-pres:not(.ti-vu) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: ti-in; animation-timeline: view(); animation-range: entry entry 180px; }}}
-@keyframes ti-in { 0% { opacity: 0; translate: 0px 16px; } }
 @media print{[data-reveal], .mani-t .w { animation: auto ease 0s 1 normal none running none !important; }}
 :root { --ouvre-x: 4%; --ouvre-r: 28px; }
 @media (max-width: 899px){:root { --ouvre-x: 2.5%; --ouvre-r: 18px; }}
@@ -493,6 +491,14 @@ body { background: var(--papier); color: var(--ink); }
           <li><a href="offre.html#clair"><span class="plan-t">Chaque offre en clair</span><span class="plan-d">Prix, délai, ce qui est compris, paiement, garanties</span><span class="plan-a" aria-hidden="true">→</span></a></li>
           <li><a href="offre.html#options"><span class="plan-t">Les options</span><span class="plan-d">Chaque ajout possible, avec son prix</span><span class="plan-a" aria-hidden="true">→</span></a></li>
           <li><a href="offre.html#risque"><span class="plan-t">Ce que vous risquez</span><span class="plan-d">Trois craintes, trois réponses écrites</span><span class="plan-a" aria-hidden="true">→</span></a></li>
+    <!-- liens-seo -->
+    <li><a href="creation-boutique-shopify.html"><span class="plan-t">Création de boutique Shopify</span><span class="plan-d">Ce qui est fait, ce qu’il faut préparer, le prix</span><span class="plan-a" aria-hidden="true">→</span></a></li>
+    <li><a href="refonte-boutique-shopify.html"><span class="plan-t">Refonte de boutique Shopify</span><span class="plan-d">Les signes qu’il faut refaire, et ce que vous gardez</span><span class="plan-a" aria-hidden="true">→</span></a></li>
+    <li><a href="migration-vers-shopify.html"><span class="plan-t">Migration vers Shopify</span><span class="plan-d">Depuis WooCommerce, Wix ou PrestaShop</span><span class="plan-a" aria-hidden="true">→</span></a></li>
+    <li><a href="audit-boutique-shopify.html"><span class="plan-t">Audit de boutique Shopify</span><span class="plan-d">Dix parties, un plan d’action, 390 €</span><span class="plan-a" aria-hidden="true">→</span></a></li>
+    <li><a href="extrait-audit-shopify.html"><span class="plan-t">Un extrait d’audit</span><span class="plan-d">Six parties du rapport, sur un concept du portfolio</span><span class="plan-a" aria-hidden="true">→</span></a></li>
+    <li><a href="cout-boutique-shopify.html"><span class="plan-t">Combien coûte une boutique Shopify</span><span class="plan-d">Chaque ligne de la facture, avec un calculateur</span><span class="plan-a" aria-hidden="true">→</span></a></li>
+    <!-- /liens-seo -->
           <li><a href="estimation.html"><span class="plan-t">Où en êtes-&#8288;vous&nbsp;?</span><span class="plan-d">Un ordre de prix si vous n’avez pas encore de boutique, un diagnostic si vous en avez une</span><span class="plan-a" aria-hidden="true">→</span></a></li>
           <li><a href="index.html#methode"><span class="plan-t">Méthode</span><span class="plan-d">Six étapes, du premier appel à la mise en ligne</span><span class="plan-a" aria-hidden="true">→</span></a></li>
           <li><a href="accompagnement.html"><span class="plan-t">Accompagnement</span><span class="plan-d">190&nbsp;€ par mois, après la mise en ligne</span><span class="plan-a" aria-hidden="true">→</span></a></li>

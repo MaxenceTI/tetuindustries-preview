@@ -589,7 +589,7 @@
         }
 
         if (trois.length) {
-          h += '<p class="aud-sous">' + (trois.length === 1 ? 'La correction qui rapporte le plus' : 'Les ' + (trois.length === 2 ? 'deux' : 'trois') + ' corrections qui rapportent le plus') + '</p><ol class="aud-reco">';
+          h += '<p class="aud-sous">' + (trois.length === 1 ? 'La correction à faire en premier' : 'Les ' + (trois.length === 2 ? 'deux' : 'trois') + ' corrections à faire en premier') + '</p><ol class="aud-reco">';
           trois.forEach(function (m) {
             h += '<li><span class="aud-reco-n" aria-hidden="true">' + (m.no < 10 ? '0' + m.no : m.no) + '</span><span>' + m.reco + '</span></li>';
           });
