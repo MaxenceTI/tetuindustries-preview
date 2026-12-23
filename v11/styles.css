@@ -974,42 +974,77 @@ html.menu-open .hd .hd-in{background:transparent;border-color:transparent;box-sh
 @media (max-width:520px){.demo-why{grid-template-columns:1fr}}
 .pf-desc b{font-weight:600;color:var(--ink)}
 
-/* ---------- Pied de page ---------- */
-.foot{position:relative;z-index:3;background:#0A0A0B;color:#fff;--f-dim:#B4B4BC;--f-line:rgba(255,255,255,.16);--f-acc:#DB5540}
+/* ---------- Pied de page (23/12) ----------
+   Clair, d'un seul sable, sans filet en haut : la dernière section s'y fond. L'appel, l'identité et trois
+   colonnes de liens, puis « TETU INDUSTRIES » en filigrane sur toute la largeur, puis les deux lignes légales. */
+.foot{position:relative;z-index:3;background:var(--sable);color:var(--ink);--f-dim:var(--ink-2);--f-line:rgba(74,52,28,.18);--f-acc:var(--verm-ink)}
 .foot a{color:inherit;text-decoration:none}
-.foot :focus-visible{outline-color:var(--f-acc)}
-.foot-cta{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:clamp(20px,4vw,60px);align-items:end;padding-block:clamp(46px,8svh,92px) clamp(32px,5svh,56px)}
-.foot-cta h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:var(--fs-5);letter-spacing:-.03em;line-height:1.08;max-width:15em;text-wrap:balance}
-.foot-cta h2 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:0;color:var(--f-acc)}
+.foot :focus-visible{outline-color:var(--verm)}
+.foot-cta{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:clamp(20px,4vw,60px);align-items:end;padding-block:clamp(56px,9svh,104px) clamp(32px,5svh,56px);border-bottom:1px solid var(--f-line)}
+.foot-cta h2{margin:0;font-family:var(--f-display);font-weight:560;font-size:var(--fs-5);letter-spacing:-.022em;line-height:1.08;max-width:15em;text-wrap:balance}
+.foot-cta h2 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.005em;color:var(--verm-ink)}
 .foot-cta-side{display:grid;gap:.8rem;justify-items:start}
-.foot-cta-side p{margin:0;color:var(--f-dim);font-size:var(--fs-2)}
-.foot .btn-verm{background:var(--f-acc);border-color:var(--f-acc);color:#0A0A0B}
-.foot .btn-verm .btn-ico{background:#0A0A0B;color:#fff}
+.foot-cta-side p{margin:0;max-width:34ch;color:var(--f-dim);font-size:var(--fs-2)}
+.foot .btn-verm{background:var(--verm);border-color:var(--verm);color:#fff}
+.foot .btn-verm .btn-ico{background:#fff;color:var(--verm)}
 
-/* la plaque : le nom est dedans, pas posé dessus */
-.foot-plaque{background:#fff;color:#0A0A0B}
-/* sans bande d appel au-dessus (rendez-vous), la plaque blanche suit un contenu blanc : un filet marque la limite */
-body:not(:has(.foot-cta)) .foot-plaque{border-top:1px solid var(--line)}
-.foot-plaque-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem 1.6rem;padding-block:.6rem}
-.foot-nom{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:700;font-size:clamp(1.05rem,2.5vw,1.52rem);letter-spacing:.13em;line-height:1}
-.foot-nom img{width:26px;height:auto;flex:none}
-.foot-sous{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.11em;text-transform:uppercase;color:#606068}
+/* l'identité et les trois colonnes */
+.foot-grille{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding-block:clamp(36px,6svh,60px) clamp(20px,3svh,32px)}
+.foot-id{display:grid;gap:.7rem;align-content:start;min-width:0}
+.foot-nom{margin:0;line-height:0}
+.foot-nom img{display:block;width:auto;height:clamp(24px,1.1rem + .6vw,30px);max-width:100%}
+.foot-sous{margin:0;font-size:var(--fs-2);color:var(--ink-3)}
+.foot-contact{display:grid;gap:.1rem;margin:0;font-size:var(--fs-2)}
+.foot-contact span{font-size:var(--fs-1);color:var(--ink-3)}
+.foot a.mail{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere;transition:color .25s}
+.foot a.mail:focus-visible{color:var(--verm-ink)}@media (hover:hover) and (pointer:fine){.foot a.mail:hover{color:var(--verm-ink)}}
+.foot-col{min-width:0}
+.foot-h{margin:0 0 .5rem;font-size:var(--fs-1);font-weight:600;color:var(--ink-3)}
+.foot-col ul{display:grid;margin:0;padding:0;list-style:none}
+.foot-col a{position:relative;display:inline-flex;align-items:center;min-height:36px;font-size:var(--fs-2);line-height:1.3;transition:color .25s}
+.foot-col a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
+.foot-col a:focus-visible,.foot-col a[aria-current="page"]{color:var(--verm-ink)}
+.foot-col a:focus-visible::after,.foot-col a[aria-current="page"]::after{transform:scaleX(1)}
+@media (hover:hover) and (pointer:fine){.foot-col a:hover{color:var(--verm-ink)}.foot-col a:hover::after{transform:scaleX(1)}}
+
+/* le filigrane : le nom dessiné du logo, à la largeur de la page, à peine plus foncé que le sable */
+.foot-mot{width:min(100% - 2*var(--gut),var(--maxw));margin:clamp(8px,2vw,24px) auto clamp(12px,1.8vw,26px);line-height:0;overflow:hidden}
+.foot-mot img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference){
+  .foot-mot img{transition:transform 1.3s var(--ease-out),opacity .9s var(--ease-out)}
+  html.js .foot-mot.is-wait img{transform:translateY(40%);opacity:0}
+}
 
 /* le colophon */
-.foot-bas{display:grid;gap:.8rem;padding-block:clamp(18px,3svh,28px) clamp(22px,3.5svh,34px)}
-/* séparateur à GAUCHE de chaque lien ; la liste est décalée d une marge et rognée à gauche, donc le
-   séparateur du lien qui ouvre une ligne (le premier, ou celui qui passe à la ligne) ne se voit jamais.
-   Avant : séparateur à droite, et le dernier lien d une ligne le gardait au bout (768 px). */
-.foot-nav{display:flex;flex-wrap:wrap;gap:0;margin-left:-.85rem;clip-path:inset(-12px -12px -12px .85rem)}
-.foot-nav a{position:relative;padding:.26rem .85rem;font-size:var(--fs-2);color:#fff;transition:color .25s}
-.foot-nav a::before{content:"";position:absolute;left:0;top:50%;width:1px;height:12px;margin-top:-6px;background:var(--f-line)}
-.foot-nav a:focus-visible,.foot-nav a[aria-current="page"]{color:var(--f-acc)}@media (hover:hover) and (pointer:fine){.foot-nav a:hover{color:var(--f-acc)}}
-.foot-legal{margin:0;font-family:var(--f-mono);font-size:var(--fs-1);line-height:1.75;letter-spacing:.015em;color:var(--f-dim)}
-.foot-legal a{color:var(--f-dim);border-bottom:1px solid var(--f-line);overflow-wrap:anywhere}
-.foot-legal a:focus-visible{color:#fff;border-bottom-color:#fff}@media (hover:hover) and (pointer:fine){.foot-legal a:hover{color:#fff;border-bottom-color:#fff}}
-@media (max-width:900px){.foot-cta{grid-template-columns:1fr;align-items:start}}
-@media (max-width:520px){.foot-cta-side .btn{width:100%}.foot-nav{gap:.05rem .95rem;margin-left:0;clip-path:none}.foot-nav a{padding:.65rem 0}.foot-nav a::before{display:none}}
-body:has(.mbar) .foot-bas{padding-bottom:calc(clamp(22px,3.5svh,34px) + 0px)}
+.foot-bas{display:grid;gap:.35rem;padding-block:clamp(14px,2.5svh,22px) clamp(22px,3.5svh,34px);border-top:1px solid var(--f-line)}
+.foot-legal{margin:0;font-size:var(--fs-1);line-height:1.7;color:var(--ink-3)}
+/* l'ancien pied (plaque + liens en ligne) reste en place sur les pages d'essai qui n'ont pas été refaites :
+   ses règles sont gardées, limitées à son balisage (.foot-plaque, .foot-nav), et passées en clair */
+.foot-plaque{background:var(--papier);color:var(--ink);border-top:1px solid var(--f-line)}
+.foot-plaque-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem 1.6rem;padding-block:.6rem}
+.foot-plaque .foot-nom{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:700;font-size:clamp(1.05rem,2.5vw,1.52rem);letter-spacing:.13em;line-height:1}
+.foot-plaque .foot-nom img{width:26px;height:auto;flex:none}
+.foot-plaque .foot-sous{font-size:var(--fs-1);color:var(--ink-3)}
+.foot-bas:has(.foot-nav){gap:.8rem}
+.foot-nav{display:flex;flex-wrap:wrap;gap:.05rem .95rem}
+.foot-nav a{position:relative;padding-block:.65rem;font-size:var(--fs-2);color:var(--ink);text-decoration:none;transition:color .25s}
+.foot-nav a:focus-visible,.foot-nav a[aria-current="page"]{color:var(--f-acc)}
+@media (hover:hover) and (pointer:fine){.foot-nav a:hover{color:var(--f-acc)}}
+.foot-legal a{color:inherit;border-bottom:1px solid var(--f-line);overflow-wrap:anywhere}
+@media (max-width:900px){
+  .foot-cta{grid-template-columns:1fr;align-items:start}
+  .foot-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+  .foot-id{grid-column:1/-1}
+  .foot-col:last-child{grid-column:1/-1}
+  .foot-col:last-child ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+}
+@media (max-width:520px){
+  .foot-cta-side .btn{width:100%}
+  .foot-cta-side p{max-width:none}
+  .foot-col a{min-height:44px}
+  .foot-col a::after{bottom:11px}
+}
+@media (pointer:coarse){.foot-col a{min-height:44px}.foot-col a::after{bottom:11px}}
 
 /* ---------- Rendez-vous : choix du créneau ---------- */
 .cren{display:grid;gap:.7rem;margin:1.3rem 0 1rem}
@@ -1821,8 +1856,6 @@ html.menu-open .pfn,body:has(.vw.is-open) .pfn{opacity:0;visibility:hidden}
 /* la capsule garde ses couleurs claires au-dessus des parties sombres : un objet
    stable, toujours au même endroit, qui ne clignote pas du blanc au noir.
    Ce sont les valeurs claires de :root, redites ici parce que html[data-theme="dark"] les remplace. */
-html[data-theme="dark"] .hd2.is-compact{--paper:#FFFFFF;--ink:#0A0A0B;--ink-2:#3B3B40;--ink-3:#606068;--verm:#B8402B;--on-verm:#FFFFFF;--line:rgba(10,10,11,.14);--edge:rgba(10,10,11,.16)}
-html[data-theme="dark"] .hd2.is-compact img[src*="logo-ti-noir"]{filter:none}
 /* sur téléphone, le flou coûte cher au défilement : un fond plein (à 95 %, sans flou, le texte
    de la page se lisait encore à travers les faits de la barre) */
 @media (max-width:899px){
@@ -2004,8 +2037,6 @@ html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd
    clip-path seulement, posé à l'approche et ôté une fois ouvert (TI.approche, js/v12.js). */
 @supports (animation-timeline:view()){
 @media (prefers-reduced-motion:no-preference){
-.cu-sec.ti-pres:not(.ti-vu),.cq-sec.ti-pres:not(.ti-vu){animation:ti-ouvre 1s linear both;animation-timeline:view();animation-range:entry 0% entry 60vh}
-.foot.ti-pres:not(.ti-vu){animation:ti-feuille 1s linear both;animation-timeline:view();animation-range:entry 0% entry min(45vh,100%)}
 }}
 :root{--ouvre-x:4%;--ouvre-r:28px}
 @media (max-width:899px){:root{--ouvre-x:2.5%;--ouvre-r:18px}}
@@ -2060,4 +2091,320 @@ html.menu-open .hd2 .hd-nav,html.menu-open .hd2 .hd-tick,html.menu-open .hd2 .hd
 .rdv-reco input::placeholder{color:var(--ink-3)}
 .rdv-reco input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
+/* ======================================================================
+   DIRECTION A POUSSÉE, TOUT EN CLAIR (23/12, choix de Max)
+   Reprise sur tout le site des essais essai-fluide.css (plus aucune section noire, harmonie des fonds)
+   et essai-da-a2.css (logo redessiné, papier chaud, vermillon AA, titres, moins de pastilles).
+   Les sélecteurs des essais commençaient par la classe de la page d'essai ; ils commencent ici par
+   :root, qui pèse le même poids : les règles passent devant celles de styles.css sans !important.
+   ====================================================================== */
+/* ---------- Jetons ---------- */
+:root{
+  /* fonds : une seule famille chaude. Une carte n'a jamais la teinte de son fond. */
+  --papier:#FCFAF6;      /* fond de page, cartes posées sur le sable */
+  --sable:#F3EDE3;       /* bandes de section, cartes posées sur le papier */
+  --sable-fonce:#EAE1D3; /* tuiles, puits, survols : jamais de texte vermillon dessus */
+  --sable-2:var(--sable-fonce);
+  --paper:var(--papier);--paper-2:var(--sable);--paper-3:var(--sable-fonce);
+  --fondu:clamp(80px,4rem + 6vw,180px); /* hauteur du fondu papier / sable */
+  /* encres chaudes */
+  --ink:#17140F;         /* 17,6:1 sur papier, 15,6:1 sur sable */
+  --ink-2:#4A443C;       /* 8,3:1 sur sable */
+  --ink-3:#6B645A;       /* 5,6:1 sur papier, 5,0:1 sur sable, 4,5:1 sur sable foncé */
+  --sable-gris:var(--ink-2);--sable-gris-2:var(--ink-3);
+  --line:rgba(74,52,28,.15);--edge:rgba(74,52,28,.20);--sable-trait:rgba(74,52,28,.14);
+  /* vermillon : un aplat pour l'action, une encre un peu plus sombre pour le texte */
+  --verm:#B8402B;        /* fond des boutons : texte blanc 5,5:1 */
+  --verm-fonce:#9C3422;  /* survol des boutons : texte blanc 7,2:1 */
+  --verm-ink:#A93A26;    /* texte vermillon : 6,0:1 sur papier, 5,4:1 sur sable, 4,9:1 sur sable foncé */
+  --verm-light:#B8402B;
+  --on-verm:#FFFFFF;
+  /* trois familles : Unbounded (titres), DM Sans (tout ce qui se lit), Newsreader (italique, manifeste).
+     L'ancienne mono pointe sur DM Sans : les repères chiffrés gardent des chiffres de même largeur
+     (font-variant-numeric ci-dessous), les étiquettes deviennent du texte, plus des capitales espacées. */
+  --f-mono:"DM Sans","DM Sans Fb",ui-sans-serif,sans-serif;
+  /* rayons : trois valeurs, plus la pilule réservée aux boutons */
+  --r-s:6px;--r-m:12px;--r-l:20px;--r-2:var(--r-m);--r-btn:999px;
+  /* espacements : pas de 8, une seule respiration de section */
+  --e-1:4px;--e-2:8px;--e-3:12px;--e-4:16px;--e-5:24px;--e-6:32px;--e-7:48px;--e-8:64px;
+  --sec-y:clamp(72px,3.5rem + 5vw,144px);
+  --sp-4:clamp(32px,1.5rem + 2vw,48px);
+  --sp-5:var(--sec-y)
+}
+body{background:var(--papier);color:var(--ink)}
+::selection{background:rgba(184,64,43,.18);color:inherit}
+
+/* ---------- 1. Plus de noir : avant / après (accueil) ---------- */
+:root .cu-sec{
+  background:var(--sable);color:var(--ink);
+  --cq-verm:var(--verm-ink);--cq-gris:var(--sable-gris);
+  border-block:0
+}
+:root .cu-sec::before{display:none}
+:root .cu-sec .h2{color:var(--ink)}
+:root .cu{box-shadow:0 0 0 1px var(--sable-trait),0 30px 60px -36px rgba(74,52,28,.45);border-radius:var(--r-m);overflow:hidden}
+:root .cu-et-g{background:rgba(255,255,255,.92);color:var(--ink)}
+:root .cu-rond{box-shadow:0 0 0 4px #fff,0 6px 20px -8px rgba(74,52,28,.55)}
+
+/* ---------- 1. Plus de noir : le composeur (offre) ---------- */
+:root .cq-sec{
+  background:var(--sable);color:var(--ink);
+  border-block:0;
+  --cq-trait:rgba(74,52,28,.16);--cq-trait-2:rgba(74,52,28,.10);
+  --cq-gris:var(--sable-gris);--cq-gris-2:var(--sable-gris-2);--cq-verm:var(--verm-ink)
+}
+:root .cq-sec::before{display:none}
+:root .cq-sec::after{display:none}
+:root .cq-sec .h2{color:var(--ink)}
+:root .cq-dock{background:rgba(255,255,255,.72);border-color:var(--cq-trait);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 18px 40px -30px rgba(74,52,28,.5)}
+:root .cq-pas b{color:var(--ink)}
+:root .cq-tu{background:rgba(255,255,255,.62);color:var(--ink);border-color:var(--cq-trait)}
+@media (hover:hover) and (pointer:fine){:root .cq-tu:hover{background:#fff;border-color:rgba(74,52,28,.26)}}
+:root .cq-tu[aria-pressed="true"]{background:linear-gradient(180deg,rgba(219,85,64,.13),rgba(219,85,64,.06)),#fff;border-color:rgba(184,64,43,.5);box-shadow:0 8px 22px -14px rgba(184,64,43,.7)}
+:root .cq-tu[aria-pressed="true"] .cq-tu-p{color:var(--ink)}
+:root .cq-devis{background:#fff;box-shadow:0 0 0 1px var(--sable-trait),0 26px 60px -34px rgba(74,52,28,.55)}
+:root .bq{border-color:var(--sable-trait);box-shadow:0 2px 6px rgba(74,52,28,.10),0 28px 70px -34px rgba(74,52,28,.55)}
+:root .bq-chrome{background:linear-gradient(180deg,#F7F3EC,#ECE5D9);border-bottom-color:var(--sable-trait)}
+:root .bq-feux i{background:rgba(74,52,28,.22)}
+:root .bq-url{background:rgba(255,255,255,.8);color:var(--sable-gris)}
+
+/* ---------- 1. Plus de noir : barre d'appel du téléphone ----------
+   même capsule claire que l'en-tête ; le bouton vermillon reste le seul aplat fort */
+:root .mbar{background:#fff;color:var(--ink);border:1px solid rgba(10,10,11,.10);box-shadow:0 16px 36px -18px rgba(10,10,11,.45);--verm:#B8402B;--on-verm:#fff}
+:root .mbar p b{color:var(--verm-ink)}
+
+/* ---------- Défilement natif : l'aperçu du composeur ne retient plus la molette ----------
+   Avec Lenis, la molette faisait toujours défiler la page, même au-dessus de l'aperçu de boutique.
+   En défilement natif, l'aperçu (overflow:auto + overscroll-behavior:contain) prenait la molette et la
+   page restait bloquée tant que la souris était dessus. À la souris, il défile donc seulement quand le
+   composeur le fait défiler (scrollTo reste possible en overflow:hidden) ; au doigt, rien ne change. */
+@media (hover:hover) and (pointer:fine){
+  :root .bq-vue{overflow-y:hidden;overscroll-behavior:auto}
+}
+
+/* ---------- 1. Plus de noir : les grandes cartes ----------
+   Signature, l'avis de Doriane (portfolio), « Votre question n'y est pas ? » et l'Accompagnement payant
+   restent mises en avant, par un fond sable et un cadre, plus par un aplat noir. */
+:root .o-sig,:root .quote,:root .faq2-card,:root .ac-ph.ac-3{
+  --verm:#B8402B;--on-verm:#fff;
+  background:var(--sable);color:var(--ink)
+}
+:root .o-sig{box-shadow:inset 0 0 0 2px #B8402B,0 30px 60px -40px rgba(184,64,43,.55)}
+:root .o-sig .o-tag,:root .o-sig .o-delay{color:var(--sable-gris)}
+:root .o-sig .o-delay b,:root .o-sig .o-price{color:var(--ink)}
+:root .quote{box-shadow:inset 0 0 0 1px var(--sable-trait)}
+:root .quote-meta,:root .quote figcaption{color:var(--sable-gris)}
+:root .quote .link-arrow{color:var(--verm-ink)}
+:root .quote::before{opacity:.22}
+:root .faq2-card{box-shadow:inset 0 0 0 1px var(--sable-trait)}
+:root .faq2-card p{color:var(--sable-gris)}
+:root .faq2-card .btn-ink{background:var(--ink);color:#fff;border-color:var(--ink)}
+:root .ac-ph.ac-3{border-color:#B8402B;box-shadow:inset 0 0 0 1px #B8402B}
+
+/* ---------- 1. Plus de noir : la pastille du portfolio ---------- */
+:root .pfn{background:#fff;color:var(--ink);border:1px solid rgba(10,10,11,.10);box-shadow:0 16px 36px -18px rgba(10,10,11,.45)}
+:root .pfn-b{color:var(--ink)}
+:root .pfn-cur{background:var(--sable);color:var(--ink)}
+:root .pfn-n{color:var(--sable-gris)}
+:root .pfn-bar{background:rgba(74,52,28,.16)}
+@media (hover:hover) and (pointer:fine){:root .pfn-b:hover,:root .pfn-cur:hover{background:var(--sable-2)}}
+
+/* ---------- 4. Harmonie des fonds ----------
+   Trois teintes, une seule famille chaude :
+     papier #FCFAF6 : fond de page, et cartes posées sur le sable ;
+     sable  #F3EDE3 : bandes de section, et cartes posées sur le papier ;
+     sable foncé #EAE1D3 : tuiles, puits, survols.
+   Règle : une carte est toujours d'une autre teinte que son fond (sable sur papier, papier sur sable),
+   jamais d'une teinte voisine. Les gris froids du site sont remplacés par le sable (voir --paper-2 / --paper-3).
+   Rythme : une bande sable toutes les trois sections environ, entrée et sortie en fondu (--fondu),
+   sans filet dur ni halo coloré au bord. La dernière section glisse dans le sable du pied de page. */
+
+/* les bandes sable : fondu en entrée et en sortie */
+:root #avant-apres,:root #composer,
+:root #le-test,:root #ma-boutique,:root #perche{
+  background:linear-gradient(180deg,var(--papier) 0,var(--sable) var(--fondu),var(--sable) calc(100% - var(--fondu)),var(--papier) 100%);
+  border-block:0
+}
+/* fin de page : la dernière section se fond dans le pied de page (même sable, sans filet) */
+.page-home #a-propos{background:linear-gradient(180deg,var(--papier) calc(100% - var(--fondu)),var(--sable) 100%)}
+:root #risque,:root main>section.proof:last-of-type{background:linear-gradient(180deg,var(--papier) 0,var(--sable) var(--fondu))}
+:root #risque~.sec{background:var(--sable)}
+
+/* sur le sable, les cartes secondaires passent au papier (sinon elles disparaissent sur leur fond) */
+:root :is(#avant-apres,#composer,#le-test,#ma-boutique,#perche,#risque,#risque~.sec,main>section.proof:last-of-type,.foot){--paper-2:var(--papier)}
+:root main>section.proof:last-of-type .quote{background:var(--papier)}
+/* dans une carte papier posée sur le sable, l'encart reste sable */
+:root #risque .risq-c{background:var(--sable)}
+
+/* l'offre : Signature est la seule carte teintée (sable + cadre vermillon), les trois autres sont papier */
+:root .o-plus{background:var(--papier)}
+
+/* ---------- 2. Typographie ---------- */
+/* Unbounded un cran plus légère et moins serrée : elle reste forte sans faire « Web3 » */
+:root :is(.h1,.h2,.o-name,.o-price,.ac-ph h3,.piece-t,.mstep h3,.fact-n,.pf-card h3,.cmp-price td,.foot-cta h2){font-weight:560;letter-spacing:-.022em}
+:root .h2{font-size:clamp(1.75rem,1.05rem + 2.3vw,3.25rem);line-height:1.06}
+/* par défaut, l'italique d'un titre de section reste dans la phrase, à l'encre : plus de ligne vermillon à part */
+:root .h2 em{display:inline;font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.005em;color:var(--ink-2);font-size:1.04em;line-height:1}
+/* les chiffres de prix et de listes : DM Sans tabulaires là où l'on compare */
+:root :is(.o-list,.cmp,.opts-list,.test-b-l){font-variant-numeric:tabular-nums}
+
+/* Étiquettes (anciens surtitres en mono capitales) : DM Sans, en minuscules, vermillon */
+:root .kicker{display:flex;align-items:center;gap:10px;margin:0 0 var(--e-4);font-family:var(--f-body);font-size:var(--fs-2);font-weight:600;letter-spacing:0;text-transform:none;color:var(--verm-ink)}
+:root .kicker::before{content:"";flex:none;width:11px;height:12.7px;background:url("assets/logos/signe-vermillon.svg") center/contain no-repeat}
+
+/* Toutes les petites étiquettes en mono capitales passent en DM Sans, casse normale */
+:root :is(.o-tag,.ph-k,.piece-n,.mstep-k,.mstep-dl dt,.meth-of,.ac-when,.opts-t,.pf-tag,.cmp-tag,.cmp tbody th,.cmp-card dt,.crumb,.bring b,.cote b,.ac-steps .k,.ac-tbl th,.pf-index-h,.menu-h,.menu-shops small,.demo-why dt,.foot-sous,.cren-h,.plan-ty,.pfn-ty,.est-r h3,.est-tot b,.est-voir p,.aj-det-k,.est-opt-h,.aud-sous,.parc-k,.hd-fait span,.bq-etat,.bq-collk,.cq-devis-t p,.cq-devis-id dt,.cu-et,.hb-cote,.vw-t span){font-family:var(--f-body);letter-spacing:.01em;text-transform:none}
+:root :is(.o-tag,.ph-k,.piece-n,.mstep-k,.meth-of,.opts-t,.pf-index-h,.menu-h,.cmp-tag){font-weight:600;font-size:var(--fs-1)}
+:root :is(.pf-n,.pf-go,.menu-n,.plan-n,.est-n,.aud-n,.aud-reco-n,.pfn-n,.cq-pas,.cq-tu-p,.cq-devis-n,.cq-devis-li b,.test-b-l span,.faq2-f sup,.pf-f sup,.opts-list small,.aj-leg,.aj-det-p span,.aj-li-c,.aj-li-p,.aud-note span,.aud-reste,.foot-legal,.piece-l li::before,.ac-lanc span,.film-cap){font-family:var(--f-body);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* ---------- 3. Quatre compositions de titre ----------
+   A « Une »      : premier écran, centré, la ligne italique vermillon est gardée (c'est la seule, avec le pied).
+   B « Filet »    : un filet pleine largeur, l'étiquette posée dessus, titre à gauche, chapô à droite.
+                    Avant / après, offre, preuves, accompagnement.
+   C « Colonne »  : titre plus petit dans la colonne de gauche, l'italique devient une deuxième graisse d'Unbounded.
+                    Portfolio, construction, diagnostic, méthode, espace client, questions.
+   D « Manifeste »: le texte d'à propos en Newsreader romain, sans étiquette visible au-dessus du titre.
+   « Pour qui » reprend B sans chapô ; la bande finale du pied garde l'italique vermillon (A). */
+
+/* B « Filet » */
+:root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head{
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,5vw,96px);align-items:end;
+  max-width:none;margin-bottom:clamp(32px,2rem + 1.5vw,56px);padding-top:var(--e-4);border-top:1px solid var(--ink)
+}
+:root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .kicker{grid-column:1/-1;margin-bottom:clamp(20px,1rem + 1.5vw,40px)}
+:root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .h2{grid-column:1;max-width:15em}
+:root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .sec-lead{grid-column:2;margin:0;max-width:30em;padding-bottom:.35em;font-size:var(--fs-3);color:var(--ink-2)}
+@media (max-width:899px){
+  :root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head{grid-template-columns:minmax(0,1fr)}
+  :root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .sec-lead{grid-column:1;margin-top:var(--e-4)}
+}
+
+/* C « Colonne » : titre compact, l'italique devient Unbounded légère, à l'encre secondaire */
+:root :is(#portfolio,#construction,#le-test,#methode,#ma-boutique,#faq) .h2{font-size:clamp(1.6rem,1.05rem + 1.7vw,2.6rem);line-height:1.08}
+:root :is(#portfolio,#construction,#le-test,#methode,#ma-boutique,#faq) .h2 em{display:inline;font-family:var(--f-display);font-style:normal;font-weight:300;font-size:1em;letter-spacing:-.022em;color:var(--ink-3)}
+/* l'espace client mettait l'italique à la ligne (styles.css) : il reste dans la phrase */
+:root .space .h2 em{display:inline}
+
+/* D « Manifeste » : Newsreader romain, le seul paragraphe dit à la première personne en grand */
+:root #a-propos .kicker{margin-bottom:var(--e-5)}
+:root .mani-t{max-width:24em;font-family:var(--f-serif);font-weight:400;font-size:clamp(1.65rem,1rem + 2.4vw,3.35rem);line-height:1.18;letter-spacing:-.012em;font-variation-settings:"opsz" 72}
+:root .mani-t em{font-family:var(--f-serif);font-style:italic;color:var(--verm-ink)}
+:root .mani-foot{border-top-color:var(--line)}
+
+/* A « Une » : le premier écran garde sa composition, plus calme */
+:root .hero2 .h1{font-weight:560;letter-spacing:-.025em}
+:root .hero2 .h1 em,:root .page-hero .h1 em{color:var(--verm-ink);letter-spacing:-.005em}
+/* la pastille « Studio Shopify indépendant · Paris » devient une ligne de texte signée de l'hexagone */
+:root .hero-chip{gap:9px;padding:0;border:0;border-radius:0;background:none;font-size:var(--fs-2);font-weight:500;color:var(--ink-2)}
+:root .hero-chip .dot{width:12px;height:13.9px;border-radius:0;box-shadow:none;animation:none;background:url("assets/logos/signe-vermillon.svg") center/contain no-repeat}
+/* les trois repères sous les boutons : DM Sans, séparés par des filets au lieu de points vermillon */
+:root .hero2-facts{gap:.3rem 0;font-family:var(--f-body);font-size:var(--fs-2);letter-spacing:0;text-transform:none;color:var(--ink-3)}
+:root .hero2-facts li{padding:0 1rem}
+:root .hero2-facts li+li{border-left:1px solid var(--edge)}
+:root .hero2-facts li::before{display:none}
+:root .hero2-facts b{font-weight:600;color:var(--ink)}
+@media (max-width:599px){
+  :root .hero2-facts{flex-direction:column;align-items:center;gap:.15rem}
+  :root .hero2-facts li+li{border-left:0}
+}
+
+/* ---------- 4. Moins de pastilles ---------- */
+/* filtres du portfolio et des questions : des onglets soulignés, plus des pilules */
+:root :is(.pf-filters,.faq2-fam){gap:.15rem 1.35rem}
+:root :is(.pf-f,.faq2-f){min-height:44px;padding:.35rem 0;border:0;border-radius:0;background:none;color:var(--ink-2);box-shadow:inset 0 -1px 0 transparent;transition:color .2s,box-shadow .2s}
+@media (hover:hover) and (pointer:fine){:root :is(.pf-f,.faq2-f):hover{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}}
+:root :is(.pf-f,.faq2-f)[aria-pressed="true"]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--verm)}
+:root :is(.pf-f,.faq2-f) sup{font-size:11px;color:var(--ink-3)}
+:root :is(.pf-f,.faq2-f)[aria-pressed="true"] sup{color:var(--verm-ink)}
+:root :is(.pf-f,.faq2-f):focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+
+/* étiquettes posées sur l'avant / après : petits cartouches à angles nets */
+:root .cu-et{padding:5px 9px;border-radius:var(--r-s);font-size:12px;font-weight:600}
+
+/* « Réalisation · en ligne » : plus de point vermillon */
+:root .pf-tag{font-size:var(--fs-1);color:var(--ink-3)}
+:root .pf-tag.is-real b::before{display:none}
+:root .pf-tag.is-real b{color:var(--verm-ink);font-weight:600}
+
+/* étapes de construction : numéros en texte, l'étape en cours soulignée d'un filet vermillon */
+:root .build-steps li{border-radius:var(--r-s)}
+:root .build-steps .n{width:auto;height:auto;min-width:1.6rem;border:0;border-radius:0;background:none!important;font-size:var(--fs-1);font-weight:600;color:var(--ink-3)!important;font-variant-numeric:tabular-nums}
+:root .build-steps li.is-cur{background:var(--sable);color:var(--ink);transform:none;box-shadow:inset 3px 0 0 var(--verm)}
+:root .build-steps li.is-cur .n{color:var(--verm-ink)!important}
+
+/* accompagnement : le numéro dans un rond vermillon devient un chiffre */
+:root .ac-n{width:auto;height:auto;border:0;border-radius:0;background:none;color:var(--verm-ink);font-size:var(--fs-4);font-weight:560}
+:root .ac-when{font-size:var(--fs-1);font-weight:600;color:var(--ink-3)}
+
+/* coches de l'espace client : un trait, plus un rond noir */
+:root .ticks li::before{content:"";top:.5em;width:.85rem;height:.45rem;border-radius:0;background:none;border-left:2px solid var(--verm);border-bottom:2px solid var(--verm);transform:rotate(-45deg)}
+
+
+/* ---------- 5. Cartes, rayons, fonds ---------- */
+:root :is(.o-card,.gar,.piece,.ac-ph,.faq2-card,.quote,.risq-c,.est-card){border-radius:var(--r-l)}
+:root :is(.o-card,.gar,.piece,.ac-ph){border-color:var(--line)}
+:root .mstep-ico{border-radius:var(--r-m);background:var(--sable)}
+:root .gar{background:var(--sable)}
+:root .gar-no{background:var(--papier)}
+:root .gar-list li{border-top-color:var(--line)}
+/* l'accompagnement payant : sable et cadre vermillon, comme Signature */
+:root .ac-ph.ac-3{background:var(--sable);color:var(--ink);border-color:var(--verm);box-shadow:inset 0 0 0 1px var(--verm)}
+:root .ac-ph.ac-3 .ac-n{color:var(--verm-ink)}
+:root .ac-ph.ac-3 :is(.ac-when,.ac-price){color:var(--ink-2)}
+/* Signature : la carte mise en avant garde son cadre vermillon, sur sable */
+:root .o-sig{--verm:#B8402B;--on-verm:#fff;background:var(--sable);color:var(--ink);box-shadow:inset 0 0 0 2px var(--verm),0 30px 60px -44px rgba(120,40,20,.55)}
+
+/* ---------- 6. Boutons : vermillon AA, pilule réservée aux boutons ---------- */
+:root .btn-verm{background:var(--verm);border-color:var(--verm);color:#fff}
+:root .btn-verm .btn-ico{background:#fff;color:var(--verm)}
+@media (hover:hover) and (pointer:fine){
+  :root .btn-verm:hover{background:var(--verm-fonce);border-color:var(--verm-fonce)}
+}
+:root .btn-ink{background:var(--ink);border-color:var(--ink);color:var(--papier)}
+:root .btn-line{border-color:rgba(23,20,15,.35);color:var(--ink)}
+:root :is(.btn,.hd-cta):focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+
+/* ---------- 7. En-tête : la capsule repliée, en papier, angles de 16 ---------- */
+:root .hd2.is-compact .hd-in{background:color-mix(in srgb,var(--papier) 96%,transparent);border-color:var(--line);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 30px -24px rgba(74,52,28,.45)}
+@media (max-width:899px){:root .hd2.is-compact .hd-in{background:var(--papier)}}
+:root .hd2 .hd-in{border-radius:16px}
+:root .mbar{border-radius:16px}
+:root .hd-fait span{font-weight:600;letter-spacing:.01em;text-transform:none}
+
+/* ---------- 9. Rythme : une seule respiration de section ---------- */
+.page-home main>section:not(.hero2,.facts,.build){padding-block:var(--sec-y)}
+:root .facts{padding-bottom:var(--e-7)}
+
+/* ---------- 10. Ajustements ---------- */
+/* « Notez-la » ne se coupe plus au trait d'union : l'italique du diagnostic part à la ligne */
+:root #le-test .h2 em{display:block}
+:root .skip{border-radius:var(--r-s)}
+/* « Filet » : l'italique part à la ligne (c'était déjà le cas sur quatre titres sur cinq), à l'encre, jamais coupé en milieu de ligne */
+:root :is(#avant-apres,#offre,#avis,#accompagnement,#pour-qui) .sec-head .h2 em{display:block;margin-top:.04em}
+
+/* ---------- Défauts relevés par A1 (23/12) ---------- */
+/* Comparatif de l'offre : les intitulés de colonnes ne se coupent plus au milieu d'un mot.
+   Le corps du titre suit la largeur de l'écran entre 900 et 1 400 px (Accompagnement tient sur une ligne à 1 100 px). */
+:root .cmp thead th{overflow-wrap:normal;word-break:normal;hyphens:none;-webkit-hyphens:none}
+@media (min-width:900px) and (max-width:1399px){:root .cmp thead th{font-size:clamp(.95rem,.18rem + 1.35vw,var(--fs-3))}}
+/* Accompagnement, « en clair » : dix lignes contre trois encadrés, la carte était deux fois plus haute que sa voisine.
+   Sur ordinateur, la carte prend toute la largeur, le tableau se lit en deux colonnes (de haut en bas, puis à droite)
+   et « Hors forfait » passe dessous, en trois encadrés côte à côte. */
+@media (min-width:900px){
+  :root .rdv-grid:has(.ac-tbl){grid-template-columns:minmax(0,1fr);gap:clamp(40px,4vw,64px)}
+  :root .rdv-card:has(.ac-tbl) .ac-tbl{display:block}
+  :root .rdv-card:has(.ac-tbl) .ac-tbl tbody{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:clamp(28px,4vw,64px);margin-top:var(--e-5)}
+  :root .rdv-card:has(.ac-tbl) .ac-tbl tr{display:grid;grid-template-columns:minmax(9.5em,.4fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+  :root .rdv-card:has(.ac-tbl) .ac-tbl th,:root .rdv-card:has(.ac-tbl) .ac-tbl td{border:0}
+  :root .rdv-card:has(.ac-tbl) .h2{font-size:var(--fs-5)}
+  :root .rdv-card:has(.ac-tbl) .btn{width:auto}
+  :root .rdv-grid:has(.ac-tbl) .rdv-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  :root .rdv-grid:has(.ac-tbl) .rdv-item:hover{transform:none}
+}
+/* les cartes de rendez-vous gardent une ombre chaude et légère (l'ancienne, noire à 70 %, salissait le papier) */
+:root .rdv-card{box-shadow:0 34px 60px -46px rgba(74,52,28,.38)}
+
+/* « Parler de ce devis » (composeur de l'offre) : c'est l'appel à agir du bloc, il prend l'aplat vermillon des actions */
+:root .cq-devis-go{background:var(--verm);color:var(--on-verm)}
+@media (hover:hover) and (pointer:fine){:root .cq-devis-go:hover{background:var(--verm-fonce)}}
 /* === /v12 === */

@@ -25,13 +25,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://maxenceti.github.io/tetuindustries-preview/v11/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://maxenceti.github.io/tetuindustries-preview/v11/portfolio.html"}]}]}</script>
 <!-- /donnees -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="assets/logos/favicon.png" type="image/png">
+<meta name="theme-color" content="#FCFAF6">
+<link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logos/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/logos/favicon-16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
 <style id="critical-css">:root{--paper:#FFFFFF;--ink:#0A0A0B;--ink-2:#3B3B40;--verm-ink:#B8402B;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
 *,*::before,*::after{box-sizing:border-box}
@@ -79,16 +80,21 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .btn-verm .btn-ico{background:var(--on-verm);color:var(--verm)}
 .hero-soft{margin-top:1.1rem;font-size:var(--fs-2);color:var(--ink-2)}
 /* v12 critique : en-tête, menu fermé, premier écran */
+/* ---------- Jetons de la direction A poussée (23/12) ----------
+   Redits ici pour le premier rendu ; main.css (fin de styles.css) les porte pour le reste de la page.
+   Fonds d une seule famille chaude, encres chaudes, vermillon AA (aplat #B8402B, texte #A93A26),
+   trois familles de polices : --f-mono pointe sur DM Sans (chiffres tabulaires), IBM Plex Mono n est plus affichée. */
+:root{--papier:#FCFAF6;--sable:#F3EDE3;--sable-fonce:#EAE1D3;--paper:#FCFAF6;--paper-2:#F3EDE3;--paper-3:#EAE1D3;--ink:#17140F;--ink-2:#4A443C;--ink-3:#6B645A;--line:rgba(74,52,28,.15);--edge:rgba(74,52,28,.20);--verm:#B8402B;--verm-fonce:#9C3422;--verm-ink:#A93A26;--verm-light:#B8402B;--on-verm:#FFFFFF;--f-mono:"DM Sans","DM Sans Fb",ui-sans-serif,sans-serif}
 /* ---------- En-tête, état de départ ----------
    Ici seulement ce qui s affiche avant le moindre défilement. La barre repliée,
    la lecture (anneau, bouton qui se remplit) et la fin de page sont dans main.css.
    Les sélecteurs commencent par .hd2 pour passer devant les anciennes règles de styles.css. */
 .hd2 .hd-in{--gap:12px;gap:var(--gap);padding:6px 6px 6px 8px;border:1px solid transparent;border-radius:999px}
-.hd2 .brand{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:.65rem;min-height:44px;margin-right:0;color:var(--ink)}
-.hd2 .brand-rond{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--read-c,var(--ink)) calc(var(--read,0) * 360deg),color-mix(in srgb,var(--ink) 16%,transparent) 0)}
-.hd2 .brand-rond::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--paper)}
-.hd2 .brand-rond img{position:relative;z-index:1;width:22px;height:auto}
-.hd2 .brand-nom{display:block;min-width:0;max-width:12em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hd2 .brand{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;margin-right:0;padding-left:6px;color:var(--ink)}
+/* le logo dessiné : le signe, puis TETU / INDUSTRIES ; dans la barre repliée, le signe reste seul */
+.hd2 .brand-signe{display:block;flex:none;width:auto;height:36px}
+.hd2 .brand-nom{display:block;min-width:0;max-width:6em;overflow:hidden;white-space:nowrap}
+.hd2 .brand-nom img{display:block;width:auto;height:36px;max-width:none}
 /* Avant l arrivée de styles.css, la barre a déjà sa hauteur finale : les faits tiennent dans leur ligne,
    le bouton d appel a sa taille de bouton et son voile est posé par-dessus (sans cela : 196 px, puis 58).
    Les faits prennent la place libre (flex 1 1 0) au lieu de la largeur de leur texte : l arrivée de
@@ -127,20 +133,25 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
   .hd2 .menu-btn{width:44px;padding:0}
   .hd2 .menu-btn .t-open,.hd2 .menu-btn .t-close{display:none}
 }
-@media (max-width:374px){.hd2 .brand{gap:.5rem}.hd2 .brand-rond{width:36px;height:36px}.hd2 .brand-nom{font-size:.8125rem}.hd2 .hd-cta{--px:.8rem}}
+@media (max-width:640px){.hd2 .brand{gap:8px;padding-left:4px}.hd2 .brand-signe,.hd2 .brand-nom img{height:32px}}
+@media (max-width:374px){.hd2 .brand-signe,.hd2 .brand-nom img{height:28px}.hd2 .hd-cta{--px:.8rem}}
 
 .hero2{--peek:clamp(170px,29svh,290px);position:relative;z-index:2;background:var(--paper)}
 .hero2-pin{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center}
 .hero2-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.1svh,22px);padding:calc(var(--hd-h) + 20px) var(--gut) 26px;text-align:center}
 .hero2 .hero2-copy>*{margin:0}
-.hero2 .h1{max-width:17em;font-size:clamp(2rem,.7rem + 2.5vw + 1.7svh,4.4rem);line-height:1.04;text-wrap:balance}
+.hero2 .h1{font-weight:560;letter-spacing:-.025em;max-width:17em;font-size:clamp(2rem,.7rem + 2.5vw + 1.7svh,4.4rem);line-height:1.04;text-wrap:balance}
 .hero2 .h1 em{white-space:nowrap}@media (max-width:560px){.hero2 .h1 em{white-space:normal}}
 .hero2 .lead{max-width:35em;font-size:var(--fs-4);color:var(--ink-2);text-wrap:balance}
 .hero2 .btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
-.hero2-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.4rem;padding:0;list-style:none;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.hero2-facts li{display:flex;align-items:center;gap:.55rem}
-.hero2-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--verm)}
-.hero2-facts b{font-weight:400;color:var(--ink)}
+.hero2-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 0;padding:0;list-style:none;font-family:var(--f-body);font-size:var(--fs-2);color:var(--ink-3)}
+.hero2-facts li{display:flex;align-items:center;padding:0 1rem}
+.hero2-facts li+li{border-left:1px solid var(--edge)}
+.hero2-facts b{font-weight:600;color:var(--ink)}
+.hero2 .h1 em{color:var(--verm-ink);letter-spacing:-.005em}
+.hero2 .hero-chip{display:inline-flex;align-items:center;gap:9px;padding:0;border:0;border-radius:0;background:none;font-size:var(--fs-2);font-weight:500;color:var(--ink-2)}
+.hero2 .hero-chip .dot{flex:none;width:12px;height:13.9px;border-radius:0;box-shadow:none;animation:none;background:url("assets/logos/signe-vermillon.svg") center/contain no-repeat}
+@media (max-width:599px){.hero2-facts{flex-direction:column;align-items:center;gap:.15rem}.hero2-facts li+li{border-left:0}}
 .hero2-stage{position:relative;width:100%;pointer-events:none}
 .hs{position:absolute;margin:0;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 40px 70px -40px rgba(0,0,0,.45);will-change:transform}
 .hs-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:var(--paper-2);border-bottom:1px solid var(--line)}
@@ -150,6 +161,7 @@ html[data-theme="dark"] img[src*="logo-ti-noir"]{filter:brightness(0) invert(1)}
 .hs-view{position:relative;display:block;aspect-ratio:1440/900;overflow:hidden;background:var(--paper-2)}
 .hs-view img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .hs-next{clip-path:inset(100% 0 0 0)}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){.js .hs-next{clip-path:none;translate:0 101%}.js .hs-cursor{left:0;top:0}}
 .hs-cursor{position:absolute;width:26px;height:26px;opacity:0}
 @keyframes hs-in{from{opacity:0;translate:0 110px}}
 .hs{animation:hs-in 1.2s var(--ease-out) backwards}
@@ -272,9 +284,6 @@ em { font-style: italic; }
 .notes { display: grid; gap: 0.7rem; counter-reset: n 0; }
 .note { padding: 1.1rem 1.2rem; border-radius: var(--r-m); border: 1.5px solid var(--line); background: var(--paper-2); transition: border-color .3s,background .3s,transform .4s var(--ease-out); }
 .note.is-on, .note:target { transform: translateX(-6px); }
-.note h3 { display: flex; align-items: center; gap: 0.7rem; font-family: var(--f-display); font-weight: 600; font-size: var(--fs-3); letter-spacing: -0.02em; }
-.note h3 .num { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--ink); color: var(--verm-light); font-size: var(--fs-1); flex: 0 0 auto; }
-.note p { color: var(--ink-2); font-size: var(--fs-2); margin-top: 0.4rem; }
 @media (max-width: 899px){:root { --hd-h: 68px; }.hd { padding: 10px 12px 0px; }.hd-cta { display: none; }.brand { position: relative; z-index: 3; }.space-grid, .proof-grid, .rdv-grid, .case, .demo-grid, .e404-grid, .legal-wrap { grid-template-columns: 1fr !important; }}
 .btn-verm { background: var(--verm); color: var(--on-verm); }
 .btn-verm::before { background: var(--ink); }
@@ -309,12 +318,10 @@ em { font-style: italic; }
 .o-price, .fact-n, .mbar p b, .ac-price, .ac-price b, .bc-price, .bc-sub b, .cmp-price td, .cmp-card .cmp-price dd, .cmp-launch, .opts-list b, .ac-tbl td { font-variant-numeric: tabular-nums lining-nums; }
 @media (max-width: 899px){.dev-screen { padding: 0px; background: none; border-radius: 12px; box-shadow: none; }.dev-screen::after { display: none; }.dev-screen img { border-radius: 12px; box-shadow: 0 0 0 1px var(--line),0 16px 32px -20px rgba(0,0,0,.45); }.dev-base { display: none; }.dev-phone { padding: 0px; background: none; border-radius: 12px; box-shadow: none; }}
 @media (max-width: 899px){.case-stage .dev-phone, .demo-scene .ds-mob, .case-shots .shot:has(.shot-f.mob) { display: none !important; }.case-stage { padding: 0px; }}
-img[src*="logo-ti-noir"] { transition: filter 0.7s; }
 .mbar, .o-sig, .quote, .ac-ph.ac-3, .never-card:nth-child(1), .kn { --verm: var(--verm-light); --on-verm: var(--ink); }
 main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; background: linear-gradient(180deg,color-mix(in srgb,var(--ink) 0%,transparent) 0%,color-mix(in srgb,var(--ink) 2.5%,transparent) 16%,color-mix(in srgb,var(--ink) 9%,transparent) 34%,color-mix(in srgb,var(--ink) 22%,transparent) 52%,color-mix(in srgb,var(--ink) 45%,transparent) 70%,color-mix(in srgb,var(--ink) 74%,transparent) 86%,#0A0A0B 100%); content: none; display: none; }
 .btn-verm { border-color: var(--verm); }
 .note.is-on, .note:target { background: var(--paper-2); border-color: var(--verm); }
-.note.is-on p, .note:target p { color: var(--ink-2); }
 .dev-screen, .demo-scene .ds-desk { position: relative; }
 .h2 em { font-size: 1em; line-height: 0.9; }
 .page-hero .h1 em { padding-left: 0.06em; }
@@ -369,7 +376,7 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 .pfn-panel[hidden] { display: none; }
 @media (max-width: 899px){.pfn { display: none; }}
 @media (prefers-reduced-motion: reduce){.pfn, .pfn.is-on, .pfn-bar i { transition: none; }.pfn-name.is-swap, .pfn-panel { animation: auto ease 0s 1 normal none running none; }}
-@media print{html, body { background: rgb(255, 255, 255) !important; color: rgb(0, 0, 0) !important; }body { font-size: 11pt; line-height: 1.45; }.hd, .menu, .mbar, .pfn, .foot-cta, .vw, .demo-band, .hs, .br-cart, .scene-cta, .est-go, .btn .btn-ico, .sr-only, .mv-pause { display: none !important; }[data-reveal], [data-hero-in], [data-stagger] > *, .mani p, .mstep { opacity: 1 !important; transform: none !important; filter: none !important; }main { padding-top: 0px !important; }.sec, .page-hero { padding-block: 10pt !important; }.wrap { max-width: none !important; padding-inline: 0px !important; }h1, h2, h3 { break-after: avoid-page; color: rgb(0, 0, 0) !important; }h1 { font-size: 20pt; line-height: 1.1; }h2 { font-size: 15pt; }h3 { font-size: 12pt; }p, li, tr, figure, .est-r, .cmp-card { break-inside: avoid-page; }img { max-width: 100% !important; }.foot::before, .foot::after, .sec::before, .sec::after { display: none !important; }.btn { display: none !important; }main::after { content: "TETU Industries · tetuindustries.com · contact@tetuindustries.com · Prix nets en euros, TVA non applicable, art. 293 B du CGI."; display: block; margin-top: 14pt; padding-top: 7pt; border-top: 1px solid rgb(0, 0, 0); font-size: 9pt; color: rgb(51, 51, 51); }a { text-decoration: underline; color: rgb(0, 0, 0) !important; }}
+@media print{html, body { background: rgb(255, 255, 255) !important; color: rgb(0, 0, 0) !important; }body { font-size: 11pt; line-height: 1.45; }.hd, .menu, .mbar, .pfn, .foot-cta, .vw, .demo-band, .hs, .br-cart, .scene-cta, .est-go, .btn .btn-ico, .sr-only, .mv-pause { display: none !important; }[data-reveal], [data-hero-in], [data-stagger] > *, .mani p, .mstep { opacity: 1 !important; transform: none !important; filter: none !important; }main { padding-top: 0px !important; }.sec, .page-hero { padding-block: 10pt !important; }.wrap { max-width: none !important; padding-inline: 0px !important; }h1, h2, h3 { break-after: avoid-page; color: rgb(0, 0, 0) !important; }h1 { font-size: 20pt; line-height: 1.1; }h2 { font-size: 15pt; }p, li, tr, figure, .est-r, .cmp-card { break-inside: avoid-page; }img { max-width: 100% !important; }.foot::before, .foot::after, .sec::before, .sec::after { display: none !important; }.btn { display: none !important; }main::after { content: "TETU Industries · tetuindustries.com · contact@tetuindustries.com · Prix nets en euros, TVA non applicable, art. 293 B du CGI."; display: block; margin-top: 14pt; padding-top: 7pt; border-top: 1px solid rgb(0, 0, 0); font-size: 9pt; color: rgb(51, 51, 51); }a { text-decoration: underline; color: rgb(0, 0, 0) !important; }}
 .pf-ftoggle { display: none; }
 @media (max-width: 900px){.pf-ftoggle { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 52px; margin: 0 0 var(--sp-3); padding: 0.7rem 1rem; border: 1px solid var(--edge); border-radius: var(--r-m); background: var(--paper); color: var(--ink); font: 500 var(--fs-2)/1.2 var(--f-body); cursor: pointer; text-align: left; }.pf-ftoggle-t { flex: 1 1 0%; }.pf-ftoggle-n { font-weight: 600; }.pf-ftoggle-i { flex: 0 0 auto; width: 9px; height: 9px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-2px) rotate(45deg); transition: transform .35s var(--ease-out); }[data-ix-liste][hidden], .page-portfolio .pf-index ol[hidden] { display: none; }.pf-index .pf-ftoggle { margin-bottom: 0px; }}
 @supports (color:color-mix(in oklab,red,blue)){.hd2 .brand-rond, .hd-fait[data-hd-ou] b { --read-c: color-mix(in oklab,var(--verm) calc(var(--read,0) * 100%),var(--ink)); }}
@@ -400,13 +407,43 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
 :root { --ouvre-x: 4%; --ouvre-r: 28px; }
 @media (max-width: 899px){:root { --ouvre-x: 2.5%; --ouvre-r: 18px; }}
 @media (max-width: 359px){.hd2 .brand-nom { max-width: 6.5em; white-space: normal; line-height: 1.1; }.btn { padding-inline: 1rem; }.btn-txt { height: auto; line-height: 1.25; text-align: center; text-wrap: balance; }.btn-txt > span { text-shadow: none; transform: none !important; }}
+:root { --papier: #FCFAF6; --sable: #F3EDE3; --sable-fonce: #EAE1D3; --sable-2: var(--sable-fonce); --paper: var(--papier); --paper-2: var(--sable); --paper-3: var(--sable-fonce); --fondu: clamp(80px,4rem + 6vw,180px); --ink: #17140F; --ink-2: #4A443C; --ink-3: #6B645A; --sable-gris: var(--ink-2); --sable-gris-2: var(--ink-3); --line: rgba(74,52,28,.15); --edge: rgba(74,52,28,.20); --sable-trait: rgba(74,52,28,.14); --verm: #B8402B; --verm-fonce: #9C3422; --verm-ink: #A93A26; --verm-light: #B8402B; --on-verm: #FFFFFF; --f-mono: "DM Sans","DM Sans Fb",ui-sans-serif,sans-serif; --r-s: 6px; --r-m: 12px; --r-l: 20px; --r-2: var(--r-m); --r-btn: 999px; --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 64px; --sec-y: clamp(72px,3.5rem + 5vw,144px); --sp-4: clamp(32px,1.5rem + 2vw,48px); --sp-5: var(--sec-y); }
+body { background: var(--papier); color: var(--ink); }
+::selection { background: rgba(184, 64, 43, 0.18); color: inherit; }
+:root .mbar { background: rgb(255, 255, 255); color: var(--ink); border: 1px solid rgba(10, 10, 11, 0.1); box-shadow: rgba(10, 10, 11, 0.45) 0px 16px 36px -18px; --verm: #B8402B; --on-verm: #fff; }
+:root .mbar p b { color: var(--verm-ink); }
+:root .pfn { background: rgb(255, 255, 255); color: var(--ink); border: 1px solid rgba(10, 10, 11, 0.1); box-shadow: rgba(10, 10, 11, 0.45) 0px 16px 36px -18px; }
+:root .pfn-b { color: var(--ink); }
+:root .pfn-cur { background: var(--sable); color: var(--ink); }
+:root .pfn-n { color: var(--sable-gris); }
+:root .pfn-bar { background: rgba(74, 52, 28, 0.16); }
+@media (hover: hover) and (pointer: fine){:root .pfn-b:hover, :root .pfn-cur:hover { background: var(--sable-2); }}
+:root #avant-apres, :root #composer, :root #le-test, :root #ma-boutique, :root #perche { background: linear-gradient(180deg,var(--papier) 0,var(--sable) var(--fondu),var(--sable) calc(100% - var(--fondu)),var(--papier) 100%); border-block: 0px; }
+:root :is(#avant-apres, #composer, #le-test, #ma-boutique, #perche, #risque, #risque ~ .sec, main > section.proof:last-of-type, .foot) { --paper-2: var(--papier); }
+:root :is(.h1, .h2, .o-name, .o-price, .ac-ph h3, .piece-t, .mstep h3, .fact-n, .pf-card h3, .cmp-price td, .foot-cta h2) { font-weight: 560; letter-spacing: -0.022em; }
+:root .h2 { font-size: clamp(1.75rem, 1.05rem + 2.3vw, 3.25rem); line-height: 1.06; }
+:root .h2 em { display: inline; font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.005em; color: var(--ink-2); font-size: 1.04em; line-height: 1; }
+:root .kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--e-4); font-family: var(--f-body); font-size: var(--fs-2); font-weight: 600; letter-spacing: 0px; text-transform: none; color: var(--verm-ink); }
+:root .kicker::before { content: ""; flex: 0 0 auto; width: 11px; height: 12.7px; background: url("assets/logos/signe-vermillon.svg") center center / contain no-repeat; }
+:root :is(.o-tag, .ph-k, .piece-n, .mstep-k, .mstep-dl dt, .meth-of, .ac-when, .opts-t, .pf-tag, .cmp-tag, .cmp tbody th, .cmp-card dt, .crumb, .bring b, .cote b, .ac-steps .k, .ac-tbl th, .pf-index-h, .menu-h, .menu-shops small, .demo-why dt, .foot-sous, .cren-h, .plan-ty, .pfn-ty, .est-r h3, .est-tot b, .est-voir p, .aj-det-k, .est-opt-h, .aud-sous, .parc-k, .hd-fait span, .bq-etat, .bq-collk, .cq-devis-t p, .cq-devis-id dt, .cu-et, .hb-cote, .vw-t span) { font-family: var(--f-body); letter-spacing: 0.01em; text-transform: none; }
+:root :is(.o-tag, .ph-k, .piece-n, .mstep-k, .meth-of, .opts-t, .pf-index-h, .menu-h, .cmp-tag) { font-weight: 600; font-size: var(--fs-1); }
+:root :is(.pf-n, .pf-go, .menu-n, .plan-n, .est-n, .aud-n, .aud-reco-n, .pfn-n, .cq-pas, .cq-tu-p, .cq-devis-n, .cq-devis-li b, .test-b-l span, .faq2-f sup, .pf-f sup, .opts-list small, .aj-leg, .aj-det-p span, .aj-li-c, .aj-li-p, .aud-note span, .aud-reste, .foot-legal, .ac-lanc span, .film-cap) { font-family: var(--f-body); font-variant-numeric: tabular-nums; letter-spacing: 0px; }
+:root .hero2 .h1 em, :root .page-hero .h1 em { color: var(--verm-ink); letter-spacing: -0.005em; }
+:root .btn-verm { background: var(--verm); border-color: var(--verm); color: rgb(255, 255, 255); }
+:root .btn-verm .btn-ico { background: rgb(255, 255, 255); color: var(--verm); }
+@media (hover: hover) and (pointer: fine){:root .btn-verm:hover { background: var(--verm-fonce); border-color: var(--verm-fonce); }}
+:root :is(.btn, .hd-cta):focus-visible { outline: 2px solid var(--verm); outline-offset: 3px; }
+:root .hd2 .hd-in { border-radius: 16px; }
+:root .mbar { border-radius: 16px; }
+:root .hd-fait span { font-weight: 600; letter-spacing: 0.01em; text-transform: none; }
+:root .skip { border-radius: var(--r-s); }
 /* fin critique portfolio */
 </style>
 <link rel="preload" href="styles.css" as="style">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
 <script src="js/css-defer.js" defer></script>
 <style id="motion-css">/* =========================================================
-   motion : découpage des titres, mouvement réduit, Lenis. Le passage d’une page
+   motion : découpage des titres, mouvement réduit. Le passage d’une page
    à l’autre est la transition du navigateur (@view-transition, CSS critique).
    ========================================================= */
 
@@ -424,15 +461,9 @@ main::after { height: clamp(120px, 18vh, 220px); pointer-events: none; backgroun
   .final-marq{transform:none}
   .hero-scroll{display:none}
 }
-
-/* ---- Lenis ---- */
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
-.lenis.lenis-stopped{overflow:hidden}</style>
+</style>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
 <script src="js/v12.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/scroll.js" defer></script>
@@ -442,7 +473,7 @@ html.lenis,html.lenis body{height:auto}
 
 <header class="hd hd2" data-hd>
   <div class="hd-in">
-    <a class="brand" href="index.html" aria-label="TETU Industries, accueil"><span class="brand-rond" aria-hidden="true"><img src="assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""></span><span class="brand-nom">TETU Industries</span></a>
+    <a class="brand" href="index.html" aria-label="TETU Industries, accueil"><img class="brand-signe" src="assets/logos/signe.svg" width="35" height="40" alt=""><span class="brand-nom"><img src="assets/logos/logo-mots.svg" width="80" height="40" alt=""></span></a>
     <div class="hd-tick" data-hd-tick aria-hidden="true">
       <ul data-hd-tick-l>
         <li class="hd-fait" data-hd-ou><span>Vous lisez</span><b></b></li>
@@ -1007,7 +1038,7 @@ html.lenis,html.lenis body{height:auto}
   <a class="pfn-b pfn-prev" href="#perche" aria-label="Projet précédent"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <button class="pfn-cur" type="button" aria-expanded="false" aria-controls="pfn-panel"><span class="pfn-n">01 / 19</span><span class="pfn-name">Perché</span><span class="pfn-ic" aria-hidden="true"></span><span class="pfn-bar" aria-hidden="true"><i></i></span><span class="sr-only">Afficher tous les projets</span></button>
   <a class="pfn-b pfn-next" href="#cran" aria-label="Projet suivant"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <div class="pfn-panel" id="pfn-panel" data-lenis-prevent hidden>
+  <div class="pfn-panel" id="pfn-panel" hidden>
     <p class="pfn-h">Tous les projets, par façon de vendre</p>
     <div class="pfn-groups">
       <div><p class="pfn-ty">Réalisation</p><ul><li><a href="#perche"><b>Perché</b><span>Animalerie</span></a></li></ul></div>
@@ -1038,16 +1069,20 @@ html.lenis,html.lenis body{height:auto}
       <p>Gratuit, sans engagement. Avec moi, la personne qui fera le travail.</p>
     </div>
   </div>
-  <div class="foot-plaque">
-    <div class="wrap foot-plaque-in">
-      <span class="foot-nom"><img src="assets/logo/logo-ti-noir.svg" width="28" height="30" alt="" loading="lazy" decoding="async">TETU INDUSTRIES</span>
-      <span class="foot-sous">Studio Shopify · Paris</span>
+  <div class="wrap foot-grille">
+    <div class="foot-id">
+      <p class="foot-nom"><img src="assets/logos/logo.svg" width="250" height="30" alt="TETU Industries" loading="lazy" decoding="async"></p>
+      <p class="foot-sous">Studio Shopify · Paris</p>
+      <p class="foot-contact"><a class="mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a><span>Réponse sous 24&nbsp;h ouvrées</span></p>
     </div>
+    <nav class="foot-col" aria-label="Le studio, pied de page"><p class="foot-h">Le studio</p><ul><li><a href="offre.html">Offre et prix</a></li><li><a href="index.html#methode">Méthode</a></li><li><a href="accompagnement.html">Accompagnement</a></li><li><a href="estimation.html">Où en êtes-&#8288;vous&nbsp;?</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Voir, pied de page"><p class="foot-h">Voir</p><ul><li><a href="portfolio.html" aria-current="page">Portfolio</a></li><li><a href="espace-client.html">Espace client</a></li><li><a href="espace-client/login.html">Connexion client</a></li><li><a href="rendez-vous.html">Réserver un appel</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Informations, pied de page"><p class="foot-h">Informations</p><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">CGV prestations</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="plan-du-site.html">Plan du site</a></li></ul></nav>
   </div>
+  <div class="foot-mot" aria-hidden="true" data-foot-word><img src="assets/logos/filigrane.svg" width="714" height="50" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap foot-bas">
-    <nav class="foot-nav" aria-label="Pied de page"><a href="offre.html">Offre et prix</a><a href="portfolio.html" aria-current="page">Portfolio</a><a href="index.html#methode">Méthode</a><a href="accompagnement.html">Accompagnement</a><a href="estimation.html">Où en êtes-&#8288;vous&nbsp;?</a><a href="a-propos.html">À propos</a><a href="espace-client.html">Espace client</a><a href="espace-client/login.html">Connexion client</a><a href="rendez-vous.html">Réserver un appel</a><a href="plan-du-site.html">Plan du site</a></nav>
-    <p class="foot-legal">Entrepreneur individuel (EI), micro-&#8288;entreprise&nbsp;· SIRET&nbsp;993&nbsp;357&nbsp;805&nbsp;00015&nbsp;· 61&nbsp;rue de&nbsp;Lyon, 75012&nbsp;Paris&nbsp;· <a class="mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
-    <p class="foot-legal foot-legal-2"><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV prestations</a> · <a href="confidentialite.html">Confidentialité</a> · TVA non applicable, art. 293&nbsp;B du CGI · © 2026 TETU Industries, dessiné et codé à Paris</p>
+    <p class="foot-legal">Entrepreneur individuel (EI), micro-&#8288;entreprise&nbsp;· SIRET&nbsp;993&nbsp;357&nbsp;805&nbsp;00015&nbsp;· 61&nbsp;rue de&nbsp;Lyon, 75012&nbsp;Paris</p>
+    <p class="foot-legal foot-legal-2">TVA non applicable, art. 293&nbsp;B du CGI&nbsp;· © 2026 TETU Industries, dessiné et codé à Paris</p>
   </div>
 </footer>
 <div class="mbar" data-mbar><p><b>Signature 2&nbsp;900&nbsp;€</b>Appel gratuit de 30&nbsp;min</p><a href="rendez-vous.html">Réserver un appel</a></div>

@@ -1,0 +1,24 @@
+/* Essai du bouton de l'en-tête (23/12). Chargée seulement par essai-bouton-entete.html. Rien n'est appliqué au site. */
+.eb-filet,.eb-lecture{display:none}
+/* ---------- A · Filet de lecture ---------- */
+html[data-bouton="a"] .hd-cta:not(.est-plein) .hd-cta-fond{transform:scaleX(0)}
+html[data-bouton="a"] .hd-cta:not(.est-plein) .hd-cta-voile{opacity:0}
+html[data-bouton="a"] .eb-filet{display:block;position:absolute;left:var(--px,.9rem);right:var(--px,.9rem);bottom:.42rem;height:2px;border-radius:2px;background:var(--verm);transform:scaleX(var(--lu,0));transform-origin:left;pointer-events:none}
+html[data-bouton="a"] .hd-cta.est-plein .eb-filet,html[data-bouton="a"] .hd-cta:hover .eb-filet{opacity:0}
+/* ---------- B · Plein dès le départ ---------- */
+html[data-bouton="b"] .hd-cta{color:var(--on-verm);border-color:var(--verm)}
+html[data-bouton="b"] .hd-cta .hd-cta-fond{transform:none}
+html[data-bouton="b"] .hd-cta .hd-cta-voile{opacity:0}
+html[data-bouton="b"] .hd-cta.est-plein{animation:none}
+html[data-bouton="b"] .hd-in{position:relative}
+html[data-bouton="b"] .eb-lecture{display:block;position:absolute;left:18px;right:18px;bottom:-1px;height:2px;border-radius:2px;background:var(--verm);transform:scaleX(var(--lu,0));transform-origin:left;pointer-events:none}
+/* ---------- le sélecteur ---------- */
+.eb-choix{position:fixed;z-index:60;left:16px;bottom:16px;display:grid;gap:6px;max-width:min(92vw,330px);padding:12px 14px;border-radius:12px;background:var(--papier,#FCFAF6);border:1px solid var(--edge);box-shadow:0 18px 40px -24px rgba(74,52,28,.45);font-size:.82rem;color:var(--ink)}
+.eb-choix-t{font-weight:600}
+.eb-choix-b{display:flex;flex-wrap:wrap;gap:6px}
+.eb-choix button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.eb-choix button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--papier,#FCFAF6)}
+.eb-choix button:focus-visible{outline:2px solid var(--verm-ink);outline-offset:2px}
+.eb-choix-d{color:var(--ink-2);line-height:1.4}
+@media (max-width:899px){.eb-choix{left:12px;right:12px;max-width:none;bottom:calc(88px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.eb-filet,.eb-lecture{transition:none}}

@@ -65,10 +65,11 @@
      (desktop 280 → 170 vh). Copie de la hauteur dans #critical-css (index.html).
      21/12 : sous 900 px, plus d'épinglage (il retenait le visiteur 115 vh sous trois barres fixes) :
      le montage se joue seul, une fois, quand la maquette est entière à l'écran, en 3,5 s, et
-     « Revoir le montage » le rejoue. Sur ordinateur, rien ne change.
+     « Revoir le montage » le rejoue.
+     23/12 : même chose sur ordinateur (plus d'épinglage de 170 % d'écran, défilement natif) : le montage
+     se joue seul en 4,2 s quand la maquette arrive au milieu de l'écran.
      --------------------------------------------------------- */
-  var BUILD_PIN = 1.7; /* ordinateur */
-  var BUILD_JEU = 3.5; /* téléphone et tablette : durée du montage joué, en secondes */
+  var BUILD_JEU = { desk: 4.2, mob: 3.5 }; /* durée du montage joué, en secondes */
   TI.scenes.push(function (mm) {
     var build = $('[data-build]');
     if (!build) return;
@@ -92,17 +93,6 @@
       build.classList.add('is-scrubbed');
       var current = -1;
 
-      /* le cadre collant a la hauteur de son contenu (styles.css) : on le centre dans l écran
-         en ajoutant la moitié du blanc au-dessus. Une fois lâché, la suite vient juste sous la légende. */
-      function centre() {
-        pinEl.style.removeProperty('--build-pad');
-        var libre = w.innerHeight - pinEl.offsetHeight;
-        if (libre > 1) pinEl.style.setProperty('--build-pad', Math.round(libre / 2) + 'px');
-      }
-      if (desk) {
-        centre();
-        if (w.ScrollTrigger) w.ScrollTrigger.addEventListener('refreshInit', centre);
-      }
 
       /* une étape s'allume quand son élément commence à apparaître dans la maquette. On lit l'heure des
          deux timelines (pas la progression du défilement) : avec le lissage scrub, l'animation suit le
@@ -132,12 +122,7 @@
 
       var tl = gsap.timeline({
         defaults: { ease: 'power3.out' },
-        onUpdate: sync,
-        scrollTrigger: desk ? {
-          trigger: TI.stick(pinEl, BUILD_PIN), pin: false, start: 'top top',
-          end: '+=' + Math.round(BUILD_PIN * 100) + '%',
-          scrub: 1, anticipatePin: 1, invalidateOnRefresh: true
-        } : undefined
+        onUpdate: sync
       });
 
       // 0 — plan + barre d'adresse tapée
@@ -147,7 +132,7 @@
       tl.fromTo(tag, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 0.1);
 
       // 1 — en-tête : joué à l'approche de la scène (le cadre n'est jamais vide quand il colle)
-      pre = gsap.timeline({ defaults: { ease: 'power3.out' }, onUpdate: sync, scrollTrigger: desk ? { trigger: build, start: 'top 85%', end: 'top 5%', scrub: 1 } : undefined });
+      pre = gsap.timeline({ defaults: { ease: 'power3.out' }, onUpdate: sync });
       pre.fromTo(L('top'), { yPercent: -8, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7 }, 0.2);
       pre.fromTo(L('head'), { yPercent: -14, opacity: 0, scale: 1.04 }, { yPercent: 0, opacity: 1, scale: 1, duration: 0.8 }, 0.4);
       pre.fromTo(L('tag'), { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.7);
@@ -190,32 +175,34 @@
       marks = [debut(tl, L('title1')), debut(tl, L('photo1')), debut(tl, L('ctop')), debut(tl, cart)];
       sync();
 
-      /* téléphone et tablette : les deux timelines bout à bout, jouées une fois quand le bas de la
-         maquette passe 86 % de l'écran (au-dessus de la barre d'appel). Arrivé plus bas d'un saut
-         (ancre), le montage est montré fini. Le bouton garde sa place dès le départ, caché. */
-      var revoir = null;
-      if (!desk) {
+      /* les deux timelines bout à bout, jouées une fois quand la maquette arrive : au milieu de l'écran
+         sur ordinateur, quand son bas passe 86 % de l'écran sur téléphone (au-dessus de la barre d'appel).
+         Arrivé plus bas d'un saut (ancre), le montage est montré fini. Le bouton garde sa place, caché. */
+      var revoir = null, st = null;
+      {
         var jeu = gsap.timeline({ paused: true, onComplete: function () { revoir.classList.add('is-on'); } });
         jeu.add(pre, 0).add(tl, pre.duration() - 0.2);
-        jeu.timeScale(jeu.duration() / BUILD_JEU);
+        jeu.timeScale(jeu.duration() / (desk ? BUILD_JEU.desk : BUILD_JEU.mob));
+        jeu.progress(0);
+        sync();
         revoir = d.createElement('button');
         revoir.type = 'button';
         revoir.className = 'build-revoir';
         revoir.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Revoir le montage';
         revoir.addEventListener('click', function () { revoir.classList.remove('is-on'); jeu.restart(); });
         $('.build-stage', build).appendChild(revoir);
-        var fig = $('[data-browser]', build);
-        ScrollTrigger.create({
-          trigger: fig, start: 'bottom 86%', end: 'max', once: true,
+        var fig = $('[data-browser]', build) || $('.build-stage', build) || build;
+        st = ScrollTrigger.create({
+          trigger: fig, start: desk ? 'center 62%' : 'bottom 86%', end: 'max', once: true,
           onEnter: function () { if (fig.getBoundingClientRect().bottom < 0) jeu.progress(1); else jeu.play(); }
         });
       }
 
       return function () {
+        if (st) st.kill();
+        if (jeu) jeu.kill();
         if (revoir && revoir.parentNode) revoir.parentNode.removeChild(revoir);
         build.classList.remove('is-scrubbed');
-        if (w.ScrollTrigger) w.ScrollTrigger.removeEventListener('refreshInit', centre);
-        pinEl.style.removeProperty('--build-pad');
         urlTxt.textContent = full;
         steps.forEach(function (s) { s.classList.remove('is-on', 'is-cur'); });
         cotes.forEach(function (c) { c.classList.remove('is-on'); });
@@ -461,8 +448,7 @@
         var st = tw.scrollTrigger; if (!st) return;
         var p = clamp((offs[i] + wds[i] * 0.42 - vp.clientWidth / 2) / (dist() || 1), 0, 1);
         var y = st.start + p * (st.end - st.start);
-        if (TI.lenis) TI.lenis.scrollTo(y, instant ? { immediate: true } : { duration: 0.9 });
-        else w.scrollTo({ top: y, behavior: instant ? 'auto' : 'smooth' });
+        w.scrollTo({ top: y, behavior: instant ? 'auto' : 'smooth' });
       };
 
       return function () {
@@ -533,7 +519,9 @@
           scrollTrigger: { trigger: s, start: 'top 90%', once: true }
         });
       });
-      demos.forEach(function (dm) {
+      /* 23/12 : sur téléphone, les parallaxes des démos et des planches (10 à 16 px) ne se voyaient presque pas
+         et coûtaient une vingtaine de déclencheurs liés au défilement (34 images/s au lieu de 50) : ordinateur seulement. */
+      if (desk) demos.forEach(function (dm) {
         var dsk = $('.ds-desk', dm), prd = $('.ds-prod', dm), mob = $('.ds-mob', dm), band = $('.demo-band', dm);
         var tl = gsap.timeline({ scrollTrigger: { trigger: dm, start: 'top bottom', end: 'bottom top', scrub: true } });
         /* 0712 (Gazouille « deux ailes collées ») : chaque figure a sa cellule de grille. Même translation
@@ -542,7 +530,7 @@
         if (figs.length) tl.fromTo(figs, { y: desk ? 50 : 16 }, { y: desk ? -30 : -10, ease: 'none' }, 0);
         if (band) tl.fromTo(band, { xPercent: -6 }, { xPercent: 6, ease: 'none' }, 0);
       });
-      planches.forEach(function (p) {
+      if (desk) planches.forEach(function (p) {
         var img = $('img', p);
         gsap.fromTo(img, { scale: 1.12, xPercent: 3 }, { scale: 1.02, xPercent: -3, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
       });

@@ -57,7 +57,7 @@
      portfolio, espace client) mesurent donc leurs blocs une fois, en position absolue dans la page,
      puis seulement quand la page change de taille ; au défilement, ils ne comparent que des nombres. */
   var mesureurs = [];
-  TI.y = function () { return TI.lenis ? TI.lenis.scroll : (w.scrollY || w.pageYOffset || 0); };
+  TI.y = function () { return w.scrollY || w.pageYOffset || 0; };
   TI.haut = function (el) { return el.getBoundingClientRect().top + (w.scrollY || w.pageYOffset || 0); };
   var remesurer = raf(function () { for (var i = 0; i < mesureurs.length; i++) mesureurs[i](); });
   TI.surMesure = function (fn) {
@@ -97,24 +97,29 @@
      arrière, défilement très rapide), le bloc peut passer de « sous l'écran » à « au-dessus »
      sans jamais être vu : il resterait invisible. Ici, tout bloc dont le haut a passé
      le bas de l'écran est montré, qu'on l'ait vu entrer ou non. main.js s'en sert aussi. */
-  var attente = [], minuteRattrape = 0;
-  function rattraper() {
-    minuteRattrape = 0;
-    var bas = (w.innerHeight || h.clientHeight) * 0.94;
-    attente = attente.filter(function (a) {
-      if (!a.el.isConnected) return false;
-      if (a.el.getBoundingClientRect().top >= bas) return true;
-      a.fn(a.el);
-      return false;
+  /* 23/12 : la règle est vérifiée par un IntersectionObserver, hors du fil du défilement. Avant, la
+     position de chaque bloc en attente était relue toutes les 120 ms pendant le défilement : sur
+     téléphone, 2,2 s de calcul forcé de la mise en page sur les 9 000 premiers pixels de l'accueil.
+     Même règle : le bloc est montré dès que son haut passe 94 % de l'écran, ou s'il a été sauté. */
+  var suivis = [], fns = [], ioR = null;
+  function rattraper(es) {
+    es.forEach(function (e) {
+      var k = suivis.indexOf(e.target);
+      if (k < 0) return;
+      var bas = e.rootBounds ? e.rootBounds.bottom : (w.innerHeight || h.clientHeight) * 0.94;
+      if (!e.isIntersecting && e.boundingClientRect.top >= bas) return;
+      var fn = fns[k];
+      suivis.splice(k, 1); fns.splice(k, 1); ioR.unobserve(e.target);
+      fn(e.target);
     });
   }
-  function verifier() { if (attente.length && !minuteRattrape) minuteRattrape = w.setTimeout(rattraper, 120); }
   TI.rattrape = function (el, fn) {
-    if (!attente.length) { w.addEventListener('scroll', verifier, { passive: true }); w.addEventListener('resize', verifier); }
-    attente.push({ el: el, fn: fn });
-    verifier();
+    if (suivis.indexOf(el) > -1) return;
+    if (!hasIO) { fn(el); return; }
+    if (!ioR) ioR = new IntersectionObserver(rattraper, { rootMargin: '0px 0px -6% 0px' });
+    suivis.push(el); fns.push(fn); ioR.observe(el);
   };
-  TI.lache = function (el) { attente = attente.filter(function (a) { return a.el !== el; }); };
+  TI.lache = function (el) { var k = suivis.indexOf(el); if (k > -1) { suivis.splice(k, 1); fns.splice(k, 1); if (ioR) ioR.unobserve(el); } };
 
   /* ---------- Apparitions natives : seulement à l'approche ----------
      Une animation au défilement (main.css, .ti-pres) fait de son bloc un calque à part tant
@@ -464,8 +469,7 @@
           if (r) r.checked = true;
         }
         estBarre();
-        /* la page vient de grandir : le defilement doux et les scenes recalculent leurs reperes */
-        if (TI.lenis && TI.lenis.resize) TI.lenis.resize();
+        /* la page vient de grandir : les scenes recalculent leurs reperes */
         if (w.ScrollTrigger && w.ScrollTrigger.refresh) w.ScrollTrigger.refresh();
       }
       /* ecoute sur <main> : passe avant l'ecouteur des ancres (main.js, sur le document),
@@ -790,7 +794,7 @@
       if (!barre) return;
       /* --read n est pose que sur les elements qui le lisent (main.css, critical.css) : pose sur
          l en-tete, il etait herite par ses 41 descendants, tous recalcules a chaque image du defilement */
-      var lisent = $$('.brand-rond, .hd-cta-fond, .hd-cta-voile, [data-hd-ou] b', barre);
+      var lisent = $$('.hd-cta-fond, .hd-cta-voile, [data-hd-ou] b', barre);
 
       /* le bouton qui se remplit pendant qu on lit, puis change de phrase */
       var cta = $('[data-hd-cta]'), ctaT = $('[data-hd-cta-t]'), ctaC = $('[data-hd-cta-c]'), ctaPlein = false;
@@ -1305,11 +1309,11 @@
         frame.src = a.getAttribute('href'); openLink.href = a.getAttribute('href');
         vw.classList.remove('is-mob');
         btns.forEach(function (x, i) { x.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'); });
-        h.style.overflow = 'hidden'; if (TI.lenis) TI.lenis.stop();
+        h.style.overflow = 'hidden';
         w.requestAnimationFrame(function () { vw.classList.add('is-open'); $('.vw-x', vw).focus(); });
       }
       function close() {
-        vw.classList.remove('is-open'); h.style.overflow = ''; if (TI.lenis) TI.lenis.start();
+        vw.classList.remove('is-open'); h.style.overflow = '';
         w.setTimeout(function () { if (!vw.classList.contains('is-open')) frame.src = 'about:blank'; }, 500);
         if (last) last.focus();
       }
@@ -1398,10 +1402,16 @@
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 
   /* ---------------------------------------------------------
-     ACCUEIL : hero en scène. Les trois boutiques arrivent en éventail ; au défilement,
-     celle du centre (Perché, en ligne) grandit jusqu'à remplir l'écran, un curseur
-     clique sur « Entrer côté chat » et la page produits arrive. Ordinateur seulement.
+     ACCUEIL : hero en scène. Les trois boutiques arrivent en éventail ; au défilement (ordinateur),
+     celle du centre (Perché, en ligne) grandit sous le titre, un curseur clique sur « Entrer côté
+     chat » et la page produits arrive.
+     23/12 (choix de Max) : le titre et les boutons restent à l'écran pendant toute la scène. Ils
+     remontent sous l'en-tête ; seuls la ligne du haut, le chapô et les trois repères s'effacent,
+     et la boutique grandit jusqu'à la place qui reste sous les boutons, sans jamais les couvrir.
+     Épinglage d'un écran (1,25 avant), curseur en transform (plus de left / top qui recalculaient la
+     mise en page à chaque image), page produits qui monte en translation (plus de clip-path repeint).
      --------------------------------------------------------- */
+  var HERO_PIN = 1; /* en écrans */
   TI.scenes.push(function (mm) {
     var sec = $('[data-hero2]');
     if (!sec || !w.gsap) return;
@@ -1409,6 +1419,8 @@
     var pin = $('.hero2-pin', sec), copy = $('.hero2-copy', sec);
     var c = $('[data-hs-c]', sec), l = $('[data-hs-l]', sec), r = $('[data-hs-r]', sec);
     var next = $('[data-hs-next]', sec), cursor = $('[data-hs-cursor]', sec);
+    var titre = $('.h1', copy), boutons = $('.btn-row', copy);
+    var passent = $$('.hero-chip, .lead, .hero2-facts', copy);
     if (!pin || !copy || !c) return;
 
     /* Téléphone et tablette : pas d'épinglage, les boutiques des côtés s'écartent pendant qu'on quitte le premier écran */
@@ -1422,25 +1434,44 @@
 
     mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
       sec.classList.add('is-live');
+      /* la page produits attend sous le cadre : un chargement différé ne la verrait jamais entrer à l'écran */
+      if (next && next.loading === 'lazy') next.loading = 'eager';
+      /* Mesures sans transformation (offsetTop, offsetHeight), relues à chaque recalcul de la scène.
+         Le titre monte juste sous l'en-tête, les boutons le suivent, la boutique prend la place qui reste. */
+      var hd = d.querySelector('.hd');
+      function haut() { return Math.round((hd ? hd.getBoundingClientRect().bottom : 76) + 14); }
+      function yTitre() { return titre ? haut() - titre.offsetTop : 0; }
+      function basTitre() { return haut() + (titre ? titre.offsetHeight : 0); }
+      function yBoutons() { return boutons ? basTitre() + 18 - boutons.offsetTop : 0; }
+      function hautBoutique() { return basTitre() + 18 + (boutons ? boutons.offsetHeight : 0) + 26; }
+      function echelle() { return Math.max(0.44, Math.min(1, (w.innerHeight - hautBoutique() - 22) / c.offsetHeight)); }
       function y0() { return copy.offsetHeight - c.offsetTop; }
+      function y1() { return hautBoutique() - c.offsetTop; }
+      /* positions du curseur en pixels de son cadre (mêmes repères en % que la scène d'origine) */
+      function cx(f) { return function () { var o = cursor && cursor.offsetParent; return (o ? o.clientWidth : 0) * f; }; }
+      function cy(f) { return function () { var o = cursor && cursor.offsetParent; return (o ? o.clientHeight : 0) * f; }; }
       var tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: TI.stick(pin, 1.25), start: 'top top', end: '+=125%', scrub: 0.5, invalidateOnRefresh: true }
+        scrollTrigger: { trigger: TI.stick(pin, HERO_PIN), start: 'top top', end: '+=' + Math.round(HERO_PIN * 100) + '%', scrub: 0.6, invalidateOnRefresh: true }
       });
-      tl.to(copy, { autoAlpha: 0, y: -70, duration: 0.2, ease: 'power1.in' }, 0)
-        .fromTo(l, { xPercent: 0, rotation: -5, autoAlpha: 1 }, { xPercent: -135, rotation: -16, autoAlpha: 0, duration: 0.28, ease: 'power2.in' }, 0)
-        .fromTo(r, { xPercent: 0, rotation: 5, autoAlpha: 1 }, { xPercent: 135, rotation: 16, autoAlpha: 0, duration: 0.28, ease: 'power2.in' }, 0)
-        .fromTo(c, { y: y0, scale: 0.44 }, { y: 0, scale: 1, duration: 0.36, ease: 'power2.inOut' }, 0)
-        .fromTo(cursor, { autoAlpha: 0, left: '64%', top: '36%' }, { autoAlpha: 1, left: '13.6%', top: '88.6%', duration: 0.17, ease: 'power2.inOut' }, 0.38)
-        .fromTo(cursor, { '--rip-o': 0, '--rip-s': 0.4, scale: 1 }, { '--rip-o': 1, '--rip-s': 1, scale: 0.86, duration: 0.03 }, 0.56)
-        .to(cursor, { '--rip-o': 0, '--rip-s': 1.7, scale: 1, duration: 0.05 }, 0.59)
-        .fromTo(next, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.17, ease: 'power3.inOut' }, 0.59)
-        .to(cursor, { left: '58%', top: '66%', duration: 0.14, ease: 'power2.inOut' }, 0.77)
-        .to({}, { duration: 0.08 }, 0.92);
+      if (passent.length) tl.to(passent, { autoAlpha: 0, duration: 0.14, ease: 'power1.in' }, 0);
+      if (titre) tl.fromTo(titre, { y: 0 }, { y: yTitre, duration: 0.3, ease: 'power2.inOut' }, 0);
+      if (boutons) tl.fromTo(boutons, { y: 0 }, { y: yBoutons, duration: 0.3, ease: 'power2.inOut' }, 0);
+      if (l) tl.fromTo(l, { xPercent: 0, rotation: -5, autoAlpha: 1 }, { xPercent: -135, rotation: -16, autoAlpha: 0, duration: 0.28, ease: 'power2.in' }, 0);
+      if (r) tl.fromTo(r, { xPercent: 0, rotation: 5, autoAlpha: 1 }, { xPercent: 135, rotation: 16, autoAlpha: 0, duration: 0.28, ease: 'power2.in' }, 0);
+      tl.fromTo(c, { y: y0, scale: 0.44 }, { y: y1, scale: echelle, duration: 0.36, ease: 'power2.inOut' }, 0);
+      if (cursor) {
+        tl.fromTo(cursor, { autoAlpha: 0, x: cx(0.64), y: cy(0.36) }, { autoAlpha: 1, x: cx(0.136), y: cy(0.886), duration: 0.17, ease: 'power2.inOut' }, 0.38)
+          .fromTo(cursor, { '--rip-o': 0, '--rip-s': 0.4, scale: 1 }, { '--rip-o': 1, '--rip-s': 1, scale: 0.86, duration: 0.03 }, 0.56)
+          .to(cursor, { '--rip-o': 0, '--rip-s': 1.7, scale: 1, duration: 0.05 }, 0.59)
+          .to(cursor, { x: cx(0.58), y: cy(0.66), duration: 0.14, ease: 'power2.inOut' }, 0.77);
+      }
+      if (next) tl.fromTo(next, { y: 0, yPercent: 101 }, { y: 0, yPercent: 0, duration: 0.17, ease: 'power3.inOut' }, 0.59);
+      tl.to({}, { duration: 0.08 }, 0.92);
       return function () {
         sec.classList.remove('is-live');
         TI.unstick(pin);
-        gsap.set([copy, l, r, c, next, cursor], { clearProps: 'all' });
+        gsap.set([titre, boutons, l, r, c, next, cursor].concat(passent).filter(Boolean), { clearProps: 'all' });
       };
     });
   });

@@ -1,6 +1,6 @@
 /* =========================================================
    TETU Industries v7a — main.js (cœur commun à toutes les pages)
-   - Lenis + GSAP ScrollTrigger synchronisés (gsap.ticker, lagSmoothing(0))
+   - défilement natif du navigateur (Lenis retiré le 23/12) et GSAP ScrollTrigger
    - split de lignes maison (pas de SplitText)
    - boutons magnétiques (trois), ancres et lien vers la page courante
    - header compact, menu mobile, FAQ animée, apparitions
@@ -28,7 +28,6 @@
   TI.reduce = mqReduce.matches;
   TI.hasGsap = hasGsap;
   TI.hasST = hasST;
-  TI.lenis = null;
   TI.isDesktop = function () { return mqDesktop.matches; };
 
   function releaseHero() {
@@ -140,30 +139,17 @@
   TI.splitLines = splitLines;
 
   /* ---------------------------------------------------------
-     Lenis + ScrollTrigger
+     Défilement : celui du navigateur (23/12, plus de Lenis).
+     Les modules qui suivent la lecture s abonnent à TI.onScroll ; une seule écoute, une fois par image.
      --------------------------------------------------------- */
   var scrollListeners = [];
   TI.onScroll = function (fn) { scrollListeners.push(fn); };
   function emitScroll(y) { for (var i = 0; i < scrollListeners.length; i++) scrollListeners[i](y); }
 
-  function setupLenis() {
-    if (TI.reduce || !hasGsap || typeof w.Lenis !== 'function') return;
-    var lenis = new w.Lenis({
-      duration: 1.15,
-      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.3
-    });
-    TI.lenis = lenis;
-    if (hasST) lenis.on('scroll', ST.update);
-    lenis.on('scroll', function (e) { emitScroll(e.scroll); });
-    gsap.ticker.add(function (time) { if (TI.lenis) TI.lenis.raf(time * 1000); });
-    gsap.ticker.lagSmoothing(0);
-  }
-
+  var ecoute = false;
   function nativeScrollFallback() {
-    if (TI.lenis) return;
+    if (ecoute) return;
+    ecoute = true;
     var ticking = false;
     w.addEventListener('scroll', function () {
       if (ticking) return;
@@ -186,21 +172,15 @@
 
   /* Une cible masquée à cette largeur (cartes de l'offre au bureau) cède la place à la section affichée qui la contient.
      Saut immédiat (arrivée sur une ancre) : le navigateur a souvent déjà sauté seul vers la cible pendant le chargement,
-     sans que Lenis le sache ; resize() lui redonne la position et la hauteur réelles avant le calcul (sinon
-     offre.html#cc-audit, à 390 et cache vide, remontait en haut de page). */
+     la position est donc toujours lue au moment du saut. */
   function scrollToEl(el, immediate) {
     if (!el) return;
     if (!el.getClientRects().length) {
       while (el.parentElement && !el.getClientRects().length) el = el.parentElement;
       el = el.closest('section') || el;
     }
-    if (TI.lenis) {
-      if (immediate) TI.lenis.resize();
-      TI.lenis.scrollTo(el, { offset: -anchorOffset(el), duration: immediate ? 0 : 1.4, immediate: !!immediate, force: true });
-    } else {
-      var y = el.getBoundingClientRect().top + (w.scrollY || w.pageYOffset) - anchorOffset(el);
-      w.scrollTo({ top: y, behavior: immediate || TI.reduce ? 'auto' : 'smooth' });
-    }
+    var y = el.getBoundingClientRect().top + (w.scrollY || w.pageYOffset) - anchorOffset(el);
+    w.scrollTo({ top: y, behavior: immediate || TI.reduce ? 'auto' : 'smooth' });
     if (!el.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName)) {
       el.setAttribute('tabindex', '-1');
     }
@@ -252,7 +232,7 @@
       // lien vers la page courante : remonter en haut
       e.preventDefault();
       closeMenu(false);
-      if (TI.lenis) TI.lenis.scrollTo(0, { duration: 1.2 }); else w.scrollTo({ top: 0, behavior: TI.reduce ? 'auto' : 'smooth' });
+      w.scrollTo({ top: 0, behavior: TI.reduce ? 'auto' : 'smooth' });
       return;
     }
     /* vers une autre page : navigation native, sans délai. Le fondu entre les deux pages est celui
@@ -286,7 +266,6 @@
     nav.classList.toggle('is-open', open);
     h.classList.toggle('menu-open', open);
     d.body.style.overflow = open ? 'hidden' : '';
-    if (TI.lenis) { if (open) TI.lenis.stop(); else TI.lenis.start(); }
     if (open) {
       if (hasGsap && !TI.reduce) {
         gsap.fromTo(nav.querySelectorAll('li'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .05, delay: .15 });
@@ -523,8 +502,11 @@
       nativeScrollFallback();
       return;
     }
-    if (hasST) gsap.registerPlugin(ST);
-    setupLenis();
+    if (hasST) {
+      gsap.registerPlugin(ST);
+      /* la barre d adresse du téléphone qui se replie ne relance plus tous les calculs */
+      if (ST.config) ST.config({ ignoreMobileResize: true });
+    }
     nativeScrollFallback();
 
     whenFontsReady(function () {
@@ -573,7 +555,6 @@
 
     var onReduce = function () {
       TI.reduce = mqReduce.matches;
-      if (TI.reduce && TI.lenis) { TI.lenis.destroy(); TI.lenis = null; nativeScrollFallback(); }
     };
     if (mqReduce.addEventListener) mqReduce.addEventListener('change', onReduce);
   }
@@ -610,39 +591,8 @@
 
 /* « Voir la boutique » : liens en dur vers les copies locales boutiques/{slug}/index.html (v11, 12/12). */
 
-/* Ton de page (v11b, 12/12) : chaque section porte data-tone="dark|light". Le ton actif est celui de la dernière
-   section dont le haut a passé 55 % de la hauteur d'écran ; il est posé sur <html data-theme>. La bascule est
-   instantanée : le fondu des douze jetons de couleur repeignait toute la page à chaque image (5 images par
-   seconde sur téléphone), alors que la section sombre a déjà son propre fond et que la barre repliée garde ses
-   couleurs claires. Une ligne d'observation fine à 55 % de l'écran signale chaque passage : rien n'est lu au
-   défilement. Sans JS, la page garde le ton écrit dans le HTML. */
-(function () {
-  var d = document, h = d.documentElement, w = window;
-  var els = Array.prototype.slice.call(d.querySelectorAll('[data-tone]'));
-  var meta = d.querySelector('meta[name="theme-color"]');
-  if (!els.length || !('IntersectionObserver' in w)) return;
-  var base = h.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  var passe = els.map(function () { return false; }), cur = null;
-  function poser() {
-    var t = base;
-    for (var i = 0; i < els.length && passe[i]; i++) t = els[i].getAttribute('data-tone');
-    if (t === cur) return;
-    cur = t;
-    if (t === 'dark') h.setAttribute('data-theme', 'dark'); else h.removeAttribute('data-theme');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0A0A0B' : '#FFFFFF');
-  }
-  /* une section a « passé la ligne » dès que son haut est au-dessus du bas de la ligne : c'est au moment
-     où elle commence à la croiser (en descendant) ou cesse de la croiser par le bas (en remontant) que
-     l'observateur se réveille */
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var k = els.indexOf(e.target);
-      if (k > -1 && e.rootBounds) passe[k] = e.boundingClientRect.top < e.rootBounds.bottom;
-    });
-    poser();
-  }, { rootMargin: '-55% 0px -44% 0px' });
-  els.forEach(function (el) { io.observe(el); });
-})();
+/* Ton de page : retiré le 23/12. Le site reste clair du haut au bas, plus aucune section ne fait
+   basculer la page en sombre (data-tone vaut toujours "light"). */
 
 /* Défilement des boutiques d'exemple (v11b, 12/12) : quand l'écran d'une boutique est visible aux trois quarts,
    la capture pleine page (assets/portfolio/<nom>-long-900.webp, chargée à ce moment-là) défile lentement dedans.
