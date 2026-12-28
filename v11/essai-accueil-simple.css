@@ -107,6 +107,11 @@
 .perche-tel img{position:absolute;inset:0}
 .perche+.trio{margin-top:var(--s4)}
 
+/* ---------- Pour qui ---------- */
+.pour-qui .duo>div{padding-top:var(--s3);border-top:1px solid var(--line)}
+.pour-qui .coches{font-size:1.125rem}
+.tirets li::before{top:.68em;width:.7em;height:2px;border:0;background:var(--ink-2);transform:none}
+@media (max-width:699px){.pour-qui .duo{row-gap:var(--s4)}.pour-qui .coches{font-size:var(--texte)}}
 /* ---------- Étapes, avis ---------- */
 /* le même trait rouge qu'en haut : il relie les trois étapes, chaque chiffre s'allume quand il l'atteint */
 .etapes .geant{position:relative}
