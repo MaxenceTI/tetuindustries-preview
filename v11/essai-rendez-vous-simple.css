@@ -1,0 +1,51 @@
+/* Page rendez-vous (nouvelle version) : ce que essai-simple.css ne porte pas. Après modification : node outils-site/pages-simples/inline.js rendez-vous */
+.zone-tete .t1+.prose{margin-top:var(--s3)}
+.zone-tete .actions{margin-top:var(--s4)}
+.trio h3+p,.appel .t2+p{margin-top:var(--s1)}
+.etape .geant{display:block;margin-bottom:var(--s2)}
+@media (max-width:699px){ol.trio{row-gap:var(--s4)}}
+.prose{max-width:36em}
+.prose p+p{margin-top:var(--s2)}
+.regles li{align-items:baseline}
+@media (min-width:700px){.regles li>p{text-align:right;max-width:30em}}
+.resa{display:grid;gap:var(--s4);max-width:860px;padding:clamp(20px,4vw,var(--s5));border-radius:var(--rayon);background:var(--sable)}
+.resa [hidden]{display:none!important}
+.resa-t{margin-bottom:var(--s2);font-size:1.25rem;font-weight:600;line-height:1.3}
+.resa-t span{font-size:var(--petit);font-weight:400;color:var(--ink-2)}
+.choix-l{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.choix{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.5rem 1.1rem .5rem .9rem;border:1.5px solid var(--edge);border-radius:999px;background:var(--papier);font-weight:500;line-height:1.2;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.choix input{flex:none;width:1.1rem;height:1.1rem;margin:0;accent-color:var(--verm)}
+.choix:has(:checked){border-color:var(--verm);box-shadow:inset 0 0 0 1px var(--verm)}
+.choix:has(:focus-visible){outline:2px solid var(--verm);outline-offset:3px}
+.choix input:focus-visible{outline:none}
+.resa .aide{margin-top:var(--s2);color:var(--ink-2)}
+.champ{display:block;width:100%;max-width:24rem;min-height:52px;padding:.6rem 1rem;border:1.5px solid rgba(23,20,15,.5);border-radius:12px;background:var(--papier);color:var(--ink);font:inherit}
+.champ::placeholder{color:#6B6358}
+.rdv-tel{margin-top:var(--s2)}
+.rdv-tel label{display:block;margin-bottom:var(--s1);font-weight:600}
+.cren-days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s1)}
+.cren-times{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1);min-height:48px}
+.cren-d,.cren-t{min-height:48px;padding:.5rem .2rem;border:1.5px solid var(--edge);border-radius:12px;background:var(--papier);color:var(--ink);cursor:pointer;transition:background-color .2s,border-color .2s}
+.cren-d{display:grid;justify-items:center;line-height:1.2}
+.cren-d b{font-family:var(--f-display);font-weight:560;font-size:1.375rem}
+.cren-d small{font-size:.875rem;color:var(--ink-2)}
+.cren-t{font-weight:500;white-space:nowrap}
+.resa [aria-checked="true"]{border-color:var(--verm);background:var(--verm);color:#fff}
+.resa [aria-checked="true"] small{color:#fff}
+.cren-empty{grid-column:1/-1;align-self:center;color:var(--ink-2)}
+.heure{margin-top:var(--s3)}
+.rdv-status{margin-bottom:var(--s2);font-weight:600}
+.rdv-status:empty{display:none}
+.rdv-copy{margin-top:var(--s2);color:var(--ink-2)}
+.rdv-copy button{display:inline-flex;align-items:center;min-height:44px;margin-right:.5rem;padding:0;border:0;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.rdv-est{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s1) var(--s3);padding:var(--s2);border-radius:12px;background:var(--papier)}
+.rdv-est-x{min-height:44px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;cursor:pointer}
+.rdv-cal iframe{display:block;width:100%;height:720px;margin-top:var(--s2);border:0;border-radius:12px;background:#fff}
+.zone-tete .t1+.prose{margin-bottom:var(--s4)}
+@media (hover:hover) and (pointer:fine){.choix:hover,.cren-d:hover,.cren-t:hover{border-color:var(--ink)}}
+@media (max-width:699px){.cren-days{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cren-times{grid-template-columns:repeat(3,minmax(0,1fr))}
+.resa .bouton{width:100%}}
+@media (max-width:359px){.cren-days{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cren-times{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (scripting:none){.sans-js{display:none}}

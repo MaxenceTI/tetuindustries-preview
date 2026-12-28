@@ -4,26 +4,62 @@
 .o-a{position:absolute}
 
 /* 1. Le choix. Des boutons radio, sans script. #o-0 : rien n'est encore choisi, Signature est montrée,
-   sauf si l'adresse demande #clair-plus ou #cc-plus. */
-.o-choix{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s3)}
+   sauf si l'adresse demande #clair-plus ou #cc-plus. Tout l'état tient dans --s (Signature) et --p (Signature+),
+   posés par la case cochée sur ce qui la suit ; le reste s'en déduit. */
+.o-choix{--s:1;--sv:visible;--p:0;--pv:hidden;--glisse:cubic-bezier(.65,0,.2,1);position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s3)}
+#o-refonte:checked~*{--s:0;--sv:hidden;--p:1;--pv:visible}
+.o-choix:has(:is(#clair-plus,#cc-plus):target) #o-0:checked~*{--s:0;--sv:hidden;--p:1;--pv:visible}
 .o-r{position:absolute;opacity:0}
-.o-c{--bord:var(--edge);--rond:transparent;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s1) var(--s2);align-items:center;padding:var(--s4);border-radius:var(--rayon);box-shadow:inset 0 0 0 2px var(--bord);cursor:pointer;transition:background-color .25s,box-shadow .25s}
-.o-c::before{content:"";grid-area:1/1;width:24px;height:24px;border-radius:50%;background:var(--rond);box-shadow:inset 0 0 0 2px var(--rb,var(--ink-2)),inset 0 0 0 6px var(--papier)}
+.o-c{--on:var(--s);--v:min(144px,(min(100vw - 2*var(--gut),var(--maxw)) - var(--s3))/2 - 4.52*var(--prix,var(--geant)) - 96px);position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s1) var(--s2);align-items:center;padding:var(--s4);border-radius:var(--rayon);box-shadow:inset 0 0 0 2px var(--line);cursor:pointer}
+.o-c2{--on:var(--p)}
+.o-c1{grid-area:1/1}.o-c2{grid-area:1/2}
+/* le contour rouge : un seul, il glisse d'une carte à l'autre */
+.o-cadre{grid-area:1/1;z-index:-1;border-radius:var(--rayon);background:var(--sable);box-shadow:inset 0 0 0 2px var(--verm);translate:calc(var(--p)*(100% + var(--s3))) 0;transition:translate .6s var(--glisse)}
+.o-c::before,.o-c::after{content:"";grid-area:1/1;width:24px;height:24px;border-radius:50%}
+.o-c::before{box-shadow:inset 0 0 0 2px var(--ink-2)}
+.o-c::after{background:radial-gradient(circle,var(--verm) 5.6px,transparent 6.2px);box-shadow:inset 0 0 0 2px var(--verm);opacity:var(--on);scale:calc(.4 + .6*var(--on));transition:opacity .25s,scale .45s var(--ease-out)}
 .o-c>*{grid-column:1/-1}
 .o-c .t3{grid-area:1/2}
 .o-c .geant{margin-top:var(--s1)}
-.o-p{display:none;grid-column:1/-1;grid-template-columns:subgrid;gap:var(--s4) var(--s3);padding-inline:var(--s4)}
-.o-p,.o-p .o-a{scroll-margin-top:100vh}
-.o-p .coches{margin-top:var(--s2)}
+/* la petite boutique de chaque carte : le croquis devient l'écran fini, la vieille page laisse la place à la nouvelle.
+   Sa largeur est ce que le prix laisse libre */
+.o-c>.o-v{grid-area:auto;position:absolute;right:28px;bottom:2px;width:var(--v);max-height:calc(100% - 24px);aspect-ratio:390/684;overflow:hidden;border-radius:12px 12px 0 0;background:var(--papier);box-shadow:0 0 0 1.5px var(--edge),0 18px 30px -18px rgba(60,30,10,.4)}
+.o-v>*{position:absolute;inset:0 0 auto;width:100%}
+.o-v :is(img,svg){width:100%;height:auto;max-width:none}
+.o-cro{fill:none;stroke:var(--ink-2);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.o-cro path{stroke-dasharray:1.02}
+.o-vieux text{font-family:Arial,Helvetica,sans-serif;font-size:17px;fill:#4c4e48}
+.o-vieux .ti{font:700 34px "Times New Roman",Times,serif;fill:#fff}.o-vieux .so{font:italic 700 23px "Times New Roman",Times,serif}.o-vieux .ln text{fill:#34508a;text-decoration:underline}
+.o-vieux image{filter:saturate(.35) contrast(.85)}
+.o-c1 picture{clip-path:inset(0 0 calc((1 - var(--on))*100%) 0);transition:clip-path .35s ease-out}
+.o-vieux{translate:0 calc(var(--on)*-100%);transition:translate .85s var(--glisse)}
+.o-c2 picture{translate:0 calc((1 - var(--on))*100%);transition:translate .85s var(--glisse)}
+#o-creation:checked~.o-c1 picture,#o-0:checked~.o-c1 picture{transition:clip-path .9s .55s var(--glisse)}
+
+/* la liste : une seule. Les lignes communes ne bougent pas ; .o-s et .o-p partagent la même place */
+.o-liste{display:grid;grid-column:1/-1;grid-template-columns:subgrid;gap:var(--s4) var(--s3);padding-inline:var(--s4)}
+.o-liste .o-a{scroll-margin-top:100vh}
+.o-liste .coches{display:grid;row-gap:var(--s1);margin-top:var(--s2)}
+.o-liste .coches li{grid-column:1;margin:0}
+.o-s{--on:var(--s);visibility:var(--sv)}
+.o-p{--on:var(--p);visibility:var(--pv)}
+:is(li,h2>span):is(.o-s,.o-p){opacity:var(--on);translate:0 calc((1 - var(--on))*12px);--d:calc(var(--on)*(.2s + var(--i,0)*.08s));transition:opacity calc(.16s + var(--on)*.24s) var(--d),translate calc(.16s + var(--on)*.44s) var(--d) var(--ease-out),visibility 0s calc((1 - var(--on))*.16s)}
+h2>.o-p{display:inline-block;color:var(--verm-ink)}
+.o-liste .coches li::before{clip-path:inset(0 calc((1 - var(--on,1))*100%) 0 0);transition:clip-path calc(var(--on,1)*.4s) calc(var(--on,1)*(.42s + var(--i,0)*.08s)) ease-out}
 .o-non li::before{top:.7em;height:0;border-left:0;border-color:var(--ink-2);transform:none}
 .o-go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
-:is(#o-0,#o-creation):checked~.o-c1,#o-refonte:checked~.o-c2{--bord:var(--verm);--rb:var(--verm);--rond:var(--verm);background:var(--sable)}
-:is(#o-0,#o-creation):checked~.o-p1,#o-refonte:checked~.o-p2{display:grid}
-.o-choix:has(.o-p2:target,.o-p2 :target) #o-0:checked~.o-c1{--bord:var(--edge);--rb:var(--ink-2);--rond:transparent;background:none}
-.o-choix:has(.o-p2:target,.o-p2 :target) #o-0:checked~.o-c2{--bord:var(--verm);--rb:var(--verm);--rond:var(--verm);background:var(--sable)}
-.o-choix:has(.o-p2:target,.o-p2 :target) #o-0:checked~.o-p1{display:none}
-.o-choix:has(.o-p2:target,.o-p2 :target) #o-0:checked~.o-p2{display:grid}
+.o-deux{display:grid}
+.o-deux>*{grid-area:1/1}
 #o-creation:focus-visible~.o-c1,#o-refonte:focus-visible~.o-c2{outline:2px solid var(--verm);outline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  /* à l'arrivée et à chaque retour : le crayon trace, puis la boutique se pose dessus */
+  :is(#o-0,#o-creation):checked~.o-c1 .o-cro path{animation:o-trace .5s calc(var(--i)*.03s) ease-out backwards}
+  .o-choix #o-0:checked~.o-c1 picture{animation:o-pose .9s .75s var(--glisse) backwards}
+  .o-liste .coches:not(.o-non) li::before{animation:o-coche .4s calc(.5s + var(--i)*.08s) ease-out backwards}
+}
+@keyframes o-trace{from{stroke-dashoffset:1.02}}
+@keyframes o-pose{from{clip-path:inset(0 0 100% 0)}}
+@keyframes o-coche{from{clip-path:inset(0 100% 0 0)}}
 
 /* 2. Audit et Accompagnement ; 3. options : le prix tombe sur la même colonne que les choix */
 .o-lignes{border-top:1px solid var(--line)}
@@ -65,17 +101,25 @@ small{font-size:1.0625rem;font-weight:400;color:var(--ink-2)}
 }
 @media (max-width:699px){
   .t1{margin-bottom:var(--s3)}
-  .o-choix{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
-  .o-c{padding:var(--s2)}
+  .o-choix{grid-template:1fr 1fr auto/minmax(0,1fr);gap:var(--s2)}
+  .o-c2{grid-area:2/1}
+  .o-cadre{translate:0 calc(var(--p)*(100% + var(--s2)))}
+  .o-c{--v:min(100vw - 298px,100px);padding:var(--s2)}
+  .o-c>.o-v{right:var(--s2);max-height:calc(100% - 14px);border-radius:8px 8px 0 0}
   .o-c .geant{grid-area:2/2;margin:0;font-size:2.25rem}
   .o-d{grid-column:2}
-  .o-p{gap:var(--s3);padding:var(--s1) 0 0}
+  .o-liste{grid-template-columns:minmax(0,1fr);gap:var(--s3);padding:var(--s1) 0 0}
   .o-lignes li>*,.o-lignes li>h3{grid-area:auto}
   .o-intro{margin:0 0 var(--s3)}
   .o-l{grid-template-columns:minmax(0,1fr)}
   .o-suite .questions{margin-left:var(--s2)}
   .o-facons{grid-template-columns:minmax(0,1fr)}
 }
+
+@media (min-width:1360px){.o-c{--prix:5rem}.o-c .geant{font-size:var(--prix)}}
+@media (min-width:900px) and (max-width:1359px){.o-c{--prix:4.25rem}.o-c .geant{font-size:var(--prix)}}
+@media (min-width:900px) and (max-width:1099px){.o-c{--prix:3.5rem}.o-c .t3{margin-right:calc(var(--v) - var(--s3))}}
+@media (min-width:700px) and (max-width:899px),(max-width:359px){.o-c>.o-v{display:none}}
 
 /* le bloc final respire sous les listes */
 .questions+.appel,.cadre>.appel{margin-top:var(--s5)}

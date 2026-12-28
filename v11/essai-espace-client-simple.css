@@ -1,0 +1,91 @@
+/* Page espace-client (nouvelle version) : ce que essai-simple.css ne porte pas. Après modification : node outils-site/pages-simples/inline.js espace-client */
+.zone-tete .t1+.prose{margin-top:var(--s3)}
+.zone-tete .actions{margin-top:var(--s4)}
+.trio h3+p,.appel .t2+p{margin-top:var(--s1)}
+.etape .geant{display:block;margin-bottom:var(--s2)}
+@media (max-width:699px){ol.trio{row-gap:var(--s4)}}
+.prose{max-width:36em}
+.prose p+p{margin-top:var(--s2)}
+.regles li{align-items:baseline}
+@media (min-width:700px){.regles li>p{text-align:right;max-width:30em}}
+/* La scène : un seul projet (Ondée, fictif) avance pendant qu'on descend. Les écrans sont ceux de la vraie démonstration (espace/).
+   Sans script, avec mouvements réduits ou sur un écran très bas : quatre images et quatre légendes, rien d'autre. */
+.zone.projet{padding-top:0}
+.poste{display:none}
+.pas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s3)}
+.pas img{width:100%;margin-bottom:var(--s2);border-radius:var(--rayon);box-shadow:0 0 0 1px var(--line)}
+.pas p{margin-top:var(--s1);color:var(--ink-2)}
+@media (max-width:699px){.pas{grid-template-columns:minmax(0,1fr)}}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference) and (min-height:600px){
+.scene{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,10fr);gap:0 var(--s5)}
+.pas{display:block;grid-area:1/1}
+.pas picture{display:none}
+.pas li{display:flex;flex-direction:column;justify-content:center;min-height:max(74svh,480px)}
+.pas .t3{font-size:clamp(1.5rem,2.3vw,2.125rem);line-height:1.12;letter-spacing:-.03em;color:#6E655A;transition:color .3s}
+.scene[data-etape="1"] li:nth-child(1) .t3,.scene[data-etape="2"] li:nth-child(2) .t3,.scene[data-etape="3"] li:nth-child(3) .t3,.scene[data-etape="4"] li:nth-child(4) .t3{color:var(--ink)}
+.poste{--lg:min(100%,calc((100svh - 130px)*1120/760));display:block;grid-area:1/2;position:sticky;top:max(88px,calc((100svh - 590px)/2 + 24px));align-self:start}
+.vitre{position:relative;width:var(--lg);margin-inline:auto;aspect-ratio:1120/760;overflow:hidden;border-radius:var(--rayon);background:#FCFAF6;box-shadow:0 0 0 1px var(--line),0 40px 70px -50px rgba(74,52,28,.5);isolation:isolate}
+.camera,.ecr,.camera picture,.camera img{position:absolute;inset:0;width:100%;height:100%}
+.camera{transition:transform .9s cubic-bezier(.6,0,.2,1);transform-origin:0 0}
+.scene[data-etape="2"] .camera{transform:translate(-35.2%,-2.7%) scale(1.36)}
+.scene[data-etape="3"] .camera{transform:translate(-34%,-5.3%) scale(1.34)}
+.jauge{position:relative;display:block;width:var(--lg);height:3px;margin:var(--s2) auto 0;border-radius:3px;overflow:hidden;background:var(--line)}
+.jauge::after{content:"";position:absolute;inset:0;background:var(--verm);transform:scaleX(.25);transform-origin:0 50%;transition:transform .7s var(--ease-out)}
+.scene[data-etape="2"] .jauge::after{transform:scaleX(.5)}.scene[data-etape="3"] .jauge::after{transform:scaleX(.75)}.scene[data-etape="4"] .jauge::after{transform:none}
+/* un écran remplace l'autre de haut en bas ; la colonne de gauche est la même, elle ne bouge pas */
+.ecr2,.ecr3,.ecr4{clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+.scene:is([data-etape="2"],[data-etape="3"],[data-etape="4"]) .ecr2,.scene:is([data-etape="3"],[data-etape="4"]) .ecr3,.scene[data-etape="4"] .ecr4{clip-path:inset(0)}
+/* 1. l'avancement ; les deux images arrivent ensemble */
+.scene:not(.pret) .ecr1{opacity:0;animation:secours 0s 5s forwards}
+.ecr1{transition:opacity .25s}
+@keyframes secours{to{opacity:1}}
+.camera .s0{left:29.464%;top:78.947%;width:67.857%;height:20.395%}
+.s0{clip-path:inset(0)}
+.joue1 .s0{clip-path:inset(0 0 0 100%);transition:clip-path 1.5s cubic-bezier(.5,0,.3,1) .35s}
+/* 2. la remarque */
+.camera .m3a{left:29.464%;top:3.947%;width:33.571%;height:38.158%;clip-path:circle(0 at 34.6% 33.8%)}
+.camera :is(.m1,.m3b){left:63.571%;top:3.947%;width:33.929%;height:96.053%}
+.camera .m2{left:67.143%;top:51.974%;width:26.429%;height:13.158%}
+.camera .m4{display:none}
+.m1{clip-path:inset(0 0 100% 0)}.m2{clip-path:inset(0 100% 0 0)}.m3b{opacity:0}
+.joue2 .m3a{clip-path:circle(130% at 34.6% 33.8%);transition:clip-path .7s cubic-bezier(.5,0,.4,1) 1.45s}
+.joue2 .m1{clip-path:inset(0);transition:clip-path .6s cubic-bezier(.5,0,.3,1) 1.7s}
+.joue2 .m2{clip-path:inset(0);transition:clip-path 1.7s steps(22) 2.3s}
+.joue2 .m3b{opacity:1;transition:opacity .2s 4.1s}
+.curseur{position:absolute;left:41.07%;top:16.81%;width:2.4%;opacity:0;z-index:2}
+.curseur svg{display:block;width:100%;height:auto}
+.joue2 .curseur{animation:montre 3.3s cubic-bezier(.5,0,.2,1) .8s both}
+@keyframes montre{0%{opacity:0;transform:translate(560%,900%)}8%{opacity:1;transform:translate(560%,900%)}20%{opacity:1;transform:none}23%{transform:scale(.8)}27%{transform:none}72%{opacity:1;transform:none}88%{transform:translate(1270%,1390%)}94%{transform:translate(1270%,1390%) scale(.8)}99%{opacity:1;transform:translate(1270%,1390%)}100%{opacity:0;transform:translate(1270%,1390%)}}
+/* 3. les fichiers */
+.camera .f1{left:28.571%;top:0;width:71.429%;height:100%;clip-path:inset(0 0 100% 0)}
+.joue3 .f1{clip-path:inset(0);transition:clip-path .8s cubic-bezier(.5,0,.3,1) 2.1s}
+.photo{position:absolute;left:41.9%;top:40%;width:9%;aspect-ratio:1;overflow:hidden;border:3px solid #fff;border-radius:8px;box-shadow:0 14px 28px -12px rgba(74,52,28,.6);opacity:0}
+.joue3 .photo{animation:pose 1.5s cubic-bezier(.4,0,.2,1) calc(.7s + var(--i)*.12s) both}
+@keyframes pose{0%{opacity:0;transform:translate(calc(60% + var(--x)),260%) rotate(var(--r))}35%,62%{opacity:1;transform:translate(var(--x),0) rotate(var(--r))}90%{opacity:1}100%{opacity:0;transform:translate(0,10%) scale(.35)}}
+}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference) and (min-height:600px) and (max-width:999px){
+.scene{display:block;margin-top:-52px}
+.poste{--lg:min(100%,calc((100svh - 330px)*1120/760));top:0;z-index:1;margin-inline:calc(-1*var(--gut));padding:90px var(--gut) var(--s2);background:var(--papier)}
+.pas li{justify-content:flex-start;min-height:62svh;padding-top:var(--s3)}
+.pas li:last-child{min-height:38svh}
+}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference) and (min-height:600px) and (max-width:699px){
+.poste{--lg:min(100%,calc((100svh - 330px)*390/480))}
+.poste{padding-top:76px}
+.vitre{aspect-ratio:390/480}
+.jauge{margin-top:12px}
+.scene[data-etape] .camera{transform:none}
+.camera .s0{left:6.154%;top:31.25%;width:87.692%;height:54.583%}
+.joue1 .s0{clip-path:inset(100% 0 0 0)}
+.camera .m3a{left:2.564%;top:13.333%;width:94.872%;height:72.917%;clip-path:circle(0 at 34.4% 26.8%)}
+.joue2 .m3a{clip-path:circle(150% at 34.4% 26.8%);transition-delay:1.35s}
+.camera :is(.m1,.m2,.m3b){display:none}
+.camera .m4{display:block;left:0;top:12.5%;width:100%;height:74.167%;clip-path:inset(100% 0 0 0)}
+.joue2 .m4{clip-path:inset(0);transition:clip-path .8s cubic-bezier(.5,0,.2,1) 2.7s}
+.curseur{left:30%;top:27.5%;width:11%;aspect-ratio:1;border-radius:50%;background:rgba(23,20,15,.35)}
+.curseur svg{display:none}
+.joue2 .curseur{animation:touche .8s ease-out .8s both}
+.camera .f1{left:0;width:100%}
+.photo{left:39%;top:69%;width:22%}
+}
+@keyframes touche{0%{opacity:0;transform:scale(1.8)}45%{opacity:1;transform:none}65%{opacity:1;transform:scale(.75)}100%{opacity:0;transform:scale(1.4)}}

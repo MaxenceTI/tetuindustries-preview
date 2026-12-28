@@ -1,0 +1,17 @@
+/* Page confidentialite (nouvelle version) : ce que essai-simple.css ne porte pas. Après modification : node outils-site/pages-simples/inline.js confidentialite */
+.zone-tete .t1+.prose{margin-top:var(--s3)}
+.zone-tete .actions{margin-top:var(--s4)}
+.trio h3+p,.appel .t2+p{margin-top:var(--s1)}
+.etape .geant{display:block;margin-bottom:var(--s2)}
+@media (max-width:699px){ol.trio{row-gap:var(--s4)}}
+.prose{max-width:36em}
+.prose p+p{margin-top:var(--s2)}
+.regles li{align-items:baseline}
+@media (min-width:700px){.regles li>p{text-align:right;max-width:30em}}
+.legal{display:grid;gap:var(--s4)}
+.legal section{max-width:44em}
+.siret{white-space:nowrap}
+.legal .t3{margin-bottom:var(--s1)}
+.legal p+p{margin-top:var(--s1)}
+.legal p{color:var(--ink-2)}
+.legal a{color:var(--ink)}

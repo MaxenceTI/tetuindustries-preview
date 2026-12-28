@@ -10,8 +10,9 @@
 .hm-appel{display:grid;gap:10px}
 .hm-scene{position:relative;isolation:isolate;padding-block:var(--marge) var(--s3)}
 .hm-fonds,.hm-fonds i{position:absolute;inset:0;z-index:-1}
-.hm-fonds i{opacity:0;background:var(--t);transition:opacity .5s}
-.hm-fonds .is-on{opacity:1}
+.hm-fonds i{visibility:hidden;background:var(--t)}
+.hm-fonds :is(.is-on,.part){visibility:visible}
+.hm-fonds .is-on{z-index:0}
 [data-k=cafe]{--t:#ECCFC2}[data-k=bijoux]{--t:#E0DDCB}[data-k=cours]{--t:#DADFEC}
 [data-k=meubles]{--t:#F1E6CD}[data-k=boissons]{--t:#F8E29C}[data-k=uniques]{--t:#CFDFDA}
 
@@ -31,10 +32,33 @@
 .hm-dits{margin:var(--s2) 0 var(--s1);color:var(--verm-ink);font-weight:600;letter-spacing:-.005em}
 .ecran{position:relative;overflow:hidden;border-radius:var(--rayon);background:var(--sable);box-shadow:0 0 0 1px var(--line),0 34px 60px -38px rgba(60,30,10,.5);aspect-ratio:390/470}
 .ecran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
-.apres{opacity:0;transition:opacity .45s}
-.est-apres .apres{opacity:1}
+/* le second état se découvre de gauche à droite, comme si on tirait le curseur */
+.apres{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+.est-apres .apres{clip-path:inset(0);transition:clip-path .8s cubic-bezier(.65,0,.35,1)}
 /* le trait rouge autour de l'outil : la phrase au-dessus dit ce qu'il fait, rien n'est posé sur l'image */
 .trait{position:absolute;left:var(--tx);top:var(--ty);width:var(--tw);height:var(--th);z-index:2;border:2.5px solid var(--verm);border-radius:10px;box-shadow:0 0 0 1.5px #fff,inset 0 0 0 1.5px #fff;pointer-events:none}
+/* ---------- La transformation : la nouvelle boutique se déroule depuis le choix, par-dessus l'ancienne ---------- */
+.hm-ecrans{position:relative;display:grid;--de:inset(-70px -70px 100% -70px);--pousse:0 9%}
+.hm-e{grid-area:1/1;min-width:0}
+.hm .part.hm-e{display:block}
+.hm .is-on.hm-e{z-index:1}
+@media (prefers-reduced-motion:no-preference){
+  .entre.hm-e{animation:hm-ouvre .85s cubic-bezier(.76,0,.18,1) both}
+  .entre.hm-e .ecran picture:first-child img{animation:hm-pose 1.25s cubic-bezier(.16,1,.3,1) both}
+  .part.hm-e .ecran img{animation:hm-part .85s cubic-bezier(.76,0,.18,1) both}
+  .hm-fonds .entre{animation:hm-fond .85s cubic-bezier(.76,0,.18,1) both}
+  .entre:is(.hm-d,.hm-n){animation:hm-dit .55s .4s var(--ease-out) both}
+}
+@keyframes hm-ouvre{from{clip-path:var(--de)}to{clip-path:inset(-70px)}}
+@keyframes hm-pose{from{scale:1.12}}
+@keyframes hm-part{to{translate:var(--pousse);filter:brightness(.82)}}
+@keyframes hm-fond{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes hm-dit{from{opacity:0;translate:0 10px}}
+/* un seul cadre rouge : il voyage d'un outil au suivant */
+.a-trait .ecran .trait{display:none}
+.trait-seul{z-index:3;transition:left .8s .25s cubic-bezier(.65,0,.2,1),top .8s .25s cubic-bezier(.65,0,.2,1),width .8s .25s cubic-bezier(.65,0,.2,1),height .8s .25s cubic-bezier(.65,0,.2,1)}
+.trait-seul.touche{animation:hm-touche .7s ease-out}
+@keyframes hm-touche{0%{box-shadow:0 0 0 1.5px #fff,inset 0 0 0 1.5px #fff,0 0 0 2px rgba(184,64,43,.55)}100%{box-shadow:0 0 0 1.5px #fff,inset 0 0 0 1.5px #fff,0 0 0 22px rgba(184,64,43,0)}}
 .hm-notes{margin-top:var(--s2)}
 .hm-notes .lien{margin-block:0 -8px}
 /* sans JavaScript, la case cochée décide seule */
@@ -65,7 +89,8 @@
   .hm-choix legend{float:none;margin-bottom:.35rem}
   .hm-dits{grid-area:3/1;margin:0 0 var(--s1)}
   .hm-notes{grid-area:4/1;margin:0}
-  .hm-ecrans{grid-area:1/2/-1/3}
+  .hm-ecrans{grid-area:1/2/-1/3;--de:inset(-70px 100% -70px -70px);--pousse:9% 0}
+  @keyframes hm-fond{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
   .hm-opt label{justify-content:flex-start;gap:14px;min-height:clamp(44px,5.4svh,52px);padding:0;border-radius:0;background:none;font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(1.5rem,1.05rem + 1.05vw,2.125rem);line-height:1.1}
   /* la ligne qui relie le choix à la boutique */
   .hm-opt label::after{content:"";flex:1;height:2px;margin-right:calc(8px - var(--ecart));background:var(--verm);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease-out)}
@@ -83,6 +108,28 @@
 .perche+.trio{margin-top:var(--s4)}
 
 /* ---------- Étapes, avis ---------- */
+/* le même trait rouge qu'en haut : il relie les trois étapes, chaque chiffre s'allume quand il l'atteint */
+.etapes .geant{position:relative}
+.etapes .geant::after{content:"";position:absolute;left:calc(1.62em + 18px);right:-6px;top:56%;height:2px;background:var(--verm);transform-origin:0 50%}
+.etapes li:last-child .geant::after{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .etapes.a-venir .geant{color:rgba(23,20,15,.22)}
+  .etapes.a-venir .geant i{color:rgba(184,64,43,.28)}
+  .etapes.a-venir .geant::after{scale:0 1}
+  .etapes.a-venir p{opacity:.0}
+  .etapes.en-route :is(.geant,.geant i){transition:color .4s var(--d)}
+  .etapes.en-route .geant::after{transition:scale .5s calc(var(--d) + .1s) cubic-bezier(.65,0,.35,1)}
+  .etapes.en-route p{transition:opacity .5s calc(var(--d) + .1s)}
+}
+.etapes li{--d:0s}.etapes li:nth-child(2){--d:.5s}.etapes li:nth-child(3){--d:1s}
+/* l'avis s'encre à la lecture */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .avis blockquote span{background:linear-gradient(90deg,var(--ink) 50%,rgba(23,20,15,.2) 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:encre linear both;animation-timeline:--avis;animation-range:entry 60% cover 48%}
+    .avis{view-timeline:--avis}
+  }
+}
+@keyframes encre{to{background-position:0 0}}
 .etapes p{max-width:19em;margin-top:var(--s2);font-size:1.25rem}
 .avis blockquote p{max-width:12.5em;font-family:var(--f-serif);font-style:italic;font-size:var(--geant);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
 .avis figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s3);margin-top:var(--s3);color:var(--ink-2)}
@@ -97,5 +144,14 @@
   .perche+.trio{margin-top:var(--s3)}
   .etapes li{display:grid;grid-template-columns:min(5.75rem,28vw) minmax(0,1fr);align-items:center;column-gap:var(--s2)}
   .etapes p{margin:0;font-size:var(--texte)}
+  .etapes .geant::after{left:.62em;right:auto;top:calc(100% + 2px);width:2px;height:20px;transform-origin:50% 0}
+  .etapes{row-gap:30px}
+  .etapes.a-venir .geant::after{scale:1 0}
   .avis blockquote p{font-size:min(10.9vw,3.25rem)}
 }
+
+/* ---------- Au survol, la boutique joue un court extrait : la page suivante monte dans le cadre ---------- */
+#portfolio .vue{position:relative}
+.vie{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0);pointer-events:none;transition:clip-path .35s cubic-bezier(.4,0,.2,1)}
+.est-la .vie{clip-path:inset(0);transition:clip-path .8s var(--ease-out)}
+.vie video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}

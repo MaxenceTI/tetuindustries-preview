@@ -1,0 +1,99 @@
+/* Page accompagnement (nouvelle version) : ce que essai-simple.css ne porte pas. Après modification : node outils-site/pages-simples/inline.js accompagnement */
+.zone-tete .t1+.prose{margin-top:var(--s3)}
+.zone-tete .actions{margin-top:var(--s4)}
+.appel .t2+p{margin-top:var(--s1)}
+.prose{max-width:36em}
+
+/* le prix répond au titre, à droite */
+.a-tete{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:end}
+.a-prix .geant{margin-bottom:var(--s1)}
+.a-prix .note{margin-top:4px}
+
+/* La scène : à gauche ce qu'on s'écrit, à droite la boutique qui change.
+   Écrite dans son état final ; le script (data-n = étape atteinte) la rejoue une fois. */
+.a-scene{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:var(--s5);align-items:center}
+.a-scene ol{display:grid;gap:var(--s4)}
+.etape{position:relative;display:grid;grid-template-columns:5.25rem minmax(0,1fr);align-items:start}
+.etape>*{grid-column:2}
+.etape>.geant{grid-area:1/1/span 3/2;font-size:2.75rem;line-height:.8}
+.etape>p{margin-top:4px}
+.etape button{padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+.etape button::after{content:"";position:absolute;inset:-12px}
+.etape button:focus-visible{outline:0}
+.etape button:focus-visible::after{outline:2px solid var(--verm);border-radius:var(--rayon)}
+.a-feuille{justify-self:start;margin-top:var(--s2);border-radius:var(--rayon);background:var(--papier);box-shadow:0 0 0 1px var(--line),0 16px 28px -22px rgba(60,30,10,.5);transform-origin:0 0}
+.a-mot{display:flex;align-items:center;gap:var(--s2);padding:10px var(--s2) 10px 10px;line-height:1.35}
+.a-jointe{flex:none;width:64px;aspect-ratio:10/11;overflow:hidden;border-radius:9px}
+.a-scene picture,.a-scene picture img{width:100%;height:100%;object-fit:cover}
+.a-temps{padding:10px var(--s3) 12px}
+.a-scene p>b{font-family:var(--f-display);font-weight:560;font-size:1.75rem;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.a-temps b{color:var(--verm-ink)}
+.a-temps p,.a-reste p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .6rem}
+/* douze quarts d'heure, par paquets d'une heure ; le dernier est dépensé */
+.a-reste{margin-top:var(--s2)}
+.a-jauge{display:flex;gap:3px;max-width:22rem;margin-bottom:10px}
+.a-jauge i{flex:1;height:20px;border-radius:4px;background:var(--verm)}
+.a-jauge i:nth-child(4n+5){margin-left:9px}
+.a-jauge i:last-child{background:linear-gradient(90deg,var(--verm) 50%,transparent 50%) 100% 0/200% 100%;box-shadow:inset 0 0 0 1.5px var(--verm)}
+
+/* la boutique : le concept Tournette, en vrai texte et en vraies photos, à l'échelle de son cadre */
+.a-vue figcaption{margin-top:var(--s2);color:var(--ink-2)}
+.a-boutique{container-type:inline-size;overflow:hidden;border-radius:var(--rayon);background:#FBF1E0;color:#172466;box-shadow:0 0 0 1px var(--line),0 40px 70px -44px rgba(60,30,10,.55)}
+.tn-annonce{padding:1.1cqi;background:#2646C9;color:#FFFAF1;font-size:max(1.75cqi,11px);line-height:1.3;text-align:center}
+.tn-tete{display:flex;align-items:center;gap:3cqi;padding:1.5cqi 4cqi;border-bottom:1.5px solid #172466;font-size:1.9cqi;font-weight:500;white-space:nowrap}
+.tn-tete img{width:19cqi;margin-right:auto}
+.tn-tete b,.tn-hero b{flex:none;padding:.55em 1.2em;border:1.5px solid #172466;border-radius:99px;background:#2646C9;color:#FFFAF1;font-weight:600}
+.tn-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:4cqi;align-items:center;padding:6cqi 5cqi 8.5cqi 4cqi;font-size:2.05cqi;line-height:1.45}
+.tn-titre{width:100%}
+.tn-hero p{margin:2.4cqi 0 3cqi;padding-right:2cqi}
+.tn-hero b{display:inline-block}
+.tn-photo{position:relative}
+.tn-photo svg{position:absolute;left:-7%;bottom:-10.6%;width:114%;max-width:none;overflow:visible}
+.tn-sillons{fill:none;stroke:#B5452A;stroke-width:2;stroke-linecap:round;stroke-dasharray:22 30;opacity:.55}
+.tn-arche{position:relative;overflow:hidden;aspect-ratio:10/11;border:1.5px solid #172466;border-radius:999px 999px 3cqi 3cqi;background:#F6CDB6}
+.a-neuve{position:absolute;inset:0}
+@container (max-width:520px){
+  .tn-annonce{padding:5px}
+  .tn-tete{padding:9px 16px;font-size:13px}
+  .tn-tete img{width:112px}.tn-tete span{display:none}
+  .tn-hero{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 16px 34px}
+  .tn-hero p,.tn-hero b{display:none}
+  .tn-photo{width:70%;margin-inline:auto}
+}
+
+/* le rejeu */
+.a-vol{position:absolute;left:0;top:0;z-index:3;overflow:hidden;transform-origin:0 0;pointer-events:none;will-change:transform}
+[data-n] .etape>.geant{transition:color .3s}
+[data-n] .etape>.geant i{transition:color .3s}
+[data-n="0"] .etape>.geant,[data-n="1"] .etape:nth-child(n+2)>.geant,[data-n="2"] .etape:nth-child(3)>.geant,
+[data-n="0"] .etape>.geant i,[data-n="1"] .etape:nth-child(n+2)>.geant i,[data-n="2"] .etape:nth-child(3)>.geant i{color:#C9BBA6}
+[data-n] .a-feuille{transition:opacity .3s,translate .6s var(--ease-out),scale .6s var(--ease-out)}
+[data-n="0"] .a-feuille,[data-n="1"] .a-temps{opacity:0;translate:0 14px;scale:.96;transition-duration:.15s}
+[data-n] .a-jauge i:last-child{transition:background-position .6s var(--ease-out),opacity .3s}
+:is([data-n="0"],[data-n="1"],[data-n="2"]) .a-jauge i:last-child{background-position:0 0;transition-duration:.15s}
+[data-n="2"] .a-jauge i:last-child{opacity:.45;transition-duration:.3s}
+[data-n] .a-reste p{transition:opacity .4s .15s,translate .6s .15s var(--ease-out)}
+:is([data-n="0"],[data-n="1"],[data-n="2"]) .a-reste p{opacity:0;translate:0 10px;transition:opacity .15s}
+:is([data-n="0"],[data-n="1"],[data-n="2"]) .a-neuve{visibility:hidden}
+.tn-sillons{transition:stroke-dashoffset 1.4s var(--ease-out)}
+:is([data-n="0"],[data-n="1"],[data-n="2"]) .tn-sillons{stroke-dashoffset:260}
+
+.a-non{max-width:46em;padding-bottom:var(--s3);color:var(--ink-2)}
+.a-non li+li{margin-top:var(--s1)}
+.a-non b{color:var(--ink);font-weight:600}
+@media (hover:hover) and (pointer:fine){.etape button:hover{color:var(--verm-ink)}}
+@media (min-width:900px){.zone-tete{padding-bottom:var(--s5)}}
+@media (max-width:1199px){.a-scene{gap:var(--s4)}}
+@media (max-width:1023px){
+  .a-scene{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+}
+@media (max-width:699px){
+  .a-tete{grid-template-columns:minmax(0,1fr)}
+  .etape{grid-template-columns:auto minmax(0,1fr);gap:0 12px}
+  .etape>*{grid-column:1/-1}
+  .etape>.geant{grid-area:1/1;margin:0;font-size:2.25rem;line-height:1}
+  .etape>h3{grid-area:1/2;align-self:center}
+  .etape>p{margin-top:var(--s1)}
+  .a-feuille,.a-reste{margin-top:12px}
+  .a-temps{padding-inline:var(--s2)}
+}

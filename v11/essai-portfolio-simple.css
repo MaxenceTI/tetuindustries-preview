@@ -24,7 +24,7 @@
 .tri label{display:flex;align-items:center;min-height:44px;padding:4px 1.15rem;border:1.5px solid rgba(23,20,15,.35);border-radius:999px;font-weight:500;line-height:1.2;transition:background-color .2s,color .2s,border-color .2s}
 .tri input:checked+label{border-color:var(--ink);background:var(--ink);color:var(--papier)}
 .tri input:focus-visible+label{outline:2px solid var(--verm);outline-offset:4px}
-.cadre:has(#tri-compo:checked) .grille>li:not(.compo),.cadre:has(#tri-abo:checked) .grille>li:not(.abo),.cadre:has(#tri-date:checked) .grille>li:not(.date),.cadre:has(#tri-conseil:checked) .grille>li:not(.conseil){display:none}
+.cadre:has(#tri-compo:checked) .grille:not(.vit)>li:not(.compo),.cadre:has(#tri-abo:checked) .grille:not(.vit)>li:not(.abo),.cadre:has(#tri-date:checked) .grille:not(.vit)>li:not(.date),.cadre:has(#tri-conseil:checked) .grille:not(.vit)>li:not(.conseil){display:none}
 
 /* ---------- La grille ---------- */
 .grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s3);align-items:start;--h:min(18.4vw,250px)}
@@ -54,9 +54,9 @@
   .tri span:hover label{border-color:var(--ink)}
   .grille summary:hover{color:var(--verm-ink)}
 }
-/* un second écran au survol : rien n'est téléchargé avant */
+/* sans script ou mouvements réduits, un second écran au survol : rien n'est téléchargé avant */
 @media (hover:hover) and (pointer:fine) and (min-width:1024px){
-  .boutique:hover .second,.boutique:focus-visible .second{position:absolute;inset:0;display:block;animation:vient .35s .12s both}
+  .grille:is(:not(.vit),.calme) :is(.boutique:hover,.boutique:focus-visible) .second{position:absolute;inset:0;display:block;animation:vient .35s .12s both}
 }
 @keyframes vient{from{opacity:0}}
 @media (max-width:1023px){.grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s3);--h:27.5vw}}
@@ -72,3 +72,41 @@
 @media (max-width:19em){.grille .boutique p{padding:0}.grille summary{margin:0}}
 /* sans script, l'ancre reçue ouvre quand même son concept */
 @media (scripting:none){details:has(:target)::details-content{content-visibility:visible;block-size:auto}}
+
+/* ---------- La boutique prend vie : la page suivante monte dans le cadre, l'accueil s'efface vers le haut ---------- */
+.vit .vue>picture:first-child{transition:translate .35s cubic-bezier(.4,0,.2,1)}
+.vit .est-la>picture:first-child{translate:0 -14%;transition:translate .8s var(--ease-out)}
+.vie{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0);pointer-events:none;transition:clip-path .35s cubic-bezier(.4,0,.2,1)}
+.est-la .vie{clip-path:inset(0);transition:clip-path .8s var(--ease-out)}
+.vie video{display:block;width:100%;height:100%;object-fit:cover}
+/* sans film : la fiche arrive, puis le regard va jusqu'à l'outil et le cadre rouge s'y resserre */
+.scene{position:absolute;left:0;top:var(--haut);display:block;width:100%;aspect-ratio:1440/900;transform-origin:0 0;transition:transform 1.2s .75s cubic-bezier(.65,0,.2,1)}
+.grille .scene img{scale:none}
+.vise .scene{transform:translate(var(--dx),var(--dy)) scale(var(--g))}
+.repere{position:absolute;inset:var(--cadre);border:calc(2.5px/var(--g)) solid var(--verm);border-radius:calc(10px/var(--g));box-shadow:0 0 0 calc(1.5px/var(--g)) #fff,inset 0 0 0 calc(1.5px/var(--g)) #fff;opacity:0;transform:scale(1.45);transition:transform .75s 1.35s var(--ease-out),opacity .25s 1.35s}
+.vise .repere{transform:none;opacity:1}
+
+/* ---------- Le tri : les cartes gardées glissent à leur place ---------- */
+::view-transition{pointer-events:none}
+/* l'en-tête et la barre du téléphone restent devant */
+::view-transition-group(tete),::view-transition-group(barre){z-index:2}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.1,1)}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+::view-transition-old(.carte-b):only-child{animation:part .15s ease-in both}
+::view-transition-new(.carte-b):only-child{animation:arrive .5s .15s cubic-bezier(.16,1,.3,1) both}
+@keyframes part{to{opacity:0;scale:.96}}
+@keyframes arrive{from{opacity:0;translate:0 24px}}
+
+/* ---------- « Détails » s'ouvre en douceur là où le navigateur sait le faire ---------- */
+.grille summary::after{transition:background-size .3s var(--ease-out)}
+@supports (interpolate-size:allow-keywords) and selector(::details-content){
+  @media (prefers-reduced-motion:no-preference){
+    .grille details{interpolate-size:allow-keywords}
+    .grille details::details-content{block-size:0;opacity:0;overflow:clip;overflow-clip-margin:6px;transition:block-size .3s cubic-bezier(.4,0,.2,1),opacity .2s,content-visibility .3s allow-discrete}
+    .grille details[open]::details-content{block-size:auto;opacity:1;transition:block-size .5s var(--ease-out),opacity .4s .05s,content-visibility .5s allow-discrete}
+    .grille.net details::details-content{transition:none!important}
+  }
+}
+@media (scripting:none){.grille details:has(:target)::details-content{block-size:auto;opacity:1}}
+
+@media (min-width:700px) and (max-width:899px){.tri{gap:6px}.tri label{padding-inline:.85rem}}

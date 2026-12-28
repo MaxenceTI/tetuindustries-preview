@@ -47,6 +47,10 @@
   }
 
   /* ---------- Apparition discrète des blocs [data-app] encore sous l'écran ---------- */
+  /* les titres de section et le nom gravé entrent partout ; [data-app="monte"] pour un bloc ; [data-fixe] pour s'en passer */
+  d.querySelectorAll('main .zone:not(.zone-tete) .t2:not([data-fixe])').forEach(function (e) { e.setAttribute('data-app', ''); e.classList.add('titre-sort'); });
+  d.querySelectorAll('.foot-gravure svg').forEach(function (e) { e.setAttribute('data-app', ''); e.classList.add('nom-monte'); });
+  d.querySelectorAll('[data-app="monte"]').forEach(function (e) { e.classList.add('monte'); });
   var app = [].slice.call(d.querySelectorAll('[data-app]'));
   if (app.length && !w.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var vu = new IntersectionObserver(function (es, o) {
