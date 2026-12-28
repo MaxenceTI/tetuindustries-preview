@@ -149,7 +149,19 @@
     if (state.day && state.time) parts.push(longDate(state.day).replace(/ (\S+)$/, ' $1') + ' à ' + state.time.replace(/ /g, ' '));
     if (status) status.textContent = parts.length ? 'Votre demande\u00a0: ' + parts.join(', ') + '.' : '';
     if (btn) btn.textContent = state.day && state.time ? 'Envoyer ma demande' : (cal ? 'Ou écrire plutôt' : 'Demander un créneau');
+    dire('objet', state.objet);
+    dire('format', state.format === 'Visio' ? 'En visio' : state.format === 'Téléphone' ? 'Au téléphone' : '');
+    if (cal) dire('quand', 'Dans l’agenda');
+    else if (state.day) { var j = longDate(state.day); dire('quand', j.charAt(0).toUpperCase() + j.slice(1) + (state.time ? ' à ' + state.time.replace(/ /g, '\u00a0') : '')); }
     majAgenda();
+  }
+  /* Récapitulatif à côté du formulaire (PC) : même contenu que la ligne « Votre demande », lue par les lecteurs d'écran. */
+  function dire(cle, texte) {
+    var e = d.querySelector('[data-recap] [data-r="' + cle + '"]');
+    if (!e || e.textContent === (texte || 'À choisir')) return;
+    e.textContent = texte || 'À choisir';
+    e.classList.remove('est-dit');
+    if (texte) { void e.offsetWidth; e.classList.add('est-dit'); }
   }
   /* L'agenda en ligne (si data-cal-url est renseignée) : il remplace les jours proposés une fois la raison et le
      format choisis, et reçoit ces réponses. Le lien e-mail reste en dessous, pour qui préfère écrire. */
