@@ -47,7 +47,7 @@
     });
   }
   var touche = false;
-  ['pointerdown', 'keydown'].forEach(function (t) { w.addEventListener(t, function () { touche = true; }, { once: true, passive: true }); });
+  ['keydown'].forEach(function (t) { w.addEventListener(t, function () { touche = true; }, { once: true, passive: true }); });
   radios.forEach(function (r) {
     r.addEventListener('change', function () { touche = true; if (r.checked) montrer(r.value, true); });
     r.addEventListener('pointerenter', function () { charger(ecran(r.value).querySelector('img')); });
@@ -56,13 +56,21 @@
   /* une fois la page prête : le second état de la boutique affichée, puis les autres, une à la fois */
   function suite() {
     var e = hm.querySelector('.hm-e.is-on');
-    jouer(e, 1200);
-    /* une seule transformation toute seule, pour montrer que ça change ; jamais si le visiteur a déjà touché à quelque chose */
-    if (!calme && !econome) w.setTimeout(function () {
-      if (touche || w.scrollY > 40 || d.hidden) return;
-      var r = d.getElementById('hm-boissons');
-      r.checked = true; montrer(r.value, false);
-    }, 3600);
+    /* dès que la boutique est à l'écran : l'outil marche, puis une seule transformation toute seule.
+       Jamais si le visiteur a déjà touché à quelque chose. */
+    function seul() {
+      jouer(e, 700);
+      if (calme || econome) return;
+      w.setTimeout(function () {
+        var r = d.getElementById('hm-boissons'), b = hm.querySelector('.hm-ecrans').getBoundingClientRect();
+        if (touche || d.hidden || b.bottom < 160 || b.top > w.innerHeight - 120) return;
+        r.checked = true; montrer(r.value, false);
+      }, 2500);
+    }
+    if ('IntersectionObserver' in w) {
+      var oeil = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { oeil.disconnect(); if (!touche) seul(); } }, { threshold: .35 });
+      oeil.observe(hm.querySelector('.hm-ecrans'));
+    } else seul();
     if (!econome) w.setTimeout(function () {
       tous('.hm-e img:not(.apres img)').reduce(function (p, i) { return p.then(function () { return charger(i); }); }, Promise.resolve());
     }, 3000);

@@ -23,6 +23,28 @@
     w.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) menu(false); });
   }
 
+  /* ---------- Menu d'ordinateur : le trait rouge suit la souris et le clavier, puis revient à la page en cours ---------- */
+  var nav = d.querySelector('.tete-nav');
+  if (nav) {
+    var trait = d.createElement('span'), ici = nav.querySelector('[aria-current]'), vu1 = false;
+    trait.className = 'nav-trait'; trait.setAttribute('aria-hidden', 'true');
+    nav.appendChild(trait); nav.classList.add('nav-suit');
+    var aller = function (a) {
+      if (!a || !a.offsetWidth) { trait.style.opacity = 0; vu1 = false; return; }
+      var s = getComputedStyle(a), g = parseFloat(s.paddingLeft), l = a.offsetWidth - g - parseFloat(s.paddingRight);
+      trait.classList.toggle('sec', !vu1); /* premier passage : il naît sous le lien, sans traverser le menu */
+      trait.style.transform = 'translateX(' + (a.offsetLeft + g) + 'px) scaleX(' + l / 100 + ')';
+      trait.style.opacity = 1; vu1 = true;
+    };
+    nav.addEventListener('pointerover', function (e) { var a = e.target.closest('a'); if (a) aller(a); });
+    nav.addEventListener('pointerleave', function () { aller(ici); });
+    nav.addEventListener('focusin', function (e) { aller(e.target.closest('a')); });
+    nav.addEventListener('focusout', function (e) { if (!nav.contains(e.relatedTarget)) aller(ici); });
+    aller(ici);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { vu1 = false; aller(ici); });
+    w.addEventListener('resize', function () { vu1 = false; aller(ici); });
+  }
+
   if (!('IntersectionObserver' in w)) return;
 
   /* ---------- En-tête : un fond dès qu'on quitte le haut de la page ---------- */
