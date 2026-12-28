@@ -1,0 +1,74 @@
+/* Portfolio simple (essai du 23/12) : essai-portfolio-simple.html seulement, après essai-simple.css.
+   Source : portfolio-simple/src/page.css, posée par fabrique.js. */
+.zone-tete{padding-bottom:var(--s4)}
+.chapo{margin-top:var(--s3)}
+
+.appel p{margin-top:var(--s1)}
+
+/* ---------- Perché ---------- */
+.perche .vue{aspect-ratio:1200/740}
+.legende{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--s3);margin-top:var(--s3)}
+.legende .t2{margin-bottom:var(--s1)}
+.etude{margin-top:var(--s4)}
+.etude .notes{gap:var(--s3) var(--s4)}
+.etude .notes p{padding:var(--s1) 0 0}
+.ecrans{display:grid;grid-template-columns:3.25fr 1fr 1fr;gap:var(--s3);align-items:start;padding-block:var(--s4)}
+.ecrans img{width:100%;border-radius:var(--rayon);box-shadow:0 0 0 1px var(--line)}
+.ecrans figure+figure img{aspect-ratio:640/1287;object-fit:cover;object-position:50% 0}
+
+/* ---------- Le tri : cinq boutons natifs, sans script ---------- */
+#concepts .t2{margin-bottom:var(--s2)}
+.tri{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s3) 0 var(--s4)}
+.tri span{position:relative}
+.tri input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tri label{display:flex;align-items:center;min-height:44px;padding:4px 1.15rem;border:1.5px solid rgba(23,20,15,.35);border-radius:999px;font-weight:500;line-height:1.2;transition:background-color .2s,color .2s,border-color .2s}
+.tri input:checked+label{border-color:var(--ink);background:var(--ink);color:var(--papier)}
+.tri input:focus-visible+label{outline:2px solid var(--verm);outline-offset:4px}
+.cadre:has(#tri-compo:checked) .grille>li:not(.compo),.cadre:has(#tri-abo:checked) .grille>li:not(.abo),.cadre:has(#tri-date:checked) .grille>li:not(.date),.cadre:has(#tri-conseil:checked) .grille>li:not(.conseil){display:none}
+
+/* ---------- La grille ---------- */
+.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s3);align-items:start;--h:min(18.4vw,250px)}
+/* 1440/850 : les 50 px retirés emportent le bandeau du concept (48 px). --y dit d'où ils partent. */
+.grille .vue{position:relative;aspect-ratio:1440/850}
+.vue picture{height:100%}
+.grille .vue img{object-position:50% var(--y,0%);scale:var(--z,1);transform-origin:var(--o,50%) 0}
+.grille .boutique p{padding-right:7.5rem}
+.second{display:none}
+/* « Détails » se pose à droite de la ligne de texte : 44 px au toucher, sans ligne de plus */
+.grille summary{position:relative;display:flex;align-items:center;gap:.55rem;width:fit-content;min-height:44px;margin:-2.2rem 0 -.6rem auto;font-weight:600;list-style:none;cursor:pointer;transition:color .25s}
+.grille summary::-webkit-details-marker{display:none}
+.grille summary::after{content:"";width:.8rem;height:.8rem;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 100% no-repeat}
+.grille [open] summary{color:var(--verm-ink)}
+.grille [open] summary::after{background-size:100% 2px,0 0}
+/* l'arrivée par une ancre montre aussi l'image du concept */
+.fiche{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line);scroll-margin-top:calc(var(--h) + 90px)}
+.fiche dl{margin:var(--s2) 0}
+.fiche dl div+div{margin-top:var(--s2)}
+.fiche dt{font-weight:600}
+.fiche dd{margin:0;color:var(--ink-2)}
+.fiche p+p{margin-top:var(--s1)}
+.fiche .lien{margin-block:0}
+.fiche video{display:block;width:100%;height:auto;aspect-ratio:900/563;border-radius:var(--rayon);background:var(--sable)}
+
+@media (hover:hover) and (pointer:fine){
+  .tri span:hover label{border-color:var(--ink)}
+  .grille summary:hover{color:var(--verm-ink)}
+}
+/* un second écran au survol : rien n'est téléchargé avant */
+@media (hover:hover) and (pointer:fine) and (min-width:1024px){
+  .boutique:hover .second,.boutique:focus-visible .second{position:absolute;inset:0;display:block;animation:vient .35s .12s both}
+}
+@keyframes vient{from{opacity:0}}
+@media (max-width:1023px){.grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s3);--h:27.5vw}}
+@media (max-width:699px){
+  .grille{grid-template-columns:minmax(0,1fr);--h:55vw}
+  .tri{margin-bottom:var(--s3)}
+  .tri label{padding-inline:.9rem}
+  .legende .bouton{min-height:52px}
+  .ecrans{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);padding-block:var(--s2)}
+  .ecrans figure:first-child{grid-column:1/-1}
+}
+/* texte du navigateur agrandi : « Détails » passe à la ligne au lieu de serrer le texte */
+@media (max-width:19em){.grille .boutique p{padding:0}.grille summary{margin:0}}
+/* sans script, l'ancre reçue ouvre quand même son concept */
+@media (scripting:none){details:has(:target)::details-content{content-visibility:visible;block-size:auto}}

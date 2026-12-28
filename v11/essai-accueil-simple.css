@@ -1,0 +1,101 @@
+/* =========================================================
+   Accueil simple (essai du 23/12) : ce que essai-simple.css ne porte pas.
+   Le premier écran « Je vends… », le duo Perché, les trois étapes, l'avis.
+   ========================================================= */
+
+/* ---------- Premier écran ---------- */
+.hm{--marge:18px;position:relative;z-index:1}
+.hm-tete{display:grid;gap:var(--s2);padding-block:calc(var(--hd-h) + 16px) 18px}
+.hm .t1{font-size:clamp(1.72rem,8.3vw,2.25rem)}
+.hm-appel{display:grid;gap:10px}
+.hm-scene{position:relative;isolation:isolate;padding-block:var(--marge) var(--s3)}
+.hm-fonds,.hm-fonds i{position:absolute;inset:0;z-index:-1}
+.hm-fonds i{opacity:0;background:var(--t);transition:opacity .5s}
+.hm-fonds .is-on{opacity:1}
+[data-k=cafe]{--t:#ECCFC2}[data-k=bijoux]{--t:#E0DDCB}[data-k=cours]{--t:#DADFEC}
+[data-k=meubles]{--t:#F1E6CD}[data-k=boissons]{--t:#F8E29C}[data-k=uniques]{--t:#CFDFDA}
+
+/* le choix : six boutons radio, donc les flèches du clavier et la lecture d'écran marchent seules */
+.hm-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.2rem),1fr));gap:var(--s1)}
+.hm-choix legend{float:left;grid-column:1/-1;padding:0}
+.hm-opt{position:relative}
+.hm-opt input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.hm-opt label{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);border-radius:999px;background:rgba(255,255,255,.78);font-weight:500;white-space:nowrap;transition:background-color .2s,color .2s}
+.hm-opt input:checked+label{background:var(--verm);color:#fff}
+.hm-opt input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+
+/* une seule boutique, une seule phrase, une seule note */
+.hm-e,.hm-dits p,.hm-n{display:none}
+.hm .is-on:is(.hm-e,.hm-dits p,.hm-n){display:block}
+/* une ligne à toutes les largeurs : la boutique ne bouge pas d'un métier à l'autre */
+.hm-dits{margin:var(--s2) 0 var(--s1);color:var(--verm-ink);font-weight:600;letter-spacing:-.005em}
+.ecran{position:relative;overflow:hidden;border-radius:var(--rayon);background:var(--sable);box-shadow:0 0 0 1px var(--line),0 34px 60px -38px rgba(60,30,10,.5);aspect-ratio:390/470}
+.ecran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.apres{opacity:0;transition:opacity .45s}
+.est-apres .apres{opacity:1}
+/* le trait rouge autour de l'outil : la phrase au-dessus dit ce qu'il fait, rien n'est posé sur l'image */
+.trait{position:absolute;left:var(--tx);top:var(--ty);width:var(--tw);height:var(--th);z-index:2;border:2.5px solid var(--verm);border-radius:10px;box-shadow:0 0 0 1.5px #fff,inset 0 0 0 1.5px #fff;pointer-events:none}
+.hm-notes{margin-top:var(--s2)}
+.hm-notes .lien{margin-block:0 -8px}
+/* sans JavaScript, la case cochée décide seule */
+@media (scripting:none){
+  .hm .is-on:is(.hm-e,.hm-dits p,.hm-n){display:none}
+  .hm:has(#hm-cafe:checked) [data-k=cafe]:not(i),.hm:has(#hm-bijoux:checked) [data-k=bijoux]:not(i),.hm:has(#hm-cours:checked) [data-k=cours]:not(i),.hm:has(#hm-meubles:checked) [data-k=meubles]:not(i),.hm:has(#hm-boissons:checked) [data-k=boissons]:not(i),.hm:has(#hm-uniques:checked) [data-k=uniques]:not(i),.hm:has(#hm-cafe:checked) i[data-k=cafe],.hm:has(#hm-bijoux:checked) i[data-k=bijoux],.hm:has(#hm-cours:checked) i[data-k=cours],.hm:has(#hm-meubles:checked) i[data-k=meubles],.hm:has(#hm-boissons:checked) i[data-k=boissons],.hm:has(#hm-uniques:checked) i[data-k=uniques]{display:block!important}
+}
+@media (min-width:600px) and (max-width:899px){
+  .hm .t1{font-size:clamp(2rem,1rem + 4vw,3.4rem)}
+  .hm-appel{grid-template-columns:auto 1fr;align-items:center;gap:20px}
+  .hm-choix{display:flex;flex-wrap:wrap;gap:var(--s1) 6px}
+  .hm-choix legend{width:100%}
+  .hm-opt label{padding-inline:10px}
+}
+@media (min-width:600px){
+  .ecran{aspect-ratio:1.6}
+  .trait{left:var(--x);top:var(--y);width:var(--w);height:var(--h)}
+}
+@media (min-width:900px){
+  /* la boutique prend toute la hauteur libre ; la colonne de gauche s'aligne en haut et en bas sur elle */
+  .hm{--haut:clamp(660px,100svh,960px);--corps:min(clamp(2rem,.6rem + 2.9vw + 1svh,4.15rem),(100vw - 430px)/13);--marge:clamp(22px,3.4svh,34px);--ecart:clamp(28px,3.4vw,52px)}
+  .hm .t1{font-size:var(--corps)}
+  .hm-tete{grid-template-columns:minmax(0,1fr) 19.5rem;align-items:end;gap:var(--s4);padding-block:calc(var(--hd-h) + 22px) clamp(20px,3.2svh,32px)}
+  .hm-appel .bouton{width:100%;justify-content:space-between}
+  .hm-scene{padding-block:var(--marge)}
+  .hm-in{display:grid;grid-template-columns:minmax(0,1fr) min(100% - 16rem - var(--ecart),(var(--haut) - var(--hd-h) - 22px - clamp(20px,3.2svh,32px) - 2.1*var(--corps) - 2*var(--marge))*1.6);grid-template-rows:auto minmax(var(--s2),1fr) auto auto;column-gap:var(--ecart)}
+  .hm-choix{grid-area:1/1;display:block}
+  .hm-choix legend{float:none;margin-bottom:.35rem}
+  .hm-dits{grid-area:3/1;margin:0 0 var(--s1)}
+  .hm-notes{grid-area:4/1;margin:0}
+  .hm-ecrans{grid-area:1/2/-1/3}
+  .hm-opt label{justify-content:flex-start;gap:14px;min-height:clamp(44px,5.4svh,52px);padding:0;border-radius:0;background:none;font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(1.5rem,1.05rem + 1.05vw,2.125rem);line-height:1.1}
+  /* la ligne qui relie le choix à la boutique */
+  .hm-opt label::after{content:"";flex:1;height:2px;margin-right:calc(8px - var(--ecart));background:var(--verm);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease-out)}
+  .hm-opt input:checked+label{background:none;color:var(--verm-ink)}
+  .hm-opt input:checked+label::after{transform:none}
+  .hm-opt input:focus-visible+label{outline:2px solid var(--verm);outline-offset:-2px;border-radius:4px}
+}
+@media (hover:hover) and (pointer:fine){.hm-opt:hover input:not(:checked)+label{color:var(--verm-ink)}}
+
+/* ---------- Perché : ordinateur et téléphone côte à côte, exactement la même hauteur ---------- */
+.perche-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.30676fr);gap:var(--s3)}
+.perche .vue{aspect-ratio:1440/888}
+.perche .perche-tel{position:relative;aspect-ratio:auto}
+.perche-tel img{position:absolute;inset:0}
+.perche+.trio{margin-top:var(--s4)}
+
+/* ---------- Étapes, avis ---------- */
+.etapes p{max-width:19em;margin-top:var(--s2);font-size:1.25rem}
+.avis blockquote p{max-width:12.5em;font-family:var(--f-serif);font-style:italic;font-size:var(--geant);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+.avis figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s3);margin-top:var(--s3);color:var(--ink-2)}
+.avis .lien{margin:0;color:var(--ink)}
+.avis+.questions{margin-top:var(--s5)}
+.questions+.appel{margin-top:var(--s6)}
+
+@media (max-width:899px){.avis+.questions{margin-top:var(--s4)}.questions+.appel{margin-top:var(--s5)}}
+@media (max-width:699px){
+  .perche-duo{display:block}
+  .perche .perche-tel{display:none}
+  .perche+.trio{margin-top:var(--s3)}
+  .etapes li{display:grid;grid-template-columns:min(5.75rem,28vw) minmax(0,1fr);align-items:center;column-gap:var(--s2)}
+  .etapes p{margin:0;font-size:var(--texte)}
+  .avis blockquote p{font-size:min(10.9vw,3.25rem)}
+}
