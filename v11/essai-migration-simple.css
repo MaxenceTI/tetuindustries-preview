@@ -1,0 +1,14 @@
+/* @commun essai-guides.css */
+/* trois colonnes : compris, en option, à prévoir */
+.m>div{padding-top:var(--s3);border-top:3px solid var(--verm)}
+.m>div+div{border-color:var(--ink-2)}
+.m>div+div+div{border-color:var(--edge)}
+.m li{padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.m li b{display:block;font-weight:600}
+.m li span{color:var(--ink-2)}
+.m ul{margin-top:var(--s1)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .m li{animation:m-pose linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+}}
+@keyframes m-pose{from{opacity:0;translate:0 18px}}
+@media (max-width:899px){.m{grid-template-columns:minmax(0,1fr);gap:var(--s4)}}

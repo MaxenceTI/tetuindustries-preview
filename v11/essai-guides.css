@@ -1,0 +1,47 @@
+/* Commun aux sept pages guides (audit, extrait-audit, estimation, creation, refonte, migration, cout), entre essai-simple.css et la feuille de la page.
+   Après modification : node outils-site/pages-simples/inline.js audit extrait-audit estimation creation refonte migration cout */
+.zone-tete .t1+.prose{margin-top:var(--s3)}
+.zone-tete .actions{margin-top:var(--s4);align-items:center;column-gap:var(--s3)}
+.prose{max-width:36em}
+.appel .t2+p{margin-top:var(--s1)}
+.g-tete{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:end}
+.g-prix{width:min-content;min-width:21rem}
+.g-prix .geant{margin-bottom:var(--s1)}
+.g-prix .note{margin-top:4px}
+.g-intro{max-width:36em;margin:calc(var(--s3) - var(--s4)) 0 var(--s4);color:var(--ink-2)}
+.etape .geant{margin-bottom:var(--s2)}
+.etape h3+p{margin-top:var(--s1);color:var(--ink-2)}
+.tirets li::before{top:.68em;width:.7em;height:2px;border:0;background:var(--ink-2);transform:none}
+.cadre>.questions+.appel{margin-top:var(--s6)}
+.g-dit{padding-bottom:var(--s3);color:var(--ink-2)}
+.g-dit>*{max-width:46em}
+.g-dit>*+*{margin-top:var(--s2)}
+.questions .g-dit p{padding:0}
+.g-dit b{color:var(--ink);font-weight:600}
+.g-dit :is(ul,ol)>li{position:relative;padding-left:1.4em}
+.g-dit li+li{margin-top:var(--s1)}
+.g-dit ul>li::before{content:"";position:absolute;left:0;top:.72em;width:.7em;height:2px;background:var(--verm)}
+.g-dit ol{counter-reset:n}
+.g-dit ol>li{counter-increment:n;padding-left:2em}
+.g-dit ol>li::before{content:counter(n);position:absolute;left:0;font-weight:600;color:var(--verm-ink)}
+.g-tab{width:100%;max-width:none;border-collapse:collapse;font-size:1.0625rem;text-align:left;font-variant-numeric:tabular-nums}
+.g-tab :is(th,td){padding:12px var(--s2) 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.g-tab th{font-weight:600;color:var(--ink)}
+.cadre>.trio+.suite{margin-top:var(--s4)}
+@media (min-width:900px){.zone-tete{padding-bottom:var(--s5)}}
+@media (max-width:899px){.g-intro{margin:0 0 var(--s3)}.cadre>.questions+.appel{margin-top:var(--s5)}}
+@media (max-width:699px){
+  .g-tete{grid-template-columns:minmax(0,1fr)}.g-prix{width:auto;min-width:0}
+  ol.trio{row-gap:var(--s4)}
+  .etape{display:grid;grid-template-columns:min(5.5rem,27vw) minmax(0,1fr);column-gap:var(--s2)}
+  .etape .geant{grid-row:1/span 2;margin:0;font-size:2.75rem}
+  .etape .t3{align-self:center}
+  .etape>*{grid-column:2}.etape>.geant{grid-column:1}
+  .g-tab,.g-tab :is(tbody,tr,th,td){display:block}
+  .g-tab thead{display:none}
+  .g-tab tr{padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+  .g-tab :is(th,td){padding:0;border:0}
+  .g-tab td{display:flex;justify-content:space-between;gap:var(--s2);margin-top:4px}
+  .g-tab td::before{content:attr(data-o)}
+  .zone-tete .actions .lien{margin:0}
+}

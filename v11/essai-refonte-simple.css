@@ -1,0 +1,26 @@
+/* @commun essai-guides.css */
+/* quatre semaines : l'ancienne boutique vend jusqu'au bout, la nouvelle se prépare à côté */
+.s{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:var(--s2) 0;align-items:center}
+.s>p{padding-right:var(--s4);font-weight:600}
+.s .sem{color:var(--ink-2);padding:0 0 0 2px}
+.s i{display:flex;align-items:center;height:64px;padding:0 var(--s3);border-radius:var(--rayon);font-style:normal;font-weight:600;overflow:hidden;white-space:nowrap}
+.s .vieille{grid-column:2/-1;margin-right:18px;background:var(--verm);color:#fff}
+.s .neuve{grid-column:2/-1;border:2px dashed var(--verm);color:var(--verm-ink)}
+.s .bascule{grid-column:5;justify-self:end;font-weight:600;color:var(--verm-ink);text-align:right}
+.s-mots{margin-top:var(--s5)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .s{view-timeline:--s}
+  .s i{animation:s-avance linear both;animation-timeline:--s;animation-range:entry 60% cover 50%}
+  .s .bascule{animation:s-dit linear both;animation-timeline:--s;animation-range:cover 44% cover 54%}
+}}
+@keyframes s-avance{from{clip-path:inset(0 100% 0 0 round 16px)}to{clip-path:inset(0 0 0 0 round 16px)}}
+@keyframes s-dit{from{opacity:0;translate:0 10px}}
+@media (max-width:699px){
+  .s{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1) 0}
+  .s>p:not(.sem,.bascule){grid-column:1/-1;padding:var(--s1) 0 0}
+  .s>p:first-child{display:none}
+  .s .sem{font-size:var(--petit)}
+  .s .vieille,.s .neuve{grid-column:1/-1;height:56px;padding:0 var(--s2);font-size:1rem}
+  .s .bascule{grid-column:1/-1}
+}
+.s-mots p{margin-top:var(--s1)}

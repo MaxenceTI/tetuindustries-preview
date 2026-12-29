@@ -1,0 +1,20 @@
+/* @commun essai-guides.css */
+/* la fiche lue comme dans un rapport : la capture à droite, le constat à gauche, un trait marque le bas de l'écran */
+.r{padding-right:clamp(0px,6vw,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:var(--s5);align-items:center}
+.r dl{margin:0 0 var(--s4)}
+.r dl div{padding:var(--s3) 0;border-top:1px solid var(--line)}
+.r dt{margin-bottom:4px;font-weight:600;color:var(--verm-ink)}
+.r dd{margin:0;font-size:1.25rem;line-height:1.4}
+.r-vue{position:relative;overflow:clip;border-radius:var(--rayon);box-shadow:0 0 0 1px var(--line),0 40px 70px -44px rgba(60,30,10,.55);background:var(--papier)}
+.r-vue img{width:100%}
+.r-trait{padding:12px var(--s2) 14px;border-top:3px solid var(--verm);font-weight:600;line-height:1.35}
+.r-trait span{display:block;font-weight:400;color:var(--ink-2)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .r-trait{animation:r-monte linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+}}
+@keyframes r-monte{from{translate:0 100%}}
+.g-parties{columns:2;column-gap:var(--s4)}
+.g-dit .g-parties{max-width:none}
+.g-parties li{break-inside:avoid}
+@media (max-width:899px){.r{grid-template-columns:minmax(0,1fr);gap:var(--s4)}.r{padding:0}.r-vue{max-width:280px;margin-inline:auto}}
+@media (max-width:699px){.g-parties{columns:1}.r dd{font-size:1.125rem}}

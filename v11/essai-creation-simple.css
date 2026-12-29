@@ -1,0 +1,17 @@
+/* @commun essai-guides.css */
+/* du croquis à la boutique : l'écran se remplit quand il traverse la page */
+.c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:var(--s5) var(--s6);align-items:center}
+.c-listes{display:grid;gap:var(--s4)}
+.c .coches{margin-top:var(--s2)}
+.c-listes>div+div{padding-top:var(--s4);border-top:1px solid var(--line)}
+.c-vue{position:relative;overflow:hidden;aspect-ratio:390/690;border-radius:26px;background:var(--papier);box-shadow:0 0 0 1.5px var(--edge),0 40px 70px -44px rgba(60,30,10,.55)}
+.c-vue>*{position:absolute;inset:0;width:100%;height:100%}
+.c-vue svg{fill:none;stroke:var(--ink-2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.c-vue img{width:100%;height:100%;object-fit:cover}
+.c figcaption{margin-top:var(--s2);color:var(--ink-2);text-align:center}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .c figure{view-timeline:--c}
+  .c-vue picture{animation:c-pose linear both;animation-timeline:--c;animation-range:cover 32% cover 58%;border-top:0}
+}}
+@keyframes c-pose{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media (max-width:899px){.c{grid-template-columns:minmax(0,1fr);gap:var(--s4)}.c figure{width:min(100%,280px);margin-inline:auto}}

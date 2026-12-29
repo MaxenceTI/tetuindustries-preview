@@ -1,0 +1,23 @@
+/* @commun essai-guides.css */
+.x-notes{font-size:1.125rem}
+.x-notes tbody :is(th,td){vertical-align:middle}
+.x-notes td b{display:inline-block;min-width:2.2em;font-family:var(--f-display);font-weight:560;font-size:1.5rem;letter-spacing:-.03em;color:var(--ink)}
+.x-notes td b.moy{color:var(--verm-ink)}
+.x-notes+.note{max-width:46em}
+/* un constat : ce que j'ai mesuré en grand, ce que je recommande à côté */
+.x{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s5);align-items:start}
+.x>.t2{grid-column:1/-1;margin:0;max-width:18em}
+.x .t2 span{display:block;margin-bottom:var(--s2);font-family:var(--f-body);font-size:var(--texte);font-weight:600;line-height:1.4;letter-spacing:0;color:var(--verm-ink)}
+.x .t3{margin-bottom:var(--s1)}
+.x .questions{grid-column:1/-1}
+.x-m li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--s2);align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.x-m b{font-family:var(--f-display);font-weight:560;font-size:1.625rem;letter-spacing:-.03em;white-space:nowrap}
+.x-m small{grid-column:1/-1;font-size:var(--petit);color:var(--ink-2)}
+.x-vue img{width:100%;border-radius:var(--rayon);box-shadow:0 0 0 1px var(--line),0 40px 70px -44px rgba(60,30,10,.55)}
+.x-vue figcaption{margin-top:var(--s2);color:var(--ink-2)}
+.x-tel{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+.x-tel .x-dit{display:grid;gap:var(--s4)}
+.x-plan td:last-child{white-space:nowrap}
+.sable .x-vue img{background:var(--papier)}
+@media (max-width:899px){.x,.x-tel{grid-template-columns:minmax(0,1fr)}.x-tel .x-vue{max-width:280px;margin-inline:auto}}
+@media (max-width:699px){.x-plan td:last-child{white-space:normal}.x-notes td{align-items:center}.x-notes td b{text-align:right}}
